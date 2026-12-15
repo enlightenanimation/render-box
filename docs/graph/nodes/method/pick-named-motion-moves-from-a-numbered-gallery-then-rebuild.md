@@ -5,6 +5,7 @@ Method · `method:pick-named-motion-moves-from-a-numbered-gallery-then-rebuild`
 Show the user a numbered gallery of motion moves, camera moves, transitions, UI effects, looks and chart types with samples, receive their picks by id, and rebuild exactly those from each element's timing spec and reference code, or turn them into model prompts.
 
 - Source: https://github.com/showheyohtaki/motion-prompt/blob/258f5f35016d1e2104aac9201f24df7a521cbe52/skills/motion-prompt/SKILL.md
+- First published 2026-10-14 (day; repository created on GitHub) · [source](https://api.github.com/repos/showheyohtaki/motion-prompt)
 - Also called: motion graphics vocabulary, motion prompt library, named animation moves, transition names
 
 ## When to use

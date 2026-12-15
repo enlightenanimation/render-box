@@ -5,6 +5,7 @@ Method · `method:check-surface-connectivity-with-the-vertex-positions-held-fixe
 Two generated surfaces can have identical vertices and counts while a changed diagonal produces a different section or normal.
 
 - Source: docs/methods-geometry-mesh.md#check-surface-connectivity-with-the-vertex-positions-held-fixed
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-geometry-mesh.md#check-surface-connectivity-with-the-vertex-positions-held-fixed)
 
 ## Decide
 

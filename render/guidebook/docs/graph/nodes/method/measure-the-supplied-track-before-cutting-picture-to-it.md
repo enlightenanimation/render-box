@@ -5,6 +5,7 @@ Method · `method:measure-the-supplied-track-before-cutting-picture-to-it`
 When a song is given, analyse it first (BPM, beat times, drop, sections, lyric timing) and derive the edit and segment choice from those numbers.
 
 - Source: https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/prompts/diamai-157697.md
+- First published 2026-09-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/yihui-dev/awesome-opus5-5-videos)
 - Also called: beat analysis first, cut on downbeat, music video from song
 
 ## When to use

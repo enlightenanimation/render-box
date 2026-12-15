@@ -1,0 +1,28 @@
+{
+ "goal": "Eight balls dropped from about 1 m onto a floor with small start noise: does every one settle without sinking or gaining energy?",
+ "style": "study, not a film: numbers first, one plot later, SI units throughout",
+ "checks": [
+  "Penetration stays under 5 mm at every sample",
+  "Total energy never rises above its start value by more than 1%",
+  "All 8 rows end at rest: speed under 0.01 m/s at the last sample"
+ ],
+ "op": "physics.run",
+ "params": {
+  "model": "src/drop.xml",
+  "steps": 1500,
+  "stride": 15,
+  "count": 8,
+  "seed": 1,
+  "qpos_noise": 0.02,
+  "measures": [
+   "energy",
+   "penetration",
+   "speed"
+  ]
+ },
+ "sources": [
+  "src/drop.xml",
+  "src/look.md",
+  "src/question.md"
+ ]
+}

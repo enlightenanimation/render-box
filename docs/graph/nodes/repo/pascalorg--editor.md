@@ -7,6 +7,7 @@ Open browser architecture app: model walls, slabs, roofs and rooms over imported
 - Source: https://github.com/pascalorg/editor
 - Pinned at: a0760e52f2de55944202a1d5e43e2fe1ba66b71a
 - Licence: MIT
+- First published 2025-10-16 (day; repository created on GitHub) · [source](https://api.github.com/repos/pascalorg/editor)
 - Also called: agent editable scene, architecture editor
 
 ## Links

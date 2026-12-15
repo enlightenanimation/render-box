@@ -1,0 +1,20 @@
+<!-- robosuite Lift: TableArena (0.8 x 0.8 x 0.05 at z 0.8) and one cube. unverified: robot base height and cube density (robosuite builds it from a material). Written, not run. -->
+<mujoco model="rb_robosuite_lift">
+  <compiler angle="radian"/>
+  <option timestep="0.002"/>
+  <asset>
+    <model name="robot" file="assets/robots/franka_emika_panda/panda.xml"/>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.8 0.8 0.8" rgb2="0.7 0.7 0.7" width="256" height="256"/>
+    <material name="floor" texture="grid" texrepeat="6 6"/>
+  </asset>
+  <worldbody>
+    <light pos="0 0 3" dir="0 0 -1" diffuse="0.9 0.9 0.9"/>
+    <geom name="floor" type="plane" size="3 3 0.1" material="floor"/>
+    <!-- unverified: <attach model= body= prefix=> on MuJoCo 4.1.0, the carried model's body, joint and actuator names, and that no keyframe of the carried model conflicts -->
+    <body name="mount" pos="-0.56 0 0.8"><attach model="robot" body="link0" prefix="r_"/></body>
+    <geom name="table" type="box" pos="0 0 0.775" size="0.4 0.4 0.025" rgba="0.6 0.5 0.4 1" friction="1 0.005 0.0001"/>
+    <body name="cube" pos="0 0 0.831"><freejoint name="cube_free"/><geom name="cube_g" type="box" size="0.021 0.021 0.021" rgba="1 0 0 1" mass="0.08" friction="1 0.005 0.0001"/></body>
+    <body name="agentview_aim" pos="0 0 0.85"/>
+    <camera name="agentview" pos="0.9 0 1.6" mode="targetbody" target="agentview_aim"/>
+  </worldbody>
+</mujoco>

@@ -7,6 +7,7 @@ Source repository · `repo:luckyyyyy/miu2d`
 - Source: https://github.com/luckyyyyy/miu2d
 - Pinned at: 7965af9985988972da262947f150a414c49c324c
 - Licence: MIT
+- First published 2026-01-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/luckyyyyy/miu2d)
 
 ## Links
 

@@ -5,7 +5,9 @@ Method · `method:stitch-stills-dialogue-music-and-video-into-one-sequence`
 Play an ordered clip list of stills, dialogue lines, music and video in the browser as one cut, with rules for how long a still holds, which sound belongs on a clip and how music ducks, then export MP4.
 
 - Source: https://github.com/openstory-so/openstory/blob/27df9b25ff10ead41eb4c17d7fb844a011f80af0/packages/stitch/skills/stitch-player/SKILL.md
+- First published 2025-08-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/openstory-so/openstory)
 - Also called: animatic, clip list, previz cut, stitch player
+- 'animatic' also names, in rank order: `style:hand-drawn-sketch-and-doodle/storyboard-and-animatic-sketch`
 
 ## When to use
 

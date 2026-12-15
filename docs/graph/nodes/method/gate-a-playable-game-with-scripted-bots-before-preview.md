@@ -5,6 +5,7 @@ Method · `method:gate-a-playable-game-with-scripted-bots-before-preview`
 Build a small original game from a one-sentence promise through a greybox the user plays, a locked look and feature-by-feature build, and gate every preview with scripted bots that check errors, win and lose paths, restart, frame time and softlocks.
 
 - Source: https://github.com/codepawl/creator-generalist/blob/8d0e48ff552a804745e40123d19e9b540df8f40e/plugins/game-generalist/skills/game-generalist/SKILL.md
+- First published 2026-11-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/codepawl/creator-generalist)
 - Also called: game bot qa, greybox prototype, playtest bots
 
 ## When to use

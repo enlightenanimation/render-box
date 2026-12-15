@@ -5,6 +5,7 @@ Method · `method:lay-out-a-web-page-as-a-walkable-3d-city-from-its-heading-spin
 Read a page heading spine with per-section weights, then map sections to buildings, links to doors and images to billboards to make a walkable world and GLB.
 
 - Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/packages/portal/plugins/three-ws-portal/skills/walk-a-website/SKILL.md
+- First published 2026-01-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/nirholas/three.ws)
 - Also called: heading outline, page structure, website to 3d
 
 ## When to use

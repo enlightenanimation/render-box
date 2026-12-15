@@ -6,6 +6,7 @@ Set triangle, material, texture and bone budgets per platform (mobile, Roblox, w
 
 - Source: https://github.com/el4cteo/blender-skills/blob/6a3a46fe136f07a00f27ac961d6cb3762057e7a0/skills/blender-game-optimization/SKILL.md
 - Licence: MIT
+- First published 2026-10-14 (day; repository created on GitHub) · [source](https://api.github.com/repos/EL4CTEO/blender-skills)
 - Also called: draw calls, game optimization, lod chain, poly budget
 - 'draw calls' also names, in rank order: `method:batch-repeated-threejs-meshes-into-instancedmesh-by-measured-draw-calls`, `method:hold-a-three-js-mobile-frame-budget-by-the-measured-limit`, `method:optimize-threejs-games`
 

@@ -7,6 +7,7 @@ One-step latent bridge model for pixel-exact image edits such as relighting and 
 - Source: https://github.com/gojasper/lbm
 - Pinned at: cafebc46a9ac16dcc61691d289cc4676b5c75380
 - Licence: unknown
+- First published 2025-03-05 (day; repository created on GitHub) · [source](https://api.github.com/repos/gojasper/LBM)
 
 ## Links
 

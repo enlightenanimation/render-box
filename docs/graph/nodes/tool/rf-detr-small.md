@@ -8,6 +8,7 @@ Small RF-DETR checkpoint for real-time object detection.
 - Pinned at: rfdetr-1.12.1
 - Licence: Apache-2.0
 - Status: in the open image
+- First published 2025-07-22 (day; the pinned file's Last-Modified at its host (an earlier copy may exist)) · [source](https://repo.roboflow.com/rfdetr/small_coco/checkpoint_best_regular.pth)
 
 ## Links
 

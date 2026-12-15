@@ -7,6 +7,7 @@ Offline photo or four-view to textured GLB on 8 GB NVIDIA GPUs; fuses views duri
 - Source: https://github.com/quentincls/localmesh-engine
 - Pinned at: 32987f5966330f70dac19182be1d92ad760a8506
 - Licence: Apache-2.0
+- First published 2026-09-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/Quentincls/localmesh-engine)
 - Also called: photo to mesh offline
 
 ## Links

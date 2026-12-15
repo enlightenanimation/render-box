@@ -7,6 +7,7 @@ Source repository · `repo:leonxlnx/walking-block`
 - Source: https://github.com/leonxlnx/walking-block
 - Pinned at: 54bd15b63b767801dc4d5186a0eb9935c7a08ee5
 - Licence: unknown
+- First published 2026-11-16 (day; repository created on GitHub) · [source](https://api.github.com/repos/Leonxlnx/walking-block)
 - Also called: procedural film
 
 ## Links

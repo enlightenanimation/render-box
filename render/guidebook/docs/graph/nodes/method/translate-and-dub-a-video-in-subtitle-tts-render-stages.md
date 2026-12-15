@@ -5,6 +5,7 @@ Method · `method:translate-and-dub-a-video-in-subtitle-tts-render-stages`
 Localize a video as separate stage commands: subtitles (platform captions first, Whisper fallback, translation into bilingual and target SRTs), TTS dubbing from the target SRT, then landscape or portrait renders with burned subtitles, each writing files to one work folder.
 
 - Source: https://github.com/krillinai/OpenCreator/blob/27776a28fe33deec428a5a87625039eced2ddd05/skills/krillinai-cli/SKILL.md
+- First published 2024-12-17 (day; repository created on GitHub) · [source](https://api.github.com/repos/krillinai/OpenCreator)
 - Also called: ai dubbing, bilingual subtitle video, vertical subtitles, video translation
 
 ## When to use

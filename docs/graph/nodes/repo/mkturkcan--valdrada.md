@@ -7,6 +7,7 @@ New York City digital twin built from public records with traffic and pedestrian
 - Source: https://github.com/mkturkcan/valdrada
 - Pinned at: 30009f588ae152f3e193cea253b10b42450b7a00
 - Licence: MIT
+- First published 2026-09-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/mkturkcan/valdrada)
 
 ## Links
 

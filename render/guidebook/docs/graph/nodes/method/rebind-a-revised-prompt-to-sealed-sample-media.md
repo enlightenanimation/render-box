@@ -5,6 +5,7 @@ Method · `method:rebind-a-revised-prompt-to-sealed-sample-media`
 After a meaning-preserving prompt change, repackage already validated samples with the new prompt while proving the media bytes did not change.
 
 - Source: https://github.com/hokindeng/omni-reason/blob/1bd15db51f69e215bd903d4873ffe41cc9b9bf03/pipelines/tasks/tv2v/Task_434/scripts/rebind_prompt.py
+- First published 2026-11-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/hokindeng/omni-reason)
 - Also called: prompt rebind, repackage dataset, sealed media
 
 ## When to use

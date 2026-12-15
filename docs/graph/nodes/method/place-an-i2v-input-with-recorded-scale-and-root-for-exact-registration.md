@@ -5,6 +5,7 @@ Method · `method:place-an-i2v-input-with-recorded-scale-and-root-for-exact-regi
 Put the master on the provider canvas at a recorded integer scale and root, pick a key colour absent from the master, state a numeric work region, and undo the placement exactly when registering returned frames.
 
 - Source: https://github.com/0x0funky/agent-sprite-forge/blob/7c9266a681eb78b0061fe3a497274b4576acf71a/skills/video2dsprite/references/prompt-rules.md
+- First published 2026-04-23 (day; repository created on GitHub) · [source](https://api.github.com/repos/0x0funky/agent-sprite-forge)
 - Also called: i2v input prep, registration by construction, work region prompt
 
 ## When to use

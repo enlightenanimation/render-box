@@ -5,6 +5,7 @@ Method · `method:hypothesis-driven-debugging`
 Four phases (observe, hypothesise, experiment, conclude): no fix is written until an experiment gives evidence for the hypothesis, with a table of the excuses an agent uses to skip a phase.
 
 - Source: https://github.com/lichamnesia/lich-skills/blob/ebbc355b6db90b445649efba9a58022d049c9ee2/skills/debug-hypothesis/SKILL.md
+- First published 2026-04-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/LichAmnesia/lich-skills)
 - Also called: falsify before fix, hypothesis debugging, scientific debugging
 
 ## When to use

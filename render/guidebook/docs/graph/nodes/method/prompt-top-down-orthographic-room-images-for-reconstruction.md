@@ -5,6 +5,7 @@ Method · `method:prompt-top-down-orthographic-room-images-for-reconstruction`
 A parameterised prompt template (room type, users, furniture, decorations, zones, style, palette, floor, shape) asks for a 90-degree overhead view with explicit walls, door gaps and windows and no text, so the image can be rebuilt as code.
 
 - Source: https://github.com/YxuanAr/Code-as-Room/blob/33e3bfed081dfafa91b9432d1fb7eec7b23b50b3/image_prompt_gen/generated_prompts_example.json
+- First published 2026-05-19 (day; repository created on GitHub) · [source](https://api.github.com/repos/YxuanAr/Code-as-Room)
 - Also called: Code-as-Room, floor plan image prompt, top-down room prompt
 - 'code as room' also names, in rank order: `repo:yxuanar/code-as-room`
 

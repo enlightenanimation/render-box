@@ -7,6 +7,7 @@ agent skill turning a website URL into a narrated promo using real UI captures a
 - Source: https://github.com/bubblebrainbb/bb-video
 - Pinned at: 19e3f6c03d8a59706f4176eac76d891d2d9df555
 - Licence: MIT
+- First published 2026-10-05 (day; repository created on GitHub) · [source](https://api.github.com/repos/BubbleBrainBB/BB-Video)
 - Also called: bb video
 
 ## Links

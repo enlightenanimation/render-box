@@ -8,6 +8,7 @@ Python graph library trimesh uses to find and fill holes in a mesh.
 - Pinned at: 3.7
 - Licence: BSD-3-Clause
 - Status: in the open image
+- First published 2007-04-13 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/networkx/#history)
 
 ## Links
 

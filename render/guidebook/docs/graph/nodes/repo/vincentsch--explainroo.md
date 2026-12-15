@@ -7,8 +7,9 @@ Local explainer-video studio: agent writes narration and JS drawings, MP4 render
 - Source: https://github.com/vincentsch/explainroo
 - Pinned at: 5dbd3af80c278d3646afd0da0a4e524032cf52d8
 - Licence: MIT
+- First published 2026-09-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/vincentsch/explainroo)
 - Also called: explainer video
-- 'explainer video' also names, in rank order: `method:code-drawn-video-where-the-user-picks-only-the-style`, `method:author-a-measured-show-reel-from-brief-to-probed-mp4`
+- 'explainer video' also names, in rank order: `skill:render-box-explainer`, `method:code-drawn-video-where-the-user-picks-only-the-style`, `method:author-a-measured-show-reel-from-brief-to-probed-mp4`
 - 'explainroo' also names, in rank order: `method:make-a-word-timed-explainer-video-from-script-and-scene-code`
 
 ## Links

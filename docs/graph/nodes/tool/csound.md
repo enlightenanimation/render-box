@@ -8,6 +8,8 @@ Classic sound synthesis language and engine that renders audio from score and or
 - Pinned at: 1:6.18.1+dfsg-1ubuntu4
 - Licence: LGPL-2.1-or-later
 - Status: in the open image
+- First published 2014-03-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/csound/csound)
+- 'csound' also names, in rank order: `repo:csound/csound`
 
 ## Links
 

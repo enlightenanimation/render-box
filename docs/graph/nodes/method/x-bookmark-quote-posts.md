@@ -5,6 +5,7 @@ Method · `method:x-bookmark-quote-posts`
 Read the latest saved posts, pick sources worth quoting, and draft first-person quote posts calibrated against the user's latest 100 authored posts, into a dated queue file.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/codex/x-bookmark-quote-posts/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: bookmark queue, quote posts, x drafts
 
 ## When to use

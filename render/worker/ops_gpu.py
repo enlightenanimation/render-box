@@ -72,8 +72,12 @@ BLENDER_PASSES = os.path.join(os.path.dirname(os.path.abspath(scene_rule.__file_
 BLENDER_SPLATS = os.path.join(os.path.dirname(os.path.abspath(scene_rule.__file__)), "blender_splats.py")
 #: ``blender.render``'s molecules (``params.molecules``), imported and checked before the call's script.
 BLENDER_MOLECULES = os.path.join(os.path.dirname(os.path.abspath(scene_rule.__file__)), "blender_molecules.py")
+#: The image's Blender extensions a call names (``params.extensions``), enabled before the call's script.
+BLENDER_EXTENSIONS = os.path.join(os.path.dirname(os.path.abspath(scene_rule.__file__)), "blender_extensions.py")
 #: ``blender.render``'s liquid (``params.liquid``), baked and checked after the scene rule, before the frames.
 BLENDER_LIQUID = os.path.join(os.path.dirname(os.path.abspath(scene_rule.__file__)), "blender_liquid.py")
+#: ``blender.render``'s smoke and fire (``params.smoke``), baked and checked as the liquid is, after it.
+BLENDER_SMOKE = os.path.join(os.path.dirname(os.path.abspath(scene_rule.__file__)), "blender_smoke.py")
 
 #: Options and whether each takes a value. A stream specifier (``-c:v``, ``-b:a:0``) keeps its base name's rule.
 OPTIONS: dict[str, int] = {
@@ -121,6 +125,10 @@ FILTERS = frozenset({
     "alphamerge", "alphaextract", "colorchannelmixer", "hue", "tile", "thumbnail", "select", "aselect", "framestep",
     "reverse", "areverse", "loop", "aloop", "yadif", "yadif_cuda", "bwdif", "palettegen", "paletteuse",
     "silencedetect", "showinfo",
+    # layout: a split screen or a grid of clips (libavfilter vf_stack.c, LGPL)
+    "vstack", "hstack", "xstack",
+    # grading: a .cube or .3dl LUT the call stages as an input (libavfilter vf_lut3d.c, LGPL)
+    "lut3d", "lut1d",
     # mixing: shaping, dynamics, convolution reverb (afir's impulse response is a second -i), repair
     "highpass", "lowpass", "equalizer", "acompressor", "sidechaincompress", "alimiter", "afir", "aecho", "adeclick",
     "afftdn", "agate",
@@ -137,8 +145,8 @@ IO_FILTERS = frozenset({"movie", "amovie", "sendcmd", "asendcmd", "zmq", "azmq",
 #: Filter options whose value is a file the filter reads: it must be one of the call's inputs.
 FILE_OPTIONS = frozenset({"filename", "fontfile", "textfile", "file"})
 #: ``subtitles`` and ``ass`` take their file as the first positional value too, and as ``f`` (which on the audio
-#: filters, ``highpass=f=80``, is a frequency).
-POSITIONAL_FILE_FILTERS = frozenset({"subtitles", "ass"})
+#: filters, ``highpass=f=80``, is a frequency); ``lut3d`` and ``lut1d`` take their LUT file first.
+POSITIONAL_FILE_FILTERS = frozenset({"subtitles", "ass", "lut3d", "lut1d"})
 
 _SEQUENCE_RE = re.compile(r"%0?\d*d")
 _FILTER_NAME_RE = re.compile(r"[A-Za-z0-9_]+")
@@ -399,25 +407,31 @@ def blender_patch(params: dict, *, compute: str) -> dict:
 
 def blender_argv(blender: str, blend: str | None, patch: dict, compute: str, script: str | None = None,
                  trace: bool = False, splats: list[str] | None = None, molecules: list[str] | None = None,
-                 molnodes: str | None = None, liquid: bool = False, passes: bool = False) -> list[str]:
+                 molnodes: str | None = None, liquid: bool = False, passes: bool = False,
+                 extensions: list[str] | None = None, smoke: bool = False) -> list[str]:
     """The one-shot Blender argv for a checked patch: the patched frame range, one image a frame under ``out/``. With no
     blend Blender starts on its empty startup scene; a script runs before the scene rule, so it never changes the
     device, the engine or the samples the patch sets. With ``splats`` the splat files are imported
     (``blender_splats.py``) before the script, so the script finds them by name; with ``molecules`` the structure files
     are imported through Molecular Nodes at ``molnodes`` and checked (``blender_molecules.py``), after the splats and
     before the script. With ``liquid`` every Mantaflow liquid domain is baked and checked (``blender_liquid.py``) after
-    the scene rule, which sets the frame range the bake runs to. With ``trace`` the object log
+    the scene rule, which sets the frame range the bake runs to; with ``smoke`` every Mantaflow gas domain likewise
+    (``blender_smoke.py``), after the liquid. With ``trace`` the object log
     (``blender_trace.py``) is written to ``out/trace.json`` after the scene rule, before the frames render; with
     ``passes`` (``blender_passes.py``, after the trace) each frame's depth and object ids are written beside it and the
-    cameras to ``out/passes.json``."""
+    cameras to ``out/passes.json``. With ``extensions`` the image's Blender extensions of those ids are enabled
+    (``blender_extensions.py``) after the splats and molecules and before the script, which calls their operators."""
     return [blender, "-b", "--factory-startup", "--disable-autoexec", "-noaudio", *([blend] if blend else []),
             "--python-exit-code", str(PYTHON_EXIT_CODE), *(["--python", BLENDER_SPLATS] if splats else []),
-            *(["--python", BLENDER_MOLECULES] if molecules else []), *(["--python", script] if script else []),
+            *(["--python", BLENDER_MOLECULES] if molecules else []),
+            *(["--python", BLENDER_EXTENSIONS] if extensions else []), *(["--python", script] if script else []),
             "-o", BLENDER_OUTPUT, "--python", BLENDER_SCENE, *(["--python", BLENDER_LIQUID] if liquid else []),
+            *(["--python", BLENDER_SMOKE] if smoke else []),
             *(["--python", BLENDER_TRACE] if trace else []), *(["--python", BLENDER_PASSES] if passes else []), "-a",
             "--", "--compute", compute, "--patch", json.dumps(patch, sort_keys=True, separators=(",", ":")),
             *(["--splats", json.dumps(splats)] if splats else []),
-            *(["--molecules", json.dumps(molecules), "--molnodes", str(molnodes)] if molecules else [])]
+            *(["--molecules", json.dumps(molecules), "--molnodes", str(molnodes)] if molecules else []),
+            *(["--extensions", json.dumps(extensions)] if extensions else [])]
 
 
 def blender_command(call: WorkerCall) -> list[str]:

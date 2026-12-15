@@ -8,6 +8,7 @@ SADIE II's KEMAR head-related impulse responses at 48 kHz (University of York), 
 - Pinned at: zenodo 12092466
 - Licence: Apache-2.0
 - Status: in the open image
+- First published 2024-06-18 (day; publication date of the Zenodo record) · [source](https://zenodo.org/records/12092466)
 
 ## Links
 

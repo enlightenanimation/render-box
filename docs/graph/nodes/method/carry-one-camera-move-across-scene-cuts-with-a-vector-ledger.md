@@ -5,6 +5,7 @@ Method · `method:carry-one-camera-move-across-scene-cuts-with-a-vector-ledger`
 Plan every scene cut of a multi-scene motion video as a ledger row (axis, signed direction, technique), stamp the master-timeline seam code from it and verify numerically, so the film reads as one continuous move.
 
 - Source: https://github.com/heygen-com/hyperframes/blob/f2aa3c60e2860f37228a0c7b0405189e52304f60/.agents/skills/motion-doctrine/SKILL.md
+- First published 2026-03-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/heygen-com/hyperframes)
 - Also called: cut the curve, motion doctrine, seam ledger, vector law, velocity-matched cut, zoom-through
 
 ## When to use

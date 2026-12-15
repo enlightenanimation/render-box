@@ -7,6 +7,7 @@ Uses H.264 motion and residual data to prune redundant reference tokens before v
 - Source: https://github.com/Kiteretsu77/CodecOPSD
 - Pinned at: 9a0e06b8d7b27ca5fa401c444006d5ace9d1fdad
 - Licence: unknown
+- First published 2026-11-22 (day; repository created on GitHub) · [source](https://api.github.com/repos/Kiteretsu77/CodecOPSD)
 - Also called: codec token pruning, codecopsd
 
 ## Links

@@ -5,6 +5,7 @@ Method · `method:calibrated-translation-prompt-with-gold-pairs-and-review-envel
 Translate documents with a fixed calibrated prompt: inject only languages and the terminology table, give reviewed whole-document pairs as example turns, and require translation, review and final sections that a strict parser checks.
 
 - Source: https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/.agents/notes/archived/process/2026-07-02-bilingual-docs-and-pairing-gate.md
+- First published 2026-08-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/deepseek-ai/deepseek-harness)
 - Also called: few-shot translation, i18n pipeline, translation prompt
 
 ## When to use

@@ -5,6 +5,7 @@ Method · `method:place-a-pcb-by-functional-groups-from-datasheet-layouts`
 Place a board as a person would: lock fixed parts, group parts by function, copy each switching or RF stage from its datasheet layout, anneal over seeds, fast-route the best seeds and keep the winner.
 
 - Source: https://github.com/drandyhaas/kicadroutingtools/blob/7986ddf0e916f175ad4e3a64f5658cdc0ac2acf4/.claude/skills/plan-pcb-placement/SKILL.md
+- First published 2025-12-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/drandyhaas/KiCadRoutingTools)
 - Also called: functional grouping, kicad autoplace, pcb placement agent
 
 ## When to use

@@ -5,6 +5,7 @@ Method · `method:derive-walkable-regions-from-a-generated-map-by-overlay-and-re
 Turn a generated top-down game map into gameplay data in stages: map from a plan, region and element overlays, walkable ground painted in a key colour, each stage reviewed by a vision model with a fallback.
 
 - Source: https://github.com/tensor2023/openpixel-rpg/blob/12e6feddcea5b4b2283826ec135ec07e6ee7ea50/GeoPixel/generators/map/src/index.mjs
+- First published 2026-05-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/tensor2023/OpenPixel-RPG)
 - Also called: VLM review, game map pipeline, map overlay, walkable mask
 
 ## When to use

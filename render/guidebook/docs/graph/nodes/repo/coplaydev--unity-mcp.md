@@ -7,6 +7,7 @@ MCP server connecting coding agents to a live Unity editor to create and edit sc
 - Source: https://github.com/coplaydev/unity-mcp
 - Pinned at: 19b66ecef4ac3a9be22a7a62ea21accb975c39e7
 - Licence: MIT
+- First published 2025-03-18 (day; repository created on GitHub) · [source](https://api.github.com/repos/CoplayDev/unity-mcp)
 - Also called: Unity MCP
 - 'unity mcp' also names, in rank order: `repo:ivanmurzak/unity-mcp`, `method:expose-an-engine-subsystem-to-agents-as-a-query-and-mutate-language-source`
 

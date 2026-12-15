@@ -5,6 +5,7 @@ Method · `method:write-a-simulation-video-as-a-pure-function-of-time-and-captur
 For particles, agents or 3D machines, write one HTML page whose render(t) depends only on time and capture it frame by frame to a fixed-rate video.
 
 - Source: https://github.com/whaleyxbt/claude-motion/blob/6f80380b91858dad66524a5b34e027dad656d538/.claude/skills/web-sims/SKILL.md
+- First published 2026-09-29 (day; repository created on GitHub) · [source](https://api.github.com/repos/whaleyxbt/claude-motion)
 - Also called: deterministic web capture, render(t)
 
 ## When to use

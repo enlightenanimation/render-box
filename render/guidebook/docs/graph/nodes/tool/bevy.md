@@ -6,6 +6,7 @@ Rust ECS game engine with a wgpu renderer; raea measures its parity against Bevy
 
 - Source: https://bevyengine.org
 - Licence: MIT
+- First published 2020-01-18 (day; repository the project page links to, created on GitHub (https://bevyengine.org)) · [source](https://api.github.com/repos/bevyengine/bevy)
 - Also called: bevy engine
 - 'bevy engine' also names, in rank order: `repo:bevyengine/bevy`
 

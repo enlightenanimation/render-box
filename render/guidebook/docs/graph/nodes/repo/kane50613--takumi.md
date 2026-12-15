@@ -7,6 +7,7 @@ Rust layout engine with Chromium-derived text layout rendering JSX/HTML/CSS to i
 - Source: https://github.com/kane50613/takumi
 - Pinned at: ff33d6d5ca6320e387c0236da664d65713cc9a2a
 - Licence: Apache-2.0
+- First published 2025-06-01 (day; repository created on GitHub) · [source](https://api.github.com/repos/kane50613/takumi)
 - Also called: satori alternative, takumi
 - 'satori alternative' also names, in rank order: `method:write-a-browserless-og-image-render-with-fixed-canvas-and-module-fonts`
 - 'takumi' also names, in rank order: `method:write-a-browserless-og-image-render-with-fixed-canvas-and-module-fonts`

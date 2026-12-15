@@ -6,6 +6,7 @@ Recreate a reference site's visual effect by capturing runtime evidence (shader 
 
 - Source: https://github.com/nexu-io/open-design/blob/cfd8c4fa3a1eafcbc229808d1c55dd8de086924b/plugins/_official/scenarios/od-web-effect-extractor/SKILL.md
 - Licence: Apache-2.0
+- First published 2026-04-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/nexu-io/open-design)
 - Also called: shader extractor, web effect clone, webgl interception
 - 'shader extractor' also names, in rank order: `project:web-shader-extractor`
 

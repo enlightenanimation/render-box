@@ -5,6 +5,7 @@ Method · `method:choose-the-hue-path-through-an-animated-color-transition`
 Choose the direction a changing hue takes around the color wheel.
 
 - Source: docs/methods-color-image.md#choose-the-hue-path-through-an-animated-color-transition
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-color-image.md#choose-the-hue-path-through-an-animated-color-transition)
 
 ## Decide
 

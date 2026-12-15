@@ -1,0 +1,44 @@
+{
+ "robot": "Fetch (gripper only)",
+ "notes": "the 4-D action (dx, dy, dz, fingers) is the original's; the action scale 0.05 is the original's, the table height and the clip box are unverified",
+ "actuators": [
+  "fingers"
+ ],
+ "controller": {
+  "type": "mocap_weld",
+  "mocap_body": "mocap",
+  "mocap": "mocap",
+  "action": "delta_xyz",
+  "action_scale": 0.05,
+  "clip_low": [
+   1.05,
+   0.4,
+   0.42
+  ],
+  "clip_high": [
+   1.55,
+   1.1,
+   0.9
+  ]
+ },
+ "action": {
+  "low": [
+   -1.0,
+   -1.0,
+   -1.0,
+   0.0
+  ],
+  "high": [
+   1.0,
+   1.0,
+   1.0,
+   0.03
+  ]
+ },
+ "base": "hand",
+ "end_effector": "grip",
+ "native": {
+  "model": "gymnasium_robotics/envs/assets/fetch (MIT)",
+  "controller": "mocap weld on robot0:mocap, position delta scaled by 0.05"
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "kind": "render.predicate.v1",
+ "success": {
+  "atom": "joint",
+  "joint": "drawer_joint_bottom",
+  "gt": 0.15
+ },
+ "native": {
+  "source": "register_success_conditions([JointCondition(self._joints[index], 0.15)])",
+  "read": "rlbench/tasks/open_drawer.py:23 (read 13 Dec 2026)"
+ },
+ "not_in_the_form": [
+  {
+   "by_variation": {
+    "0": {
+     "atom": "joint",
+     "joint": "drawer_joint_bottom",
+     "above": 0.15
+    },
+    "1": {
+     "atom": "joint",
+     "joint": "drawer_joint_middle",
+     "above": 0.15
+    },
+    "2": {
+     "atom": "joint",
+     "joint": "drawer_joint_top",
+     "above": 0.15
+    }
+   },
+   "kept": "the first variation"
+  }
+ ]
+}

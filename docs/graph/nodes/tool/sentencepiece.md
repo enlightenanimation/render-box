@@ -8,6 +8,7 @@ Google's subword tokenizer library used by many language and speech models.
 - Pinned at: 0.2.3
 - Licence: Apache-2.0
 - Status: in the open image
+- First published 2017-08-28 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/sentencepiece/#history)
 
 ## Links
 

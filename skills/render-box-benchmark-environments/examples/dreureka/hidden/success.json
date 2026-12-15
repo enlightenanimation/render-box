@@ -1,0 +1,54 @@
+{
+ "kind": "render.predicate.v1",
+ "form": "ours: forward speed, saturating at 2 m/s, with upright, spin and effort terms; the original's reward is whatever the language model wrote",
+ "reward": [
+  {
+   "atom": "velocity",
+   "a": "body:trunk",
+   "axis": "x",
+   "tolerance": {
+    "lo": 2.0,
+    "hi": null,
+    "margin": 2.0
+   },
+   "weight": 1.0
+  },
+  {
+   "atom": "spin",
+   "a": "body:trunk",
+   "tolerance": {
+    "lo": null,
+    "hi": 0.0,
+    "margin": 2.0
+   },
+   "weight": 0.5
+  },
+  {
+   "atom": "up",
+   "a": "body:trunk",
+   "tolerance": {
+    "lo": 0.9,
+    "hi": null,
+    "margin": 0.9
+   },
+   "weight": 0.5
+  },
+  {
+   "atom": "control",
+   "tolerance": {
+    "lo": null,
+    "hi": 0.0,
+    "margin": 1.0
+   },
+   "weight": 0.01
+  }
+ ],
+ "terminate": {
+  "atom": "up",
+  "a": "body:trunk",
+  "lt": 0.0
+ },
+ "native": {
+  "fitness": "forward distance in the real-world test; in simulation the forward velocity (unverified)"
+ }
+}

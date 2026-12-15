@@ -8,6 +8,7 @@ Source repository · `repo:quzefan/stylesculptor`
 - Pinned at: 3bc2bc7bd886a9ae98e6c486d88cc8dd39faa5be
 - Licence: unknown
 - Status: read pending
+- First published 2025-09-17 (day; repository created on GitHub) · [source](https://api.github.com/repos/quzefan/StyleSculptor)
 - Also called: StyleSculptor, stylesculptor
 
 ## Links

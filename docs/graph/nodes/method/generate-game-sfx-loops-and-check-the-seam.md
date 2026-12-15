@@ -5,6 +5,7 @@ Method · `method:generate-game-sfx-loops-and-check-the-seam`
 Prompt a text-to-sound model with source, action and space, one sound per call and a shared style phrase per pack; treat the returned length as the loop length, verify the loop seam with a click check, crossfade only clicks, and deliver by destination format.
 
 - Source: https://github.com/nousresearch/hermes-official-plugins/blob/006253fa6fd766b05461b44b28aa613111be701b/elevenlabs-sound-effects/skills/elevenlabs-sound-design/SKILL.md
+- First published 2026-10-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/NousResearch/hermes-official-plugins)
 - Also called: game sfx variations, loop click check, seamless audio loop, sound effect prompt
 
 ## When to use

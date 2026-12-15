@@ -5,8 +5,10 @@ Method · `method:fix-a-three-js-pbr-look-by-environment-colour-space-tone-map-e
 Most bad PBR looks in three.js come from no environment map, colour textures tagged linear, no tone mapping, or unadjusted exposure; check them in that order and calibrate with a roughness-by-metalness sphere grid.
 
 - Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/integrations/grok/threejs-craft/skills/pbr-materials-and-lighting/SKILL.md
+- First published 2026-01-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/nirholas/three.ws)
 - Also called: IBL, agx, color management, pmrem, tone mapping
 - 'pmrem' also names, in rank order: `method:3d-metal-material`
+- 'tone mapping' also names, in rank order: `op:image.tonemap`
 
 ## When to use
 

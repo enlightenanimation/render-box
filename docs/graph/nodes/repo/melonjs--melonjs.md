@@ -7,6 +7,7 @@ JS/TS 2D-3D game engine running unchanged on WebGPU, WebGL 2 or Canvas2D, with p
 - Source: https://github.com/melonjs/melonJS
 - Pinned at: 49b92c07d11db7c0b09e5c581250ddf4f0899982
 - Licence: MIT
+- First published 2011-04-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/melonjs/melonJS)
 - Also called: melonjs
 - 'melonjs' also names, in rank order: `tool:melonjs`
 

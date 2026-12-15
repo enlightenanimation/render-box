@@ -8,6 +8,7 @@ Small, fast, accurate SVG renderer written in Rust that rasterises SVG files wit
 - Pinned at: 0.49.0
 - Licence: Apache-2.0 OR MIT
 - Status: in the open image
+- First published 2016-10-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/linebender/resvg)
 
 ## Links
 
@@ -18,4 +19,6 @@ Small, fast, accurate SVG renderer written in Rust that rasterises SVG files wit
 
 - [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`) uses this
 - [svg.render](../op/svg.render.md) (`op:svg.render`) uses this
+- [svg.simplify](../op/svg.simplify.md) (`op:svg.simplify`) uses this
+- [render-box-glsl](../skill/render-box-glsl.md) (`skill:render-box-glsl`) uses this
 - [render-box-image-convert-vector](../skill/render-box-image-convert-vector.md) (`skill:render-box-image-convert-vector`) uses this

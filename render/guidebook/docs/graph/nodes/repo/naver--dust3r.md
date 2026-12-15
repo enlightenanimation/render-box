@@ -7,6 +7,7 @@ Dense pointmap regression from image pairs without known cameras; base for many 
 - Source: https://github.com/naver/dust3r
 - Pinned at: 4c24a6ebf04809f2cfe59915e51779c8984aaa40
 - Licence: unknown
+- First published 2024-02-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/naver/dust3r)
 - Also called: dust3r, pointmap
 
 ## Links

@@ -5,6 +5,7 @@ Method · `method:align-quaternion-signs-before-interpolating-a-pose`
 Two keys can encode the same orientation with opposite quaternion signs.
 
 - Source: docs/methods-3d-camera.md#align-quaternion-signs-before-interpolating-a-pose
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-3d-camera.md#align-quaternion-signs-before-interpolating-a-pose)
 
 ## Decide
 

@@ -7,6 +7,7 @@ Dependency-free HTML5 2D and 3D game engine with rendering, physics, particles, 
 - Source: https://github.com/killedbyapixel/littlejs
 - Pinned at: 39251f4219746fe1cd46bb34768a82a433bdc9f1
 - Licence: MIT
+- First published 2021-09-23 (day; repository created on GitHub) · [source](https://api.github.com/repos/KilledByAPixel/LittleJS)
 - Also called: littlejs
 
 ## Links

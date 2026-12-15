@@ -5,6 +5,7 @@ Method · `method:record-before-and-after-clips-of-a-ui-change-from-two-builds`
 Script each user-visible change from its PR description, perform the same scripted action against the old and new builds frame by frame, and encode a side-by-side clip per change for review.
 
 - Source: https://github.com/tldraw/tldraw/blob/ae0ca9ff4d5e908db3f8d33508e539414f45b45b/VOICE.md
+- First published 2021-05-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/tldraw/tldraw)
 - Also called: before after video, release clips
 
 ## When to use

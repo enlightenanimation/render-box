@@ -5,6 +5,7 @@ Method · `method:append-system-prompt-changes-in-history-to-keep-the-cached-pre
 Store system instructions as ordinary history messages; when a section changes, append only the changed section text later in the conversation instead of rewriting the leading prompt, so the provider prefix cache survives.
 
 - Source: https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/.agents/notes/implemented/architecture/2026-09-02-system-prompt-as-surface-node.md
+- First published 2026-08-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/deepseek-ai/deepseek-harness)
 - Also called: in-history system update, prefix cache, prompt caching, system prompt replacement
 - 'prompt caching' also names, in rank order: `method:order-system-prompt-layers-from-stable-to-volatile-for-prompt-caching`, `method:split-an-agent-system-prompt-into-a-cached-stable-prefix-and-dynamic-tail`
 

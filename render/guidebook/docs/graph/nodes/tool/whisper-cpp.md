@@ -8,6 +8,7 @@ Local speech recognition giving word timestamps; paper-reel uses those timings a
 - Pinned at: v1.9.5
 - Licence: MIT
 - Status: in the open image
+- First published 2022-09-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/ggml-org/whisper.cpp)
 - Also called: whisper cpp
 - 'whisper cpp' also names, in rank order: `repo:ggml-org/whisper.cpp`
 

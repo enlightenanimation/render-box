@@ -7,6 +7,7 @@ React framework that renders video from components frame by frame; agent skills 
 - Source: https://github.com/remotion-dev/remotion
 - Pinned at: 890e728285d75657a411bc45994958a0026c0dd4
 - Licence: LicenseRef-Remotion
+- First published 2020-06-23 (day; repository created on GitHub) · [source](https://api.github.com/repos/remotion-dev/remotion)
 - Also called: React video, Remotion, remotion
 - 'react video' also names, in rank order: `tool:remotion`
 - 'remotion' also names, in rank order: `tool:remotion`
@@ -14,6 +15,10 @@ React framework that renders video from components frame by frame; agent skills 
 ## Links
 
 - alternative to [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`): both render code-defined frames to MP4; Remotion uses React components, HyperFrames uses HTML pages
+- serves [render-box-social-short-with-captions](../skill/render-box-social-short-with-captions.md) (`skill:render-box-social-short-with-captions`): docs/index/grid-references.jsonl:230
+- serves [Footage with VFX](../style/footage-with-vfx.md) (`style:footage-with-vfx`): docs/index/grid-references.jsonl:230
+- serves [Kinetic typography](../style/kinetic-typography.md) (`style:kinetic-typography`): docs/index/grid-references.jsonl:230
+- serves [Motion graphics](../style/motion-graphics.md) (`style:motion-graphics`): docs/index/grid-references.jsonl:230
 
 ## Linked from
 

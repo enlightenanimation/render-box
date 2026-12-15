@@ -1,0 +1,24 @@
+{
+ "keys": [
+  {
+   "name": "position",
+   "read": "body:car/pos.xy",
+   "dim": 2
+  },
+  {
+   "name": "velocity",
+   "read": "body:car/linvel",
+   "dim": 3
+  },
+  {
+   "name": "orientation_quat",
+   "read": "body:car/quat",
+   "dim": 4
+  },
+  {
+   "name": "goal",
+   "read": "site:goal/pos",
+   "dim": 3
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "instructions": [
+  "Stack the red cube on top of the blue cube and release it."
+ ],
+ "goal": {
+  "visible": true
+ }
+}

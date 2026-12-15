@@ -5,7 +5,10 @@ Method · `method:generate-an-orthographic-view-sheet-then-full-resolution-singl
 Prompt a 2x2 orthographic sheet for consistency, then each main view alone at full resolution from sheet plus photo; for scenes rectify visible planes by homography and generate only hidden parts.
 
 - Source: https://github.com/chingswy/unrender/blob/9b9a61d69f242a5b1cee5bbc949e0aaed88e5065/references/methods/view_prompts.md
+- First published 2026-12-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/chingswy/unrender)
 - Also called: character turnaround, homography rectify, multi view generation for modelling, orthographic views
+- 'character turnaround' also names, in rank order: `skill:render-box-character-showcase-and-turnaround`
+- 'orthographic views' also names, in rank order: `skill:render-box-character-showcase-and-turnaround`
 
 ## When to use
 

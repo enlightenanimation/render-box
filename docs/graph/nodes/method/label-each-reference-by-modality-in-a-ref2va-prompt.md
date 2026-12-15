@@ -5,6 +5,7 @@ Method · `method:label-each-reference-by-modality-in-a-ref2va-prompt`
 For reference-to-video-with-audio generation, refer to attachments only by numbered per-modality labels and write a sectioned prompt.
 
 - Source: https://github.com/invoke-ai/invokeai/blob/254193564d7f51809c57b3a46e512a1a39f08d07/invokeai/app/services/shared/sqlite_migrator/migrations/migration_2026_09_07_add_minimax_h3_ref2va_system_prompt.py
+- First published 2022-08-17 (day; repository created on GitHub) · [source](https://api.github.com/repos/invoke-ai/InvokeAI)
 - Also called: MiniMax H3 ref2va, Picture 1 Video 1 Audio 1, reference labels
 
 ## When to use

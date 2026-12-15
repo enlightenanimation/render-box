@@ -5,6 +5,7 @@ Method · `method:drive-native-gui-apps-through-snapshot-bound-element-tokens`
 Control a desktop app by taking an accessibility-tree snapshot, acting only through element tokens issued by that snapshot, menu paths or exact windows, and re-snapshotting after each change.
 
 - Source: https://github.com/QwenLM/qwen-code/blob/529b461041ec48bc8286b53f285b2182f08a1c94/packages/cua-driver/rust/Skills/cua-driver/SKILL.md
+- First published 2025-06-26 (day; repository created on GitHub) · [source](https://api.github.com/repos/QwenLM/qwen-code)
 - Also called: accessibility tree, computer use driver, cua, gui automation
 
 ## When to use

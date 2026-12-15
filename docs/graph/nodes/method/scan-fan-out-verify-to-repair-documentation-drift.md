@@ -5,6 +5,7 @@ Method · `method:scan-fan-out-verify-to-repair-documentation-drift`
 A three-phase agent workflow: one agent maps what is missing or stale, one agent per item writes or refreshes it in parallel, and a verify phase checks each result and records the review so the check drains.
 
 - Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/.claude/workflows/docs-drift.js
+- First published 2026-01-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/nirholas/three.ws)
 - Also called: docs drift workflow, parallel doc agents
 
 ## When to use

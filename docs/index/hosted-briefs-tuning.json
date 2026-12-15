@@ -1,0 +1,172 @@
+[
+ {
+  "id": "hb-t01",
+  "brief": "turn these three photos of my mascot into a character sheet",
+  "skill": "render-box-character-sheet-from-references"
+ },
+ {
+  "id": "hb-t02",
+  "brief": "I need model sheets with expressions for the hero of my animated short",
+  "skill": "render-box-character-sheet-from-references"
+ },
+ {
+  "id": "hb-t03",
+  "brief": "a turnaround of our brand character so every shot looks the same",
+  "skill": "render-box-character-sheet-from-references"
+ },
+ {
+  "id": "hb-t04",
+  "brief": "keep my invented heroine consistent across all the shots, build her sheet",
+  "skill": "render-box-character-sheet-from-references"
+ },
+ {
+  "id": "hb-t05",
+  "brief": "character views and expression sheet from my sketches",
+  "skill": "render-box-character-sheet-from-references"
+ },
+ {
+  "id": "hb-t06",
+  "brief": "把这几张参考图做成角色设定表",
+  "skill": "render-box-character-sheet-from-references"
+ },
+ {
+  "id": "hb-t07",
+  "brief": "make my mascot say this script to camera",
+  "skill": "render-box-natural-talking-head"
+ },
+ {
+  "id": "hb-t08",
+  "brief": "spokesperson video of an invented character reading our announcement",
+  "skill": "render-box-natural-talking-head"
+ },
+ {
+  "id": "hb-t09",
+  "brief": "lip-synced talking footage of my illustrated fox",
+  "skill": "render-box-natural-talking-head"
+ },
+ {
+  "id": "hb-t10",
+  "brief": "turn this headshot into a person delivering a short speech",
+  "skill": "render-box-natural-talking-head"
+ },
+ {
+  "id": "hb-t11",
+  "brief": "a presenter character speaking the voice-over with natural head moves",
+  "skill": "render-box-natural-talking-head"
+ },
+ {
+  "id": "hb-t12",
+  "brief": "让这张照片里的人开口说话",
+  "skill": "render-box-natural-talking-head"
+ },
+ {
+  "id": "hb-t13",
+  "brief": "key frames for each shot of my script with my character",
+  "skill": "render-box-storyboard-from-character-sheet"
+ },
+ {
+  "id": "hb-t14",
+  "brief": "storyboard my ad before spending on video",
+  "skill": "render-box-storyboard-from-character-sheet"
+ },
+ {
+  "id": "hb-t15",
+  "brief": "make the boards for a six shot scene using our character sheet",
+  "skill": "render-box-storyboard-from-character-sheet"
+ },
+ {
+  "id": "hb-t16",
+  "brief": "sketch out every shot as a still frame first",
+  "skill": "render-box-storyboard-from-character-sheet"
+ },
+ {
+  "id": "hb-t17",
+  "brief": "分镜：先把每个镜头画成一张图",
+  "skill": "render-box-storyboard-from-character-sheet"
+ },
+ {
+  "id": "hb-t18",
+  "brief": "animate my storyboard frames into shots",
+  "skill": "render-box-shots-from-storyboard"
+ },
+ {
+  "id": "hb-t19",
+  "brief": "generate each shot of the scene from the approved key frames",
+  "skill": "render-box-shots-from-storyboard"
+ },
+ {
+  "id": "hb-t20",
+  "brief": "turn the first and last frames into a moving clip",
+  "skill": "render-box-shots-from-storyboard"
+ },
+ {
+  "id": "hb-t21",
+  "brief": "make video clips from these board images",
+  "skill": "render-box-shots-from-storyboard"
+ },
+ {
+  "id": "hb-t22",
+  "brief": "把分镜图生成视频镜头",
+  "skill": "render-box-shots-from-storyboard"
+ },
+ {
+  "id": "hb-t23",
+  "brief": "establishing shot of a rainy city street at night",
+  "skill": "render-box-broll-and-plates"
+ },
+ {
+  "id": "hb-t24",
+  "brief": "background plate of a mountain lake for compositing",
+  "skill": "render-box-broll-and-plates"
+ },
+ {
+  "id": "hb-t25",
+  "brief": "stock-style b-roll of people walking in a park",
+  "skill": "render-box-broll-and-plates"
+ },
+ {
+  "id": "hb-t26",
+  "brief": "B roll footage of a kitchen for my cooking video",
+  "skill": "render-box-broll-and-plates"
+ },
+ {
+  "id": "hb-t27",
+  "brief": "a few cutaways of a laptop screen and coffee cup",
+  "skill": "render-box-broll-and-plates"
+ },
+ {
+  "id": "hb-t28",
+  "brief": "为我的视频生成一些空镜头",
+  "skill": "render-box-broll-and-plates"
+ },
+ {
+  "id": "hb-t29",
+  "brief": "voice over for my product video",
+  "skill": "render-box-hosted-voice-music-and-effects"
+ },
+ {
+  "id": "hb-t30",
+  "brief": "30 seconds of upbeat background music",
+  "skill": "render-box-hosted-voice-music-and-effects"
+ },
+ {
+  "id": "hb-t31",
+  "brief": "sound effects: a door creak and a whoosh",
+  "skill": "render-box-hosted-voice-music-and-effects"
+ },
+ {
+  "id": "hb-t32",
+  "brief": "a gravelly voice for my villain character",
+  "skill": "render-box-hosted-voice-music-and-effects"
+ },
+ {
+  "id": "hb-t33",
+  "brief": "narration of this paragraph in a warm female voice",
+  "skill": "render-box-hosted-voice-music-and-effects"
+ },
+ {
+  "id": "hb-t34",
+  "brief": "两个角色对话的配音",
+  "skill": "render-box-hosted-voice-music-and-effects"
+ }
+]

@@ -5,6 +5,7 @@ Method · `method:render-agent-media-as-immutable-snapshot-jobs-draft-first`
 A render job snapshots one scene revision and runs apart from later edits; start with a small draft still, poll status at the job's own estimate, read the fallbacks report and actual size, then release the files.
 
 - Source: https://github.com/codepawl/crucible/blob/182149234edad5b8a123f7a87917ce2d8ef95cbd/skills/render-crucible-media/SKILL.md
+- First published 2026-10-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/codepawl/crucible)
 - Also called: draft render, immutable render snapshot, render job
 
 ## When to use

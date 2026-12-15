@@ -7,6 +7,7 @@ TypeScript and WebAssembly package that finds the native pixel grid in AI-made p
 - Source: https://github.com/rhinoc/xprite-pixelate
 - Pinned at: 30416c2a9806c2a6a83e4cdfcf05ac466a08c66f
 - Licence: MIT
+- First published 2026-10-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/rhinoc/xprite-pixelate)
 - Also called: depixelate, pixel art fixer, pixel grid recovery
 - 'pixel art fixer' also names, in rank order: `repo:retro-diffusion/pixel-art-fixer`
 

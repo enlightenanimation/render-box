@@ -5,6 +5,7 @@ Method · `method:animate-an-art-signature-along-its-own-ink-paths`
 Write a signature on screen by revealing its actual ink layers stroke by stroke with a fixed rhythm (clean pause, quick body, slow tail), never by fading in a faint full copy or a left-to-right wipe.
 
 - Source: https://github.com/WoYun520/gif-factory/blob/e89003a4a6ca4fd0e9e39c8859851b58c82bc368/skills/dynamic-art-signature/SKILL.md
+- First published 2026-11-05 (day; repository created on GitHub) · [source](https://api.github.com/repos/WoYun520/gif-factory)
 - Also called: animated signature, handwriting reveal, ink stroke animation
 
 ## When to use

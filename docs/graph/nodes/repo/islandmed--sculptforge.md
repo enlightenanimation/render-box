@@ -7,6 +7,7 @@ Open ZBrush-style sculpting app for very high polygon counts with height-grid de
 - Source: https://github.com/islandmed/SculptForge
 - Pinned at: da27d90d081c5f028680497f691dac00b61070bc
 - Licence: GPL-3.0-only
+- First published 2026-10-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/islandmed/SculptForge)
 - Also called: sculpting, zbrush alternative
 
 ## Links

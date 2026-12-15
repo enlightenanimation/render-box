@@ -7,6 +7,7 @@ Blender add-on running Stable Diffusion inside Blender: seamless textures, textu
 - Source: https://github.com/carson-katri/dream-textures
 - Pinned at: 5895fcb5cb20eab1885276145b4d6ecec3d5a191
 - Licence: GPL-3.0-only
+- First published 2022-09-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/carson-katri/dream-textures)
 - Also called: dream textures, dream textures blender, stable diffusion blender
 
 ## Links

@@ -5,6 +5,7 @@ Method · `method:settle-ui-decisions-with-captured-references-and-a-finish-gate
 Avoid generic generated UI: ask a reference corpus one design decision at a time, design empty/loading/error/overflow states with real content, render and look, then answer a six-question gate before calling it done.
 
 - Source: https://github.com/dionisselami/thinkui/blob/b94cbdfbdd30b872288116e4c2c68a4ed0b70e56/README.md
+- First published 2026-11-18 (day; repository created on GitHub) · [source](https://api.github.com/repos/Dionisselami/thinkui)
 - Also called: UI references, anti-slop UI, design gate
 
 ## When to use

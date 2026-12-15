@@ -5,6 +5,7 @@ Method · `method:carry-far-depth-uncertainty-from-a-disparity-quantizer`
 A fixed disparity step represents wider metric uncertainty as depth grows.
 
 - Source: docs/methods-compositing-vfx.md#carry-far-depth-uncertainty-from-a-disparity-quantizer
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-compositing-vfx.md#carry-far-depth-uncertainty-from-a-disparity-quantizer)
 
 ## Decide
 

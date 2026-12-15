@@ -5,8 +5,9 @@ Method · `method:build-a-lineless-16-tile-wang-autotile-and-check-atlas-seams`
 Make terrain tilesets as 16-tile bitmask autotiles without external outlines, add weighted variants, and run a seam checker on the actual atlas that reports coordinates to inspect.
 
 - Source: https://github.com/tolgrim-arch/pixelai-tools/blob/a7d04dde88a670976a82caa29f38b5df34bcbe4d/skills/pixelai-tilesets/SKILL.md
+- First published 2026-11-14 (day; repository created on GitHub) · [source](https://api.github.com/repos/Tolgrim-arch/PixelAI-Tools)
 - Also called: autotile, bitmask tileset, tile seams, wang tiles
-- 'autotile' also names, in rank order: `method:chain-autotiling-terrain-tilesets-pair-by-pair`
+- 'autotile' also names, in rank order: `skill:render-box-2d-sprite-tileset-and-ui-kit`, `method:chain-autotiling-terrain-tilesets-pair-by-pair`
 - 'tile seams' also names, in rank order: `method:anchor-each-upscale-tile-to-its-own-conditioning`
 - 'wang tiles' also names, in rank order: `method:chain-autotiling-terrain-tilesets-pair-by-pair`
 

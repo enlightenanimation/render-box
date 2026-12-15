@@ -5,6 +5,7 @@ Method · `method:build-a-code-only-threejs-world-to-match-reference-images-with
 Ask an agent to rebuild reference images as a three.js world with zero external assets, iterate until matched shots match the references, show stills for approval, and only then render the cinematic video offline at 4K.
 
 - Source: https://github.com/leonxlnx/athenaion/blob/9b8bd23b39c458a50fb1201037360047781c45b5/docs/ART_BIBLE.md
+- First published 2026-10-17 (day; repository created on GitHub) · [source](https://api.github.com/repos/Leonxlnx/athenaion)
 - Also called: athenaion prompt, no external assets, procedural three.js world, reference matching world build
 
 ## When to use

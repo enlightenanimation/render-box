@@ -1,0 +1,38 @@
+<!-- BEHAVIOR-1K bag_groceries-0 on MuJoCo: a checkout counter, two open sacks, four groceries. Primitives stand in for the scanned models. -->
+<mujoco model="b1k_bag_groceries">
+  <compiler angle="radian"/>
+  <option timestep="0.002"/>
+  <default><geom friction="0.9 0.005 0.0001"/><default class="wall"><geom type="box" rgba=".85 .85 .8 1"/></default></default>
+  <include file="robot_stretch.xml"/>
+  <worldbody>
+    <light pos="0 0 2.6" dir="0 0 -1"/>
+    <camera name="overview" pos="0 -3.6 3.2" xyaxes="1 0 0 0 0.66 0.75"/>
+    <geom name="floor" type="plane" size="4 4 .1" rgba=".7 .65 .6 1"/>
+    <geom class="wall" name="wall_n" pos="0 2.5 1.25" size="3 .05 1.25"/>
+    <geom class="wall" name="wall_s" pos="0 -2.5 1.25" size="3 .05 1.25" rgba=".85 .85 .8 .2"/>
+    <geom class="wall" name="wall_e" pos="3 0 1.25" size=".05 2.5 1.25"/>
+    <geom class="wall" name="wall_w" pos="-3 0 1.25" size=".05 2.5 1.25"/>
+    <body name="checkout_1" pos="0 0.8 0"><geom type="box" pos="0 0 .45" size=".9 .35 .45" rgba=".5 .5 .55 1"/><site name="checkout_1_top" type="box" pos="0 0 1.0" size=".9 .35 .1" rgba="0 0 1 .05"/></body>
+    <body name="sack_1" pos="-0.55 0.8 0.905"><freejoint/>
+      <geom type="box" pos="0 0 0.006" size="0.13 0.09 0.006" rgba=".6 .45 .3 1" mass="0.05"/>
+      <geom type="box" pos="0.13 0 0.11" size="0.006 0.09 0.11" rgba=".6 .45 .3 1" mass="0.03"/>
+      <geom type="box" pos="-0.13 0 0.11" size="0.006 0.09 0.11" rgba=".6 .45 .3 1" mass="0.03"/>
+      <geom type="box" pos="0 0.09 0.11" size="0.13 0.006 0.11" rgba=".6 .45 .3 1" mass="0.03"/>
+      <geom type="box" pos="0 -0.09 0.11" size="0.13 0.006 0.11" rgba=".6 .45 .3 1" mass="0.03"/>
+      <site name="sack_1_inside" type="box" pos="0 0 0.11" size="0.124 0.08399999999999999 0.11" rgba="0 1 0 .1"/>
+    </body>
+    <body name="sack_2" pos="-0.15 0.8 0.905"><freejoint/>
+      <geom type="box" pos="0 0 0.006" size="0.13 0.09 0.006" rgba=".6 .45 .3 1" mass="0.05"/>
+      <geom type="box" pos="0.13 0 0.11" size="0.006 0.09 0.11" rgba=".6 .45 .3 1" mass="0.03"/>
+      <geom type="box" pos="-0.13 0 0.11" size="0.006 0.09 0.11" rgba=".6 .45 .3 1" mass="0.03"/>
+      <geom type="box" pos="0 0.09 0.11" size="0.13 0.006 0.11" rgba=".6 .45 .3 1" mass="0.03"/>
+      <geom type="box" pos="0 -0.09 0.11" size="0.13 0.006 0.11" rgba=".6 .45 .3 1" mass="0.03"/>
+      <site name="sack_2_inside" type="box" pos="0 0 0.11" size="0.124 0.08399999999999999 0.11" rgba="0 1 0 .1"/>
+    </body>
+    <body name="canned_food_1" pos="0.20 0.75 0.96"><freejoint/><geom name="canned_food_1_g" type="cylinder" size=".033 .05" rgba=".8 .2 .2 1" mass="0.4"/></body>
+    <body name="egg_1" pos="0.38 0.85 0.93"><freejoint/><geom name="egg_1_g" type="ellipsoid" size=".022 .022 .028" rgba=".95 .93 .85 1" mass="0.06"/></body>
+    <body name="apple_1" pos="0.52 0.75 0.945"><freejoint/><geom name="apple_1_g" type="sphere" size=".04" rgba=".8 .1 .1 1" mass="0.18"/></body>
+    <body name="bottle_of_orange_juice_1" pos="0.68 0.85 1.0"><freejoint/><geom name="bottle_of_orange_juice_1_g" type="cylinder" size=".035 .09" rgba="1 .6 .1 1" mass="0.9"/></body>
+  <!-- unverified: MuJoCo Menagerie hello_robot_stretch_3 merged to one file in sandbox.run; not in the image today -->
+  </worldbody>
+</mujoco>

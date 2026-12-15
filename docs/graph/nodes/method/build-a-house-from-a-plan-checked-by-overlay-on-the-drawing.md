@@ -5,6 +5,7 @@ Method · `method:build-a-house-from-a-plan-checked-by-overlay-on-the-drawing`
 Read a house plan into a structured plan file with inferred items listed, check and overlay it on the drawing before building, build real wall thicknesses and frames in Blender headless, score the as-built section against the drawing, then preview small and hunt fake-looking faults.
 
 - Source: https://github.com/codepawl/creator-generalist/blob/8d0e48ff552a804745e40123d19e9b540df8f40e/plugins/3d-generalist/skills/build-house-from-plan/SKILL.md
+- First published 2026-11-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/codepawl/creator-generalist)
 - Also called: blueprint to blender, fit-out clash check, floor plan to 3d
 - 'floor plan to 3d' also names, in rank order: `project:floor-plan-to-space-skill`
 

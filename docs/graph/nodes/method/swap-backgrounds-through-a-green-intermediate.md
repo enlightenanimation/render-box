@@ -5,6 +5,7 @@ Method · `method:swap-backgrounds-through-a-green-intermediate`
 Replace the background with flat green first, then generate the new background from that image, for better subject integration than a one-step swap.
 
 - Source: no primary locator meeting the rule for this node type has been verified
+- First published: unknown (no locator is recorded for it)
 - Also called: green intermediate, two-step background swap
 
 ## When to use

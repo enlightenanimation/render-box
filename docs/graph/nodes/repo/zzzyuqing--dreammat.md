@@ -7,6 +7,7 @@ DreamMat: geometry and light aware diffusion for PBR material generation, MIT co
 - Source: https://github.com/zzzyuqing/dreammat
 - Pinned at: 92afaa64d5fc53002701995d1f9beef8f7ba3d12
 - Licence: MIT
+- First published 2024-05-22 (day; repository created on GitHub) · [source](https://api.github.com/repos/zzzyuqing/DreamMat)
 - Also called: dreammat
 
 ## Links

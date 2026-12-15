@@ -7,6 +7,7 @@ MIT 2D architectural floor-plan editor (formerly OpenCAD) whose drawings are pla
 - Source: https://github.com/laurent512/opencalque
 - Pinned at: 62e18ad8b7b5ce7480b623ca8985686bd66b1266
 - Licence: MIT
+- First published 2026-10-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/laurent512/opencalque)
 - Also called: floor plan editor, opencad, opencalque
 - 'opencad' also names, in rank order: `format:opencalque`
 

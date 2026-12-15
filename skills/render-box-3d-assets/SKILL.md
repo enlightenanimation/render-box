@@ -76,6 +76,12 @@ Use the hulls for contact and the original surface for appearance.
   alignment and view coverage before spending more steps. Default minima are 22 dB PSNR and 0.70 SSIM.
 
 Both paths produce `out/splats.ply`. Give it to `blender.render` as `splats`, using Standard for the original colours.
+For the move, run `splat.camera_path` on the same `splats` with the solve's `cameras` (`path` orbit, dolly, push_in or
+follow) and pass its `out/camera_path.py` as `blender.render`'s script; a `near_capture` or `facing_capture` failure in
+`out/report.json` means the path leaves the captured views, where splats smear: shorten the move or pick follow.
+To move the splats themselves (a dissolve, a reveal, a simulated wind or flood), run `splat.animate` and pass its
+`splat_motion.py` as the script with `motion.npz` among the inputs. For CG in the scan, `splat.proxy` on the splats or
+the solve's `points.ply` gives a floor that catches shadows and, with `plate`, carries the plate for glass to refract.
 
 ## Mistakes people make
 

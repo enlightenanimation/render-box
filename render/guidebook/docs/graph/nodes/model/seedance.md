@@ -6,6 +6,7 @@ ByteDance describes multimodal audio and video generation in the Seedance family
 
 - Source: no primary locator meeting the rule for this node type has been verified
 - Licence: proprietary
+- First published 2025-06-10 (day; the family's first member, Seedance 1.0: first version of its paper) · [source](https://arxiv.org/abs/2506.09113v1)
 - [Provider documentation](https://seed.bytedance.com/en/seedance2_0) · Check weights, terms and access separately.
 - Also called: ByteDance video, Seedance 2.0, Seedance 2.5
 - 'seedance 2 0' also names, in rank order: `model:seedance-2-0`

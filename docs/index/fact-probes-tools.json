@@ -1,0 +1,212 @@
+[
+ {
+  "id": "tq-h001",
+  "q": "What is audio.separate not good for?",
+  "lang": "en",
+  "kind": "bad",
+  "op": "audio.separate"
+ },
+ {
+  "id": "tq-h002",
+  "q": "What is blender.render bad at, so I know when to pick another renderer?",
+  "lang": "en",
+  "kind": "bad",
+  "op": "blender.render"
+ },
+ {
+  "id": "tq-h003",
+  "q": "Which kinds of shaky footage should I not expect the video stabilizer to fix?",
+  "lang": "en",
+  "kind": "bad",
+  "op": "video.stabilize"
+ },
+ {
+  "id": "tq-h004",
+  "q": "video.upscale 不适合用在哪些素材上?",
+  "lang": "zh",
+  "kind": "bad",
+  "op": "video.upscale"
+ },
+ {
+  "id": "tq-h005",
+  "q": "画像の欠けた部分を埋めるインペイントのツールは、どんな場合に不向きですか?",
+  "lang": "other",
+  "kind": "bad",
+  "op": "image.inpaint"
+ },
+ {
+  "id": "tq-h006",
+  "q": "Wofür ist motion.retarget nicht geeignet, wenn ich Bewegungen auf eine andere Figur übertragen will?",
+  "lang": "other",
+  "kind": "bad",
+  "op": "motion.retarget"
+ },
+ {
+  "id": "tq-h007",
+  "q": "Is the image cutout tool a poor choice for anything in particular?",
+  "lang": "en",
+  "kind": "bad",
+  "op": "image.cutout"
+ },
+ {
+  "id": "tq-h008",
+  "q": "What should I avoid using fem.solve for?",
+  "lang": "en",
+  "kind": "bad",
+  "op": "fem.solve"
+ },
+ {
+  "id": "tq-h009",
+  "q": "What is the spatial sound tool weak at?",
+  "lang": "en",
+  "kind": "bad",
+  "op": "sound.spatial"
+ },
+ {
+  "id": "tq-h010",
+  "q": "When is tracing a bitmap into vector paths the wrong tool?",
+  "lang": "en",
+  "kind": "bad",
+  "op": "svg.trace"
+ },
+ {
+  "id": "tq-h011",
+  "q": "How should I set up lip-sync timing for a Short film in the Anime style?",
+  "lang": "en",
+  "kind": "setup",
+  "op": "video.lip_sync"
+ },
+ {
+  "id": "tq-h012",
+  "q": "How do I configure cloth.sim for a Rigged character and motion cycle in the Stylized 3D style?",
+  "lang": "en",
+  "kind": "setup",
+  "op": "cloth.sim"
+ },
+ {
+  "id": "tq-h013",
+  "q": "How should I set up mesh fracturing for Game VFX and particle effect in the Low poly, voxel and PS1 retro style?",
+  "lang": "en",
+  "kind": "setup",
+  "op": "mesh.fracture"
+ },
+ {
+  "id": "tq-h014",
+  "q": "How do I set up image dithering for Key art, poster and cover still in the Dither, halftone, ASCII and 1-bit style?",
+  "lang": "en",
+  "kind": "setup",
+  "op": "image.dither"
+ },
+ {
+  "id": "tq-h015",
+  "q": "做 Talking presenter 这类视频、风格是 Toon and cel 时,face.visemes 应该怎么设置?",
+  "lang": "zh",
+  "kind": "setup",
+  "op": "face.visemes"
+ },
+ {
+  "id": "tq-h016",
+  "q": "¿Cómo preparo el entrenamiento de splat.train para un Museum object study en el estilo Splat and scanned reality?",
+  "lang": "other",
+  "kind": "setup",
+  "op": "splat.train"
+ },
+ {
+  "id": "tq-h017",
+  "q": "How should I use music.sections to plan cuts for a Music video in the Neon night and light trails style?",
+  "lang": "en",
+  "kind": "setup",
+  "op": "music.sections"
+ },
+ {
+  "id": "tq-h018",
+  "q": "How do I set up glsl.render for a VJ loop set in the Shader and generative style?",
+  "lang": "en",
+  "kind": "setup",
+  "op": "glsl.render"
+ },
+ {
+  "id": "tq-h019",
+  "q": "How should I configure the previs renderer for a Short film in the Anamorphic widescreen cinema style?",
+  "lang": "en",
+  "kind": "setup",
+  "op": "previs.render"
+ },
+ {
+  "id": "tq-h020",
+  "q": "How do I set up crowd simulation for a Scene with people in the Isometric and miniature style?",
+  "lang": "en",
+  "kind": "setup",
+  "op": "crowd.run"
+ },
+ {
+  "id": "tq-h021",
+  "q": "Why does loudness measurement go wrong on a clip with long silence?",
+  "lang": "en",
+  "kind": "fails",
+  "op": "audio.loudness"
+ },
+ {
+  "id": "tq-h022",
+  "q": "Why does background removal leave rough edges on a photo with fine hair?",
+  "lang": "en",
+  "kind": "fails",
+  "op": "image.remove_background"
+ },
+ {
+  "id": "tq-h023",
+  "q": "Why does music.beats miss the beat on a track with a slow ambient intro?",
+  "lang": "en",
+  "kind": "fails",
+  "op": "music.beats"
+ },
+ {
+  "id": "tq-h024",
+  "q": "audio.transcribe 在带背景音乐的多人对话录音上为什么经常出错?",
+  "lang": "zh",
+  "kind": "fails",
+  "op": "audio.transcribe"
+ },
+ {
+  "id": "tq-h025",
+  "q": "为什么相机反求(camera solve)在几乎没有纹理的白墙镜头上会失败?",
+  "lang": "zh",
+  "kind": "fails",
+  "op": "video.camera_solve"
+ },
+ {
+  "id": "tq-h026",
+  "q": "Pourquoi le clonage de voix donne-t-il un résultat étrange quand l'échantillon de départ est très court ?",
+  "lang": "other",
+  "kind": "fails",
+  "op": "audio.voice_clone"
+ },
+ {
+  "id": "tq-h027",
+  "q": "Why does video.point_track lose the point when it passes behind another object?",
+  "lang": "en",
+  "kind": "fails",
+  "op": "video.point_track"
+ },
+ {
+  "id": "tq-h028",
+  "q": "Why does cut detection report false cuts on a clip with strobing lights?",
+  "lang": "en",
+  "kind": "fails",
+  "op": "measure.cuts"
+ },
+ {
+  "id": "tq-h029",
+  "q": "Why does web.capture return a blank page for a site that loads content slowly?",
+  "lang": "en",
+  "kind": "fails",
+  "op": "web.capture"
+ },
+ {
+  "id": "tq-h030",
+  "q": "Why does the liquid surface tool go wrong with a very thin splash?",
+  "lang": "en",
+  "kind": "fails",
+  "op": "liquid.surface"
+ }
+]

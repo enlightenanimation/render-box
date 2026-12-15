@@ -5,6 +5,7 @@ Method · `method:loop-a-telephoto-flat-to-3d-dolly-zoom-with-hidden-depth-swaps
 Render a line-art 3D scene through a very long lens so it reads as a flat drawing, then dolly-zoom it open into deep perspective and swing to corner views, moving objects in depth only while the view is flat so the reveal surprises, and loop seamlessly.
 
 - Source: https://github.com/vibe-motion/skills/blob/f558ec411484b7b20893dff0a1d4408dd386044c/perspective-illusion/SKILL.md
+- First published 2026-03-17 (day; repository created on GitHub) · [source](https://api.github.com/repos/vibe-motion/skills)
 - Also called: dolly zoom loop, flat to 3d, perspective illusion, telephoto illusion, three.js line art
 
 ## When to use

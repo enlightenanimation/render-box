@@ -7,6 +7,7 @@ Nanite-style virtualized geometry in WebGPU: streams only the triangle clusters 
 - Source: https://github.com/ericflo/webgpu-virtual-mesh
 - Pinned at: 563e2b04bdfeeb52ebbcc7da6d061f2a433a4167
 - Licence: Apache-2.0
+- First published 2026-12-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/ericflo/webgpu-virtual-mesh)
 - Also called: cluster LOD streaming, nanite webgpu, virtual geometry
 
 ## Links

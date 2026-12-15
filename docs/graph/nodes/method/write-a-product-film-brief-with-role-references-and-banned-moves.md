@@ -5,6 +5,7 @@ Method · `method:write-a-product-film-brief-with-role-references-and-banned-mov
 Long-form brief that casts the model as a senior motion designer, names reference quality, states what the film is not, and lists banned clichés before any scene.
 
 - Source: https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/prompts/daniel-haida-636937.md
+- First published 2026-09-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/yihui-dev/awesome-opus5-5-videos)
 - Also called: anti-goal prompt, role prompt motion design, this is not a generic explainer
 
 ## When to use

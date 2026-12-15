@@ -5,6 +5,7 @@ Method · `method:dark-blue-contrasting-clean`
 Design-system preset: dark-blue base, strong contrast, cobalt gradient feature blocks, crisp framed structure, restrained premium glow
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/dark-blue-contrasting-clean/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: dark blue ui
 
 ## When to use

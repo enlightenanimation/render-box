@@ -5,6 +5,7 @@ Method · `method:decide-whether-work-goes-to-a-subagent-by-context-need`
 Default to one main loop; split only for measured context degradation, parallel disposable work, or tool and instruction conflict, and only for steps whose raw intermediate output will not be needed again.
 
 - Source: https://github.com/minimax-ai/mcode-stack/blob/0db1b4fb3b6270e173080d87b72c28516b299ddd/stacks/ronny/skills/subagent-split-check/SKILL.md
+- First published 2026-10-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/MiniMax-AI/mcode-stack)
 - Also called: multi-agent architecture, subagent split, when to use subagents
 
 ## When to use

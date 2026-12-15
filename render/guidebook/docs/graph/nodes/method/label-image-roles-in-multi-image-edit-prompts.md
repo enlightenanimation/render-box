@@ -5,6 +5,7 @@ Method · `method:label-image-roles-in-multi-image-edit-prompts`
 When an edit uses several images, name each one's role (edit target and sole authority for geometry, palette or lighting reference only, style reference only) and list what to preserve and what not to copy.
 
 - Source: https://github.com/julian-adv/openmmo/blob/c3ef8b4c163437315e144c67138a77e9f07f42b8/doc/assets/linnea-portrait-prompt.txt
+- First published 2025-08-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/Julian-adv/OpenMMO)
 - Also called: edit target vs style reference, image roles, time-of-day edit
 
 ## When to use

@@ -73,7 +73,7 @@ script_spec.json: {"script": "script/script.fountain", "sidecar": "script/script
 ```
 
 `call_wait`, then read `out/report.json`: `verdict`, `blockers_failed`, each check's `value` and `where` (times, beat
-id). Standard-library Python 3.11; it parses this A/V layout and this Fountain subset only (no full parser installed).
+id). Standard-library Python 3.11; it parses this A/V layout and this Fountain subset only (no full parser installed). Hosted: [frontier first](../render-box-generators/SKILL.md#hosted-frontier-first): on the hosted service, where a step's maker decision is generator first or mixed, one-shot it on a frontier model chosen live with `gen_models`, judge it by the checks above, then edit it, then replace it with the route above. Data that must be true stays code first. **Ask when unsure.** Unsure of a creative choice, a setting or a tool, or you do not remember? Ask the index in plain words before you guess: the answer's `facts` hold the fact, its source and its page. Ready: `docs_list {q: "what is audio.speak good for and not for"}`; `docs_list {q: "limits of audio.speak"}`.
 
 ## Checks (`script_check.py`)
 
@@ -141,7 +141,6 @@ planned; lock passed 3/3. Had the script needed more words, the fix note would g
 `spoken_words_planned`, never past it. (A paper run of the checker rules, not a rendered film.)
 
 ## Do not
-
 - Do not write `SUPER:`, `CAPTION:`, `TITLE:`, lower thirds or "text appears" anywhere; put the fact in an object,
   a performance or a sound.
 - Do not let a character say what she feels, or the narrator say what the picture shows.

@@ -5,6 +5,7 @@ Method · `method:fill-undefined-game-interactions-with-validated-llm-patches`
 Keep game state and rules as code; when play reaches an undefined interaction the engine raises a typed request, a model modder proposes a patch, and only patches that pass the engine validator, a harm auditor and an economy check enter the world and a shared library of learned rules.
 
 - Source: https://github.com/SihanXU/openworld/blob/0863ec8c3a718ab29ded4096a391c555f3d38a88/packages/ai/docs/AGENTS.md
+- First published 2026-09-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/SihanXU/openworld)
 - Also called: llm game modder, patch validation, runtime rule synthesis, symbolic world
 
 ## When to use

@@ -5,6 +5,7 @@ Method · `method:write-an-i2v-prompt-as-frozen-start-ordered-actions-and-end-st
 Describe a shot as the frozen opening state, then the actions in causal order with contacts and landing points, then the observable end pose, with camera motion and sound described separately.
 
 - Source: https://github.com/forget-c/jellyfish/blob/f85abf5bae79ab5bc17f2a2ea0d13b5e647e51ff/backend/app/assistant_skills/video-generation/SKILL.md
+- First published 2026-03-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/Forget-C/Jellyfish)
 - Also called: action order prompt, i2v prompt, seedance prompt, start end frame prompt, video prompt structure
 - 'seedance prompt' also names, in rank order: `method:assemble-seedance-episode-prompts-with-aligned-reference-numbers-and-grid-cells`, `method:compose-a-video-prompt-from-character-images-and-a-scene-archetype-profile`
 

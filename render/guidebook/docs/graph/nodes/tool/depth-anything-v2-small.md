@@ -8,6 +8,7 @@ Small Depth Anything V2 model that estimates relative depth from a single image.
 - Pinned at: 5426e4f0f36572d16453bbda7a8389317b1bef99
 - Licence: Apache-2.0
 - Status: in the open image
+- First published 2024-06-18 (day; first commit of the model repository) · [source](https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf/commits/main)
 
 ## Links
 

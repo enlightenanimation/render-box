@@ -7,6 +7,7 @@ Google 2D graphics library (paths, text, images) behind Chrome; usable headless 
 - Source: https://github.com/google/skia
 - Pinned at: 9cefb8422eaf8a457dcf6a3214b0bf1ce2d84bbb
 - Licence: BSD-3-Clause
+- First published 2014-01-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/google/skia)
 - Also called: skia-python
 - 'skia' also names, in rank order: `tool:skia`
 

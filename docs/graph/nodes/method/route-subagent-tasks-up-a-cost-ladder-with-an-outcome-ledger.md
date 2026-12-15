@@ -5,6 +5,7 @@ Method · `method:route-subagent-tasks-up-a-cost-ladder-with-an-outcome-ledger`
 Split big work into subagent tasks, send each to the cheapest configured model route that reliably passes it, escalate only when the model was the cause, and record outcomes in a local ledger that informs later route choices.
 
 - Source: https://github.com/nousresearch/hermes-official-plugins/blob/006253fa6fd766b05461b44b28aa613111be701b/advanced-delegation/skills/model-routing/SKILL.md
+- First published 2026-10-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/NousResearch/hermes-official-plugins)
 - Also called: cheapest model that passes, model routing, subagent delegation ladder
 
 ## When to use

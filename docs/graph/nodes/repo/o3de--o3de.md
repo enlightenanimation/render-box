@@ -7,6 +7,7 @@ Open 3D Engine for games and high-fidelity simulation with no fees.
 - Source: https://github.com/o3de/o3de
 - Pinned at: 0e3bc3e558723d652ec73122524f46dacac3f739
 - Licence: Apache-2.0
+- First published 2021-04-05 (day; repository created on GitHub) · [source](https://api.github.com/repos/o3de/o3de)
 - Also called: o3de
 
 ## Links

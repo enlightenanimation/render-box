@@ -5,6 +5,7 @@ Method · `method:clone-a-shared-box-gradient-when-baking-one-svg-mirror`
 Baking one reflection into editable shape coordinates can turn the paint direction into a separate decision. Other shapes can still refer to the same definition.
 
 - Source: docs/methods-typography-layout.md#clone-a-shared-box-gradient-when-baking-one-svg-mirror
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-typography-layout.md#clone-a-shared-box-gradient-when-baking-one-svg-mirror)
 
 ## Decide
 

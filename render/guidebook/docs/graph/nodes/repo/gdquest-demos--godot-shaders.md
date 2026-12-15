@@ -7,6 +7,7 @@ GDQuest library of 2D, 3D and screen shaders with demo scenes: dissolve, outline
 - Source: https://github.com/gdquest-demos/godot-shaders
 - Pinned at: 158a4905165afc27cd8f91e4b296aa7ba41c1df0
 - Licence: unknown
+- First published 2020-05-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/gdquest-demos/godot-shaders)
 - Also called: godot shader examples
 
 ## Links

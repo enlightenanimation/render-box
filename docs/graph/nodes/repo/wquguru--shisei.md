@@ -7,6 +7,7 @@ Source repository · `repo:wquguru/shisei`
 - Source: https://github.com/wquguru/shisei
 - Pinned at: 6e22358bab73c51eeae0615030635ace199169f8
 - Licence: CC0-1.0
+- First published 2026-10-29 (day; repository created on GitHub) · [source](https://api.github.com/repos/wquguru/shisei)
 - Also called: controlnet maps, pose references
 - 'pose references' also names, in rank order: `repo:atuizz/posewear`
 

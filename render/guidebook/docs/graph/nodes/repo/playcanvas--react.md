@@ -7,6 +7,7 @@ React library wrapping the PlayCanvas engine with a scene API, Suspense asset lo
 - Source: https://github.com/playcanvas/react
 - Pinned at: 994d0b2f273c3ab814cc0df4604e7c734ed3d73b
 - Licence: MIT
+- First published 2024-10-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/playcanvas/react)
 - Also called: playcanvas react
 
 ## Links

@@ -7,6 +7,7 @@ Claude Code workflow assembling pixel sprites in code from reference images, the
 - Source: https://github.com/mankidev/codixel
 - Pinned at: 604a9dcbcc4e386bc48188b5f7f49099f5d04db7
 - Licence: MIT
+- First published 2026-10-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/mankidev/codixel)
 - Also called: code pixel sprites
 - 'codixel' also names, in rank order: `method:pixelate-a-reference-then-rig-and-animate-with-a-check-per-step`
 

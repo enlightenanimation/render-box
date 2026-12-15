@@ -5,6 +5,7 @@ Method · `method:patch-files-with-hash-anchored-line-edits`
 Have an agent edit files through a compact op language keyed to a short content hash from its latest read and original line numbers, so stale or ambiguous edits are refused instead of silently misapplied.
 
 - Source: https://github.com/can1357/oh-my-pi/blob/28d999a1b096beb5f5790340038ef2549b40b13c/crates/edit/prompts/hashline.md
+- First published 2025-12-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/can1357/oh-my-pi)
 - Also called: edit tool, hashline, patch format
 
 ## When to use

@@ -1,0 +1,22 @@
+{
+ "lines": [
+  {
+   "text": "Most plants die from too much water, not too little.",
+   "direction": "warm, a little surprised",
+   "voice": "serena",
+   "seed": 7
+  },
+  {
+   "text": "Push a finger into the soil before you pour.",
+   "direction": "practical, slower",
+   "voice": "serena",
+   "seed": 7
+  },
+  {
+   "text": "Dry to the second knuckle means it is time.",
+   "direction": "confident, smiling",
+   "voice": "serena",
+   "seed": 7
+  }
+ ]
+}

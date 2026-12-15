@@ -8,6 +8,7 @@ torchvision's ImageNet-trained AlexNet weights, the feature network behind measu
 - Pinned at: owt-7be5be79
 - Licence: BSD-3-Clause
 - Status: in the open image
+- First published 2026-01-19 (day; the pinned file's Last-Modified at its host (an earlier copy may exist)) · [source](https://download.pytorch.org/models/alexnet-owt-7be5be79.pth)
 
 ## Links
 

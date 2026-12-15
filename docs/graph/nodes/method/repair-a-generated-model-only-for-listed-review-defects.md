@@ -5,6 +5,7 @@ Method · `method:repair-a-generated-model-only-for-listed-review-defects`
 After independent review lists defects in a generated build, a local repair turn fixes each with the smallest edits and preserves unmentioned parts; truncated builds continue by re-probing current state, not memory.
 
 - Source: https://github.com/physicalvision/artisan/blob/92b00324a8e1362d09d0ffeb90be26ea30479696/pipeline/agents/prompts/coding/repair.user.md
+- First published 2026-10-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/physicalvision/artisan)
 - Also called: continuation prompt, design coding review agents, local repair, review issues
 
 ## When to use

@@ -5,6 +5,7 @@ Method · `method:dogfood-an-editor-by-finishing-a-real-video-each-loop`
 Improve a video tool by continuing one real editing project through its UI, capturing a reproduction and baseline for each problem before fixing and re-verifying in the UI.
 
 - Source: https://github.com/remotion-dev/remotion/blob/890e728285d75657a411bc45994958a0026c0dd4/.agents/skills/studio-loop/SKILL.md
+- First published 2020-06-23 (day; repository created on GitHub) · [source](https://api.github.com/repos/remotion-dev/remotion)
 - Also called: dogfooding loop, editor QA, studio loop
 
 ## When to use

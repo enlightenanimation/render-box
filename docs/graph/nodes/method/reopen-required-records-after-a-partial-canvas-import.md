@@ -5,6 +5,7 @@ Method · `method:reopen-required-records-after-a-partial-canvas-import`
 A canvas can reopen its healthy layers while an annotation no longer has its parent image or binding.
 
 - Source: docs/methods-pipeline-packaging.md#reopen-required-records-after-a-partial-canvas-import
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-pipeline-packaging.md#reopen-required-records-after-a-partial-canvas-import)
 
 ## Decide
 

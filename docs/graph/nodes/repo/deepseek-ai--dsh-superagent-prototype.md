@@ -7,6 +7,7 @@ Prototype coding agent that takes approved GitHub tasks, edits code and returns 
 - Source: https://github.com/deepseek-ai/dsh-superagent-prototype
 - Pinned at: 8c32a9dc5d72c033816c6a8110b37f40cf94fba4
 - Licence: MIT
+- First published 2026-10-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/deepseek-ai/dsh-superagent-prototype)
 - Also called: superagent
 
 ## Links

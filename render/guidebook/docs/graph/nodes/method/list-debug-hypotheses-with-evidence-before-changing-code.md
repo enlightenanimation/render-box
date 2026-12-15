@@ -6,6 +6,7 @@ Make the agent write every hypothesis and the evidence for and against it into a
 
 - Source: https://github.com/forget-c/jellyfish/blob/f85abf5bae79ab5bc17f2a2ea0d13b5e647e51ff/.agents/skills/diagnosing-bugs/SKILL.md
 - Status: proposed
+- First published 2026-03-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/Forget-C/Jellyfish)
 - Also called: DEBUG.md, debug hypothesis, root cause
 - 'root cause' also names, in rank order: `method:expand-a-bug-into-its-violated-principle-and-every-violation`, `method:trace-a-defects-chain-of-cause-before-patching`, `method:debug-by-ranked-hypotheses-with-a-discriminating-check`, `method:diagnose-agent-readiness-as-a-vitals-dependency-graph`, `method:fix-the-first-wrong-decision-not-the-symptom`
 

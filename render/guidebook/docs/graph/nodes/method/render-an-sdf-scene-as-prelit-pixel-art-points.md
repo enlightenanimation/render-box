@@ -6,6 +6,7 @@ Describe every shape as a signed distance function and bake light into surface p
 
 - Source: no primary locator meeting the rule for this node type has been verified
 - Status: proposed
+- First published: unknown (no locator is recorded for it)
 - Also called: render an sdf scene as prelit pixel-art points
 
 ## When to use

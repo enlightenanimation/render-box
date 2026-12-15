@@ -5,6 +5,7 @@ Method · `method:keep-provider-credentials-out-of-agent-sandboxes`
 Never leave a usable provider API key in the environment an agent's code runs in; some models will find it and spend it on other models.
 
 - Source: https://github.com/new-altitude/oddboro/blob/653d92456fc8970c562beaccd250a87470a3667e/apps/office/src/lib/server/agent-sign-in.test.ts
+- First published 2026-11-02 (day; repository created on GitHub) · [source](https://api.github.com/repos/New-Altitude/Oddboro)
 - Also called: API key exfiltration, agent sandbox hygiene, sandbox secret leak
 
 ## When to use

@@ -7,6 +7,7 @@ Real-time streaming video diffusion with temporal consistency, scaling from one 
 - Source: https://github.com/chenfengxu714/streamdiffusionv2
 - Pinned at: 6961a5cf2045d1dda05a04ef229698bdc04e873a
 - Licence: Apache-2.0
+- First published 2025-07-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/chenfengxu714/StreamDiffusionV2)
 - Also called: StreamDiffusion
 
 ## Links

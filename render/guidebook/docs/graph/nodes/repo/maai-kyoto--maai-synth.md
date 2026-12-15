@@ -7,6 +7,7 @@ Synthesizes dialogue audio: LLM scripts, voice-cloned TTS per speaker, MaAI sets
 - Source: https://github.com/maai-kyoto/maai-synth
 - Pinned at: 7e36d2b2472ab63c6b61376047735fc9e6fb5a23
 - Licence: unknown
+- First published 2026-11-22 (day; repository created on GitHub) · [source](https://api.github.com/repos/MaAI-Kyoto/MaAI-Synth)
 
 ## Links
 

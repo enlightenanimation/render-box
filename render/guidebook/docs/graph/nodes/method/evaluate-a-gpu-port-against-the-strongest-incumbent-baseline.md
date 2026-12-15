@@ -5,6 +5,7 @@ Method · `method:evaluate-a-gpu-port-against-the-strongest-incumbent-baseline`
 Before recommending a GPU kernel rewrite, pass explicit gates (portability, host boundary, incumbent maturity, runtime obligations), get authorization, then measure the best existing in-project path, a prototype and an end-to-end benchmark; report evidence, not a verdict.
 
 - Source: https://github.com/NVIDIA/skills/blob/27b6f9cdf524edaaabdd6a35a7eba42aecd76421/skills/warp-eval/SKILL.md
+- First published 2026-02-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/NVIDIA/skills)
 - Also called: GPU port benchmark, Warp evaluation, neutral adoption report
 - 'warp evaluation' also names, in rank order: `method:evaluate-a-hot-path-for-a-gpu-rewrite-with-exact-gates`
 

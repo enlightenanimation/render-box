@@ -6,6 +6,7 @@ ByteDance video generation model, exposed to agents through the Jimeng CLI.
 
 - Source: https://seed.bytedance.com/en/blog/seedance-2-0-official-launch
 - Licence: proprietary
+- First published 2026-02-12 (day; page byline: the date the page itself shows as published) · [source](https://seed.bytedance.com/en/blog/seedance-2-0-official-launch)
 - 'seedance 2 0' also names, in rank order: `model:seedance`
 
 ## Links

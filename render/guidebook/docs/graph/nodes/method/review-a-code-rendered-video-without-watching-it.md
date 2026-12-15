@@ -5,6 +5,7 @@ Method · `method:review-a-code-rendered-video-without-watching-it`
 Check a programmatic video through files an agent can read: scene and audio timeline, a frame sweep for errors, labelled contact strips, full-size key frames and loudness numbers, then a live preview at the changed second for the person.
 
 - Source: https://github.com/dmtrkovalenko/fframes/blob/7be934292534c0e4c0e9deb44a2467dc935643d2/skills/fframes-video/SKILL.md
+- First published 2021-11-22 (day; repository created on GitHub) · [source](https://api.github.com/repos/dmtrKovalenko/fframes)
 - Also called: contact strip, fframes, frame inspection, video QA loop
 - 'contact strip' also names, in rank order: `method:game-dev-combat-skill-polish`
 - 'fframes' also names, in rank order: `repo:dmtrkovalenko/fframes`

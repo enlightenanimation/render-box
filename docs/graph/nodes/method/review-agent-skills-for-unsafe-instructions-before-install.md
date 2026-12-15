@@ -5,6 +5,7 @@ Method · `method:review-agent-skills-for-unsafe-instructions-before-install`
 Read-only pre-install review of a skill file or bundle for remote instructions it would follow, pipe-to-shell installs, excessive permissions, hidden scripts and external dependencies.
 
 - Source: https://github.com/openai/codex-security/blob/7030cf5dd65294c03cc1d7c91dba1e5d52101205/plugins/codex-security/skills/check-skills/SKILL.md
+- First published 2026-07-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/openai/codex-security)
 - Also called: prompt injection in skills, skill security review
 
 ## When to use

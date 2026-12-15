@@ -5,6 +5,7 @@ Method · `method:direct-a-ten-second-code-motion-film-from-a-style-signature-pr
 Give an agent one prompt that fixes the output spec (size, fps, exact length, loudness), suggests a code route, gives a creative seed with timed beats, and lists the style's signature features it will be judged on; then review with an independent rubric and revise.
 
 - Source: https://github.com/vincentwei1021/mg-styles-15/blob/3d7fcf76ecfb6aabd5f7f8d07f7a6f9324278f1e/README.md
+- First published 2026-10-02 (day; repository created on GitHub) · [source](https://api.github.com/repos/Vincentwei1021/mg-styles-15)
 - Also called: code video, html motion film, mg style, motion graphics prompt, style pack
 - 'code video' also names, in rank order: `method:narrate-a-code-change-as-a-slide-video-with-timed-subtitles`
 

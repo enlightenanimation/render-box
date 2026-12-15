@@ -5,6 +5,7 @@ Method · `method:accelerate-raycasts-and-shapecasts-with-a-mesh-bvh`
 Build a bounding volume hierarchy over a mesh's triangles so raycasts, closest-point, intersection and selection queries run in logarithmic time, optionally in a worker and serialised for reuse.
 
 - Source: https://github.com/gkjohnson/three-mesh-bvh/blob/9b59a78a68eddf8b5d20bc7ff2597a6aa2dc924a/API.md
+- First published 2018-01-19 (day; repository created on GitHub) · [source](https://api.github.com/repos/gkjohnson/three-mesh-bvh)
 - Also called: raycast acceleration, shapecast, three-mesh-bvh
 - 'three mesh bvh' also names, in rank order: `tool:three-mesh-bvh`
 

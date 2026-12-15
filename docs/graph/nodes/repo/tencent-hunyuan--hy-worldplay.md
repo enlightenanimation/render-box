@@ -7,6 +7,7 @@ Interactive world video model repo; carries the HunyuanVideo 1.5 prompt-rewriter
 - Source: https://github.com/tencent-hunyuan/hy-worldplay
 - Pinned at: 033ec318b275c5db8130459a964a1d6206f0bcab
 - Licence: unknown
+- First published 2025-12-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/Tencent-Hunyuan/HY-WorldPlay)
 - Also called: HY World 1.5, WorldPlay, hunyuan world play, hunyuanvideo rewriter
 
 ## Links

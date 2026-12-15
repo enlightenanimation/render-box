@@ -5,6 +5,7 @@ Method · `method:place-b-roll-on-the-words-it-illustrates`
 Lay cutaways over talking footage starting on or just before the word they illustrate, hold 2-5 s, change shot on phrases, and keep key lines, punchlines and the opening and closing on the speaker.
 
 - Source: https://github.com/iterative-computer/powermove/blob/4c7377b659cadc9714f53b977c3a0462cb612615/apps/native/crates/agents/skills/b-roll/SKILL.md
+- First published 2026-08-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/iterative-computer/powermove)
 - Also called: b roll placement, cutaways, insert shots
 
 ## When to use

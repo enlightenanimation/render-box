@@ -5,6 +5,7 @@ Method · `method:build-a-design-system-page-with-pinned-states-and-role-paired-
 Document a component library as foundations, then components, then compositions; show colours as surface and foreground pairs with measured contrast; render hover, focus and pressed side by side; and check every installed component appears.
 
 - Source: https://github.com/leduardo99/diorama/blob/37324f92d0916ef6d5cf9ad272a89182a7b8a3f1/.claude/skills/shadcn/design-system-page.md
+- First published 2026-10-22 (day; repository created on GitHub) · [source](https://api.github.com/repos/leduardo99/diorama)
 - Also called: component showcase, design system page, shadcn showcase, state matrix
 - 'state matrix' also names, in rank order: `method:render-a-component-in-every-reachable-state-on-a-scratch-page`
 

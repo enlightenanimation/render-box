@@ -5,6 +5,7 @@ Method · `method:3d-paper-material`
 Make paper from a baked fibre height and formation field cut by a torn alpha outline with pulled fibres, offset layers for thickness, rolled corner and crease, wicking ink, aged edges and back-light by local formation thinness.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/3d/3d-paper-material/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: deckle edge, paper material, paper shader, washi
 
 ## When to use

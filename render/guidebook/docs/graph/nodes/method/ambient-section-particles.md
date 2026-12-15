@@ -5,6 +5,7 @@ Method · `method:ambient-section-particles`
 Build petals, snow, sparks or dots as a section-bounded layer with configurable physics, pointer disturbance by one distance force, visibility pausing, responsive limits and reduced-motion fallback.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/ambient-section-particles/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: ambient particles, section particles
 
 ## When to use

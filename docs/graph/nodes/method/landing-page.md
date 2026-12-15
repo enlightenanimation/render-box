@@ -5,6 +5,7 @@ Method · `method:landing-page`
 Build a single-offer page: one offer, one audience, one primary action, with a required above-the-fold set (headline, sub, CTA, one proof signal), proven section patterns, copy and SEO/AEO guidance and pitfalls.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/landing-page/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: conversion page, landing page structure
 
 ## When to use

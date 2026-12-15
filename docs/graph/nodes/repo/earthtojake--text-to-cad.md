@@ -7,12 +7,15 @@ Agent plugin: write a Python CAD script, run it, view the part, export STEP/STL/
 - Source: https://github.com/earthtojake/text-to-cad
 - Pinned at: f288a308c42cac6fcc26f9a41a4338e6e85a653b
 - Licence: MIT
+- First published 2026-04-22 (day; repository created on GitHub) · [source](https://api.github.com/repos/earthtojake/text-to-cad)
 - Also called: text to cad
 
 ## Links
 
 - alternative to [cad.build](../op/cad.build.md) (`op:cad.build`): adds a viewer loop and machining-rule checks
 - requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- serves [render-box-product-ad](../skill/render-box-product-ad.md) (`skill:render-box-product-ad`): docs/index/grid-toolkits.jsonl:65
+- serves [Photoreal 3D](../style/photoreal-3d.md) (`style:photoreal-3d`): docs/index/grid-toolkits.jsonl:65
 
 ## Linked from
 

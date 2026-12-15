@@ -5,7 +5,9 @@ Method · `method:code-drawn-music-video-timed-to-lyrics-and-beats`
 One web page draws every frame from t, staged on lyric timings and beats, with one canvas per shot, seeded randomness, user stops at lyrics, style, character sheet, storyboard and sketch, then headless frame capture and the original song.
 
 - Source: https://github.com/win-hao/music-mv/blob/cb36ccb0b01bd2382f74c4fe08df06634f1c7ba3/music-mv/SKILL.md
+- First published 2026-10-20 (day; repository created on GitHub) · [source](https://api.github.com/repos/wish-motion/skills)
 - Also called: animated music video, code drawn mv, lyric video in code
+- 'animated music video' also names, in rank order: `skill:render-box-music-video`, `pipeline:music-video`
 
 ## When to use
 

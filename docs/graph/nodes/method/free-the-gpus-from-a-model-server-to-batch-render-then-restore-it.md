@@ -5,6 +5,7 @@ Method · `method:free-the-gpus-from-a-model-server-to-batch-render-then-restore
 When a local model server holds the GPUs, queue render jobs as JSON, stop the server, wait for memory to drop, split frame ranges across cards, render, then bring the server back.
 
 - Source: https://github.com/boxwrench/qwen4-35b-a3b-wrench/blob/62dcedf0194cb81279831c5d74bb7e1b974c61f4/ember/prompt-render-queue.md
+- First published 2026-12-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/boxwrench/qwen4-35b-a3b-wrench)
 - Also called: deferred final render, gpu sharing llm and renderer, render queue
 - 'render queue' also names, in rank order: `method:drive-a-live-blender-over-a-local-bridge-and-render-headless`
 

@@ -5,6 +5,7 @@ Method · `method:weekly-project-roundup`
 Reuse each project's original launch recording, pick one early-action 11-second stretch per tile, build a 4K60 2x2 grid with a script that checks source rates and decoded frame counts, and write a URL-first post.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/video-editing/weekly-project-roundup/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: video grid, weekly roundup
 
 ## When to use

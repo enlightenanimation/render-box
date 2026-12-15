@@ -6,6 +6,7 @@ ByteDance closed video model taking 1 to 4 reference images for multi-subject co
 
 - Source: no primary locator meeting the rule for this node type has been verified
 - Licence: proprietary
+- First published: unknown (no source dates the Lite variant on its own; the 1.0 paper (2025-06-10) does not name its release)
 - Also called: Seedance, reference to video
 
 ## Links

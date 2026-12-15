@@ -8,6 +8,7 @@ MakeHuman base assets such as meshes, targets and clothing that MPFB needs to bu
 - Pinned at: cc0
 - Licence: CC0-1.0
 - Status: in the open image
+- First published 2024-04-14 (day; the pinned file's Last-Modified at its host (an earlier copy may exist)) · [source](https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip)
 
 ## Links
 

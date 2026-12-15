@@ -6,6 +6,7 @@ Write the JSON specification that produced an image into the PNG's own text chun
 
 - Source: https://github.com/Tolgrim-arch/PixelAI-Tools/blob/a7d04dde88a670976a82caa29f38b5df34bcbe4d/README.md
 - Status: proposed
+- First published 2026-11-14 (day; repository created on GitHub) · [source](https://api.github.com/repos/Tolgrim-arch/PixelAI-Tools)
 - Also called: png metadata provenance, self-describing image, spec in png
 
 ## When to use

@@ -32,7 +32,11 @@ CONTAINER_TOKENS = {
 }
 
 #: The ffprobe ``codec_name`` each promised video codec means.
-VIDEO_CODECS = {"h264": ("h264",), "hevc": ("hevc",), "vp9": ("vp9",), "av1": ("av1", "libaom-av1", "libsvtav1")}
+VIDEO_CODECS = {"h264": ("h264",), "hevc": ("hevc",), "vp9": ("vp9",), "av1": ("av1", "libaom-av1", "libsvtav1"),
+                "hap": ("hap",), "dxv": ("dxv",)}
+
+#: The VJ texture codecs, whose ffprobe tag names the variant.
+TEXTURE_CODECS = ("hap", "dxv")
 
 AUDIO_CHOICES = ("required", "optional", "silent")
 
@@ -93,6 +97,9 @@ def summarize(probe: Mapping[str, Any]) -> dict[str, Any]:
             "fps": rate(video.get("avg_frame_rate")) or rate(video.get("r_frame_rate")),
             "pix_fmt": str(video.get("pix_fmt") or "") or None,
             "frames": int(_number(video.get("nb_frames")) or 0) or None,
+            # A texture codec's tag says which of its kinds the file holds (HAP's Hap1, Hap5, HapY).
+            **({"tag": str(video["codec_tag_string"])} if video.get("codec_name") in TEXTURE_CODECS
+               and video.get("codec_tag_string") else {}),
         } if video else None,
         "audio": {
             "codec": str(audio.get("codec_name") or "") or None,

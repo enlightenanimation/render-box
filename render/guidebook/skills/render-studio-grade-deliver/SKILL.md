@@ -5,16 +5,11 @@ description: Give a finished cut one display-space grade across every route (in-
 
 # Grade and deliver (stage 19)
 
-**Stage 19, id `grade-deliver`.** From `render-studio-mix` (the locked master); hands to `render-studio` (the film
-is delivered; the owner approves it).
+**Stage 19, id `grade-deliver`.** From `render-studio-mix` (the locked master); hands to `render-studio` (the film is delivered; the owner approves it).
 
-Read `render-box` first for the call flow and formats. This stage matches every shot to one look, conforms the
-locked cut at full size with `master.wav`, encodes the file people will watch, and proves that file, not an earlier
-render, passes every check. A check that passed upstream is run again on the delivered bytes.
+Read `render-box` first for the call flow and formats. This stage matches every shot to one look, conforms the locked cut at full size with `master.wav`, encodes the file people will watch, and proves that file, not an earlier render, passes every check. A check that passed upstream is run again on the delivered bytes.
 
-**Frames are film, not slides.** The grade never adds cards, panels, bullet lists, captions-as-content, lower thirds or
-web-page chrome. No `drawtext`, `subtitles`, `ass` or `tile` on a frame except the one title card and one credit card
-(under 8 s together). Picture and sound carry the story; subtitles, if the brief asks, ship as a sidecar file.
+**Frames are film, not slides.** The grade never adds cards, panels, bullet lists, captions-as-content, lower thirds or web-page chrome. No `drawtext`, `subtitles`, `ass` or `tile` on a frame except the one title card and one credit card (under 8 s together). Picture and sound carry the story; subtitles, if the brief asks, ship as a sidecar file.
 
 ## Inputs
 
@@ -54,8 +49,9 @@ web-page chrome. No `drawtext`, `subtitles`, `ass` or `tile` on a frame except t
    saturation to mean chroma, then reports G01 to G05 before and after. Read `out/cdl.json` and `out/report.json`.
 4. **Bake:** `argv: ["cube", "cube_spec.json"]` with `{cdls: ["<group>_match.json", "look.json"]}` writes
    `out/grade.cube` (red changes fastest). Keep `look.json` small: one slope, offset, power and saturation for the film.
-5. **Apply and conform** in one `sandbox.run {runtime: bash}` entry (ffmpeg from PATH; `lut3d` is not on the
-   `ffmpeg.run` allowlist): the R3 graph from the edit stage at full size, with
+5. **Apply and conform** in one `sandbox.run {runtime: bash}` entry (ffmpeg from PATH, because the camera defects
+   below use filters `ffmpeg.run` does not offer; a graph of `trim`, `lut3d` and `concat` alone may run as
+   `ffmpeg.run` with each `.cube` staged as an input): the R3 graph from the edit stage at full size, with
    `lut3d=file=<scene>_<group>.cube:interp=tetrahedral` after each shot's `trim`, `master.wav` muxed, written as
    `-c:v ffv1 -c:a pcm_s24le grade/master.mkv`. Camera defects only when the brief asks: grain `noise=alls=6:allf=t:
    all_seed=7`, handheld drift from a `crop` whose x and y follow slow sines, exposure steps with `exposure`, each with
@@ -77,7 +73,15 @@ web-page chrome. No `drawtext`, `subtitles`, `ass` or `tile` on a frame except t
    against `grade/master.mkv`; `mix-gate` with `"delivery"` set; `not-slide` on the delivered frames; the edit stage's
    `detect_cuts.sh` and `edit_check.py` on the delivered file; `picture` (colour and `hue_follow`) and `grade.py check` again.
 9. **Contact sheets at three densities,** from frames of the delivered file, with `["sheets", "contact", ...]`:
-   16 tiles for the whole film, one tile a second (five sheets of 16 for 75 s), and a `cut-strip` for every cut.
+   16 tiles for the whole film, one tile a second (five sheets of 16 for 75 s), and a `cut-strip` for every cut. Hosted: [frontier first](../render-box-generators/SKILL.md#hosted-frontier-first): on the hosted service, where a step's maker decision is generator first or mixed, one-shot it on a frontier model chosen live with `gen_models`, judge it by the checks above, then edit it, then replace it with the route above. Data that must be true stays code first. **Ask when unsure.** Unsure of a creative choice, a setting or a tool, or you do not remember? Ask the index in plain words before you guess: the answer's `facts` hold the fact, its source and its page. Ready: `docs_list {q: "what is blender.render good for and not for"}`; `docs_list {q: "limits of blender.render"}`.
+
+## Apply a finished LUT in one call
+
+`ffmpeg.run` refuses `curves`, and takes `lut3d` only on a `.cube` the call stages as an input. To put a finished grade on a clip, stage the file as an input and call `video.grade {video, lut: "grade/<scene>_<group>.cube"}` (or `curve` with a Photoshop `.acv` file); `strength` below 1 mixes the grade over the original, and `interp: "nearest"` keeps a hard-step palette LUT hard. It writes `out/graded.mp4` with the sound kept. The LUT must match the clip's colour space; compare before and after with `measure.visual`. For a colour-managed conversion, bake it first: `color.ocio_lut {transform: ["<from>", "<to>"]}`
+writes `out/ocio.cube` from an OpenColorIO config (a staged `.ocio` file, or a built-in one) and lists the config's
+colour space names in `out/ocio.json`; then `video.grade` applies that cube.
+
+For a film-stock look without a LUT file, `image.film_look` computes one of eight looks as a .cube and applies it to a still, or with `video` to a whole clip in one call (each frame its own grain draw, sound kept), with grain and halation; `measure.grade` returns any frame's black and white points, clipping, saturation and balance with its scopes, and the change against a reference frame. For a poster or a print, `image.print_export` applies the grade's .cube in float and writes a 16-bit TIFF or PNG with its dpi, so a squeezed range does not band; its report counts the levels kept. To hand a press its colour, pass the printer's ICC profile as `output_profile` (RGB or CMYK; no profile is bundled): LittleCMS converts from `source_profile`, else the picture's embedded profile, else sRGB, with `intent` (perceptual by default, or relative, saturation, absolute) and `black_point` compensation, embeds that profile in the file, and reports `out_of_gamut_share`, the share of pixels the printer cannot reach. Not yet run on a hosted machine.
 
 ## Gate
 
@@ -120,7 +124,6 @@ files, 75.000 s. VMAF windows: worst mean 94.1 (the dark 40 to 50 s window), wor
 LUFS, true peak −1.3 dBTP after Opus, LRA 8.5. Votes 3 of 3; the owner approved the delivered file.
 
 ## Do not
-
 - Do not take a learned grade or invented pixels on trust (hosted Render Box only): keep a `video.grade_match` LUT only
   where `mean_lab` lies between the shot's and the reference's (the hosted image holds it to the `strength` asked; on
   an older image send 0.3, 0.5 and 1), and look at every frame
@@ -132,3 +135,16 @@ LUFS, true peak −1.3 dBTP after Opus, LRA 8.5. Votes 3 of 3; the owner approve
   FFmpeg has no libvmaf filter (use the `vmaf` tool); the open image has no HEVC encoder.
 
 Lessons from failed gates are in [lessons.md](lessons.md); sources and licences in [SOURCES.md](SOURCES.md).
+
+More in this folder: [`field-notes.md`](field-notes.md) (notes from published guides), [`lane-color-grading.md`](lane-color-grading.md) (color grading: today and not available yet).
+
+Procedure in the world tree: `procedure.md` beside this page.
+## A named film stock (color.film_lut, then video.grade)
+
+When the look names a stock (Vision3 250D printed on 2393, Portra 400, Eterna 500), bake it with `color.film_lut` color.film_lut runs spectral_film_lut 0.18.14 on numba, whose compiler is llvmlite, in its own venv.
+(`stocks`: [negative] or [negative, print]; `input`: the footage's encoding) and apply `out/film.cube` with
+`video.grade` (`lut`), instead of hand-tuning curves toward a memory of the stock. Grade exposure and white balance
+first, at the LUT's `exposure` and `kelvin`, not after it. Check: `out/film.json`'s `ramp_largest_fall` is 0 and its
+`mean_distance_from_identity` is the look's strength; compare two candidate stocks by that number and a still of each,
+then keep one. Pitfalls: a LUT built for ITU-R BT.709 on log footage crushes it (name the log encoding); a stock LUT
+adds no grain, halation or weave (add those after, with `image.film_look`).

@@ -1,0 +1,7 @@
+{
+ "episodes": 10,
+ "seeds": [
+  0
+ ],
+ "metric": "success_rate"
+}

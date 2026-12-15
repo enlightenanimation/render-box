@@ -7,8 +7,9 @@ Nine agent skills driving Blender by Python through modelling, rigging, characte
 - Source: https://github.com/remi-kailli/blender-procedural-animation-skill
 - Pinned at: 41e156bda910e2df775b0a6a00567a805cf04031
 - Licence: unknown
+- First published 2026-12-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/remi-kailli/blender-procedural-animation-skill)
 - Also called: Blender skills
-- 'blender skills' also names, in rank order: `repo:arjun988/blender-skills`, `repo:el4cteo/blender-skills`, `repo:mromidev/claude-blender-skills`, `repo:patch-gg/cloud-blender-skills`
+- 'blender skills' also names, in rank order: `repo:arjun988/blender-skills`, `repo:mromidev/claude-blender-skills`, `repo:el4cteo/blender-skills`, `repo:patch-gg/cloud-blender-skills`
 
 ## Links
 

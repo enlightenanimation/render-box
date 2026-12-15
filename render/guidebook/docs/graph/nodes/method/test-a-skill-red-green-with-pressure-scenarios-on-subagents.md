@@ -5,6 +5,7 @@ Method · `method:test-a-skill-red-green-with-pressure-scenarios-on-subagents`
 Write a skill like a test-first change: run a pressure scenario on a subagent without the skill and record how it fails and rationalises, write the smallest skill that answers those failures, re-run until it complies, then close new loopholes.
 
 - Source: https://github.com/zai-org/zcode/blob/82a618d43999f50b22115cfba5d602ec2c6b9e8b/apps/zcode-cli/packages/superpowers-plugin/skills/writing-skills/examples/CLAUDE_MD_TESTING.md
+- First published 2026-09-20 (day; repository created on GitHub) · [source](https://api.github.com/repos/zai-org/ZCode)
 - Also called: TDD for skills, baseline without skill, skill pressure test, writing skills
 
 ## When to use

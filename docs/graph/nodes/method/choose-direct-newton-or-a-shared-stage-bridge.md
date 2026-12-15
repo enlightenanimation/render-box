@@ -5,6 +5,7 @@ Method · `method:choose-direct-newton-or-a-shared-stage-bridge`
 Pick the physics integration from who owns the scene: a standalone URDF or USD loop uses Newton directly; only an existing shared USD stage that must receive motion back justifies the bridge.
 
 - Source: https://github.com/NVIDIA/skills/blob/27b6f9cdf524edaaabdd6a35a7eba42aecd76421/skills/physical-ai-physics-selection/evals/evals.json
+- First published 2026-02-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/NVIDIA/skills)
 - Also called: Newton physics, USD physics, ovnewton, physics engine selection
 - 'newton physics' also names, in rank order: `tool:newton-physics`
 - 'ovnewton' also names, in rank order: `tool:newton-physics`

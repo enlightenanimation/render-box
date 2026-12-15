@@ -7,6 +7,7 @@ Browser billiards/snooker game in TypeScript and three.js with a physics model o
 - Source: https://github.com/tailuge/billiards
 - Pinned at: cd1a9ce98bef06f94bd6921e5aae059e50724ba3
 - Licence: GPL-3.0-only
+- First published 2015-01-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/tailuge/billiards)
 - Also called: billiards physics, snooker three.js
 
 ## Links

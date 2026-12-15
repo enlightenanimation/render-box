@@ -5,6 +5,7 @@ Method · `method:author-an-engine-patch-headless-describe-write-validate-render
 For a node-graph audiovisual engine with a text patch format, ask the binary for each node schema, write the smallest patch, auto-lay it out, validate strictly, explain against intent, then render and read results as JSON.
 
 - Source: https://github.com/n1m21n/infinite/blob/39ec718d970ba72913176c8c6ee0b07e9a7e9381/.claude/skills/infinite-patch-authoring/SKILL.md
+- First published 2026-08-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/n1m21n/Infinite)
 - Also called: .inf, describe validate render, headless node graph, infinite patch
 
 ## When to use

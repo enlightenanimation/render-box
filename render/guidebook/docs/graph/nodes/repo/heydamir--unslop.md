@@ -7,6 +7,7 @@ agent skill auditing generic AI UI design before editing and proposing a directi
 - Source: https://github.com/heydamir/unslop
 - Pinned at: 8091f22aaf303843caf45528541f746b4767e3de
 - Licence: CC-BY-4.0
+- First published 2026-10-29 (day; repository created on GitHub) · [source](https://api.github.com/repos/heydamir/unslop)
 - Also called: unslop
 - 'unslop' also names, in rank order: `method:unslop-a-generated-ui-in-ordered-design-passes`
 

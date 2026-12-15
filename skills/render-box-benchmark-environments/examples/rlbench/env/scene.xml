@@ -1,0 +1,51 @@
+<!-- RLBench open_drawer rebuilt on MuJoCo. Geometry is from the task's Python file and pictures; the .ttm was not read. -->
+<mujoco model="rlbench_open_drawer">
+  <compiler angle="radian" meshdir="assets"/>
+  <option timestep="0.002"/>
+  <include file="robot.xml"/> <!-- unverified: Menagerie franka_emika_panda/panda.xml copied here as robot.xml, base at 0 0 0.75 -->
+  <default>
+    <default class="drawer"><joint type="slide" axis="1 0 0" range="0 0.22" damping="4" frictionloss="0.5"/>
+      <geom type="box" rgba="0.55 0.4 0.25 1" friction="0.9 0.005 0.0001"/></default>
+  </default>
+  <worldbody>
+    <light pos="0 0 2.5" dir="0 0 -1"/>
+    <geom name="floor" type="plane" size="2 2 0.1"/>
+    <body name="table" pos="0.45 0 0.375"><geom type="box" size="0.5 0.7 0.375" rgba="0.8 0.8 0.8 1"/></body>
+    <!-- cabinet body: reset.json moves and yaws it inside the workspace boundary -->
+    <body name="drawer_frame" pos="0.55 0 0.75">
+      <freejoint name="drawer_frame_free"/> <!-- unverified: RLBench keeps the frame static after placement; weld or large mass may be needed -->
+      <inertial pos="0 0 0.2" mass="8" diaginertia="0.2 0.2 0.1"/>
+      <geom name="frame_back" type="box" pos="-0.14 0 0.2" size="0.01 0.15 0.2" rgba="0.4 0.3 0.2 1"/>
+      <geom name="frame_left" type="box" pos="0 0.15 0.2" size="0.15 0.01 0.2" rgba="0.4 0.3 0.2 1"/>
+      <geom name="frame_right" type="box" pos="0 -0.15 0.2" size="0.15 0.01 0.2" rgba="0.4 0.3 0.2 1"/>
+      <geom name="frame_top" type="box" pos="0 0 0.4" size="0.15 0.16 0.01" rgba="0.4 0.3 0.2 1"/>
+      <geom name="frame_bottom" type="box" pos="0 0 0.005" size="0.15 0.16 0.005" rgba="0.4 0.3 0.2 1"/>
+      <body name="drawer_bottom" pos="0 0 0.07" childclass="drawer">
+        <joint name="drawer_joint_bottom"/>
+        <geom type="box" size="0.13 0.135 0.05" mass="0.6"/>
+        <geom name="handle_bottom" type="capsule" fromto="0.16 -0.05 0 0.16 0.05 0" size="0.008" mass="0.05"/>
+        <geom type="box" pos="0.145 -0.05 0" size="0.015 0.005 0.005" mass="0.01"/><geom type="box" pos="0.145 0.05 0" size="0.015 0.005 0.005" mass="0.01"/>
+        <site name="waypoint_anchor_bottom" pos="0.16 0 0" size="0.01"/>
+      </body>
+      <body name="drawer_middle" pos="0 0 0.2" childclass="drawer">
+        <joint name="drawer_joint_middle"/>
+        <geom type="box" size="0.13 0.135 0.05" mass="0.6"/>
+        <geom name="handle_middle" type="capsule" fromto="0.16 -0.05 0 0.16 0.05 0" size="0.008" mass="0.05"/>
+        <geom type="box" pos="0.145 -0.05 0" size="0.015 0.005 0.005" mass="0.01"/><geom type="box" pos="0.145 0.05 0" size="0.015 0.005 0.005" mass="0.01"/>
+        <site name="waypoint_anchor_middle" pos="0.16 0 0" size="0.01"/>
+      </body>
+      <body name="drawer_top" pos="0 0 0.33" childclass="drawer">
+        <joint name="drawer_joint_top"/>
+        <geom type="box" size="0.13 0.135 0.05" mass="0.6"/>
+        <geom name="handle_top" type="capsule" fromto="0.16 -0.05 0 0.16 0.05 0" size="0.008" mass="0.05"/>
+        <geom type="box" pos="0.145 -0.05 0" size="0.015 0.005 0.005" mass="0.01"/><geom type="box" pos="0.145 0.05 0" size="0.015 0.005 0.005" mass="0.01"/>
+        <site name="waypoint_anchor_top" pos="0.16 0 0" size="0.01"/>
+      </body>
+    </body>
+    <camera name="front" pos="1.6 0 1.6" xyaxes="0 1 0 -0.6 0 0.8"/>
+    <camera name="left_shoulder" pos="0.1 0.9 1.6" xyaxes="-1 0.2 0 -0.1 -0.5 0.8"/>
+    <camera name="right_shoulder" pos="0.1 -0.9 1.6" xyaxes="1 0.2 0 -0.1 0.5 0.8"/>
+    <camera name="overhead" pos="0.5 0 2.2" xyaxes="0 -1 0 1 0 0"/>
+    <!-- unverified: RLBench's fifth camera is on the wrist; add it to robot.xml's hand body -->
+  </worldbody>
+</mujoco>

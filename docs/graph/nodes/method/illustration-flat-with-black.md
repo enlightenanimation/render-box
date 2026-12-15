@@ -5,6 +5,7 @@ Method · `method:illustration-flat-with-black`
 Flat vector scenes of tall long-legged people with solid black as a main colour (hair, trousers, shoes, devices) and thin black detail lines, primary accents on cream skin, dot eyes and blush, one black ground line and minimal sparkles.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/illustration/illustration-flat-with-black/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: flat black, lanky characters, spot illustration, svg illustration
 - 'spot illustration' also names, in rank order: `method:illustration-bold-pop`, `method:illustration-flat`, `method:illustration-framed-panel`, `method:illustration-grainy-gouache`, `method:illustration-halftone-line`, `method:illustration-ink-sketch`, `method:illustration-isometric-mono`, `method:illustration-line-interior`, `method:illustration-one-line`, `method:illustration-outlined-cartoon`, `method:illustration-teal-spot`
 - 'svg illustration' also names, in rank order: `method:illustration-bold-pop`, `method:illustration-flat`, `method:illustration-framed-panel`, `method:illustration-grainy-gouache`, `method:illustration-halftone-line`, `method:illustration-ink-sketch`, `method:illustration-isometric-mono`, `method:illustration-line-interior`, `method:illustration-one-line`, `method:illustration-outlined-cartoon`

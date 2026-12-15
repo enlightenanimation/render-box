@@ -5,6 +5,7 @@ Method · `method:web-technique-to-skill`
 Start from working code, isolate one mechanism per skill, name it plainly with its verified runtime and renderer, carry real numbers instead of adjectives, and ship a demo proving both the mechanism and visual fidelity to the approved reference.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/codex/web-technique-to-skill/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: mechanism extraction, skill quality contract, technique to skill
 
 ## When to use

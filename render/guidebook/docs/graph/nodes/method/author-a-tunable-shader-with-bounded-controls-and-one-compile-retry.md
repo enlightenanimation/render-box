@@ -5,6 +5,7 @@ Method · `method:author-a-tunable-shader-with-bounded-controls-and-one-compile-
 Write a procedural shader effect or fill that exposes only the values users tune, keeps numeric ranges bounded with useful defaults, animates from an absolute clock, and on a compile error makes one minimal fix before reporting.
 
 - Source: https://github.com/anomalyco/opencode/blob/a93e3ba50506ca25f701c7630b2a48f16f6d44a3/packages/plugins/figma/skills/figma-shaders/SKILL.md
+- First published 2025-04-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/anomalyco/opencode)
 - Also called: figma shader, procedural fill, shader authoring, wgsl effect
 
 ## When to use

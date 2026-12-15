@@ -5,6 +5,7 @@ Method · `method:build-mobile-threejs-games`
 Treat mobile as a primary control and performance surface: reachable movement and action controls outside unsafe areas, non-drag alternatives, portrait and landscape HUD, battery and performance budgets, real mobile QA.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-development/build-mobile-threejs-games/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: mobile web game, safe area, touch controls
 - 'safe area' also names, in rank order: `method:fit-a-game-viewport-by-contain-letterbox-or-responsive-content-rect`
 

@@ -7,6 +7,7 @@ Free local BIM modeller where one building model keeps plans, sections and eleva
 - Source: https://github.com/chopinregis/CreaBIM
 - Pinned at: 9552531ff4bb04b9f04c684efe4e5cf2fff271fb
 - Licence: GPL-3.0
+- First published 2026-11-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/chopinregis/CreaBIM)
 - Also called: architecture model, bim
 - 'bim' also names, in rank order: `format:ifc`, `repo:ifcopenshell/ifcopenshell`
 

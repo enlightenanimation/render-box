@@ -8,6 +8,7 @@ Agent that reads papers, follows citations, runs experiments in GPU sandboxes an
 - Pinned at: 919ecbbd6bfdbb2e7e523d3eaacb921dd1a168ba
 - Licence: Apache-2.0
 - Status: archived
+- First published 2025-10-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/huggingface/ml-intern)
 - Also called: research agent
 
 ## Links

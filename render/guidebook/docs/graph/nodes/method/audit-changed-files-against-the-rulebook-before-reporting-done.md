@@ -5,6 +5,7 @@ Method · `method:audit-changed-files-against-the-rulebook-before-reporting-done
 Run a read-only audit subagent over the changed files at the end of each task to check them against the repository rulebook before the task is reported complete.
 
 - Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/.claude/agents/completionist.md
+- First published 2026-01-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/nirholas/three.ws)
 - Also called: completion audit, final gate subagent
 
 ## When to use

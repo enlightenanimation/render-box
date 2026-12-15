@@ -5,6 +5,7 @@ Method · `method:create-a-kicad-footprint-from-package-pitch-and-land-pattern`
 Have an agent compute pad positions from datasheet pitch and land pattern and write a KiCad footprint with correct layers, courtyard, silkscreen and fab outline, then review it against IPC-7351.
 
 - Source: https://github.com/mixelpixx/kicad-mcp-server/blob/efb5ad6bfc19a165d156dc3615525d3f474d4acd/docs/FOOTPRINT_SYMBOL_CREATOR_GUIDE.md
+- First published 2025-04-26 (day; repository created on GitHub) · [source](https://api.github.com/repos/mixelpixx/KiCAD-MCP-Server)
 - Also called: PCB footprint generation, kicad footprint, kicad_mod, land pattern
 
 ## When to use

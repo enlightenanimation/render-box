@@ -5,6 +5,7 @@ Method · `method:check-adjacent-camera-turns-for-angular-velocity-jumps`
 Interpolating each orientation span independently can snap angular speed where two spans meet.
 
 - Source: docs/methods-3d-camera.md#check-adjacent-camera-turns-for-angular-velocity-jumps
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-3d-camera.md#check-adjacent-camera-turns-for-angular-velocity-jumps)
 
 ## Decide
 

@@ -7,6 +7,7 @@ Claude Code skill rendering faceless 9:16 cut-paper explainer reels locally: Kok
 - Source: https://github.com/haiderfarooq3/paper-reel
 - Pinned at: 9c5bc57b5e10a0cf07d3935c91c2ac30971c69b2
 - Licence: MIT
+- First published 2026-10-23 (day; repository created on GitHub) · [source](https://api.github.com/repos/haiderfarooq3/paper-reel)
 - Also called: paper reel, voice as clock
 
 ## Links

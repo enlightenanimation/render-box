@@ -5,6 +5,7 @@ Method · `method:drive-a-mechanism-simulator-from-one-real-dimensioned-input`
 Build a machine explainer where one physical input (crank angle, stroke, wind) poses every part and feeds every gauge from real dimensions, rendered by a pure function of time and checked on frame sheets.
 
 - Source: https://github.com/elvarofficial/teardown/blob/a91262ac1109051e014662d42ecb0b7bc1f113b1/SKILL.md
+- First published 2026-10-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/elvarofficial/teardown)
 - Also called: kinematic explainer, machine cutaway simulator, teardown
 - 'teardown' also names, in rank order: `repo:elvarofficial/teardown`
 

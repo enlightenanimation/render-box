@@ -5,6 +5,7 @@ Method · `method:write-a-cesium-customshader-against-feature-ids-and-metadata`
 Inject GLSL into a glTF model, 3D Tiles tileset or voxel primitive through CustomShader, reading vertex and fragment inputs, feature ids and structural metadata, with translucency mode set when writing alpha, and frame the model explicitly before judging the render.
 
 - Source: https://github.com/zhengjie9510/webgis-demo/blob/60391a25911e22a16c728b0c8eee99e464764351/.claude/skills/cesiumjs-custom-shader/SKILL.md
+- First published 2020-05-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/zhengjie9510/webgis-demo)
 - Also called: 3d tiles shader, cesium custom shader, ext_mesh_features, metadata colour ramp, voxel shader
 
 ## When to use

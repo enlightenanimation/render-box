@@ -6,6 +6,7 @@ Browser live-coding music environment (TidalCycles patterns in JS).
 
 - Source: https://strudel.cc
 - Licence: AGPL-3.0-or-later
+- First published 2022-01-22 (day; repository created on GitHub) · [source](https://api.github.com/repos/tidalcycles/strudel)
 - Also called: strudel, tidal
 - 'strudel' also names, in rank order: `method:check-a-strudel-pattern-offline-with-the-repl-parser`
 

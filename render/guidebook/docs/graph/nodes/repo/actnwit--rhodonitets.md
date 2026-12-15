@@ -7,6 +7,7 @@ TypeScript Web3D library (WebGL2, WebGPU) loading glTF and VRM, with a node shad
 - Source: https://github.com/actnwit/RhodoniteTS
 - Pinned at: f71c4c28d0ae7a78190e54eb944f462c78078c8a
 - Licence: unknown
+- First published 2018-10-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/actnwit/RhodoniteTS)
 
 ## Links
 

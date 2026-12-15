@@ -5,7 +5,9 @@ Method · `method:dither-background`
 A near-black background of enlarged square pixels with visible Bayer ordered dithering over slow organic waves or cloud masses, with one main bright mass.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/dither-background/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: bayer dither
+- 'bayer dither' also names, in rank order: `style:dither-halftone-ascii-and-1-bit`, `op:image.dither`, `style:dither-halftone-ascii-and-1-bit/ordered-dither-retro-screen`
 
 ## When to use
 

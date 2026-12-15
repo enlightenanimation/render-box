@@ -6,6 +6,7 @@ CTranslate2 reimplementation of Whisper speech recognition with word timestamps,
 
 - Source: https://github.com/SYSTRAN/faster-whisper
 - Licence: MIT
+- First published 2023-02-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/SYSTRAN/faster-whisper)
 - Also called: whisper ctranslate2
 - 'faster whisper' also names, in rank order: `repo:systran/faster-whisper`
 

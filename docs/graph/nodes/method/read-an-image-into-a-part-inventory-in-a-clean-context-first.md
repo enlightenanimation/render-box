@@ -5,6 +5,7 @@ Method · `method:read-an-image-into-a-part-inventory-in-a-clean-context-first`
 A separate agent that sees only the image lists visible parts, needed hidden parts and per-part geometry cues, marking mobility uncertain; the author treats it as advisory.
 
 - Source: https://github.com/NVlabs/USDCraft/blob/8522224eb333df7752bd7b8fe291720e3e54e467/tests/golden/prompts/observation_generation.md
+- First published 2026-10-20 (day; repository created on GitHub) · [source](https://api.github.com/repos/NVlabs/USDCraft)
 - Also called: image observation agent, part inventory, semantic inventory before modelling
 
 ## When to use

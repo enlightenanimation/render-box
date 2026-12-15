@@ -5,6 +5,7 @@ Method · `method:read-motion-spacing-from-onion-skin-strips`
 Overlay a shot's frames at small time steps with later ones stronger: even gaps mean even speed, bunched ghosts mean easing, a jump means a pop; under a pan, reframe to the set to expose foot sliding.
 
 - Source: https://github.com/DozenTwelve/Papermorph/blob/f8b453fbeee73e9d8c8d365dd6a9be3169b0ab34/.claude/skills/papermorph/scripts/strip.py
+- First published 2026-10-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/DozenTwelve/Papermorph)
 - Also called: foot slide check, motion strip, onion skin, spacing check
 - 'foot slide check' also names, in rank order: `verifier:read-only-pixel-sprite-critique`
 

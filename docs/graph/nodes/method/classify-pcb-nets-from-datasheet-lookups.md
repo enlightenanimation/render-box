@@ -5,6 +5,7 @@ Method · `method:classify-pcb-nets-from-datasheet-lookups`
 Decide which nets are power, high-speed, impedance-controlled or differential pairs by looking up each component's datasheet pin functions, not by net-name conventions, then emit routing parameters per class.
 
 - Source: https://github.com/drandyhaas/kicadroutingtools/tree/112cab108a7b5e3261bb0385275e80d31786b69e
+- First published 2025-12-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/drandyhaas/KiCadRoutingTools)
 - Also called: diff pair detection, net classification, power net widths
 
 ## When to use

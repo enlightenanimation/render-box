@@ -5,6 +5,7 @@ Method · `method:drive-a-live-blender-over-a-local-bridge-and-render-headless`
 A small listener in the open Blender runs Python sent from a terminal on the main thread, so an agent builds while the person watches; final frames render headless from a saved .blend via a resumable queue.
 
 - Source: https://github.com/mromidev/claude-blender-skills/blob/567116bf3514ce0e469c2cb5cb04fa974fca217a/README.md
+- First published 2026-10-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/mromidev/claude-blender-skills)
 - Also called: blender live bridge, blender mcp alternative, render queue
 - 'render queue' also names, in rank order: `method:free-the-gpus-from-a-model-server-to-batch-render-then-restore-it`
 

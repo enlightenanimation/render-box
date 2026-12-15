@@ -8,6 +8,7 @@ PyTorch audio library for loading sound, transforms and audio models.
 - Pinned at: 2.11.1+cpu
 - Licence: BSD-2-Clause
 - Status: in the open image
+- First published 2019-08-08 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/torchaudio/#history)
 
 ## Links
 

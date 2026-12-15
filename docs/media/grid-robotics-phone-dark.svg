@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 1162" width="390" height="1162" role="img" aria-labelledby="t" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
+<title id="t">Coverage check: 29 task types on 26 physical systems</title>
+<style>.s{fill:#0d1117}.p{fill:#e6edf3}.q{fill:#9198a1}.g{stroke:#30363d;fill:none}.core{fill:#4a9bf5}.works{fill:#4a9bf5;fill-opacity:.55}.rare{fill:#4a9bf5;fill-opacity:.22}.no{fill:none;stroke:#3d444d}</style>
+<rect class="s" width="390" height="1162"/>
+<text class="p" x="12" y="22" font-size="14" font-weight="600">Coverage check:</text>
+<text class="p" x="12" y="40" font-size="14" font-weight="600">29 task types on 26 physical systems</text>
+<rect class="core" x="12" y="54" width="12" height="12" rx="2"/>
+<text class="q" x="29" y="64" font-size="12">Main route</text>
+<rect class="works" x="103" y="54" width="12" height="12" rx="2"/>
+<text class="q" x="120" y="64" font-size="12">Works</text>
+<rect class="rare" x="162" y="54" width="12" height="12" rx="2"/>
+<text class="q" x="179" y="64" font-size="12">Unusual</text>
+<rect class="no" x="233" y="54" width="12" height="12" rx="2"/>
+<text class="q" x="250" y="64" font-size="12">No route</text>
+<text class="p" x="12" y="96" font-size="13">Robot or mechanism model</text>
+<rect class="core" x="12.0" y="102" width="68.9" height="10"/>
+<rect class="works" x="80.9" y="102" width="49.2" height="10"/>
+<rect class="rare" x="130.2" y="102" width="19.7" height="10"/>
+<rect class="g" x="12" y="102" width="256" height="10"/>
+<text class="q" x="378" y="111" font-size="12" text-anchor="end">14/26</text>
+<text class="p" x="12" y="132" font-size="13">Sim-ready asset preparation</text>
+<rect class="core" x="12.0" y="138" width="59.1" height="10"/>
+<rect class="works" x="71.1" y="138" width="78.8" height="10"/>
+<rect class="rare" x="149.8" y="138" width="49.2" height="10"/>
+<rect class="g" x="12" y="138" width="256" height="10"/>
+<text class="q" x="378" y="147" font-size="12" text-anchor="end">19/26</text>
+<text class="p" x="12" y="168" font-size="13">Geometry clean-up, meshing and case setup</text>
+<rect class="core" x="12.0" y="174" width="59.1" height="10"/>
+<rect class="works" x="71.1" y="174" width="68.9" height="10"/>
+<rect class="rare" x="140.0" y="174" width="88.6" height="10"/>
+<rect class="g" x="12" y="174" width="256" height="10"/>
+<text class="q" x="378" y="183" font-size="12" text-anchor="end">22/26</text>
+<text class="p" x="12" y="204" font-size="13">Sensor simulation</text>
+<rect class="core" x="12.0" y="210" width="68.9" height="10"/>
+<rect class="works" x="80.9" y="210" width="49.2" height="10"/>
+<rect class="rare" x="130.2" y="210" width="49.2" height="10"/>
+<rect class="g" x="12" y="210" width="256" height="10"/>
+<text class="q" x="378" y="219" font-size="12" text-anchor="end">17/26</text>
+<text class="p" x="12" y="240" font-size="13">ROS 2 and robot software integration</text>
+<rect class="core" x="12.0" y="246" width="29.5" height="10"/>
+<rect class="works" x="41.5" y="246" width="78.8" height="10"/>
+<rect class="rare" x="120.3" y="246" width="39.4" height="10"/>
+<rect class="g" x="12" y="246" width="256" height="10"/>
+<text class="q" x="378" y="255" font-size="12" text-anchor="end">15/26</text>
+<text class="p" x="12" y="276" font-size="13">Hardware design check</text>
+<rect class="core" x="12.0" y="282" width="49.2" height="10"/>
+<rect class="works" x="61.2" y="282" width="68.9" height="10"/>
+<rect class="rare" x="130.2" y="282" width="29.5" height="10"/>
+<rect class="g" x="12" y="282" width="256" height="10"/>
+<text class="q" x="378" y="291" font-size="12" text-anchor="end">15/26</text>
+<text class="p" x="12" y="312" font-size="13">Scene and task environment</text>
+<rect class="core" x="12.0" y="318" width="59.1" height="10"/>
+<rect class="works" x="71.1" y="318" width="108.3" height="10"/>
+<rect class="rare" x="179.4" y="318" width="88.6" height="10"/>
+<rect class="g" x="12" y="318" width="256" height="10"/>
+<text class="q" x="378" y="327" font-size="12" text-anchor="end">26/26</text>
+<text class="p" x="12" y="348" font-size="13">Single simulation study</text>
+<rect class="core" x="12.0" y="354" width="246.2" height="10"/>
+<rect class="works" x="258.2" y="354" width="9.8" height="10"/>
+<rect class="g" x="12" y="354" width="256" height="10"/>
+<text class="q" x="378" y="363" font-size="12" text-anchor="end">26/26</text>
+<text class="p" x="12" y="384" font-size="13">Parameter sweep, robustness and design optimisation</text>
+<rect class="core" x="12.0" y="390" width="147.7" height="10"/>
+<rect class="works" x="159.7" y="390" width="108.3" height="10"/>
+<rect class="g" x="12" y="390" width="256" height="10"/>
+<text class="q" x="378" y="399" font-size="12" text-anchor="end">26/26</text>
+<text class="p" x="12" y="420" font-size="13">Game or toy physics prototype</text>
+<rect class="core" x="12.0" y="426" width="78.8" height="10"/>
+<rect class="works" x="90.8" y="426" width="147.7" height="10"/>
+<rect class="rare" x="238.5" y="426" width="29.5" height="10"/>
+<rect class="g" x="12" y="426" width="256" height="10"/>
+<text class="q" x="378" y="435" font-size="12" text-anchor="end">26/26</text>
+<text class="p" x="12" y="456" font-size="13">Solver or simulator written from scratch</text>
+<rect class="core" x="12.0" y="462" width="157.5" height="10"/>
+<rect class="works" x="169.5" y="462" width="49.2" height="10"/>
+<rect class="rare" x="218.8" y="462" width="49.2" height="10"/>
+<rect class="g" x="12" y="462" width="256" height="10"/>
+<text class="q" x="378" y="471" font-size="12" text-anchor="end">26/26</text>
+<text class="p" x="12" y="492" font-size="13">Scripted controller and trajectory</text>
+<rect class="core" x="12.0" y="498" width="68.9" height="10"/>
+<rect class="works" x="80.9" y="498" width="78.8" height="10"/>
+<rect class="rare" x="159.7" y="498" width="78.8" height="10"/>
+<rect class="g" x="12" y="498" width="256" height="10"/>
+<text class="q" x="378" y="507" font-size="12" text-anchor="end">23/26</text>
+<text class="p" x="12" y="528" font-size="13">Motion planning and inverse kinematics</text>
+<rect class="core" x="12.0" y="534" width="78.8" height="10"/>
+<rect class="works" x="90.8" y="534" width="78.8" height="10"/>
+<rect class="rare" x="169.5" y="534" width="19.7" height="10"/>
+<rect class="g" x="12" y="534" width="256" height="10"/>
+<text class="q" x="378" y="543" font-size="12" text-anchor="end">18/26</text>
+<text class="p" x="12" y="564" font-size="13">Mapping, localisation and navigation</text>
+<rect class="core" x="12.0" y="570" width="29.5" height="10"/>
+<rect class="works" x="41.5" y="570" width="59.1" height="10"/>
+<rect class="rare" x="100.6" y="570" width="19.7" height="10"/>
+<rect class="g" x="12" y="570" width="256" height="10"/>
+<text class="q" x="378" y="579" font-size="12" text-anchor="end">11/26</text>
+<text class="p" x="12" y="600" font-size="13">Reinforcement learning policy</text>
+<rect class="core" x="12.0" y="606" width="49.2" height="10"/>
+<rect class="works" x="61.2" y="606" width="88.6" height="10"/>
+<rect class="rare" x="149.8" y="606" width="88.6" height="10"/>
+<rect class="g" x="12" y="606" width="256" height="10"/>
+<text class="q" x="378" y="615" font-size="12" text-anchor="end">23/26</text>
+<text class="p" x="12" y="636" font-size="13">Imitation learning and small vision-language-action policies</text>
+<rect class="core" x="12.0" y="642" width="19.7" height="10"/>
+<rect class="works" x="31.7" y="642" width="78.8" height="10"/>
+<rect class="rare" x="110.5" y="642" width="88.6" height="10"/>
+<rect class="g" x="12" y="642" width="256" height="10"/>
+<text class="q" x="378" y="651" font-size="12" text-anchor="end">19/26</text>
+<text class="p" x="12" y="672" font-size="13">Teleoperation and demonstration data</text>
+<rect class="core" x="12.0" y="678" width="29.5" height="10"/>
+<rect class="works" x="41.5" y="678" width="88.6" height="10"/>
+<rect class="rare" x="130.2" y="678" width="78.8" height="10"/>
+<rect class="g" x="12" y="678" width="256" height="10"/>
+<text class="q" x="378" y="687" font-size="12" text-anchor="end">20/26</text>
+<text class="p" x="12" y="708" font-size="13">Sim-to-real preparation</text>
+<rect class="core" x="12.0" y="714" width="49.2" height="10"/>
+<rect class="works" x="61.2" y="714" width="68.9" height="10"/>
+<rect class="rare" x="130.2" y="714" width="88.6" height="10"/>
+<rect class="g" x="12" y="714" width="256" height="10"/>
+<text class="q" x="378" y="723" font-size="12" text-anchor="end">21/26</text>
+<text class="p" x="12" y="744" font-size="13">Synthetic dataset with labels</text>
+<rect class="core" x="12.0" y="750" width="59.1" height="10"/>
+<rect class="works" x="71.1" y="750" width="157.5" height="10"/>
+<rect class="rare" x="228.6" y="750" width="39.4" height="10"/>
+<rect class="g" x="12" y="750" width="256" height="10"/>
+<text class="q" x="378" y="759" font-size="12" text-anchor="end">26/26</text>
+<text class="p" x="12" y="780" font-size="13">Policy or controller evaluation</text>
+<rect class="core" x="12.0" y="786" width="78.8" height="10"/>
+<rect class="works" x="90.8" y="786" width="68.9" height="10"/>
+<rect class="rare" x="159.7" y="786" width="68.9" height="10"/>
+<rect class="g" x="12" y="786" width="256" height="10"/>
+<text class="q" x="378" y="795" font-size="12" text-anchor="end">22/26</text>
+<text class="p" x="12" y="816" font-size="13">Real-to-sim reconstruction and scene capture</text>
+<rect class="core" x="12.0" y="822" width="29.5" height="10"/>
+<rect class="works" x="41.5" y="822" width="88.6" height="10"/>
+<rect class="rare" x="130.2" y="822" width="98.5" height="10"/>
+<rect class="g" x="12" y="822" width="256" height="10"/>
+<text class="q" x="378" y="831" font-size="12" text-anchor="end">22/26</text>
+<text class="p" x="12" y="852" font-size="13">System identification and parameter fitting</text>
+<rect class="core" x="12.0" y="858" width="78.8" height="10"/>
+<rect class="works" x="90.8" y="858" width="157.5" height="10"/>
+<rect class="rare" x="248.3" y="858" width="19.7" height="10"/>
+<rect class="g" x="12" y="858" width="256" height="10"/>
+<text class="q" x="378" y="867" font-size="12" text-anchor="end">26/26</text>
+<text class="p" x="12" y="888" font-size="13">Digital twin</text>
+<rect class="core" x="12.0" y="894" width="88.6" height="10"/>
+<rect class="works" x="100.6" y="894" width="78.8" height="10"/>
+<rect class="rare" x="179.4" y="894" width="78.8" height="10"/>
+<rect class="g" x="12" y="894" width="256" height="10"/>
+<text class="q" x="378" y="903" font-size="12" text-anchor="end">25/26</text>
+<text class="p" x="12" y="924" font-size="13">Validation against experiment or theory</text>
+<rect class="core" x="12.0" y="930" width="177.2" height="10"/>
+<rect class="works" x="189.2" y="930" width="78.8" height="10"/>
+<rect class="g" x="12" y="930" width="256" height="10"/>
+<text class="q" x="378" y="939" font-size="12" text-anchor="end">26/26</text>
+<text class="p" x="12" y="960" font-size="13">Benchmark task with verifier</text>
+<rect class="core" x="12.0" y="966" width="59.1" height="10"/>
+<rect class="works" x="71.1" y="966" width="137.8" height="10"/>
+<rect class="rare" x="208.9" y="966" width="59.1" height="10"/>
+<rect class="g" x="12" y="966" width="256" height="10"/>
+<text class="q" x="378" y="975" font-size="12" text-anchor="end">26/26</text>
+<text class="p" x="12" y="996" font-size="13">Engineering report with plots</text>
+<rect class="core" x="12.0" y="1002" width="98.5" height="10"/>
+<rect class="works" x="110.5" y="1002" width="157.5" height="10"/>
+<rect class="g" x="12" y="1002" width="256" height="10"/>
+<text class="q" x="378" y="1011" font-size="12" text-anchor="end">26/26</text>
+<text class="p" x="12" y="1032" font-size="13">Course lab and tutorial</text>
+<rect class="core" x="12.0" y="1038" width="98.5" height="10"/>
+<rect class="works" x="110.5" y="1038" width="88.6" height="10"/>
+<rect class="rare" x="199.1" y="1038" width="68.9" height="10"/>
+<rect class="g" x="12" y="1038" width="256" height="10"/>
+<text class="q" x="378" y="1047" font-size="12" text-anchor="end">26/26</text>
+<text class="p" x="12" y="1068" font-size="13">Explainer film of a simulation</text>
+<rect class="core" x="12.0" y="1074" width="108.3" height="10"/>
+<rect class="works" x="120.3" y="1074" width="137.8" height="10"/>
+<rect class="rare" x="258.2" y="1074" width="9.8" height="10"/>
+<rect class="g" x="12" y="1074" width="256" height="10"/>
+<text class="q" x="378" y="1083" font-size="12" text-anchor="end">26/26</text>
+<text class="p" x="12" y="1104" font-size="13">Interactive simulation demo</text>
+<rect class="core" x="12.0" y="1110" width="88.6" height="10"/>
+<rect class="works" x="100.6" y="1110" width="147.7" height="10"/>
+<rect class="rare" x="248.3" y="1110" width="19.7" height="10"/>
+<rect class="g" x="12" y="1110" width="256" height="10"/>
+<text class="q" x="378" y="1119" font-size="12" text-anchor="end">26/26</text>
+<text class="q" x="12" y="1150" font-size="12">Each bar: the physical systems with a written route; darker = more common.</text>
+</svg>

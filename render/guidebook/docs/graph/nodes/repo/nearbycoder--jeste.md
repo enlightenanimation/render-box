@@ -7,6 +7,7 @@ Precision platformer whose 69 rooms are each proven beatable by an automated sol
 - Source: https://github.com/nearbycoder/jeste
 - Pinned at: bca7cd1c2b8f480ffd397b80b713e1f1fd3d3be7
 - Licence: unknown
+- First published 2026-10-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/nearbycoder/Jeste)
 - Also called: jeste
 
 ## Links

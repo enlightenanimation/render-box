@@ -7,6 +7,7 @@ Collection of 18 sourced prompts and 54 cases where a model writes code (Canvas,
 - Source: https://github.com/joeseesun/opus-video-prompts
 - Pinned at: 7977c807781d4ba7c235247b8899a72575a30d00
 - Licence: unknown
+- First published 2026-09-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/joeseesun/opus-video-prompts)
 - Also called: code video prompts, opus video prompts
 
 ## Links

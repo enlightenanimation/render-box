@@ -7,6 +7,7 @@ Three.js terrain generator for boards, streamed worlds and planets with biomes, 
 - Source: https://github.com/zyfou/proceduralterrains
 - Pinned at: 7eb6223a4301aab3342796f53631479d02a9e155
 - Licence: MIT
+- First published 2026-06-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/ZyFou/ProceduralTerrains)
 - Also called: proceduralterrains
 
 ## Links

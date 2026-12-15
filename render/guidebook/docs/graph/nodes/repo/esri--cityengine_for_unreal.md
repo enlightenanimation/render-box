@@ -7,6 +7,7 @@ Plugin generating buildings inside Unreal Engine 5 from CityEngine shape-grammar
 - Source: https://github.com/esri/cityengine_for_unreal
 - Pinned at: dd1c1486186300e8aabe7facb357a5a828c05773
 - Licence: Apache-2.0
+- First published 2020-01-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/Esri/cityengine_for_unreal)
 - Also called: cityengine, procedural buildings
 - 'procedural buildings' also names, in rank order: `repo:esri/cityengine-sdk`
 

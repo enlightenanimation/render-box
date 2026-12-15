@@ -5,6 +5,7 @@ Method · `method:fall-through-a-generation-provider-ladder-with-breakers`
 Order providers as rungs; each rung has a timeout, honours a stated Retry-After, trips a breaker that escalates its cooldown on repeated failure, and is probed back automatically so the next rung serves meanwhile.
 
 - Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/prompts/archive/103-forge-hardening-03-image-ladder-outage-contract.md
+- First published 2026-01-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/nirholas/three.ws)
 - Also called: circuit breaker, failover ladder, provider fallback
 
 ## When to use

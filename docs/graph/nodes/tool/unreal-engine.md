@@ -6,6 +6,7 @@ Epic real-time 3D engine; source available under the Unreal EULA; hosts CityEngi
 
 - Source: https://www.unrealengine.com
 - Licence: proprietary
+- First published: unknown (a closed product: its page declares no first-release date and links no repository of it)
 - Also called: UE5, Unreal, ue5, unreal
 
 ## Links

@@ -5,6 +5,7 @@ Method · `method:triage-and-fix-only-bounded-reproducible-bugs`
 An unattended bug-fixing agent works one issue at a time, caps itself at five diagnostic experiments and five changed files, refuses architectural, dependency or product-decision changes, reproduces before fixing, and never merges, closes or force-pushes without authorisation.
 
 - Source: https://github.com/xyz-tools/gcode-preview/blob/15239a1c525770bf7b8fa479d554e75db0a4952f/.agents/easy-bug-fixing/SKILL.md
+- First published 2017-02-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/xyz-tools/gcode-preview)
 - Also called: autonomous bug fixing, issue triage
 - 'issue triage' also names, in rank order: `method:label-only-issue-triage-through-a-wrapped-cli`
 

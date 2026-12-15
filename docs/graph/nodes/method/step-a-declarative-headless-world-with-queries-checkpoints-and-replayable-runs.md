@@ -5,6 +5,7 @@ Method · `method:step-a-declarative-headless-world-with-queries-checkpoints-and
 Describe a world and its systems as JSON, advance it tick by tick headless with timed actions, read state only through query descriptors against a published revision, and keep runs as checkpoints that can be replayed and compared.
 
 - Source: https://github.com/siliconjungle/shapeshift-labs-ink-studio/blob/3f5b5d879dc37455867524953a4eafda1feb2f53/docs/adaptive-music.md
+- First published 2026-11-16 (day; repository created on GitHub) · [source](https://api.github.com/repos/siliconjungle/shapeshift-labs-ink-studio)
 - Also called: deterministic simulation, headless world, replay run, sim verify, simulation checkpoint, world queries
 
 ## When to use

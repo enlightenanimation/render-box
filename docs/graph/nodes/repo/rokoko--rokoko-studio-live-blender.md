@@ -7,6 +7,7 @@ Blender plugin streaming and retargeting Rokoko mocap.
 - Source: https://github.com/Rokoko/rokoko-studio-live-blender
 - Pinned at: a0741767d1be631dec889c7bf4e164e64b3cd9b6
 - Licence: LGPL-3.0
+- First published 2017-08-02 (day; repository created on GitHub) · [source](https://api.github.com/repos/Rokoko/rokoko-studio-live-blender)
 - Also called: mocap retarget
 
 ## Links

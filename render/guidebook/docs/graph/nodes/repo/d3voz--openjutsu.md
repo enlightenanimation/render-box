@@ -7,6 +7,7 @@ Local ComfyUI app that recasts the main person in a video from a character photo
 - Source: https://github.com/d3voz/openjutsu
 - Pinned at: 7fe118bb5a61fcfac0148e1bfea3dd29884dbf26
 - Licence: MIT
+- First published 2026-10-26 (day; repository created on GitHub) · [source](https://api.github.com/repos/D3voz/openjutsu)
 - Also called: video recast
 
 ## Links

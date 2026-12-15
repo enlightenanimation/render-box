@@ -6,6 +6,7 @@ Video-editing LoRA for MiniMax H3 that replaces a chosen person in a source clip
 
 - Source: https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA
 - Licence: unknown
+- First published 2026-09-25 (day; first commit of the model repository) · [source](https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA/commits/main)
 - Also called: H3 LoRA, character swap
 - 'character swap' also names, in rank order: `model:wan-ai/wan2.2-animate-14b`
 

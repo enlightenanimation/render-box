@@ -5,6 +5,7 @@ Method · `method:write-a-long-one-shot-video-as-five-second-beats-with-one-came
 Prompt a long continuous shot made of chained generation parts as five-second beats, each one event, with invariants repeated every beat and a single camera move stated once and prepended to every part.
 
 - Source: https://github.com/mrbizarro/phosphene/blob/c741114057b9fad153d9fe0cf9ada02c312833c7/docs/API.md
+- First published 2026-04-29 (day; repository created on GitHub) · [source](https://api.github.com/repos/mrbizarro/Phosphene)
 - Also called: LTX prompting, beat writing, long take prompt, one shot, video continuation prompt
 
 ## When to use

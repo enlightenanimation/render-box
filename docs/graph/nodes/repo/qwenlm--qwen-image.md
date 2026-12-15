@@ -7,6 +7,7 @@ Qwen's open image generation and editing model family with strong text rendering
 - Source: https://github.com/qwenlm/qwen-image
 - Pinned at: 6b5e1f5cec987d404be5ac6657db3b9aacb56a89
 - Licence: Apache-2.0
+- First published 2025-08-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/QwenLM/Qwen-Image)
 - Also called: Qwen Image
 - 'qwen image' also names, in rank order: `model:qwen/qwen-image`
 

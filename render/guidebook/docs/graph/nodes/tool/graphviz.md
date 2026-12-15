@@ -8,6 +8,7 @@ Graph layout software that draws nodes and edges from text descriptions in the D
 - Pinned at: apt snapshot 20261110T230000Z
 - Licence: EPL-1.0
 - Status: in the open image
+- First published: unknown (the upstream lives outside GitHub (GitLab or its own server); no machine-readable first release was read)
 
 ## Links
 

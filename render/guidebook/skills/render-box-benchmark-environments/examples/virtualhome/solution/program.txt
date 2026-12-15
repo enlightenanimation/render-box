@@ -1,0 +1,8 @@
+[Walk] <fridge> (10)
+[Open] <fridge> (10)
+[Grab] <milk> (12)
+[Close] <fridge> (10)
+[Walk] <kitchentable> (11)
+[PutBack] <milk> (12) <kitchentable> (11)
+[Walk] <tv> (20)
+[SwitchOn] <tv> (20)

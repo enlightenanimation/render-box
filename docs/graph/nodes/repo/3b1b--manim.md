@@ -7,6 +7,7 @@ Source repository · `repo:3b1b/manim`
 - Source: https://github.com/3b1b/manim
 - Pinned at: fafa083a4fb274bba9cabde0b6e2f50ba6da0622
 - Licence: MIT
+- First published 2015-03-22 (day; repository created on GitHub) · [source](https://api.github.com/repos/3b1b/manim)
 - Also called: 3blue1brown manim, manimgl
 
 ## Links

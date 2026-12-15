@@ -5,6 +5,7 @@ Method · `method:audit-later-steps-that-can-undo-a-new-invariant`
 When a fix establishes a guarantee, check every later control, branch or stage that runs after it and could silently break it, then search for the same undo shape in sibling code.
 
 - Source: https://github.com/n1m21n/infinite/blob/39ec718d970ba72913176c8c6ee0b07e9a7e9381/.claude/skills/invariant-interaction-audit/SKILL.md
+- First published 2026-08-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/n1m21n/Infinite)
 - Also called: guarantee undone, invariant interaction audit, regression returns
 
 ## When to use

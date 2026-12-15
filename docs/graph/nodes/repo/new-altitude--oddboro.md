@@ -7,6 +7,7 @@ Pixel office showing many Codex/Claude workers at stations with a manager agent 
 - Source: https://github.com/new-altitude/oddboro
 - Pinned at: 653d92456fc8970c562beaccd250a87470a3667e
 - Licence: Apache-2.0
+- First published 2026-11-02 (day; repository created on GitHub) · [source](https://api.github.com/repos/New-Altitude/Oddboro)
 - Also called: oddboro agents office
 
 ## Links

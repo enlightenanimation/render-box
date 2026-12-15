@@ -5,6 +5,7 @@ Method · `method:lock-a-turnaround-sheet-before-generating-3d`
 Generate aligned front, side and back views (or a four-quadrant sheet) first and fix proportions in 2D; then feed the sheet to image-to-3D or first/last-frame video so the back view and scale do not drift.
 
 - Source: no primary locator meeting the rule for this node type has been verified
+- First published: unknown (no locator is recorded for it)
 - Also called: four quadrant reference, three view sheet, turnaround first
 
 ## When to use

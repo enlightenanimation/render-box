@@ -8,6 +8,7 @@ PaddleOCR v5 mobile text recognition model for Chinese and mixed text lines.
 - Pinned at: rapidocr-v3.10.0
 - Licence: Apache-2.0
 - Status: in the open image
+- First published 2025-09-17 (day; model repository created on ModelScope) · [source](https://modelscope.ai/models/RapidAI/RapidOCR)
 
 ## Links
 

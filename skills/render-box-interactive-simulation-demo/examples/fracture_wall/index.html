@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Breakable wall</title>
+<style>html,body{margin:0;background:#101418;color:#dde;font:14px system-ui}canvas{display:block;margin:0 auto;background:#182028}
+#hud{position:absolute;left:12px;top:8px}</style>
+</head>
+<body>
+<div id="hud"></div>
+<canvas id="c" width="800" height="450"></canvas>
+<script type="module">
+// Pieces held together until a contact breaks them. Each piece is a Rapier rigid body; every pair of touching
+// pieces is joined by a fixed joint (a bond). A bond breaks when the contact force on either piece passes
+// strength_n, or when the bond stretches past strain_m; a broken bond never mends. pieces.json beside this page
+// (optional) is mesh.fracture's pieces as {id, center: [x, y, z], half: [hx, hy, hz]} boxes (or fracture.crack's
+// fragments boxed); without it the page builds a 6 x 4 wall of bricks. Copy /opt/tools/vendor/rapier beside this
+// page. Space fires a ball. Verify: two runs from the same seed break the same bonds at the same steps; a wall
+// left alone keeps every bond (no breaks under gravity alone); the ball's impulse breaks bonds near the hit only.
+// interactive.play drives window.__game {step(dt), sendAction(name, down), getState(), actions}.
+import * as R from "./vendor/rapier/rapier3d.mjs";
+await R.init();
+const DT = 1 / 60, STRENGTH_N = 400, STRAIN_M = 0.02, REACH = 0.02;
+let pieces = null;
+try { const r = await fetch("./pieces.json"); if (r.ok) pieces = await r.json(); } catch { /* no file: build the wall */ }
+if (!pieces) {
+  pieces = [];
+  for (let row = 0; row < 4; row++) for (let col = 0; col < 6; col++)
+    pieces.push({ id: `b${row}${col}`, center: [col * 0.4 - 1.0 + (row % 2) * 0.2, 0.15 + row * 0.3, 0], half: [0.2, 0.15, 0.1] });
+}
+let world, events, bodies, bonds, ball, broken, steps, fired;
+function touching(a, b) {   // boxes whose faces meet within REACH on every axis
+  return [0, 1, 2].every((k) => Math.abs(a.center[k] - b.center[k]) <= a.half[k] + b.half[k] + REACH);
+}
+function reset() {
+  world = new R.World({ x: 0, y: -9.81, z: 0 }); world.timestep = DT; events = new R.EventQueue(true);
+  world.createCollider(R.ColliderDesc.cuboid(10, 0.05, 10).setTranslation(0, -0.05, 0));
+  bodies = pieces.map((p) => {
+    const body = world.createRigidBody(R.RigidBodyDesc.dynamic().setTranslation(...p.center));
+    world.createCollider(R.ColliderDesc.cuboid(...p.half).setDensity(2000).setFriction(0.8)
+      .setActiveEvents(R.ActiveEvents.CONTACT_FORCE_EVENTS).setContactForceEventThreshold(STRENGTH_N), body);
+    return body;
+  });
+  bonds = [];
+  for (let i = 0; i < pieces.length; i++) for (let j = i + 1; j < pieces.length; j++) if (touching(pieces[i], pieces[j])) {
+    const a = pieces[i].center, b = pieces[j].center, mid = [0, 1, 2].map((k) => (a[k] + b[k]) / 2);
+    const data = R.JointData.fixed({ x: mid[0] - a[0], y: mid[1] - a[1], z: mid[2] - a[2] }, { w: 1, x: 0, y: 0, z: 0 },
+                                   { x: mid[0] - b[0], y: mid[1] - b[1], z: mid[2] - b[2] }, { w: 1, x: 0, y: 0, z: 0 });
+    bonds.push({ i, j, rest: Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), joint: world.createImpulseJoint(data, bodies[i], bodies[j], true) });
+  }
+  ball = null; broken = []; steps = 0; fired = false;
+}
+function cut(bond, why) { world.removeImpulseJoint(bond.joint, true); bond.joint = null; broken.push({ i: bond.i, j: bond.j, step: steps, why }); }
+function tick() {
+  world.step(events);
+  steps += 1;
+  const hit = new Set();
+  events.drainContactForceEvents((e) => {
+    if (e.totalForceMagnitude() < STRENGTH_N) return;
+    for (const h of [e.collider1(), e.collider2()]) { const b = world.getCollider(h).parent(); if (b) hit.add(b.handle); }
+  });
+  for (const bond of bonds) {
+    if (!bond.joint) continue;
+    const a = bodies[bond.i].translation(), b = bodies[bond.j].translation();
+    if (hit.has(bodies[bond.i].handle) || hit.has(bodies[bond.j].handle)) cut(bond, "contact");
+    else if (Math.abs(Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z) - bond.rest) > STRAIN_M) cut(bond, "strain");
+  }
+}
+function fire() {
+  if (fired) return; fired = true;
+  ball = world.createRigidBody(R.RigidBodyDesc.dynamic().setTranslation(-0.2, 0.6, 3).setLinvel(0, 0, -15).setCcdEnabled(true));
+  world.createCollider(R.ColliderDesc.ball(0.15).setDensity(8000), ball);
+}
+function getState() {
+  return { steps, bonds: bonds.length, intact: bonds.filter((b) => b.joint).length, broken,
+           pieces: bodies.map((b) => { const p = b.translation(); return [+p.x.toFixed(6), +p.y.toFixed(6), +p.z.toFixed(6)]; }) };
+}
+const cv = document.getElementById("c"), cx = cv.getContext("2d"), hud = document.getElementById("hud");
+function draw() {   // a side view (x, y) and a top view (x, z), enough to see a wall come apart
+  cx.clearRect(0, 0, cv.width, cv.height);
+  const s = 160, ox = cv.width / 2, oy = cv.height - 20;
+  pieces.forEach((p, k) => {
+    const q = bodies[k].translation();
+    cx.fillStyle = "#c96"; cx.fillRect(ox + (q.x - p.half[0]) * s, oy - (q.y + p.half[1]) * s, 2 * p.half[0] * s - 1, 2 * p.half[1] * s - 1);
+  });
+  if (ball) { const q = ball.translation(); cx.fillStyle = "#9cf"; cx.beginPath(); cx.arc(ox + q.x * s, oy - q.y * s, 0.15 * s, 0, 7); cx.fill(); }
+  const st = getState();
+  hud.textContent = `bonds ${st.intact} of ${st.bonds}  broken ${st.broken.length}  space fires, R resets`;
+}
+window.__game = {
+  actions: ["fire", "reset"],
+  step(dt) { for (let k = Math.max(1, Math.round(dt / DT)); k > 0; k--) tick(); },
+  getState,
+  sendAction(name, down) { if (!down) return; if (name === "fire") fire(); if (name === "reset") reset(); },
+};
+reset();
+addEventListener("keydown", (e) => { if (e.key === " ") fire(); if (e.key === "r" || e.key === "R") reset(); });
+(function loop() { tick(); draw(); requestAnimationFrame(loop); })();
+</script>
+</body>
+</html>

@@ -5,6 +5,7 @@ Method · `method:weight-judge-scores-by-their-logprobs`
 LLM-as-a-Verifier computes a continuous score from the probabilities of allowed score tokens and can average across criteria and repeated checks.
 
 - Source: https://arxiv.org/html/2607.05391v1
+- First published 2026-07-06 (day; first version of the paper) · [source](https://arxiv.org/abs/2607.05391v1)
 - Also called: g-eval weighting, llm-as-a-verifier, logprob scoring
 
 ## When to use

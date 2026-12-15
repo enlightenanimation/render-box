@@ -5,7 +5,9 @@ Method · `method:decompose-one-image-into-world-plate-objects-and-sounds`
 Survey one image literally into JSON of rigid objects, generate each object as its own 3D model, remove them with a removal-only edit into a clean plate, build the world from the plate, then add sounds.
 
 - Source: https://github.com/neilsonnn/image-blaster/blob/4acb43ba126a12358f71838d1b1a05e856b10eaf/.claude/agents/image-blast-plate.md
+- First published 2026-04-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/neilsonnn/image-blaster)
 - Also called: clean plate, image to 3d scene, image to world, object extraction
+- 'clean plate' also names, in rank order: `style:footage-with-vfx`
 - 'image to 3d scene' also names, in rank order: `method:decompose-a-reference-image-into-objects-then-generate-and-lay-out-each`
 
 ## When to use

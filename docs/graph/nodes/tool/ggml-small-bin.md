@@ -8,6 +8,7 @@ Whisper small speech-recognition model in ggml format, loaded by whisper.cpp for
 - Pinned at: 5359861c739e955e79d9a303bcbc70fb988958b1
 - Licence: MIT
 - Status: in the open image
+- First published 2023-03-22 (day; first commit of the model repository) · [source](https://huggingface.co/ggerganov/whisper.cpp/commits/main)
 
 ## Links
 

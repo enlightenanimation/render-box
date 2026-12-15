@@ -7,6 +7,7 @@ Open push-pull modeller for Mac, Windows and Linux that opens SketchUp files, bu
 - Source: https://github.com/jasonsutter87/sketchcraft
 - Pinned at: e1e87d7ced38c921a596134d28ade84b84e9a901
 - Licence: MIT
+- First published 2026-11-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/jasonsutter87/sketchcraft)
 - Also called: sketchup alternative
 
 ## Links

@@ -36,7 +36,7 @@ import re
 import subprocess
 import sys
 import types
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -47,18 +47,24 @@ SKIP_NAMES = ("__pycache__", ".DS_Store")
 INDEX_DIR = "docs/index"
 #: The knowledge graph ``build_graph.py`` writes: ``graph.json`` and a page per node, listed by the graph itself.
 GRAPH_DIR = "docs/graph"
+#: One file a style; each is a node of the graph (``build_graph.py``), not a document of this index.
+STYLES_DIR = "docs/styles"
 #: The source decisions the graph was built from (``build_graph.py``): one per bookmark, post, project, repository and
 #: file read inside them, and the public node each included one names. Served beside the graph (``guides.py``).
 GRAPH_SOURCES = "docs/index/graph-sources.json"
 #: Words shaped like a check id (two capitals and two digits) that are not one: ``RT60`` is a reverb time.
 NOT_CHECK_IDS = frozenset({"RT60"})
-OUTPUTS = ("index.json", "llms.txt")
+OUTPUTS = ("index.json", "llms.txt", "llms-map.txt")
 #: The retrieval benchmark's current scores (``graph_bench.py`` on ``graph-probes.json``), rewritten with the graph.
 BENCH = "graph-bench.json"
 #: Where an agent begins, in reading order, with the reason to read each.
 START_HERE = (
     ("README.md", "What the engine does, shown in pictures, and where to begin."),
+    ("docs/loop.md", "The eight steps every project follows: look first, look up, source only, one trigger, judge, climb."),
+    ("docs/grid-list.md", "Every project type, style, simulation task type and physical system on one page, to pick from."),
     ("docs/agents.md", "Connecting an agent over MCP, the skills, worlds and sessions, and the studio kit."),
+    ("skills/render-box-planning/SKILL.md", "Define the creative goal, find the method and style, and judge the result."),
+    ("skills/render-box-worlds/SKILL.md", "Reopen or branch a project, render a numbered source version and compare results."),
     ("skills/render-box/SKILL.md", "The call flow every render uses: ops, inputs, calls, outputs, errors."),
     ("docs/first-render.md", "Installing the engine, one verified render, the usual snags and what it runs on."),
     ("skills/render-studio/SKILL.md", "The router for a staged film: picks the next stage, its route and skill."),
@@ -242,6 +248,9 @@ TOOL_NAMES: Mapping[str, tuple[str, ...]] = {
     "tone": ("Tone.js", "npm:tone", "`tone`"),
     "yunet-2023mar": ("YuNet",), "sface-2021dec": ("SFace",),
     "beat_this-final0": ("beat_this",), "beat_this-small0": ("beat_this",),
+    "antv-infographic": ("AntV",), "inworld-voice-isolation": ("Inworld",), "pmtiles-js": ("PMTiles",),
+    "sea-raft-code": ("SEA-RAFT",), "sea-raft-m-spring": ("SEA-RAFT",),
+    "lavasr-v2-enhancer": ("LavaSR",), "lavasr-denoiser": ("LavaSR",),
 }
 
 
@@ -605,7 +614,7 @@ def docs_section(tree: Tree) -> list[dict[str, Any]]:
     """Every document under ``docs/`` except this index's own folder."""
     rows = []
     for rel in [*tree.walk("docs"), *(p for p in tree.top[1] if p.endswith(".md")), "examples/README.md"]:
-        if rel.startswith((INDEX_DIR + "/", GRAPH_DIR + "/")) or not rel.endswith(".md"):
+        if rel.startswith((INDEX_DIR + "/", GRAPH_DIR + "/", STYLES_DIR + "/", "docs/systems/", "docs/benchmarks/", "docs/pipelines/")) or not rel.endswith(".md"):
             continue
         text = tree.read(rel)
         if not text:
@@ -864,6 +873,73 @@ def render_llms(index: Mapping[str, Any]) -> str:
     return "\n".join(out) + "\n"
 
 
+# -- llms-map.txt: what docs_get answers with no path ------------------------------------------------------------------
+
+#: The ceiling of the short map: one tool result an agent reads whole (field run, 14 Dec: the 89 KB llms.txt was not).
+MAP_MAX_BYTES = 8 * 1024
+#: What Render Box makes, one line a kind.
+MAP_KINDS = (
+    ("Films and shorts", "staged short films, ads, explainers, music videos and captioned social cuts, brief to delivery"),
+    ("Pictures and design", "key art, posters, comics, sprites, infographics, slides, print and packaging"),
+    ("3D, characters and motion", "Blender scenes, assets, rigs, motion capture from video, turnarounds, splats"),
+    ("Faces and people", "talking heads, lip sync, identity kept across shots, face and pose tracking"),
+    ("Voice, music and sound", "speech, voice conversion, music, sound design, mixing and loudness"),
+    ("Simulation and robotics", "physics, fluids, FEM, robots, sensors, datasets and policies, each with a verifier"),
+    ("Pages, data and documents", "web captures, charts, diagrams, Typst and PDF reports, interactive pieces"),
+    ("Checks", "measure operations that judge a render by numbers before any vote"),
+)
+#: How to search, with three queries an agent would ask.
+MAP_QUERIES = ("a 30 second product ad with captions for TikTok", "keep the same character's face across shots",
+               "simulate cloth falling on a chair and render it")
+#: The entry pages by task: each path must be a skill, document or start page the index lists.
+MAP_ENTRIES = (
+    ("Plan any project: goal, method, style, judging", "skills/render-box-planning/SKILL.md"),
+    ("Every render call: ops, inputs, outputs, errors", "skills/render-box/SKILL.md"),
+    ("Pick a project type or style from the whole grid", "docs/grid-list.md"),
+    ("Hosted generators: image, video and 3D models, inputs and prices", "skills/render-box-generators/SKILL.md"),
+    ("A natural talking head", "skills/render-box-natural-talking-head/SKILL.md"),
+    ("One identity across shots", "skills/render-box-identity/SKILL.md"),
+    ("Character sheets from references", "skills/render-box-character-sheet-from-references/SKILL.md"),
+    ("The world tree: versions, branches, compare", "skills/render-box-worlds/SKILL.md"),
+    ("Hosted voice, music and effects", "skills/render-box-hosted-voice-music-and-effects/SKILL.md"),
+    ("A staged short film, stage by stage", "skills/render-studio/SKILL.md"),
+    ("A social short with captions", "skills/render-box-social-short-with-captions/SKILL.md"),
+    ("A product ad", "skills/render-box-product-ad/SKILL.md"),
+    ("Blender scenes and 3D assets", "skills/render-box-3d-assets/SKILL.md"),
+    ("Cutouts, inpainting, tracking and depth", "skills/render-box-detect-track-depth/SKILL.md"),
+    ("A simulation study", "skills/render-box-simulation-study/SKILL.md"),
+    ("Running the engine yourself", "docs/first-render.md"),
+)
+
+
+def render_map(index: Mapping[str, Any]) -> str:
+    """The short map ``docs_get`` answers with no path: the kinds of work, how to search, the entry pages by task and
+    where the full list is. No per-operation list: ``docs_list`` with ``q`` finds those."""
+    known = {row["path"] for row in (*index["skills"], *index["docs"], *index["start_here"])}
+    missing = [path for _, path in MAP_ENTRIES if path not in known]
+    if missing:
+        raise SystemExit(f"build_index: the short map names {', '.join(missing)}, which the index does not list")
+    full = index["llms_txt"]
+    out = ["# Render Box: the short map", "",
+           "Render Box renders, edits, simulates and measures media on cloud machines, called over MCP or HTTP. Every "
+           "file lives in a versioned world, and every result can be checked by a measure operation.", "",
+           "## What it makes", ""]
+    out += [f"- {kind}: {what}." for kind, what in MAP_KINDS]
+    out += ["", "## How to find anything", "",
+            "Ask in plain words: `docs_list` (hosted `render_docs`) with `q` returns ranked guides, skills and facts with "
+            "their paths; `docs_get` with `path` reads one. Read a skill before you start a paid call. For example:", ""]
+    out += [f"- `q`: \"{query}\"" for query in MAP_QUERIES]
+    out += ["", "## Start by task", ""]
+    out += [f"- {task}: `{path}`" for task, path in MAP_ENTRIES]
+    out += ["", "## The full list", "",
+            f"Every document, skill, stage, operation and example, in one long file: `{full}` (read it with `docs_get` and "
+            f"that path). The machine-readable index with every field: `{full.rsplit('/', 1)[0]}/index.json`.", ""]
+    text = "\n".join(out)
+    if len(text.encode("utf-8")) > MAP_MAX_BYTES:
+        raise SystemExit(f"build_index: the short map is {len(text.encode())} bytes, over {MAP_MAX_BYTES}")
+    return text
+
+
 # -- the counts the guides state ---------------------------------------------------------------------------------------
 
 #: Numbers as the guides write them in words.
@@ -871,7 +947,17 @@ NUMBER_WORDS = ("zero", "one", "two", "three", "four", "five", "six", "seven", "
                 "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty",
                 "twenty-one", "twenty-two", "twenty-three", "twenty-four", "twenty-five", "twenty-six", "twenty-seven",
                 "twenty-eight", "twenty-nine", "thirty", "thirty-one", "thirty-two", "thirty-three", "thirty-four",
-                "thirty-five")
+                "thirty-five", "thirty-six", "thirty-seven", "thirty-eight", "thirty-nine", "forty",
+                "forty-one", "forty-two", "forty-three", "forty-four", "forty-five", "forty-six", "forty-seven",
+                "forty-eight", "forty-nine",
+                "fifty", "fifty-one", "fifty-two", "fifty-three", "fifty-four", "fifty-five", "fifty-six",
+                "fifty-seven", "fifty-eight", "fifty-nine", "sixty", "sixty-one", "sixty-two", "sixty-three",
+                "sixty-four", "sixty-five", "sixty-six", "sixty-seven", "sixty-eight", "sixty-nine", "seventy",
+                "seventy-one", "seventy-two", "seventy-three", "seventy-four", "seventy-five", "seventy-six",
+                "seventy-seven", "seventy-eight", "seventy-nine", "eighty", "eighty-one", "eighty-two",
+                "eighty-three", "eighty-four", "eighty-five", "eighty-six", "eighty-seven", "eighty-eight",
+                "eighty-nine", "ninety", "ninety-one", "ninety-two", "ninety-three", "ninety-four", "ninety-five",
+                "ninety-six", "ninety-seven", "ninety-eight", "ninety-nine")
 #: The table of every operation by area in ``docs/ml-models.md``: the section it sits in, and its width.
 AREA_SECTION, AREA_COLUMNS = "## Operations by area", 4
 
@@ -901,12 +987,11 @@ def set_count(rel: str, text: str, pattern: str, values: Sequence[str]) -> str:
 STATE_PAGE = "docs/tool-state.md"
 STATE_HEAD = """# What each tool does to state
 
-Every op and every verb says on its own row what it does to state: whether its outputs become a world's source, are
-derived from it, only read it, or are plain files. `GET /render/ops` lists an op's class as `state`, `verb_list` a
-verb's. Keep an op's outputs in a world by its class: `world_source` as source paths (typed in `world.types.json` when
-they merge by unit), `world_derived` under `derived/`, rebuilt after its source changes, `reads` reports beside the
-version they read, and `files` as assets taken whole. A merge then acts by path: it merges source, rebuilds derived
-paths and never blends an asset. `docs/index/build_index.py` writes this page from the rows; edit the rows, never it.
+An operation’s `state` in `GET /render/ops` describes the role of its results. The verb rows in `verb_list` describe reads and writes.
+A source-only project holds `world.render.json`, editable code and selected source assets. Keep previews, caches,
+reports, intermediate results and exports outside the world. Associate each job with the numbered source version
+it read. Older unrestricted worlds may contain derived paths, which are rebuilt rather than merged.
+`docs/index/build_index.py` writes this page from the tool rows.
 
 """
 
@@ -1029,12 +1114,47 @@ def render_files(tree: Tree) -> dict[str, str]:
     return render_all(tree)[0]
 
 
+GRID_LIST = "docs/grid-list.md"
+
+
+def grid_list_text() -> str:
+    """The list page: every row and column of both grids with its slug and one cue line, small enough to hand a
+    language model whole when a search names no entry with confidence. Written from ``grid.json`` and ``grid2.json``."""
+    def lines(entries: Sequence[Mapping[str, Any]], cue: Callable[[Mapping[str, Any]], str]) -> str:
+        return "".join(f"- `{e['slug']}` {e['name']}: {cue(e)}\n" for e in entries)
+
+    def phrases(entry: Mapping[str, Any]) -> str:
+        said, size = [], 0
+        for phrase in entry.get("aliases") or ():
+            if phrase.isascii() and phrase.lower() != entry["name"].lower() and size + len(phrase) <= 64:
+                said.append(phrase)
+                size += len(phrase) + 2
+            if len(said) == 4:
+                break
+        return ", ".join(said) or entry["name"].lower()
+
+    one, two = (json.loads((HERE / name).read_text(encoding="utf-8")) for name in ("grid.json", "grid2.json"))
+    text = ("---\nname: grid-list\ndescription: Every project type, style, simulation task type and physical system "
+            "with its slug and a few phrases people use for it. Pick the closest when a search names none.\n---\n"
+            "# The grid list\n\nWritten by `docs/index/build_index.py`; never edit it. Pick the closest entry, then "
+            "read `skills/render-box-<project-or-task slug>/SKILL.md`, `docs/styles/<style slug>.md` or the system's "
+            "entry in the graph. A search (`docs_list {q}`) names the cell where a project meets a style.\n\n"
+            "## Project types\n\n" + lines(one["rows"], phrases) + "\n## Styles\n\n" + lines(one["columns"], phrases)
+            + "\n## Simulation task types\n\n" + lines(two["rows"], lambda e: e.get("summary") or phrases(e))
+            + "\n## Physical systems\n\n" + lines(two["columns"], phrases))
+    # Handed whole to a model when a search names no entry: about 5,300 tokens for 51 project types, 52 styles, 29 task
+    # types and 26 systems (14 Dec 2026, raised from 15,000 when both grids grew by half).
+    if len(text) > 20000:
+        raise SystemExit(f"build_index: {GRID_LIST} is {len(text)} characters; keep it under 20,000")
+    return text
+
+
 def render_all(tree: Tree) -> tuple[dict[str, str], dict[str, str]]:
     """Both outputs as text, keyed by file name, and the guides whose counts the index sets, keyed by their
     engine-relative path."""
     index = build_index(tree)
     return ({"index.json": json.dumps(index, indent=1, sort_keys=True, ensure_ascii=False) + "\n",
-             "llms.txt": render_llms(index)}, counted_guides(tree, index))
+             "llms.txt": render_llms(index), "llms-map.txt": render_map(index)}, {**counted_guides(tree, index), GRID_LIST: grid_list_text()})
 
 
 def load_build_graph() -> types.ModuleType:

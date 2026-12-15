@@ -5,6 +5,7 @@ Method · `method:edit-media-through-self-verifying-ffmpeg-tools-in-a-fixed-chai
 Let an agent edit video and audio through task tools that probe their own input, refuse what they cannot do, verify what they wrote and print a JSON result; chain colour, cut, join, silence, fit, caption, sync, audio, loudness, export, then check against the platform.
 
 - Source: https://github.com/kajisho5/ffmpeg-skill/blob/f282621d55f25e8ded02afb369e7b996918b6854/docs/roadmap.md
+- First published 2026-09-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/kajisho5/ffmpeg-skill)
 - Also called: agent video editing, ffmpeg skill, loudness normalise, platform check, reel export
 - 'ffmpeg skill' also names, in rank order: `repo:kajisho5/ffmpeg-skill`
 

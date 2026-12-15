@@ -6,6 +6,7 @@ MCP server letting an agent attach to a live Chrome session to inspect tabs.
 
 - Source: https://developer.chrome.com/blog/chrome-devtools-mcp-debug-your-browser-session
 - Licence: Apache-2.0
+- First published 2025-09-11 (day; repository the project page links to, created on GitHub (https://developer.chrome.com/blog/chrome-devtools-mcp-debug-your-browser-session)) · [source](https://api.github.com/repos/ChromeDevTools/chrome-devtools-mcp)
 - Also called: devtools mcp
 
 ## Links

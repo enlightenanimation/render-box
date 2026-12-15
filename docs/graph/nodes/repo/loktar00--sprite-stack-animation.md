@@ -7,6 +7,7 @@ Starter kit and agent skill drawing sprite-stacked characters on 2D canvas with 
 - Source: https://github.com/loktar00/sprite-stack-animation
 - Pinned at: db7b2bb10ddc41c0d5c9539015062a24c3b1ac30
 - Licence: MIT
+- First published 2026-11-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/loktar00/sprite-stack-animation)
 - Also called: sprite-stack-animation
 
 ## Links

@@ -1,0 +1,25 @@
+{
+ "kind": "render.reset.v1",
+ "fixed": {},
+ "variables": [
+  {
+   "target": "body:needle/pos.xy",
+   "uniform": {
+    "lo": [
+     -0.07,
+     -0.13999999999999999
+    ],
+    "hi": [
+     -0.030000000000000002,
+     -0.09999999999999999
+    ]
+   }
+  }
+ ],
+ "reject": [],
+ "settle_steps": 50,
+ "frozen": {
+  "count": 20,
+  "seed": 0
+ }
+}

@@ -7,6 +7,7 @@ Script or audio to lip-synced 2D cut-out video; the animation is a CSV with one 
 - Source: https://github.com/automate-animation/synctoon
 - Pinned at: c7bb8942a2ecfc81b4d39fa495e611d9a7cb0efb
 - Licence: GPL-3.0
+- First published 2024-08-17 (day; repository created on GitHub) · [source](https://api.github.com/repos/Automate-Animation/synctoon)
 - Also called: 2d cutout lipsync, dope sheet csv
 - 'synctoon' also names, in rank order: `method:drive-2d-puppet-head-and-eye-direction-from-word-span-json`
 

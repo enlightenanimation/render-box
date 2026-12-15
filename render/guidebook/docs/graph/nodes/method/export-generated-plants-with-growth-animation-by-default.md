@@ -5,6 +5,7 @@ Method · `method:export-generated-plants-with-growth-animation-by-default`
 Every generated tree, vine or crop ships with a growth animation baked as morph targets plus a root bone: branches grow causally from parent tips, leaves pop with springy overshoot, crops follow staged development with a fixed stem base.
 
 - Source: https://github.com/koerye/foliage-mass-prototype/blob/f875982283371b958a6f3e0aa26d4707b14ddcf6/docs/growth-animation-algorithm.md
+- First published 2026-11-20 (day; repository created on GitHub) · [source](https://api.github.com/repos/koerye/foliage-mass-prototype)
 - Also called: crop growth stages, plant growth animation, tree growth morph targets
 
 ## When to use

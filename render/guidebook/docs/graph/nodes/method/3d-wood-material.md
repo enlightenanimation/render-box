@@ -5,6 +5,7 @@ Method · `method:3d-wood-material`
 Read one small mip-filtered periodic noise field at several stretches inside the fragment shader so rings, latewood, pores, fibres, rays and tool marks share one wandering grain feeding colour, roughness and relief, each fading by its own footprint.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/3d/3d-wood-material/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: end grain, growth rings, procedural wood, wood shader
 
 ## When to use

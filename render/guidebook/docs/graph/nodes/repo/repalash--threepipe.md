@@ -7,6 +7,7 @@ TypeScript three.js framework for viewers and configurators with a browser edito
 - Source: https://github.com/repalash/threepipe
 - Pinned at: 22e60ca1980038c64d4fb4661ac2b8dab0cb1b52
 - Licence: Apache-2.0
+- First published 2023-05-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/repalash/threepipe)
 - Also called: threepipe
 
 ## Links

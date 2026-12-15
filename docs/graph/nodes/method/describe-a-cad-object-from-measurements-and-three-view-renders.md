@@ -6,6 +6,7 @@ Write an accessible, narratable description of a part or assembly from its measu
 
 - Source: https://github.com/partcad/partcad/blob/1e358c3fe054f065ba7e69f849b0ecbd3fc46286/ai-agents/common/skills/describe/SKILL.md
 - Licence: Apache-2.0
+- First published 2023-08-17 (day; repository created on GitHub) · [source](https://api.github.com/repos/partcad/partcad)
 - Also called: alt text for cad, cad description
 
 ## When to use

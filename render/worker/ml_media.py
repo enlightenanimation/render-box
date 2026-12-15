@@ -4,7 +4,7 @@ grade, relighting, smoother motion and upscaling.
 
 ``python -I ml_media.py <verb> <spec json>`` runs one verb in ``/work/scratch`` with the interpreter the image's record
 names ``python.mlg`` (PyTorch with CUDA, which also runs on a CPU machine). The spec is ``{params, inputs, room,
-tools: {ffmpeg, ffprobe, models, seedvr2, moge, liveportrait, blender}, codec}``; outputs go under ``out/``. Every verb picks the GPU when PyTorch
+tools: {ffmpeg, ffprobe, models, seedvr2, da3, liveportrait, blender}, codec}``; outputs go under ``out/``. Every verb picks the GPU when PyTorch
 sees one and the CPU otherwise; ``upscale`` needs the GPU. A verb that cannot finish prints ``TOOL_FAILED <reason>`` and
 exits 1. No verb uses the network: the weights are in the image at pinned revisions (``images/ml/models.txt``).
 
@@ -19,7 +19,8 @@ exits 1. No verb uses the network: the weights are in the image at pinned revisi
 - ``grade_match``: ModFlows (MIT), its colour flow sampled into a 33-point LUT, so the grade stays editable.
 - ``relight``: Depth Anything V2 Small (Apache-2.0), normals from its depth, one directional light.
 - ``interpolate``: FILM (Apache-2.0). ``upscale``: SeedVR2 3B (Apache-2.0).
-- ``geometry``: MoGe-2 ViT-B (MIT) on a still: metric depth, normals and the camera's field of view.
+- ``geometry``: Depth Anything 3 Base with Metric Video Depth Anything Small (both Apache-2.0) on a still: metric depth,
+  normals and the camera's field of view.
 - ``lift_to_splat``: a still and its depth (``geometry``'s, or Depth Anything V2 Small's scaled by the caller) as
   Gaussian splats, ported from WorldGen's ``convert_rgbd_to_gs`` (Apache-2.0). It loads PyTorch only for the fallback.
 - ``mocap``: MoCapAnything V2 (MIT) on a filmed body, with DINOv2-L (Apache-2.0) and the image's BiRefNet lite matte
@@ -67,6 +68,19 @@ class MlFailure(Exception):
 
 def fail(reason: str) -> None:
     raise MlFailure(reason)
+
+
+def consent_gate(params: Mapping[str, Any], names: tuple[str, ...], kind: str) -> dict[str, Any]:
+    """The call's consent record (``consent_record.py``), checked before any model loads; what the report keeps."""
+    import importlib.util  # noqa: PLC0415
+
+    found = importlib.util.spec_from_file_location("consent_record", Path(__file__).with_name("consent_record.py"))
+    record = importlib.util.module_from_spec(found)
+    found.loader.exec_module(record)
+    try:
+        return record.gate(params, names, getattr(record, kind))
+    except record.ConsentRefusal as refused:
+        raise MlFailure(str(refused)) from None
 
 
 # -- media ---------------------------------------------------------------------------------------------------------
@@ -207,6 +221,47 @@ def report(doc: Mapping[str, Any], started: float, ran_on: str | None = None) ->
     use PyTorch names the device it ran on, so reporting it loads no PyTorch."""
     (OUT / "report.json").write_text(json.dumps(doc, indent=1, sort_keys=True) + "\n")
     print(json.dumps({"device": ran_on or device(), "work_s": round(time.time() - started, 2)}), flush=True)
+
+
+class Flicker:
+    """Brightness change between neighbouring frames, source against output, read over about 64 blocks across: how much
+    a frame-by-frame repair adds flicker. The limits match the shared clip helper's (worker/video_region_fix.py)."""
+
+    MAX, LEVELS = 1.5, 1.0
+
+    def __init__(self) -> None:
+        self.before: tuple[Any, Any] | None = None
+        self.sums, self.pairs = [0.0, 0.0], 0
+
+    @staticmethod
+    def small(frame: Any) -> Any:
+        """A BGR frame's brightness averaged over square blocks, about 64 blocks across."""
+        import numpy as np  # noqa: PLC0415
+
+        grey = np.asarray(frame, np.float32) @ np.array([0.114, 0.587, 0.299], np.float32)
+        side = max(1, grey.shape[1] // 64)
+        h, w = grey.shape[0] // side * side, grey.shape[1] // side * side
+        return grey[:h, :w].reshape(h // side, side, w // side, side).mean(axis=(1, 3))
+
+    def add(self, source: Any, output: Any) -> None:
+        s, o = self.small(source), self.small(output)
+        if self.before is not None:
+            ps, po = self.before
+            self.sums[0] += float(abs(s - ps).mean())
+            self.sums[1] += float(abs(o - po).mean())
+            self.pairs += 1
+        self.before = (s, o)
+
+    def report(self) -> dict[str, Any]:
+        if not self.pairs:
+            return {"frame_pairs": 0, "steady": None, "note": "fewer than two frames"}
+        src, out = (v / self.pairs for v in self.sums)
+        return {"frame_pairs": self.pairs, "source": round(src, 4), "output": round(out, 4),
+                "output_over_source": None if src < 1e-6 else round(out / src, 4),
+                "steady": bool(out <= max(self.MAX * src, src + self.LEVELS)),
+                "limits": {"output_over_source_max": self.MAX, "or_added_levels_max": self.LEVELS},
+                "note": "mean absolute brightness change between neighbouring frames, averaged over about 64 blocks across, in "
+                        "8-bit levels; the limits are design values, not measured on filmed clips"}
 
 
 # -- speak -----------------------------------------------------------------------------------------------------------
@@ -572,6 +627,7 @@ def lip_sync(spec: Mapping[str, Any]) -> None:
     from transformers import AutoFeatureExtractor, WhisperModel  # noqa: PLC0415
 
     p, started = spec["params"], time.time()
+    granted = consent_gate(p, ("video", "audio"), "NEW_LINE")
     clip = Clip(spec["tools"], p["video"])
     frames = clip.load(int(p.get("max_frames", 600)))
     heard_at = subprocess.run([spec["tools"]["ffmpeg"], "-nostdin", "-v", "error", "-y", *LOCAL, "-i", p["audio"], "-map",
@@ -691,7 +747,7 @@ def lip_sync(spec: Mapping[str, Any]) -> None:
                               .astype(np.int16))[matte == 0].max(initial=0)) for i, (new, matte) in patches.items()), default=0)
     follows = {"before": follow([opening(q) if q is not None else 0.0 for q in found[:spoken]], loud),
                "after": follow([opening(q) if q is not None else 0.0 for q in after], loud)}
-    report({"op": "video.lip_sync", "frames": spoken, "frames_read": len(frames), "fps": clip.rate, "frames_with_face": len(ids),
+    report({"op": "video.lip_sync", "consent": granted, "frames": spoken, "frames_read": len(frames), "fps": clip.rate, "frames_with_face": len(ids),
             "line_cut_s": round(max(0.0, (needed - spoken) / clip.fps), 3),
             "face_level": round(level, 1), "gain": round(gain, 3),
             "outside_matte_max_abs_diff": outside, "mouth_follows_line": follows,
@@ -886,7 +942,7 @@ def relight(spec: Mapping[str, Any]) -> None:
     lamp = Writer(spec, video_name(spec, "light"), clip.width, clip.height, clip.rate, clip.matrix)
     far = Writer(spec, video_name(spec, "depth"), clip.width, clip.height, clip.rate, clip.matrix)
     low = high = held = None
-    count, shown = 0, 0.0
+    count, shown, flicker = 0, 0.0, Flicker()
     for frame in clip.frames(limit):
         with torch.no_grad():
             d = depth(**sizes(images=cv2.cvtColor(frame, cv2.COLOR_BGR2RGB), return_tensors="pt").to(dev)) \
@@ -905,7 +961,9 @@ def relight(spec: Mapping[str, Any]) -> None:
         shown += float(lit.mean())
         linear = (frame.astype(np.float32) / 255) ** 2.2 * (ambient + key * lit[..., None] * colour)
         linear = linear / (1 + np.maximum(linear - 0.8, 0) * 0.6)   # the highlights roll off instead of clipping
-        out.put((np.clip(linear, 0, 1) ** (1 / 2.2) * 255).round().astype(np.uint8))
+        made = (np.clip(linear, 0, 1) ** (1 / 2.2) * 255).round().astype(np.uint8)
+        flicker.add(frame, made)
+        out.put(made)
         lamp.put(np.repeat((lit * 255).round().astype(np.uint8)[..., None], 3, 2))
         far.put(np.repeat((np.clip(z, 0, 1) * 255).round().astype(np.uint8)[..., None], 3, 2))
         count += 1
@@ -915,6 +973,7 @@ def relight(spec: Mapping[str, Any]) -> None:
         fail(f"{p['video']} has no frames")
     report({"op": "video.relight", "frames": count, "stopped_at_max_frames": count == limit, "azimuth": p.get("azimuth", -45), "elevation": p.get("elevation", 25),
             "light_rgb": [round(c, 4) for c in rgb], "key": key, "ambient": ambient, "mean_light": round(shown / count, 4),
+            "flicker": flicker.report(),
             "note": "one light from estimated depth: no cast shadows, and the light already in the picture stays"}, started)
 
 
@@ -936,15 +995,21 @@ def interpolate(spec: Mapping[str, Any]) -> None:
         x = torch.from_numpy(frame[..., ::-1].copy()).permute(2, 0, 1)[None].float().to(dev) / 255
         return torch.nn.functional.pad(x, (0, (-clip.width) % 64, 0, (-clip.height) % 64), mode="replicate")
 
-    before, count, made = None, 0, 0
+    before, count, made, flicker = None, 0, 0, Flicker()
+    steps: list[float] = []
     with torch.no_grad():
         for frame in clip.frames(limit):
             if before is not None:
                 a, b = tensor(before), tensor(frame)
                 for k in range(1, factor):
                     x = film(a, b, torch.full((1, 1), k / factor, device=dev))[0, :, :clip.height, :clip.width]
-                    out.put((x.clamp(0, 1) * 255).round().byte().permute(1, 2, 0).cpu().numpy()[..., ::-1])
+                    middle = (x.clamp(0, 1) * 255).round().byte().permute(1, 2, 0).cpu().numpy()[..., ::-1]
+                    flicker.add(frame if k * 2 >= factor else before, middle)   # each made frame against its nearer source
+                    out.put(middle)
                     made += 1
+                last = Flicker.small(before)
+                steps.append(float(abs(Flicker.small(frame) - last).mean()))
+            flicker.add(frame, frame)
             out.put(frame)
             before, count = frame, count + 1
         if before is None:
@@ -954,7 +1019,11 @@ def interpolate(spec: Mapping[str, Any]) -> None:
     out.close()
     report({"op": "video.interpolate", "factor": factor, "frames_in": count, "frames_made": made,
             "stopped_at_max_frames": count == limit,
-            "rate_in": clip.rate, "rate_out": f"{int(n) * factor}/{d or 1}"}, started)
+            "rate_in": clip.rate, "rate_out": f"{int(n) * factor}/{d or 1}",
+            "flicker": {**flicker.report(), "source_step_mean": round(sum(steps) / len(steps), 4) if steps else None,
+                        "read_as": "source is each output frame's nearer source frame, so a made frame that jumps away "
+                                   "from both its neighbours raises output above source; a smooth in-between keeps "
+                                   "output near source_step_mean, the source's own change per frame"}}, started)
 
 
 # -- upscale ---------------------------------------------------------------------------------------------------------------
@@ -1001,12 +1070,18 @@ def upscale(spec: Mapping[str, Any]) -> None:
     first = cv2.imread(str(names[0]))
     out = Writer(spec, video_name(spec, "upscaled"), first.shape[1] // 2 * 2, first.shape[0] // 2 * 2, clip.rate, "bt709",
                  p["video"] if clip.sound else None)
+    reader, flicker = cv2.VideoCapture(str(source)), Flicker()
     for name in names:
         picture = cv2.imread(str(name))
+        ok, original = reader.read()
+        if ok:
+            flicker.add(original, picture)
         out.put(picture[:first.shape[0] // 2 * 2, :first.shape[1] // 2 * 2])
+    del reader                          # OpenCV closes the clip when its reader goes
     out.close()
     report({"op": "video.upscale", "frames": len(names), "stopped_at_max_frames": count == limit, "from": [clip.width, clip.height],
             "to": [first.shape[1], first.shape[0]],
+            "flicker": flicker.report(),
             "note": "detail is invented by the model: do not use it as evidence of what a camera saw"}, started)
 
 
@@ -1435,8 +1510,12 @@ def from_audio(spec: Mapping[str, Any]) -> None:
 
 # -- geometry and lift_to_splat ------------------------------------------------------------------------------------
 
-#: MoGe-2's code and its utils3d, unpacked side by side under the ``moge`` tool folder (``images/render_ml.sh``).
-MOGE_CODE = ("code", "utils3d")
+#: Depth Anything 3's code (its ``src``) and Video Depth Anything's, unpacked side by side under the ``da3`` tool
+#: folder (``images/render_ml.sh``) and imported from there.
+DA3_CODE = ("da3/src", "vda")
+#: Metric Video Depth Anything Small's network as its repository builds it (DINOv2 ViT-S, the temporal DPT head), and
+#: the shorter side, a multiple of 14, it reads a picture at.
+VDA_SMALL, VDA_SIDE = {"encoder": "vits", "features": 64, "out_channels": [48, 96, 192, 384], "metric": True}, 518
 #: The 3D Gaussian splatting PLY layout Blender 5.3 imports as a point cloud (``worker/blender_splats.py``).
 SPLAT_FIELDS = ("x", "y", "z", "nx", "ny", "nz", "f_dc_0", "f_dc_1", "f_dc_2", "opacity", "scale_0", "scale_1",
                 "scale_2", "rot_0", "rot_1", "rot_2", "rot_3")
@@ -1465,46 +1544,131 @@ def fov_deg(focal: float) -> float:
     return math.degrees(2 * math.atan(0.5 / focal))
 
 
+def _depth_code(root: Path) -> None:
+    """Depth Anything 3's and Video Depth Anything's code on the path. Three imports their API module names serve
+    nothing this verb calls (export writers, multi-view pose alignment, and EasyDict, an LGPL package), so they are
+    named here instead of installed: a call into either export or alignment stops with its reason."""
+    import types  # noqa: PLC0415
+
+    sys.path[:0] = [str(root / part) for part in DA3_CODE]
+
+    def unused(name: str) -> Any:
+        def stop(*_args: Any, **_kwargs: Any) -> None:
+            raise RuntimeError(f"{name} is not part of image.geometry")
+        return stop
+
+    for module, names in (("depth_anything_3.utils.export", ("export",)),
+                          ("depth_anything_3.utils.pose_align", ("align_poses_umeyama", "batch_align_poses_umeyama"))):
+        sys.modules[module] = types.ModuleType(module)
+        for name in names:
+            setattr(sys.modules[module], name, unused(f"{module}.{name}"))
+
+    class EasyDict(dict):
+        def __getattr__(self, name: str) -> Any:
+            try:
+                return self[name]
+            except KeyError as missing:
+                raise AttributeError(name) from missing
+
+    sys.modules["easydict"] = types.ModuleType("easydict")
+    sys.modules["easydict"].EasyDict = EasyDict
+
+
+def point_normals(depth: Any, k: Any, mask: Any) -> Any:
+    """Unit normals (OpenCV camera frame, facing the camera) from the point map ``depth`` unprojected through ``k``:
+    the cross product of its two image-axis gradients; zero where a pixel or a neighbour has no depth."""
+    import numpy as np  # noqa: PLC0415
+
+    height, width = depth.shape
+    u, v = np.meshgrid(np.arange(width, dtype=np.float32), np.arange(height, dtype=np.float32))
+    pts = np.stack([(u - k[0, 2]) / k[0, 0] * depth, (v - k[1, 2]) / k[1, 1] * depth, depth], -1)
+    dy, dx = np.gradient(pts, axis=(0, 1))
+    n = np.cross(dy, dx)
+    norm = np.linalg.norm(n, axis=-1, keepdims=True)
+    good = mask & (norm[..., 0] > 0)
+    for axis in (0, 1):   # a gradient across a hole is not a surface
+        good &= np.roll(mask, 1, axis) & np.roll(mask, -1, axis)
+    return np.where(good[..., None], n / np.maximum(norm, 1e-12), 0).astype(np.float32)
+
+
+def metric_depth(net: Any, rgb: Any, dev: str) -> Any:
+    """Metric Video Depth Anything Small on one picture (a clip of one frame): metres, at the picture's size."""
+    import cv2  # noqa: PLC0415
+    import numpy as np  # noqa: PLC0415
+    import torch  # noqa: PLC0415
+
+    height, width = rgb.shape[:2]
+    scale = VDA_SIDE / min(height, width)
+    size = (max(14, int(math.ceil(width * scale / 14)) * 14), max(14, int(math.ceil(height * scale / 14)) * 14))
+    x = cv2.resize(rgb, size, interpolation=cv2.INTER_CUBIC).astype(np.float32) / 255
+    x = (x - np.array([0.485, 0.456, 0.406], np.float32)) / np.array([0.229, 0.224, 0.225], np.float32)
+    x = torch.from_numpy(x).permute(2, 0, 1)[None, None].to(dev)
+    with torch.no_grad(), torch.autocast(device_type=dev, enabled=dev == "cuda"):
+        out = net(x)[0, 0].float().cpu().numpy()
+    return cv2.resize(out, (width, height), interpolation=cv2.INTER_LINEAR)
+
+
 def geometry(spec: Mapping[str, Any]) -> None:
-    """MoGe-2 ViT-B (MIT) on one still: metric depth, normals, a mask of what has depth and the camera's intrinsics."""
+    """One still's metric depth, normals, a mask of what has depth and the camera's intrinsics: Depth Anything 3 Base
+    (Apache-2.0) for the depth's shape and the camera, Metric Video Depth Anything Small (Apache-2.0) for its metres."""
     import cv2  # noqa: PLC0415
     import numpy as np  # noqa: PLC0415
     import torch  # noqa: PLC0415
 
     p, started, dev = spec["params"], time.time(), device()
-    sys.path[:0] = [str(Path(spec["tools"]["moge"]) / part) for part in MOGE_CODE]
-    from moge.model.v2 import MoGeModel  # noqa: PLC0415 - the pinned code under the moge tool folder
+    _depth_code(Path(spec["tools"]["da3"]))
+    from depth_anything_3.api import DepthAnything3  # noqa: PLC0415 - the pinned code under the da3 tool folder
+    from video_depth_anything.video_depth import VideoDepthAnything  # noqa: PLC0415
 
-    net = MoGeModel.from_pretrained(str(Path(model(spec, "moge-2-vitb-normal")) / "model.pt")).to(dev).eval()
     rgb = picture(p["image"])
     height, width = rgb.shape[:2]
     given = p.get("fov_x_deg")
-    with torch.no_grad():
-        out = net.infer(torch.from_numpy(rgb).to(dev).permute(2, 0, 1).float() / 255,
-                        resolution_level=int(p.get("resolution_level", 9)), fov_x=given, use_fp16=dev == "cuda")
-    mask = out["mask"].cpu().numpy().astype(bool)
-    depth = np.where(mask, out["depth"].cpu().numpy(), 0).astype(np.float32)
-    normal = out["normal"].cpu().numpy().astype(np.float32) if "normal" in out else np.zeros((height, width, 3), np.float32)
-    k = out["intrinsics"].cpu().numpy().astype(np.float64)
-    fx, fy = k[0, 0] * width, k[1, 1] * height
-    if not mask.any():
-        fail(f"{p['image']} has no part MoGe-2 could give a depth")
+    level = int(p.get("resolution_level", 9))
+    net = DepthAnything3.from_pretrained(model(spec, "da3-base")).to(dev).eval()
+    pred = net.inference([rgb], process_res=252 + 28 * level)
+    raw = pred.depth[0].astype(np.float32)
+    rh, rw = raw.shape
+    shape = cv2.resize(raw, (width, height), interpolation=cv2.INTER_LINEAR)
+    k_model = pred.intrinsics[0].astype(np.float64) * np.array([[width / rw], [height / rh], [1.0]])
+    k = k_model.copy()
+    if given:
+        k[0, 0] = k[1, 1] = width / (2 * math.tan(math.radians(float(given)) / 2))
+        k[0, 2], k[1, 2] = width / 2, height / 2
+    del net
+    vda = VideoDepthAnything(**VDA_SMALL)
+    vda.load_state_dict(torch.load(str(Path(model(spec, "metric-vda-small")) / "metric_video_depth_anything_vits.pth"),
+                                   map_location="cpu", weights_only=True), strict=True)
+    metres = metric_depth(vda.to(dev).eval(), rgb, dev)
+    mask = np.isfinite(shape) & (shape > 0)
+    if pred.sky is not None:
+        mask &= ~cv2.resize(pred.sky[0].astype(np.uint8), (width, height), interpolation=cv2.INTER_NEAREST).astype(bool)
+    both = mask & np.isfinite(metres) & (metres > 0)
+    if not both.any():
+        fail(f"{p['image']} has no part Depth Anything 3 could give a depth")
+    scale = float(np.median(metres[both] / shape[both]))
+    depth = np.where(mask, shape * scale, 0).astype(np.float32)
+    normal = point_normals(depth, k, mask)
+    fx, fy = float(k[0, 0]), float(k[1, 1])
     seen = depth[mask]
     far = float(seen.max())
     np.savez_compressed(OUT / "geometry.npz", depth=depth, normal=normal.astype(np.float16), mask=mask,
-                        intrinsics=np.array([[fx, 0, k[0, 2] * width], [0, fy, k[1, 2] * height], [0, 0, 1]], np.float64))
+                        intrinsics=np.array([[fx, 0, k[0, 2]], [0, fy, k[1, 2]], [0, 0, 1]], np.float64))
     cv2.imwrite(str(OUT / "depth.png"), np.round(depth / far * 65535).astype(np.uint16))
     shown = np.where(mask[..., None], np.clip(normal * 0.5 + 0.5, 0, 1), 0)
     cv2.imwrite(str(OUT / "normals.png"), cv2.cvtColor(np.round(shown * 255).astype(np.uint8), cv2.COLOR_RGB2BGR))
     report({"op": "image.geometry", "width": width, "height": height,
             "fov_x_deg": round(fov_deg(fx / width), 3), "fov_y_deg": round(fov_deg(fy / height), 3),
-            "given_fov_x_deg": given, "fx_px": round(fx, 3), "fy_px": round(fy, 3),
-            "cx_px": round(float(k[0, 2] * width), 3), "cy_px": round(float(k[1, 2] * height), 3),
+            "given_fov_x_deg": given, "model_fov_x_deg": round(fov_deg(float(k_model[0, 0]) / width), 3),
+            "fx_px": round(fx, 3), "fy_px": round(fy, 3),
+            "cx_px": round(float(k[0, 2]), 3), "cy_px": round(float(k[1, 2]), 3),
             "depth_m": {"min": round(float(seen.min()), 4), "median": round(float(np.median(seen)), 4),
                         "max": round(far, 4)},
             "depth_png_max_m": round(far, 4), "depth_share": round(float(mask.mean()), 4),
+            "metric_scale": round(scale, 6),
             "frame": "OpenCV camera: x right, y down, z forward; depth along z in metres, 0 where there is none",
-            "model": "MoGe-2 ViT-B normal (MIT), Ruicheng/moge-2-vitb-normal",
+            "model": "Depth Anything 3 Base (Apache-2.0), depth-anything/DA3-BASE, for the depth's shape and the camera; "
+                     "Metric Video Depth Anything Small (Apache-2.0), depth-anything/Metric-Video-Depth-Anything-Small, "
+                     "for its metres (the median ratio of the two depths)",
             "note": "metric scale is the model's estimate: check one known length before building to it"}, started)
 
 
@@ -1588,7 +1752,7 @@ def lift_to_splat(spec: Mapping[str, Any]) -> None:
         if depth.shape != (height, width):
             fail(f"{p['geometry']} is {depth.shape[1]}x{depth.shape[0]} and {p['image']} is {width}x{height}: "
                  f"lift the picture image.geometry read")
-        fx, fy, cx, cy, source, ran_on = k[0, 0], k[1, 1], k[0, 2], k[1, 2], "image.geometry (MoGe-2)", "cpu"
+        fx, fy, cx, cy, source, ran_on = k[0, 0], k[1, 1], k[0, 2], k[1, 2], "image.geometry (Depth Anything 3)", "cpu"
     else:
         import torch  # noqa: PLC0415
         from transformers import AutoImageProcessor, AutoModelForDepthEstimation  # noqa: PLC0415
@@ -1744,6 +1908,7 @@ def portrait_animate(spec: Mapping[str, Any]) -> None:
     import torch  # noqa: PLC0415
 
     p, started, dev = spec["params"], time.time(), device()
+    granted = consent_gate(p, ("source", "driving"), "PERFORMANCE")
     seconds: dict[str, float] = {}
     sys.path.insert(0, spec["tools"]["liveportrait"])
     from src.config.inference_config import InferenceConfig  # noqa: PLC0415 - the pinned code, its human parts only
@@ -1939,7 +2104,7 @@ def portrait_animate(spec: Mapping[str, Any]) -> None:
                                       "flicker": {"made_max_levels": round(max(made_spike, default=0.0), 3),
                                                   "driver_max_levels": round(max(driver_spike, default=0.0), 3)}}})
     print(json.dumps({"portrait_seconds": seconds, "landmarks_device": landmarks_on}), flush=True)
-    report({"op": "video.portrait_animate", "frames": len(made_512), "width": source.shape[1], "height": source.shape[0],
+    report({"op": "video.portrait_animate", "consent": granted, "frames": len(made_512), "width": source.shape[1], "height": source.shape[0],
             "fps": round(clip.fps, 4), "motion": p.get("motion", "all"), "strength": strength,
             "face_box": [round(float(v), 1) for v in cv2.boundingRect(np.argwhere(mask[..., 0] > 0)[:, ::-1].astype(np.int32))],
             "sound": "the driver's" if clip.sound else None,

@@ -5,6 +5,7 @@ Method · `method:clean-a-concept-into-a-shader-ready-background-plate`
 Before a water shader runs over generated art, edit the approved concept to remove painted surface effects (caustic nets, glints, ripples, test figures) and restore the seabed, then relight that clean plate for night so day and night stay pixel-registered.
 
 - Source: https://github.com/winkidney/pixel-art-water-vfx-demo/blob/ed07ad1e7790f2e3aa8f3b13c212928d58d64321/docs/assets/stone-basin/README.md
+- First published 2026-11-01 (day; repository created on GitHub) · [source](https://api.github.com/repos/winkidney/pixel-art-water-vfx-demo)
 - Also called: day night registered plates, production plate, remove painted effects
 
 ## When to use

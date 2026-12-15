@@ -7,6 +7,7 @@ Pipeline from a YouTube/Bilibili link: download with subtitles, LLM outline and 
 - Source: https://github.com/zhouxiaoka/autoclip
 - Pinned at: e28808fa3892ef59765a1c4687f6a1f03031ad92
 - Licence: MIT
+- First published 2025-07-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/zhouxiaoka/autoclip)
 - Also called: auto clipping, highlight cutter
 
 ## Links

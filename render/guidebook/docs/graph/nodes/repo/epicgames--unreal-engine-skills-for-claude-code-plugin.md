@@ -7,6 +7,7 @@ Epic Games plugin giving Claude Code skills to operate Unreal Engine projects.
 - Source: https://github.com/epicgames/unreal-engine-skills-for-claude-code-plugin
 - Pinned at: 0e27bde2b55c5d3f6948532f4296aaa3654d8f4b
 - Licence: MIT
+- First published 2026-06-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/EpicGames/unreal-engine-skills-for-claude-code-plugin)
 - Also called: Unreal agent skills
 
 ## Links

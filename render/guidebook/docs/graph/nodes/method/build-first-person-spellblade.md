@@ -5,6 +5,7 @@ Method · `method:build-first-person-spellblade`
 Grounded movement with clamped pitch, camera-relative arms solved with two-bone reach from measured bind lengths, a hand pass rendered after the world with depth cleared, and a parry that connects on the visible frame.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-development/build-first-person-spellblade/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: first person melee, hand camera, spellblade, two-bone IK
 - 'two bone ik' also names, in rank order: `method:place-feet-on-uneven-ground-with-two-bone-ik-and-pelvis-offset`
 

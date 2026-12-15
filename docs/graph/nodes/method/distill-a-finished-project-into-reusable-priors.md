@@ -5,6 +5,7 @@ Method · `method:distill-a-finished-project-into-reusable-priors`
 After a project ships, audit it, then lift what worked into framework priors: genre skeletons, shared modules, contracts and an art pack keyed by raw generation call with its prompt and layout.
 
 - Source: https://github.com/tettethu/vibegame/blob/bbfbe80789c2dc777ce3c397138ebfa39c1273e8/src/skills/self-evolve/SKILL.md
+- First published 2026-08-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/tettethu/VibeGame)
 - Also called: project to template, self-evolve, skill distillation
 
 ## When to use

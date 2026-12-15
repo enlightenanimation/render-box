@@ -5,6 +5,7 @@ Method · `method:write-a-structured-handoff-before-resetting-agent-context`
 Before compacting or handing a long agent session to a fresh instance, have the model write a fixed-section summary (goal, constraints, done/in-progress/blocked, decisions, next steps, critical context) that keeps exact paths, errors and pending questions.
 
 - Source: https://github.com/can1357/oh-my-pi/blob/28d999a1b096beb5f5790340038ef2549b40b13c/packages/agent/src/compaction/prompts/handoff-document.md
+- First published 2025-12-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/can1357/oh-my-pi)
 - Also called: context compaction summary, handoff document, session summary for resume
 
 ## When to use

@@ -6,6 +6,7 @@ Tencent 2B and 4B vision-language models combining detection, OCR, segmentation 
 
 - Source: https://huggingface.co/tencent/WeVisOne-VL-4B
 - Licence: unknown
+- First published 2026-10-27 (day; first commit of the model repository) · [source](https://huggingface.co/tencent/WeVisOne-VL-4B/commits/main)
 - Also called: WeVisOne
 
 ## Links

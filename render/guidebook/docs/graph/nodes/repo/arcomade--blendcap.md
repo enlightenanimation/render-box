@@ -7,6 +7,7 @@ Offline markerless capture of body, hands and face from ordinary video, exported
 - Source: https://github.com/arcomade/blendcap
 - Pinned at: c25526f8e03aa515ffdfe40754557e8104938775
 - Licence: GPL-3.0
+- First published 2026-03-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/Arcomade/BlendCap)
 - Also called: blendcap
 
 ## Links

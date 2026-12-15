@@ -8,6 +8,7 @@ U2-Net salient-object segmentation weights used by rembg to cut subjects out of 
 - Pinned at: v0.0.0
 - Licence: Apache-2.0
 - Status: in the open image
+- First published 2020-08-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/danielgatis/rembg)
 
 ## Links
 

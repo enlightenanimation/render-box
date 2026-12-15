@@ -7,6 +7,7 @@ Source repository · `repo:vye16/shape-of-motion`
 - Source: https://github.com/vye16/shape-of-motion
 - Pinned at: 579753e1c7ba96f60cd7690e5b835627bd1935e9
 - Licence: MIT
+- First published 2024-05-17 (day; repository created on GitHub) · [source](https://api.github.com/repos/vye16/shape-of-motion)
 - Also called: shape of motion
 - 'shape of motion' also names, in rank order: `paper:arxiv:2407.13764`
 

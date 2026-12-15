@@ -5,6 +5,7 @@ Method · `method:choose-a-kepler-gl-layer-by-geometry-and-animate-it-over-time`
 Pick the map layer from the data's geometry and question (points, arcs or flows for origin-destination, hexagon/grid/H3 for density, trips for paths over time), set colour by a field, and add a time filter to animate.
 
 - Source: https://github.com/keplergl/kepler.gl/blob/97ccb7b49c8e1bc2281d446609195d1cfd796966/plugins/kepler.gl/skills/kepler-gl-app/SKILL.md
+- First published 2018-02-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/keplergl/kepler.gl)
 - Also called: flow map, hexbin, kepler layers, trip animation
 
 ## When to use

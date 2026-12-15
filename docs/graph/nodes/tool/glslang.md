@@ -8,6 +8,7 @@ Khronos reference compiler and validator for GLSL shaders, which turns them into
 - Pinned at: apt snapshot 20261110T230000Z
 - Licence: BSD-3-Clause
 - Status: in the open image
+- First published 2015-06-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/KhronosGroup/glslang)
 
 ## Links
 

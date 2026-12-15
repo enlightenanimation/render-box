@@ -5,6 +5,7 @@ Method · `method:project-surface-dot-grids`
 Define a dotted scan grid in the owning surface's UVs or physical coordinates so it stays attached through camera motion, and gate its opacity to the story cue.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/procedural-film/project-surface-dot-grids/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: ar dot grid, surface scan pattern
 
 ## When to use

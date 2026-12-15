@@ -5,6 +5,7 @@ Method · `method:create-game-vfx`
 For each effect define trigger, owner, duration, meaning, silhouette at camera distance, colour hierarchy, spawn cap, cleanup and reduced-motion equivalent; pool objects and cap particles.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-development/create-game-vfx/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: game vfx spec, particle budget, telegraph
 
 ## When to use

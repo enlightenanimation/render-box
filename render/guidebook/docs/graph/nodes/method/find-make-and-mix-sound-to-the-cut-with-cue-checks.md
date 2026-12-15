@@ -5,6 +5,7 @@ Method · `method:find-make-and-mix-sound-to-the-cut-with-cue-checks`
 List every on-screen element and its sound from the frames, find candidates by text-to-audio search with a visual sheet, make missing sounds from a learned model of a recording or a designed gesture, fit music to the cut, then mix to platform loudness and check every cue.
 
 - Source: https://github.com/codepawl/creator-generalist/blob/8d0e48ff552a804745e40123d19e9b540df8f40e/plugins/design-sound/skills/design-sound/SKILL.md
+- First published 2026-11-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/codepawl/creator-generalist)
 - Also called: mix to loudness, sfx search clap, sound design pipeline
 
 ## When to use

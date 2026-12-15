@@ -6,6 +6,7 @@ Open interior design application for floor plans and furnished 3D rooms; its pro
 
 - Source: https://www.sweethome3d.com
 - Licence: GPL-2.0-or-later
+- First published 2025-09-09 (day; publication date the page declares) · [source](https://www.sweethome3d.com)
 - Also called: sweet home
 
 ## Links

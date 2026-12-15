@@ -5,6 +5,7 @@ Method · `method:plan-a-manim-explainer-as-a-scene-spec-before-code`
 Research the concept and its aha moment, ask about audience, length and depth, then write a scenes.md with each scene's purpose, visuals, narration and transitions before any Manim code; implement with the edition-specific rules.
 
 - Source: https://github.com/adithya-s-k/manim_skill/blob/cef045011722d285692e3381d12d4d637da56e18/skills/manim-composer/SKILL.md
+- First published 2026-01-22 (day; repository created on GitHub) · [source](https://api.github.com/repos/adithya-s-k/manim_skill)
 - Also called: 3b1b style plan, explainer video plan, manim composer, scenes.md
 
 ## When to use

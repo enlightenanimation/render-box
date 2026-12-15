@@ -5,6 +5,7 @@ Method · `method:build-lego-models-as-ldraw-from-checked-json-placement-plans`
 Write a brick model as named placements that seat on real studs, sockets or Technic ports; a tool computes positions, checks the assembly, renders previews and only then emits the MPD.
 
 - Source: https://github.com/anteloc/ldraw-nova/blob/4070dfeab438a75719a9777b49be52a38c654f2b/.agents/skills/ldraw-nova/SKILL.md
+- First published 2026-09-23 (day; repository created on GitHub) · [source](https://api.github.com/repos/anteloc/ldraw-nova)
 - Also called: brick model agent, ldraw plan, lego from json, mpd generation
 
 ## When to use

@@ -5,6 +5,7 @@ Method · `method:normalize-overlap-contributions-in-a-two-projector-blend`
 Balance overlapping projection channels on a linear brightness scale before judging the seam.
 
 - Source: docs/methods-compositing-vfx.md#normalize-overlap-contributions-in-a-two-projector-blend
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-compositing-vfx.md#normalize-overlap-contributions-in-a-two-projector-blend)
 
 ## Decide
 

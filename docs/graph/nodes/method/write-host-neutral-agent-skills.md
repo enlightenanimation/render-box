@@ -5,6 +5,7 @@ Method · `method:write-host-neutral-agent-skills`
 Rules for skills that Claude Code, Codex and Antigravity share: name and description frontmatter only, no host-specific fields, relative paths inside the skill, setup that resolves current versions at install, and no obvious guidance.
 
 - Source: https://github.com/htdt/godogen/blob/07eaa1d11e82dc15bfdee1fcda994ec09cb6d965/AGENTS.md
+- First published 2026-02-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/htdt/godogen)
 - Also called: agent skills format, portable skills, skill authoring
 - 'skill authoring' also names, in rank order: `method:derive-a-personal-skill-from-the-users-own-history`, `method:article-prompts-to-skills`
 

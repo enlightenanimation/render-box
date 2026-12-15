@@ -5,6 +5,7 @@ Method · `method:model-cad-parts-numbers-first-in-few-batches-checked-against-o
 Work a part out as numbers before any call, build it in three or four large batched command calls, and after each stage compare measured volume and bounds with values you computed yourself.
 
 - Source: https://github.com/tangency-labs/solidcraft/blob/3ccfe251c9463648fb1b5e9bd82434a1770e7d87/skills/solidcraft-modeling/SKILL.md
+- First published 2026-10-07 (day; repository created on GitHub) · [source](https://api.github.com/repos/tangency-labs/solidcraft)
 - Also called: cad agent workflow, mcp cad batch, parametric part through mcp, sheet metal through mcp
 
 ## When to use

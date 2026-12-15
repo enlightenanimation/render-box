@@ -7,6 +7,7 @@ Compiles explicit models of nature, culture and art direction into deterministic
 - Source: https://github.com/trinity-works/frostwind
 - Pinned at: 537ed51d215096df54ab45770f4f811481a2986b
 - Licence: MIT
+- First published 2026-11-19 (day; repository created on GitHub) · [source](https://api.github.com/repos/trinity-works/frostwind)
 - Also called: frostwind
 - 'frostwind' also names, in rank order: `method:compile-pixel-art-worlds-from-measured-tables-not-drawn-pixels`
 

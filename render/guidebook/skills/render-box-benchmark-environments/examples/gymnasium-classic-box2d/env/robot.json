@@ -1,0 +1,30 @@
+{
+ "robot": "cart and pole (the brax inverted pendulum model)",
+ "actuators": [
+  "slide"
+ ],
+ "controller": {
+  "type": "torque",
+  "gear": 100,
+  "map": "action in [-1, 1] scaled to the actuator's ctrlrange [-3, 3]"
+ },
+ "action": {
+  "low": [
+   -3.0
+  ],
+  "high": [
+   3.0
+  ]
+ },
+ "base": "cart",
+ "native": {
+  "action": {
+   "low": [
+    -1
+   ],
+   "high": [
+    1
+   ]
+  }
+ }
+}

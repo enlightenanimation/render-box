@@ -5,6 +5,7 @@ Method · `method:make-a-short-video-from-a-topic-with-script-stock-clips-voice-
 From a topic, a model writes the script and search terms, stock clips are fetched and cut to the voice-over length, speech is synthesised, subtitles are timed and burned, and music is mixed into a finished vertical or landscape video.
 
 - Source: https://github.com/harry0703/MoneyPrinterTurbo/blob/eebdcbc7eaa3fe9b9a1c6df1d2f7cc9a3a381375/app/services/task.py
+- First published 2024-03-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/harry0703/MoneyPrinterTurbo)
 - Also called: faceless video, moneyprinterturbo, topic to video
 - 'faceless video' also names, in rank order: `method:draft-a-cheap-still-check-it-then-animate-under-a-spend-cap`
 - 'moneyprinterturbo' also names, in rank order: `repo:harry0703/moneyprinterturbo`

@@ -6,6 +6,7 @@ Reuse a packaged motion design (a MOTION/DESIGN spec, sequence, presets and inpu
 
 - Source: https://github.com/nexu-io/opengame/blob/9c3754a931cd9733df3e8177aed914b1a8eb9301/packages/motion-package/examples/product-story/SKILL.md
 - Licence: Apache-2.0
+- First published 2026-11-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/nexu-io/opengame)
 - Also called: MOTION.md, design remix, motion package, motion preset
 - 'motion md' also names, in rank order: `method:package-a-motion-recipe-with-manifest-schema-and-deterministic-shot-plan`, `method:recreate-a-reference-video-as-an-editable-motion-project-from-a-timed-decision-table`
 - 'motion package' also names, in rank order: `method:package-a-motion-recipe-with-manifest-schema-and-deterministic-shot-plan`

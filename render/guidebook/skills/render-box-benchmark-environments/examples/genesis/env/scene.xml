@@ -1,0 +1,13 @@
+<mujoco model="go1-joystick-flat">
+  <!-- the robot is the suite's go1 model (from MuJoCo Menagerie's unitree_go1, BSD-3-Clause) with position
+       actuators and the keyframe "home", carried into env/assets/go1/. The original scene file is
+       locomotion/go1/xmls/scene_mjx_feetonly_flat_terrain.xml.
+       unverified: the model file's name, the body name "trunk", and kp/kd being set in the file -->
+  <include file="assets/go1/go1_mjx_feetonly.xml"/>
+  <option timestep="0.004"/>
+  <worldbody>
+    <light pos="0 0 6" directional="true"/>
+    <geom name="floor" type="plane" size="0 0 0.01" friction="1.0" rgba="0.4 0.45 0.5 1"/>
+    <camera name="side" pos="0 -3 1" xyaxes="1 0 0 0 0.2 1"/>
+  </worldbody>
+</mujoco>

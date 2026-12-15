@@ -1,0 +1,60 @@
+{
+ "kind": "render.predicate.v1",
+ "form": "ours: bounded distances to the goals stand for the original's change in distance; the collision penalty is the cost",
+ "success": {
+  "and": [
+   {
+    "atom": "distance_xy",
+    "a": "body:agent_0",
+    "b": "site:goal_0",
+    "lt": 0.1
+   },
+   {
+    "atom": "distance_xy",
+    "a": "body:agent_1",
+    "b": "site:goal_1",
+    "lt": 0.1
+   }
+  ]
+ },
+ "reward": [
+  {
+   "atom": "distance_xy",
+   "a": "body:agent_0",
+   "b": "site:goal_0",
+   "tolerance": {
+    "lo": null,
+    "hi": 0.0,
+    "margin": 2.0
+   },
+   "weight": 1.0
+  },
+  {
+   "atom": "distance_xy",
+   "a": "body:agent_1",
+   "b": "site:goal_1",
+   "tolerance": {
+    "lo": null,
+    "hi": 0.0,
+    "margin": 2.0
+   },
+   "weight": 1.0
+  }
+ ],
+ "cost": [
+  {
+   "atom": "distance_xy",
+   "a": "body:agent_0",
+   "b": "body:agent_1",
+   "tolerance": {
+    "lo": 0.21,
+    "hi": null,
+    "margin": 0.1
+   }
+  }
+ ],
+ "native": {
+  "reward": "each agent's decrease in distance to its goal, a shared final reward, and -1 a collision",
+  "licence_note": "the original is GPL-3.0: nothing of it is copied here"
+ }
+}

@@ -7,6 +7,7 @@ Image-conditioned generation whose interpretation (style, object, composition) i
 - Source: https://github.com/unity-research/ip-adapter-instruct
 - Pinned at: 57efbe40a4a05d5688a869804244f9312a660efb
 - Licence: Apache-2.0
+- First published 2024-07-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/unity-research/IP-Adapter-Instruct)
 - Also called: IP-Adapter instruct
 
 ## Links

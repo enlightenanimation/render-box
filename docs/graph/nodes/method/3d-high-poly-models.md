@@ -5,7 +5,9 @@ Method · `method:3d-high-poly-models`
 Build close-up detail where the camera sees it, split into silhouette, surface form and microdetail, keep a high master, and export validated glTF with LODs and proportional shadow cost.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/3d/3d-high-poly-models/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: LOD, faceted geometry fix, high poly
+- 'lod' also names, in rank order: `skill:render-box-3d-game-ready-model-and-prop`
 
 ## When to use
 

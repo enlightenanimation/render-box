@@ -5,6 +5,7 @@ Method · `method:route-a-visual-explanation-by-intent-to-svg-chart-mermaid-html
 Pick the cheapest renderer that serves the user verb (static SVG/Chart.js/Mermaid first, interactive HTML for stateful demos, Manim only for asked-for animation), then write one self-contained block under a hard complexity budget.
 
 - Source: https://github.com/hkuds/deeptutor/blob/2f3eada2f7e756d8ff1efa0045722357b6ecd3a6/deeptutor/agents/visualize/prompts/en/analysis_agent.yaml
+- First published 2025-12-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/HKUDS/DeepTutor)
 - Also called: figure complexity budget, svg vs mermaid vs chartjs, teaching figure generation, visual genre, visualization routing
 
 ## When to use

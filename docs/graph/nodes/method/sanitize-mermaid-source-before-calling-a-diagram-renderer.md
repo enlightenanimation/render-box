@@ -5,7 +5,9 @@ Method · `method:sanitize-mermaid-source-before-calling-a-diagram-renderer`
 Decide whether a diagram tool fits the request, pick the diagram type, then strip constructs the renderer drops or rejects (emoji, escaped newlines, HTML, reserved ids, notes, gantt styling) before generation.
 
 - Source: https://github.com/anomalyco/opencode/blob/a93e3ba50506ca25f701c7630b2a48f16f6d44a3/packages/plugins/figma/skills/figma-generate-diagram/SKILL.md
+- First published 2025-04-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/anomalyco/opencode)
 - Also called: flowchart, generate diagram, sequence diagram
+- 'flowchart' also names, in rank order: `skill:render-box-infographic-and-diagram`
 - 'sequence diagram' also names, in rank order: `op:mermaid.render`
 
 ## When to use

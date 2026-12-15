@@ -5,7 +5,9 @@ Method · `method:splice-generated-music-onto-a-cut-grid-from-kick-band-phase`
 Measure a music take's true beat period by onset autocorrelation and a fold sweep, take the downbeat phase from the kick band only, then splice chosen bars onto the edit's grid with ffmpeg.
 
 - Source: https://github.com/nateherkai/hyperframes-student-kit/blob/10511e5af86fc47756ea89803b397422e2d89284/.claude/skills/motion-showreel/scripts/music-grid.mjs
+- First published 2026-04-18 (day; repository created on GitHub) · [source](https://api.github.com/repos/nateherkai/herk-edit-kit)
 - Also called: BPM drift, beat grid, kick phase, music splice
+- 'beat grid' also names, in rank order: `op:music.beats`
 
 ## When to use
 

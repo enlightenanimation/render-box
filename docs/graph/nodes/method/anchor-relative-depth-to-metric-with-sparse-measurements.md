@@ -5,6 +5,7 @@ Method · `method:anchor-relative-depth-to-metric-with-sparse-measurements`
 Use sparse sensor anchors to estimate scale and offset in relative disparity with a robust fit. Validate on separate measurements before using metric depth.
 
 - Source: https://arxiv.org/html/2412.14103v1
+- First published 2024-12-18 (day; first version of the paper) · [source](https://arxiv.org/abs/2412.14103v1)
 - Also called: metric depth, scale shift depth
 - 'metric depth' also names, in rank order: `repo:apple-aiml-research/ml-depth-pro-2`, `method:convert-focal-normalized-inverse-depth-to-metres`
 

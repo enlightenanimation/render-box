@@ -8,6 +8,7 @@ Python library for reading, editing and writing subtitle files such as SRT and A
 - Pinned at: 1.9.1
 - Licence: MIT
 - Status: in the open image
+- First published 2014-09-08 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/pysubs2/#history)
 
 ## Links
 

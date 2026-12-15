@@ -5,9 +5,10 @@ Method · `method:turn-one-sdf-model-into-consistent-multi-direction-pixel-sprit
 Model an organic creature or prop once as a 3D signed distance field of capsules, ellipsoids and boxes, then project, shade with discrete ramps and outline it for 4, 8 or 16 directions and animate it.
 
 - Source: https://github.com/tolgrim-arch/pixelai-tools/blob/a7d04dde88a670976a82caa29f38b5df34bcbe4d/skills/pixelai-sdf-3d/SKILL.md
+- First published 2026-11-14 (day; repository created on GitHub) · [source](https://api.github.com/repos/Tolgrim-arch/PixelAI-Tools)
 - Also called: 8 direction sprite, SDF sprites, pixel art from 3d, turnaround
 - '8 direction sprite' also names, in rank order: `method:model-eight-direction-pixel-sprites-as-an-sdf-yaml-spec`, `method:rig-2-5d-characters-with-ik-gaits-and-grip-checks-in-eight-facings`, `method:complete-a-sprite-direction-by-masked-side-panel-inpainting`
-- 'turnaround' also names, in rank order: `repo:ukr8b3g-cmyk/h3-character-sheet-designer`
+- 'turnaround' also names, in rank order: `skill:render-box-character-showcase-and-turnaround`, `repo:ukr8b3g-cmyk/h3-character-sheet-designer`
 
 ## When to use
 

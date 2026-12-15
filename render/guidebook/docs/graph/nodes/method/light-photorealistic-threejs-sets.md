@@ -5,6 +5,7 @@ Method · `method:light-photorealistic-threejs-sets`
 From a locked-camera baseline, name the first physical detail that breaks the illusion and fix silhouette and support first, material response second, signs of use third.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/procedural-film/light-photorealistic-threejs-sets/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: photoreal threejs, set dressing
 
 ## When to use

@@ -5,6 +5,7 @@ Method · `method:build-custom-car-garages`
 Fit wheel and accessory sockets per car once, model paint as base plus clearcoat with filtered flake, preview under garage lighting and save builds so driving loads the same configuration.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-development/build-custom-car-garages/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: car customisation, garage, paint finish
 
 ## When to use

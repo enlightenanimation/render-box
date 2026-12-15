@@ -6,6 +6,7 @@ Record a reference brand film as a config of timed stages, objects, motion rules
 
 - Source: https://github.com/nexu-io/opengame/blob/fc53426b337effa58685e84f65fc3cda859370d3/library/templates/catalog/README.md
 - Licence: Apache-2.0
+- First published 2026-11-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/nexu-io/opengame)
 - Also called: brand film breakdown, motion catalog, motion study, reference reveal, renderAt, seekable demo
 
 ## When to use

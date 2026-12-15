@@ -5,7 +5,9 @@ Method · `method:design-a-tabletop-game-with-simulated-and-human-playtests`
 Author rules and components for an original board or card game, run reproducible simulations of play, record human playtests, and deliver a printable kit.
 
 - Source: https://github.com/autonomous-ai/openharness/blob/3a347819fc7c4cd2089b728e0cc3d3d3670b15a2/store/agents/game-master/AGENTS.md
+- First published 2026-08-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/autonomous-ai/openharness)
 - Also called: board game design, card game, playtest simulation
+- 'card game' also names, in rank order: `skill:render-box-card-game-deck`
 
 ## When to use
 

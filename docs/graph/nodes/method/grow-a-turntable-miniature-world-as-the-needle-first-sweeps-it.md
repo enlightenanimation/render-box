@@ -5,6 +5,7 @@ Method · `method:grow-a-turntable-miniature-world-as-the-needle-first-sweeps-it
 Music short of a miniature world on a spinning record in Three.js: disc and world share one rotation angle, each region unfolds when the needle first sweeps its bearing, and accents are visible causal events timed from onsets.
 
 - Source: https://github.com/rain-dust/paper-vinyl/blob/dde15fae2e0020906c1ea0ae70e1de31609d87df/skills/paper-vinyl/SKILL.md
+- First published 2026-11-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/Rain-dust/paper-vinyl)
 - Also called: beat sync, music short threejs, record turntable animation, vinyl miniature
 
 ## When to use

@@ -5,24 +5,20 @@ description: Check RMS, peak level, band energy and CLAP reference similarity. C
 
 # Sound on Render Box, for an agent that cannot hear
 
-Read `render-box` first for the call flow. You cannot listen, so every claim about sound is a number from a tool or an
-alignment you can see in a picture: never "it sounds good". Sound carries story the same way picture does: a beat that
-does not land in picture and sound is not fixed by a caption, a card or text on a frame. Frames are film, not slides.
+Read `render-box` first for the call flow. You cannot listen, so every claim about sound is a number from a tool or an alignment you can see in a picture: never "it sounds good". Sound carries story the same way picture does: a beat that does not land in picture and sound is not fixed by a caption, a card or text on a frame. Frames are film, not slides.
 
 ## Where the tools are
 
-mido, FluidSynth, librosa and beat_this run inside `sandbox.run` with a `bash` entry for custom analysis, on the
-open and the hosted image, which carry the light set. `ffmpeg` and the `audio.process` op need no group. Probe first
-with a one-line script: `ls /opt/tools/ml/bin/python /usr/bin/fluidsynth`.
+mido, FluidSynth, librosa and beat_this run inside `sandbox.run` with a `bash` entry for custom analysis, on the open and the hosted image, which carry the light set. `ffmpeg` and the `audio.process` op need no group. Probe first with a one-line script: `ls /opt/tools/ml/bin/python /usr/bin/fluidsynth`.
 
 | Job | Tool, as installed |
 | --- | --- |
 | Write and read MIDI | mido 1.3.3 in `/opt/tools/venv/bin/python` |
 | MIDI to audio | `fluidsynth` program only, SoundFont `/usr/share/sounds/sf3/MuseScore_General_Full.sf3` (General MIDI programs) |
 | Onsets, chroma, pitch | librosa 1.0.1 in `/opt/tools/ml/bin/python` (first call about 10 s while numba compiles) |
-| Beats and downbeats | beat_this 1.1.0, `/opt/tools/models/beat_this/beat_this-final0.ckpt`, always `dbn=False` |
-| Loudness, peaks, silence | `ffmpeg` on PATH: `ebur128=peak=true`, `loudnorm`, `astats`, `silencedetect` |
-| Format and level changes | `audio.process` op (48 kHz, `bit_depth: "32f"`, LUFS target) |
+| Beats and downbeats | One call: ops `music.beats` (beat grid, click track, estimated bar lines) and `music.sections` (what repeats), see [`recipes.md`](recipes.md). Trained downbeats: beat_this 1.1.0, `/opt/tools/models/beat_this/beat_this-final0.ckpt`, always `dbn=False` |
+| Loudness, peaks, silence | `ffmpeg` on PATH: `ebur128=peak=true`, `loudnorm`, `astats`, `silencedetect`; to a LUFS target in two passes: `audio.loudness` op (writes the measured input and output); brightness and noisiness: `audio.measure` (`spectrum.centroid_hz`, `flatness`, `rolloff_85_hz`) |
+| Format and level changes | `audio.process` op (48 kHz, `bit_depth: "32f"`, LUFS target); effects and voice clean-up in one call: `audio.fx` op (`highpass_hz`, `lowpass_hz`, `denoise_db`, `gate_db`, `deess`, `eq_hz` with `eq_gain_db`, `compress_threshold_db` with `compress_ratio`, `tempo`, `echo_delay_ms` with `echo_decay`, `gain_db`, `limit_db`; fixed order, writes `out/fx.wav`), chain in [`recipes.md`](recipes.md) |
 
 Not installed: pyfluidsynth, madmom (non-commercial models), any audio captioner. pretty_midi (`/opt/tools/ml`) and pyloudnorm (`/opt/tools/venv`) are in the light set. Never use
 `media.evidence` for sound gates: it gives 24 kHz mono windows, so stereo and anything above 12 kHz cannot be measured.
@@ -123,7 +119,7 @@ composed to the R3 picture lock, and a cue that needs picture room bounces to `e
 ## Rules that matter most
 
 - **The cue sheet is the truth.** Analysis checks the render against cues; it never discovers what is in the mix.
-- **Stems stay separate** at 48 kHz float until the master, so each check reads one stem with no source separation.
+- **Stems stay separate** at 48 kHz float until the master, so each check reads one stem with no source separation. A finished mix that arrives without stems is split by op `audio.separate` (Demucs htdemucs: drums, bass, other and vocals, with how closely they add back up).
 - **Music is read from the MIDI, then checked in the audio.** Key, tempo and bars come from the score (exact, free);
   step 4 proves the render matches it.
 - **Measure the delivered file.** AAC adds inter-sample peaks: re-encode at 192k and re-measure the true peak.
@@ -139,12 +135,16 @@ from 11.0 to 14.2 s, line 3. Fix: WHERE `m03` 11.0 to 14.2 s; PROBLEM music mask
 music -3 dB in that span; KEEP the downbeat swell at 16.0 s. Rerun: 11.8 LU, B12 passes, nothing else moved.
 
 ## Do not
-
 - Leave digital silence anywhere: declare silence as a cue with a room-tone floor.
 - Use beat_this with `dbn=True` (it needs madmom) or install madmom, pyfluidsynth or a GPL SoundFont.
 - Trust a whisper transcript as proof of speech: it writes `[MUSIC]` over music.
 - Loosen a threshold to pass. Thresholds are starting values calibrated on the first 20 artefacts, then frozen.
 
 ## Choosing and checking image components
-
 Resample once with `soxr` and check sample count against duration at the new rate. For binaural work, `sadie-ii-d2-48k` supplies measured responses. Inspect SOFA axes and rate with `h5py`. Check a stationary source on each side before automating movement. Reversed direction often signals a swapped channel or azimuth convention.
+
+**Model choice: newest first.** Each operation row in `render_ops` lists its models with the date each was first published, newest first. Take the newest that fits the licence and size rules; an older one only for the advantage its entry names (`older_wins_when` in `docs/index/model-groups.json`: a vertical task, a measured quality edge, size or speed). The dated list is in what is inside (`docs/ml-models.md#models-by-first-publication-newest-first`).
+
+## A thin or phone-quality voice (audio.restore)
+
+`audio.restore {audio, input_rate, denoise}` gives a band-limited or noisy speech take back as full-band 48 kHz speech with LavaSR v2 (Apache-2.0, 57 MB, CPU). Set `input_rate` to the band the take truly carries, not its file rate: 8000 for a phone call, 16000 for most voice notes, archive interviews and TTS, 22050 or 24000 for a dull podcast. Read `out/restore.json`: `high_band_gain_db` must be positive (the call fails under 3 dB); then run `audio.transcribe` on the input and on `out/restored.wav` and keep the restore only when the words match. The output is mono, 48 kHz and exactly the input's length, so it replaces the take on a timeline. Best for: phone or Zoom interviews, archive voices and thin TTS lines cut beside studio speech. Not for: music or effects, steady room noise on a full-band take (`audio.clean`), or changing whose voice it is. LavaSR v2 rebuilds the band with the Vocos vocoder (vocos, at its pinned commit).

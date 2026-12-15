@@ -7,6 +7,7 @@ openharness: run coding agents across machines from one window, each in a tmux p
 - Source: https://github.com/autonomous-ai/openharness
 - Pinned at: 3a347819fc7c4cd2089b728e0cc3d3d3670b15a2
 - Licence: MIT
+- First published 2026-08-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/autonomous-ai/openharness)
 - Also called: openharness
 
 ## Links

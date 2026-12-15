@@ -5,6 +5,7 @@ Method · `method:critique-a-ui-with-isolated-design-review-and-detector-passes`
 Run a design assessment (heuristics, cognitive load, personas) and a deterministic detector/browser assessment as two isolated sub-agents, keep detector output away until the design review finishes, then synthesize prioritized P0-P3 findings.
 
 - Source: https://github.com/pbakaus/impeccable/blob/5086aca52af224e1a9d90d1155ab919381c6077c/.claude/skills/impeccable/reference/critique.md
+- First published 2025-11-16 (day; repository created on GitHub) · [source](https://api.github.com/repos/pbakaus/impeccable)
 - Also called: design critique, heuristic review, ui review
 - 'design critique' also names, in rank order: `method:score-a-design-on-five-dimensions-with-evidence-bands`
 - 'ui review' also names, in rank order: `method:review-ui-code-against-fetched-interface-guidelines`

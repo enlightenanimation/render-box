@@ -7,6 +7,7 @@ IngeTrazo: free modeler tracing georeferenced sites with terrain and survey poin
 - Source: https://github.com/ingelibre/ingetrazo
 - Pinned at: 7f8adf5334d6f3574e1c6269233d77f8251760c8
 - Licence: GPL-3.0
+- First published 2026-06-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/ingelibre/ingetrazo)
 - Also called: ingetrazo
 
 ## Links

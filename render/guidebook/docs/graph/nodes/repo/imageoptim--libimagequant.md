@@ -7,6 +7,7 @@ High-quality palette quantization library (pngquant core); useful for pixel-art 
 - Source: https://github.com/imageoptim/libimagequant
 - Pinned at: 9388d26902c53854c4f666dc3f07db6504b16924
 - Licence: GPL-3.0-or-later
+- First published 2016-11-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/ImageOptim/libimagequant)
 - Also called: pngquant
 
 ## Links

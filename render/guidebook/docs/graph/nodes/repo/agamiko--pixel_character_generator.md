@@ -7,6 +7,7 @@ Dataset of 3,648 64x64 pixel characters in four views with body, skin and gear v
 - Source: https://github.com/AgaMiko/pixel_character_generator
 - Pinned at: a25d68576a9b95f73c242f071f0cb5f46adbd8dc
 - Licence: unknown
+- First published 2020-04-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/AgaMiko/pixel_character_generator)
 - Also called: four view sprites, pixel character dataset, tinyhero
 
 ## Links

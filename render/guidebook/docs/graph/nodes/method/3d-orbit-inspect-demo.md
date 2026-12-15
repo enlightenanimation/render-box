@@ -5,6 +5,7 @@ Method · `method:3d-orbit-inspect-demo`
 Hover leans the camera a few bounded degrees while a raycast hits; click lifts the object onto a second render layer in front of the lens to drag, coast and dolly; the lean freezes whenever a click is possible.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/3d/3d-orbit-inspect-demo/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: object viewer, orbit inspect, product inspect
 
 ## When to use

@@ -7,6 +7,7 @@ Agent skill reading a website's brand, developing a visual concept and animating
 - Source: https://github.com/tejashmakwana/motionmaxxing
 - Pinned at: 8c8ec0f2a6f6c9a0da15cd24f7b1298ab298368c
 - Licence: Apache-2.0
+- First published 2026-10-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/Tejashmakwana/motionmaxxing)
 - Also called: brand promo, launch film skill
 
 ## Links

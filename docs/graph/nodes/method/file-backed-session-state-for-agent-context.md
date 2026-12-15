@@ -5,6 +5,7 @@ Method · `method:file-backed-session-state-for-agent-context`
 Maintain an active session-state file with a checkpoint and narrative; hooks restore it at session start and before compaction, and a rotate step moves old narrative into a log so the live file stays short.
 
 - Source: https://github.com/donchitos/claude-code-game-studios/blob/abc0de79d6ceb0b5d7aa693945849b3937afbe6a/.claude/docs/context-management.md
+- First published 2026-02-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/Donchitos/Claude-Code-Game-Studios)
 - Also called: context management, pre-compact hook, session state file
 
 ## When to use

@@ -5,6 +5,7 @@ Method · `method:sponsored-tutorial-film`
 Build a 20-30 minute 4K60 sponsored tutorial with every frame HTML driven by the cloned voice's word times, showing the real app, exact coding-agent windows typing real prompts and the sponsor's product run for real; judge every draft with blind AI judges against 9/10 per scene.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/video-editing/sponsored-tutorial-film/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: sponsored tutorial, voice clock html film
 
 ## When to use

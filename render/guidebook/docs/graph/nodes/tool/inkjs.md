@@ -8,6 +8,7 @@ ink's JavaScript compiler and runtime: branching interactive stories compiled an
 - Pinned at: 2.4.0
 - Licence: MIT
 - Status: in the open image
+- First published 2016-05-29 (day; package created on npm) · [source](https://www.npmjs.com/package/inkjs?activeTab=versions)
 
 ## Links
 

@@ -1,0 +1,45 @@
+image.remove_background	video.remove_background	take the background off one still product photo
+video.remove_background	image.remove_background	take the background off a moving clip, every frame
+image.inpaint	video.inpaint	fill a hole in one photograph where I masked a sign
+video.inpaint	image.inpaint	erase a logo from every frame of a moving shot
+image.segment	video.segment	mask the cat in a single picture
+video.segment	image.segment	follow the cat's mask through a whole video
+audio.speak	audio.voice_clone	a synthetic narrator voice, not anyone real, reading my text
+audio.voice_clone	audio.speak	new text spoken in my own voice from a sample of me
+audio.voice_clone	audio.voice_convert	type new words and have them spoken in a consenting person's voice
+audio.voice_convert	audio.voice_clone	keep my acted performance but change whose voice it is
+video.lip_sync	video.lip_sync.sharp	mouth sync for a medium shot, ordinary resolution is fine
+video.lip_sync.sharp	video.lip_sync	mouth sync for an extreme close-up where the lips must be crisp
+video.portrait_animate	video.portrait_speak	a still face copying a filmed actor's expressions
+video.portrait_speak	video.portrait_animate	a still face talking from sound alone, no driving video
+blender.preview	blender.render	a quick low-sample look at my Blender shot before the final
+blender.render	blender.preview	final quality Blender frames for delivery
+media.concat	media.join	trim in and out points on each clip and then join them
+media.join	media.concat	glue several finished files end to end without trimming
+video.transition	media.concat	join clips with a wipe or dissolve on every cut
+physics.run	physics.batch	step one robot model from a handful of starts on the CPU
+physics.batch	physics.run	thousands of start states of one model at once on a GPU
+physics.fit	fit.actuator	tune the whole model's parameters to match a recorded motion
+fit.actuator	physics.fit	fit only the motor's torque and gain from several logs
+policy.train	rl.train	a small policy trained quickly on CPU for my env package
+rl.train	policy.train	reinforcement learning with PPO on my robot environment
+video.pose_track	video.mocap	markerless 2D and 3D keypoints of a person per frame with MediaPipe
+video.mocap	video.pose_track	a full-body motion file for a rig from footage of one dancer
+video.people_track	video.mocap	follow several people in one shot with hands and faces
+video.point_track	video.planar_track	follow a few chosen dots through frames
+video.planar_track	video.point_track	follow a whole flat poster surface through a shot
+sprite.flipbook	sprite.pack	same-size frames in order on a grid, no packing
+sprite.pack	sprite.flipbook	many different-sized sprites packed tight into one atlas
+image.palette_lock	image.palette_lut	make sure every frame of my pixel animation keeps one palette
+image.palette_lut	image.palette_lock	one lookup table that maps any shot to the film's palette
+audio.measure	sound.measure	loudness and band energy over a time window, numbers only
+audio.loudness	audio.measure	actually change the file so it reads -14 LUFS
+music.beats	music.sections	where are the beats
+music.sections	music.beats	where do the verse and chorus start
+measure.trajectory	measure.motion	how far is my motion from a target motion
+cloth.drape	cloth.sim	a loose skirt on a character in Blender's own cloth
+cloth.sim	cloth.drape	a cloth sheet or rope with its own solver and a strain check
+mesh.collision	mesh.collision_set	collision geometry for one mesh
+mesh.collision_set	mesh.collision	collision geometry for a whole folder of meshes in one go
+svg.render	svg.trace	rasterise my vector drawing to PNG
+svg.trace	svg.render	turn a PNG into a vector drawing

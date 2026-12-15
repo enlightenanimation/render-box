@@ -5,6 +5,7 @@ Method · `method:refuse-off-role-work-with-a-role-mismatch-gate-per-subagent-ro
 Give each child agent role (explore, worker, verifier) a deliverable gate checked before any work: if the assignment needs something the role must not do (writing files, judging, fixing), return ROLE_MISMATCH with the right role instead.
 
 - Source: https://github.com/minimax-ai/minimax-code/blob/8928e540d8533886f13cb78687616591cc50fe4c/packages/local-runtime-v2/assets/agents/explore/system-prompt.md.hbs
+- First published 2026-06-01 (day; repository created on GitHub) · [source](https://api.github.com/repos/MiniMax-AI/minimax-code)
 - Also called: explore role, role mismatch, subagent deliverable gate, verifier role, worker role
 
 ## When to use

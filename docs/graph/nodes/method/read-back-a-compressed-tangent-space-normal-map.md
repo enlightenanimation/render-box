@@ -5,6 +5,7 @@ Method · `method:read-back-a-compressed-tangent-space-normal-map`
 Use this when a material hand-off stores two normal components and the direction of its relief must survive decoding.
 
 - Source: docs/methods-lighting-shading.md#read-back-a-compressed-tangent-space-normal-map
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-lighting-shading.md#read-back-a-compressed-tangent-space-normal-map)
 
 ## Decide
 

@@ -6,6 +6,7 @@ Open-weights DeepSeek model said to have RL training for 2D and 3D output; in a 
 
 - Source: https://deepseek.com/en/news/deepseek-v4-1-flash/
 - Licence: unknown
+- First published 2026-09-10 (day; publication date the page declares) · [source](https://deepseek.com/en/news/deepseek-v4-1-flash/)
 - Also called: DeepSeek 1017, DeepSeek Flash, deepseek v4.1 flash, dsvf
 
 ## Links

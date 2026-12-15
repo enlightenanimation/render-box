@@ -5,6 +5,7 @@ Method · `method:run-a-generative-agent-town-with-scored-memory-and-action-menu
 Simulate characters in a small world with prompts for world design (feasibility first), per-turn dialogue, memory scoring (importance, valence, intensity), reflection, diaries and decisions chosen from an explicit action menu.
 
 - Source: https://github.com/tensor2023/openpixel-rpg/tree/12e6feddcea5b4b2283826ec135ec07e6ee7ea50
+- First published 2026-05-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/tensor2023/OpenPixel-RPG)
 - Also called: agent social simulation, generative agents, memory importance, reflection
 
 ## When to use

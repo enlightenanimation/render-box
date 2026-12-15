@@ -5,6 +5,7 @@ Method · `method:delegate-coding-to-background-cli-agents-with-a-bounded-brief`
 A host agent routes coding work to Codex, Claude Code or OpenCode sessions running in the background, each with a scoped task, workspace and stop condition, and reads results back.
 
 - Source: https://github.com/openclaw/openclaw/blob/a3c522651af3e6a1e92916c157bca27931b73d08/taxonomy.yaml
+- First published 2025-11-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/openclaw/openclaw)
 - Also called: ACP, agent router, background coding agent
 
 ## When to use

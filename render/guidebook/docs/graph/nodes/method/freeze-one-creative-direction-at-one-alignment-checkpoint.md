@@ -5,8 +5,9 @@ Method · `method:freeze-one-creative-direction-at-one-alignment-checkpoint`
 Turn intent and source facts into one project-wide presentation policy across visual, narrative, directing, editing, sound and assets, asking the user only about the one or two biggest choices.
 
 - Source: https://github.com/saturndec/waoowaoo/blob/dfec20e32298ed675050329e4a41477024148399/src/lib/creative-skills/skills/creative-direction/SKILL.md
+- First published 2026-01-22 (day; repository created on GitHub) · [source](https://api.github.com/repos/waooAI/waoowaoo)
 - Also called: alignment checkpoint, creative direction, look lock
-- 'creative direction' also names, in rank order: `method:direct-an-original-brand-identity-from-a-business-brief`, `method:iterate-visual-design-on-named-candidates-from-inspected-references`
+- 'creative direction' also names, in rank order: `skill:render-box-planning`, `method:direct-an-original-brand-identity-from-a-business-brief`, `method:iterate-visual-design-on-named-candidates-from-inspected-references`
 
 ## When to use
 

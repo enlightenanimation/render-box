@@ -8,6 +8,7 @@ Asynchronous HTTP client and server library for Python, used for concurrent web 
 - Pinned at: 3.14.5
 - Licence: Apache-2.0 AND MIT
 - Status: in the open image
+- First published 2013-10-25 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/aiohttp/#history)
 
 ## Links
 

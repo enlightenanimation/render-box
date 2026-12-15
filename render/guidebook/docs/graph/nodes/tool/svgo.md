@@ -8,6 +8,7 @@ Node tool that optimises and minifies SVG files by removing redundant markup.
 - Pinned at: 4.1.0
 - Licence: MIT AND BSD-2-Clause AND ISC AND CC0-1.0 AND BlueOak-1.0.0 AND BSD-3-Clause
 - Status: in the open image
+- First published 2012-09-27 (day; package created on npm) · [source](https://www.npmjs.com/package/svgo?activeTab=versions)
 
 ## Links
 

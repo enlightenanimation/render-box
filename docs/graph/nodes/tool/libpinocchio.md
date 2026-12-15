@@ -8,6 +8,7 @@ Pinocchio's C++ rigid-body dynamics library, as the cmeel wheel the pin package 
 - Pinned at: 4.1.0
 - Licence: BSD-3-Clause
 - Status: in the open image
+- First published 2014-10-07 (day; repository created on GitHub) · [source](https://api.github.com/repos/stack-of-tasks/pinocchio)
 
 ## Links
 

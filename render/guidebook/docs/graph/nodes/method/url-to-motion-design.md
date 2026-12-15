@@ -5,6 +5,7 @@ Method · `method:url-to-motion-design`
 Capture the best 5-10 motion-graphics shots of a film at a URL, rebuild each as an original scene in its look with new words and no source branding, then judge blind with two fresh agents and repeat.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/media/url-to-motion-design/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: film to scenes, motion design remake
 
 ## When to use

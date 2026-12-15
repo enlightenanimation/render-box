@@ -5,6 +5,7 @@ Method · `method:design-play-time-language-model-features-in-a-game`
 Patterns for a running game that calls a language model: NPCs answering in their own words, AI opponents or teammates that plan, a narrator or game master, a judge of typed input, per-save quests, with text or JSON output.
 
 - Source: https://github.com/genex-games/genex-desktop/blob/f33e5bc13337ac0c086447a86b00eec00d6d9e66/src/plugins/genex/skills/genex-llm-in-games/SKILL.md
+- First published 2026-10-02 (day; repository created on GitHub) · [source](https://api.github.com/repos/genex-games/genex-desktop)
 - Also called: ai game master, llm in games, llm npc
 
 ## When to use

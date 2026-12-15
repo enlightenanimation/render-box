@@ -5,6 +5,7 @@ Method · `method:autotune-a-kernel-launch-against-its-fixed-launch-baseline`
 Keep the hand-fixed launch as a baseline and add an autotuned launch that searches occupancy or full tile configurations, accepting it only when it is correct and faster.
 
 - Source: https://github.com/NVIDIA/skills/blob/506c82413bc353c275d04dd4688d7f9ea2c242a4/skills/tilegym-cutile-autotuning/SKILL.md
+- First published 2026-02-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/NVIDIA/skills)
 - Also called: kernel autotuning, occupancy search, tile config search
 
 ## When to use

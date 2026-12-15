@@ -5,6 +5,7 @@ Method · `method:hand-off-a-code-made-cut-as-an-editable-nle-draft`
 After an agent assembles an edit in code, write it as a project file a human editor opens (CapCut draft, OTIO) so small fixes happen without a full re-render.
 
 - Source: https://github.com/yeje-cpu/easy-jianying/blob/181e664ed027b788ba25482518bbe9f3b5f22a92/skills/jyr-draft/SKILL.md
+- First published 2026-10-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/YeJe-cpu/easy-jianying)
 - Also called: capcut draft export, otio handoff
 
 ## When to use

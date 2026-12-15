@@ -1,0 +1,7 @@
+{
+ "episodes": 20,
+ "seeds": [
+  0
+ ],
+ "metric": "mean_return"
+}

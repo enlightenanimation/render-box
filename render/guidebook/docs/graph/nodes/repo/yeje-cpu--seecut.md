@@ -7,6 +7,7 @@ Agent video-editing tool named in a list of agent video repos; read pending.
 - Source: https://github.com/yeje-cpu/seecut
 - Pinned at: b05d7ed27404a064060e0d370402f562b0c0c02e
 - Licence: unknown
+- First published 2026-09-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/YeJe-cpu/SeeCut)
 - Also called: SeeCut
 
 ## Links

@@ -5,6 +5,7 @@ Method · `method:paint-what-stays-still-and-code-what-moves`
 Ask one question per element, does it move: static sets and rigid props are painted by an image model (keyed off a magenta ground), anything jointed or deforming is drawn in code.
 
 - Source: https://github.com/DozenTwelve/Papermorph/blob/f8b453fbeee73e9d8c8d365dd6a9be3169b0ab34/.claude/skills/papermorph/references/picture-books/painting.md
+- First published 2026-10-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/DozenTwelve/Papermorph)
 - Also called: hybrid generated and coded animation, image model for backgrounds, magenta key cutout, painted sets
 
 ## When to use

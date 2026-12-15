@@ -5,6 +5,7 @@ Method · `method:build-a-cursor-following-head-from-a-pose-grid`
 Generate head-turn extremes with an image editor, in-between clips with a start/end-frame video model, assemble a yaw by pitch grid on one fixed body plate, and play it with a spring.
 
 - Source: https://github.com/Moh4696/open-3d-skills/blob/abb53d2322de84e18c644c4fb43bbddd2cb6ca7e/skills/cursor-rig/SKILL.md
+- First published 2026-10-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/Moh4696/open-3d-skills)
 - Also called: eyes follow mouse, look at cursor, pose grid
 
 ## When to use

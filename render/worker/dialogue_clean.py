@@ -20,6 +20,8 @@ Methods:
 * ``deepfilternet3``: DeepFilterNet 3, a neural speech enhancer, through the upstream ``deep-filter`` command line tool
   (a static executable that carries the model inside it). Best at steady noise, hum and room tone.
 * ``ffmpeg_afftdn``: FFmpeg's FFT denoiser behind a high-pass filter. Cheap and predictable, no model.
+* ``wpe``: weighted prediction error dereverberation (nara_wpe 0.0.11, MIT, vendored in ``nara_wpe/``): takes the
+  room's late reverberation out of a take, in NumPy, with no model. It removes echo, not noise.
 
 FFmpeg's non-local-means denoiser (``anlmdn``) was a third method until the image's FFmpeg 9.0.2 corrupted its heap on
 the build's 2 s tone at its documented default patch and research sizes, on amd64 and arm64 and again with ``-cpuflags
@@ -44,7 +46,7 @@ import time
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
-METHODS = ("deepfilternet3", "ffmpeg_afftdn")
+METHODS = ("deepfilternet3", "ffmpeg_afftdn", "wpe")
 DEFAULT_METHOD = "deepfilternet3"
 BIT_DEPTHS = (16, 24, 32)
 MAX_CHANNELS = 8
@@ -62,6 +64,9 @@ PROTOCOL_WHITELIST = ("-protocol_whitelist", "file,pipe")
 PARAMS: dict[str, tuple[Any, Any, Any, type]] = {
     "reduction_db": (12.0, 6.0, 40.0, float),         # ffmpeg_afftdn: how many dB of noise it may remove
     "highpass_hz": (70.0, 0.0, 400.0, float),         # ffmpeg_afftdn: rumble filter, 0 turns it off
+    "wpe_taps": (10, 1, 40, int),                     # wpe: prediction filter length in STFT frames
+    "wpe_delay": (3, 1, 10, int),                     # wpe: frames kept as the direct sound before prediction starts
+    "wpe_iterations": (3, 1, 10, int),                # wpe: power re-estimation rounds
     "atten_limit_db": (100.0, 0.0, 100.0, float),     # deepfilternet3: at most this much noise reduction; 100 = no limit
     "max_lag_s": (0.25, 0.01, 2.0, float),            # how far the delay search looks
     "tail_pad_s": (0.1, 0.0, 1.0, float),             # silence appended before processing so the delayed tail is kept
@@ -90,7 +95,8 @@ class DialogueCleanRefusal(DialogueCleanError):
 #: The FFmpeg components each method runs, by kind (``-filters`` and ``-encoders`` names). ``highpass`` is needed only
 #: while ``highpass_hz`` is above 0; ``ebur128`` is optional (the report then leaves loudness out).
 NEEDS = {"deepfilternet3": {"filters": (), "encoders": ("pcm_f32le",)},
-         "ffmpeg_afftdn": {"filters": ("afftdn",), "encoders": ("pcm_f32le",)}}
+         "ffmpeg_afftdn": {"filters": ("afftdn",), "encoders": ("pcm_f32le",)},
+         "wpe": {"filters": (), "encoders": ("pcm_f32le",)}}
 #: What a probed FFmpeg lists, by path: one probe a process.
 COMPONENTS: dict[str, dict[str, frozenset[str]] | None] = {}
 #: The second try of a method's filter run when the first fails: FFmpeg's C code paths (no SIMD) on one filter thread.
@@ -135,7 +141,7 @@ def ffmpeg_components(ffmpeg: str) -> dict[str, frozenset[str]] | None:
 def missing_components(opts: Mapping[str, Any], listed: Mapping[str, frozenset[str]]) -> list[str]:
     """``"filter afftdn"``-style names of what ``opts``' method needs and ``listed`` lacks (pure)."""
     needs = NEEDS[opts["method"]]
-    filters = list(needs["filters"]) + (["highpass"] if opts["method"] != "deepfilternet3" and opts["highpass_hz"] > 0
+    filters = list(needs["filters"]) + (["highpass"] if opts["method"] == "ffmpeg_afftdn" and opts["highpass_hz"] > 0
                                         else [])
     return ([f"filter {f}" for f in filters if f not in listed["filters"]]
             + [f"encoder {e}" for e in needs["encoders"] if e not in listed["encoders"]])
@@ -634,8 +640,9 @@ def ffmpeg_filter_chain(opts: Mapping[str, Any]) -> str:
     if opts["highpass_hz"] > 0:
         chain.append(f"highpass=f={opts['highpass_hz']:g}")
     if opts["method"] == "ffmpeg_afftdn":
-        # nf is the assumed noise floor; tn=1 keeps tracking it, so hum and pink noise are learned from the take itself.
-        chain.append(f"afftdn=nr={opts['reduction_db']:g}:nf=-35:tn=1")
+        # nf is the assumed noise floor. Noise tracking (tn=1) is left off: measured on a tone in steady hiss, it
+        # took 1 dB off the hiss where 12 were asked; without it the filter takes the 12.
+        chain.append(f"afftdn=nr={opts['reduction_db']:g}:nf=-35")
     else:
         raise DialogueCleanError(f"{opts['method']} is not an ffmpeg method")
     return ",".join(chain)
@@ -675,11 +682,52 @@ def _filter(ffmpeg: str, opts: Mapping[str, Any], src: Path, dst: Path, ran: dic
           file=sys.stderr, flush=True)
 
 
+def stft_size(rate: int) -> int:
+    """The WPE analysis frame: the power of two nearest 32 ms (512 at 16 kHz, 2048 at 48 kHz); the hop is a quarter."""
+    return 1 << max(8, round(math.log2(rate * 0.032)))
+
+
+def dereverb(mono: Any, rate: int, taps: int = 10, delay: int = 3, iterations: int = 3) -> Any:
+    """One channel's late reverberation removed by nara_wpe's ``wpe_v8`` over a Hann STFT (quarter hop, overlap-add
+    with the window's own square sum, so an unchanged spectrum comes back sample for sample). Same length out."""
+    import importlib.util  # noqa: PLC0415
+    import numpy as np
+
+    if "nara_wpe" not in _WPE:
+        spec = importlib.util.spec_from_file_location("nara_wpe_wpe", Path(__file__).with_name("nara_wpe") / "wpe.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        _WPE["nara_wpe"] = module
+    size = stft_size(rate)
+    hop = size // 4
+    x = np.asarray(mono, np.float64)
+    n = len(x)
+    padded = np.concatenate([np.zeros(size), x, np.zeros(size + (-n) % hop)])
+    window = np.hanning(size + 1)[:-1]
+    count = (len(padded) - size) // hop + 1
+    index = np.arange(size)[None, :] + hop * np.arange(count)[:, None]
+    spectrum = np.fft.rfft(padded[index] * window, axis=1)               # (T, F)
+    observed = spectrum.T[:, None, :]                                    # (F, D=1, T)
+    clean = _WPE["nara_wpe"].wpe_v8(observed, taps=taps, delay=delay, iterations=iterations, statistics_mode="full")
+    frames = np.fft.irfft(clean[:, 0, :].T, n=size, axis=1) * window
+    out = np.zeros(len(padded))
+    norm = np.zeros(len(padded))
+    np.add.at(out, index, frames)
+    np.add.at(norm, index, np.broadcast_to(window ** 2, frames.shape))
+    out = np.where(norm > 1e-8, out / np.maximum(norm, 1e-8), 0.0)
+    return out[size:size + n]
+
+
+_WPE: dict[str, Any] = {}
+
+
 def _process_channel(opts: Mapping[str, Any], mono: Any, rate: int, tmp: Path, tag: str,
                      ran: dict[str, Any] | None = None) -> Any:
     """One channel through the chosen method: returns float samples, possibly delayed, at the input rate."""
     import numpy as np
 
+    if opts["method"] == "wpe":
+        return dereverb(mono, rate, opts["wpe_taps"], opts["wpe_delay"], opts["wpe_iterations"]).astype(np.float32)
     ffmpeg = _ffmpeg(opts)
     src = tmp / f"{tag}_in.wav"
     if opts["method"] == "deepfilternet3":

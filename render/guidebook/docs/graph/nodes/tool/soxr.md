@@ -8,6 +8,7 @@ High-quality audio sample-rate conversion library with Python bindings.
 - Pinned at: 1.1.0
 - Licence: LGPL-2.1-or-later
 - Status: in the open image
+- First published 2021-05-09 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/soxr/#history)
 
 ## Links
 

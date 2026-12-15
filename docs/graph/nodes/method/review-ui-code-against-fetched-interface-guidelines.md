@@ -5,6 +5,7 @@ Method · `method:review-ui-code-against-fetched-interface-guidelines`
 Fetch the current guideline document, read the named files, and report each violation as file:line with the rule; the same shape reviews prose against a writing handbook.
 
 - Source: https://github.com/vercel-labs/agent-skills/blob/5a37a6329fbad3666c3207392a6a7c0110e92efb/skills/web-design-guidelines/SKILL.md
+- First published 2025-12-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/vercel-labs/agent-skills)
 - Also called: ui review, web interface guidelines, writing guidelines review
 - 'ui review' also names, in rank order: `method:critique-a-ui-with-isolated-design-review-and-detector-passes`
 

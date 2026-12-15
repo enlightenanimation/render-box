@@ -7,6 +7,7 @@ Open 20B image-editing model on Qwen-Image with precise bilingual (Chinese and E
 - Source: https://huggingface.co/Qwen/Qwen-Image-Edit
 - Licence: Apache-2.0
 - Weights (GB): 41
+- First published 2025-08-17 (day; first commit of the model repository) · [source](https://huggingface.co/Qwen/Qwen-Image-Edit/commits/main)
 - Also called: Qwen image edit, text editing in images
 
 ## Links

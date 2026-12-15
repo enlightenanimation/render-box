@@ -7,6 +7,7 @@ Rust CLI to inspect native CAD files, convert Fusion 360 to STEP, measure faces 
 - Source: https://github.com/cadmpeg/cadmpeg
 - Pinned at: 691731eca5c2705ba6776b004e5ef39692469cff
 - Licence: Apache-2.0
+- First published 2026-07-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/cadmpeg/cadmpeg)
 
 ## Links
 

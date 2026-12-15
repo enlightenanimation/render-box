@@ -5,6 +5,7 @@ Method · `method:allow-spatial-padding-for-an-on-object-filter`
 Give a glow or blur enough buffer space to extend outside the source shape.
 
 - Source: docs/methods-color-image.md#allow-spatial-padding-for-an-on-object-filter
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-color-image.md#allow-spatial-padding-for-an-on-object-filter)
 
 ## Decide
 

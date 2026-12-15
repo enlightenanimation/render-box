@@ -5,6 +5,7 @@ Method · `method:filter-asr-into-commentary-training-queries-without-leaking-an
 A model keeps clips whose ASR is real-time commentary on the picture and writes a generic query in that style that names none of the transcript's content.
 
 - Source: https://github.com/showlab/livecc/blob/fdaa91e08861f72ece8166cb6571ed2f7fbac671/data/production/make_prompt.py
+- First published 2025-03-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/showlab/livecc)
 - Also called: asr filtering, streaming video llm data, video commentary dataset
 
 ## When to use

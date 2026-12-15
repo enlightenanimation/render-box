@@ -8,6 +8,7 @@ Node.js bindings to resvg for rendering SVG to PNG without a browser.
 - Pinned at: 2.6.2
 - Licence: MPL-2.0
 - Status: in the open image
+- First published 2021-10-09 (day; package created on npm) · [source](https://www.npmjs.com/package/@resvg/resvg-js?activeTab=versions)
 
 ## Links
 

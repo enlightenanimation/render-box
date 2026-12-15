@@ -5,9 +5,10 @@ Method · `method:retopologize-headless-with-curiomesh-under-a-detail-loss-guard
 Turn a dense mesh into clean low-poly quads with CurioMesh in headless Blender: translate the person's wish into a Use preset and options, run Auto, read the numbers, and only accept results whose detail loss stays under the person's cap.
 
 - Source: https://github.com/curiocrafter/curiomesh/blob/63266ffb6b76945e1ffa49fa595a5e6529a28bb4/docs/AGENTS.md
+- First published 2025-08-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/CurioCrafter/CurioMesh)
 - Also called: LOD generation, game-ready mesh, quad remesh, retopology
 - 'quad remesh' also names, in rank order: `repo:curiocrafter/curiomesh`, `repo:hjwdzh/quadriflow`
-- 'retopology' also names, in rank order: `repo:curiocrafter/curiomesh`, `repo:buaacyw/meshanythingv2`, `repo:hjwdzh/quadriflow`
+- 'retopology' also names, in rank order: `skill:render-box-3d-game-ready-model-and-prop`, `repo:curiocrafter/curiomesh`, `repo:buaacyw/meshanythingv2`, `repo:hjwdzh/quadriflow`
 
 ## When to use
 

@@ -5,6 +5,7 @@ Method · `method:direct-a-blender-camera-move-from-a-hero-frame-with-sensor-fir
 Pick the hero frame first, set sensor width before focal length, choose distance for depth ratio then lens for framing, separate camera position, aim and focus rigs, time moves in seconds, block stepped, spline in layers, offset starts by 3-8 frames and hold the hero 0.5-2 s.
 
 - Source: https://github.com/disturbedmediagroup/claude-animation-skill/blob/f7db48fb1ff26da363f0f3359834bf2d35915e32/SKILL.md
+- First published 2026-08-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/DisturbedMediaGroup/claude-animation-skill)
 - Also called: camera moves, dolly zoom, product animation
 - 'dolly zoom' also names, in rank order: `method:control-camera-lenses`, `method:scroll-fisheye-dolly-zoom`
 

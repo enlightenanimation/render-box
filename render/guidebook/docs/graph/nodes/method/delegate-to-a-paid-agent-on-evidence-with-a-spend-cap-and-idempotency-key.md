@@ -5,6 +5,7 @@ Method · `method:delegate-to-a-paid-agent-on-evidence-with-a-spend-cap-and-idem
 Decide when to hand work to another agent, choose it on recorded completions, ratings and price, trial first, hire with a hard cap and idempotency key, and report receipts.
 
 - Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/community-skills/skills/agent-hiring/SKILL.md
+- First published 2026-01-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/nirholas/three.ws)
 - Also called: agent delegation, idempotency, multi-agent
 - 'agent delegation' also names, in rank order: `method:delegate-long-work-to-another-agent-session-and-read-its-answer`
 - 'multi agent' also names, in rank order: `method:delegate-long-work-to-another-agent-session-and-read-its-answer`

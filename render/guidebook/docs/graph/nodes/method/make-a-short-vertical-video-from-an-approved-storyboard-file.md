@@ -5,6 +5,7 @@ Method · `method:make-a-short-vertical-video-from-an-approved-storyboard-file`
 Edit talking-head or faceless shorts by writing a storyboard file (cuts, layouts, zooms, captions, effects, sounds) that a renderer executes, with person approval before the full make and a QA pass after.
 
 - Source: https://github.com/blotato/contentskills/blob/5a5e1319f68d6e1a1884139d0cc2696bf25ed046/skills/make-video/SKILL.md
+- First published 2026-11-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/blotato/contentskills)
 - Also called: storyboard json, talking head edit, vertical video pipeline
 
 ## When to use

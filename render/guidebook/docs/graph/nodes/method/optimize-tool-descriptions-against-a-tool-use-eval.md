@@ -5,6 +5,7 @@ Method · `method:optimize-tool-descriptions-against-a-tool-use-eval`
 Treat each MCP tool description as an editable prompt segment and optimise it against a dataset of questions whose answers need the tool.
 
 - Source: https://github.com/comet-ml/opik/blob/a9184e21cbfda8bf3e0e3f9a0bdc1c8c6fa979b6/sdks/opik_optimizer/scripts/optimizer_algorithms/metaprompt_context7_remote_mcp_example.py
+- First published 2023-05-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/comet-ml/opik)
 - Also called: MCP tool description optimisation, tool prompt tuning
 
 ## When to use

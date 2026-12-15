@@ -5,6 +5,7 @@ Method · `method:microbenchmark-a-gpu-kernel-correctness-first-with-isolated-ti
 Check a kernel's output against a reference with explicit tolerances before timing it, time only the op with device-side timers, inspect generated code, and sanity-check results against speed-of-light bounds.
 
 - Source: https://github.com/vllm-project/vllm/blob/04e567badea97c485316d8a1bfd97fea0138419c/.agents/skills/kernel-microbenchmark/SKILL.md
+- First published 2023-02-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/vllm-project/vllm)
 - Also called: cupti timing, kernel speedup check, triton kernel benchmark
 
 ## When to use

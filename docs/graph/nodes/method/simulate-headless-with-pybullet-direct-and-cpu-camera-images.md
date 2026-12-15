@@ -5,6 +5,7 @@ Method · `method:simulate-headless-with-pybullet-direct-and-cpu-camera-images`
 Run a rigid-body or robot simulation with no window by connecting PyBullet in DIRECT mode, loading URDF or MJCF assets, stepping at a fixed rate and capturing RGB, depth and segmentation through the built-in software renderer.
 
 - Source: https://github.com/bulletphysics/bullet3/blob/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/examples/pybullet/notebooks/HelloPyBullet.ipynb
+- First published 2011-04-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/bulletphysics/bullet3)
 - Also called: DIRECT mode, TinyRenderer, getCameraImage, pybullet headless
 
 ## When to use

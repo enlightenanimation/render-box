@@ -1,0 +1,89 @@
+{
+ "_note": "unverified: field names follow RearrangeEpisode in habitat/datasets/rearrange/rearrange_dataset.py as remembered; transforms are 4x4 row-major, y-up.",
+ "episodes": [
+  {
+   "episode_id": "0",
+   "scene_id": "data/rb_homes/apt.scene_instance.json",
+   "scene_dataset_config": "data/rb_homes/rb_homes.scene_dataset_config.json",
+   "start_position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "start_rotation": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "ao_states": {},
+   "rigid_objs": [
+    [
+     "can.object_config.json",
+     [
+      [
+       1,
+       0,
+       0,
+       -2.2
+      ],
+      [
+       0,
+       1,
+       0,
+       0.56
+      ],
+      [
+       0,
+       0,
+       1,
+       -0.5
+      ],
+      [
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    ]
+   ],
+   "targets": {
+    "can_:0000": [
+     [
+      1,
+      0,
+      0,
+      2.5
+     ],
+     [
+      0,
+      1,
+      0,
+      0.96
+     ],
+     [
+      0,
+      0,
+      1,
+      -2.0
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ]
+   },
+   "name_to_receptacle": {
+    "can_:0000": "receptacle_aabb_table"
+   },
+   "info": {
+    "object_labels": {
+     "can_:0000": "any_targets|0"
+    }
+   }
+  }
+ ]
+}

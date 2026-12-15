@@ -1,0 +1,22 @@
+{
+ "robot": "cart and pole",
+ "actuators": [
+  "slide"
+ ],
+ "controller": {
+  "type": "torque",
+  "actuators": [
+   "slide"
+  ],
+  "gear": 10
+ },
+ "action": {
+  "low": [
+   -1.0
+  ],
+  "high": [
+   1.0
+  ]
+ },
+ "base": "cart"
+}

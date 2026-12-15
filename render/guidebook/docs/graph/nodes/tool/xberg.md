@@ -6,6 +6,7 @@ Rust document-intelligence library and CLI (fork line of Kreuzberg) extracting t
 
 - Source: https://github.com/xberg-io/xberg
 - Licence: MIT
+- First published 2025-01-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/xberg-io/xberg)
 - Also called: document extraction cli, kreuzberg, xberg
 - 'kreuzberg' also names, in rank order: `method:choose-document-extraction-output-by-its-consumer`
 - 'xberg' also names, in rank order: `repo:xberg-io/xberg`, `method:choose-document-extraction-output-by-its-consumer`

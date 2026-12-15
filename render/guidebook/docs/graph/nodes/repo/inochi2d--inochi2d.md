@@ -7,7 +7,9 @@ Open 2D puppet animation framework and format, an open alternative to Live2D.
 - Source: https://github.com/Inochi2D/inochi2d
 - Pinned at: 08aa172c65b2f908aa8393301ce6fa85415da4d7
 - Licence: BSD-2-Clause
+- First published 2020-10-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/Inochi2D/inochi2d)
 - Also called: 2D puppet, 2d rig, VTuber rig, live2d alternative
+- '2d puppet' also names, in rank order: `style:2d-cut-out-and-rigged-puppet`
 - 'live2d alternative' also names, in rank order: `repo:hyperlogue/catchlight`
 
 ## Links

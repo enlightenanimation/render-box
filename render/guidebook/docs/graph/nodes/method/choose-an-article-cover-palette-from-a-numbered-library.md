@@ -5,6 +5,7 @@ Method · `method:choose-an-article-cover-palette-from-a-numbered-library`
 Read an article's purpose, subject and mood, then recommend one palette (background, title, small text, accent) from a fixed library of 100 numbered sets, with at most two clearly different alternates and a handoff sheet for the cover maker.
 
 - Source: https://github.com/WoYun520/gif-factory/blob/e89003a4a6ca4fd0e9e39c8859851b58c82bc368/skills/article-cover-palette/SKILL.md
+- First published 2026-11-05 (day; repository created on GitHub) · [source](https://api.github.com/repos/WoYun520/gif-factory)
 - Also called: article colour scheme, cover colour palette, palette handoff
 
 ## When to use

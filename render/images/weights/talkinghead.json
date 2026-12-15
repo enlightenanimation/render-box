@@ -1,0 +1,78 @@
+{
+ "name": "talkinghead",
+ "publisher": "Ampixa",
+ "licence": "Apache-2.0",
+ "licence_url": "https://huggingface.co/ampixa/talkinghead/blob/4b65dd2b5df7c69264302a086d09dd999f26a185/LICENSE",
+ "operations": [
+  "video.portrait_speak"
+ ],
+ "total_bytes": 247744156,
+ "files": [
+  {
+   "path": "common/appearance_extractor.pth",
+   "url": "https://huggingface.co/ampixa/talkinghead/resolve/4b65dd2b5df7c69264302a086d09dd999f26a185/common/appearance_extractor.pth",
+   "sha256": "b21fb83a6c26dc6236046332f42493c3010d4ba9fa13075b71e81430faf26f77",
+   "bytes": 1710182
+  },
+  {
+   "path": "common/defaults.json",
+   "url": "https://huggingface.co/ampixa/talkinghead/resolve/4b65dd2b5df7c69264302a086d09dd999f26a185/common/defaults.json",
+   "sha256": "29b34cb72dbfef8278863f91a2b400dcf80a9c77bebcfbe0f04e98933245c530",
+   "bytes": 3175
+  },
+  {
+   "path": "common/defaults.npz",
+   "url": "https://huggingface.co/ampixa/talkinghead/resolve/4b65dd2b5df7c69264302a086d09dd999f26a185/common/defaults.npz",
+   "sha256": "a3782863b8a9137b609bda20c522c836c1e8a3cdc6d5207a420849cd4e22439f",
+   "bytes": 24830
+  },
+  {
+   "path": "common/face_landmarker.task",
+   "url": "https://huggingface.co/ampixa/talkinghead/resolve/4b65dd2b5df7c69264302a086d09dd999f26a185/common/face_landmarker.task",
+   "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",
+   "bytes": 3758596
+  },
+  {
+   "path": "common/hubert_student.pt",
+   "url": "https://huggingface.co/ampixa/talkinghead/resolve/4b65dd2b5df7c69264302a086d09dd999f26a185/common/hubert_student.pt",
+   "sha256": "36c37fe70fb05ff0d9e67f593369424b3d1d91abb55764950d4be9b7640cf8c3",
+   "bytes": 36263525
+  },
+  {
+   "path": "common/lmdm_student.pt",
+   "url": "https://huggingface.co/ampixa/talkinghead/resolve/4b65dd2b5df7c69264302a086d09dd999f26a185/common/lmdm_student.pt",
+   "sha256": "a9b5515bc5e71fa44f4c979ba0ce770ee5306f95e3a3fa1a34395073cccf08c5",
+   "bytes": 38846535
+  },
+  {
+   "path": "common/motion_extractor.pth",
+   "url": "https://huggingface.co/ampixa/talkinghead/resolve/4b65dd2b5df7c69264302a086d09dd999f26a185/common/motion_extractor.pth",
+   "sha256": "7fa353a482119139f17c23a2a671ae0a27e5e80760f2ea497e00d13f82755914",
+   "bytes": 28401722
+  },
+  {
+   "path": "common/stitch_network.pth",
+   "url": "https://huggingface.co/ampixa/talkinghead/resolve/4b65dd2b5df7c69264302a086d09dd999f26a185/common/stitch_network.pth",
+   "sha256": "f15e41dbd13226d1cff13317fb8f80350d246d04019e8784fe309c2cf7d0306c",
+   "bytes": 2392365
+  },
+  {
+   "path": "full/decoder.pth",
+   "url": "https://huggingface.co/ampixa/talkinghead/resolve/4b65dd2b5df7c69264302a086d09dd999f26a185/full/decoder.pth",
+   "sha256": "2d5dd8a9a86f8564f2a3d8fb050c1364b2ce852501598944dee85a0d1d633332",
+   "bytes": 110932691
+  },
+  {
+   "path": "full/warp_student.pt",
+   "url": "https://huggingface.co/ampixa/talkinghead/resolve/4b65dd2b5df7c69264302a086d09dd999f26a185/full/warp_student.pt",
+   "sha256": "2a65f22ff51a55e91d7b22b0358e8fa712fefe741fcd6d3966f434ba4a1bf98d",
+   "bytes": 25410535
+  }
+ ],
+ "published": {
+  "first_published": "2026-11-26",
+  "precision": "day",
+  "basis": "first commit of the model repository",
+  "source": "https://huggingface.co/ampixa/talkinghead/commits/main"
+ }
+}

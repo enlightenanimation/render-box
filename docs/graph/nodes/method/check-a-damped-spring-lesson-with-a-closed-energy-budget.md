@@ -5,6 +5,7 @@ Method · `method:check-a-damped-spring-lesson-with-a-closed-energy-budget`
 A damped toy spring can visibly settle while its modeled energy transfers between named terms.
 
 - Source: docs/methods-animation-motion.md#check-a-damped-spring-lesson-with-a-closed-energy-budget
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-animation-motion.md#check-a-damped-spring-lesson-with-a-closed-energy-budget)
 
 ## Decide
 

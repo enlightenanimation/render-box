@@ -7,6 +7,7 @@ Image-to-3D refiner trained on about two million curated assets: takes a coarse 
 - Source: https://github.com/hi3d-official/Hi3Dv1.0
 - Pinned at: 13657ad09afaa92e350b461a1cd66399e44a59c4
 - Licence: unknown
+- First published 2026-10-16 (day; repository created on GitHub) · [source](https://api.github.com/repos/hi3d-official/Hi3Dv1.0)
 - Also called: mesh refine
 
 ## Links

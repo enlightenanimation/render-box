@@ -5,6 +5,7 @@ Method · `method:run-a-project-lesson-as-gated-tutor-steps-with-recorded-eviden
 Split a project into fixed steps (teach, decide, plan, code, test, repair, recap); each step has its own tutor skill, the platform owns progression and grading, and tutors explain only results the platform recorded.
 
 - Source: https://github.com/thu-maic/openmaic/blob/1e614b3d203abe1058fa049a56866b15d201429c/CHANGELOG.md
+- First published 2026-03-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/THU-MAIC/OpenMAIC)
 - Also called: ai tutor, coding tutor, pbl tutor, project based learning
 - 'ai tutor' also names, in rank order: `repo:hkuds/deeptutor`
 

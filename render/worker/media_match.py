@@ -19,10 +19,11 @@ makers' own thresholds, never a proof of identity.
 from __future__ import annotations
 
 import json
+import math
 import subprocess
 import tempfile
 from pathlib import Path
-from typing import Any, Mapping
+from typing import Any, Mapping, Sequence
 
 OUT, SCRATCH = Path("out"), Path()   # ``run`` makes SCRATCH, so no scratch name meets a caller's input
 LOCAL = ("-protocol_whitelist", "file,pipe")
@@ -193,29 +194,14 @@ def depth(spec: Mapping[str, Any]) -> None:
              "note": "relative depth over the whole clip, never metres; depth.mkv is 16-bit and lossless"})
 
 
-def inpaint(spec: Mapping[str, Any]) -> None:
+def _lama_fill(net: Any, image_name: str, mask_name: str, side: int, picture: Any, mask: Any, grow: int) -> tuple:
+    """LaMa's fill of the white of ``mask`` (grown by ``grow`` pixels) in ``picture``, drawn on a square crop around
+    the hole: the filled picture, the grown hole, the crop and the model's side and square (``image.inpaint``,
+    ``image.depth_layers``)."""
     import numpy as np  # noqa: PLC0415
-    import onnxruntime  # noqa: PLC0415
     from PIL import Image, ImageFilter  # noqa: PLC0415
 
-    p = spec["params"]
-    net = onnxruntime.InferenceSession(str(_model(spec, "lama/lama_fp32.onnx")), providers=["CPUExecutionProvider"])
-    inputs = {i.name: i for i in net.get_inputs()}
-    mask_name = next(n for n in inputs if "mask" in n.lower())
-    image_name = next(n for n in inputs if n != mask_name)
-    side = inputs[image_name].shape[-1]
-    side = side if isinstance(side, int) else 512
-    try:
-        opened = Image.open(p["image"])
-        alpha = opened.convert("RGBA").getchannel("A") if "A" in opened.getbands() or "transparency" in opened.info else None
-        picture = opened.convert("RGB")
-        mask = Image.open(p["mask"])
-        mask = (mask.getchannel("A") if mask.mode in ("RGBA", "LA") and mask.convert("L").getextrema() == (255, 255) else mask.convert("L"))
-    except OSError as error:
-        raise MatchFailure(f"a picture could not be read: {str(error)[:160]}") from None
-    if mask.size != picture.size:
-        raise MatchFailure(f"the mask is {mask.size[0]}x{mask.size[1]} and the picture {picture.size[0]}x{picture.size[1]}")
-    grow, hole = int(p.get("grow", 4)), mask.point(lambda v: 255 if v > 127 else 0)
+    hole = mask.point(lambda v: 255 if v > 127 else 0)
     for _ in range(grow):   # one pixel at a time: a single wide filter costs its square
         hole = hole.filter(ImageFilter.MaxFilter(3))
     box = hole.getbbox()
@@ -239,6 +225,33 @@ def inpaint(spec: Mapping[str, Any]) -> None:
     inside = Image.composite(soft, Image.new("L", gap.size, 0), gap)   # the soft edge stays inside the grown mask
     result = picture.copy()
     result.paste(Image.composite(fill, crop, inside), area[:2])
+    return result, hole, area, square
+
+
+def inpaint(spec: Mapping[str, Any]) -> None:
+    import numpy as np  # noqa: PLC0415
+    import onnxruntime  # noqa: PLC0415
+    from PIL import Image  # noqa: PLC0415
+
+    p = spec["params"]
+    net = onnxruntime.InferenceSession(str(_model(spec, "lama/lama_fp32.onnx")), providers=["CPUExecutionProvider"])
+    inputs = {i.name: i for i in net.get_inputs()}
+    mask_name = next(n for n in inputs if "mask" in n.lower())
+    image_name = next(n for n in inputs if n != mask_name)
+    side = inputs[image_name].shape[-1]
+    side = side if isinstance(side, int) else 512
+    try:
+        opened = Image.open(p["image"])
+        alpha = opened.convert("RGBA").getchannel("A") if "A" in opened.getbands() or "transparency" in opened.info else None
+        picture = opened.convert("RGB")
+        mask = Image.open(p["mask"])
+        mask = (mask.getchannel("A") if mask.mode in ("RGBA", "LA") and mask.convert("L").getextrema() == (255, 255) else mask.convert("L"))
+    except OSError as error:
+        raise MatchFailure(f"a picture could not be read: {str(error)[:160]}") from None
+    if mask.size != picture.size:
+        raise MatchFailure(f"the mask is {mask.size[0]}x{mask.size[1]} and the picture {picture.size[0]}x{picture.size[1]}")
+    grow = int(p.get("grow", 4))
+    result, hole, area, square = _lama_fill(net, image_name, mask_name, side, picture, mask, grow)
     kept = np.asarray(hole) == 0
     changed = int(np.abs(np.asarray(result, np.int16) - np.asarray(picture, np.int16))[kept].max(initial=0))
     if alpha is not None:
@@ -247,6 +260,148 @@ def inpaint(spec: Mapping[str, Any]) -> None:
     _report({"op": "image.inpaint", "size": list(picture.size), "hole_px": int(np.count_nonzero(~kept)),
              "area": list(area), "outside_mask_max_abs_diff": changed, "scale": round(side / square, 4),
              "note": "the fill is invented; a scale under 1 means it was drawn smaller than the hole and enlarged"})
+
+
+#: image.depth_layers: at most this many layers, and the k-means steps that place the depth bands.
+MOST_LAYERS, BAND_STEPS = 8, 40
+
+
+def _still_depth(spec: Mapping[str, Any], rgb: Any) -> Any:
+    """Relative depth of one picture (near is 1, far 0) with Video Depth Anything Small, the model video.depth runs."""
+    import sys  # noqa: PLC0415
+
+    import numpy as np  # noqa: PLC0415
+    import torch  # noqa: PLC0415
+
+    folder = _model(spec, "video-depth-anything-small")
+    sys.path.insert(0, str(folder / "src"))
+    from video_depth_anything.video_depth import VideoDepthAnything  # noqa: PLC0415
+    net = VideoDepthAnything(encoder="vits", features=64, out_channels=[48, 96, 192, 384])
+    net.load_state_dict(torch.load(folder / "video_depth_anything_vits.pth", map_location="cpu", weights_only=True), strict=True)
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    net = net.to(device).eval()
+    with torch.inference_mode():
+        found, _ = net.infer_video_depth(np.stack([rgb, rgb]), 24, input_size=518, device=device, fp32=True)
+    d = np.asarray(found, np.float32)[0]
+    low, high = float(np.percentile(d, 0.5)), float(np.percentile(d, 99.5))
+    return np.clip((d - low) / max(1e-6, high - low), 0, 1)
+
+
+def _bands(depth: Any, count: int) -> tuple[Any, list[float]]:
+    """Each pixel's band, 0 the farthest, by one-dimensional k-means on depth started at equal-area quantiles; the
+    cuts are the midpoints between neighbouring band centres (starts spread evenly when quantiles repeat). Empty bands
+    are dropped."""
+    import numpy as np  # noqa: PLC0415
+    sample = depth.ravel()[:: max(1, depth.size // 200_000)]
+    centres = np.quantile(sample, (np.arange(count) + 0.5) / count)
+    if np.unique(centres).size < count:     # one plane fills several quantiles (flat art): start evenly over the range
+        centres = np.linspace(float(sample.min()), float(sample.max()), count)
+    for _ in range(BAND_STEPS):
+        cuts = (centres[1:] + centres[:-1]) / 2
+        which = np.searchsorted(cuts, sample)
+        moved = np.array([sample[which == k].mean() if np.any(which == k) else centres[k] for k in range(count)])
+        if np.allclose(moved, centres, atol=1e-5):
+            break
+        centres = np.sort(moved)
+    cuts = [float(c) for c in (centres[1:] + centres[:-1]) / 2]
+    band = np.searchsorted(np.array(cuts), depth)
+    used = [k for k in range(count) if np.any(band == k)]
+    remap = np.zeros(count, np.int64)
+    remap[used] = np.arange(len(used))
+    return remap[band], [cuts[k - 1] for k in used[1:]]
+
+
+def _extend(rgb: Any, own: Any, into: Any, steps: int) -> tuple[Any, Any]:
+    """``rgb`` grown outward from ``own`` into ``into`` by ``steps`` pixels, each new pixel the mean of its already
+    set neighbours: the edge colours carried under a nearer layer so a parallax move shows no gap."""
+    import numpy as np  # noqa: PLC0415
+    have, colour = own.copy(), np.where(own[..., None], rgb, 0).astype(np.float32)
+    for _ in range(steps):
+        total, count = np.zeros_like(colour), np.zeros(have.shape, np.float32)
+        inked, ones = colour * have[..., None], have.astype(np.float32)
+        h, w = have.shape
+        for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0), (1, 1), (1, -1), (-1, 1), (-1, -1)):
+            to = (slice(max(dy, 0), h + min(dy, 0)), slice(max(dx, 0), w + min(dx, 0)))   # shifted, never wrapped
+            at = (slice(max(-dy, 0), h + min(-dy, 0)), slice(max(-dx, 0), w + min(-dx, 0)))
+            total[to] += inked[at]
+            count[to] += ones[at]
+        new = ~have & into & (count > 0)
+        if not new.any():
+            break
+        colour[new] = total[new] / count[new][:, None]
+        have = have | new
+    return colour.round().astype(np.uint8), have
+
+
+def depth_layers(spec: Mapping[str, Any]) -> None:
+    import numpy as np  # noqa: PLC0415
+    from PIL import Image  # noqa: PLC0415
+
+    p = spec["params"]
+    count, reveal, plate = int(p.get("layers", 4)), int(p.get("reveal", 24)), str(p.get("plate_fill", "lama"))
+    try:
+        opened = Image.open(p["image"])
+        alpha = np.asarray(opened.convert("RGBA").getchannel("A")) if "A" in opened.getbands() else None
+        picture = opened.convert("RGB")
+    except OSError as error:
+        raise MatchFailure(f"the picture could not be read: {str(error)[:160]}") from None
+    width, height = picture.size
+    if max(width, height) > 4096:
+        raise MatchFailure(f"the picture is {width}x{height}; split a picture of at most 4096 px a side")
+    rgb = np.asarray(picture)
+    if p.get("depth"):
+        given = Image.open(p["depth"])
+        if given.size != picture.size:
+            raise MatchFailure(f"the depth picture is {given.size[0]}x{given.size[1]} and the art {width}x{height}")
+        d = np.asarray(given.convert("I;16") if given.mode.startswith("I") else given.convert("L"), np.float32)
+        d = (d - d.min()) / max(1e-6, float(d.max() - d.min()))
+        source = "given"
+    else:
+        d = _still_depth(spec, rgb)
+        source = "Video Depth Anything Small"
+    band, cuts = _bands(d, count)
+    made = int(band.max()) + 1
+    layers, rows = [], []
+    for k in range(made):
+        own = band == k
+        if k == 0:   # the back plate: whole, with everything nearer filled in, so no move shows a hole
+            hole = Image.fromarray((~own).astype(np.uint8) * 255)
+            if plate == "lama" and (~own).any():
+                import onnxruntime  # noqa: PLC0415
+                net = onnxruntime.InferenceSession(str(_model(spec, "lama/lama_fp32.onnx")), providers=["CPUExecutionProvider"])
+                inputs = {i.name: i for i in net.get_inputs()}
+                mask_name = next(n for n in inputs if "mask" in n.lower())
+                image_name = next(n for n in inputs if n != mask_name)
+                side = inputs[image_name].shape[-1]
+                filled, _, _, _ = _lama_fill(net, image_name, mask_name, side if isinstance(side, int) else 512,
+                                             picture, hole, 0)
+                colour = np.where(own[..., None], rgb, np.asarray(filled))
+            else:
+                colour, _ = _extend(rgb, own, np.ones_like(own), max(width, height))
+            cover = np.ones_like(own)
+        else:   # a nearer layer: its own pixels, carried reveal px under the layers nearer still
+            colour, cover = _extend(rgb, own, band > k, reveal)
+        a = (cover * 255).astype(np.uint8)
+        if alpha is not None:
+            a = np.where(own, alpha, np.minimum(a, alpha))
+        name = f"layer_{k:02d}.png"
+        Image.fromarray(np.dstack([colour, a])).save(OUT / name)
+        layers.append((colour, a))
+        rows.append({"file": name, "band": k, "depth_from": round(([0.0] + cuts)[k], 4),
+                     "depth_to": round((cuts + [1.0])[k], 4), "share": round(float(own.mean()), 4),
+                     "extra_px": int(np.count_nonzero((a > 0) & ~own))})
+    Image.fromarray((d * 65535).round().astype(np.uint16)).save(OUT / "depth.png")
+    # Back to front, over: every pixel's own layer is the nearest with ink there, so the stack is the art.
+    stack = np.zeros((height, width, 3), np.float32)
+    for colour, a in layers:
+        w = a[..., None].astype(np.float32) / 255
+        stack = colour * w + stack * (1 - w)
+    diff = np.abs(stack.round() - rgb.astype(np.float32))
+    if alpha is not None:
+        diff = diff[alpha > 0]
+    _report({"op": "image.depth_layers", "size": [width, height], "depth": source, "asked": count, "layers": rows,
+             "plate_fill": plate, "reveal_px": reveal, "reassembled_max_abs_diff": int(diff.max(initial=0)),
+             "note": "layer_00 is the farthest; the plate's filled part and every layer's extra pixels are invented"})
 
 
 def _span(low: int, high: int, want: int, most: int) -> tuple[int, int]:
@@ -304,6 +459,15 @@ def loudness(spec: Mapping[str, Any], path: str, fps: float, frames: int) -> lis
     return [round(float(np.sqrt(np.mean(np.square(part)))), 5) if part.size else 0.0 for part in parts]
 
 
+def _lips() -> Any:
+    """``lip_closure.py`` beside this file, loaded by path: the interpreter runs isolated, so the folder is not on its path."""
+    import importlib.util
+    found = importlib.util.spec_from_file_location("lip_closure", Path(__file__).with_name("lip_closure.py"))
+    module = importlib.util.module_from_spec(found)
+    found.loader.exec_module(module)
+    return module
+
+
 def face_readback(spec: Mapping[str, Any]) -> None:
     """A rendered face read back: the mouth's opening and Face Landmarker's 52 blendshape scores each frame, how the
     opening follows the line's loudness (lag in frames and correlation), and, given the authored track, how each
@@ -348,6 +512,15 @@ def face_readback(spec: Mapping[str, Any]) -> None:
     loud = loudness(spec, p.get("audio") or p["video"], fps, len(stills))
     # A clip with no face is measured, not refused: its report says so and has no lag to give.
     lag, r = lag_and_r(filled, loud, READBACK_LAG) if seen else (None, None)
+    sync: dict[str, Any] = {}
+    if seen:
+        lips = _lips()
+        sync["onset_offset_frames"] = lips.onset_offset(filled, loud)
+        if p.get("transcript"):
+            try:
+                sync["closure"] = lips.closure(opening, fps, lips.words_of(p["transcript"]))
+            except (ValueError, OSError):
+                raise MatchFailure("params.transcript is audio.transcribe's transcript.json: words with start and end") from None
     channels = {}
     if p.get("track") and seen:
         track = json.loads(Path(p["track"]).read_text())
@@ -370,13 +543,294 @@ def face_readback(spec: Mapping[str, Any]) -> None:
     _report({"op": "face.readback", "fps": round(fps, 4), "frames": len(stills), "frames_with_face": len(seen),
              "lip_sync": {"lag_frames": lag, "correlation": r, "aim": "lag within 1 frame; a spoken line's correlation "
                           "was 0.62 on a filmed face (video.lip_sync, 1 Dec 2026), a whisper about 0.3"},
-             "channels": channels, **({} if seen else {"no_face": "no face was found in any frame"}),
+             **sync, "channels": channels, **({} if seen else {"no_face": "no face was found in any frame"}),
              "note": "a positive lag means the mouth opens after the sound; Face Landmarker's blendshape scores are its own "
                      "estimate of ARKit's shapes, so read r, not the values"})
 
 
+# -- video.reframe: a crop that follows the face -------------------------------------------------------------------------
+
+REFRAME_ASPECTS = {"9:16": (9, 16), "4:5": (4, 5), "1:1": (1, 1)}
+#: The most frames a call follows, and the share of the frame a subject must jump between frames to count as a cut.
+REFRAME_FRAMES_MAX, REFRAME_CUT = 3600, 0.25
+#: The subject's centre is meant to stay inside this middle share of the crop.
+REFRAME_MIDDLE = 0.6
+
+
+def crop_size(width: int, height: int, aspect: str) -> tuple[int, int]:
+    """The largest even-sized ``aspect`` crop the frame holds."""
+    a, b = REFRAME_ASPECTS[aspect]
+    if width * b >= height * a:
+        ch = height - height % 2
+        cw = min(width, round(ch * a / b))
+    else:
+        cw = width - width % 2
+        ch = min(height, round(cw * b / a))
+    return cw - cw % 2, ch - ch % 2
+
+
+def crop_path(centres: Sequence[tuple[float, float] | None], width: int, height: int, aspect: str, fps: float,
+              smooth_s: float = 1.0, deadband: float = 0.05) -> dict[str, Any]:
+    """The crop's top-left corner for every frame, from the subject's centre on each frame (None where none was found).
+
+    A frame with no subject holds the last one. A jump of the subject by more than ``REFRAME_CUT`` of the frame between
+    two frames is read as a cut, and the path starts again there instead of panning across it. Inside a scene the crop
+    holds still until the subject leaves a band of ``deadband`` of the frame's width around its aim, then follows, and
+    the path is low-passed forwards and backwards over ``smooth_s`` so it neither lags nor shakes."""
+    cw, ch = crop_size(width, height, aspect)
+    n = len(centres)
+    known = [c for c in centres if c is not None]
+    last = known[0] if known else (width / 2, height / 2)
+    filled = []
+    for c in centres:
+        last = c if c is not None else last
+        filled.append(last)
+    starts = [0] + [i for i in range(1, n) if abs(filled[i][0] - filled[i - 1][0]) > REFRAME_CUT * width
+                    or abs(filled[i][1] - filled[i - 1][1]) > REFRAME_CUT * height]
+    alpha, band = 1 - math.exp(-1 / max(1e-6, smooth_s * fps)), deadband * width
+    path = [[0.0, 0.0] for _ in range(n)]
+    for s, e in zip(starts, [*starts[1:], n]):
+        for axis in (0, 1):
+            aim, aims = filled[s][axis], []
+            for i in range(s, e):
+                gap = filled[i][axis] - aim
+                if abs(gap) > band:
+                    aim = filled[i][axis] - math.copysign(band, gap)
+                aims.append(aim)
+            raw_end = aims[-1]
+            for sweep in (1, -1):
+                held = aims[0] if sweep == 1 else raw_end    # the pass back starts from the aim, not the lagging pass
+                for k in (range(len(aims)) if sweep == 1 else range(len(aims) - 1, -1, -1)):
+                    held += alpha * (aims[k] - held)
+                    aims[k] = held
+            for k, value in enumerate(aims):
+                path[s + k][axis] = value
+    frames = [{"x": int(min(max(0, round(x - cw / 2)), width - cw)), "y": int(min(max(0, round(y - ch / 2)), height - ch))}
+              for x, y in path]
+    cuts = set(starts)
+    jump = max([max(abs(frames[i]["x"] - frames[i - 1]["x"]), abs(frames[i]["y"] - frames[i - 1]["y"]))
+                for i in range(1, n) if i not in cuts] or [0])
+    off = 0
+    for c, f in zip(centres, frames):
+        if c is not None and ((cw < width and abs(c[0] - f["x"] - cw / 2) > REFRAME_MIDDLE * cw / 2)
+                              or (ch < height and abs(c[1] - f["y"] - ch / 2) > REFRAME_MIDDLE * ch / 2)):
+            off += 1
+    return {"schema": "render.crop_path.v1", "aspect": aspect, "crop": [cw, ch], "frames": frames, "scenes": starts,
+            "frames_without_subject": n - len(known), "largest_jump_px": jump, "subject_off_centre_frames": off}
+
+
+def _picture(spec: Mapping[str, Any], path: str) -> tuple[int, int]:
+    done = subprocess.run([spec["ffprobe"], "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+                           "-of", "csv=p=0", path], capture_output=True, text=True)
+    try:
+        width, height = (int(v) for v in done.stdout.strip().split(",")[:2])
+    except ValueError:
+        raise MatchFailure("the video has no picture stream") from None
+    return width, height
+
+
+def _face_centres(spec: Mapping[str, Any], video: str, width: int, height: int) -> list[tuple[float, float] | None]:
+    """The centre of the largest face YuNet finds on every frame, in the source's pixels."""
+    import cv2  # noqa: PLC0415
+
+    finder = _model(spec, "opencv-zoo/face_detection_yunet/face_detection_yunet_2023mar.onnx")
+    scale = min(1.0, 640 / max(width, height))
+    small = (max(2, round(width * scale)), max(2, round(height * scale)))
+    detector = cv2.FaceDetectorYN.create(str(finder), "", small, 0.6, 0.3, 5000)
+    reader, centres = cv2.VideoCapture(video), []
+    while True:
+        ok, frame = reader.read()
+        if not ok:
+            break
+        if len(centres) >= REFRAME_FRAMES_MAX:
+            raise MatchFailure(f"the clip is longer than {REFRAME_FRAMES_MAX} frames: cut it into shots first")
+        _, faces = detector.detect(cv2.resize(frame, small))
+        if faces is None or not len(faces):
+            centres.append(None)
+            continue
+        face = max(faces, key=lambda f: f[2] * f[3])
+        centres.append((float(face[0] + face[2] / 2) / scale, float(face[1] + face[3] / 2) / scale))
+    return centres
+
+
+def safe_zone(name: str) -> dict[str, Any]:
+    """One platform's row of ``safe_zones.json`` (the table ``measure.layout`` reads), or a plain refusal."""
+    zones = json.loads((Path(__file__).resolve().parent / "safe_zones.json").read_text())["zones"]
+    if name not in zones:
+        raise MatchFailure(f"params.safe_zone is one of {', '.join(sorted(zones))}")
+    return zones[name]
+
+
+def faces_outside_safe(centres: Sequence[Any], frames: Sequence[Mapping[str, int]], crop: Sequence[int],
+                       zone: Mapping[str, float]) -> dict[str, Any]:
+    """Frames whose followed face centre lands, inside the crop, under the platform's own buttons or caption."""
+    cw, ch = crop
+    x0, x1 = zone["left"] * cw, (1 - zone["right"]) * cw
+    y0, y1 = zone["top"] * ch, (1 - zone["bottom"]) * ch
+    out = []
+    for number, (centre, frame) in enumerate(zip(centres, frames), 1):
+        if centre is None:
+            continue
+        x, y = centre[0] - frame["x"], centre[1] - frame["y"]
+        if not (x0 <= x <= x1 and y0 <= y <= y1):
+            out.append(number)
+    return {"frames": len(out), "first": out[:10], "box": [round(x0), round(y0), round(x1 - x0), round(y1 - y0)]}
+
+
+def reframe(spec: Mapping[str, Any]) -> None:
+    """A wide clip cropped to a vertical (or square) frame that follows the speaker's face, with the path kept to edit."""
+    p = spec["params"]
+    if p.get("safe_zone"):
+        safe_zone(str(p["safe_zone"]))
+    width, height = _picture(spec, p["video"])
+    fps, aspect = _rate(spec, p["video"]), str(p.get("aspect") or "9:16")
+    if p.get("path"):
+        path = json.loads(Path(p["path"]).read_text())
+        frames, crop = (path.get("frames"), path.get("crop")) if isinstance(path, dict) else (None, None)
+        if not (isinstance(frames, list) and frames and isinstance(crop, list) and len(crop) == 2
+                and all(isinstance(f, dict) and isinstance(f.get("x"), int) and isinstance(f.get("y"), int) for f in frames)):
+            raise MatchFailure("params.path is a crop_path.json: crop [width, height] and frames [{x, y}]")
+        cw, ch = int(crop[0]), int(crop[1])
+        if cw < 2 or ch < 2 or cw % 2 or ch % 2 or any(f["x"] < 0 or f["y"] < 0 or f["x"] + cw > width or f["y"] + ch > height
+                                                         for f in frames):
+            raise MatchFailure(f"the path's crop leaves the {width}x{height} picture, or its size is odd")
+        aspect = str(path.get("aspect") or aspect)
+        solved = False
+    else:
+        centres = _face_centres(spec, p["video"], width, height)
+        if not centres:
+            raise MatchFailure("the video has no frames")
+        path = crop_path(centres, width, height, aspect, fps, float(p.get("smooth_s", 1.0)), float(p.get("deadband", 0.05)))
+        frames, (cw, ch), solved = path["frames"], path["crop"], True
+    path = {**path, "source": {"width": width, "height": height, "fps": round(fps, 4), "frames": len(frames)}}
+    (OUT / "crop_path.json").write_text(json.dumps(path, separators=(",", ":")) + "\n")
+    out_h = int(p.get("height") or 1920)
+    out_h -= out_h % 2
+    out_w = round(out_h * cw / ch)
+    out_w -= out_w % 2
+    # The crop moves by commands timed half a frame early, so each lands before the frame it belongs to.
+    commands, before = [], frames[0]
+    for i, f in enumerate(frames[1:], 1):
+        if f != before:
+            commands.append(f"{max(0.0, (i - 0.5) / fps):.6f} crop x {f['x']}, crop y {f['y']};")
+            before = f
+    (SCRATCH / "crop.cmd").write_text("\n".join(commands or ["0 crop x %d;" % frames[0]["x"]]) + "\n")
+    h264 = (spec.get("codec") or "h264") == "h264"
+    target = OUT / ("reframed.mp4" if h264 else "reframed.webm")
+    _ffmpeg(spec, *LOCAL, "-i", p["video"], "-map", "0:v:0", "-map", "0:a?", "-vf",
+            f"sendcmd=f='{SCRATCH / 'crop.cmd'}',crop={cw}:{ch}:{frames[0]['x']}:{frames[0]['y']},scale={out_w}:{out_h}",
+            *(("-c:v", "libx264", "-crf", 16, "-c:a", "aac", "-b:a", "192k") if h264
+              else ("-c:v", "libvpx-vp9", "-crf", 24, "-b:v", 0, "-c:a", "libopus")), "-pix_fmt", "yuv420p", target)
+    got = _picture(spec, str(target))
+    if got != (out_w, out_h):
+        raise MatchFailure(f"the written clip is {got[0]}x{got[1]}, not {out_w}x{out_h}")
+    zoned = {}
+    if p.get("safe_zone"):
+        zone = safe_zone(str(p["safe_zone"]))
+        zoned = {"safe_zone": {"name": p["safe_zone"], "source": zone["source"],
+                               "face_outside": faces_outside_safe(centres, frames, (cw, ch), zone) if solved else None}}
+    _report({"op": "video.reframe", **zoned, "output": f"out/{target.name}", "size": [out_w, out_h], "crop": [cw, ch], "aspect": aspect,
+             "frames": len(frames), "solved": solved, "scenes": len(path.get("scenes") or [0]),
+             **{k: path[k] for k in ("frames_without_subject", "largest_jump_px", "subject_off_centre_frames") if k in path},
+             "note": "the largest face of each frame is followed; a frame with no face holds the last one, and a clip "
+                     "with none is cropped at its centre. Edit out/crop_path.json and pass it as path to render again"})
+
+
+# -- video.hand_check: are the hands in this picture ones a person could have --------------------------------------------
+
+#: MediaPipe's 21 hand points: the wrist is 0, then four points a finger from its base to its tip.
+HAND_FINGERS = {"thumb": (1, 2, 3, 4), "index": (5, 6, 7, 8), "middle": (9, 10, 11, 12), "ring": (13, 14, 15, 16),
+                "little": (17, 18, 19, 20)}
+#: Design limits, not measured on filmed hands: a finger joint bends at most this far from straight; a finger bone is
+#: this share of the palm (wrist to the middle finger's base); two fingertips (not the thumb's, which pinches) lie at
+#: least this share of the palm apart; and a hand the landmarker scores under HAND_SCORE_MIN is not trusted.
+HAND_BEND_MAX_DEG, HAND_BONE, HAND_TIPS_APART, HAND_SCORE_MIN = 120.0, (0.08, 0.9), 0.05, 0.5
+
+
+def hand_row(points: Sequence[Sequence[float]], side: str, score: float) -> dict[str, Any]:
+    """One found hand judged from its 21 points: how many fingers have plausible bones and bends, and what is wrong."""
+    def gap(a: int, b: int) -> float:
+        return math.dist(points[a], points[b])
+
+    palm, problems, good = gap(0, 9), [], 0
+    if len(points) != 21 or palm <= 1e-9:
+        return {"handedness": side, "score": round(score, 3), "fingers_ok": 0, "problems": ["the hand has no palm to measure by"]}
+    for name, chain in HAND_FINGERS.items():
+        wrong = []
+        for a, b in zip(chain, chain[1:]):
+            share = gap(a, b) / palm
+            if not HAND_BONE[0] <= share <= HAND_BONE[1]:
+                wrong.append(f"{name}: a bone {share:.2f} of the palm")
+        for a, b, c in zip(chain, chain[1:], chain[2:]):
+            u = [points[b][k] - points[a][k] for k in range(3)]
+            v = [points[c][k] - points[b][k] for k in range(3)]
+            size = math.hypot(*u) * math.hypot(*v)
+            bend = math.degrees(math.acos(max(-1.0, min(1.0, sum(x * y for x, y in zip(u, v)) / size)))) if size > 1e-12 else 0.0
+            if bend > HAND_BEND_MAX_DEG:
+                wrong.append(f"{name}: a joint bent {bend:.0f} degrees")
+        good += not wrong
+        problems += wrong
+    tips = [(name, chain[3]) for name, chain in HAND_FINGERS.items() if name != "thumb"]
+    for i, (first, a) in enumerate(tips):
+        for second, b in tips[i + 1:]:
+            if gap(a, b) / palm < HAND_TIPS_APART:
+                problems.append(f"{first} and {second}: fingertips in one place")
+    if score < HAND_SCORE_MIN:
+        problems.append(f"the landmarker's own score is {score:.2f}")
+    return {"handedness": side, "score": round(score, 3), "fingers_ok": good, "problems": problems}
+
+
+def hand_still(time_s: float, hands: Sequence[Mapping[str, Any]], want: int | None) -> dict[str, Any]:
+    """One still's verdict. A hand that was expected and not found is ``not_read``, never a pass: the landmarker is
+    trained on real hands and finds nothing on many drawn, covered or malformed ones."""
+    if want is not None and len(hands) < want:
+        status = "not_read"
+    elif want is not None and len(hands) > want:
+        status = "extra_hand"
+    elif any(h["problems"] for h in hands):
+        status = "implausible"
+    else:
+        status = "ok" if hands else "no_hands"
+    return {"time_s": time_s, "status": status, "hands": list(hands)}
+
+
+def hands_report(rows: Sequence[Mapping[str, Any]], want: int | None) -> dict[str, Any]:
+    count = {s: sum(r["status"] == s for r in rows) for s in ("ok", "implausible", "not_read", "extra_hand", "no_hands")}
+    return {"op": "video.hand_check", "stills": list(rows), "expect_hands": want, "status_counts": count,
+            "hands_found": sum(len(r["hands"]) for r in rows),
+            "stills_to_look_at": [r["time_s"] for r in rows if r["status"] in ("implausible", "not_read", "extra_hand")],
+            "limits": {"bend_max_deg": HAND_BEND_MAX_DEG, "bone_share_of_palm": list(HAND_BONE),
+                       "tips_apart_share_of_palm": HAND_TIPS_APART, "score_min": HAND_SCORE_MIN},
+            "note": "a measure, not a verdict: the landmarker fits a five-fingered hand to what it sees, so it cannot count "
+                    "a sixth finger; a wrong hand shows as bones or bends out of range, a low score, or a hand it does "
+                    "not find. The limits are design values, not measured on filmed hands"}
+
+
+def hand_check(spec: Mapping[str, Any]) -> None:
+    import cv2  # noqa: PLC0415
+    import mediapipe as mp  # noqa: PLC0415
+
+    p, model = spec["params"], _model(spec, "hand_landmarker.task")
+    every, want = float(p.get("every_s", 0.5)), p.get("expect_hands")
+    vision = mp.tasks.vision
+    finder = vision.HandLandmarker.create_from_options(vision.HandLandmarkerOptions(
+        base_options=mp.tasks.BaseOptions(model_asset_path=str(model)), num_hands=int(p.get("max_hands", 2)),
+        running_mode=vision.RunningMode.IMAGE))
+    rows = []
+    for k, path in enumerate(_stills(spec, p["subject"], "subject", every, int(p.get("max_stills", 120)))):
+        picture = cv2.cvtColor(cv2.imread(str(path)), cv2.COLOR_BGR2RGB)
+        found = finder.detect(mp.Image(image_format=mp.ImageFormat.SRGB, data=picture))
+        hands = []
+        for i, marks in enumerate(found.hand_world_landmarks or []):
+            side = found.handedness[i][0]
+            hands.append(hand_row([(m.x, m.y, m.z) for m in marks], str(side.category_name), float(side.score)))
+        rows.append(hand_still(round(k * every, 3), hands, None if want is None else int(want)))
+    _report(hands_report(rows, None if want is None else int(want)))
+
+
 OPS = {"face_match": face_match, "speaker_match": speaker_match, "depth": depth, "inpaint": inpaint,
-       "face_readback": face_readback}
+       "depth_layers": depth_layers,
+       "face_readback": face_readback, "reframe": reframe, "hand_check": hand_check}
 
 
 def run(verb: str, spec: Mapping[str, Any]) -> None:

@@ -1,0 +1,166 @@
+# Flat vector
+
+Style · `style:flat-vector`
+
+Pictures built from solid-colour shapes with clean edges and no photographic light: the default look of explainers, infographics and app promos.
+
+- Source: docs/styles/flat-vector.md
+- Also called: clean 2d, clean vector, corporate illustration, corporate memphis, corporate style, explainer style, flat, flat 2d, flat colors, flat colours, flat design, flat icons, flat illustration, flat style, flat vector, geometric flat, geometric illustration, icon animation, icons and shapes, infographic style, isotype, kurzgesagt, line icons, material design, minimal, minimal illustration, minimalist, simple shapes, solid colours no outlines, svg animation, undraw, vector, vector animation, vector illustration
+- 'corporate memphis' also names, in rank order: `style:flat-vector/corporate-flat-big-limbed-people`
+- 'flat vector' also names, in rank order: `method:illustration-flat`
+- 'line icons' also names, in rank order: `method:design-an-icon-set-from-one-reference-icon-and-object-actions`
+- 'material design' also names, in rank order: `style:flat-vector/long-shadow-and-material-flat`
+- 'svg animation' also names, in rank order: `repo:alezander9/3d-to-svg`
+
+## Links
+
+- uses [blender.render](../op/blender.render.md) (`op:blender.render`): docs/styles/flat-vector.md:135 names blender.render
+- uses [interactive.play](../op/interactive.play.md) (`op:interactive.play`): docs/styles/flat-vector.md:197 names interactive.play
+- uses [lottie.render](../op/lottie.render.md) (`op:lottie.render`): docs/styles/flat-vector.md:21 names lottie.render
+- uses [manim.render](../op/manim.render.md) (`op:manim.render`): docs/styles/flat-vector.md:87 names manim.render
+- uses [measure.grade](../op/measure.grade.md) (`op:measure.grade`): docs/styles/flat-vector.md:42 names measure.grade
+- uses [measure.layout](../op/measure.layout.md) (`op:measure.layout`): docs/styles/flat-vector.md:22 names measure.layout
+- uses [measure.visual](../op/measure.visual.md) (`op:measure.visual`): docs/styles/flat-vector.md:18 names measure.visual
+- uses [media.probe](../op/media.probe.md) (`op:media.probe`): docs/styles/flat-vector.md:21 names media.probe
+- uses [media.transcode](../op/media.transcode.md) (`op:media.transcode`): docs/styles/flat-vector.md:21 names media.transcode
+- uses [media.verify](../op/media.verify.md) (`op:media.verify`): docs/styles/flat-vector.md:121 names media.verify
+- uses [mix.build](../op/mix.build.md) (`op:mix.build`): docs/styles/flat-vector.md:83 names mix.build
+- uses [music.beats](../op/music.beats.md) (`op:music.beats`): docs/styles/flat-vector.md:137 names music.beats
+- uses [music.midi](../op/music.midi.md) (`op:music.midi`): docs/styles/flat-vector.md:83 names music.midi
+- uses [music.render](../op/music.render.md) (`op:music.render`): docs/styles/flat-vector.md:83 names music.render
+- uses [puppet.render](../op/puppet.render.md) (`op:puppet.render`): docs/styles/flat-vector.md:18 names puppet.render
+- uses [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`): docs/styles/flat-vector.md:22 names sandbox.run
+- uses [score.from_cuts](../op/score.from_cuts.md) (`op:score.from_cuts`): docs/styles/flat-vector.md:83 names score.from_cuts
+- uses [sound.design](../op/sound.design.md) (`op:sound.design`): docs/styles/flat-vector.md:83 names sound.design
+- uses [svg.render](../op/svg.render.md) (`op:svg.render`): docs/styles/flat-vector.md:18 names svg.render
+- uses [svg.trace](../op/svg.trace.md) (`op:svg.trace`): docs/styles/flat-vector.md:87 names svg.trace
+- uses [web.capture](../op/web.capture.md) (`op:web.capture`): docs/styles/flat-vector.md:17 names web.capture
+- uses [web.snapshot](../op/web.snapshot.md) (`op:web.snapshot`): docs/styles/flat-vector.md:17 names web.snapshot
+
+## Linked from
+
+- [Motion graphics studio pipeline](../pipeline/motion-graphics.md) (`pipeline:motion-graphics`) serves this
+- [manim-mcp-server](../repo/abhiemj--manim-mcp-server.md) (`repo:abhiemj/manim-mcp-server`) serves this
+- [agent-skills](../repo/addyosmani--agent-skills.md) (`repo:addyosmani/agent-skills`) serves this
+- [manim_skill](../repo/adithya-s-k--manim_skill.md) (`repo:adithya-s-k/manim_skill`) serves this
+- [robotics-agent-skills](../repo/arpitg1304--robotics-agent-skills.md) (`repo:arpitg1304/robotics-agent-skills`) serves this
+- [comfyui-mcp](../repo/artokun--comfyui-mcp.md) (`repo:artokun/comfyui-mcp`) serves this
+- [motion-graphics](../repo/barty-bart--motion-graphics.md) (`repo:barty-bart/motion-graphics`) serves this
+- [awesome-design-skills](../repo/bergside--awesome-design-skills.md) (`repo:bergside/awesome-design-skills`) serves this
+- [tufte-data-viz](../repo/caylent--tufte-data-viz.md) (`repo:caylent/tufte-data-viz`) serves this
+- [lanshu-animated-architecture-diagram](../repo/cclank--lanshu-animated-architecture-diagram.md) (`repo:cclank/lanshu-animated-architecture-diagram`) serves this
+- [motion-graphics-skills](../repo/charlie947--motion-graphics-skills.md) (`repo:charlie947/motion-graphics-skills`) serves this
+- [vox-explainer-skill](../repo/ck42bb--vox-explainer-skill.md) (`repo:ck42bb/vox-explainer-skill`) serves this
+- [marketingskills](../repo/coreyhaines31--marketingskills.md) (`repo:coreyhaines31/marketingskills`) serves this
+- [LightGlue](../repo/cvg--lightglue.md) (`repo:cvg/lightglue`) serves this
+- [hue](../repo/dominikmartn--hue.md) (`repo:dominikmartn/hue`) serves this
+- [Claude Code Game Studios](../repo/donchitos--claude-code-game-studios.md) (`repo:donchitos/claude-code-game-studios`) serves this
+- [Awesome GameDev Agent Skills](../repo/gamedev-skills--awesome-gamedev-agent-skills.md) (`repo:gamedev-skills/awesome-gamedev-agent-skills`) serves this
+- [gstack](../repo/garrytan--gstack.md) (`repo:garrytan/gstack`) serves this
+- [spine-animation-ai](../repo/genielabsopensource--spine-animation-ai.md) (`repo:genielabsopensource/spine-animation-ai`) serves this
+- [gsap-skills](../repo/greensock--gsap-skills.md) (`repo:greensock/gsap-skills`) serves this
+- [KimiK3Manim](../repo/harleycoops--kimik3manim.md) (`repo:harleycoops/kimik3manim`) serves this
+- [HyperFrames](../repo/heygen-com--hyperframes.md) (`repo:heygen-com/hyperframes`) serves this
+- [hand-drawn-explainer-video-nikola](../repo/hi-nikola--hand-drawn-explainer-video-nikola.md) (`repo:hi-nikola/hand-drawn-explainer-video-nikola`) serves this
+- [datasets](../repo/huggingface.co--datasets.md) (`repo:huggingface.co/datasets`) serves this
+- [vie-agentic-skills](../repo/huytran1120--vie-agentic-skills.md) (`repo:huytran1120/vie-agentic-skills`) serves this
+- [hybridclaw](../repo/hybridaione--hybridclaw.md) (`repo:hybridaione/hybridclaw`) serves this
+- [web-animation-skills](../repo/iart-ai--web-animation-skills.md) (`repo:iart-ai/web-animation-skills`) serves this
+- [MoVer](../repo/jama1017--mover.md) (`repo:jama1017/mover`) serves this
+- [star-vector](../repo/joanrod--star-vector.md) (`repo:joanrod/star-vector`) serves this
+- [scientific-agent-skills](../repo/k-dense-ai--scientific-agent-skills.md) (`repo:k-dense-ai/scientific-agent-skills`) serves this
+- [ffmpeg-skill](../repo/kajisho5--ffmpeg-skill.md) (`repo:kajisho5/ffmpeg-skill`) serves this
+- [dotlottie-web](../repo/lottiefiles--dotlottie-web.md) (`repo:lottiefiles/dotlottie-web`) serves this
+- [threejs-game-skills](../repo/majidmanzarpour--threejs-game-skills.md) (`repo:majidmanzarpour/threejs-game-skills`) serves this
+- [generative-manim](../repo/marcelo-earth--generative-manim.md) (`repo:marcelo-earth/generative-manim`) serves this
+- [artcraft-skills](../repo/midasmatterhorn--artcraft-skills.md) (`repo:midasmatterhorn/artcraft-skills`) serves this
+- [examples](../repo/motion-canvas--examples.md) (`repo:motion-canvas/examples`) serves this
+- [Open Design](../repo/nexu-io--open-design.md) (`repo:nexu-io/open-design`) serves this
+- [stick-scene](../repo/nilbuild--stick-scene.md) (`repo:nilbuild/stick-scene`) serves this
+- [Pixel2Motion](../repo/nolangz--pixel2motion.md) (`repo:nolangz/pixel2motion`) serves this
+- [manim-bench](../repo/ntrpydev--manim-bench.md) (`repo:ntrpydev/manim-bench`) serves this
+- [lottie-animator-skill](../repo/obeskay--lottie-animator-skill.md) (`repo:obeskay/lottie-animator-skill`) serves this
+- [OmniSVG](../repo/omnisvg--omnisvg.md) (`repo:omnisvg/omnisvg`) serves this
+- [SenseNova-Skills](../repo/opensensenova--sensenova-skills.md) (`repo:opensensenova/sensenova-skills`) serves this
+- [OmniLottie](../repo/openvglab--omnilottie.md) (`repo:openvglab/omnilottie`) serves this
+- [awesome-code2video](../repo/orange90--awesome-code2video.md) (`repo:orange90/awesome-code2video`) serves this
+- [PixiJS particle emitter](../repo/pixijs-userland--particle-emitter.md) (`repo:pixijs-userland/particle-emitter`) serves this
+- [awesome-claude-code-toolkit](../repo/rohitg00--awesome-claude-code-toolkit.md) (`repo:rohitg00/awesome-claude-code-toolkit`) serves this
+- [rossark-motion-skill](../repo/rossark0--rossark-motion-skill.md) (`repo:rossark0/rossark-motion-skill`) serves this
+- [davinci-resolve-mcp](../repo/samuelgursky--davinci-resolve-mcp.md) (`repo:samuelgursky/davinci-resolve-mcp`) serves this
+- [sandbase-skills](../repo/sandbaseai--sandbase-skills.md) (`repo:sandbaseai/sandbase-skills`) serves this
+- [Code2Video](../repo/showlab--code2video.md) (`repo:showlab/code2video`) serves this
+- [agentic-awesome-skills](../repo/sickn33--agentic-awesome-skills.md) (`repo:sickn33/agentic-awesome-skills`) serves this
+- [awesome-design-for-agents](../repo/spacezephyr--awesome-design-for-agents.md) (`repo:spacezephyr/awesome-design-for-agents`) serves this
+- [community-video-editing-skills](../repo/subclip-app--community-video-editing-skills.md) (`repo:subclip-app/community-video-editing-skills`) serves this
+- [thorvg](../repo/thorvg--thorvg.md) (`repo:thorvg/thorvg`) serves this
+- [TheoremExplainAgent](../repo/tiger-ai-lab--theoremexplainagent.md) (`repo:tiger-ai-lab/theoremexplainagent`) serves this
+- [Vibe Motion Skills](../repo/vibe-motion--skills.md) (`repo:vibe-motion/skills`) serves this
+- [AI-All-Round-Bench](../repo/wendystar0628--ai-all-round-bench.md) (`repo:wendystar0628/ai-all-round-bench`) serves this
+- [WrongStack](../repo/wrongstack--wrongstack.md) (`repo:wrongstack/wrongstack`) serves this
+- [ai-game-art-pipeline-skill](../repo/ybuild-ai--ai-game-art-pipeline-skill.md) (`repo:ybuild-ai/ai-game-art-pipeline-skill`) serves this
+- [Yusuke710/manim-skill](../repo/yusuke710--manim-skill.md) (`repo:yusuke710/manim-skill`) serves this
+- [design-dna](../repo/zanwei--design-dna.md) (`repo:zanwei/design-dna`) serves this
+- [SVGenius](../repo/zju-real--svgenius.md) (`repo:zju-real/svgenius`) serves this
+- [Corporate flat (big-limbed people)](flat-vector--corporate-flat-big-limbed-people.md) (`style:flat-vector/corporate-flat-big-limbed-people`) part of this
+- [Flat character animation](flat-vector--flat-character-animation.md) (`style:flat-vector/flat-character-animation`) part of this
+- [Geometric abstract flat](flat-vector--geometric-abstract-flat.md) (`style:flat-vector/geometric-abstract-flat`) part of this
+- [Gradient flat](flat-vector--gradient-flat.md) (`style:flat-vector/gradient-flat`) part of this
+- [Icon and UI motion](flat-vector--icon-and-ui-motion.md) (`style:flat-vector/icon-and-ui-motion`) part of this
+- [Infographic flat](flat-vector--infographic-flat.md) (`style:flat-vector/infographic-flat`) part of this
+- [Long-shadow and material flat](flat-vector--long-shadow-and-material-flat.md) (`style:flat-vector/long-shadow-and-material-flat`) part of this
+- [opencv-python-headless](../tool/opencv-python-headless.md) (`tool:opencv-python-headless`) serves this
+
+## In each project type
+
+- [render-box-2d-sprite-tileset-and-ui-kit](../skill/render-box-2d-sprite-tileset-and-ui-kit.md) (`skill:render-box-2d-sprite-tileset-and-ui-kit`): fit core. Route: SVG drawing > svg.render at 1x and 2x > sprite.pack. Gap: none. Mobile-game art, icons and UI kits; nine-slice panels and button states.
+- [render-box-3d-game-ready-model-and-prop](../skill/render-box-3d-game-ready-model-and-prop.md) (`skill:render-box-3d-game-ready-model-and-prop`): fit no. Route: none. Gap: Flat shapes carry no 3D form, and the work is a 3D asset. Nearest style that can: Low poly, voxel and PS1 retro.. Vector art is not a 3D model; flat-shaded 3D belongs under low poly.
+- [render-box-3d-print-and-cad-part](../skill/render-box-3d-print-and-cad-part.md) (`skill:render-box-3d-print-and-cad-part`): fit works. Route: build123d script > cad.build > model.preview > measure.printability > cad.drawing > dimensioned sheet page > web.pdf. Gap: none. An assembly or instruction sheet with flat views.
+- [render-box-app-and-website-demo](../skill/render-box-app-and-website-demo.md) (`skill:render-box-app-and-website-demo`): fit core. Route: web.snapshot (rebuilt screens) > web.capture (SVG shapes, eased transforms) or lottie.render > audio.speak > audio.transcribe > web.capture (captions) > media.concat. Gap: none. Screens rebuilt as clean layers; only the active control moves; text must read at phone size.
+- [render-box-architecture-and-interior-walkthrough](../skill/render-box-architecture-and-interior-walkthrough.md) (`skill:render-box-architecture-and-interior-walkthrough`): fit works. Route: svg.render or web.capture (isometric or plan view vectors) > blender.lineart_svg. Gap: none. Floor plans, axonometric diagrams and real-estate listing graphics.
+- [render-box-assembly-and-instruction-guide](../skill/render-box-assembly-and-instruction-guide.md) (`skill:render-box-assembly-and-instruction-guide`): fit core. Route: src/assembly.json and assets/product.step > cad.build > mesh.explode (assembly order) > blender.lineart_svg (step views) > svg.render > measure.layout > typst.compile (manual PDF) > blender.render (assembly animation) > media.verify. Gap: none. A main route: the real geometry drawn clearly, step by step.
+- [render-box-audio-visualizer-and-lyric-video](../skill/render-box-audio-visualizer-and-lyric-video.md) (`skill:render-box-audio-visualizer-and-lyric-video`): fit core. Route: music.beats > audio.separate (vocals) > audio.align (lyric word times) > sandbox.run (band levels per frame) > web.snapshot > web.capture > ffmpeg.run (mux master) > media.verify. Gap: none. Clean bars, rings and podcast audiograms; the highest-volume visualizer look.
+- [render-box-brand-identity-and-style-guide](../skill/render-box-brand-identity-and-style-guide.md) (`skill:render-box-brand-identity-and-style-guide`): fit core. Route: src/brand.json > svg.render (logo lockups at test sizes) > svg.render > measure.layout (pages and contrast pairs) > typst.compile (guidelines PDF) > image.print_export > image.sheet. Gap: none. A main route: a mark and rules drawn in the style.
+- [render-box-card-game-deck](../skill/render-box-card-game-deck.md) (`skill:render-box-card-game-deck`): fit core. Route: cards.csv > art per card (svg.render) > template SVG filled in sandbox.run > measure.layout (longest name and rules) > svg.render > image.print_sheet (3 mm bleed, crop marks, sheets.pdf for print and play) > image.print_export (CMYK, 300 dpi, each sheet). Gap: none. A main use of this project type in this look.
+- [render-box-channel-and-broadcast-package](../skill/render-box-channel-and-broadcast-package.md) (`skill:render-box-channel-and-broadcast-package`): fit core. Route: web.capture (SVG shapes, eased transforms) or lottie.render > media.transcode (alpha: ProRes 4444 or VP9) > image.sheet (contact sheet of the kit). Gap: none. Lower thirds and end screens as vector templates with text variables; test the longest name.
+- [render-box-character-showcase-and-turnaround](../skill/render-box-character-showcase-and-turnaround.md) (`skill:render-box-character-showcase-and-turnaround`): fit works. Route: svg.render per view > image.sheet; web.capture for an idle. Gap: none. A vector character sheet: views, colour chips and poses as SVG, plus a Lottie idle for apps.
+- [render-box-comic-page-and-webtoon-strip](../skill/render-box-comic-page-and-webtoon-strip.md) (`skill:render-box-comic-page-and-webtoon-strip`): fit core. Route: script > layout.json thumbnails > panels (svg.render) > comic.balloons (tails to speakers, reading order checked) > page SVG with live lettering in sandbox.run > measure.layout > svg.render > image.print_export or web.pdf (print) or scroll slices. Gap: none. A main use of this project type in this look.
+- [render-box-data-and-documentary-story](../skill/render-box-data-and-documentary-story.md) (`skill:render-box-data-and-documentary-story`): fit core. Route: sandbox.run (clean and shape the data) > web.capture (SVG shapes, eased transforms) or lottie.render > audio.speak > mix.build > measure.layout. Gap: none. Charts bound to data so numbers can change; animate axis, first value, comparison, annotation, in that order.
+- [render-box-environment-and-diorama](../skill/render-box-environment-and-diorama.md) (`skill:render-box-environment-and-diorama`): fit works. Route: svg.render or web.capture (layered vector scene) > lottie.render. Gap: none. Flat landscape illustrations with parallax; common as website hero loops.
+- [render-box-explainer](../skill/render-box-explainer.md) (`skill:render-box-explainer`): fit core. Route: audio.speak > audio.transcribe > web.snapshot (storyboard) > web.capture > mix.build > ffmpeg.run > svg.morph. Gap: none. The default paid explainer look; scene lengths come from the narration.
+- [render-box-exploded-view-assembly-film](../skill/render-box-exploded-view-assembly-film.md) (`skill:render-box-exploded-view-assembly-film`): fit core. Route: mesh.explode (axes, order) > cad.drawing (views as SVG) > svg.render > measure.clearance (no part passes through another) > ffmpeg.run > media.verify. Gap: none. Flat shapes, exact labels; each part at its true shape, moving on its assembly axis.
+- [render-box-game-trailer-and-store-capsule](../skill/render-box-game-trailer-and-store-capsule.md) (`skill:render-box-game-trailer-and-store-capsule`): fit rare. Route: media.evidence (gameplay captures) > media.concat > web.capture (SVG shapes, eased transforms) or lottie.render > score.from_cuts > mix.build > measure.cuts. Gap: none. Only when the game itself looks like this.
+- [render-box-game-vfx-and-particle-effect](../skill/render-box-game-vfx-and-particle-effect.md) (`skill:render-box-game-vfx-and-particle-effect`): fit works. Route: seeded canvas particle page > web.capture > video.frames > sprite.flipbook (cell bleed, loop seam; grid facts for the engine). Gap: none. Shape bursts and rings for interface and casual games.
+- [render-box-infographic-and-diagram](../skill/render-box-infographic-and-diagram.md) (`skill:render-box-infographic-and-diagram`): fit core. Route: mermaid.render or graphviz.render or hand-built SVG > page > web.snapshot > measure.chart_truth (bar charts against their data) > measure.layout > web.pdf. Gap: none. The default: clean shapes, direct labels, one meaning a colour.
+- [render-box-interactive-piece](../skill/render-box-interactive-piece.md) (`skill:render-box-interactive-piece`): fit core. Route: SVG and D3 build > interactive.play (DOM steps) > web.capture. Gap: none. Interactive charts, maps and explainers; test with click and hover steps and dom assertions.
+- [render-box-investor-pitch-film](../skill/render-box-investor-pitch-film.md) (`skill:render-box-investor-pitch-film`): fit core. Route: src/script.md and src/data.json > audio.speak > web.snapshot (beat cards and charts) > svg.render > measure.chart_truth > web.capture (beats on word times) > mix.build > media.concat > media.verify. Gap: none. A main route: clear charts and cards carry the numbers.
+- [render-box-key-art-poster-and-cover-still](../skill/render-box-key-art-poster-and-cover-still.md) (`skill:render-box-key-art-poster-and-cover-still`): fit core. Route: svg.render or web.snapshot > web.pdf (print). Gap: none. Picture and type are one vector file; deliver SVG and PDF as masters.
+- [render-box-map-story-and-terrain-flythrough](../skill/render-box-map-story-and-terrain-flythrough.md) (`skill:render-box-map-story-and-terrain-flythrough`): fit core. Route: sandbox.run (projected map, route and pins as data) > svg.render > ffmpeg.run > measure.visual (route and pins land where planned) > media.verify. Gap: none. Flat shapes, exact labels; the route and places at true positions on a stated projection.
+- [render-box-molecular-and-cellular-animation](../skill/render-box-molecular-and-cellular-animation.md) (`skill:render-box-molecular-and-cellular-animation`): fit works. Route: chem.run (2D depiction) > svg.render > svg.render > ffmpeg.run > media.verify. Gap: none. Flat shapes, exact labels; atoms and bonds at real coordinates with scale and time stated.
+- [render-box-motion-comic](../skill/render-box-motion-comic.md) (`skill:render-box-motion-comic`): fit works. Route: script > panels as layers (svg.render) > image.depth_layers (layer split) > web.capture (parallax camera, live balloons) > measure.layout > sound.design + mix.build > ffmpeg.run > media.verify. Gap: none. Works well; the look carries the motion comic without changing its checks.
+- [render-box-museum-object-study](../skill/render-box-museum-object-study.md) (`skill:render-box-museum-object-study`): fit works. Route: image.cutout (photo set) > image.sheet > svg.render > typst.compile (caption card) > ffmpeg.run > media.verify. Gap: none. Flat shapes, exact labels; the object at true scale and colour under stated light.
+- [render-box-music-video](../skill/render-box-music-video.md) (`skill:render-box-music-video`): fit works. Route: music.beats > music.sections > web.snapshot > web.capture > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify. Gap: none. Shape scenes that change on bars; cheap to render at full song length.
+- [render-box-packaging-and-label-design](../skill/render-box-packaging-and-label-design.md) (`skill:render-box-packaging-and-label-design`): fit core. Route: src/copy.json > src/flat.svg (dieline, bleed, safe zones) > svg.render > svg.render > measure.layout > image.print_export (bleed kept) > blender.render (mockups from the flat) > image.sheet. Gap: none. A main route: printed artwork with exact copy, mocked up from the flat.
+- [render-box-physics-experiment-explainer](../skill/render-box-physics-experiment-explainer.md) (`skill:render-box-physics-experiment-explainer`): fit core. Route: physics.run or orbit.run or waves.solve > measure.dynamics (against theory) > svg.render > audio.speak (narration) > ffmpeg.run > media.verify. Gap: none. Flat shapes, exact labels; the measured motion as the simulation computed it, within the stated tolerance of theory.
+- [render-box-playable-game-prototype](../skill/render-box-playable-game-prototype.md) (`skill:render-box-playable-game-prototype`): fit core. Route: Canvas 2D build > interactive.play (win, lose, seed; your winning script) > interactive.bots > interactive.play (each bot) > measure.playtest > web.capture > media.verify. Gap: none. Puzzle, card and casual games with clear shapes.
+- [render-box-product-ad](../skill/render-box-product-ad.md) (`skill:render-box-product-ad`): fit works. Route: cad.build or model import > blender.check > web.capture (SVG shapes, eased transforms) or lottie.render > web.capture (type and logo overlay) > media.concat > mix.build. Gap: none. Works as a stylised campaign variant; keep the pack shot readable.
+- [render-box-rigged-character-and-motion-cycle](../skill/render-box-rigged-character-and-motion-cycle.md) (`skill:render-box-rigged-character-and-motion-cycle`): fit works. Route: svg parts > web.capture or lottie.render cycle > puppet.export (format lottie, from the keyed curves) > lottie.render. Gap: none. A vector mascot loop for apps: export as Lottie so it ships small and scales.
+- [render-box-route-and-journey-map](../skill/render-box-route-and-journey-map.md) (`skill:render-box-route-and-journey-map`): fit core. Route: src/route.geojson > sandbox.run (projection, leg distances) > svg.render (open-data basemap) > svg.render > web.capture (line draws on, camera follows) > measure.layout > media.concat > media.verify. Gap: none. A main route: a clear line over a readable map.
+- [render-box-scene-with-people](../skill/render-box-scene-with-people.md) (`skill:render-box-scene-with-people`): fit works. Route: audio.direct > face.from_audio > video.pose_track > puppet.render > face.readback > mix.build. Gap: none. Simple-shape characters; visemes beat blendshapes here.
+- [render-box-scientific-dataset-visualization](../skill/render-box-scientific-dataset-visualization.md) (`skill:render-box-scientific-dataset-visualization`): fit core. Route: sandbox.run (read the dataset; fix the colour scale and legend) > svg.render > ffmpeg.run > measure.visual (value readback) > media.verify. Gap: none. Flat shapes, exact labels; the data on one fixed colour scale with units.
+- [render-box-screen-or-sign-replacement](../skill/render-box-screen-or-sign-replacement.md) (`skill:render-box-screen-or-sign-replacement`): fit core. Route: web.capture of the app or page -> video.planar_track (drift check) -> video.corner_pin, video.segment occluders -> video.matte_refine (soft finger edges), reflections, blur, grain. Gap: none. App and website screens on phones and laptops: the main commercial use.
+- [render-box-screen-tutorial](../skill/render-box-screen-tutorial.md) (`skill:render-box-screen-tutorial`): fit core. Route: src/steps.json > web.snapshot (each screen rebuilt as HTML) > svg.render > audio.speak > audio.align > web.capture (cursor, zoom, step captions) > measure.layout > media.concat > media.verify. Gap: none. A main route: the interface stays crisp, the style frames it.
+- [render-box-seamless-loop-and-generative-artwork](../skill/render-box-seamless-loop-and-generative-artwork.md) (`skill:render-box-seamless-loop-and-generative-artwork`): fit works. Route: web.capture (SVG shapes, eased transforms) or lottie.render > measure.visual (last frame against first) > media.transcode (GIF and WebM). Gap: none. Works if every animated value returns to its start by the last frame.
+- [render-box-short-film](../skill/render-box-short-film.md) (`skill:render-box-short-film`): fit works. Route: story.compile > previs.render > board.from_previs > web.capture (SVG shapes, eased transforms) or lottie.render > media.concat > sound.cues > mix.build > measure.cuts. Gap: none. Works when the look is set once and shared by every shot.
+- [render-box-showreel-breakdown-and-tool-demo](../skill/render-box-showreel-breakdown-and-tool-demo.md) (`skill:render-box-showreel-breakdown-and-tool-demo`): fit core. Route: media.evidence (each clip) > media.concat > web.capture (SVG shapes, eased transforms) or lottie.render > score.from_cuts > measure.cuts. Gap: none. Tool demo: parameter names and values drawn as a simple overlay while the result changes.
+- [render-box-simulation-study](../skill/render-box-simulation-study.md) (`skill:render-box-simulation-study`): fit works. Route: physics.run or 2D particles in sandbox.run -> shapes drawn in a page -> web.capture. Gap: none. Flat balls, blocks and droplets obeying real physics; good for explainers.
+- [render-box-slide-deck-and-presentation](../skill/render-box-slide-deck-and-presentation.md) (`skill:render-box-slide-deck-and-presentation`): fit core. Route: outline > slide pages from one theme > web.snapshot > measure.layout > web.pdf > slides.write > measure.slides. Gap: none. The default deck: clean shapes, one accent, big type.
+- [render-box-social-short-with-captions](../skill/render-box-social-short-with-captions.md) (`skill:render-box-social-short-with-captions`): fit works. Route: audio.transcribe > media.concat > ffmpeg.run (reframe) > web.capture (captions, hook) > score.from_cuts > mix.build > sound.measure. Gap: none. Icon inserts and flat explainers.
+- [render-box-sticker-and-emoji-pack](../skill/render-box-sticker-and-emoji-pack.md) (`skill:render-box-sticker-and-emoji-pack`): fit core. Route: character sheet > stickers drawn (svg.render) > image.die_cut (rim, cut line, platform size and byte check) > sprite.flipbook (bleed, seam) > image.palette_lock > image.sheet (smallest size) > media.transcode > sprite.pack. Gap: none. A main use of this project type in this look.
+- [render-box-talking-presenter](../skill/render-box-talking-presenter.md) (`skill:render-box-talking-presenter`): fit core. Route: audio.speak > audio.line_check > face.from_audio > puppet.render > face.readback > web.capture > mix.build. Gap: none. Flat avatar host for explainers.
+- [render-box-templated-batch-video](../skill/render-box-templated-batch-video.md) (`skill:render-box-templated-batch-video`): fit core. Route: sandbox.run (validate records, flag long text and missing fields) > web.capture (SVG shapes, eased transforms) or lottie.render > media.verify (each output) > image.sheet (sample from the extremes). Gap: none. Every word, number and image comes from the record; shapes resize to fit text.
+- [render-box-title-and-logo-sting](../skill/render-box-title-and-logo-sting.md) (`skill:render-box-title-and-logo-sting`): fit core. Route: svg.render (reference) > web.snapshot > web.capture > measure.visual > mix.build > svg.morph (flat_from.svg flattens). Gap: none. The default: the real vector paths draw on, assemble or morph, then hold clean.
+- [render-box-title-sequence-and-credits](../skill/render-box-title-sequence-and-credits.md) (`skill:render-box-title-sequence-and-credits`): fit core. Route: credits.json > card timing on music.beats > cards (svg.render) > web.capture > measure.layout per card (size, contrast, title safe) > measure.layout on the whole render (names read back from frames against credits.json) > ffmpeg.run (plates) > mix.build > media.verify. Gap: none. A main use of this project type in this look.
+- [render-box-ui-screen-and-design-system](../skill/render-box-ui-screen-and-design-system.md) (`skill:render-box-ui-screen-and-design-system`): fit core. Route: token file > component pages > screen pages > web.snapshot > measure.tokens > measure.layout > web.pdf. Gap: none. The default product interface: clear shapes, one accent, role colours.
+- [render-box-vfx-shot-on-footage](../skill/render-box-vfx-shot-on-footage.md) (`skill:render-box-vfx-shot-on-footage`): fit works. Route: tracks from video.pose_track or a planar track -> vector callouts and shapes in a page -> web.capture with alpha -> overlay Alpha comes from a second matte capture merged in ffmpeg.run. > video.planar_track > video.alpha (graphic plus matte) > video.corner_pin. Gap: none. Labels, arrows and shapes pinned to moving things.
+- [render-box-vj-loop-set](../skill/render-box-vj-loop-set.md) (`skill:render-box-vj-loop-set`): fit works. Route: bpm and bars > loop frames (svg.render) with length a whole number of bars > measure.visual (after the last equals the first) > image.sheet (family) > media.transcode (mov: hap, hap_alpha, hap_q or dxv) > media.verify (video_codec hap or dxv). Gap: none. Works well; the look carries the vj loop set without changing its checks.

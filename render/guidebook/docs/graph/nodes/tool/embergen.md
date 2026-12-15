@@ -6,6 +6,7 @@ JangaFX real-time volumetric fire and smoke simulator exporting OpenVDB sequence
 
 - Source: https://jangafx.com
 - Licence: proprietary
+- First published: unknown (a closed product: its page declares no first-release date and links no repository of it)
 - Also called: embergen, jangafx
 
 ## Links

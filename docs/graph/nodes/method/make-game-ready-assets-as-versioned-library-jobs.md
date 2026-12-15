@@ -5,6 +5,7 @@ Method · `method:make-game-ready-assets-as-versioned-library-jobs`
 An agent drives a local asset library: generate from prompt or image, edit, upscale, texture, rig, animate and export, where every operation writes a new version and GPU jobs run one at a time.
 
 - Source: https://github.com/sifuintheshell/effigy/blob/e0eb0c038c6311e8d9b34bc9479d5d144b4edff6/CHANGELOG.md
+- First published 2026-10-14 (day; repository created on GitHub) · [source](https://api.github.com/repos/SifuInTheShell/Effigy)
 - Also called: asset library, effigy, gpu job queue, image to 3d to rig, versioned asset
 - 'effigy' also names, in rank order: `repo:sifuintheshell/effigy`
 

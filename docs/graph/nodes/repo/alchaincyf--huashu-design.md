@@ -5,6 +5,7 @@ Source repository · `repo:alchaincyf/huashu-design`
 Design-agent playbook behind Open Design's five-dimension critique, tweak panel and direction library (five schools of visual philosophy with concrete palettes and type).
 
 - Source: https://github.com/alchaincyf/huashu-design
+- First published 2026-04-19 (day; repository created on GitHub) · [source](https://api.github.com/repos/alchaincyf/huashu-design)
 - Also called: design critique playbook, huashu design
 
 ## Linked from

@@ -7,6 +7,7 @@ Local CLI that coding agents call to create, animate and export pixel sprites as
 - Source: https://github.com/starcloud530/pixelforge-ai
 - Pinned at: ee1133af70cbc65de7f4bd50784f5155c965bd2e
 - Licence: unknown
+- First published 2026-10-18 (day; repository created on GitHub) · [source](https://api.github.com/repos/starcloud530/pixelforge-ai)
 - Also called: pixel sprite agent
 
 ## Links

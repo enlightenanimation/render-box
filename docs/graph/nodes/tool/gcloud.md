@@ -6,6 +6,7 @@ Command-line client for Google Cloud resources (compute, run, storage, IAM).
 
 - Source: https://cloud.google.com/sdk
 - Licence: Apache-2.0
+- First published: unknown (a closed product: its page declares no first-release date and links no repository of it)
 - Also called: gcloud cli
 
 ## Links

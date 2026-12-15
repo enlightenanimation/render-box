@@ -5,6 +5,7 @@ Method · `method:swap-a-prop-across-generated-panels-with-two-reference-edits`
 Redesign a prop once as an edit of its hero image, then edit each existing panel with that panel as first reference and the new prop as second, using a fixed head, a per-panel placement line and a keep-everything tail.
 
 - Source: https://github.com/lemomo-ai/lemo-opuscar/blob/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/manga-panels/demo/tools/gen_camswap.sh
+- First published 2026-09-26 (day; repository created on GitHub) · [source](https://api.github.com/repos/lemomo-ai/lemo-opuscar)
 - Also called: camswap, prop swap, redesign one object across shots
 
 ## When to use

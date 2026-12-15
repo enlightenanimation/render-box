@@ -5,8 +5,10 @@ Method · `method:turn-an-image-into-shaped-halftone-dots`
 Scale the image down, sample luminance on a grid, size each dot by gamma-adjusted darkness up to a maximum radius, and draw a chosen shape (circle, square, star, custom image) per cell.
 
 - Source: https://github.com/gridaco/grida/blob/fb79534ce451bb954a3dcc30d11eae1cc7a2bc44/editor/app/(tools)/tools/halftone/AGENTS.md
+- First published 2021-02-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/gridaco/grida)
 - Also called: dot pattern, halftone, screen print effect
-- 'halftone' also names, in rank order: `method:illustration-halftone-line`
+- 'dot pattern' also names, in rank order: `style:dither-halftone-ascii-and-1-bit`
+- 'halftone' also names, in rank order: `style:dither-halftone-ascii-and-1-bit`, `op:image.dither`, `method:illustration-halftone-line`
 
 ## When to use
 

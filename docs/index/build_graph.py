@@ -9,6 +9,10 @@ The source is the engine tree itself plus the following records.
 - methods come from the published method pages (``docs/methods-*.md`` sections, and ``docs/methods/*.md`` pages when
   that folder exists), read into the one method record: trigger, decision, inputs, method, expected artifact, check,
   failure clue and provenance;
+- styles come from ``docs/styles/<slug>.md``, one file a style (``style_record`` says what a file must hold), and
+  the cells of the project grid from ``docs/index/grid.json`` (the project types and what people call them) and
+  ``docs/index/grid-routes.jsonl`` (one line a cell): a ``cell`` edge from a project skill to a style, carrying
+  the cell's fit and, unless the fit is ``no``, its route and gap. A cell whose skill or style is not in the tree yet is left out;
 - ``docs/index/graph-records.jsonl`` holds every other node (repositories, papers, models, projects, tools, formats,
   verifiers, licences, and methods written from them) with its typed edges.
 - optional ``docs/index/operation-readings.json`` adds cited readings to operation nodes and their pages.
@@ -52,10 +56,10 @@ NAMED_REPOSITORY = re.compile(r"^(?:repo:)?[\w.-]+/[\w.-]+(?:\s|$)")
 GITHUB_ROOT = re.compile(r"^https://github\.com/[^/]+/[^/]+/tree/[0-9a-f]{40}$")
 GRAPH_DIR = "docs/graph"
 NODE_TYPES = ("method", "op", "skill", "tool", "format", "model", "verifier", "licence", "repo", "paper", "project",
-              "post", "account")
+              "style", "system", "benchmark", "example", "exporter", "pipeline", "post", "account")
 PUBLIC_TYPES = frozenset(NODE_TYPES) - {"post", "account"}
 EDGE_TYPES = ("cites", "implements", "uses", "requires", "verifies", "part_of", "alternative_to", "better_than",
-              "duplicate_of", "supersedes", "contradicts")
+              "duplicate_of", "supersedes", "contradicts", "cell", "serves")
 NEEDS_EVIDENCE = frozenset({"better_than", "alternative_to", "contradicts"})
 METHOD_FIELDS = ("trigger", "decision", "inputs", "method", "expected_artifact", "check", "failure_clue", "provenance")
 NODE_FIELDS = ("name", "summary", "locator", "locator_note", "licence", "pin", "weights_gb", "status", "state", "aliases",
@@ -76,14 +80,19 @@ LOCATOR_RULE = {"op": "its row in ops.py", "skill": "its SKILL.md", "tool": "its
                 "read from at their commit", "verifier": "the repository files or page that define it",
                 "format": "its specification", "model": "its weights page", "licence": "its SPDX page",
                 "repo": "its GitHub page (pinned in pin)", "paper": "its arXiv or publisher page",
-                "project": "its home page"}
+                "project": "its home page", "style": "its page in docs/styles; a sub-look's line in "
+                "docs/index/grid-sublooks.jsonl", "system": "its page in docs/systems",
+                "benchmark": "its repository or paper, or its page in docs/benchmarks",
+                "example": "its README under a skill's examples folder", "exporter": "its module in exporters",
+                "pipeline": "its page in docs/pipelines, written from its line in docs/index/pipelines.jsonl"}
 #: Types whose locator is their identity: two nodes of one of these with one locator are one thing.
 IDENTIFIED_BY_LOCATOR = ("repo", "paper", "model", "project")
 NO_LOCATOR = {"licence:unknown": "stands for a licence nobody could find, so it has no page",
               "licence:proprietary": "stands for closed terms that differ by vendor; each node's own locator has them"}
 TYPE_LABEL = {"method": "Method", "op": "Render Box operation", "skill": "Render Box skill", "tool": "Tool or engine",
               "format": "Format", "model": "Model", "verifier": "Verifier", "licence": "Licence",
-              "repo": "Source repository", "paper": "Paper", "project": "Project", "post": "Post",
+              "repo": "Source repository", "paper": "Paper", "project": "Project", "style": "Style", "system": "Physical system", "benchmark": "Benchmark",
+              "example": "Example package", "exporter": "Exporter", "pipeline": "Production pipeline", "post": "Post",
               "account": "Account"}
 #: A sentence of a method's test or verification that says what a failure looks like.
 FAILURE = re.compile(r"(?i)\b(catch|fail|wrong|mismatch|drift|control|incorrect|missing|stale|differ|lost|break|"
@@ -172,6 +181,196 @@ def published_methods(docs: Path) -> list[dict[str, Any]]:
     return rows
 
 
+# -- styles and the project grid --------------------------------------------------------------------------------------
+
+STYLES_DIR = "docs/styles"
+#: The second grid (robotics and physical simulation): task types by physical systems. ``grid2.json`` names
+#: its rows and columns once; a system's sheet is ``docs/systems/<column-slug>.md``, a benchmark's page
+#: ``docs/benchmarks/<slug>.md``, and every benchmark read has a line in ``grid2-benchmarks.jsonl``.
+SYSTEMS_DIR, BENCHMARKS_DIR = "docs/systems", "docs/benchmarks"
+GRID2 = HERE / "grid2.json"
+GRID2_ROUTES = HERE / "grid2-routes.jsonl"
+GRID2_BENCHMARKS = HERE / "grid2-benchmarks.jsonl"
+#: Worked example packages of the benchmark skill and the exporters that write a benchmark's own files from one.
+GRID2_EXAMPLES = HERE / "grid2-examples.jsonl"
+SYSTEM_HEADINGS = ("Sub-kinds", "Representation", "Engines", "Parameters", "Verify", "First test", "Sources")
+BENCHMARK_HEADINGS = ("What it measures", "Environment", "Build it in Render Box", "Checks", "Sources")
+GRID = HERE / "grid.json"
+GRID_ROUTES = HERE / "grid-routes.jsonl"
+#: The named variants of each style: one line a sub-look, a child node of its style (``style:<style>/<sub-look>``).
+GRID_SUBLOOKS = HERE / "grid-sublooks.jsonl"
+PIPELINES = HERE / "pipelines.jsonl"
+PIPELINE_POINTERS = HERE / "pipeline-pointers.json"
+#: A worked look brief for a cell (goal, look, checks, ladder): the start an agent fills in, carried on the cell.
+GRID_BRIEFS = HERE / "grid-briefs.jsonl"
+#: Toolkits the grid's research found, none adopted: records in the form of ``graph-records.jsonl`` plus ``serves``.
+GRID_TOOLKITS = HERE / "grid-toolkits.jsonl"
+#: When each model, method, paper and toolkit was first published, read from its primary source by
+#: ``first_published.py``; an unknown stays unknown with its reason.
+PUBLISHED = HERE / "graph-published.json"
+DATED_TYPES = ("model", "method", "paper", "repo", "tool")
+#: Skills, guides and examples published elsewhere that the grid's research mapped to its rows and columns: reading
+#: for the entries they serve, status ``reference``, never part of the engine.
+GRID_REFERENCES = HERE / "grid-references.jsonl"
+#: Operations that animate a still or repair a face, each with the line its guidance carries on the hosted service:
+#: not for making a talking character when a frontier generator is available, and the chain skill to use instead.
+HOSTED_INSTEAD = HERE / "hosted-instead.jsonl"
+STYLE_HEADINGS = ("What makes it read", "Define the look first", "Build it", "Checks", "Sources")
+CELL_FITS = ("core", "works", "rare", "no")
+CELL_FIELDS = ("fit", "route", "gap", "closes_with", "note", "hosted")
+
+
+def sheet_record(rel: str, text: str, kind: str = "style", headings: tuple[str, ...] = STYLE_HEADINGS) -> dict[str, Any]:
+    """A style's, system's or benchmark's node from its file: front matter ``name`` (the file's stem), ``title``,
+    ``description`` and ``aliases`` (comma-separated), then the headings its kind requires. A file without them, in a
+    sub-folder, or named with anything but lower-case letters, digits and hyphens stops the build."""
+    bi = load_build_index()
+    head, stem = bi.front_matter(text), rel.rsplit("/", 1)[-1][:-3]
+    missing = [k for k in ("name", "title", "description", "aliases") if not head.get(k)
+               and not (k == "aliases" and kind == "benchmark")]  # a benchmark's name may be all it is called
+    missing += [f"## {h}" for h in headings if not re.search(rf"^## {re.escape(h)}$", text, re.M)]
+    if (missing or head["name"] != stem or not re.fullmatch(r"[a-z0-9-]+", stem) or rel.count("/") != 2
+            or not re.search(rf"^# {re.escape(head['title'])}$", text, re.M)):
+        raise ValueError(f"{rel}: a {kind} file needs name (its file name), title (its # heading), description, "
+                         f"aliases and the headings {', '.join(headings)}; missing: {', '.join(missing) or 'a match'}")
+    return {"id": f"{kind}:{stem}", "type": kind, "name": head["title"], "summary": clean(head["description"]),
+            "aliases": [a.strip() for a in (head.get("aliases") or "").split(",") if a.strip()], "locator": rel,
+            **{key: [v.strip() for v in (head.get(key) or "").split(",") if v.strip()] for key in ("systems", "tasks")}}
+
+
+style_record = sheet_record
+
+
+def example_records() -> list[dict[str, Any]]:
+    """The example packages and exporters of ``grid2-examples.jsonl``, each with a ``serves`` edge to the benchmark
+    it stands for and the skill that teaches it, kept where that entry exists."""
+    rows = []
+    lines = GRID2_EXAMPLES.read_text(encoding="utf-8").splitlines() if GRID2_EXAMPLES.is_file() else ()
+    for n, line in enumerate(lines, 1):
+        row = json.loads(line)
+        if row.get("type") not in ("example", "exporter") or not all(row.get(k) for k in ("id", "name", "summary", "locator")):
+            raise ValueError(f"{GRID2_EXAMPLES.name}:{n}: needs type example or exporter, id, name, summary and locator")
+        rows.append({**{k: row[k] for k in ("id", "type", "name", "summary", "locator")}, "edges": [
+            {"type": "serves", "to": target, "evidence": f"docs/index/{GRID2_EXAMPLES.name}:{n}", "optional": True}
+            for target in row.get("serves", ())]})
+    return rows
+
+
+def grid2_cells() -> tuple[dict[str, dict], dict[str, list[dict]], dict[str, list[str]]]:
+    """The second grid as ``grid_cells`` gives the first: its task types by their skill's name, each one's cell edges
+    to a system, and each system's extra phrases. A cell not yet written is simply absent."""
+    if not GRID2.is_file():
+        return {}, {}, {}
+    grid = json.loads(GRID2.read_text(encoding="utf-8"))
+    rows, columns = ({entry["slug"]: entry for entry in grid[side]} for side in ("rows", "columns"))
+    cells: dict[str, list[dict]] = {}
+    lines = GRID2_ROUTES.read_text(encoding="utf-8").splitlines() if GRID2_ROUTES.is_file() else ()
+    for n, line in enumerate(lines, 1):
+        cell = json.loads(line)
+        if cell.get("project") not in rows or cell.get("column") not in columns or cell.get("fit") not in CELL_FITS:
+            raise ValueError(f"{GRID2_ROUTES.name}:{n}: not a cell of grid2.json with its fit")
+        cells.setdefault(rows[cell["project"]]["skill"], []).append({
+            "type": "cell", "to": f"system:{cell['column']}", "evidence": f"docs/index/{GRID2_ROUTES.name}:{n}",
+            "optional": True, "cell": {f: cell[f] for f in (*CELL_FIELDS, "verify") if cell.get(f)}})
+    return ({row["skill"]: row for row in rows.values()}, cells,
+            {slug: column["aliases"] for slug, column in columns.items()})
+
+
+def pipeline_records() -> list[dict[str, Any]]:
+    """One ``pipeline`` node a production kind of ``pipelines.jsonl``: its stages in order in the summary, found by the
+    words a producer uses, locating its page in ``docs/pipelines``. It ``uses`` each stage's skill, and ``serves`` every
+    project type and style that ``pipeline-pointers.json`` points at it."""
+    if not PIPELINES.is_file():
+        return []
+    point = json.loads(PIPELINE_POINTERS.read_text(encoding="utf-8")) if PIPELINE_POINTERS.is_file() else {}
+    rows = []
+    for n, line in enumerate(PIPELINES.read_text(encoding="utf-8").splitlines(), 1):
+        if not line.strip():
+            continue
+        p = json.loads(line)
+        where = f"docs/index/{PIPELINES.name}:{n}"
+        steps = "; ".join(f"{i}. {s['name']} ({s['skill']})" for i, s in enumerate(p["stages"], 1))
+        edges = [{"type": "uses", "to": f"skill:{skill}", "evidence": f"{where} stage skill", "optional": True}
+                 for skill in dict.fromkeys([p["lead_skill"], *(s["skill"] for s in p["stages"])])]
+        for side, prefix in (("projects", "skill:render-box-"), ("styles", "style:")):
+            edges += [{"type": "serves", "to": f"{prefix}{k}", "evidence": f"docs/index/{PIPELINE_POINTERS.name}: "
+                       f"{side} {k}", "optional": True}
+                      for k, v in sorted((point.get(side) or {}).items()) if v.get("pipeline") == p["kind"]]
+        rows.append({"id": f"pipeline:{p['kind']}", "type": "pipeline", "name": f"{p['name']} pipeline",
+                     "summary": f"{p['summary']} Production pipeline, stage by stage: {steps}.",
+                     "aliases": [*p["aliases"], f"{p['name']} production pipeline", f"{p['name']} studio workflow"],
+                     "locator": f"docs/pipelines/{p['kind']}.md", "source": where, "edges": edges})
+    return rows
+
+
+def toolkit_records() -> list[dict[str, Any]]:
+    """Toolkits found for the grid and not yet adopted (status ``not yet adopted``: no operation runs it) and
+    outside references (status ``reference``), each a record with a ``serves`` edge to every project skill and style
+    it would help, kept where that entry exists."""
+    rows = []
+    for path, status in ((GRID_TOOLKITS, "not yet adopted"), (GRID_REFERENCES, "reference")):
+        lines = path.read_text(encoding="utf-8").splitlines() if path.is_file() else ()
+        for n, line in enumerate(lines, 1):
+            row = json.loads(line)
+            where = f"docs/index/{path.name}:{n}"
+            if row.get("name") and row.get("status") != status:
+                raise ValueError(f"{where}: an entry this file describes has status {status!r}")
+            row["edges"] = [{"type": "serves", "to": target, "evidence": where, "optional": True}
+                            for target in row.pop("serves", ())]
+            rows.append({**row, "source": f"{path.name}:{n}"})
+    return rows
+
+
+def sublook_records(style: str) -> list[dict[str, Any]]:
+    """The sub-looks of one style as nodes: found by their own names and aliases, each ``part_of`` its style."""
+    rows = []
+    lines = GRID_SUBLOOKS.read_text(encoding="utf-8").splitlines() if GRID_SUBLOOKS.is_file() else ()
+    for n, line in enumerate(lines, 1):
+        look = json.loads(line)
+        if look["style"] != style:
+            continue
+        if not re.fullmatch(r"[a-z0-9-]+", look["slug"]) or not all(look.get(k) for k in ("name", "sets_it_apart", "route")):
+            raise ValueError(f"{GRID_SUBLOOKS.name}:{n}: a sub-look needs slug, name, sets_it_apart and route")
+        where = f"docs/index/{GRID_SUBLOOKS.name}:{n}"
+        summary = (f"{look['sets_it_apart'].rstrip('.')}. Route: {look['route']}."
+                   + (f" Not available yet: {look['gap']}." if look.get("gap") else "")
+                   + (f" Reference: {look['reference']}" if look.get("reference") else ""))
+        rows.append({"id": f"style:{style}/{look['slug']}", "type": "style", "name": look["name"], "summary": summary,
+                     "cues": list(look.get("aliases") or []), "locator": where,
+                     "edges": [{"type": "part_of", "to": f"style:{style}", "evidence": where}]})
+    return rows
+
+
+def grid_cells() -> tuple[dict[str, dict], dict[str, list[dict]], dict[str, list[str]]]:
+    """The grid's project types by their skill's name, each one's cell edges (to a style; optional, so a cell
+    waits for its style's file), and the phrases ``grid.json`` adds to each style's own aliases. Every line of the routes file names a row and a column of ``grid.json``, once."""
+    if not GRID.is_file():
+        return {}, {}, {}
+    grid = json.loads(GRID.read_text(encoding="utf-8"))
+    briefs = {}
+    for line in GRID_BRIEFS.read_text(encoding="utf-8").splitlines() if GRID_BRIEFS.is_file() else ():
+        brief = json.loads(line)
+        briefs[(brief.pop("project"), brief.pop("style"))] = brief
+    rows, columns = {r["slug"]: r for r in grid["rows"]}, {c["slug"] for c in grid["columns"]}
+    cells: dict[str, list[dict]] = {}
+    seen = set()
+    for n, line in enumerate(GRID_ROUTES.read_text(encoding="utf-8").splitlines(), 1):
+        cell = json.loads(line)
+        key = (cell.get("project"), cell.get("style"))
+        if (key[0] not in rows or key[1] not in columns or key in seen or cell.get("fit") not in CELL_FITS
+                or (cell["fit"] != "no" and not (cell.get("route") and cell.get("gap"))) or cell.keys() - {"project", "style", "system", "benchmark", *CELL_FIELDS}):
+            raise ValueError(f"{GRID_ROUTES.name}:{n}: not one cell of grid.json with its fit, and a route and gap unless "
+                             f"the fit is no")
+        seen.add(key)
+        cells.setdefault(rows[key[0]]["skill"], []).append({
+            "type": "cell", "to": f"style:{key[1]}", "evidence": f"docs/index/{GRID_ROUTES.name}:{n}",
+            "optional": True, "cell": {**{f: cell[f] for f in CELL_FIELDS if cell.get(f)},
+                                       **({"look_brief": briefs[key]} if key in briefs else {})}})
+    if len(seen) != len(rows) * len(columns):
+        raise ValueError(f"{GRID_ROUTES.name}: {len(seen)} cells for {len(rows)} rows by {len(columns)} columns")
+    return {r["skill"]: r for r in rows.values()}, cells, {c["slug"]: c.get("aliases") or [] for c in grid["columns"]}
+
+
 # -- the engine's own nodes -------------------------------------------------------------------------------------------
 
 def _line(text: str, pattern: str) -> int:
@@ -201,6 +400,7 @@ def _names_tools(text: str, tools: list[str]) -> list[tuple[str, str, int]]:
 # implies the host has installed a model or that a skill has already been read.
 OP_ALIASES = {
     "web.capture": ["screen recording", "record a website", "网页录屏"],
+    "web.capture.gpu": ["GPU WebGL capture", "record heavy WebGL", "显卡网页录屏"],
     "web.snapshot": ["webpage screenshot", "browser still", "网页截图"],
     "web.pdf": ["print website", "page to PDF", "网页打印文档"],
     "glsl.render": ["fragment shader", "shader animation", "片元着色器"],
@@ -208,10 +408,12 @@ OP_ALIASES = {
     "manim.render": ["animate equations", "math explainer", "数学动画"],
     "mermaid.render": ["Mermaid flowchart", "sequence diagram", "流程图渲染"],
     "graphviz.render": ["DOT diagram", "dependency graph", "关系图绘制"],
+    "d2.render": ["D2 diagram", "architecture diagram", "D2 架构图"],
+    "tokens.build": ["design tokens to code", "Style Dictionary", "设计令牌导出"],
     "typst.compile": ["typeset document", "Typst PDF", "文档排版"],
-    "sandbox.run": ["run a script", "custom code", "沙箱脚本"],
+    "sandbox.run": ["run a script", "custom code", "沙箱脚本", "vtk", "isosurface", "netcdf", "dicom volume", "体数据等值面"],
     "blender.preview": ["viewport preview", "playblast", "视口预览"],
-    "blender.render": ["Cycles render", "render a blend file", "三维场景渲染"],
+    "blender.render": ["Cycles render", "render a blend file", "三维场景渲染", "FLIP liquid simulation", "FLIP 流体模拟"],
     "ffmpeg.run": ["FFmpeg command", "filter graph", "音视频命令"],
     "media.transcode": ["video conversion", "change codec", "视频转码"],
     "video.frames": ["extract frames", "frame sampling", "提取视频帧", "视频抽帧"],
@@ -237,16 +439,27 @@ OP_ALIASES = {
     "audio.voice_convert": ["voice clone", "voice cloning", "clone a voice", "voice conversion", "speech to speech", "timbre transfer", "声音克隆", "语音克隆", "音色转换"],
     "audio.clean": ["denoise speech", "remove hiss", "语音降噪"],
     "audio.measure": ["audio metering", "measure loudness", "响度测量"],
-    "video.face_match": ["face matching", "identity alignment", "human identity alignment", "facial identity consistency", "character likeness", "same person across shots", "identity drift", "人脸一致性", "身份对齐"],
+    "video.face_match": ["face matching", "identity alignment", "human identity alignment", "facial identity consistency", "character likeness", "same person across shots", "identity drift", "check the actor's face still matches", "人脸一致性", "身份对齐"],
     "face.readback": ["facial landmarks", "face motion check", "人脸关键点"],
     "blender.check": ["inspect blend file", "Blender validation", "场景文件检查"],
     "cad.build": ["parametric CAD", "solid modeling", "参数化建模"],
     "model.preview": ["turntable preview", "inspect 3D asset", "模型转台预览"],
     "mesh.collision": ["collision mesh", "collision geometry", "碰撞网格"],
-    "measure.mesh_match": ["shape comparison", "mesh similarity", "网格形状比较"],
+    "measure.mesh_match": ["shape comparison", "mesh similarity", "网格形状比较", "模型几何形状吻合检查"],
     "human.build": ["digital human", "parametric character", "数字人建模"],
     "previs.render": ["previsualization", "blocking render", "动态预演"],
     "matte.render": ["matte painting", "painted backdrop", "数字绘景"],
+    "music.beats": ["beat grid", "bpm", "tempo", "downbeats", "cut on the beat", "节拍检测"],
+    "music.sections": ["song structure", "verse chorus", "song form", "歌曲结构"],
+    "video.planar_track": ["screen replacement track", "planar tracker", "平面跟踪"],
+    "video.corner_pin": ["corner pin", "screen insert", "边角定位"],
+    "sprite.pack": ["sprite atlas", "texture packer", "spritesheet json", "精灵图集"],
+    "color.film_lut": ["film stock lut", "film emulation", "kodak vision3", "portra", "print film", "negative to print", "胶片模拟LUT"],
+    "audio.restore": ["speech restoration", "bandwidth extension", "phone audio to studio", "upsample voice", "语音修复"],
+    "image.qrcode": ["qr code", "qrcode", "scannable link", "card code", "label code", "二维码"],
+    "image.dither": ["bayer dither", "halftone", "1-bit", "floyd steinberg", "limited palette", "抖动处理"],
+    "image.palette_lut": ["palette lut", "lock to a palette", "调色板查找表"],
+    "video.transition": ["crossfade", "wipe", "dissolve", "xfade", "slide transition", "转场"],
     "board.from_previs": ["storyboard panels", "previs boards", "分镜生成"],
     "motion.retarget": ["transfer animation", "retarget skeleton", "动作重定向"],
     "motion.match": ["match motion", "motion library search", "动作匹配"],
@@ -255,6 +468,8 @@ OP_ALIASES = {
     "real2sim.reconstruct": ["scene reconstruction", "real to simulation", "场景重建"],
     "measure.xray": ["xray comparison", "inspect occlusion", "透视比对"],
     "real2sim.fit_pose": ["pose fitting", "align object pose", "姿态拟合"],
+    "real2sim.mjcf": ["articulated scene from scan", "joint axis estimation", "scan to mjcf", "铰接场景重建"],
+    "policy.export": ["export policy to onnx", "policy deployment check", "sim to real export", "策略导出"],
     "real2sim.fit_light": ["light fitting", "estimate illumination", "光照拟合"],
     "puppet.render": ["puppet animation", "2D puppetry", "木偶动画"],
     "audio.speaker_match": ["speaker similarity", "voice identity", "speaker verification", "声纹匹配"],
@@ -267,6 +482,9 @@ OP_ALIASES = {
     "material.synth": ["procedural material", "PBR texture", "程序化材质"],
     "video.depth": ["depth estimation", "depth map", "深度估计"],
     "image.inpaint": ["fill missing pixels", "object removal", "图像修复"],
+    "image.depth_layers": ["depth layers", "parallax layers", "2.5D split", "分层视差"],
+    "image.watermark": ["invisible watermark", "provenance mark", "隐形水印"],
+    "image.watermark_read": ["read a watermark", "watermark detection", "水印读取"],
     "image.geometry": ["monocular geometry", "image to geometry", "单目几何"],
     "image.lift_to_splat": ["single image splat", "photo to splats", "单图高斯重建"],
     "video.mocap": ["motion capture", "video to BVH", "body mocap", "动作捕捉"],
@@ -294,7 +512,18 @@ OP_ALIASES = {
     "physics.measure": ["physics checks", "simulation stability", "物理验证"],
     "hair.batch": ["hair simulation", "strand dynamics", "毛发模拟"],
     "crowd.run": ["crowd simulation", "pedestrian movement", "人群模拟"],
+    "cloth.sim": ["cloth simulation", "rope simulation", "布料模拟", "绳索模拟"],
+    "particles.cpu": ["fluid simulation", "granular simulation", "sand", "液体模拟", "颗粒模拟"],
+    "waves.solve": ["wave simulation", "double slit", "interference", "波动模拟", "双缝干涉"],
+    "tactile.patch": ["tactile sensor", "touch sensor", "触觉传感器"],
+    "points.grid": ["heightfield", "occupancy grid", "terrain from point cloud", "高度场", "占据栅格"],
+    "assembly.mjcf": ["CAD assembly to MJCF", "closed loop linkage", "four-bar", "装配体转物理模型", "闭链机构"],
+    "terrain.track": ["terramechanics", "tracked vehicle", "deformable terrain", "Bekker", "履带地面力学"],
+    "fit.actuator": ["actuator delay", "actuator gain fit", "motor latency", "执行器延迟辨识"],
+    "ik.coupled": ["coupled joints IK", "tendon finger IK", "closed chain IK", "耦合关节逆解"],
     "physics.fit": ["fit physical parameters", "system identification", "物理参数拟合"],
+    "physics.optimize": ["design optimisation", "parameter sweep", "sensitivity analysis", "参数优化"],
+    "measure.convergence": ["order of accuracy", "convergence study", "收敛阶"],
     "measure.trajectory": ["compare paths", "trajectory error", "运动轨迹比较"],
     "sound.cues": ["cue sheet", "time sound cues", "音效提示表"],
     "score.from_cuts": ["score to picture", "music hit points", "spotting session", "配乐对齐剪辑"],
@@ -302,7 +531,7 @@ OP_ALIASES = {
     "music.render": ["mini music production", "music production", "orchestral arrangement", "orchestra", "orchestration", "orchestra composition", "orchestral composition", "electronic music composition", "electronic music", "synthesizer", "synthesiser", "synth", "virtual instrument", "render stems", "管弦乐", "管弦乐编曲", "电子音乐", "音乐制作", "合成器"],
     "sound.patch": ["modular synthesis", "Pure Data synthesis", "synth patch", "build a synthesizer", "模块化合成"],
     "sound.resample": ["sampling", "sample chopping", "sampler", "sample slicing", "sample bank", "time stretching", "pitch shifting", "resampling", "采样", "切片采样"],
-    "sound.measure": ["measure tempo", "beat analysis", "check pitch", "节拍检测"],
+    "sound.measure": ["measure tempo", "beat analysis", "check pitch", "声音节奏测量"],
     "chem.run": ["molecular modeling", "chemistry simulation", "分子建模"],
     "chem.measure": ["check molecular geometry", "molecule validation", "分子几何检查"],
     "chem.batch": ["batched molecular dynamics", "GPU chemistry", "MACE simulations", "OpenMM replicas", "批量分子动力学"],
@@ -311,15 +540,172 @@ OP_ALIASES = {
     "foley.events": ["contact sounds", "footstep synchronization", "动作拟音"],
     "mix.build": ["mix stems", "audio mixing", "mixdown", "混音"],
     "sound.spatial": ["spatial audio", "binaural mix", "ambisonics", "空间音频"],
+    "audio.align": ["歌词时间对齐"],
+    "audio.fx": ["音频效果处理"],
+    "audio.loudness": ["响度标准化"],
+    "audio.master_match": ["reference mastering", "match a reference track", "参考母带处理"],
+    "audio.separate": ["音轨分离"],
+    "audio.isolate_voice": ["voice isolation", "speech from music", "人声提取"],
+    "audio.watermark": ["audio watermark", "speech watermark", "AI voice mark", "音频水印"],
+    "audio.voice_clone": ["克隆说话人声音"],
+    "cad.drawing": ["零件三视图"],
+    "cloth.drape": ["布料垂坠模拟"],
+    "color.ocio_lut": ["色彩管理查找表"],
+    "image.tonemap": ["tone mapping", "display transform", "色调映射"],
+    "dataset.labels": ["标注图片数据集"],
+    "env.rollout": ["策略环境回放"],
+    "export.ros2": ["导出机器人描述包"],
+    "face.shapes_from_template": ["脸部形态键迁移"],
+    "face.visemes": ["口型序列"],
+    "image.boil": ["线条抖动"],
+    "image.datamosh": ["数据损坏转场"],
+    "image.film_look": ["胶片质感"],
+    "image.hatch": ["钢笔排线"],
+    "image.paint": ["笔触重绘"],
+    "image.mypaint": ["MyPaint brushes", "natural media strokes", "MyPaint 笔刷绘制"],
+    "image.palette_lock": ["像素调色板锁定"],
+    "image.perspective": ["画面透视推算"],
+    "image.match": ["feature matching", "图像特征匹配"],
+    "image.print_export": ["印刷级导出"],
+    "image.print_sheet": ["print sheet with crop marks", "card imposition", "拼版裁切线印刷版"],
+    "image.die_cut": ["sticker die cut", "white sticker border", "sticker file size limit", "贴纸模切白边"],
+    "comic.balloons": ["speech balloon placement", "balloon tails", "comic reading order", "漫画对白气泡与阅读顺序"],
+    "image.watercolour": ["水彩渲染"],
+    "image.cel_ink": ["赛璐璐描线上色"],
+    "interactive.bots": ["游戏机器人试玩脚本"],
+    "measure.chart_truth": ["图表比例核对"],
+    "measure.grade": ["调色示波器"],
+    "measure.mechanism": ["机构间隙检查"],
+    "measure.playtest": ["游戏难度报告"],
+    "measure.printability": ["三维打印可行性"],
+    "measure.slides": ["幻灯片密度"],
+    "measure.tokens": ["设计令牌核对"],
+    "motion.spring": ["弹簧跟随动画"],
+    "policy.train": ["训练机器人策略"],
+    "puppet.from_layers": ["分层图转木偶"],
+    "rig.auto": ["自动骨骼绑定"],
+    "robot.check": ["机器人模型检查"],
+    "robot.convert": ["机器人格式转换"],
+    "robot.fetch": ["获取机器人模型"],
+    "sensor.simulate": ["传感器噪声模拟"],
+    "slides.write": ["生成演示文稿"],
+    "slides.marp": ["Markdown slides", "Marp deck", "Markdown deck 幻灯片"],
+    "terminal.record": ["terminal recording", "CLI demo GIF", "终端录屏"],
+    "sprite.flipbook": ["逐帧拼图表"],
+    "video.alpha": ["透明通道视频"],
+    "video.face_restore": ["视频人脸修复"],
+    "video.face_swap": ["视频换脸"],
+    "video.gif": ["动图导出"],
+    "video.grade": ["视频调色"],
+    "video.hand_check": ["手部检查"],
+    "video.hand_repair": ["视频手部修复"],
+    "video.inpaint": ["视频去除物体"],
+    "video.lip_sync.sharp": ["高清口型同步"],
+    "video.matte_refine": ["发丝软抠像"],
+    "video.people_track": ["多人姿态跟踪"],
+    "video.portrait_speak": ["照片开口说话"],
+    "video.reframe": ["竖屏重构图"],
+    "video.remove_background": ["整段视频抠背景"],
+    "video.stabilize": ["视频防抖"],
+    "blender.lineart_svg": ["三维线稿导出矢量图"],
+    "crowd.flow": ["人群疏散流动模拟"],
+    "data.read": ["读取科学数据文件"],
+    "dataset.read": ["读取机器人数据集"],
+    "dataset.render": ["数据集逐帧渲染画面"],
+    "demo.generate": ["生成机器人示范轨迹"],
+    "export.fmu": ["导出功能模型单元"],
+    "fem.solve": ["有限元结构求解"],
+    "filter.state": ["状态估计卡尔曼滤波"],
+    "flow.lbm": ["格子玻尔兹曼流体模拟"],
+    "fmu.run": ["运行功能模型单元仿真"],
+    "font.bitmap": ["像素位图字体制作"],
+    "fracture.crack": ["近场动力学裂纹扩展"],
+    "heat.grid": ["网格热传导求解"],
+    "image.anime_fx": ["动漫特效叠加"],
+    "image.ink_flow": ["水墨晕染效果"],
+    "image.shadow_threshold": ["阴影阈值分层"],
+    "image.streamlines": ["流线笔触绘制"],
+    "image.torn_edge": ["撕纸毛边效果"],
+    "kit.isometric": ["等距视角素材套件"],
+    "labels.points": ["关键点与三维框标注"],
+    "line.flow": ["管网流量计算"],
+    "liquid.surface": ["液体表面网格生成"],
+    "log.read": ["读取机器人日志包"],
+    "log.write": ["写入机器人日志包"],
+    "measure.clearance": ["最小间距安全区检测"],
+    "measure.dynamics": ["关节力矩与接触力测量"],
+    "measure.grain": ["胶片颗粒测量"],
+    "measure.odometry": ["里程计漂移评估"],
+    "mesh.collision_set": ["多部件碰撞体生成"],
+    "mesh.explode": ["装配爆炸视图"],
+    "mesh.flex": ["柔性网格弯曲模拟"],
+    "mesh.fracture": ["网格破碎切块"],
+    "mesh.from_depth": ["深度图重建封闭网格"],
+    "mesh.volume": ["网格体积与质心计算"],
+    "mjcf.conveyor": ["传送带场景组件"],
+    "model.bake": ["模型贴图烘焙"],
+    "model.sprite_sheet": ["三维模型转精灵图集"],
+    "motion.step": ["动画一拍二抽帧"],
+    "nav.map": ["占据栅格建图与定位"],
+    "nodes.build": ["节点树代码构建"],
+    "notebook.grade": ["笔记本作业评分"],
+    "orbit.run": ["卫星轨道传播"],
+    "orbit.tle": ["两行轨道根数读取"],
+    "orbit.transfer": ["兰伯特轨道转移求解"],
+    "physics.assemble": ["物理场景装配"],
+    "physics.compose": ["物理场景组合布置"],
+    "physics.keys": ["物理结果关键帧绑定"],
+    "plan.motion": ["机器人运动规划步态"],
+    "policy.chunks": ["图像动作块策略训练"],
+    "procgen.blocks": ["程序化方块地图"],
+    "procgen.room": ["程序化房间布局"],
+    "procgen.terrain": ["程序化地形生成"],
+    "puppet.export": ["骨骼动画导出龙骨格式"],
+    "report.build": ["生成分析报告文档"],
+    "rig.build": ["按数据搭建骨架"],
+    "rig.spring": ["弹簧骨骼跟随烘焙"],
+    "rl.train": ["强化学习策略训练"],
+    "splat.animate": ["高斯泼溅动画"],
+    "splat.camera_path": ["高斯泼溅相机路径"],
+    "splat.proxy": ["高斯泼溅代理网格"],
+    "sprite.slices": ["九宫格切片"],
+    "sprite.tilemap": ["瓦片地图拼接"],
+    "svg.morph": ["矢量形状变形过渡"],
+    "mesh.skin_transfer": ["skin weight transfer", "transfer weights to clothes", "garment skinning", "robust weight transfer", "蒙皮权重传递"],
+    "svg.strokes": ["矢量笔画描边动画"],
+    "image.png_shrink": ["optimize png", "无损压缩PNG"],
+    "image.camera_pose": ["solve pnp", "camera pose from points", "相机位姿解算"],
+    "blender.rigid_drop": ["rigid body drop", "pieces fall and settle", "刚体掉落模拟"],
+    "svg.simplify": ["flatten svg", "outline strokes", "矢量简化"],
+    "thermal.register": ["热成像视频配准"],
+    "track.ground": ["地面轨迹追踪"],
+    "vehicle.run": ["车辆动力学行驶模拟"],
+    "video.point_track": ["视频特征点跟踪"],
+    "video.flow_raft": ["SEA-RAFT optical flow", "learned optical flow", "光流估计"],
+    "video.steady_style": ["风格化视频防闪烁"],
+    "video.tag_poses": ["视频姿态标签标注"],
+    "audio.stretch": ["time stretch", "pitch shift", "音频变速变调"],
+    "font.msdf": ["MSDF font atlas", "multi-channel signed distance field font", "多通道距离场字体图集"],
+    "image.calibrate": ["single-image camera calibration", "单张照片相机标定"],
+    "media.credentials": ["Content Credentials", "C2PA signing", "内容凭证签名"],
 }
 
 
 # These terms refer to skill attachments, including offline helpers. They must
 # not produce a fictitious hosted operation or an availability claim.
 SKILL_ALIASES = {
+    "render-box-worlds": ["world state", "project handoff", "creative tree", "versioned sources",
+                          "resume a project", "remote source storage", "world.render.json", "世界状态", "创作树", "远程源文件", "项目存档"],
+    "render-studio-shot-cards": ["shot cards", "shot card", "camera card", "镜头卡", "分镜卡"],
+    "render-studio-look-dev": ["visual style", "look development", "art direction", "style preset", "视觉风格", "美术指导"],
+    "render-studio-lighting": ["lighting style", "lighting direction", "布光风格", "灯光风格"],
+    "render-studio-voice": ["voice direction", "vocal style", "配音风格", "配音指导"],
+    "render-studio-mix": ["mix character", "mix style", "混音风格", "声音风格"],
+    "render-box-planning": ["creative goals", "creative direction", "创作目标", "创意方向", "media workflow planning", "choose a render tool", "plan a production",
+                            "map reference inputs", "制作流程规划", "选择渲染工具", "素材角色分配"],
     "render-box": ["model selection", "combined model weights", "warm runtime budget", "model eligibility"],
     "render-box-identity": ["Chatterbox Nano", "OpenVoice V2 conversion", "LivePortrait expression transfer",
-                            "consented voice transfer", "facial landmark alignment", "cast continuity",
+                            "consented voice transfer", "facial landmark alignment", "human identity alignment", "cast continuity",
                             "人声克隆", "人脸对齐", "角色一致性"],
     "render-box-sound-synthesis": ["Anticipatory Music Transformer", "MIDI infill", "music21 key detection",
                                    "mir_eval note comparison", "note onset precision", "score review", "SFZ mapping",
@@ -386,12 +772,44 @@ def engine_nodes(engine: Path) -> list[dict[str, Any]]:
     writes = sys.dont_write_bytecode
     sys.dont_write_bytecode = True
     try:
-        ops, tools, rows = bi.public_ops(tree), bi.manifest_tools(tree), bi.load_engine_module(tree, "ops").OPS
+        ops_module = bi.load_engine_module(tree, "ops")
+        CHOICE_ROWS.clear()
+        CHOICE_ROWS.update(ops_module.CHOICE_ROWS)
+        ops, tools, rows = bi.public_ops(tree), bi.manifest_tools(tree), ops_module.OPS
     finally:
         sys.dont_write_bytecode = writes
     op_names, tool_names = [op["name"] for op in ops], [tool["name"] for tool in tools]
     tool_id = {tool["name"]: f"tool:{slug(tool['name'])}" for tool in tools}
     nodes = []
+    projects, cells, columns = grid_cells()
+    for rel in tree.walk(STYLES_DIR):
+        if not rel.endswith(".md") or rel.rsplit("/", 1)[-1] in ("README.md", "index.md"):
+            continue
+        text = tree.read(rel)
+        row = style_record(rel, text)
+        row["cues"] = [*row.pop("aliases"), *columns.get(row["id"][len("style:"):], [])]
+        nodes.append({**row, "edges": [
+            {"type": "uses", "to": f"op:{op}", "evidence": f"{rel}:{line} names {op}"}
+            for op, line in _names_ops(text, op_names)]})
+        nodes.extend(sublook_records(row["id"][len("style:"):]))
+    projects2, cells2, columns2 = grid2_cells()
+    projects, cells = {**projects2, **projects}, {**cells2, **cells}
+    for rel in tree.walk(SYSTEMS_DIR):
+        if not rel.endswith(".md") or rel.rsplit("/", 1)[-1] in ("README.md", "index.md"):
+            continue
+        row = sheet_record(rel, tree.read(rel), "system", SYSTEM_HEADINGS)
+        row["cues"] = [*row.pop("aliases"), *columns2.get(row["id"][len("system:"):], [])]
+        nodes.append({**{k: v for k, v in row.items() if k not in ("systems", "tasks")}, "edges": [
+            {"type": "uses", "to": f"op:{op}", "evidence": f"{rel}:{line} names {op}"}
+            for op, line in _names_ops(tree.read(rel), op_names)]})
+    for rel in tree.walk(BENCHMARKS_DIR):
+        if not rel.endswith(".md") or rel.rsplit("/", 1)[-1] in ("README.md", "index.md"):
+            continue
+        row = sheet_record(rel, tree.read(rel), "benchmark", BENCHMARK_HEADINGS)
+        links = [f"system:{slug}" for slug in row.pop("systems")] + [f"skill:render-box-{slug}" for slug in row.pop("tasks")]
+        cues, page = row.pop("aliases"), row.pop("locator")
+        nodes.append({**row, "cues": cues, "locator_note": page, "edges": [
+            {"type": "serves", "to": target, "evidence": f"{rel} front matter", "optional": True} for target in links]})
     for op in ops:
         spec = rows[op["name"]]
         edges = [{"type": "uses", "to": tool_id[tool], "evidence": f"ops.py row {op['name']}: its guidance names {said}"}
@@ -400,7 +818,8 @@ def engine_nodes(engine: Path) -> list[dict[str, Any]]:
         nodes.append({"id": f"op:{op['name']}", "type": "op", "name": op["name"],
                       "summary": clean(op.get("summary") or op.get("description")), "status": "offered" if op["carried"] else "waiting for a proven image", "state": op["state"],
                       "machines": list(spec.machines), "version": spec.version,
-                      "guidance": clean(bi.worker_guidance(spec)), "locator": f"ops.py (OPS[{op['name']!r}])",
+                      "guidance": clean(bi.worker_guidance(spec) + ops_module.choice_line(op["name"])),
+                      "locator": f"ops.py (OPS[{op['name']!r}])",
                       "aliases": [op.get("family") or "", *OP_ALIASES.get(op["name"], ())], "edges": edges})
     for tool in tools:
         nodes.append({"id": tool_id[tool["name"]], "type": "tool", "name": tool["name"],
@@ -424,8 +843,11 @@ def engine_nodes(engine: Path) -> list[dict[str, Any]]:
             for tool, said, line in _names_tools(lesson, tool_names):
                 citations.setdefault(tool_id[tool], f"{chapter}:{line} names {said}")
         edges = [{"type": "uses", "to": key, "evidence": evidence} for key, evidence in citations.items()]
+        edges += cells.get(name, [])
+        aliases = [*SKILL_ALIASES.get(name, ()), *((name in projects and [projects[name]["name"]]) or ())]
+        cues = projects[name]["aliases"] if name in projects else []
         nodes.append({"id": f"skill:{name}", "type": "skill", "name": name,
-                      **({"aliases": SKILL_ALIASES[name]} if name in SKILL_ALIASES else {}),
+                      **({"aliases": aliases} if aliases else {}), "cues": cues,
                       "summary": clean(head.get("description")), "locator": where, "edges": edges})
     return nodes
 
@@ -518,7 +940,8 @@ def merge(rows: Iterable[dict[str, Any]], public: bool) -> tuple[dict[str, dict]
             key = (node_id, edge["type"], edge["to"])
             if key not in edges or (edge.get("evidence") and not edges[key].get("evidence")):
                 edges[key] = {"from": node_id, "type": edge["type"], "to": edge["to"],
-                              "evidence": clean(edge.get("evidence")), "optional": edge.get("optional", False)}
+                              "evidence": clean(edge.get("evidence")), "optional": edge.get("optional", False),
+                              **({"cell": edge["cell"]} if edge["type"] == "cell" else {})}
     for node in nodes.values():
         node.setdefault("name", node["id"].split(":", 1)[1])
         for target in licence_ids(node.get("licence")):
@@ -584,6 +1007,14 @@ def merge(rows: Iterable[dict[str, Any]], public: bool) -> tuple[dict[str, dict]
         kept.append(edge)
     if problems:
         raise ValueError(f"{len(problems)} problems: " + "; ".join(problems[:20]))
+    for line in HOSTED_INSTEAD.read_text(encoding="utf-8").splitlines() if HOSTED_INSTEAD.is_file() else ():
+        row = json.loads(line)
+        if not (HERE.parent.parent / row["instead"]).is_file():
+            raise ValueError(f"{HOSTED_INSTEAD.name}: {row['instead']} is missing")
+        node = nodes.get(f"op:{row['op']}")
+        if node is None:  # a tree without that operation (a test's small tree) carries no hosted line for it
+            continue
+        node["hosted"], node["hosted_instead"] = row["hosted"], row["instead"]
     return nodes, kept
 
 
@@ -620,7 +1051,9 @@ def alias_ranks(nodes: dict[str, dict], edges: list[dict]) -> dict[str, list[str
     ranks, problems = {}, []
     for alias, ids in sorted(holders.items()):
         own = owners.get(alias, set())
-        loose = sorted(i for i in ids - own if own and not any((i, o) in linked for o in own))
+        # A style or sub-look is named by a common phrase other entries also carry: it ranks first, nothing stops.
+        common = bool(own) and all(nodes[o]["type"] == "style" for o in own)
+        loose = sorted(i for i in ids - own if own and not common and not any((i, o) in linked for o in own))
         if loose:
             problems.append(f"alias {alias!r} of {loose} is the name of {sorted(own)}, with no link between them")
         everyone = ids | own
@@ -733,6 +1166,29 @@ def page_path(node_id: str) -> str:
     return f"{GRAPH_DIR}/nodes/{kind}/{stem}.md"
 
 
+#: The op table's boundary rows (``ops.CHOICE_ROWS``), read with the table in ``build``; an op page's Choice section.
+CHOICE_ROWS: dict[str, dict] = {}
+
+
+def choice_lines(row: dict) -> list[str]:
+    """An op's boundary in full (``docs/index/choices.jsonl``): what it is for, what not, the neighbour, its costs,
+    limits and evidence; a field without evidence is listed as empty, never filled in."""
+    costs = row.get("costs") or {}
+    run = (f"{costs['run_s']} s per {costs['unit']}" if costs.get("run_s") is not None else "unknown") + \
+          (" (measured)" if costs.get("measured") else " (estimate)")
+    lines = [f"- Best for: {row['best_for']}", f"- Not for: {row.get('not_for') or 'empty'}",
+             f"- Instead: {('`' + row['instead'] + '`') if row.get('instead') else 'empty'}",
+             f"- Costs: {costs.get('compute', '?')} on {', '.join(costs.get('machines') or ()) or '?'}, start "
+             f"{costs.get('start_s')} s, {run}" + (f", {costs['vram_gib']} GiB VRAM" if costs.get("vram_gib") else ""),
+             "- Limits: " + "; ".join(row.get("limits") or ("empty",))]
+    if row.get("model"):
+        lines.append(f"- Model: {row['model']}")
+    lines += [f"- Evidence ({e['field']}, {e['kind']}): {e['ref']}" for e in row.get("evidence", ())]
+    if row.get("empty"):
+        lines.append("- Empty for want of evidence: " + ", ".join(row["empty"]))
+    return lines
+
+
 def render_page(node: dict, by_id: dict[str, dict], out_edges: list[dict], in_edges: list[dict],
                 shared: list[tuple[str, list[str]]] = ()) -> str:
     here = node["page"].rsplit("/", 1)[0]
@@ -750,6 +1206,8 @@ def render_page(node: dict, by_id: dict[str, dict], out_edges: list[dict], in_ed
                                                            ("Licence", "licence"), ("Weights (GB)", "weights_gb"),
                                                            ("Status", "status"), ("State", "state"))]
     lines += [f"- {label}: {value}" for label, value in facts if value not in (None, "")]
+    if node.get("published"):
+        lines.append("- " + published_words(node["published"]))
     if node.get("provider_doc"):
         lines.append(f"- [Provider documentation]({node['provider_doc']}) · Check weights, terms and access separately.")
     if node["type"] == "op" and node.get("machines"):
@@ -771,13 +1229,31 @@ def render_page(node: dict, by_id: dict[str, dict], out_edges: list[dict], in_ed
                 lines += ["", f"## {label}", "", node[field]]
     if node["type"] == "op" and node.get("guidance") and node["guidance"] != node.get("summary"):
         lines += ["", "## Guidance", "", node["guidance"]]
-    if out_edges:
+    if node["type"] == "op" and CHOICE_ROWS.get(node["name"]):
+        lines += ["", "## Choice", "", *choice_lines(CHOICE_ROWS[node["name"]])]
+    if node["type"] == "op" and node.get("hosted"):
+        lines += ["", "## Hosted", "", f"{node['hosted']} Use instead: `{node['hosted_instead']}`."]
+    def cell(e: dict) -> str:
+        c = e["cell"]
+        return (f"fit {c['fit']}." + (f" Route: {c['route']}. Gap: {c['gap']}." if c.get("route") else "") +
+                (f" Closes with: {c['closes_with']}." if c.get("closes_with") else "") +
+                (f" {c['note']}" if c.get("note") else ""))
+
+    plain = [e for e in out_edges if e["type"] != "cell"]
+    if plain:
         lines += ["", "## Links", ""]
         lines += [f"- {e['type'].replace('_', ' ')} {link(e['to'])}" + (f": {e['evidence']}" if e["evidence"] else "")
-                  for e in out_edges]
-    if in_edges:
+                  for e in plain]
+    if len(plain) < len(out_edges):
+        lines += ["", "## In each style", ""]
+        lines += [f"- {link(e['to'])}: {cell(e)}" for e in out_edges if e["type"] == "cell"]
+    plain = [e for e in in_edges if e["type"] != "cell"]
+    if plain:
         lines += ["", "## Linked from", ""]
-        lines += [f"- {link(e['from'])} {e['type'].replace('_', ' ')} this" for e in in_edges]
+        lines += [f"- {link(e['from'])} {e['type'].replace('_', ' ')} this" for e in plain]
+    if len(plain) < len(in_edges):
+        lines += ["", "## In each project type", ""]
+        lines += [f"- {link(e['from'])}: {cell(e)}" for e in in_edges if e["type"] == "cell"]
     return "\n".join(lines).replace("\n\n\n", "\n\n") + "\n"
 
 
@@ -843,6 +1319,14 @@ def read_sources() -> dict | None:
     return json.loads(SOURCES.read_text(encoding="utf-8")) if SOURCES.is_file() else None
 
 
+def published_words(published: dict[str, Any]) -> str:
+    """The date an agent reads beside a choice: "First published 2025-11-25 (day; first version of the paper)"."""
+    if not published.get("first_published"):
+        return f"First published: unknown ({published.get('unknown', 'no reason recorded')})"
+    return (f"First published {published['first_published']} ({published.get('precision', 'day')}; "
+            f"{published.get('basis', 'source')}) · [source]({published['source']})")
+
+
 def build(engine: Path, extra: Iterable[Path] = (), public: bool = True) -> dict[str, str]:
     """Every output file (path relative to the engine folder) and its text. A graph that breaks a rule of ``audit``
     or ``alias_ranks`` stops here, so the committed graph always keeps them."""
@@ -850,7 +1334,7 @@ def build(engine: Path, extra: Iterable[Path] = (), public: bool = True) -> dict
     readings = operation_readings(HERE / "operation-readings.json", engine_rows)
     methods = published_methods(engine / "docs")
     published_method_tools(methods, engine_rows)
-    nodes, edges = merge([*engine_rows, *methods, *read_records([RECORDS, *extra])], public)
+    nodes, edges = merge([*engine_rows, *methods, *read_records([RECORDS, GRID2_BENCHMARKS, *extra]), *toolkit_records(), *example_records(), *pipeline_records()], public)
     sources = read_sources() if public and not extra else None
     for node in nodes.values():
         if locator_of(node):
@@ -866,6 +1350,22 @@ def build(engine: Path, extra: Iterable[Path] = (), public: bool = True) -> dict
         problems += alternative_problems(edges, json.loads(ALTERNATIVES.read_text(encoding="utf-8")))
     if problems:
         raise ValueError(f"{len(problems)} problems: " + "; ".join(problems[:20]))
+    # A grid cue (a phrase people say for a project type, style or sub-look) becomes an alias unless it is another
+    # entry's own name: that entry keeps the word, and the grid lookup still reads every cue from grid.json.
+    named: dict[str, set[str]] = {}
+    for node in nodes.values():
+        named.setdefault(norm(node["name"]), set()).add(node["id"])
+    for row in engine_rows:
+        if row.get("cues") and row["id"] in nodes:
+            node = nodes[row["id"]]
+            keep = [cue for cue in row["cues"] if norm(cue) and not named.get(norm(cue), set()) - {row["id"]}]
+            if keep or node.get("aliases"):
+                node["aliases"] = sorted({*node.get("aliases", ()), *keep})
+    dates = json.loads(PUBLISHED.read_text(encoding="utf-8"))["dates"] if PUBLISHED.is_file() else {}
+    for node in nodes.values():
+        if node["type"] in DATED_TYPES:
+            node["published"] = dates.get(node["id"]) or {"first_published": None,
+                                                          "unknown": "not yet read by first_published.py"}
     ranks = alias_ranks(nodes, edges)
     order = sorted(nodes)
     pages: dict[str, str] = {}

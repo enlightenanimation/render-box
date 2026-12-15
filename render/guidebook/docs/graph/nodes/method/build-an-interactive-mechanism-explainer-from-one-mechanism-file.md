@@ -5,6 +5,7 @@ Method · `method:build-an-interactive-mechanism-explainer-from-one-mechanism-fi
 A reusable kit renders ink-outlined three.js parts on drafting paper with numbered balloons and a steppable cycle; the author writes only one file of geometry, kinematics and labels, then records a frame-exact walkthrough clip.
 
 - Source: https://github.com/moh4696/inkworks-skill/blob/8769b7d4191088a94448294d7bd28ae84d34906c/skills/inkworks/SKILL.md
+- First published 2026-11-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/Moh4696/inkworks-skill)
 - Also called: engineering drawing 3d, how it works page, mechanism explainer
 - 'mechanism explainer' also names, in rank order: `method:author-a-machine-cutaway-as-a-validated-parts-motion-spec`, `method:explain-a-mechanism-from-one-shared-state-model`, `repo:wixette/leibniz-stepped-reckoner`
 

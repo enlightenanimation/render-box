@@ -5,6 +5,7 @@ Method · `method:3d-cloth-material`
 Hang cloth as rows driven by tangent angle so arc length equals the rest coordinate and the weave never stretches; add thread-level weave normals, sheen, hem thickness, stitches, wear and light through thin fabric.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/3d/3d-cloth-material/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: cloth shader, fabric material, sheen, weave normal map
 
 ## When to use

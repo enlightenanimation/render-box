@@ -5,6 +5,7 @@ Method · `method:recheck-uncertain-checklist-items-with-denser-frames`
 Run a cheap windowed VLM pass over all checkpoints, then re-judge only the unverifiable or conflicting ones with larger, denser frame pairs and stated rules on visibility, occlusion and exceptions.
 
 - Source: https://github.com/previsworld/previsworld/blob/af2eab3a96323b21496e72285002ad608291afa0/clay/docs/evaluation.md
+- First published 2026-12-01 (day; repository created on GitHub) · [source](https://api.github.com/repos/PrevisWorld/PrevisWorld)
 - Also called: VLM recheck pass, checklist judge recheck
 
 ## When to use

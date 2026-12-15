@@ -5,6 +5,7 @@ Method · `method:tier-format-parser-tests-by-runtime-and-cost`
 Run parser tests in one canonical runtime by default, mark the few that need Node or a browser, keep pull-request tests fast and offline, and move large fixtures, fuzz corpora and live services into separately named slow and external suites.
 
 - Source: https://github.com/visgl/loaders.gl/blob/7965951d56551b5abfe4858a9bcf71b0348c19f1/AGENTS.md
+- First published 2018-09-07 (day; repository created on GitHub) · [source](https://api.github.com/repos/visgl/loaders.gl)
 - Also called: canonical runtime tests, hermetic parser tests, test tiers slow external
 
 ## When to use

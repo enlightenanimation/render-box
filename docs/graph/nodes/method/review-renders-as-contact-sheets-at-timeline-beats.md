@@ -5,6 +5,7 @@ Method · `method:review-renders-as-contact-sheets-at-timeline-beats`
 Render a fast draft, tile one frame per timeline beat (slightly after it, once motion settles) into labelled contact sheets, review each against a checklist, zoom into suspicious ranges, fix and repeat.
 
 - Source: https://github.com/0xs4n4tg/papercut-explainer/blob/8d791944453f4e4b2d79322016762464173b1829/skills/papercut-qa/SKILL.md
+- First published 2026-10-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/0xS4N4TG/papercut-explainer)
 - Also called: beat contact sheet, frame self-review
 
 ## When to use

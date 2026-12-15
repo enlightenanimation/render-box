@@ -7,11 +7,37 @@ Source repository · `repo:scenario-labs/skills`
 - Source: https://github.com/scenario-labs/skills
 - Pinned at: 65cdc363ac004173c644c0758265946c1fcdef22
 - Licence: MIT
+- First published 2026-08-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/scenario-labs/skills)
 - Also called: 3d os, gamedev os, scenario skills
 
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- serves [render-box-2d-sprite-tileset-and-ui-kit](../skill/render-box-2d-sprite-tileset-and-ui-kit.md) (`skill:render-box-2d-sprite-tileset-and-ui-kit`): docs/index/grid-references.jsonl:249
+- serves [render-box-3d-game-ready-model-and-prop](../skill/render-box-3d-game-ready-model-and-prop.md) (`skill:render-box-3d-game-ready-model-and-prop`): docs/index/grid-references.jsonl:249
+- serves [render-box-architecture-and-interior-walkthrough](../skill/render-box-architecture-and-interior-walkthrough.md) (`skill:render-box-architecture-and-interior-walkthrough`): docs/index/grid-references.jsonl:249
+- serves [render-box-channel-and-broadcast-package](../skill/render-box-channel-and-broadcast-package.md) (`skill:render-box-channel-and-broadcast-package`): docs/index/grid-references.jsonl:249
+- serves [render-box-character-showcase-and-turnaround](../skill/render-box-character-showcase-and-turnaround.md) (`skill:render-box-character-showcase-and-turnaround`): docs/index/grid-references.jsonl:249
+- serves [render-box-environment-and-diorama](../skill/render-box-environment-and-diorama.md) (`skill:render-box-environment-and-diorama`): docs/index/grid-references.jsonl:249
+- serves [render-box-explainer](../skill/render-box-explainer.md) (`skill:render-box-explainer`): docs/index/grid-references.jsonl:249
+- serves [render-box-game-trailer-and-store-capsule](../skill/render-box-game-trailer-and-store-capsule.md) (`skill:render-box-game-trailer-and-store-capsule`): docs/index/grid-references.jsonl:249
+- serves [render-box-rigged-character-and-motion-cycle](../skill/render-box-rigged-character-and-motion-cycle.md) (`skill:render-box-rigged-character-and-motion-cycle`): docs/index/grid-references.jsonl:249
+- serves [render-box-screen-or-sign-replacement](../skill/render-box-screen-or-sign-replacement.md) (`skill:render-box-screen-or-sign-replacement`): docs/index/grid-references.jsonl:249
+- serves [render-box-seamless-loop-and-generative-artwork](../skill/render-box-seamless-loop-and-generative-artwork.md) (`skill:render-box-seamless-loop-and-generative-artwork`): docs/index/grid-references.jsonl:249
+- serves [render-box-short-film](../skill/render-box-short-film.md) (`skill:render-box-short-film`): docs/index/grid-references.jsonl:249
+- serves [render-box-simulation-study](../skill/render-box-simulation-study.md) (`skill:render-box-simulation-study`): docs/index/grid-references.jsonl:249
+- serves [render-box-title-and-logo-sting](../skill/render-box-title-and-logo-sting.md) (`skill:render-box-title-and-logo-sting`): docs/index/grid-references.jsonl:249
+- serves [render-box-vfx-shot-on-footage](../skill/render-box-vfx-shot-on-footage.md) (`skill:render-box-vfx-shot-on-footage`): docs/index/grid-references.jsonl:249
+- serves [2D cut-out and rigged puppet](../style/2d-cut-out-and-rigged-puppet.md) (`style:2d-cut-out-and-rigged-puppet`): docs/index/grid-references.jsonl:249
+- serves [Anime](../style/anime.md) (`style:anime`): docs/index/grid-references.jsonl:249
+- serves [Footage with VFX](../style/footage-with-vfx.md) (`style:footage-with-vfx`): docs/index/grid-references.jsonl:249
+- serves [Kinetic typography](../style/kinetic-typography.md) (`style:kinetic-typography`): docs/index/grid-references.jsonl:249
+- serves [Low poly, voxel and PS1 retro](../style/low-poly-voxel-and-ps1-retro.md) (`style:low-poly-voxel-and-ps1-retro`): docs/index/grid-references.jsonl:249
+- serves [Motion graphics](../style/motion-graphics.md) (`style:motion-graphics`): docs/index/grid-references.jsonl:249
+- serves [Photoreal 3D](../style/photoreal-3d.md) (`style:photoreal-3d`): docs/index/grid-references.jsonl:249
+- serves [Pixel art](../style/pixel-art.md) (`style:pixel-art`): docs/index/grid-references.jsonl:249
+- serves [Shader and generative](../style/shader-and-generative.md) (`style:shader-and-generative`): docs/index/grid-references.jsonl:249
+- serves [Stylized 3D](../style/stylized-3d.md) (`style:stylized-3d`): docs/index/grid-references.jsonl:249
 
 ## Linked from
 

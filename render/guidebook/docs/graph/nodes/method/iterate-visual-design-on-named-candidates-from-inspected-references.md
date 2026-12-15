@@ -5,8 +5,9 @@ Method · `method:iterate-visual-design-on-named-candidates-from-inspected-refer
 For logos, posters or social assets, inspect the actual reference images first, give each reference a role, and revise stably named candidates tracked in one review note.
 
 - Source: https://github.com/openclaw/openclaw/blob/a3c522651af3e6a1e92916c157bca27931b73d08/taxonomy.yaml
+- First published 2025-11-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/openclaw/openclaw)
 - Also called: creative direction, named candidates, reference-led design
-- 'creative direction' also names, in rank order: `method:direct-an-original-brand-identity-from-a-business-brief`, `method:freeze-one-creative-direction-at-one-alignment-checkpoint`
+- 'creative direction' also names, in rank order: `skill:render-box-planning`, `method:direct-an-original-brand-identity-from-a-business-brief`, `method:freeze-one-creative-direction-at-one-alignment-checkpoint`
 
 ## When to use
 

@@ -5,6 +5,7 @@ Model · `model:hikaridawn/codecopsd-h3-ref2va`
 CodecOPSD weights for MiniMax H3 reference-to-video; stackable with INT8 H3 and four-step pi-H3.
 
 - Source: https://huggingface.co/HikariDawn/CodecOPSD-H3-Ref2VA
+- First published 2026-11-23 (day; first commit of the model repository) · [source](https://huggingface.co/HikariDawn/CodecOPSD-H3-Ref2VA/commits/main)
 - Also called: codecopsd h3
 
 ## Links

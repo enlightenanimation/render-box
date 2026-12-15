@@ -5,6 +5,7 @@ Method · `method:art-director-modeler-reviewer-loop-for-generated-3d-assets`
 Three agent roles: one writes a checkable spec, one gets a model (catalog first, then generate), one renders it and judges images and geometry facts against the spec; a failure returns to the spec once, at most two rounds.
 
 - Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/examples/metagpt-3d-studio/README.md
+- First published 2026-01-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/nirholas/three.ws)
 - Also called: self-correcting 3d, vision review loop
 
 ## When to use

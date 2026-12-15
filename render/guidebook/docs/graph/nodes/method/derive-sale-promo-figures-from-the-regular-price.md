@@ -6,6 +6,7 @@ Build a sale spot from one offer file whose sale price, percentage and saving ar
 
 - Source: https://github.com/nexu-io/opengame/blob/fc53426b337effa58685e84f65fc3cda859370d3/library/skills/openmotion-sale-promo/SKILL.md
 - Licence: Apache-2.0
+- First published 2026-11-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/nexu-io/opengame)
 - Also called: discount video, offer.json, sale promo, was now price
 
 ## When to use

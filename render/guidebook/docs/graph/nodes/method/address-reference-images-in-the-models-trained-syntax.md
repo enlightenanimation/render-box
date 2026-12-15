@@ -5,6 +5,7 @@ Method · `method:address-reference-images-in-the-models-trained-syntax`
 Generate the text that binds a character to its reference image positions in the form the target model was tuned on (ordinal 'Image N', H3 '<Picture N>', Seedance '@ImageN', or description only for a LoRA), declaring each position once.
 
 - Source: https://github.com/omnichar/comfyui-omnichar/blob/b4e66ebbfd3392ac7ea39e834fdc7302054cb7b1/packages/omnichar-sdk/src/omnichar_sdk/prompt.py
+- First published 2026-10-02 (day; repository created on GitHub) · [source](https://api.github.com/repos/omnichar/ComfyUI-Omnichar)
 - Also called: multi reference character prompt, picture token prompt, reference image addressing
 
 ## When to use

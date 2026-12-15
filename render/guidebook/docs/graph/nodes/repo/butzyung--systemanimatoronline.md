@@ -7,7 +7,9 @@ Browser and desktop app tracking face, body and hands from a webcam or video to 
 - Source: https://github.com/ButzYung/SystemAnimatorOnline
 - Pinned at: 697c5c53168c5949ec802c6de88e9da4c75cc9c2
 - Licence: unknown
+- First published 2019-04-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/ButzYung/SystemAnimatorOnline)
 - Also called: vtuber, webcam mocap, xr animator
+- 'vtuber' also names, in rank order: `skill:render-box-talking-presenter`, `style:anime`
 
 ## Links
 

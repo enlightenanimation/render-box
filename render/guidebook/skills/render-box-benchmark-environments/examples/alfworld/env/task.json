@@ -1,0 +1,18 @@
+{
+ "instructions": [
+  "Put a mug on the desk."
+ ],
+ "action_vocabulary": [
+  "go to",
+  "take",
+  "put",
+  "open",
+  "close",
+  "toggle",
+  "clean",
+  "heat",
+  "cool",
+  "use",
+  "examine"
+ ]
+}

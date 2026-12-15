@@ -5,6 +5,7 @@ Method · `method:audit-a-frontend-on-five-scored-technical-dimensions`
 Code-level audit that documents, without fixing, accessibility, performance, theming, responsiveness and anti-patterns, each scored 0-4 with concrete criteria, so other commands can fix them.
 
 - Source: https://github.com/pbakaus/impeccable/blob/5086aca52af224e1a9d90d1155ab919381c6077c/.claude/skills/impeccable/reference/audit.md
+- First published 2025-11-16 (day; repository created on GitHub) · [source](https://api.github.com/repos/pbakaus/impeccable)
 - Also called: accessibility audit, ui audit, web performance audit
 
 ## When to use

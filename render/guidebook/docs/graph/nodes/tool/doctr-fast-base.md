@@ -8,6 +8,7 @@ docTR FAST text detection model that finds text regions in documents.
 - Pinned at: v0.8.1
 - Licence: Apache-2.0
 - Status: in the open image
+- First published 2021-01-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/mindee/doctr)
 
 ## Links
 

@@ -1,0 +1,19 @@
+{
+ "goal": "Eight orthographic-feeling views of one character at 45-degree steps, same height, same lens, same light.",
+ "style": "neutral showcase: mid-grey ground, soft key and fill, 85 mm lens, no perspective drama",
+ "checks": [
+  "All eight views share camera height 0.95 m, distance 4 m and focal length 85 mm",
+  "The figure's feet touch z 0 and its head clears the frame top in every view",
+  "Light does not move with the camera"
+ ],
+ "op": "previs.render",
+ "params": {
+  "scene": "src/scene.json",
+  "tier": "lit",
+  "render": "all"
+ },
+ "sources": [
+  "src/look.md",
+  "src/scene.json"
+ ]
+}

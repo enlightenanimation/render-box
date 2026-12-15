@@ -5,6 +5,7 @@ Method · `method:route-requests-to-a-skill-catalog-by-relevance-gate`
 A small always-on finder skill (or prompt hook) detects when a request belongs to a vendor's domain, looks up the live catalogue and recommends the matching skill, staying quiet on generic look-alike words.
 
 - Source: https://github.com/NVIDIA/skills/blob/27b6f9cdf524edaaabdd6a35a7eba42aecd76421/plugins/nvidia-skills/skills/nvidia-skill-finder/SKILL.md
+- First published 2026-02-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/NVIDIA/skills)
 - Also called: catalogue router, prompt hook routing, skill finder, skill router
 - 'skill router' also names, in rank order: `method:route-a-pixel-art-brief-to-the-narrowest-skill-and-map-vibes-to-settings`, `method:route-skills-by-work-phase`
 

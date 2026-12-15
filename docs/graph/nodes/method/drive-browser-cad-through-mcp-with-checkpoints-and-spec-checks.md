@@ -5,6 +5,7 @@ Method · `method:drive-browser-cad-through-mcp-with-checkpoints-and-spec-checks
 An agent builds parts in a browser CAD app through tool calls in millimetres, checkpoints before risky steps, then proves the part with a written spec, body inspection, print and collision checks before exporting STL/STEP/3MF.
 
 - Source: https://github.com/MaxSikorski/jumpstart-3d/blob/a66184c42872a9c9b6d4c7831cbb654a5d05613e/mcp/skills/jumpstart-3d/SKILL.md
+- First published 2026-10-15 (day; repository created on GitHub) · [source](https://api.github.com/repos/MaxSikorski/jumpstart-3d)
 - Also called: agent cad skill, mcp cad, text to cad checks
 - 'mcp cad' also names, in rank order: `method:model-editable-parametric-cad-through-mcp-with-intent-and-per-change-verification`
 

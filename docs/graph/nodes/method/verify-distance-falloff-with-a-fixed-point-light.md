@@ -5,6 +5,7 @@ Method · `method:verify-distance-falloff-with-a-fixed-point-light`
 A light’s distance test needs fixed emission, orientation, and exposure.
 
 - Source: docs/methods-lighting-shading.md#verify-distance-falloff-with-a-fixed-point-light
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-lighting-shading.md#verify-distance-falloff-with-a-fixed-point-light)
 
 ## Decide
 

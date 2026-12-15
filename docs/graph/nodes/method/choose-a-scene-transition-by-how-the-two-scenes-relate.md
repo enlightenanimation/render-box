@@ -5,6 +5,7 @@ Method · `method:choose-a-scene-transition-by-how-the-two-scenes-relate`
 Pick each transition for the relation between scenes (continuation, next point, drift, rupture) and the energy of the moment, then build it from a catalogue of deterministic CSS and GSAP recipes with fixed visibility rules.
 
 - Source: https://github.com/nateherkai/hyperframes-student-kit/blob/10511e5af86fc47756ea89803b397422e2d89284/.claude/skills/hyperframes/references/transitions.md
+- First published 2026-04-18 (day; repository created on GitHub) · [source](https://api.github.com/repos/nateherkai/herk-edit-kit)
 - Also called: crossfade push iris, scene transitions, transition catalog
 
 ## When to use

@@ -5,6 +5,7 @@ Method · `method:make-a-style-film-around-the-materials-own-motion`
 Before coding a short design-style film, write down the one motion that belongs to the material, the element that carries through every section, and what a designer can take away; then review cheaply first: sparse contact sheet, dense frames on key moves, full-quality stills, final render.
 
 - Source: https://github.com/guanmo-ai/design-style/blob/61d6892c22f3eed639131fad73399f93760ec148/.claude/skills/style-film/SKILL.md
+- First published 2026-10-20 (day; repository created on GitHub) · [source](https://api.github.com/repos/guanmo-ai/design-style)
 - Also called: contact sheet first, material motion, staged review, style film
 
 ## When to use

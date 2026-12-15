@@ -7,6 +7,7 @@ OpenGL CAD application for virtual LEGO models on the LDraw parts library.
 - Source: https://github.com/leozide/leocad
 - Pinned at: dd77669d29be9c2d33f0bdc88cf23b11b09d1123
 - Licence: GPL-2.0-only
+- First published 2016-09-14 (day; repository created on GitHub) · [source](https://api.github.com/repos/leozide/leocad)
 - Also called: lego cad, leocad
 - 'lego cad' also names, in rank order: `format:ldraw`
 

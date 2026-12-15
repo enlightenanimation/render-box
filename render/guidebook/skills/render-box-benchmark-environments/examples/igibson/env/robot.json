@@ -1,0 +1,29 @@
+{
+ "robot": "TurtleBot 2, as a planar disc (the scene carries it)",
+ "notes": "a disc on two slides and a yaw hinge, driven by forces: not a differential drive",
+ "actuators": [
+  "turtlebot_x_act",
+  "turtlebot_y_act",
+  "turtlebot_yaw_act"
+ ],
+ "controller": {
+  "type": "torque"
+ },
+ "action": {
+  "low": [
+   -1.0,
+   -1.0,
+   -1.0
+  ],
+  "high": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "base": "turtlebot",
+ "native": {
+  "controller": "wheel velocities, 2-D",
+  "ours": "planar forces and a yaw torque, 3-D"
+ }
+}

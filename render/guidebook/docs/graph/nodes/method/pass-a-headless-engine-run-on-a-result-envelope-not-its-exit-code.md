@@ -5,6 +5,7 @@ Method · `method:pass-a-headless-engine-run-on-a-result-envelope-not-its-exit-c
 When an agent drives a game engine or DCC headless, pass a step only on a machine-readable result envelope the script prints plus a scan of the console log, because scripts with parse errors can exit 0 and editor panels miss errors.
 
 - Source: https://github.com/scenario-labs/skills/blob/65cdc363ac004173c644c0758265946c1fcdef22/skills/game-engines/godot/scenario-godot-expert/SKILL.md
+- First published 2026-08-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/scenario-labs/skills)
 - Also called: agent result envelope, engine exit code lies, headless godot check
 
 ## When to use

@@ -5,6 +5,7 @@ Method · `method:animate-a-pixel-attack-between-two-painted-key-poses`
 Pad the sprite canvas for the move, paint two key poses (wind-up and hit, or aim and recoil), animate between them, scrub stray effects, add a swing trail or muzzle flash, and time the sheet around a hit frame.
 
 - Source: https://github.com/lexingel/pixellab-game-art/blob/8b407e9cee6e3c8c7d8e5d89edde74cc18acd23f/claude-code/pga-anim/SKILL.md
+- First published 2026-10-14 (day; repository created on GitHub) · [source](https://api.github.com/repos/lexingel/pixellab-game-art)
 - Also called: key pose animation, pixel attack animation, pixellab animate
 
 ## When to use

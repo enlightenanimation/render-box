@@ -5,6 +5,7 @@ Method · `method:render-a-commercial-film-from-deterministic-canvas-and-webgl-c
 Choose one aesthetic style pack and read only it, write the film as HTML5 Canvas 2D and WebGL2 shader scenes driven by time, synthesise foley in Python, capture frames through Chromium's DevTools protocol at 1080p60 and mux with FFmpeg.
 
 - Source: https://github.com/WoYun520/codefilm-studio/blob/f290796b241972ab5b4080aa22c678b943c5bc2a/SKILL.md
+- First published 2026-12-01 (day; repository created on GitHub) · [source](https://api.github.com/repos/WoYun520/codefilm-studio)
 - Also called: code-generated ad, codefilm, style packs, webgl launch video
 
 ## When to use

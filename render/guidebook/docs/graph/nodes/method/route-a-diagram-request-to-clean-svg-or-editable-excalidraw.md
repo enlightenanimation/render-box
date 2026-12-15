@@ -5,7 +5,9 @@ Method · `method:route-a-diagram-request-to-clean-svg-or-editable-excalidraw`
 Choose the diagram output by use (editable whiteboard vs standalone page vs architecture), extract nodes and edges, pick the layout first, then emit one self-contained file and parse it.
 
 - Source: https://github.com/openclaw/openclaw/blob/a3c522651af3e6a1e92916c157bca27931b73d08/skills/diagram-maker/SKILL.md
+- First published 2025-11-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/openclaw/openclaw)
 - Also called: diagram, excalidraw, svg diagram
+- 'diagram' also names, in rank order: `skill:render-box-infographic-and-diagram`
 - 'excalidraw' also names, in rank order: `tool:excalidraw`
 
 ## When to use

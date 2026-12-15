@@ -5,6 +5,7 @@ Method · `method:pick-a-video-production-route-per-asset-with-real-ui-capture`
 Choose per video between screen recording, AI avatar, generated footage and code templates; never let a video model draw product UI, and add captions and code overlays on real captures.
 
 - Source: https://github.com/coreyhaines31/marketingskills/blob/b985a4d730746020a35e0cc5b40b41ce09b296d4/skills/video/SKILL.md
+- First published 2026-01-15 (day; repository created on GitHub) · [source](https://api.github.com/repos/coreyhaines31/marketingskills)
 - Also called: ai avatar video, product demo video, video route choice
 - 'product demo video' also names, in rank order: `method:record-a-product-demo-and-import-it-as-an-editable-composition`
 

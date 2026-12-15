@@ -5,6 +5,7 @@ Method · `method:interrupt-humans-only-for-ready-results-or-decisions`
 Agents keep progress internal and send an unsolicited message only for a validated deliverable, one structured question the owner must answer, or a definite inability; the question goes where the asker wrote.
 
 - Source: https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/prompts/team/communication.md
+- First published 2026-10-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/deepseek-ai/dsh-superagent-prototype)
 - Also called: agent human attention rule, no progress spam, structured human question
 
 ## When to use

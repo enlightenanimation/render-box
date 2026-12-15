@@ -5,6 +5,7 @@ Method · `method:name-a-late-tool-conditionally-in-a-stable-system-prompt`
 When a tool may appear late or never, the system prompt mentions it in a condition the model can check, so the prompt text never changes.
 
 - Source: https://github.com/anthropics/claude-code/blob/c068eb9daee2cfc131507abe755b05bfddd334d1/mods/easel/hooks/core/call/system-prompt-hint.ts
+- First published 2025-02-22 (day; repository created on GitHub) · [source](https://api.github.com/repos/anthropics/claude-code)
 - Also called: conditional tool mention, prompt cache, system prompt hint
 - 'prompt cache' also names, in rank order: `method:keep-a-byte-stable-prompt-head-for-cache-reuse`, `method:mark-the-static-prompt-prefix-for-provider-caching`
 

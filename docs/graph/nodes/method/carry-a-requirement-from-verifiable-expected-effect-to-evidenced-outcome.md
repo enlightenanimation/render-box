@@ -5,6 +5,7 @@ Method · `method:carry-a-requirement-from-verifiable-expected-effect-to-evidenc
 Challenge a requirement at intake and write one verifiable expected effect; design with at least two options, a decision record and blast radius; ship only with rollback, observability and done-definition evidence; close only when post-launch evidence meets the expected effect.
 
 - Source: https://github.com/minimax-ai/mcode-stack/blob/0db1b4fb3b6270e173080d87b72c28516b299ddd/stacks/req-tpm/README.md
+- First published 2026-10-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/MiniMax-AI/mcode-stack)
 - Also called: blast radius, definition of done, intake to outcome, requirement lifecycle
 - 'blast radius' also names, in rank order: `method:check-the-blast-radius-before-shipping`, `method:preview-a-risky-shell-command-in-a-pre-tool-hook`
 - 'definition of done' also names, in rank order: `method:audit-deliverables-against-evidence-before-declaring-a-goal-done`, `method:self-contained-agent-work-order-with-step-zero-remeasure`

@@ -6,6 +6,7 @@ Python library for interactive 3D visualisation in the browser: coordinate frame
 
 - Source: https://github.com/nerfstudio-project/viser
 - Licence: Apache-2.0
+- First published 2022-11-16 (day; repository created on GitHub) · [source](https://api.github.com/repos/viser-project/viser)
 - Also called: 3d web viewer python, viser
 
 ## Links

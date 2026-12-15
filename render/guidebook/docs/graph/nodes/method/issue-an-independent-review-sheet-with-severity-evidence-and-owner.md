@@ -5,6 +5,7 @@ Method · `method:issue-an-independent-review-sheet-with-severity-evidence-and-o
 A reviewer who did not write the work lists each problem as severity, id and title, then location, evidence, impact, required change and rule, and routes it back to the owning stage without editing the work.
 
 - Source: https://github.com/zenstory-ai/drama-skills/blob/028d8698c5ce18d66dba4d6e975fa82fb294869e/tests/test_dashboard_server.py
+- First published 2026-07-16 (day; repository created on GitHub) · [source](https://api.github.com/repos/zenstory-ai/drama-skills)
 - Also called: blocker major minor, continuity review, independent review, review issue sheet
 - 'independent review' also names, in rank order: `verifier:independent-fresh-session-build-review-against-frozen-requirements`
 

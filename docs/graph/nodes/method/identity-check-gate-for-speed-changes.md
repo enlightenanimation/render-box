@@ -5,6 +5,7 @@ Method · `method:identity-check-gate-for-speed-changes`
 Gate a performance change on byte-identical outputs for a fixed prompt set, so speed gains cannot silently change results.
 
 - Source: https://github.com/Niko1221/Strata/blob/3c18849d1ec6a9d737c05a691b0f339f502da6e5/docs/RELEASE_GRID.md
+- First published 2026-09-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/Niko1221/Strata)
 - Also called: output identity check, regression equality gate
 
 ## When to use

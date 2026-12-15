@@ -7,11 +7,14 @@ Agent skill pack for 2D and 3D social content: guided intake with suggested answ
 - Source: https://github.com/codepawl/creator-generalist
 - Pinned at: 8d0e48ff552a804745e40123d19e9b540df8f40e
 - Licence: MIT
+- First published 2026-11-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/codepawl/creator-generalist)
 - Also called: preview first, social content skill
 
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- serves [render-box-rigged-character-and-motion-cycle](../skill/render-box-rigged-character-and-motion-cycle.md) (`skill:render-box-rigged-character-and-motion-cycle`): docs/index/grid-references.jsonl:47
+- serves [2D cut-out and rigged puppet](../style/2d-cut-out-and-rigged-puppet.md) (`style:2d-cut-out-and-rigged-puppet`): docs/index/grid-references.jsonl:47
 
 ## Linked from
 

@@ -5,6 +5,7 @@ Method · `method:gate-money-moving-tools-behind-a-tier-confirm-flag-and-fresh-p
 Tier tools as read, write or financial; financial tools stay hidden by default and each call needs a confirm flag plus a preview id issued within ten minutes for the same arguments.
 
 - Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/packages/mcp-policy/plugins/mcp-policy/skills/apply-mcp-policy/SKILL.md
+- First published 2026-01-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/nirholas/three.ws)
 - Also called: human approval, mcp safety, preview confirm execute, tool policy
 
 ## When to use

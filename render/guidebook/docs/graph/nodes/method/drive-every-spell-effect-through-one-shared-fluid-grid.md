@@ -5,6 +5,7 @@ Method · `method:drive-every-spell-effect-through-one-shared-fluid-grid`
 Instead of separate particle effects, inject every effect as sources of density, heat and velocity into one grid fluid simulation, then quantise the result to the pixel palette, so effects collide and mix.
 
 - Source: no primary locator meeting the rule for this node type has been verified
+- First published: unknown (no locator is recorded for it)
 - Also called: grid fluid magic, pixel fluid spells, shared fluid vfx
 
 ## When to use

@@ -15,43 +15,94 @@ person, never shipped here.
 | aiohttp | tool or library | 3.14.5 | Apache-2.0 AND MIT |
 | av | tool or library | 19.0.2 | BSD-3-Clause |
 | babylonjs | tool or library | 9.35.0 | Apache-2.0 |
+| basic-pitch | tool or library | 0.4.0 | Apache-2.0 |
 | chrome-headless-shell | tool or library | Debian 13 chromium-headless-shell, as the build day's archive holds it | BSD-3-Clause |
+| d2 (run as its own program) | tool or library | 0.11.0 | MPL-2.0 |
 | d3 | tool or library | 7.9.2 | ISC |
+| @antv/infographic (vendor/infographic.min.js) | tool or library | 0.2.20 | MIT |
+| kaplay | tool or library | 3001.0.19 | MIT |
+| maplibre-gl | tool or library | 6.18.0 | BSD-3-Clause |
+| marp-cli | tool or library | 4.5.1 | MIT |
+| ttyd | tool or library | 1.7.4 (apt) | MIT |
+| vhs | tool or library | 2.0.0 | MIT |
+| matchering | tool or library | 2.0.6 (its own Python, run as its own program) | GPL-3.0-only |
+| pmtiles-js | tool or library | 4.5.0 | BSD-3-Clause |
+| sea-raft (model code, core/) | tool or library | 9137517b | BSD-3-Clause |
+| tony-mc-mapface (LUT) | data | 0f249d36 | MIT OR Apache-2.0 |
+| vizzu | tool or library | 0.18.0 | Apache-2.0 |
 | deep-filter | tool or library | 0.5.6 (amd64 image only) | MIT OR Apache-2.0 |
 | ffmpeg | tool or library | 9.0.2 | LGPL-2.1-or-later |
 | glslang | tool or library | apt snapshot 20261110T230000Z | BSD-3-Clause |
 | graphviz | tool or library | apt snapshot 20261110T230000Z | EPL-1.0 |
 | hyperframes | tool or library | 0.8.206 | Apache-2.0 |
+| imagecorruptions | tool or library | 1.1.2 | Apache-2.0 |
 | inkjs | tool or library | 2.4.0 | MIT |
+| leonardo-contrast-colors | tool or library | 1.1.0 | Apache-2.0 |
+| gifsicle | tool or library | apt snapshot 20261110T230000Z | GPL-2.0-only |
+| libmypaint | tool or library | apt snapshot 20261110T230000Z | ISC |
 | librsvg | tool or library | apt snapshot 20261110T230000Z | LGPL-2.1-or-later |
 | libvips | tool or library | apt snapshot 20261110T230000Z | LGPL-2.1-or-later |
+| llvmlite | tool or library | 0.50.0 | BSD-2-Clause AND Apache-2.0 WITH LLVM-exception |
 | lottie-web | tool or library | 5.13.0 | MIT |
 | manim | tool or library | 0.22.1 | MIT |
 | manimpango | tool or library | 0.7.1 | MIT |
 | matplotlib | tool or library | 3.11.2 | LicenseRef-Matplotlib |
+| cmasher, colorspacious | tool or library | 1.9.4, 1.1.2 | BSD-3-Clause, MIT |
+| inworld-voice-isolation (its weights pulled on demand, Apache-2.0) | tool or library | 1.0.0 | Apache-2.0 |
+| audioseal (its weights pulled on demand, MIT) | tool or library | 0.2.1 | MIT |
+| Qiji font (qiji.ttf, 齊伋體) | font | 0.0.4 | OFL-1.1 |
+| vpype (its own venv; its dependencies resolved under the pin time) | tool or library | 1.15.0 | MIT |
+| boxes (boxes.py, its own venv, run only as a separate program) | tool or library | 1.2 (git 84e392b391) | GPL-3.0-or-later |
 | mediapipe | tool or library | 1.2.0 | Apache-2.0 |
 | mermaid-cli | tool or library | 12.2.0 | MIT |
 | node | tool or library | 22.23.2 | MIT |
+| numba | tool or library | 0.68.1 | BSD-2-Clause |
 | numpy | tool or library | 2.5.4 | BSD-3-Clause |
 | onnxruntime | tool or library | 1.31.1 | MIT |
 | opencv-contrib-python | tool or library | 5.0.0.93 | Apache-2.0 |
 | openvoice-lite (vendored OpenVoice code, built on VITS) | source | 74a1d147b17a8c3092dd5430504bd83ef6c7eb23 | MIT |
+| nara-wpe (vendored nara_wpe/wpe.py, the command line left out) | source | 0.0.11 | MIT |
 | render-box-blender (Render Box's Blender scripts, fetched by the image build) | source | the commit in render/blender_files.json | GPL-3.0-or-later |
+| osmnx | tool or library | 2.2.0 | MIT |
+| kaplay | tool or library | 3001.0.19 | MIT |
+| model-viewer | tool or library | 4.4.0 | Apache-2.0 |
+| ntsc-rs (ntsc-rs-cli, a separate program) | tool or library | 0.9.7 | GPL-3.0-only |
+| mypaint-brushes | data | apt snapshot 20261110T230000Z | CC0-1.0 |
 | p5 | tool or library | 2.3.4 | LGPL-2.1-only |
+| p5.brush | tool or library | 3.0.0 | MIT |
+| satori | tool or library | 0.63.2 | MPL-2.0 |
+| svg2roughjs | tool or library | 3.2.3 | MIT |
+| tactile-js | tool or library | 1.0.0 | BSD-3-Clause |
+| turf | tool or library | 7.4.0 | MIT |
 | pillow | tool or library | 13.0.0 | HPND |
+| py-dem-bones | tool or library | 0.13.1 | BSD-3-Clause |
 | pycairo | tool or library | 1.29.2 | LGPL-2.1-only OR MPL-1.1 |
 | python | tool or library | 3.12 (3.12.12 in the sandbox images, common.sh's RENDER_PYTHON) | PSF-2.0 |
+| pyvista | tool or library | 0.49.3 | MIT |
+| qrcode | tool or library | 8.2 | BSD-3-Clause |
+| vtk | tool or library | 9.7.2 | BSD-3-Clause |
+| LavaSR | tool or library | 33ac040 | Apache-2.0 |
+| vocos (langtech-bsc matcha fork) | tool or library | 451e522 | MIT |
+| LavaSR v2 weights (enhancer_v2, denoiser) | model weight | b98dc8b | Apache-2.0 |
+| quarks.core | tool or library | 0.16.0 | MIT |
 | rembg | tool or library | 2.0.87 | MIT |
 | resvg | tool or library | 0.49.0 | Apache-2.0 OR MIT |
+| style-dictionary | tool or library | 5.8.0 | Apache-2.0 |
+| spectral_film_lut | tool or library | 0.18.14 | MIT |
 | tesseract-ocr | tool or library | apt snapshot 20261110T230000Z | Apache-2.0 |
 | texlive | tool or library | apt snapshot 20261110T230000Z | LPPL-1.3c |
 | three | tool or library | 0.147.0 | MIT |
+| three.meshline | tool or library | 2.0.0 | MIT |
+| three-gpu-pathtracer | tool or library | 0.0.24 | MIT |
+| three-mesh-bvh | tool or library | 0.9.8 | MIT |
+| three.quarks | tool or library | 0.16.0 | MIT |
 | torch | tool or library | 2.14.1+cpu | BSD-3-Clause |
 | torchvision | tool or library | 0.29.1+cpu | BSD-3-Clause |
 | transformers | tool or library | 5.22.2 | Apache-2.0 |
 | typst | tool or library | 0.15.1 | Apache-2.0 |
 | util-linux-setpriv | tool or library | apt snapshot 20261110T230000Z | GPL-2.0-or-later |
 | uv | tool or library | 0.9.5 | MIT OR Apache-2.0 |
+| vtk | tool or library | 9.7.2 | BSD-3-Clause |
 | vtracer | tool or library | 0.6.15 | MIT |
 | whisper.cpp | tool or library | v1.9.5 | MIT |
 | whisper.cpp-server | tool or library | v1.9.5 | MIT |
@@ -113,6 +164,8 @@ person, never shipped here.
 | rapier2d-compat | tool or library, wave two | 0.21.0 | Apache-2.0 |
 | jolt-physics | tool or library, wave two | 1.1.2 | MIT |
 | animejs | tool or library, wave two | 4.5.0 | MIT |
+| onnxruntime-web | tool or library, wave two | 1.31.1 | MIT |
+| 3dmol | tool or library, wave two | 3.0.0 | BSD-3-Clause |
 | pixi.js | tool or library, wave two | 8.23.0 | MIT AND ISC AND BSD-3-Clause |
 | kaplay | tool or library, wave two | 3001.0.19 | MIT |
 | phaser | tool or library, wave two | 4.2.1 | MIT |
@@ -152,6 +205,7 @@ person, never shipped here.
 | face_landmarker.task | model weight | float16/1 | Apache-2.0 (as a community mirror's card declares it; see below) |
 | mpfb (MPFB2, the MakeHuman add-on for Blender) | Blender add-on, human.build | 2.0.18 | GPL-3.0-or-later |
 | molnodes (Molecular Nodes, with the wheels it ships) | Blender extension, blender.render's molecules | 520.3.0 | GPL-3.0-or-later |
+| flip_fluids_addon (FLIP Fluids, compiled from its source tag; GPU-tools image, amd64) | Blender extension, blender.render's liquid | 1.8.9 | GPL-3.0-or-later AND MIT |
 | makehuman-system-assets (MakeHuman skins, eyes, hair, clothes, proxies) | asset pack, human.build | cc0 | CC0-1.0 |
 | faceunits01 (MakeHuman's 52 ARKit face unit targets) | asset pack, human.build | 1 | CC0-1.0 |
 | motion-library-ual1, motion-library-ual2 (Quaternius's Universal Animation Library 1 and 2, Standard) | motion clips, motion.match | standard | CC0-1.0 |
@@ -163,6 +217,7 @@ person, never shipped here.
 | birefnet-general-lite | model weight | epoch_232 | MIT |
 | sam2.1-hiera-small | model weight | ee5bba1d82bb8749febdf90f45e84b687142ba03 | Apache-2.0 |
 | grounding-dino-tiny | model weight | a2bb814dd30d776dcf7e30523b00659f4f141c71 | Apache-2.0 |
+| sea-raft-m-spring (MemorySlices/Tartan-C-T-TSKH-spring540x960-M) | model weight | eb97ef34ba5d856c3fa2cdcd073150c057ac8b69 | BSD-3-Clause |
 | openvoice-v2-converter | model weight | fd981100305a0e4291f93a9ad169c6d9f7bed54a | MIT (as the model card declares it; see below) |
 | pose_landmarker_lite.task | model weight, light set | float16/1 | Apache-2.0 (Google's model card) |
 | pose_landmarker_full.task | model weight, light set | float16/1 | Apache-2.0 (Google's model card) |
@@ -191,7 +246,7 @@ This repository holds no font file. The image's fonts arrive with Ubuntu 24.04's
 with its copyright file at `/usr/share/doc/<package>/copyright`. Their licences, as those files state them (read on 4
 December 2026): fonts-dejavu-core, the Bitstream Vera Fonts licence (DejaVu's changes are public domain); fonts-liberation,
 fonts-noto-core and fonts-noto-cjk, SIL Open Font License 1.1; fonts-noto-color-emoji, SIL Open Font License 1.1 for the
-font and Apache-2.0 for the rest of its source; fonts-inter, SIL Open Font License 1.1 and Apache-2.0. The recipe does not
+font and Apache-2.0 for the rest of its source; fonts-inter, SIL Open Font License 1.1 and Apache-2.0; fonts-league-spartan (League Spartan 2.210, The League of Moveable Type) and fonts-junicode (Junicode 2.204, Peter S. Baker), SIL Open Font License 1.1 (read 14 December 2026). The recipe does not
 check that the copyright files stay in the image.
 
 Blender (GPL-3.0-or-later) is not in the image: `/opt/render/blender.sh enable-blender` downloads it from the Blender Foundation into your data volume, at your request.
@@ -248,7 +303,7 @@ Each entry gives what is redistributed, the source and revision, the licence, wh
   ships beside this weight.
 
 Open items for the weights and libraries as a whole: no licence text is installed beside the SAM 2.1, Grounding DINO, rembg,
-BiRefNet, Whisper or Face Landmarker weights, and the page libraries (lottie-web, p5, d3, babylonjs) are installed as single
+BiRefNet, Whisper or Face Landmarker weights, and the page libraries (lottie-web, p5, p5.brush, d3, babylonjs) are installed as single
 minified files without their package's licence file.
 
 ## Components added as the light set
@@ -363,8 +418,7 @@ another process:
   libfftw3, libreadline, libx264, libx265 or libfluidsynth. Texts at `/opt/tools/mlt/share/licenses/mlt/`.
 
 Weak copyleft parts, shipped unmodified with their licence texts: Csound (LGPL-2.1-or-later, Ubuntu's package),
-`@resvg/resvg-js` 2.6.2 (MPL-2.0, in Vex, Chirp and Kiln), Eigen headers compiled into texrecon (MPL-2.0), and
-libheif (LGPL-3.0) as ImageMagick loads it.
+`@resvg/resvg-js` 2.6.2 (MPL-2.0, in Vex, Chirp and Kiln), Eigen headers compiled into texrecon (MPL-2.0).
 
 Other points:
 
@@ -463,17 +517,23 @@ part an operation names is not in any image yet: NVIDIA's FLIP (`measure.visual`
 
 ## Components added for image.geometry and image.lift_to_splat
 
-The hosted image's ML set (`render/images/render_ml.sh`) adds MoGe-2 for `image.geometry`, its code from pinned GitHub
-archives (checked by sha256) and its weights by the bytes and sha256 in `render/images/ml/models.txt`:
+The hosted image's ML set (`render/images/render_ml.sh`) adds Depth Anything 3 Base and Metric Video Depth Anything
+Small for `image.geometry`, their code from pinned GitHub archives (checked by sha256) and their weights by the bytes and
+sha256 in `render/images/ml/models.txt`:
 
 | Name | Kind | Version | Licence (SPDX) |
 | --- | --- | --- | --- |
-| MoGe (microsoft/MoGe; its vendored DINOv2 code is Apache-2.0) | tool or library, hosted ML set | 74fbce054ebed49800de42d0ad0e83495065719a | MIT |
-| utils3d-moge (EasternJournalist/utils3d-moge) | tool or library, hosted ML set | 62f09d58509485564e24d5d9f6aac9ee9ebc0c37 | MIT |
-| moge-2-vitb-normal (MoGe-2 ViT-B with normals) | model weight, hosted ML set | ca5f0e07ff01d3e5a364c1d954ed12ee1814b368 | MIT |
+| Depth Anything 3 (ByteDance-Seed/Depth-Anything-3; its DINOv2 code inside) | tool or library, hosted ML set | 3d835ec1a5802d64a8b8b15f817a1ab54809bfe4 | Apache-2.0 |
+| Video Depth Anything (DepthAnything/Video-Depth-Anything) | tool or library, hosted ML set | 4f5ae23172ba60fd7bc11ef671cca678842c7072 | Apache-2.0 |
+| addict | tool or library, hosted ML set | 2.4.0 | MIT |
+| da3-base (Depth Anything 3 Base) | model weight, hosted ML set | f4a6c9b3c95e41c82048423d3493a81ec3fa810e | Apache-2.0 |
+| metric-vda-small (Metric Video Depth Anything Small) | model weight, hosted ML set | 273d090f2ce17df50c2872d82c8322c45da5b4dd | Apache-2.0 |
 
-MoGe-2's licence is declared by its model card (https://huggingface.co/Ruicheng/moge-2-vitb-normal) and the code's by
-its repository's LICENSE files, which stay in `/opt/tools/moge/code` and `/opt/tools/moge/utils3d`.
+Both model cards (https://huggingface.co/depth-anything/DA3-BASE,
+https://huggingface.co/depth-anything/Metric-Video-Depth-Anything-Small) declare `license: apache-2.0` today and at the
+pinned revisions (read 14 Dec 2026); the code's licences are its repositories' LICENSE files, which stay in
+`/opt/tools/da3/da3` and `/opt/tools/da3/vda`. MoGe-2, which `image.geometry` used until 14 Dec 2026, was removed: its
+weights' card was changed to CC BY-NC-SA 4.0 on 11 Dec 2026.
 
 `image.lift_to_splat` (`render/worker/ml_media.py`, `rgbd_to_splats`) is ported from `convert_rgbd_to_gs` in WorldGen
 (https://github.com/ZiYang-xie/WorldGen, `src/worldgen/utils/splat_utils.py`, revision
@@ -565,12 +625,28 @@ puts that notice and NVIDIA's own copy of the Agreement (version of 24 October 2
 
 ## Code adapted from other projects
 
+- **RobustSkinWeightsTransferCode** (https://github.com/rin-23/RobustSkinWeightsTransferCode, MIT, Copyright (c) 2023
+  Rinat Abdrashitov). `render/worker/skin_transfer.py` (`mesh.skin_transfer`) follows its `src/utils.py` step by step
+  (closest-point match, Laplacian-energy inpainting, local smoothing), rewritten on NumPy and SciPy in place of libigl;
+  no file of it is copied. The file says so in its header. The MIT licence: "Permission is hereby granted, free of
+  charge, to any person obtaining a copy of this software ... The above copyright notice and this permission notice
+  shall be included in all copies or substantial portions of the Software."
+
 - **rea-video** (https://github.com/JuneYaooo/rea-video, commit 78160e053d378018e970d802d7bb7fa976c649f3, Apache-2.0, by
   its authors). `render/worker/media_measure.py` is a modified re-implementation of its frame measurement mechanics (the
   texture, noise-mask, scene-score and duplicate-frame measures and the thresholds it calibrated), written anew in this
   engine; no file of it is copied. The file says so in its header. The Apache-2.0 text is this repository's own
   [LICENSE](LICENSE). rea-video's NOTICE file at that commit reads, in full: "rea-video / Copyright 2026 JuneYaooo /
   Licensed under the Apache License, Version 2.0."
+
+- **TrustMark** (https://github.com/adobe/trustmark, MIT, Copyright 2023 Adobe). `render/worker/trustmark_ecc.py` is its
+  `python/trustmark/bchecc.py` and `python/trustmark/datalayer.py` copied unchanged except for datalayer's demo and its
+  import switch; the file's header says so. Its model weights (variant Q, ONNX, 64.7 MB) are in no image: a worker pulls
+  them on demand from the publisher's host (`render/images/weights/trustmark-q.json`). The MIT text is in that
+  repository's `LICENSE`.
+- **webgl-noise** (https://github.com/ashima/webgl-noise, commit 6abed1e77ed1e18b181627c35f688eb30c9fe75e, MIT, Copyright
+  2011 Ashima Arts and 2011-2016 Stefan Gustavson). `render/worker/glsl_noise/` holds twelve of its `src/*.glsl` files
+  and its `LICENSE`, unchanged; `glsl.render` puts the ones a call names in front of its shader with that notice.
 
 ## Recordings an example fetches
 

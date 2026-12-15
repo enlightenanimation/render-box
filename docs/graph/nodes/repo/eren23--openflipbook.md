@@ -7,6 +7,7 @@ Click or circle a region of an image to generate the next deeper illustrated pag
 - Source: https://github.com/eren23/openflipbook
 - Pinned at: 862a75b51ade76aa66c3c2e89700bd5534ff5173
 - Licence: MIT
+- First published 2026-04-23 (day; repository created on GitHub) · [source](https://api.github.com/repos/eren23/openflipbook)
 - Also called: illustration explorer, infinite zoom
 
 ## Links

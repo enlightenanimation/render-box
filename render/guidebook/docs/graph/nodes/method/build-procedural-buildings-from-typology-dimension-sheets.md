@@ -5,6 +5,7 @@ Method · `method:build-procedural-buildings-from-typology-dimension-sheets`
 Write one sheet per building type with metric dimension ranges, sampling weights and the proportional rules most often missed, then generate buildings by sampling the sheet instead of free-form modelling.
 
 - Source: https://github.com/mkturkcan/valdrada/blob/30009f588ae152f3e193cea253b10b42450b7a00/docs/typology/04-prewar-apartment.md
+- First published 2026-09-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/mkturkcan/valdrada)
 - Also called: brownstone proportions, building typology, procedural city
 - 'procedural city' also names, in rank order: `repo:jeantimex/tokyo`
 

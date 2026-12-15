@@ -7,6 +7,7 @@ Coding agent makes a music video for a song in six stages; every frame drawn in 
 - Source: https://github.com/Win-Hao/music-mv
 - Pinned at: cb36ccb0b01bd2382f74c4fe08df06634f1c7ba3
 - Licence: MIT
+- First published 2026-10-20 (day; repository created on GitHub) · [source](https://api.github.com/repos/wish-motion/skills)
 - Also called: music video agent
 
 ## Links

@@ -5,6 +5,7 @@ Method · `method:test-a-mod-by-driving-the-real-game-windowed-with-screenshots`
 Launch the game in a fixed-size window, capture the game window with a GPU-safe method, send clicks, keys and relative mouse input, and recover from crashes, so the agent sees its own mod working.
 
 - Source: https://github.com/rehan-remade/universal-modder/blob/a34eae75732d7fd5e7810abde188063e72829525/.agents/skills/game-automation/SKILL.md
+- First published 2026-09-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/rehan-remade/universal-modder)
 - Also called: drive a game, game automation, mod testing, screenshot game window
 
 ## When to use

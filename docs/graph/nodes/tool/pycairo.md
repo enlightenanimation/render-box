@@ -8,6 +8,7 @@ Python bindings for the Cairo 2D vector graphics library, used to draw shapes an
 - Pinned at: 1.29.2
 - Licence: LGPL-2.1-only OR MPL-1.1
 - Status: in the open image
+- First published 2017-12-07 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/pycairo/#history)
 
 ## Links
 

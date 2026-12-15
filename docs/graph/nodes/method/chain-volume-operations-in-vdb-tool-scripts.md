@@ -5,6 +5,7 @@ Method · `method:chain-volume-operations-in-vdb-tool-scripts`
 Run mesh-to-level-set, dilate, erode, filter and level-set-to-mesh steps as one vdb_tool command chain, headless, to edit volumes and meshes without writing C++.
 
 - Source: https://github.com/AcademySoftwareFoundation/openvdb/blob/f28614d90ce02736865e5db1da10b931f78e67a3/openvdb_cmd/vdb_tool/examples/EXAMPLES.md
+- First published 2013-04-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/AcademySoftwareFoundation/openvdb)
 - Also called: dilate mesh, mesh to level set, vdb_tool
 
 ## When to use

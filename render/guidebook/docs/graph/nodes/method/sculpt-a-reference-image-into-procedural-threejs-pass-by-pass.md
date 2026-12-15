@@ -5,9 +5,10 @@ Method · `method:sculpt-a-reference-image-into-procedural-threejs-pass-by-pass`
 Rebuild the object in a photo as code-only Three.js: analyse the image, search a local spec corpus, write a quality contract and detail inventory, then build blockout to structure to form to material to lighting passes, each unlocked only by a screenshot review against the reference.
 
 - Source: https://github.com/jangtrinh/design-os-3d-blender/blob/0805b60822e51cf01a7ad76672dcf973db614c99/.agents/skills/img2threejs/SKILL.md
+- First published 2026-09-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/jangtrinh/design-os-3d-blender)
 - Also called: image to three.js, img2threejs, procedural reconstruction from photo, sculpt spec
 - 'image to three js' also names, in rank order: `method:reconstruct-a-reference-image-as-a-primitive-only-threejs-scene`
-- 'img2threejs' also names, in rank order: `repo:img2threejs/img2threejs-showcase`, `method:rebuild-a-reference-image-object-as-code-built-threejs-mesh`
+- 'img2threejs' also names, in rank order: `repo:img2threejs/img2threejs`, `repo:img2threejs/img2threejs-showcase`, `method:rebuild-a-reference-image-object-as-code-built-threejs-mesh`
 
 ## When to use
 
@@ -50,4 +51,5 @@ jangtrinh/design-os-3d-blender .agents/skills/img2threejs/SKILL.md (img2threejs 
 
 ## Linked from
 
+- [img2threejs](../repo/img2threejs--img2threejs.md) (`repo:img2threejs/img2threejs`) cites this
 - [Divine Eye: deterministic render-to-reference ensemble](../verifier/divine-eye-render-to-reference-ensemble.md) (`verifier:divine-eye-render-to-reference-ensemble`) verifies this

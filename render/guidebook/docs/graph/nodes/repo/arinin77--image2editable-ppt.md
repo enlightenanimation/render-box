@@ -7,6 +7,7 @@ Codex skill rebuilding a diagram screenshot or paper figure as an editable Power
 - Source: https://github.com/arinin77/image2editable-ppt
 - Pinned at: e4165af6bb479ac1b8bb5573162108c453a751cc
 - Licence: MIT
+- First published 2026-10-22 (day; repository created on GitHub) · [source](https://api.github.com/repos/Arinin77/image2editable-ppt)
 - Also called: image to pptx
 
 ## Links

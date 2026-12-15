@@ -5,6 +5,7 @@ Method · `method:distill-a-generation-prompt-library-from-logged-calls`
 Turn thousands of logged generation calls into per-asset-type prompt files and house rules, then run each request through one loop: check, rewrite by template, show call and cost, generate, auto QA, look only where needed.
 
 - Source: https://github.com/lexingel/pixellab-game-art/blob/8b407e9cee6e3c8c7d8e5d89edde74cc18acd23f/any-agent/pixellab-game-art/references/prompt_library.md
+- First published 2026-10-14 (day; repository created on GitHub) · [source](https://api.github.com/repos/lexingel/pixellab-game-art)
 - Also called: pixellab prompts, prompt improver, prompt library
 
 ## When to use

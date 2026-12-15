@@ -7,6 +7,7 @@ Gaussian splat trainer and viewer in Rust/WebGPU without CUDA lock-in.
 - Source: https://github.com/arthurbrussee/brush
 - Pinned at: d43bd1e6b232c4d85112bdf7ad1c317b3973915e
 - Licence: Apache-2.0
+- First published 2024-02-23 (day; repository created on GitHub) · [source](https://api.github.com/repos/ArthurBrussee/brush)
 - Also called: brush splat, splat training anywhere
 
 ## Links

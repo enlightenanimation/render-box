@@ -5,6 +5,8 @@ description: Make an animated film on Render Box as studio stages (script, board
 
 # A staged film with the studio kit
 
+For a hosted film, read `skills/render-box-worlds/SKILL.md` before starting. Reopen the accepted source version and reconcile its files. The studio driver below uses a separate legacy layout. Never write its stage records or renders into a source-only project.
+
 Start with `render-studio`, the router; it names each stage skill. This skill is the kit's short guide: read
 `render-box` first for calls and `render-box-worlds` for worlds. The full reference is `docs/agents.md#the-studio-kit`.
 
@@ -75,3 +77,19 @@ by the shot's light kit. Picture and sound carry the story.
 - Calibrate each threshold on the first 20 artefacts before trusting it; change a default threshold in its module. A spec's
   `thresholds` may override a known key; the report records the limits used with their `thresholds_sha256`, and the gate refuses a report whose limits differ from the ones it planned.
 - When a gate fails, read its fix note and change only what it names.
+
+## Procedure in the world tree
+Search the index by keywords at any step, `docs_list {q}` then `docs_get {path}`; nothing here locks it. How the tree works: `render-box-world-tree`; settling a clash: `render-box-merge`.
+1. **Create the world with its target** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_create {files, idempotency_key}` with `request.md`, `brief.json` and `pipeline/graph.json` · check: the target is written first, for example every stage's gate record passes before the next; `world_files` lists every path the recipe names · search: "studio", "studio"
+2. **Records, not memory** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_change {world_id, write, if_version}` · check: every stage writes its record · search: "records", "studio"
+3. **Gates** · ops `sandbox.run` · world `world_call {world_id, schema, op, op_version, params, idempotency_key}` · check: every gate passes · search: "gates", "vote"
+4. **Lay out the parts on trunk** · ops `ffmpeg.run` (rerun for the check) · world `world_change {world_id, write, if_version}` · check: a stub per part that runs or renders alone, and `owners.json` giving each part's path to its branch; trunk still passes the step before · search: "owners.json", "assemble by merge"
+5. **Build the parts on branches** · ops `sandbox.run` · world `world_branch {world_id, name}` per part: `picture`, `sound`, `edit` · check: `picture` writes `shots/` (per-shot work); `sound` writes `stems/` (sound work); `edit` writes `edit/` (the cut); each passes its own check alone · search: "stages", "gates"
+6. **Assemble by merge** · ops `ffmpeg.run` (rerun for the check) · world `world_merge {world_id, theirs, if_head}` per part, in the order below · check: `merged`: rerun the step before on the head before the next merge; `conflicted`: settle with `render-box-merge`, then `world_promote` the merge branch · search: "merge parts", "merge departments"
+7. **Branch and compare** · ops `sandbox.run` · world `world_branch {world_id, name}` per alternative (two candidates), then `world_compare {world_id, candidates, verifiers}` or `world_render_diff {world_id, version, to_world, to_version, frames, idempotency_key}` · check: both alternatives ran with one op, one seed and one set of params; the better is promoted with `world_promote` · search: "compare alternatives", "candidates"
+8. **Verify** · ops `ffmpeg.run` · world `world_call {world_id, schema, op, op_version, params, idempotency_key}` · check: every gate passes · search: "how it is verified", "frames are film"
+9. **Finish and tag** · ops `ffmpeg.run` · world `world_call {world_id, schema, op, op_version, params, idempotency_key}`, then `world_tag {world_id, version, name, checks}` · check: the tag names the version delivered and every check that passed · search: "studio delivery", "delivery"
+### Assemble by merge
+Merge picture, then edit, then sound; the full order is `render-studio`'s. Caches, bakes, renders and audio never merge: after the last merge the session reruns what derives from the merged sources on trunk (`recompute`). Clash rule: an ownership clash is `escalate`. Nothing merges by itself: the session merges, in this order, and settles each clash.
+### Branch to compare
+Branch the alternatives (two candidates) from one version; run each with the same op, seed and params; `world_compare` ranks them when each holds its measure report, `world_render_diff` shows pictures side by side; keep one with `world_promote`. Picking one of two is not a merge.

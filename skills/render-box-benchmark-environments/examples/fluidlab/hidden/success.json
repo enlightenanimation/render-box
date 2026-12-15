@@ -1,0 +1,25 @@
+{
+ "kind": "render.predicate.v1",
+ "success": {
+  "atom": "share_in",
+  "a": "set:drop",
+  "region": "pile",
+  "gt": 0.75
+ },
+ "reward": [
+  {
+   "atom": "share_in",
+   "a": "set:drop",
+   "region": "pile",
+   "tolerance": {
+    "lo": 0.75,
+    "hi": null,
+    "margin": 0.75
+   }
+  }
+ ],
+ "native": {
+  "success": "the share of target particles in the goal region (unverified)",
+  "threshold": "unverified: three quarters of the drops inside the corner box is ours; the material is a set of small free spheres of ours standing in for the solver's particles"
+ }
+}

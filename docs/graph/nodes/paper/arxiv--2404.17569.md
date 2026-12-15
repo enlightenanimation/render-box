@@ -5,6 +5,7 @@ Paper · `paper:arxiv:2404.17569`
 Generates segment-wise procedural material graphs for a mesh from text, guided by a 2D diffusion model, so materials render at high quality and stay editable.
 
 - Source: https://zhanghe3z.github.io/MaPa/
+- First published: unknown (the page did not load (HTTPError))
 - Also called: MaPa, procedural material generation, text to material graph
 
 ## Links

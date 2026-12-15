@@ -5,6 +5,7 @@ Method · `method:produce-a-mythic-cut-paper-diorama-short-from-a-locked-look-sp
 Make a narrated myth short in a cardstock diorama look written as a spec (three colours, matte cut edges, centred figure, paper wipes, ending on a face), in ten-second beats assembled into one MP4.
 
 - Source: https://github.com/sadekxd/cardstock-diorama-myth/blob/d4e46cf801a179cb736f21a45507a0fd7fe72404/SKILL.md
+- First published 2026-08-02 (day; repository created on GitHub) · [source](https://api.github.com/repos/sadekxD/cardstock-diorama-myth)
 - Also called: cut paper animation, diorama style, papercraft film
 
 ## When to use

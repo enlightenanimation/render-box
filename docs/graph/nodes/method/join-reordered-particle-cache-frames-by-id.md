@@ -5,6 +5,7 @@ Method · `method:join-reordered-particle-cache-frames-by-id`
 Keep trails attached to the same particle when row order changes in an exported cache.
 
 - Source: docs/methods-simulation-physics.md#join-reordered-particle-cache-frames-by-id
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-simulation-physics.md#join-reordered-particle-cache-frames-by-id)
 
 ## Decide
 

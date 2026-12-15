@@ -5,6 +5,7 @@ Method · `method:review-generated-footage-only-from-observed-evidence`
 Judge a generated clip from what the provided stills, sampled frames and audio actually show, at the resolution of that evidence, and separate observation, source fact and proposed fix.
 
 - Source: https://github.com/forget-c/jellyfish/blob/f85abf5bae79ab5bc17f2a2ea0d13b5e647e51ff/backend/app/assistant_skills/footage-review/SKILL.md
+- First published 2026-03-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/Forget-C/Jellyfish)
 - Also called: dailies review, evidence-bound review, footage review, generated video critique
 
 ## When to use

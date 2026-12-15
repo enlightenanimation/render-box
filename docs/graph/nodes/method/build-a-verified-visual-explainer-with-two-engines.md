@@ -6,6 +6,7 @@ Route a topic to a 3D CAD-style engine (physical objects) or a 2D conceptual eng
 
 - Source: https://github.com/aaryan1524/visualize/blob/688a8640815cfe7de3264bc7b822ca398dfc6089/README.md
 - Licence: MIT
+- First published 2026-11-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/Aaryan1524/Visualize)
 - Also called: claims test, explainer figure, fresh context verifier, visualize skill, voice-guided explainer
 - 'explainer figure' also names, in rank order: `method:explain-a-concept-as-a-crafted-isometric-physical-object`
 

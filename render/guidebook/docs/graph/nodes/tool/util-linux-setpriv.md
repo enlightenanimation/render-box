@@ -8,6 +8,7 @@ Linux utility that starts a process with reduced privileges and capabilities, us
 - Pinned at: apt snapshot 20261110T230000Z
 - Licence: GPL-2.0-or-later
 - Status: in the open image
+- First published 2011-09-07 (day; repository created on GitHub) · [source](https://api.github.com/repos/util-linux/util-linux)
 
 ## Links
 

@@ -5,9 +5,10 @@ Method · `method:generate-a-hard-surface-reference-kit-turnaround-first-then-ed
 Describe each machine with real dimensions, parts and wear; generate a six-view turnaround first, then make orthographic, detail and close-up sheets as image edits of it so all sheets show one design.
 
 - Source: https://github.com/apekshik/anymachine/blob/d7b9bbdba880cad7ea654f561956b08ac1252d23/hardsurface/rig2_blender/kit/aircraft/helicopter/sheets/heli_close5_gear.png.prompt.txt
+- First published 2026-11-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/apekshik/anymachine)
 - Also called: close-up sheet, modelling reference, reference sheet prompt, turnaround sheet
 - 'reference sheet prompt' also names, in rank order: `method:compile-a-multi-view-character-sheet-prompt-from-a-view-state`
-- 'turnaround sheet' also names, in rank order: `method:write-a-3d-ready-subject-prompt-for-image-to-3d`, `method:character-turnaround-sheet`
+- 'turnaround sheet' also names, in rank order: `method:write-a-3d-ready-subject-prompt-for-image-to-3d`, `style:anime/model-sheet-and-line-art`, `method:character-turnaround-sheet`
 
 ## When to use
 

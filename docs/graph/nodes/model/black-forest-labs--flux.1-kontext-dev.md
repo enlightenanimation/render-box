@@ -7,6 +7,7 @@ Open-weight instruction image editing model; prompt collections unlock remove, p
 - Source: https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev
 - Licence: LicenseRef-FLUX.1-dev-Non-Commercial
 - Weights (GB): 24
+- First published 2025-05-28 (day; model repository created (commit history is gated)) · [source](https://huggingface.co/api/models/black-forest-labs/FLUX.1-Kontext-dev)
 - Also called: FLUX Kontext, Kontext, flux kontext, flux.1 kontext dev, kontext
 
 ## Linked from

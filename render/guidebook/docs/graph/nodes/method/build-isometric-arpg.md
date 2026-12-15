@@ -5,6 +5,7 @@ Method · `method:build-isometric-arpg`
 Inspect entry, loop, content model, controls, saves and tests; record a baseline; build menu, character choice, movement, one encounter, reward, progression and continuation; verify with tests, build and a real playthrough.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-development/build-isometric-arpg/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: game loop, isometric rpg, vertical slice
 - 'vertical slice' also names, in rank order: `method:advance-a-game-through-owner-checkpoints-style-greybox-slice-feedback`
 

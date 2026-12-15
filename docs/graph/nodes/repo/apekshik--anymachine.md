@@ -7,6 +7,7 @@ Agent workflow to model, rig and animate machines in Blender from a reference im
 - Source: https://github.com/apekshik/anymachine
 - Pinned at: d7b9bbdba880cad7ea654f561956b08ac1252d23
 - Licence: MIT
+- First published 2026-11-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/apekshik/anymachine)
 - Also called: Blender rig agent, anymachine, machine rigging agent
 
 ## Links

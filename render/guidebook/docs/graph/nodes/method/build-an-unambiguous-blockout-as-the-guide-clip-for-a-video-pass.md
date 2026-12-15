@@ -5,6 +5,7 @@ Method · `method:build-an-unambiguous-blockout-as-the-guide-clip-for-a-video-pa
 The blockout owns camera, framing, timing, mass positions and trajectories while the video model invents the look, so fix each proxy's identity in geometry first and prompt second, and judge on a synced side-by-side of playblast and result.
 
 - Source: https://github.com/scenario-labs/skills/blob/65cdc363ac004173c644c0758265946c1fcdef22/skills/dcc/blender/scenario-blender-blockout/SKILL.md
+- First published 2026-08-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/scenario-labs/skills)
 - Also called: blockout playblast, previs for video model, render to real
 
 ## When to use

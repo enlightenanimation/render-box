@@ -5,6 +5,7 @@ Method · `method:animation-systems`
 Ship tasteful motion with defaults for easing and duration, choreography patterns, scroll and hover interactions, performance and reduced-motion rules modelled on leading product sites.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/animation-systems/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: motion principles, ui animation system
 - 'motion principles' also names, in rank order: `method:break-llm-default-eases-durations-and-fonts-in-motion-design`
 

@@ -7,6 +7,7 @@ Relights a video to a target lighting while jointly predicting albedo; code and 
 - Source: https://github.com/nv-tlabs/UniRelight
 - Pinned at: 27d86df8e45d3ded6a6bab074edc83410cdf50b3
 - Licence: unknown
+- First published 2026-03-15 (day; repository created on GitHub) · [source](https://api.github.com/repos/nv-tlabs/UniRelight)
 - Also called: albedo, video relighting
 - 'unirelight' also names, in rank order: `model:nvidia/unirelight`
 - 'video relighting' also names, in rank order: `op:video.relight`

@@ -7,6 +7,7 @@ Claude Code skill with 21 genre templates turning an idea into structured prompt
 - Source: https://github.com/jnmetacode/ai-shortfilm-prompts
 - Pinned at: 7faf58c7e0bc05887e7db4cf6b24794d7957f13b
 - Licence: MIT
+- First published 2026-05-18 (day; repository created on GitHub) · [source](https://api.github.com/repos/jnMetaCode/ai-shortfilm-prompts)
 - Also called: short film prompts
 
 ## Links

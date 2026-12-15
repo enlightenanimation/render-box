@@ -5,6 +5,7 @@ Method · `method:script-product-demo-captures-that-drive-the-real-app-by-labels
 Each demo is a script that builds its model through engine commands, drives the real app in a headless browser by names and labels, and turns frames into GIF and MP4, so demos are re-run rather than re-recorded when the UI changes.
 
 - Source: https://github.com/jasonsutter87/sketchcraft/blob/e1e87d7ced38c921a596134d28ade84b84e9a901/.claude/skills/capture-demos/SKILL.md
+- First published 2026-11-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/jasonsutter87/sketchcraft)
 - Also called: demo gif, feature demo capture, screencast automation
 - 'demo gif' also names, in rank order: `method:record-a-ui-demo-gif-from-one-isolated-real-run`
 

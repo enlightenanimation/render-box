@@ -6,6 +6,7 @@ Make a film from stills that is not a slideshow: upscale and depth-map each stil
 
 - Source: https://github.com/austinz21/cinematic-skills/blob/0e5b3fe575740cd022d9ffdec7b7568684c885a5/skills/still-to-film/SKILL.md
 - Licence: MIT
+- First published 2026-11-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/AustinZ21/cinematic-skills)
 - Also called: 2.5d parallax, ken burns better, stills to film
 
 ## When to use

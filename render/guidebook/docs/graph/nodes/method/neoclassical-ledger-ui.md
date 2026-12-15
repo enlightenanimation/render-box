@@ -5,6 +5,7 @@ Method · `method:neoclassical-ledger-ui`
 Treat the page as an illustrated ledger: couple each action to an object painting with a readable silhouette, set ledger typography and printed rules on parchment, and check paper and ink legibility.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/neoclassical-ledger-ui/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: ledger ui
 
 ## When to use

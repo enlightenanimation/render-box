@@ -7,6 +7,7 @@ Node-canvas studio for generative image and video pipelines; its headless Inline
 - Source: https://github.com/omnichar/OmniChar
 - Pinned at: b20a55de5112f0bd01e5588cb408bc553abb36c2
 - Licence: GPL-3.0
+- First published 2026-06-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/omnichar/OmniChar)
 - Also called: character file, identity continuity, inline core, inline studio, openchar studio
 - 'character file' also names, in rank order: `repo:omnichar/comfyui-omnichar`
 

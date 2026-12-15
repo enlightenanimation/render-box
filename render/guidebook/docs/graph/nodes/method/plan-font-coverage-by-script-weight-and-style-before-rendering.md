@@ -5,6 +5,7 @@ Method · `method:plan-font-coverage-by-script-weight-and-style-before-rendering
 List every script, weight and style a template can receive (including user data and emoji), map each to a loaded font, name those families in CSS, and keep the font list as a module-level constant.
 
 - Source: https://github.com/kane50613/takumi/blob/ff33d6d5ca6320e387c0236da664d65713cc9a2a/.agents/skills/takumi-fonts/SKILL.md
+- First published 2025-06-01 (day; repository created on GitHub) · [source](https://api.github.com/repos/kane50613/takumi)
 - Also called: CJK fonts, emoji rendering, font coverage, font fallback, tofu
 
 ## When to use

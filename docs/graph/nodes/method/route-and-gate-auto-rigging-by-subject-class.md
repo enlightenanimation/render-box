@@ -5,8 +5,9 @@ Method · `method:route-and-gate-auto-rigging-by-subject-class`
 Classify a model before rigging (humanoid, quadruped, limbless object, multi-piece), refuse unriggable input before any worker call, prepare compressed input, then check the rigged result.
 
 - Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/prompts/awaiting-owner/130-forge-hardening-30-rig-tool.md
+- First published 2026-01-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/nirholas/three.ws)
 - Also called: auto rig, draco decode before rig, rig routing, unriggable refusal
-- 'auto rig' also names, in rank order: `method:image-to-3d-character`, `repo:jasongzy/make-it-animatable`, `repo:yfde/anymate`
+- 'auto rig' also names, in rank order: `skill:render-box-rigged-character-and-motion-cycle`, `method:image-to-3d-character`, `repo:jasongzy/make-it-animatable`, `repo:yfde/anymate`
 
 ## When to use
 

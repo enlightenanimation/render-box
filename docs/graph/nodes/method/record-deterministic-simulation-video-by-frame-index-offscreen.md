@@ -5,6 +5,7 @@ Method · `method:record-deterministic-simulation-video-by-frame-index-offscreen
 A recorder advances a held simulation by explicit 1/fps steps, names output frames by index rather than wall-clock, waits for causal preparation before readback, keeps renderer settings fixed for the take, and exits on its own after N frames in a windowless offscreen run.
 
 - Source: https://github.com/LunCoSim/lunco-sim/blob/640896eb14dd3d3fa05a08bbbdb142a4c45cd1c7/skills/record-video/SKILL.md
+- First published 2022-05-20 (day; repository created on GitHub) · [source](https://api.github.com/repos/LunCoSim/lunco-sim)
 - Also called: deterministic capture, frame stepping, offline recording, windowless render
 
 ## When to use

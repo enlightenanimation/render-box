@@ -6,6 +6,7 @@ Before lighting, write down the subject and its scale at camera distance, the pl
 
 - Source: https://github.com/nexu-io/opengame/blob/fc53426b337effa58685e84f65fc3cda859370d3/skills/openmotion-game/cinematic-scene-rendering/SKILL.md
 - Licence: Apache-2.0
+- First published 2026-11-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/nexu-io/opengame)
 - Also called: blender to web, cinematic lighting, glb viewer, lookdev
 - 'lookdev' also names, in rank order: `method:prove-a-2-5d-look-on-one-prop-and-one-character-before-bulk`
 

@@ -7,6 +7,7 @@ UK AI Security Institute framework for LLM evaluations with 200+ ready evals, sa
 - Source: https://github.com/ukgovernmentbeis/inspect_ai
 - Pinned at: 521da184c8dbf067b9a8b50ee3c3d537198ecd0d
 - Licence: MIT
+- First published 2023-11-14 (day; repository created on GitHub) · [source](https://api.github.com/repos/UKGovernmentBEIS/inspect_ai)
 - Also called: AISI Inspect, inspect_ai
 - 'inspect ai' also names, in rank order: `method:evaluate-an-agent-as-dataset-solver-scorer-in-a-sandbox`
 

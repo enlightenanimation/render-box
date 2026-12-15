@@ -5,6 +5,7 @@ Method · `method:shadow-a-working-agent-with-a-read-only-advisor`
 Run a second model that reads the main agent's transcript incrementally, verifies suspicions with read-only tools and sends few, non-repeating notes or rare blockers, staying silent when the agent is on track.
 
 - Source: https://github.com/can1357/oh-my-pi/blob/28d999a1b096beb5f5790340038ef2549b40b13c/packages/coding-agent/src/prompts/advisor/system.md
+- First published 2025-12-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/can1357/oh-my-pi)
 - Also called: advisor model, peer reviewer, watchdog agent
 
 ## When to use

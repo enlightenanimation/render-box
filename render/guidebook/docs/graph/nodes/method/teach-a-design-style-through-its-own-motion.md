@@ -6,6 +6,7 @@ Make a film that delivers a subject in a named design style by planning scenes w
 
 - Source: https://github.com/nexu-io/opengame/blob/fc53426b337effa58685e84f65fc3cda859370d3/library/skills/openmotion-design-styles/SKILL.md
 - Licence: Apache-2.0
+- First published 2026-11-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/nexu-io/opengame)
 - Also called: bauhaus motion, design styles, neo brutalism animation, style card, swiss grid motion
 - 'style card' also names, in rank order: `method:author-a-motion-style-recipe-card`
 

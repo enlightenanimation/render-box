@@ -12,3 +12,4 @@ image's own manifest and build checks and from `docs/ml-models.md`.
 - KAPLAY, https://kaplayjs.com, MIT: its own animation-frame loop on real time, so capture needs a shim.
 - PlayCanvas, https://playcanvas.com, MIT: `autoRender = false`, `update` and `render`.
 - Node.js, https://nodejs.org, MIT: the runtime of the bake.
+- Blender rigid body world (Bullet), https://docs.blender.org/manual/en/latest/physics/rigid_body/index.html, GPL inside Blender: blender.rigid_drop's simulation and bake to keyframes.

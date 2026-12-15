@@ -5,6 +5,7 @@ Method · `method:screenshot-and-critique-after-each-structural-blender-change`
 When an assistant edits a Blender scene over MCP, take one fast viewport screenshot after each structural operation (add, delete, boolean, modifier, material, light, camera, mesh edit) and write a 2-3 sentence critique before continuing; skip it for renames, queries and saves.
 
 - Source: https://github.com/HoldMyBeer-gg/blenderwright/blob/04b10e5bd66809d1bf46148eeef345447522e0d8/src/blenderwright/prompts/workflows.py
+- First published 2026-03-22 (day; repository created on GitHub) · [source](https://api.github.com/repos/HoldMyBeer-gg/blenderwright)
 - Also called: auto critique, viewport screenshot check, visual feedback loop
 
 ## When to use

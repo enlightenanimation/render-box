@@ -5,6 +5,7 @@ Method · `method:simulate-a-hero-path-and-search-anchors-to-fit-the-storyboard`
 Generate a swinging or flying hero's motion with a physics simulation (gravity, drag, inextensible rope) and search anchor timings until the path threads the planned street, then drive the hero by a path empty with per-frame offsets.
 
 - Source: https://github.com/mromidev/claude-blender-skills/blob/567116bf3514ce0e469c2cb5cb04fa974fca217a/README.md
+- First published 2026-10-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/mromidev/claude-blender-skills)
 - Also called: fpv drone path, physics path, web swing simulation
 
 ## When to use

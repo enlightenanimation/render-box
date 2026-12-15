@@ -5,6 +5,7 @@ Method · `method:convert-focal-normalized-inverse-depth-to-metres`
 Depth Pro style networks predict inverse depth normalised by focal length; metric depth is f_px / (width x inverse_depth), with f_px from EXIF or the network's field-of-view head.
 
 - Source: https://github.com/apple-aiml-research/ml-depth-pro-2/blob/aa389cbb0b74341664ed663a0966c859905cd6c0/AGENTS.md
+- First published 2026-11-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/apple-aiml-research/ml-depth-pro-2)
 - Also called: Depth Pro 2, inverse depth, metric depth
 - 'depth pro 2' also names, in rank order: `repo:apple-aiml-research/ml-depth-pro-2`
 - 'metric depth' also names, in rank order: `repo:apple-aiml-research/ml-depth-pro-2`, `method:anchor-relative-depth-to-metric-with-sparse-measurements`

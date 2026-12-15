@@ -5,6 +5,7 @@ Method · `method:run-an-ebitengine-game-headless-as-a-vmhost-guest`
 Drive an unmodified Ebitengine app from a hidden host program: the guest forwards draw commands over a socket, the host steps ticks faster than real time, injects input, reads frames back as pixels and captures per-player PCM.
 
 - Source: https://github.com/hajimehoshi/ebiten/blob/35c627a775c9e92c6ed78a579e494e83fb03a9e0/skills/run-ebitengine-app-headless/SKILL.md
+- First published 2013-06-16 (day; repository created on GitHub) · [source](https://api.github.com/repos/hajimehoshi/ebiten)
 - Also called: ebiten headless, golden image test ebitengine, inject input game test, vmhost
 
 ## When to use

@@ -5,6 +5,7 @@ Method · `method:compile-text-to-motion-through-a-schema-bound-motion-score`
 Compile a prompt into a humanoid clip deterministically: known actions compile directly; others become a motion score validated against a schema whose enums come from the live vocabulary.
 
 - Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/packages/motion/plugins/motion-clip-compiler/skills/motion-clip-cli/SKILL.md
+- First published 2026-01-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/nirholas/three.ws)
 - Also called: motion score, procedural animation, text to motion
 - 'motion score' also names, in rank order: `method:condition-anime-i2v-prompts-with-appended-aesthetic-and-motion-scores`
 

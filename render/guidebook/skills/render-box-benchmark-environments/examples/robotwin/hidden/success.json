@@ -1,0 +1,50 @@
+{
+ "kind": "render.predicate.v1",
+ "success": {
+  "and": [
+   {
+    "atom": "offset",
+    "a": "site:box_bottom",
+    "b": "site:target_top",
+    "axis": "x",
+    "lo": -0.03,
+    "hi": 0.03
+   },
+   {
+    "atom": "offset",
+    "a": "site:box_bottom",
+    "b": "site:target_top",
+    "axis": "y",
+    "lo": -0.03,
+    "hi": 0.03
+   },
+   {
+    "atom": "offset",
+    "a": "site:box_bottom",
+    "b": "site:target_top",
+    "axis": "z",
+    "lo": -0.01,
+    "hi": 0.01
+   }
+  ]
+ },
+ "not_in_the_form": [
+  {
+   "atom": {
+    "atom": "joint",
+    "joint": "a_right/left_finger",
+    "above": 0.03
+   }
+  },
+  {
+   "dropped_from": "and",
+   "entries": [
+    {
+     "atom": "joint",
+     "joint": "a_right/left_finger",
+     "above": 0.03
+    }
+   ]
+  }
+ ]
+}

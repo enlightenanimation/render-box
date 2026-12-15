@@ -5,6 +5,7 @@ Method · `method:stage-an-assembly-film-from-a-dependency-graph-and-swept-path-
 For an assembly or exploded-view animation, list every physical unit, order installs by a receiver-first dependency graph, stage waiting parts apart, and test each arrival path through time against installed parts before batch rendering.
 
 - Source: https://github.com/jangtrinh/design-os-3d-blender/blob/0805b60822e51cf01a7ad76672dcf973db614c99/.claude/skills/blender-agent-core/references/assembly-sequences.md
+- First published 2026-09-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/jangtrinh/design-os-3d-blender)
 - Also called: assembly sequence animation, exploded view film, swept path collision
 
 ## When to use

@@ -5,6 +5,7 @@ Method · `method:optimize-web-animations`
 Measure the page first, then gate every animation loop on visibility (IntersectionObserver, page visibility), resume correctly, and clean up timers, listeners, observers and GPU resources on unmount to stop long-session slowdowns.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/codex/optimize-web-animations/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: animation performance, memory leak, pause offscreen, requestAnimationFrame
 - 'animation performance' also names, in rank order: `method:animate-only-composite-properties-within-frame-budget`
 

@@ -8,6 +8,7 @@ PyAV, Python bindings to FFmpeg's libraries for decoding, encoding and inspectin
 - Pinned at: 19.0.2
 - Licence: BSD-3-Clause
 - Status: in the open image
+- First published 2013-11-11 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/av/#history)
 
 ## Links
 

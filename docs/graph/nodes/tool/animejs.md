@@ -8,6 +8,7 @@ Anime.js, a lightweight JavaScript animation library for CSS, SVG and DOM proper
 - Pinned at: 4.5.0
 - Licence: MIT
 - Status: in the open image
+- First published 2016-06-27 (day; package created on npm) · [source](https://www.npmjs.com/package/animejs?activeTab=versions)
 - 'animejs' also names, in rank order: `repo:juliangarnier/anime`
 
 ## Links

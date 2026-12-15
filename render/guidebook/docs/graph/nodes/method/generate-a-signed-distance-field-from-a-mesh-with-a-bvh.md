@@ -5,6 +5,7 @@ Method · `method:generate-a-signed-distance-field-from-a-mesh-with-a-bvh`
 Use closest-point queries against a mesh BVH on the GPU to fill a 3D texture with signed distances, then ray-march or slice it.
 
 - Source: https://github.com/gkjohnson/three-mesh-bvh/blob/9b59a78a68eddf8b5d20bc7ff2597a6aa2dc924a/API.md
+- First published 2018-01-19 (day; repository created on GitHub) · [source](https://api.github.com/repos/gkjohnson/three-mesh-bvh)
 - Also called: mesh to sdf, sdf generation
 
 ## When to use

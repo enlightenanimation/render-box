@@ -5,6 +5,7 @@ Method · `method:build-lens-raindrops`
 Render the scene to a sampleable target, simulate a drop field of pinned beads and runners with per-column timing, then refract the scene inside each bead in a separate pass before the HUD, with speed-responsive runoff.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-development/build-lens-raindrops/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: rain on lens, refraction pass, windshield drops
 
 ## When to use

@@ -5,6 +5,7 @@ Method · `method:html-demo`
 Draw an app's UI step by step in HTML on a fixed 1200x750 stage scaled by CSS, where every frame is a pure function View(t) of one clock, with a scripted human-like pointer and labels and pictures from the real app.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/html-demo/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: View(t), deterministic ui animation, html demo
 
 ## When to use

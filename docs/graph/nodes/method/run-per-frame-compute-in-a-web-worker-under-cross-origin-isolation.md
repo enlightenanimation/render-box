@@ -5,6 +5,7 @@ Method · `method:run-per-frame-compute-in-a-web-worker-under-cross-origin-isola
 For simulations, particles or fractals in one HTML file, move per-frame compute into a Web Worker, share state through SharedArrayBuffer when the page is cross-origin isolated, and keep the main thread for canvas or WebGL2 drawing at 60 fps.
 
 - Source: https://github.com/nexu-io/open-design/blob/cfd8c4fa3a1eafcbc229808d1c55dd8de086924b/design-templates/worker-visualizer/SKILL.md
+- First published 2026-04-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/nexu-io/open-design)
 - Also called: sharedarraybuffer, web worker simulation, webgl2 experience
 
 ## When to use

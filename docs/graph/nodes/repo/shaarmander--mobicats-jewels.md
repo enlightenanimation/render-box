@@ -7,6 +7,7 @@ Free browser ring designer: settings, band cross-section, gemstones, metals and 
 - Source: https://github.com/shaarmander/mobicats-jewels
 - Pinned at: bcf82dfe4922da275b422f1db4b14f08203d98d6
 - Licence: MIT
+- First published 2026-11-17 (day; repository created on GitHub) · [source](https://api.github.com/repos/shaarmander/mobicats-jewels)
 - Also called: gem rendering, ring designer
 
 ## Links

@@ -5,6 +5,7 @@ Method · `method:upscale-a-plate-in-temporal-windows-then-join`
 Upscale long footage with a video restoration model in overlapping temporal chunks, merge chunk boundaries, composite back and join the windows into one plate.
 
 - Source: https://github.com/ainvfx/ainvfx-paintaplate/blob/63eb2b2484a2412bdbcb10656e3b52c2fe7ef500/web/workflows/upscale.json
+- First published 2026-10-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/AInVFX/ainvfx-paintaplate)
 - Also called: SeedVR2 upscale, windowed video upscale
 
 ## When to use

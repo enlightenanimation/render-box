@@ -5,6 +5,7 @@ Method · `method:trace-line-art-to-ordered-centreline-strokes-for-draw-on`
 Skeletonise dark lines on light paper into centreline polylines, drop short fragments, and order the strokes the way a hand would draw them, so an SVG path animation reveals the drawing stroke by stroke.
 
 - Source: https://github.com/DozenTwelve/Papermorph/blob/f8b453fbeee73e9d8c8d365dd6a9be3169b0ab34/.claude/skills/papermorph/scripts/trace.py
+- First published 2026-10-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/DozenTwelve/Papermorph)
 - Also called: draw-on animation, line drawing reveal, skeletonize to svg strokes
 
 ## When to use

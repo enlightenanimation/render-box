@@ -5,6 +5,7 @@ Method · `method:check-whether-polygon-mesh-conversion-drops-interior-rings`
 Some polygon-to-mesh conversion paths only carry exterior rings.
 
 - Source: docs/methods-geometry-mesh.md#check-whether-polygon-mesh-conversion-drops-interior-rings
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-geometry-mesh.md#check-whether-polygon-mesh-conversion-drops-interior-rings)
 
 ## Decide
 

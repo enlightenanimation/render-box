@@ -5,6 +5,7 @@ Method · `method:tiktok-post`
 Unapproved TikTok API apps can only post private drafts, so post through TikTok Studio on the web in a browser pane, confirm the upload, set caption, AI label and settings, and post only after its checks pass.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/video-editing/tiktok-post/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: tiktok studio, unapproved tiktok app
 
 ## When to use

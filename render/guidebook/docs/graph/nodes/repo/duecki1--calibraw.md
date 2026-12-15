@@ -7,6 +7,7 @@ CalibRaw: open RAW photo editor with local AI masks and sidecar edits
 - Source: https://github.com/duecki1/calibraw
 - Pinned at: a3d739dccdb78aebb79009628af683af4e565f4c
 - Licence: GPL-3.0
+- First published 2026-07-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/Duecki1/CalibRaw)
 - Also called: calibraw
 
 ## Links

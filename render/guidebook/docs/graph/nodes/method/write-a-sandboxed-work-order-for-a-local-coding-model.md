@@ -5,6 +5,7 @@ Method · `method:write-a-sandboxed-work-order-for-a-local-coding-model`
 Delegate file-only tasks to a local coding model with a fixed hard-rules header (relative paths, named files only, no touching running services or model weights, no retry on refusal, mark anything unverified) followed by verified machine facts and numbered deliverables.
 
 - Source: https://github.com/boxwrench/qwen4-35b-a3b-wrench/blob/62dcedf0194cb81279831c5d74bb7e1b974c61f4/ember/prompt-render-queue.md
+- First published 2026-12-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/boxwrench/qwen4-35b-a3b-wrench)
 - Also called: agent work order header, hard rules prompt, local model delegation
 
 ## When to use

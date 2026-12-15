@@ -1,0 +1,28 @@
+<!-- NutAssemblySquare: table at z 0.82, a square peg and a round peg, one square nut built from five boxes. unverified: peg positions and sizes, nut dimensions (the original nut is a mesh). Written, not run. -->
+<mujoco model="rb_robomimic_square">
+  <compiler angle="radian"/>
+  <option timestep="0.002"/>
+  <asset>
+    <model name="robot" file="assets/robots/franka_emika_panda/panda.xml"/>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.8 0.8 0.8" rgb2="0.7 0.7 0.7" width="256" height="256"/>
+    <material name="floor" texture="grid" texrepeat="6 6"/>
+  </asset>
+  <worldbody>
+    <light pos="0 0 3" dir="0 0 -1" diffuse="0.9 0.9 0.9"/>
+    <geom name="floor" type="plane" size="3 3 0.1" material="floor"/>
+    <!-- unverified: <attach model= body= prefix=> on MuJoCo 4.1.0, the carried model's body, joint and actuator names, and that no keyframe of the carried model conflicts -->
+    <body name="mount" pos="-0.56 0 0.82"><attach model="robot" body="link0" prefix="r_"/></body>
+    <geom name="table" type="box" pos="0 0 0.795" size="0.4 0.4 0.025" rgba="0.6 0.5 0.4 1" friction="1 0.005 0.0001"/>
+    <body name="peg1" pos="0.23 0.10 0.85"><geom name="peg1_g" type="box" size="0.016 0.016 0.10" rgba="0.5 0.4 0.2 1"/></body>
+    <body name="peg2" pos="0.23 -0.10 0.85"><geom name="peg2_g" type="cylinder" size="0.02 0.10" rgba="0.5 0.5 0.5 1"/></body>
+    <body name="SquareNut" pos="-0.11 0.17 0.84"><freejoint name="SquareNut_free"/>
+      <geom type="box" pos="0.03 0 0" size="0.01 0.04 0.01" mass="0.02" rgba="0.7 0.5 0.2 1"/>
+      <geom type="box" pos="-0.03 0 0" size="0.01 0.04 0.01" mass="0.02" rgba="0.7 0.5 0.2 1"/>
+      <geom type="box" pos="0 0.03 0" size="0.02 0.01 0.01" mass="0.02" rgba="0.7 0.5 0.2 1"/>
+      <geom type="box" pos="0 -0.03 0" size="0.02 0.01 0.01" mass="0.02" rgba="0.7 0.5 0.2 1"/>
+      <geom name="SquareNut_handle" type="box" pos="0.065 0 0" size="0.025 0.01 0.01" mass="0.02" rgba="0.7 0.5 0.2 1"/>
+    </body>
+    <body name="agentview_aim" pos="0 0 0.87"/>
+    <camera name="agentview" pos="0.9 0 1.6" mode="targetbody" target="agentview_aim"/>
+  </worldbody>
+</mujoco>

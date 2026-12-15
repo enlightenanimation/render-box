@@ -5,6 +5,7 @@ Method · `method:keep-off-route-landmarks-out-of-first-last-frame-walk-prompts`
 For image-to-video legs between two stills, a short walking prompt kept architecture stable while a prompt naming landmarks made the camera swing toward them and rebuild facades; clip length (3 s vs 5 s) did not matter.
 
 - Source: https://github.com/eren23/openflipbook/blob/862a75b51ade76aa66c3c2e89700bd5534ff5173/docs/research/40-walk-video-prompt-and-leg-length.md
+- First published 2026-04-23 (day; repository created on GitHub) · [source](https://api.github.com/repos/eren23/openflipbook)
 - Also called: first last frame prompt, landmark drift, walk video legs
 
 ## When to use

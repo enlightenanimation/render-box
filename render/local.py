@@ -161,10 +161,12 @@ def _public_connection(address: tuple[str, int], timeout: Any = socket._GLOBAL_D
 class _PublicHTTPSConnection(http.client.HTTPSConnection):
     """An HTTPS connection to a public address only, verified against the public roots (``protocol.tls_roots``),
     never the machine's own store: the gateway's image trusts only Microsoft's roots, so a caller's link on Hugging
-    Face failed every copy with ``SSLCertVerificationError`` (10 Dec 2026)."""
+    Face failed every copy with ``SSLCertVerificationError`` (10 Dec 2026). The roots replace any context a caller
+    hands it: from Python 3.13 ``urllib``'s HTTPS handler always hands one, the machine's own store (the farm's first
+    round, 14 Dec 2026)."""
 
     def __init__(self, *args: Any, hop: int = 0, **kwargs: Any) -> None:
-        kwargs["context"] = kwargs.get("context") or tls_roots()
+        kwargs["context"] = tls_roots()
         super().__init__(*args, **kwargs)
         self._hop = hop
         self._create_connection = self._connect_public
@@ -182,7 +184,7 @@ class _PublicHTTPSConnection(http.client.HTTPSConnection):
 class _PublicHTTPSHandler(urllib.request.HTTPSHandler):
     def https_open(self, req: Any) -> Any:
         hop = int(getattr(req, "_redirect_hop", 0))
-        return self.do_open(lambda *a, **kw: _PublicHTTPSConnection(*a, hop=hop, **kw), req, context=self._context)
+        return self.do_open(lambda *a, **kw: _PublicHTTPSConnection(*a, hop=hop, **kw), req, context=tls_roots())
 
 
 class _HttpsRedirects(urllib.request.HTTPRedirectHandler):

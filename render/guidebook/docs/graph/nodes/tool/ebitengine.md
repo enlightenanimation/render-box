@@ -6,6 +6,7 @@ Go 2D game engine; runs desktop, web and mobile, and has an experimental headles
 
 - Source: https://github.com/hajimehoshi/ebiten
 - Licence: Apache-2.0
+- First published 2013-06-16 (day; repository created on GitHub) · [source](https://api.github.com/repos/hajimehoshi/ebiten)
 - Also called: ebiten
 - 'ebiten' also names, in rank order: `repo:hajimehoshi/ebiten`
 - 'ebitengine' also names, in rank order: `repo:hajimehoshi/ebiten`

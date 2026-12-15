@@ -6,6 +6,7 @@ Faster Veo 3 tier; JSON-structured prompts work for style and camera, but dense 
 
 - Source: https://developers.googleblog.com/en/veo-3-fast-image-to-video-capabilities-now-available-gemini-api/
 - Licence: proprietary
+- First published 2025-07-31 (day; publication date the page declares) · [source](https://developers.googleblog.com/en/veo-3-fast-image-to-video-capabilities-now-available-gemini-api/)
 - Also called: veo3 fast
 
 ## Links

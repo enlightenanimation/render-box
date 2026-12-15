@@ -7,6 +7,7 @@ Generates agent-ready command-line interfaces from an application's codebase (Bl
 - Source: https://github.com/HKUDS/CLI-Anything
 - Pinned at: 34f519533bc175d2fe287ab8316b0dd99bb9cc43
 - Licence: MIT
+- First published 2026-03-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/HKUDS/CLI-Anything)
 - Also called: agent cli, cli generation
 - 'agent cli' also names, in rank order: `method:route-an-agent-cli-through-json-stdout-progress-stderr-and-a-health-gate`
 - 'cli anything' also names, in rank order: `method:wrap-a-gui-app-as-an-agent-native-cli-harness`

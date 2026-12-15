@@ -7,6 +7,7 @@ MCP server booting a clean Windows Sandbox per agent test, driving the app, capt
 - Source: https://github.com/shanselman/sandbox-mcp
 - Pinned at: 57db757610cc9bd937786c8db608868a92d09d68
 - Licence: MIT
+- First published 2026-11-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/shanselman/sandbox-mcp)
 
 ## Links
 

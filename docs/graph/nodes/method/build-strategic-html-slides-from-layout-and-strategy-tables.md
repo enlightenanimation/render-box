@@ -5,7 +5,9 @@ Method · `method:build-strategic-html-slides-from-layout-and-strategy-tables`
 Choose each slide's strategy, layout, chart, copy formula and background from searchable tables, render it as token-styled HTML with Chart.js, and validate tokens before delivery.
 
 - Source: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/a3cceff753ff78e86908584bf1c36e4fbfb4365b/.claude/skills/design-system/SKILL.md
+- First published 2025-11-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/nextlevelbuilder/ui-ux-pro-max-skill)
 - Also called: chart.js slides, html slides, pitch deck, slide strategy
+- 'pitch deck' also names, in rank order: `skill:render-box-slide-deck-and-presentation`
 
 ## When to use
 

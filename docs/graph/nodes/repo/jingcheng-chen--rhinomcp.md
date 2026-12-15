@@ -7,6 +7,7 @@ MCP bridge letting assistants read, model and capture viewports in Rhino and bui
 - Source: https://github.com/jingcheng-chen/rhinomcp
 - Pinned at: 69cf7122d7632ed31655c4ac01765eb930f82acc
 - Licence: MIT
+- First published 2025-03-22 (day; repository created on GitHub) · [source](https://api.github.com/repos/jingcheng-chen/rhinomcp)
 - Also called: rhino mcp
 
 ## Links

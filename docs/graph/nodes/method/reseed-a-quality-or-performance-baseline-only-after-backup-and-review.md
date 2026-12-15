@@ -5,6 +5,7 @@ Method · `method:reseed-a-quality-or-performance-baseline-only-after-backup-and
 When a reference video or benchmark baseline must change, back up the current reference, regenerate on the same hardware lane, have a person compare before and after, and only then overwrite, with the reason recorded.
 
 - Source: https://github.com/hao-ai-lab/FastVideo/blob/4c41c999980f4597d768342d5be3dd7dcd5d25b9/.agents/skills/reseed-ssim-references/SKILL.md
+- First published 2024-10-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/hao-ai-lab/FastVideo)
 - Also called: performance baseline reseed, reseed reference videos, update golden baseline
 
 ## When to use

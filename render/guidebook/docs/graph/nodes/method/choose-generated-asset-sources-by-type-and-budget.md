@@ -5,6 +5,7 @@ Method · `method:choose-generated-asset-sources-by-type-and-budget`
 Route each asset type to a source (paid image model for on-screen art, local image-to-GLB and rigging for 3D, local audio models for sound and voice, paid APIs for music and acting) and let budget words decide.
 
 - Source: https://github.com/htdt/godogen/blob/07eaa1d11e82dc15bfdee1fcda994ec09cb6d965/CHANGELOG.md
+- First published 2026-02-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/htdt/godogen)
 - Also called: asset generation, image to glb, sprite generation
 - 'sprite generation' also names, in rank order: `method:route-sprite-requests-to-a-generated-master-or-a-deterministic-renderer`, `method:run-a-local-2d-game-asset-pipeline-with-style-guide-and-qa-repair`, `method:codex-gpt-image-2-5-flare`
 

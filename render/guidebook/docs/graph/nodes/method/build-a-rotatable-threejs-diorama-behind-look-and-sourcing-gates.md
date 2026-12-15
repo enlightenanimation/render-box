@@ -5,6 +5,7 @@ Method · `method:build-a-rotatable-threejs-diorama-behind-look-and-sourcing-gat
 Build detailed orbitable Three.js dioramas after two one-time questions (render look, model sourcing mode), with composition, cast, animation and construction regression gates and a verification pass.
 
 - Source: https://github.com/sloemo01/diorama/blob/a4cb0784a13ee51d00df04f3bc6d4fe461ac6b07/SKILL.md
+- First published 2026-10-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/sloemo01/diorama)
 - Also called: Three.js diorama, pixel diorama, scene skill, stroked toon
 - 'three js diorama' also names, in rank order: `method:build-a-pop-up-papercraft-scrollytelling-diorama`
 

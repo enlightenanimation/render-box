@@ -7,6 +7,7 @@ Allocation-free Unity C# layer over Box3D's native API with deterministic multit
 - Source: https://github.com/suvitruf/box3d-unity
 - Pinned at: 5c42a615b5e9cd82cb324b6a80b0c14b373f8086
 - Licence: MIT
+- First published 2026-07-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/Suvitruf/box3d-unity)
 - Also called: box3d unity
 
 ## Links

@@ -5,6 +5,7 @@ Method · `method:animate-a-sprite-stack-character-with-a-two-bone-ik-walk-rig`
 Cut a pseudo-3D sprite-stack character into small part stacks and limb discs, drive them with a distance-based step clock and two-bone leg IK, then capture a seamless loop deterministically.
 
 - Source: https://github.com/loktar00/sprite-stack-animation/blob/db7b2bb10ddc41c0d5c9539015062a24c3b1ac30/skills/animated-sprite-stacks/SKILL.md
+- First published 2026-11-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/loktar00/sprite-stack-animation)
 - Also called: IK sprite stack, animated sprite stacking, pseudo-3D pixel character, sprite stack walk
 
 ## When to use

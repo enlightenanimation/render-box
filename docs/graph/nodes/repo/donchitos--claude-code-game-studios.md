@@ -7,11 +7,20 @@ Claude Code setup with 49 studio-role agents and 75 process skills, from pitch t
 - Source: https://github.com/donchitos/claude-code-game-studios
 - Pinned at: abc0de79d6ceb0b5d7aa693945849b3937afbe6a
 - Licence: MIT
+- First published 2026-02-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/Donchitos/Claude-Code-Game-Studios)
 - Also called: game studio agents
 
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- serves [render-box-2d-sprite-tileset-and-ui-kit](../skill/render-box-2d-sprite-tileset-and-ui-kit.md) (`skill:render-box-2d-sprite-tileset-and-ui-kit`): docs/index/grid-references.jsonl:68
+- serves [render-box-3d-game-ready-model-and-prop](../skill/render-box-3d-game-ready-model-and-prop.md) (`skill:render-box-3d-game-ready-model-and-prop`): docs/index/grid-references.jsonl:68
+- serves [render-box-app-and-website-demo](../skill/render-box-app-and-website-demo.md) (`skill:render-box-app-and-website-demo`): docs/index/grid-references.jsonl:68
+- serves [render-box-game-trailer-and-store-capsule](../skill/render-box-game-trailer-and-store-capsule.md) (`skill:render-box-game-trailer-and-store-capsule`): docs/index/grid-references.jsonl:68
+- serves [render-box-key-art-poster-and-cover-still](../skill/render-box-key-art-poster-and-cover-still.md) (`skill:render-box-key-art-poster-and-cover-still`): docs/index/grid-references.jsonl:68
+- serves [Flat vector](../style/flat-vector.md) (`style:flat-vector`): docs/index/grid-references.jsonl:68
+- serves [Low poly, voxel and PS1 retro](../style/low-poly-voxel-and-ps1-retro.md) (`style:low-poly-voxel-and-ps1-retro`): docs/index/grid-references.jsonl:68
+- serves [Pixel art](../style/pixel-art.md) (`style:pixel-art`): docs/index/grid-references.jsonl:68
 
 ## Linked from
 

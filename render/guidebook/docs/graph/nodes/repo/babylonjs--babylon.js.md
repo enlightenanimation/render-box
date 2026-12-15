@@ -7,6 +7,7 @@ Web 3D engine with physics, PBR and WebGPU; in the image as a page engine.
 - Source: https://github.com/babylonjs/babylon.js
 - Pinned at: 4dc77c91535479dcadddb01611a4e96411d05967
 - Licence: Apache-2.0
+- First published 2013-06-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/BabylonJS/Babylon.js)
 - Also called: Babylon
 
 ## Links

@@ -5,6 +5,7 @@ Method · `method:declare-the-input-frame-window-for-a-temporal-effect`
 An effect that depends on neighboring media times must declare them even if a sequential preview already cached them.
 
 - Source: docs/methods-audio-video.md#declare-the-input-frame-window-for-a-temporal-effect
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-audio-video.md#declare-the-input-frame-window-for-a-temporal-effect)
 
 ## Decide
 

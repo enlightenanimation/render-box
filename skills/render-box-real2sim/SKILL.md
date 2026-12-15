@@ -18,7 +18,7 @@ separately only if a specific discrepancy needs investigation.
 1. **Solve the plate.** `video.camera_solve` on the frames (at least 30 with parallax). It gives `out/cameras.json`,
    `out/points.ply` and the lens. A solve that refuses `CAMERA_SOLVE_UNRELIABLE` stops the loop: film again or pick
    a steadier stretch.
-2. **Measure depth and masks.** `image.geometry` (MoGe-2, metric depth, GPU) on 3 to 8 solved frames spread along the
+2. **Measure depth and masks.** `image.geometry` (metric depth, GPU) on 3 to 8 solved frames spread along the
    plate, each with `fov_x_deg` from the solve's lens: `2 * atan(width / 2 / fx)` in degrees. `image.segment` or
    `video.segment` for each object you will model, one mask per chosen picture.
 3. **World v0.** `real2sim.reconstruct` with `cameras`, `points`, `frames`, `geometry`, `indices` (each picture's
@@ -61,12 +61,12 @@ separately only if a specific discrepancy needs investigation.
 
 ## What the scale is worth
 
-MoGe's metres are a learned guess. On two TUM office plates with motion-capture cameras (10 Dec 2026) the world's
-scale was 14 and 10 per cent off with three pictures, and 11 per cent with eight. Put a printed AprilTag 36h11 in the
+`image.geometry`'s metres are a learned guess. With the model it used until 14 Dec 2026, on two TUM office plates with
+motion-capture cameras (10 Dec 2026) the world's scale was 14 and 10 per cent off with three pictures, and 11 per cent with eight. Put a printed AprilTag 36h11 in the
 room, measure its side and pass `tag_size_m`: its corners, triangulated from the solve's cameras in every picture
 that shows it, set the scale (a 0.5 m tag about 25 to 30 px wide in three 160x120 pictures came within 0.6 per cent on a local
-run, 10 Dec 2026, and 1.8 per cent on the hosted engine with MoGe's depth 15 per cent high, 12 Dec 2026; a tag
-larger in the picture does better), and `depth_scale` in `world.json` keeps MoGe's reading for comparison. The larger the tag in the
+run, 10 Dec 2026, and 1.8 per cent on the hosted engine with the depth 15 per cent high, 12 Dec 2026; a tag
+larger in the picture does better), and `depth_scale` in `world.json` keeps the depths' own reading for comparison. The larger the tag in the
 picture, the better. Without a tag, measure one thing you know in the reference cloud (a door 2.0 m, a table 0.75 m)
 and correct the scale by that ratio. A solve with the wrong focal shows as pictures disagreeing on the scale: one TUM plate solved at
 47.6 degrees for its true 61.7 gave a spread of 0.27 and refused.
@@ -91,3 +91,20 @@ and correct the scale by that ratio. A solve with the wrong focal shows as pictu
 ## Choosing and checking image components
 
 Use `open3d` to compare registered point clouds and inspect distance outliers. Use `scipy` for a numerical fit and `scikit-learn` for outlier-resistant estimation. Reserve unseen points to check the transform. A fit that looks good on its inputs and fails elsewhere often needs a wider baseline or a corrected coordinate convention.
+
+## Procedure in the world tree
+Search the index by keywords at any step, `docs_list {q}` then `docs_get {path}`; nothing here locks it. How the tree works: `render-box-world-tree`; settling a clash: `render-box-merge`.
+1. **Create the world with its target** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_create {files, idempotency_key}` with `world.render.json`, `src/scene.py` and the film · check: the target is written first, for example the model overlays the film with the reprojection under the page's bound; `world_files` lists every path the recipe names · search: "real to sim", "real2sim"
+2. **Solve the camera** · ops `video.camera_solve` · world `world_call {world_id, schema, op, op_version, params, idempotency_key}` · check: the camera solve reads in the page's bound · search: "camera solve", "film"
+3. **Reconstruct** · ops `real2sim.reconstruct` · world `world_call {world_id, schema, op, op_version, params, idempotency_key}` · check: metric geometry · search: "reconstruct", "metric"
+4. **Fit pose and light** · ops `real2sim.fit_pose`, `real2sim.fit_light` · world `world_call {world_id, schema, op, op_version, params, idempotency_key}` · check: objects and light fit the film · search: "fit pose", "fit light"
+5. **Lay out the parts on trunk** · ops `blender.render` (rerun for the check) · world `world_change {world_id, write, if_version}` · check: a stub per part that runs or renders alone, and `owners.json` giving each part's path to its branch; trunk still passes the step before · search: "owners.json", "assemble by merge"
+6. **Build the parts on branches** · ops `real2sim.fit_pose`, `real2sim.fit_light` · world `world_branch {world_id, name}` per part: `room`, `objects`, `light` · check: `room` writes `src/parts/room.py` (room geometry); `objects` writes `src/parts/objects.py` (fitted objects); `light` writes `src/parts/light.py` (fitted light); each passes its own check alone · search: "filmed room", "reconstruction"
+7. **Assemble by merge** · ops `blender.render` (rerun for the check) · world `world_merge {world_id, theirs, if_head}` per part, in the order below · check: `merged`: rerun the step before on the head before the next merge; `conflicted`: settle with `render-box-merge`, then `world_promote` the merge branch · search: "merge parts", "merge room"
+8. **Branch and compare** · ops `real2sim.fit_pose`, `real2sim.fit_light` · world `world_branch {world_id, name}` per alternative (two reconstructions), then `world_compare {world_id, candidates, verifiers}` or `world_render_diff {world_id, version, to_world, to_version, frames, idempotency_key}` · check: both alternatives ran with one op, one seed and one set of params; the better is promoted with `world_promote` · search: "compare alternatives", "fit"
+9. **Verify** · ops `measure.xray`, `image.segment` · world `world_call {world_id, schema, op, op_version, params, idempotency_key}` · check: the readings of Reading the numbers above pass · search: "how it is verified", "x-ray"
+10. **Finish and tag** · ops `blender.render` · world `world_call {world_id, schema, op, op_version, params, idempotency_key}`, then `world_tag {world_id, version, name, checks}` · check: the tag names the version delivered and every check that passed · search: "real to sim delivery", "render"
+### Assemble by merge
+Merge room, then objects, then light. Caches, bakes, renders and audio never merge: after the last merge the session reruns what derives from the merged sources on trunk (`recompute`). Clash rule: the camera is trunk's; else `escalate`. Nothing merges by itself: the session merges, in this order, and settles each clash.
+### Branch to compare
+Branch the alternatives (two reconstructions) from one version; run each with the same op, seed and params; `world_compare` ranks them when each holds its measure report, `world_render_diff` shows pictures side by side; keep one with `world_promote`. Picking one of two is not a merge.

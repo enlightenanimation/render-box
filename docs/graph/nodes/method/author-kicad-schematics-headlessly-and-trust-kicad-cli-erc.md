@@ -5,6 +5,7 @@ Method · `method:author-kicad-schematics-headlessly-and-trust-kicad-cli-erc`
 Build schematic sheets through tool calls without the GUI, placing symbols on the connection grid and joining nets by label, and settle disagreements by the official CLI's ERC and render.
 
 - Source: https://github.com/mixelpixx/kicad-mcp-server/blob/efb5ad6bfc19a165d156dc3615525d3f474d4acd/docs/SCHEMATIC_TOOLS_REFERENCE.md
+- First published 2025-04-26 (day; repository created on GitHub) · [source](https://api.github.com/repos/mixelpixx/KiCAD-MCP-Server)
 - Also called: ERC triage, headless schematic, kicad mcp, schematic authoring agent
 - 'kicad mcp' also names, in rank order: `repo:mixelpixx/kicad-mcp-server`
 

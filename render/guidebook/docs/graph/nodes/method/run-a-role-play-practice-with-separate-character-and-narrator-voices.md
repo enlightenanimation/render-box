@@ -5,6 +5,7 @@ Method · `method:run-a-role-play-practice-with-separate-character-and-narrator-
 Use one prompt that stays in character in first person and a second neutral third-person narrator that moves the scene, then judge the learner on how they handled the interaction, not on knowledge.
 
 - Source: https://github.com/thu-maic/openmaic/blob/1e614b3d203abe1058fa049a56866b15d201429c/CHANGELOG.md
+- First published 2026-03-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/THU-MAIC/OpenMAIC)
 - Also called: character prompt, narrator prompt, role play simulation
 
 ## When to use

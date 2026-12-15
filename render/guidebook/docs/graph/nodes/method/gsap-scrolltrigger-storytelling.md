@@ -5,6 +5,7 @@ Method · `method:gsap-scrolltrigger-storytelling`
 Design-system preset: main product artefact pinned while narrative updates in measured steps, progressive UI reveals, scroll-synced smooth interpolation, immersive section transitions
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/gsap-scrolltrigger-storytelling/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: sticky product story
 
 ## When to use

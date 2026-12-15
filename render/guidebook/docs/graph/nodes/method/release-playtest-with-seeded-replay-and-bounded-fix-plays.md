@@ -5,6 +5,7 @@ Method · `method:release-playtest-with-seeded-replay-and-bounded-fix-plays`
 An agent plays the release candidate on a fixed seed, classifies each finding (important, balance, old), fixes only what this release broke, then the factory replays the same seed on the fixes for a bounded number of plays; the last play can only pass or block.
 
 - Source: https://github.com/ROAM-game-org/road-machiners/blob/29f6415f67c2e059ece507d99e64e8c701794de3/factory/prompts/release-playtest.md
+- First published 2026-09-26 (day; repository created on GitHub) · [source](https://api.github.com/repos/ROAM-game-org/road-machiners)
 - Also called: playtest triage, release playtest, seed replay
 
 ## When to use

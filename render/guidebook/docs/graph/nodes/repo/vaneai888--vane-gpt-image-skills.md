@@ -7,6 +7,7 @@ Collection of GPT Image workflows as skills with examples: sticker sets, cinemat
 - Source: https://github.com/vaneai888/vane-gpt-image-skills
 - Pinned at: 82cce89548afd91367e8a5286a2e37495ee27824
 - Licence: MIT
+- First published 2026-11-05 (day; repository created on GitHub) · [source](https://api.github.com/repos/VaneAi888/vane-gpt-image-skills)
 
 ## Links
 

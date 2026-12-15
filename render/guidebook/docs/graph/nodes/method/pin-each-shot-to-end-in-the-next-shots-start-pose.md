@@ -5,6 +5,7 @@ Method · `method:pin-each-shot-to-end-in-the-next-shots-start-pose`
 For continuous generated performance (dance, fights, sports), write a timecoded shot script and a numbered panel per shot, and enforce that every shot ends exactly in the pose the next begins from, passing plates, board and key frames as references.
 
 - Source: https://github.com/scenario-labs/skills/blob/65cdc363ac004173c644c0758265946c1fcdef22/skills/scenario-seedance-storyboard/SKILL.md
+- First published 2026-08-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/scenario-labs/skills)
 - Also called: choreography video generation, continuous motion across cuts, pose handoff storyboard
 
 ## When to use

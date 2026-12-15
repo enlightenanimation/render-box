@@ -7,6 +7,7 @@ Library for adaptive-branching Monte Carlo tree search letting several LLMs coop
 - Source: https://github.com/SakanaAI/treequest
 - Pinned at: 9ca178874856eb80f7510a28f4580d2260be6fe5
 - Licence: Apache-2.0
+- First published 2025-06-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/SakanaAI/treequest)
 - Also called: ab-mcts, treequest
 
 ## Links

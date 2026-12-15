@@ -7,6 +7,7 @@ Reconstructs meshes from the same images with Hunyuan3D 2MV, TRELLIS.2 and MapAn
 - Source: https://github.com/dreamers-laboratory/image-to-3d-pipeline
 - Pinned at: ee1fce26e943c0e94c9e38d71ab9d4b91c063806
 - Licence: Apache-2.0
+- First published 2026-09-02 (day; repository created on GitHub) · [source](https://api.github.com/repos/dreamers-laboratory/image-to-3d-pipeline)
 - Also called: image to 3d comparison
 
 ## Links

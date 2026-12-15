@@ -10,3 +10,4 @@ Image format with lossy, lossless and alpha modes; used for frame sequences scru
 ## Linked from
 
 - [Chain generated clips into a scroll-scrubbed film](../method/chain-generated-clips-into-a-scroll-scrubbed-film.md) (`method:chain-generated-clips-into-a-scroll-scrubbed-film`) uses this
+- [image.die_cut](../op/image.die_cut.md) (`op:image.die_cut`) uses this

@@ -7,6 +7,7 @@ Agent skill generating design systems: palettes, font pairings, layouts and revi
 - Source: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
 - Pinned at: a3cceff753ff78e86908584bf1c36e4fbfb4365b
 - Licence: MIT
+- First published 2025-11-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/nextlevelbuilder/ui-ux-pro-max-skill)
 - Also called: design system skill
 
 ## Links

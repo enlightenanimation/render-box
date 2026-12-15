@@ -6,6 +6,7 @@ Ask a vision model to read a reference clip frame by frame and write a generatio
 
 - Source: no primary locator meeting the rule for this node type has been verified
 - Status: proposed
+- First published: unknown (no locator is recorded for it)
 - Also called: recreate a video, reference to prompt, reverse prompting
 
 ## When to use

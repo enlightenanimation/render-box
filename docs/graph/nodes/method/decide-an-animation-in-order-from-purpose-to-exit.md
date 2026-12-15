@@ -5,6 +5,7 @@ Method · `method:decide-an-animation-in-order-from-purpose-to-exit`
 Build UI motion by deciding in a fixed order: should it animate, what purpose, which tool, which properties, which curve and duration, how it is interrupted, how it exits.
 
 - Source: https://github.com/emilkowalski/skills/blob/f2a50de0df80919bea4a498af1c7d2b38bce5ebf/skills/animate-expo/SKILL.md
+- First published 2026-03-16 (day; repository created on GitHub) · [source](https://api.github.com/repos/emilkowalski/skills)
 - Also called: animation decision order, motion design checklist
 
 ## When to use

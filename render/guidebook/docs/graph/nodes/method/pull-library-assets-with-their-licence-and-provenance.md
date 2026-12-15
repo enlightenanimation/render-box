@@ -5,6 +5,7 @@ Method · `method:pull-library-assets-with-their-licence-and-provenance`
 Search an indexed local asset library, look at candidates, check licence and AI-generation status, and pull chosen files into the project with the licence and source recorded.
 
 - Source: https://github.com/digitalhobbit/assetcat/blob/e778f0724f2a73a4ebb4ec90a71c7066826e525e/skills/assetcat/SKILL.md
+- First published 2026-11-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/digitalhobbit/assetcat)
 - Also called: asset library search, asset licence check, game asset provenance
 
 ## When to use

@@ -5,6 +5,7 @@ Method · `method:refine-an-agent-harness-by-propose-probe-compose`
 Improve the prompts, tools and skills around a fixed model per task: propose harness edits, run them as probes on the same task, compose a final harness from behaviour contrasts without ground-truth scores, and keep lessons in a persistent improvement harness.
 
 - Source: https://github.com/google-research/harness2/blob/6868817518876de8fd170c6a8354daca273b6191/README.md
+- First published 2026-10-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/google-research/harness2)
 - Also called: harness optimisation, harness2, recursive harnessing
 - 'harness optimisation' also names, in rank order: `paper:meta-harness`
 - 'harness2' also names, in rank order: `repo:google-research/harness2`

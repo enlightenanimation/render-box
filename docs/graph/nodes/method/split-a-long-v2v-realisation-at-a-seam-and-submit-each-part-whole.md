@@ -5,6 +5,7 @@ Method · `method:split-a-long-v2v-realisation-at-a-seam-and-submit-each-part-wh
 When a video-edit model caps clip length, cut the clay clip at a seam, submit each part with its own source interval and local clock, and keep a record of the exact text submitted per part.
 
 - Source: https://github.com/PrevisWorld/PrevisWorld/blob/af2eab3a96323b21496e72285002ad608291afa0/data/v2v/prompts/previsworld_v2c_L3_020/wan2_7_videoedit.txt
+- First published 2026-12-01 (day; repository created on GitHub) · [source](https://api.github.com/repos/PrevisWorld/PrevisWorld)
 - Also called: long video edit, seam split, seam split v2v, segment v2v, segmented video edit, wan 2.7 video edit long clip
 
 ## When to use

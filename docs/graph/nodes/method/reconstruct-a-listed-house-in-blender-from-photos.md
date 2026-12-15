@@ -5,6 +5,7 @@ Method · `method:reconstruct-a-listed-house-in-blender-from-photos`
 Recover cameras from listing photos, build walls, openings, stairs and fixtures from measured anchors, label inferred dimensions, then match each reference view with materials and lights, rendering small CPU templates before full Cycles jobs.
 
 - Source: https://github.com/yunfanye/openhouse-3d/blob/b6e5d9b40b9f1d2c12775d8fd5e6a370897cb907/README.md
+- First published 2026-09-26 (day; repository created on GitHub) · [source](https://api.github.com/repos/yunfanye/openhouse-3d)
 - Also called: archviz blender, house from photos, listing photo reconstruction, real estate 3d
 
 ## When to use

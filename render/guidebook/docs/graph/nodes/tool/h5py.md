@@ -8,6 +8,7 @@ Reads and writes HDF5 files from Python (here the SOFA files that hold measured 
 - Pinned at: 3.16.0
 - Licence: BSD-3-Clause
 - Status: in the open image
+- First published 2014-02-01 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/h5py/#history)
 
 ## Links
 
@@ -15,4 +16,6 @@ Reads and writes HDF5 files from Python (here the SOFA files that hold measured 
 
 ## Linked from
 
+- [data.read](../op/data.read.md) (`op:data.read`) uses this
 - [render-box-audio](../skill/render-box-audio.md) (`skill:render-box-audio`) uses this
+- [render-box-scientific-dataset-visualization](../skill/render-box-scientific-dataset-visualization.md) (`skill:render-box-scientific-dataset-visualization`) uses this

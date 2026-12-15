@@ -7,7 +7,9 @@ Agent skill turning a documentary request into a narrated film: script, narratio
 - Source: https://github.com/Moh4696/cinematic-skill
 - Pinned at: bf435561c6203f90f971300efe952b68b5ec3417
 - Licence: MIT
+- First published 2026-11-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/Moh4696/cinematic-skill)
 - Also called: documentary skill, ken burns
+- 'ken burns' also names, in rank order: `skill:render-box-data-and-documentary-story`
 
 ## Links
 

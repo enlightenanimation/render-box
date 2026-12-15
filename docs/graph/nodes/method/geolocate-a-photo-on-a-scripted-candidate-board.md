@@ -5,6 +5,7 @@ Method · `method:geolocate-a-photo-on-a-scripted-candidate-board`
 Photo geolocation where scripts hold the candidate list and scoring, perception tools rank first, and the model only judges the top few; every claim must cite a command and file.
 
 - Source: https://github.com/oldcircle/geo-sleuth/blob/4f62919e0df45241148ccdd681bf51521a644534/skills/geo-sleuth/SKILL.md
+- First published 2026-09-18 (day; repository created on GitHub) · [source](https://api.github.com/repos/Oldcircle/geo-sleuth)
 - Also called: candidate board, chronolocation, photo geolocation
 
 ## When to use

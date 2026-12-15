@@ -4369,6 +4369,7 @@
   "method:reverse-prompt-a-reference-video-into-a-recreation-prompt",
   "method:rig-cloth-with-bone-chains-for-follow-through",
   "method:route-frame-checks-to-a-cheap-decision-model",
+  "method:score-video-in-code-with-composer-style-rule-sheets",
   "method:search-licensed-sound-libraries-with-provenance-while-editing",
   "method:segment-a-mesh-into-parts-before-generative-texturing",
   "method:sun-driven-painterly-post-pass",

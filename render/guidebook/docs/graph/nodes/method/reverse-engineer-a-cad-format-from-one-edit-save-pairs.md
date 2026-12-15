@@ -5,6 +5,7 @@ Method · `method:reverse-engineer-a-cad-format-from-one-edit-save-pairs`
 Learn an undocumented CAD record by saving a model before and after one edit, separating save noise by a no-edit resave, then confirming the reading against the same model exported to STEP.
 
 - Source: https://github.com/cadmpeg/cadmpeg/blob/691731eca5c2705ba6776b004e5ef39692469cff/docs/agents/solid-edge.md
+- First published 2026-07-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/cadmpeg/cadmpeg)
 - Also called: before/after save diff, byte diff CAD, format reverse engineering, proprietary CAD decoding
 
 ## When to use

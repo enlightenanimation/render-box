@@ -5,6 +5,7 @@ Method · `method:keep-proven-prompt-wording-as-data-only-prompt-kits`
 Store reusable generation wording as versioned text templates with a few named slots and choices; the kit owns words only, never the model, provider, media or output size.
 
 - Source: https://github.com/hypit-ai/hypit/blob/3297121b44aec2483d73b9f9615dfd25d85e875a/skills/hypit/references/production/prompt-kits.md
+- First published 2026-07-29 (day; repository created on GitHub) · [source](https://api.github.com/repos/hypit-ai/hypit)
 - Also called: prompt kit, prompt template, text template source
 
 ## When to use

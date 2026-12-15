@@ -5,6 +5,7 @@ Method · `method:tweak-a-design-through-live-css-variable-controls`
 Wrap an HTML artifact in a side panel whose controls (accent, type scale, density, motion, theme) rewrite CSS custom properties live and persist to localStorage, so variants are explored without re-prompting.
 
 - Source: https://github.com/nexu-io/open-design/blob/cfd8c4fa3a1eafcbc229808d1c55dd8de086924b/design-templates/tweaks/SKILL.md
+- First published 2026-04-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/nexu-io/open-design)
 - Also called: design variants, live knobs, tweak panel
 - 'tweak panel' also names, in rank order: `method:in-game-tweak-panel-writes-tuning-back-to-config`
 

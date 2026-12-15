@@ -7,6 +7,7 @@ Turns OpenStreetMap data into 3D models: glTF/GLB, OBJ, POV-Ray, 3D Tiles; CLI o
 - Source: https://github.com/tordanik/OSM2World
 - Pinned at: 8a1c17e6a25f5238ca532c9460f69401151b4fd7
 - Licence: MIT
+- First published 2012-05-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/tordanik/OSM2World)
 - Also called: city model, osm to 3d
 
 ## Links

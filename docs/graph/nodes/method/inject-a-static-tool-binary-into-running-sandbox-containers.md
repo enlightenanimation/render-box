@@ -5,6 +5,7 @@ Method · `method:inject-a-static-tool-binary-into-running-sandbox-containers`
 Ship agent tools without custom images: copy a self-contained executable into any running container and talk to it over a JSON-RPC channel, with a long-lived server process only for stateful tools.
 
 - Source: https://github.com/ukgovernmentbeis/inspect_ai/blob/e7427351624c8cbdb093c01301649e9919a17323/CHANGELOG.md
+- First published 2023-11-14 (day; repository created on GitHub) · [source](https://api.github.com/repos/UKGovernmentBEIS/inspect_ai)
 - Also called: container tools, executable injection, sandbox tools
 
 ## When to use

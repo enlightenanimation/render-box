@@ -7,6 +7,7 @@ CLI an agent can use to read, post and reply on Xiaohongshu, Douyin, Bilibili, X
 - Source: https://github.com/jackwener/opencli
 - Pinned at: 5ee6512a74cb67cad88e2e5f41c31dac0e22effa
 - Licence: Apache-2.0
+- First published 2026-03-14 (day; repository created on GitHub) · [source](https://api.github.com/repos/jackwener/OpenCLI)
 - Also called: open cli, social platform cli
 
 ## Links

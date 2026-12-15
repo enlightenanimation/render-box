@@ -7,6 +7,7 @@ Source repository · `repo:jonobr1/two.js`
 - Source: https://github.com/jonobr1/two.js
 - Pinned at: 873bcc3e68733309aec44c9f711727672dcc296e
 - Licence: MIT
+- First published 2012-09-05 (day; repository created on GitHub) · [source](https://api.github.com/repos/jonobr1/two.js)
 - Also called: twojs
 
 ## Links

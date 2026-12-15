@@ -5,6 +5,7 @@ Method · `method:recover-a-gpu-vm-from-a-zone-stockout`
 Treat ZONE_RESOURCE_POOL_EXHAUSTED as missing hardware in one zone for one shape, not quota: find sibling zones for the shape and accelerator, let bulk create pick a zone, check Spot obtainability, queue with flex-start, then add regional MIGs and reservations.
 
 - Source: https://github.com/google/skills/blob/a7d165b0d1c11f0de1ed7cbc95443c586d40367c/skills/cloud/compute-resource-availability-troubleshooting/SKILL.md
+- First published 2026-03-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/google/skills)
 - Also called: dws flex start, gpu stockout, l4 capacity, spot capacity advisor, zone resource pool exhausted
 
 ## When to use

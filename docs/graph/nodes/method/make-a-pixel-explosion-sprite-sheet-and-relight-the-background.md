@@ -5,8 +5,10 @@ Method · `method:make-a-pixel-explosion-sprite-sheet-and-relight-the-background
 Generate a fixed-camera pixel-art explosion as an animated GIF from a chat image model, cut it into a sprite sheet, then ask an image editor to relight the game background from a marked blast spot without moving any pixel.
 
 - Source: https://github.com/kasperzackgames/chatgpt-pixel-effects/blob/fafc131a74cfe1bdf5e37a1d6332006234424963/README.md
+- First published 2026-11-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/kasperzackgames/chatgpt-pixel-effects)
 - Also called: game effect, pixel art VFX, relighting, sprite sheet
-- 'sprite sheet' also names, in rank order: `method:deliver-gif-and-apng-with-shared-palette-and-decoded-output-checks`, `repo:hoanglong256/spritefx`, `method:fit-generated-art-to-engine-ready-sprite-sheets`, `method:redraw-a-game-camera-3d-guide-into-a-true-size-sprite`
+- 'game effect' also names, in rank order: `skill:render-box-game-vfx-and-particle-effect`
+- 'sprite sheet' also names, in rank order: `skill:render-box-2d-sprite-tileset-and-ui-kit`, `method:deliver-gif-and-apng-with-shared-palette-and-decoded-output-checks`, `repo:hoanglong256/spritefx`, `method:fit-generated-art-to-engine-ready-sprite-sheets`, `method:redraw-a-game-camera-3d-guide-into-a-true-size-sprite`
 
 ## When to use
 

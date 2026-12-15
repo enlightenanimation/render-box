@@ -7,6 +7,7 @@ C/C++ local inference engine for GGUF language, vision and audio models with an 
 - Source: https://github.com/ggml-org/llama.cpp
 - Pinned at: 0a59041a37667478c8dd35f5b37ed264455372ef
 - Licence: MIT
+- First published 2023-03-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/ggml-org/llama.cpp)
 - Also called: gguf, llama.cpp, local llm
 - 'local llm' also names, in rank order: `repo:mw00/project-maya`
 

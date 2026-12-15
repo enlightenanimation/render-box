@@ -5,6 +5,7 @@ Method · `method:diverge-discard-converge-writer-prompt`
 Write ten angles, drop the first three and any a helper predicts, keep three surprising-but-true, choose one; then turn, ending first, show-don't-tell, word budget, line rules, read-aloud cut of 30% and a cold-viewer check.
 
 - Source: https://github.com/sarpstar/cinecode/blob/610a8504f8348475ba788082deb576d3ea28348b/references/writer-prompt.md
+- First published 2026-11-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/sarpstar/cinecode)
 - Also called: logline divergence, narration word budget, writer prompt
 
 ## When to use

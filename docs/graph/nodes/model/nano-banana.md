@@ -6,6 +6,7 @@ Google image generation and edit model used for three-view sheets, scene stills 
 
 - Source: https://developers.googleblog.com/en/introducing-gemini-25-flash-image/
 - Licence: proprietary
+- First published 2025-08-26 (day; publication date the page declares) · [source](https://developers.googleblog.com/en/introducing-gemini-25-flash-image/)
 - Also called: Gemini image, gemini flash image, gemini image, nano banana
 - 'gemini image' also names, in rank order: `model:gemini-2-5-flash-image`, `model:nano-banana-2`
 

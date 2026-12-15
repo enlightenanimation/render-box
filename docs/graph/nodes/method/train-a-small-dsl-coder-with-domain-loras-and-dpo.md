@@ -5,6 +5,7 @@ Method · `method:train-a-small-dsl-coder-with-domain-loras-and-dpo`
 Fine-tune a small code model to write a custom DSL: compact cacheable per-domain system prompts with rules and retrieved docs, per-domain LoRAs, a unified SFT adapter, then a DPO stage, served locally behind an OpenAI-compatible endpoint.
 
 - Source: https://github.com/n1m21n/infinite/blob/9ab78341c572276e16e8495a0426a9a04eff372e/docs/research/field-coder/README.md
+- First published 2026-08-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/n1m21n/Infinite)
 - Also called: DSL code model, LoRA DPO, field coder, local coding model
 
 ## When to use

@@ -8,6 +8,7 @@ Universal Animation Library pack two, a further set of ready-made character anim
 - Pinned at: standard
 - Licence: CC0-1.0
 - Status: in the open image
+- First published 2026-01-23 (day; the pinned file's Last-Modified at its host (an earlier copy may exist)) · [source](https://opengameart.org/sites/default/files/universal_animation_library_2standard.zip)
 
 ## Links
 

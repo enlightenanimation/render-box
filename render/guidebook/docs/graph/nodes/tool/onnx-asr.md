@@ -8,6 +8,7 @@ Python package that runs speech recognition models such as Parakeet through ONNX
 - Pinned at: 0.12.0
 - Licence: MIT
 - Status: in the open image
+- First published 2025-04-21 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/onnx-asr/#history)
 
 ## Links
 

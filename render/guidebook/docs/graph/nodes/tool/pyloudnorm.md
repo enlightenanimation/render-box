@@ -8,6 +8,7 @@ Python implementation of ITU-R BS.1770 loudness measurement and normalisation fo
 - Pinned at: 0.2.0
 - Licence: MIT
 - Status: in the open image
+- First published 2018-06-20 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/pyloudnorm/#history)
 
 ## Links
 

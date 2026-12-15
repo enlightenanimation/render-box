@@ -6,6 +6,7 @@ Community LoRA that turns low-detail Google Earth screenshots into photoreal low
 
 - Source: no primary locator meeting the rule for this node type has been verified
 - Licence: unknown
+- First published: unknown (no locator; Hugging Face finds no repository by these words)
 - Also called: Google Earth upscaling, satellite to drone LoRA
 
 ## Links

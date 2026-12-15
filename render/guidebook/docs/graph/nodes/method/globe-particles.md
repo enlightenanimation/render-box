@@ -5,6 +5,7 @@ Method · `method:globe-particles`
 A WebGL/three.js particle visualisation with a dense luminous spherical core and a thinner orbital ring or disc, scoped to the globe only.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/globe-particles/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: particle globe
 
 ## When to use

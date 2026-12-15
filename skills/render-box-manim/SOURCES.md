@@ -7,3 +7,9 @@ Every sentence and every line of code in this skill was written for it; nothing 
 - awesome-skills/manim-skill, https://github.com/awesome-skills/manim-skill, MIT (LICENSE at repo root): draft low, sample frames at chosen times into a contact sheet, fix, then render high; a successful render is not visual approval.
 - Hermes Agent manim-video skill (NousResearch), https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/creative/creative-manim-video, MIT (page): plan first, check stills against the plan before the final render.
 - 3b1b/manim (ManimGL), https://github.com/3b1b/manim, MIT: read to know what not to write; it needs OpenGL, which the engine does not offer.
+
+## Lane and field notes
+
+Every note is in our own words. A source with no stated licence gave facts only.
+
+- **Yusuke710/manim-skill/skills/manim-skill/SKILL.md (MIT)**, https://github.com/Yusuke710/manim-skill: notes in `field-notes.md`.

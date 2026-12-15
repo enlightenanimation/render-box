@@ -5,6 +5,7 @@ Method · `method:rig-a-sprite-on-depth-ordered-named-layers`
 Split a character onto named layers ordered back to front (shadow, far leg, far arm, torso, head, near leg, near arm) so animation moves cels instead of redrawing pixels.
 
 - Source: https://github.com/with-pebbly/aseprite-ai-artist/blob/cd1bd2fa812b7bd2bdfb02c90462d986a33745f8/skills/rig/SKILL.md
+- First published 2026-09-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/with-pebbly/aseprite-ai-artist)
 - Also called: cel animation layers, sprite rig
 - 'sprite rig' also names, in rank order: `method:route-sprite-requests-to-a-generated-master-or-a-deterministic-renderer`
 

@@ -7,11 +7,13 @@ Turns documents or topics into native editable PowerPoint decks with shapes, cha
 - Source: https://github.com/hugohe3/ppt-master
 - Pinned at: f2f03da8f81bea8eec6ab680809fcf106cb20041
 - Licence: MIT
+- First published 2025-12-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/hugohe3/ppt-master)
 - 'ppt master' also names, in rank order: `method:hand-write-svg-slides-then-convert-to-native-pptx`
 
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- serves [render-box-slide-deck-and-presentation](../skill/render-box-slide-deck-and-presentation.md) (`skill:render-box-slide-deck-and-presentation`): docs/index/grid-toolkits.jsonl:99
 
 ## Linked from
 

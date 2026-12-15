@@ -1,0 +1,56 @@
+{
+ "kind": "render.reset.v1",
+ "fixed": {},
+ "variables": [
+  {
+   "target": "joint:slider_to_cart/qpos",
+   "uniform": {
+    "lo": [
+     -1.0
+    ],
+    "hi": [
+     1.0
+    ]
+   }
+  },
+  {
+   "target": "joint:slider_to_cart/qvel",
+   "uniform": {
+    "lo": [
+     -0.5
+    ],
+    "hi": [
+     0.5
+    ]
+   }
+  },
+  {
+   "target": "joint:cart_to_pole/qpos",
+   "uniform": {
+    "lo": [
+     -0.785398
+    ],
+    "hi": [
+     0.785398
+    ]
+   }
+  },
+  {
+   "target": "joint:cart_to_pole/qvel",
+   "uniform": {
+    "lo": [
+     -0.785398
+    ],
+    "hi": [
+     0.785398
+    ]
+   }
+  }
+ ],
+ "reject": [],
+ "settle_steps": 0,
+ "frozen": {
+  "count": 32,
+  "seed": 0
+ }
+}

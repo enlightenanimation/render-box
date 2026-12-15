@@ -5,6 +5,7 @@ Method · `method:design-platform-banners-as-multiple-art-directions-within-safe
 Gather purpose, size, content and brand, read the platform's size and safe-zone table, then build two or three distinct art directions as HTML/CSS banners and export each at exact pixel size.
 
 - Source: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/a3cceff753ff78e86908584bf1c36e4fbfb4365b/.claude/skills/banner-design/references/banner-sizes-and-styles.md
+- First published 2025-11-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/nextlevelbuilder/ui-ux-pro-max-skill)
 - Also called: ad banner, banner design, safe zone, social cover
 - 'safe zone' also names, in rank order: `verifier:short-video-face-caption-safe-zone-and-signal-qa`
 

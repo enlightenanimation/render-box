@@ -6,6 +6,7 @@ Write the object as procedural code and accept it only after a review agent sees
 
 - Source: https://github.com/physicalvision/artisan/blob/92b00324a8e1362d09d0ffeb90be26ea30479696/README.md
 - Status: proposed
+- First published 2026-10-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/physicalvision/artisan)
 - Also called: build articulated assets with a physics-checked review agent
 
 ## When to use

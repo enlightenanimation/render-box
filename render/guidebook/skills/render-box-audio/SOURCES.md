@@ -20,3 +20,4 @@ states them; "unstated" means only facts were taken and nothing may be re-hosted
 - **pyloudnorm**, https://github.com/csteinmetz1/pyloudnorm, MIT: installed in the open image (`/opt/tools/venv`); FFmpeg's `ebur128` is still the default for loudness, LRA and true peak.
 - **earshot**, https://github.com/Leonxlnx/earshot, MIT code: the "sketch unless it passes" labelling and timeline-against-cue checks (not installed).
 - **Openverse API**, https://api.openverse.org, per-item licences: search effects with `license=cc0,by` only and record each attribution.
+- LavaSR v2 (Yatharth Sharma, Apache-2.0 code and weights; Interspeech 2026, arXiv 2603.07285): https://github.com/ysharma3501/LavaSR and https://huggingface.co/YatharthS/LavaSR

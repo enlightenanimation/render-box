@@ -8,6 +8,7 @@ SELFIES, a robust string encoding of molecules in which every string is a valid 
 - Pinned at: 2.2.0
 - Licence: Apache-2.0
 - Status: in the open image
+- First published 2019-06-02 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/selfies/#history)
 
 ## Links
 
@@ -17,3 +18,4 @@ SELFIES, a robust string encoding of molecules in which every string is a valid 
 
 - [chem.run](../op/chem.run.md) (`op:chem.run`) uses this
 - [render-box-chemistry](../skill/render-box-chemistry.md) (`skill:render-box-chemistry`) uses this
+- [render-box-generators](../skill/render-box-generators.md) (`skill:render-box-generators`) uses this

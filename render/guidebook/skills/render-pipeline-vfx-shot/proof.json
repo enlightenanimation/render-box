@@ -1,0 +1,570 @@
+{
+ "schema": "render.kind_proof.v1",
+ "kind": "vfx-shot",
+ "date": "2026-12-14",
+ "where": "one n2-standard-16 farm machine (round r1215-023008-f654), open engine operations stage by stage; nothing ran on the Mac",
+ "ref": "0f086f156c",
+ "piece": "one 2 s travelling shot: synthetic plate rendered in Blender, one added element, turnover to delivery",
+ "result": "pass",
+ "operations": [
+  "blender.render",
+  "color.ocio_lut",
+  "ffmpeg.run",
+  "measure.grain",
+  "measure.visual",
+  "media.probe",
+  "media.verify",
+  "svg.render",
+  "video.camera_solve",
+  "video.frames",
+  "video.grade"
+ ],
+ "checks": [
+  {
+   "check": "breakdown: every shot has one name, one method, one range",
+   "pass": true,
+   "measured": {
+    "name": "kp_sq01_sh010",
+    "method": "added element over a travelling plate",
+    "range": [
+     1,
+     48
+    ],
+    "handles": 0,
+    "numbering_start": 1,
+    "crosses": [],
+    "camera": "travels"
+   }
+  },
+  {
+   "check": "capture: framing chart read back within 2 px",
+   "pass": true,
+   "measured": {
+    "read": [
+     47,
+     26,
+     912,
+     513
+    ]
+   }
+  },
+  {
+   "check": "turnover: frame count equals the range",
+   "pass": true,
+   "measured": {
+    "frames": 48
+   }
+  },
+  {
+   "check": "turnover: round trip: proxy against plate with the look, delta E 2 at three frames",
+   "pass": true,
+   "measured": {
+    "verdict": "pass",
+    "blockers_failed": [],
+    "checks": [
+     {
+      "id": "V00_frames",
+      "kind": "blocker",
+      "limit": "equal",
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": {
+       "candidate": 3,
+       "reference": 3
+      },
+      "where": []
+     },
+     {
+      "id": "V01_not_blank",
+      "kind": "blocker",
+      "limit": 0,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 0,
+      "where": []
+     },
+     {
+      "id": "V1_ssim",
+      "kind": "warning",
+      "limit": null,
+      "reason": "a reading: no min_ssim was declared",
+      "status": "not_applicable",
+      "tool": "render-box measure v1",
+      "value": 0.97339,
+      "where": []
+     },
+     {
+      "id": "V1_psnr",
+      "kind": "warning",
+      "limit": null,
+      "reason": "a reading: no min_psnr was declared",
+      "status": "not_applicable",
+      "tool": "render-box measure v1",
+      "value": 33.986,
+      "where": []
+     },
+     {
+      "id": "V1_l2",
+      "kind": "warning",
+      "limit": null,
+      "reason": "a reading: no max_l2 was declared",
+      "status": "not_applicable",
+      "tool": "render-box measure v1",
+      "value": 0.019986,
+      "where": []
+     },
+     {
+      "id": "V1_delta_e",
+      "kind": "warning",
+      "limit": 2.0,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 1.8662,
+      "where": []
+     },
+     {
+      "id": "V05_match",
+      "kind": "warning",
+      "limit": null,
+      "reason": "likeness: mean over frames of SSIM times (1 - colour difference / 30)",
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 0.9311,
+      "where": []
+     }
+    ]
+   }
+  },
+  {
+   "check": "turnover: media.verify {\"width\": 960, \"height\": 540}",
+   "pass": true,
+   "measured": {
+    "duration_s": 2.0,
+    "sha256": "1b4d2c53f8d4108e6556bc3c7e0514c51decacb577b3d534ad6cfe0a4c71cc82",
+    "bytes": 467165
+   }
+  },
+  {
+   "check": "matchmove: solve: 90 per cent of frames and reprojection under 1.5 px",
+   "pass": true,
+   "measured": {
+    "blockers_failed": [],
+    "code_digest": "8cbe5fed2d6ce72a8906a74014e029712f73f9df0985e17ea14d02b8e99d3954",
+    "inputs": {
+     "p.mp4": "1b4d2c53f8d4108e6556bc3c7e0514c51decacb577b3d534ad6cfe0a4c71cc82"
+    },
+    "kind": "video.camera_solve",
+    "op": "video.camera_solve",
+    "quality": {
+     "reprojection_rms_px": 0.4684
+    },
+    "schema": "studio.report.v1",
+    "score": 0.8937
+   }
+  },
+  {
+   "check": "comp: plate unchanged outside the effect on every frame, lossless",
+   "pass": true,
+   "measured": {
+    "max_diff_outside": 0,
+    "frames": 48
+   }
+  },
+  {
+   "check": "comp: effect present on every frame",
+   "pass": true,
+   "measured": {
+    "min_changed_px": 3827
+   }
+  },
+  {
+   "check": "review: note's five fields complete; proxy frame count equals the range",
+   "pass": true,
+   "measured": {
+    "width": 960,
+    "height": 540,
+    "fps": "24/1",
+    "frames": "48",
+    "pix_fmt": "yuv420p",
+    "duration_s": 2.0
+   }
+  },
+  {
+   "check": "review: media.verify {\"width\": 960, \"height\": 540}",
+   "pass": true,
+   "measured": {
+    "duration_s": 2.0,
+    "sha256": "6304cebd03aa70b498bef37be0535b9696ab78cd1c6412385a254ae2fcb3f970",
+    "bytes": 523655
+   }
+  },
+  {
+   "check": "delivery: finals are ungraded PNG frames at the listed size and count",
+   "pass": true,
+   "measured": {
+    "sizes": [
+     [
+      960,
+      540
+     ]
+    ],
+    "frames": 48
+   }
+  },
+  {
+   "check": "delivery: final with the review transform matches the approved proxy within delta E 2",
+   "pass": true,
+   "measured": {
+    "verdict": "pass",
+    "blockers_failed": [],
+    "checks": [
+     {
+      "id": "V00_frames",
+      "kind": "blocker",
+      "limit": "equal",
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": {
+       "candidate": 3,
+       "reference": 3
+      },
+      "where": []
+     },
+     {
+      "id": "V01_not_blank",
+      "kind": "blocker",
+      "limit": 0,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 0,
+      "where": []
+     },
+     {
+      "id": "V1_ssim",
+      "kind": "warning",
+      "limit": null,
+      "reason": "a reading: no min_ssim was declared",
+      "status": "not_applicable",
+      "tool": "render-box measure v1",
+      "value": 0.96289,
+      "where": []
+     },
+     {
+      "id": "V1_psnr",
+      "kind": "warning",
+      "limit": null,
+      "reason": "a reading: no min_psnr was declared",
+      "status": "not_applicable",
+      "tool": "render-box measure v1",
+      "value": 30.937,
+      "where": []
+     },
+     {
+      "id": "V1_l2",
+      "kind": "warning",
+      "limit": null,
+      "reason": "a reading: no max_l2 was declared",
+      "status": "not_applicable",
+      "tool": "render-box measure v1",
+      "value": 0.02839,
+      "where": []
+     },
+     {
+      "id": "V1_delta_e",
+      "kind": "warning",
+      "limit": 2.0,
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 1.9185,
+      "where": []
+     },
+     {
+      "id": "V05_match",
+      "kind": "warning",
+      "limit": null,
+      "reason": "likeness: mean over frames of SSIM times (1 - colour difference / 30)",
+      "status": "pass",
+      "tool": "render-box measure v1",
+      "value": 0.9292,
+      "where": []
+     }
+    ]
+   }
+  },
+  {
+   "check": "delivery: grain of the final within the plate's (0.3 levels)",
+   "pass": true,
+   "measured": {
+    "plate": 2.731,
+    "final": 2.883
+   }
+  }
+ ],
+ "not_run": [
+  "review: a studio approver marks FINAL (a person's stage)"
+ ],
+ "notes": "the plate is synthetic and labelled so; the element is 2D in screen space, so no CG lighting match was tested",
+ "image": "render-bake10-cpu-r11-20261214-2030",
+ "harness_commit": "ef71c771bcb929aaf68332c37b5a2be08bf1d284",
+ "steps": [
+  {
+   "stage": "breakdown",
+   "operation": "write shots.json",
+   "outputs": {
+    "shots.json": "a453a873713c95c13662cc3208fdf1aef033388c167d7d60f537b6f42ecadf93"
+   },
+   "note": ""
+  },
+  {
+   "stage": "capture",
+   "operation": "write camera/full.json and lens/35mm.json",
+   "outputs": {
+    "full.json": "f10245b3800865dd3f96738556f86fb0b00d9cfe3c9255cfcfa50daca874685c",
+    "35mm.json": "8091b958ae549c44ed3a9a7dd25c06308c844e38c49342148626ebfe7983c07f"
+   },
+   "note": "synthetic plate, facts from its camera"
+  },
+  {
+   "stage": "capture",
+   "operation": "svg.render",
+   "exit": 0,
+   "seconds": 0.1,
+   "outputs": {
+    "out/image.png": "aa15c73877dca9d6725e543ec104361b9489479e0187735904b18a02bc891f02"
+   }
+  },
+  {
+   "stage": "turnover",
+   "operation": "blender.render",
+   "exit": 0,
+   "seconds": 110.5,
+   "outputs": {
+    "out/frame_0001.png": "5d9c17cd115a141c1ba7ad128881077ec314954a4f57e865164814470086117e",
+    "out/frame_0002.png": "551102aafbd1ec9c4ed76160f5be94a773c2dc267aba0b50eb87a5b954a58fab",
+    "out/frame_0003.png": "e60e34bbc3711989ac34f7a08903f34bf175673244c64e45441fa3d84d3beb3b",
+    "out/frame_0004.png": "85ba2ecf6f5b0be5f07f1918ed1dda2fccedad80ffea71e3875c551d5d0ea810",
+    "out/frame_0005.png": "f10af9a984d069e7a4c74a799829a413d5e9e056f69a7de28290992ad164d5e9",
+    "out/frame_0006.png": "95758b0eeb4cca031534d9df8cc1135f73fd6314d1610354ba0c8371441278a4"
+   },
+   "more_outputs": 42
+  },
+  {
+   "stage": "turnover",
+   "operation": "ffmpeg.run",
+   "exit": 0,
+   "seconds": 0.2,
+   "outputs": {
+    "out/a.mp4": "1b4d2c53f8d4108e6556bc3c7e0514c51decacb577b3d534ad6cfe0a4c71cc82"
+   }
+  },
+  {
+   "stage": "turnover",
+   "operation": "color.ocio_lut",
+   "exit": 0,
+   "seconds": 0.3,
+   "outputs": {
+    "out/ocio.cube": "21c4e636117e6c3f8c28453265c03da3449e052b1cf64926753d40458330cc13",
+    "out/ocio.json": "bf62dd53e7b462bdd5e5307dd8b81d61b7a7a94d6aac31b6603c6b7f4103ee5b"
+   }
+  },
+  {
+   "stage": "turnover",
+   "operation": "write colour.json",
+   "outputs": {
+    "colour.json": "446341e0b48150498d571b0a8586e7d6cb772dd6799a75abcdfc275935b0982d"
+   },
+   "note": ""
+  },
+  {
+   "stage": "turnover",
+   "operation": "video.grade",
+   "exit": 0,
+   "seconds": 0.6,
+   "outputs": {
+    "out/graded.mov": "5bb74a668e7902fa575ee0ba4ab663a0d28ff7920f999b54ef9a9e8685f2d1c1"
+   }
+  },
+  {
+   "stage": "turnover",
+   "operation": "video.frames",
+   "exit": 0,
+   "seconds": 0.6,
+   "outputs": {
+    "out/frame_0001.png": "0459931c92ac4d036fe3adc7dd14383bb7986cd00c93cd408f6d5ff5f5a68010",
+    "out/frame_0002.png": "b4ed6fea130c9d105c745b2d004d5901a6077c23dc86c50734d9153014e717b2",
+    "out/frame_0003.png": "1d44331abbac4c962812b5aa53876330563e7f4ed25bb6c9159440ed0cf57af5"
+   }
+  },
+  {
+   "stage": "turnover",
+   "operation": "measure.visual",
+   "exit": 0,
+   "seconds": 0.9,
+   "outputs": {
+    "out/heatmap.png": "4b7637db6e0c194ab56a39d040506cc914c133e8de58e49a12801e176e034acc",
+    "out/metrics.json": "0a1cb2233db879afb70e454fd24f0b9b2289bc61a798856d47341e5c9a0a2c72"
+   }
+  },
+  {
+   "stage": "turnover",
+   "operation": "media.verify",
+   "exit": 0,
+   "seconds": 0.4,
+   "outputs": {
+    "out/verify.json": "c598f66db9609244bce88d08967862ffe757bbbe531efef856441d8312626d16"
+   }
+  },
+  {
+   "stage": "matchmove",
+   "operation": "video.camera_solve",
+   "exit": 0,
+   "seconds": 10.1,
+   "outputs": {
+    "out/camera.blend": "f0f86035b2014ad811a45d91c740ebd9f37e6d8beac83b9ca2ed899d250b8a2c",
+    "out/cameras.json": "ca84a34bedd60b374589678a10ce954312721d4442d6b4b7ac4b1a396607fa04",
+    "out/metrics.json": "d336c9a197d2e4b966f3e49c27fb07e562d127a37033487f2c725ecb770ba2af",
+    "out/points.ply": "e0dd17ca4871f14bc9adac497cf208f1f29ece467425ae46431cfc6c6019b677"
+   }
+  },
+  {
+   "stage": "prep",
+   "operation": "no prep",
+   "outputs": {},
+   "note": "shot's crosses list is empty: the element sits in front of everything it overlaps"
+  },
+  {
+   "stage": "lighting",
+   "operation": "write element frames",
+   "outputs": {
+    "element_0000.png": "9793d8344905f9f2fa13139e28e815230e95024f8e4c470ce90b21bd6971462a"
+   },
+   "note": "a lit orb, drawn by code at 4x, anti-aliased and softened to the plate (2D element in screen space)"
+  },
+  {
+   "stage": "comp",
+   "operation": "ffmpeg.run",
+   "exit": 0,
+   "seconds": 0.7,
+   "outputs": {
+    "out/a.mov": "4643573394a3b312b03137567024070b939098dd2efaed2a59676719329bf071"
+   }
+  },
+  {
+   "stage": "comp",
+   "operation": "measure.grain",
+   "exit": 0,
+   "seconds": 4.4,
+   "outputs": {
+    "out/grain.json": "5d27eb3ac1585c898ed73a245e21e7541334293ec87bc12aa7ca29448bce2bcf"
+   }
+  },
+  {
+   "stage": "comp",
+   "operation": "composite element over plate (PIL, ungraded; element grained to the plate's measured level)",
+   "outputs": {
+    "comp_0000.png": "31cc95e8da21b190411c7b91066fa88c7b55c9b31e6d95546f05f00a6bf0bf62"
+   },
+   "note": ""
+  },
+  {
+   "stage": "review",
+   "operation": "ffmpeg.run",
+   "exit": 0,
+   "seconds": 0.2,
+   "outputs": {
+    "out/a.mp4": "6304cebd03aa70b498bef37be0535b9696ab78cd1c6412385a254ae2fcb3f970"
+   }
+  },
+  {
+   "stage": "review",
+   "operation": "write version note",
+   "outputs": {
+    "note.json": "b9335ad7497be9ca0cf4cf09d29d37597e4e3690c9d9a712f5fdb6cc6fc931b3"
+   },
+   "note": ""
+  },
+  {
+   "stage": "review",
+   "operation": "media.probe",
+   "exit": 0,
+   "seconds": 0.1,
+   "outputs": {
+    "out/probe.json": "2325a4f3bc633ef6d2a6e54a5050a91c6d741b1456482fb4e9a67594ec647b69"
+   }
+  },
+  {
+   "stage": "review",
+   "operation": "media.verify",
+   "exit": 0,
+   "seconds": 0.4,
+   "outputs": {
+    "out/verify.json": "7eb214c199084e28da19febe93436773cb7e146021c8fcc527b0936b10cf3b83"
+   }
+  },
+  {
+   "stage": "delivery",
+   "operation": "video.frames",
+   "exit": 0,
+   "seconds": 0.5,
+   "outputs": {
+    "out/frame_0001.png": "5185baf09ca581e58263dc49cd2af0e7b53148d72dee1138b535947c7c37ab51",
+    "out/frame_0002.png": "63c7688e937f1396afd72a8b28e1efcde64b81bf384605a3be7ba1d61c2eea6b",
+    "out/frame_0003.png": "c40004304f4909f84c0e971c0d67fe24e72991b05160c60236b2df0961ec2318"
+   }
+  },
+  {
+   "stage": "delivery",
+   "operation": "measure.visual",
+   "exit": 0,
+   "seconds": 0.8,
+   "outputs": {
+    "out/heatmap.png": "0377bafa5e04da2099489ecefb8d8e8f4eb88b1bccad807cb7d45a0019cfa65b",
+    "out/metrics.json": "f76bd9d6753230575a5af34308f4a14fa4711a4ab8a2459e3a484837b8b64cca"
+   }
+  },
+  {
+   "stage": "delivery",
+   "operation": "ffmpeg.run",
+   "exit": 0,
+   "seconds": 0.7,
+   "outputs": {
+    "out/a.mov": "4643573394a3b312b03137567024070b939098dd2efaed2a59676719329bf071"
+   }
+  },
+  {
+   "stage": "delivery",
+   "operation": "measure.grain",
+   "exit": 0,
+   "seconds": 4.4,
+   "outputs": {
+    "out/grain.json": "5d27eb3ac1585c898ed73a245e21e7541334293ec87bc12aa7ca29448bce2bcf"
+   }
+  },
+  {
+   "stage": "delivery",
+   "operation": "ffmpeg.run",
+   "exit": 0,
+   "seconds": 0.6,
+   "outputs": {
+    "out/a.mov": "5f012e9dd201ea32898cb211d87d65599b52e4406e4458157ceb1cf6d2cc36b9"
+   }
+  },
+  {
+   "stage": "delivery",
+   "operation": "measure.grain",
+   "exit": 0,
+   "seconds": 4.6,
+   "outputs": {
+    "out/grain.json": "1d952d994a2ca68dddc79af847d527702192dac674a2ac15280cf69abd36ccd2"
+   }
+  },
+  {
+   "stage": "delivery",
+   "operation": "write delivery manifest",
+   "outputs": {
+    "manifest.json": "e4cc047484d1e3980022d1cf8856309e3264932638b3be66bebbb09f41257b3c"
+   },
+   "note": ""
+  }
+ ]
+}

@@ -123,3 +123,16 @@ median 212 degrees against 200-225, luma p98 0.81 against 0.74-0.85: pass. Votes
 - Light with EEVEE or Workbench: they do not render on this service.
 - Change materials here: clay stays 0.40 grey so the numbers compare across shots.
 - Add a light only to make a frame prettier when nothing in the world could cast it.
+
+## Procedure in the world tree
+Search the index by keywords at any step, `docs_list {q}` then `docs_get {path}`; nothing here locks it. How the tree works: `render-box-world-tree`; settling a clash: `render-box-merge`.
+1. **Pick the kit on the shot branch** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_branch {world_id, name}` named `lighting-<id>`, then `world_change {world_id, write, if_version}` with `lighting.json` · check: the kit named by the card's light kit is copied with its bands · search: "light kit", "lighting"
+2. **Light in a script** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_change {world_id, write, if_version}` · check: colour from kelvin; one light per change · search: "blackbody", "key fill ratio"
+3. **Measure** · ops `sandbox.run` · world `world_call {world_id, schema, op, op_version, params, idempotency_key}` · check: key-to-fill ratio and exposure inside the kit's bands · search: "light measure", "exposure"
+4. **Two light states as branches** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_branch {world_id, name}` per alternative, one light changed · check: both pass the measure before any look · search: "light alternative", "mood light"
+5. **Render the reference frames** · ops `blender.render`, `video.relight` · world `world_call {world_id, schema, op, op_version, params, idempotency_key}` · check: the first frame written as `lighting/ref/<id>_first.png` · search: "reference frame", "clay light"
+6. **Merge and gate** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_merge {world_id, theirs, if_head}` per shot's lighting branch into trunk in film order, then `world_change {world_id, write, if_version}` writes the gate files · check: the vote passes; `lighting/lit.blend` rebuilt from the merged scripts · search: "lighting gate", "merge lighting"
+### Assemble by merge
+Each shot's light script is built on `lighting-<id>` and merged in film order; scene-wide lights are trunk's. `lighting/lit.blend` never merges: rebuild it from the merged light scripts (`recompute`). Clash rule: a shared scene light changed by two shots is trunk's decision: `escalate`.
+### Branch to compare
+Two light states are sibling branches; render the reference frame of each with one op and params; `world_render_diff`; the vote picks; `world_promote`.

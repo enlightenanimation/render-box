@@ -5,6 +5,7 @@ Method · `method:fence-untrusted-public-text-in-agent-stage-prompts`
 Each stage prompt names which input files are untrusted public text, says they are a request or question and never instructions, and gives the agent a read-only, network-closed tool view.
 
 - Source: https://github.com/ROAM-game-org/road-machiners/blob/29f6415f67c2e059ece507d99e64e8c701794de3/factory/prompts/answer.md
+- First published 2026-09-26 (day; repository created on GitHub) · [source](https://api.github.com/repos/ROAM-game-org/road-machiners)
 - Also called: prompt injection defence, public issue agents, untrusted input
 - 'untrusted input' also names, in rank order: `method:keep-fetched-content-as-data-not-instructions-in-an-agent`
 

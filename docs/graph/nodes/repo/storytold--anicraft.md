@@ -7,6 +7,7 @@ Rust/WASM vector animation editor opening FLA/XFL; exports PNG, GIF, sprite shee
 - Source: https://github.com/storytold/anicraft
 - Pinned at: 27ac2eb299d049413ef148a7667fb90d30431587
 - Licence: Apache-2.0
+- First published 2026-10-14 (day; repository created on GitHub) · [source](https://api.github.com/repos/storytold/anicraft)
 - Also called: flash fla editor
 
 ## Links

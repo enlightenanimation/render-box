@@ -5,6 +5,7 @@ Method · `method:gate-an-agent-skill-release-by-scan-ablate-and-sign`
 Release a skill only after a security scan, a catalogue overlap check, a with/without-skill live eval showing it helps, a reviewed skill card, and a detached signature consumers verify.
 
 - Source: https://github.com/NVIDIA/skills/blob/27b6f9cdf524edaaabdd6a35a7eba42aecd76421/docs/agent-skill-trust-pipeline.mdx
+- First published 2026-02-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/NVIDIA/skills)
 - Also called: skill release checklist, skill signing, skill trust pipeline
 
 ## When to use

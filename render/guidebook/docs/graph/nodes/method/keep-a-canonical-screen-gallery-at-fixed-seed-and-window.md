@@ -5,6 +5,7 @@ Method · `method:keep-a-canonical-screen-gallery-at-fixed-seed-and-window`
 A checked-in set of named screenshots of every game screen, all rendered on one seed, language and smallest supported window, that agents read before rendering and rerender by name after a visual change.
 
 - Source: https://github.com/ROAM-game-org/road-machiners/blob/29f6415f67c2e059ece507d99e64e8c701794de3/game/docs/screens/README.md
+- First published 2026-09-26 (day; repository created on GitHub) · [source](https://api.github.com/repos/ROAM-game-org/road-machiners)
 - Also called: screenshot gallery, ui reference screens, visual baseline
 
 ## When to use

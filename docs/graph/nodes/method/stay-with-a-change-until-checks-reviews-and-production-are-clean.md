@@ -5,6 +5,7 @@ Method · `method:stay-with-a-change-until-checks-reviews-and-production-are-cle
 Two watch loops: before merge, poll a pull request's checks, comments and review threads until every actionable item is resolved; after release, verify what users receive (packages, production, installed plugins, late reports) through an observation window.
 
 - Source: https://github.com/thedotmack/claude-mem/blob/0714da95abbb43b5158215275f6e5583562152e8/plugin/skills/babysit/SKILL.md
+- First published 2025-08-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/thedotmack/claude-mem)
 - Also called: babysit pr, childhood, post-release verification, watch ci
 - 'babysit pr' also names, in rank order: `method:coordinate-many-agents-on-one-kernel-through-claimed-reported-failures`
 

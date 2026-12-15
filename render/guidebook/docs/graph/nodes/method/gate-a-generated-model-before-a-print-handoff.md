@@ -5,6 +5,7 @@ Method · `method:gate-a-generated-model-before-a-print-handoff`
 Before sending a generated mesh to a slicer or print service, check it is closed, has printable wall thickness and the intended physical size, and show problems on screen first.
 
 - Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/prompts/archive/141-forge-hardening-41-print-pipeline.md
+- First published 2026-01-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/nirholas/three.ws)
 - Also called: 3d print check, printability
 
 ## When to use

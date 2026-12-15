@@ -5,6 +5,7 @@ Method · `method:build-a-page-from-an-approved-comp-as-a-measured-contract`
 Treat an approved mockup image as a spatial contract: map its visible regions, decide per region whether code draws it or a cleaned raster plate ships, produce plates from crops, review plates and plan before code, then measure fidelity.
 
 - Source: https://github.com/pbakaus/impeccable/blob/866676875ba92d3c60f4db37c2da0766d5f57f0b/docs/COMP-FIDELITY.md
+- First published 2025-11-16 (day; repository created on GitHub) · [source](https://api.github.com/repos/pbakaus/impeccable)
 - Also called: asset plates, comp-led build, mockup to code, region map
 
 ## When to use

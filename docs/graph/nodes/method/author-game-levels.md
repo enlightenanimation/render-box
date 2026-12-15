@@ -5,6 +5,7 @@ Method · `method:author-game-levels`
 Treat architecture as gameplay communication on one walkable plane: routes, encounter zones, landmarks, objectives and motivated lighting in deterministic level data, with assertions that collision, navigation and zones agree.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-development/author-game-levels/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: encounter zones, level design
 
 ## When to use

@@ -7,6 +7,7 @@ Small Godot GDScript RPG placing pixel sprites in a lit 3D diorama; every textur
 - Source: https://github.com/katryo/claude-hd2d-godot
 - Pinned at: ec150a9aad8483712f4e6e07bdc7363d5094cc63
 - Licence: unknown
+- First published 2026-10-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/katryo/claude-hd2d-godot)
 - Also called: hd-2d, lumen hollow, procedural godot rpg
 
 ## Links

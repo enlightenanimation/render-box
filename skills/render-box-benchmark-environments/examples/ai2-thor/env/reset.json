@@ -1,0 +1,52 @@
+{
+ "kind": "render.reset.v1",
+ "fixed": {},
+ "variables": [
+  {
+   "target": "body:apple/pos.xy",
+   "uniform": {
+    "lo": [
+     -0.9,
+     -0.25
+    ],
+    "hi": [
+     0.9,
+     0.25
+    ]
+   },
+   "on": "countertop_top"
+  }
+ ],
+ "reject": [],
+ "settle_steps": 300,
+ "not_in_the_form": [
+  {
+   "variable": {
+    "target": "joint:fridge_door_hinge",
+    "dist": "choice",
+    "values": [
+     0.0,
+     0.0,
+     -1.2
+    ],
+    "note": "ProcTHOR's object_states.py randomises openness"
+   }
+  },
+  {
+   "variable": {
+    "target": "robot/base",
+    "dist": "uniform",
+    "lo": [
+     0.8,
+     0.8,
+     -3.14
+    ],
+    "hi": [
+     3.2,
+     2.6,
+     3.14
+    ]
+   }
+  }
+ ]
+}

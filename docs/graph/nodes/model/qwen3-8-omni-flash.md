@@ -6,6 +6,7 @@ Omni model with 1M context taking text, image, up to 60 minutes of audio and vid
 
 - Source: https://qwen.ai/blog?id=qwen3.8-omni-flash
 - Licence: proprietary
+- First published: unknown (the blog renders by script; its markup declares no date)
 
 ## Links
 

@@ -5,7 +5,9 @@ Method · `method:keep-every-quality-target-in-one-registry`
 One registry file owns every metric target, gate and exception; measuring tools only print rows; new metrics start as report-only and become release gates once met; exceptions must cite a dated finding.
 
 - Source: https://github.com/n1m21n/infinite/blob/39ec718d970ba72913176c8c6ee0b07e9a7e9381/.claude/skills/quality-system/SKILL.md
+- First published 2026-08-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/n1m21n/Infinite)
 - Also called: metric gate, quality registry, scoreboard
+- 'scoreboard' also names, in rank order: `skill:render-box-channel-and-broadcast-package`
 
 ## When to use
 

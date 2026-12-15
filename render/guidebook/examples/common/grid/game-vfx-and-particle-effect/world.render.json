@@ -1,0 +1,21 @@
+{
+ "goal": "A one-second hit burst: a bright core, an expanding ring and 12 sparks, on black for additive blending.",
+ "style": "stylised VFX: three values, hard-edged shapes, anticipation 2 frames, peak at frame 4, gone by frame 30",
+ "checks": [
+  "The first and last frames are black",
+  "Peak brightness lands within the first 5 frames",
+  "The effect stays inside the middle 90% of the square"
+ ],
+ "op": "glsl.render",
+ "params": {
+  "shader": "src/burst.frag",
+  "seconds": 1.0,
+  "width": 512,
+  "height": 512,
+  "fps": 30
+ },
+ "sources": [
+  "src/burst.frag",
+  "src/look.md"
+ ]
+}

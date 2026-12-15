@@ -5,6 +5,7 @@ Method · `method:pick-a-code-modelling-construction-per-part`
 A table matching each part's shape need to one bpy construction: skin over joint chains, lofted sections, lathed profiles, extruded outlines, bevelled curves, solidified grids, booleans, arrays, shrinkwrapped low cages, decimated LODs.
 
 - Source: https://github.com/majidmanzarpour/blender-game-skills/blob/f5a1a73aad4a75911185df76dcafd60b1a506c6d/skills/blender-image-to-3d/references/categories.md
+- First published 2026-09-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/majidmanzarpour/blender-game-skills)
 - Also called: code modelling, loft lathe skin modifier, procedural modeling bpy
 - 'code modelling' also names, in rank order: `method:rebuild-a-reference-image-object-as-code-built-threejs-mesh`
 

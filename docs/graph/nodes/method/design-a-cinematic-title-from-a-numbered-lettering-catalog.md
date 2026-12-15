@@ -5,6 +5,7 @@ Method · `method:design-a-cinematic-title-from-a-numbered-lettering-catalog`
 Design a film title wordmark and title frame by picking from numbered Chinese and English lettering styles, opening the actual sample images, preserving any supplied text, lettering draft or scene, and generating only the missing parts.
 
 - Source: https://github.com/WoYun520/gif-factory/blob/e89003a4a6ca4fd0e9e39c8859851b58c82bc368/skills/cinematic-title-lettering/assets/style-catalog/handwriting/scene-prompts.json
+- First published 2026-11-05 (day; repository created on GitHub) · [source](https://api.github.com/repos/WoYun520/gif-factory)
 - Also called: hand lettered wordmark, movie title lettering, title card design
 
 ## When to use

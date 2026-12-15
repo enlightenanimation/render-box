@@ -7,6 +7,7 @@ Python package rendering RGB, normal, depth, semantic maps and skeletons of 3D s
 - Source: https://github.com/huanngzh/bpy-renderer
 - Pinned at: 3ebb94dde9c63fb52aaa2e5f8b1ad3b03060b14c
 - Licence: unknown
+- First published 2024-02-02 (day; repository created on GitHub) · [source](https://api.github.com/repos/huanngzh/bpy-renderer)
 - Also called: blender multipass
 
 ## Links

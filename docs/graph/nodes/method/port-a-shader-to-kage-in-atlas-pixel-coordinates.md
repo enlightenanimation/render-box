@@ -5,6 +5,7 @@ Method · `method:port-a-shader-to-kage-in-atlas-pixel-coordinates`
 Translate GLSL, Shadertoy, HLSL or Godot shaders into Ebitengine's Kage by working in pixel units relative to each image's atlas origin, sampling in source 0's space and returning premultiplied alpha.
 
 - Source: https://github.com/hajimehoshi/ebiten/blob/35c627a775c9e92c6ed78a579e494e83fb03a9e0/skills/writing-kage-shaders/SKILL.md
+- First published 2013-06-16 (day; repository created on GitHub) · [source](https://api.github.com/repos/hajimehoshi/ebiten)
 - Also called: ebitengine shader port, kage shader, shadertoy to kage
 - 'kage shader' also names, in rank order: `repo:hajimehoshi/ebiten`
 

@@ -8,6 +8,7 @@ NVIDIA Parakeet TDT 0.6B v3 speech recognition model, quantised to int8, for fas
 - Pinned at: 8f23f0c03c8761650bdb5b40aaf3e40d2c15f1ce
 - Licence: CC-BY-4.0
 - Status: in the open image
+- First published 2025-08-16 (day; first commit of the model repository) · [source](https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx/commits/main)
 
 ## Links
 

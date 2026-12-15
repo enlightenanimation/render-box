@@ -5,6 +5,7 @@ Method · `method:cut-video-dit-cost-with-few-step-loras-sparse-attention-and-dr
 Run an open video diffusion transformer faster by applying distilled 2-4 step LoRAs, block-sparse attention, quantised linear layers and half-size draft first steps, checking each stage against a reference implementation.
 
 - Source: https://github.com/mmh3-org/mmh3/blob/63594b5070ac7a83403418362c759aab006e207f/docs/README.md
+- First published 2026-09-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/mmh3-org/mmh3)
 - Also called: MiniMax H3 local, NVFP4, draft steps, few-step LoRA, sparse attention video
 
 ## When to use

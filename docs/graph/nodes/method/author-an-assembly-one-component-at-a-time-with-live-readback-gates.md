@@ -5,6 +5,7 @@ Method · `method:author-an-assembly-one-component-at-a-time-with-live-readback-
 Keep one headful editor session open; for each component define its contract and local datum in SI metres, build one small plan, apply it, then stop until a typed scene readback and a scripted gate agree with what the screenshot shows before starting the next component.
 
 - Source: https://github.com/LunCoSim/lunco-sim/blob/640896eb14dd3d3fa05a08bbbdb142a4c45cd1c7/skills/interactive-component-authoring/SKILL.md
+- First published 2022-05-20 (day; repository created on GitHub) · [source](https://api.github.com/repos/LunCoSim/lunco-sim)
 - Also called: assembly editor, checkpoint loop, component by component, interactive authoring
 
 ## When to use

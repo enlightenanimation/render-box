@@ -7,6 +7,7 @@ Local pipeline: picture or sentence to cleaned, retopologised, textured, rigged 
 - Source: https://github.com/sifuintheshell/effigy
 - Pinned at: e0eb0c038c6311e8d9b34bc9479d5d144b4edff6
 - Licence: MIT
+- First published 2026-10-14 (day; repository created on GitHub) · [source](https://api.github.com/repos/SifuInTheShell/Effigy)
 - Also called: Effigy
 - 'effigy' also names, in rank order: `method:make-game-ready-assets-as-versioned-library-jobs`
 

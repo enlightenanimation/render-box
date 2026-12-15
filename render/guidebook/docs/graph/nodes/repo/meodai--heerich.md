@@ -7,6 +7,7 @@ Renders voxel scenes as plain SVG polygons with CSG; faces styleable by CSS; exp
 - Source: https://github.com/meodai/heerich
 - Pinned at: 10d43c388d385c6e0b1619029b9e3be758a709ce
 - Licence: MIT
+- First published 2026-03-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/meodai/heerich)
 
 ## Links
 

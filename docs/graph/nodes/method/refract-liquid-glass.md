@@ -5,7 +5,9 @@ Method · `method:refract-liquid-glass`
 Build draggable glass panels that bend the scene behind them through a rounded lip, with responsive rim reflections and elastic motion, tested against a thin straight test target.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/ui/refract-liquid-glass/SKILL.md
-- Also called: liquid glass, refraction panel
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
+- Also called: liquid glass, liquid glass React components, refraction panel, 液态玻璃折射效果
+- 'liquid glass' also names, in rank order: `style:glass-and-liquid-gloss`
 
 ## When to use
 

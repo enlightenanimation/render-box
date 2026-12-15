@@ -5,6 +5,7 @@ Method · `method:expand-a-terse-generation-prompt-into-a-five-component-prompt`
 Rewrite a short image or video prompt into one self-contained prompt covering subject, action, setting, camera and lighting/style, optionally add domain vocabulary, strip low-signal quality boosters deterministically, and fall back to the original on any failure.
 
 - Source: https://github.com/ffroliva/gflow-cli/blob/4e1821b303ce87f7408ff015fcd91421fb1e6816/docs/PROMPT_EXPANSION.md
+- First published 2026-05-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/ffroliva/gflow-cli)
 - Also called: creative director, prompt expansion, prompt rewriter, veo prompt formula
 - 'prompt expansion' also names, in rank order: `method:refine-short-video-prompts-into-structured-captions`, `model:lightx2v/minimax-h3-prompt-rewriter-qwen3.8-27b-ref2va`
 - 'prompt rewriter' also names, in rank order: `method:rewrite-an-image-request-in-ordered-committed-steps`

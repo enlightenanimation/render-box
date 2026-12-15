@@ -5,6 +5,7 @@ Method · `method:split-bug-hunts-into-read-only-hunters-and-test-first-fixers`
 A coordinator cuts the code into surfaces, launches fresh read-only hunter agents that may only write failing scratch tests and findings, hands those tests to separate fixer agents that fix test-first with one commit per finding, then verifies and lands the fixes itself.
 
 - Source: https://github.com/beamivalice/sushi/blob/9f3e41001f3534caf15171c711d53ff6f7199c2c/.claude/skills/splithunt/SKILL.md
+- First published 2026-09-20 (day; repository created on GitHub) · [source](https://api.github.com/repos/beamivalice/sushi)
 - Also called: adversarial bug hunt, hunter fixer agents, splithunt, test-first fix
 
 ## When to use

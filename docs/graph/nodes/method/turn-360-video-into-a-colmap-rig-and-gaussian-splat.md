@@ -5,6 +5,7 @@ Method · `method:turn-360-video-into-a-colmap-rig-and-gaussian-splat`
 Pick sharp, moving frames from 360 footage, split each equirect into a fixed rig of pinhole views with known relative rotations, mask the operator, solve with COLMAP, then train gsplat with holdout metrics and export PLY and SPZ.
 
 - Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/prompts/archive/334-insta360-04-pano-sfm-stage.md
+- First published 2026-01-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/nirholas/three.ws)
 - Also called: 360 gaussian splatting, insta360 splat, pano sfm
 
 ## When to use

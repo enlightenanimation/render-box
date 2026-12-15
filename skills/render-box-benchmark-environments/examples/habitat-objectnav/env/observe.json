@@ -1,0 +1,24 @@
+{
+ "keys": [
+  {
+   "name": "base_pos",
+   "read": "body:base_link/pos",
+   "dim": 3
+  },
+  {
+   "name": "base_quat",
+   "read": "body:base_link/quat",
+   "dim": 4
+  },
+  {
+   "name": "base_linvel",
+   "read": "body:base_link/linvel",
+   "dim": 3
+  }
+ ],
+ "not_in_the_form": [
+  {
+   "cameras": "the benchmark's RGB (and depth) cameras; the form holds no camera read"
+  }
+ ]
+}

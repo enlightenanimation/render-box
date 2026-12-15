@@ -6,6 +6,7 @@ Treat the denoising chain as a tree and spend extra compute on tree search guide
 
 - Source: https://github.com/vineetjain96/diffusion-tree-sampling/blob/2786543e35300cd5391c747def7c155ac084b8f7/src/core/sampling/mcts_parallel.py
 - Status: proposed
+- First published 2025-06-19 (day; repository created on GitHub) · [source](https://api.github.com/repos/vineetjain96/Diffusion-Tree-Sampling)
 - Also called: DTS, MCTS diffusion, inference-time alignment
 - 'dts' also names, in rank order: `repo:vineetjain96/diffusion-tree-sampling`
 

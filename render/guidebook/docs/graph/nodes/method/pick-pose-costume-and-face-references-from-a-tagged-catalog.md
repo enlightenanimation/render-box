@@ -5,6 +5,7 @@ Method · `method:pick-pose-costume-and-face-references-from-a-tagged-catalog`
 Split a character request into pose, outfit and face/hair parts, look each up in a tagged catalog of reference images, offer two or three candidates, and feed the chosen references to a multi-image edit workflow.
 
 - Source: https://github.com/anhao/ai-pose-gallery-zh/blob/8b6243fb8d5329f4ed12efa1b1f1137908d49c92/skills/portrait-reference/SKILL.md
+- First published 2026-10-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/anhao/ai-pose-gallery-zh)
 - Also called: costume reference, portrait reference, pose reference, qwen image edit 3 images, reference library
 - 'costume reference' also names, in rank order: `method:scope-reference-images-by-role-in-asset-sheet-prompts`
 - 'pose reference' also names, in rank order: `method:compose-an-image-generation-brief-from-ordered-catalog-reference-urls`

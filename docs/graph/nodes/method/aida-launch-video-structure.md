@@ -5,6 +5,7 @@ Method · `method:aida-launch-video-structure`
 Order a product launch video by attention-interest-desire-action: state the problem, introduce the product, show use cases rather than features, end with a call to action that carries an incentive.
 
 - Source: no primary locator meeting the rule for this node type has been verified
+- First published: unknown (no locator is recorded for it)
 
 ## When to use
 

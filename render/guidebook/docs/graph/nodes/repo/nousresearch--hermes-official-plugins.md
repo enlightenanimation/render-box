@@ -7,6 +7,7 @@ Plugin catalogue for the Hermes agent: delegation with model routes, sandbox bac
 - Source: https://github.com/nousresearch/hermes-official-plugins
 - Pinned at: 49283ed8d9b2e96918cc732e631fa49234dfacbb
 - Licence: MIT
+- First published 2026-10-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/NousResearch/hermes-official-plugins)
 - Also called: hermes plugins, nous hermes agent plugins
 
 ## Links

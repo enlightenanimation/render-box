@@ -5,6 +5,7 @@ Method · `method:snap-ai-pixel-art-to-true-grid-and-palette`
 Generated pixel art has uneven pixel sizes and stray colours; detect the true pixel pitch, resample one value per cell, and map to a strict palette before using it as an asset.
 
 - Source: https://github.com/KennethJAllen/proper-pixel-art/blob/acc40ed0169366b2f26b58a05a7062e24e716a81/proper_pixel_art/image.py
+- First published 2024-09-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/KennethJAllen/proper-pixel-art)
 - Also called: downscale to native pixels, fix ai pixel art, pixel snapper
 - 'fix ai pixel art' also names, in rank order: `repo:hugo-dz/spritefusion-pixel-snapper`
 - 'pixel snapper' also names, in rank order: `repo:hugo-dz/spritefusion-pixel-snapper`

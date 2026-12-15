@@ -5,6 +5,7 @@ Method · `method:3d-sky-rays`
 Crepuscular rays from a sky mask radially blurred toward the projected sun, shaped by roofs and foliage, with controlled foreground spill and measured cost.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/3d/3d-sky-rays/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: crepuscular rays, god rays, sun shafts
 
 ## When to use

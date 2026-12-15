@@ -5,6 +5,7 @@ Method · `method:learn-pacing-from-a-reference-clip-and-pin-fonts-before-genera
 For agent-made HTML videos, give a sub-minute reference clip to copy rhythm and shot language, and fix fonts before generation because defaults fail.
 
 - Source: no primary locator meeting the rule for this node type has been verified
+- First published: unknown (no locator is recorded for it)
 - Also called: pin fonts first, reference clip pacing
 
 ## When to use

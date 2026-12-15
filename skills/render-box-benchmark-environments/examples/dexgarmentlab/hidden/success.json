@@ -1,0 +1,34 @@
+{
+ "kind": "render.predicate.v1",
+ "success": {
+  "and": [
+   {
+    "atom": "spread",
+    "a": "set:garment",
+    "axis": "y",
+    "lt": 0.12
+   },
+   {
+    "atom": "height",
+    "a": "set:garment",
+    "lt": 0.88
+   }
+  ]
+ },
+ "reward": [
+  {
+   "atom": "spread",
+   "a": "set:garment",
+   "axis": "y",
+   "tolerance": {
+    "lo": null,
+    "hi": 0.12,
+    "margin": 0.1
+   }
+  }
+ ],
+ "native": {
+  "success": "the garment's keypoints reach the folded pose within the task's tolerance (unverified)",
+  "threshold": "unverified: the garment's extent across y under 0.12 m (from 0.2 m) is ours; the cloth is a MuJoCo flexcomp of ours whose vertices are the set the predicate reads"
+ }
+}

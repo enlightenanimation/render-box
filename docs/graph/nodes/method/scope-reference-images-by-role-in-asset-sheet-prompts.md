@@ -5,6 +5,7 @@ Method · `method:scope-reference-images-by-role-in-asset-sheet-prompts`
 An asset image prompt states its purpose (actor, character, scene, prop, costume), fixed display defaults, and for every attached reference exactly what to keep from it and what not to inherit.
 
 - Source: https://github.com/forget-c/jellyfish/blob/f85abf5bae79ab5bc17f2a2ea0d13b5e647e51ff/backend/app/services/studio/generation/asset_image/prompt_rules.py
+- First published 2026-03-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/Forget-C/Jellyfish)
 - Also called: character sheet prompt, costume reference, identity reference, prop sheet prompt, reference image roles
 - 'costume reference' also names, in rank order: `method:pick-pose-costume-and-face-references-from-a-tagged-catalog`
 - 'reference image roles' also names, in rank order: `method:separate-style-identity-and-first-frame-references-for-shot-prompts`

@@ -5,8 +5,10 @@ Method · `method:vectorize-a-raster-logo-by-complexity-ladder-then-animate-to-i
 Fit the logo with the lowest-complexity geometry that passes overlay QA (primitives, composites, then curves), with edge smoothness as a hard gate and IoU maximised, structure it into semantic parts, and choreograph motion that ends exactly on the verified static vector.
 
 - Source: https://github.com/vibe-motion/skills/blob/f558ec411484b7b20893dff0a1d4408dd386044c/pixel2motion/SKILL.md
+- First published 2026-03-17 (day; repository created on GitHub) · [source](https://api.github.com/repos/vibe-motion/skills)
 - Also called: logo animation, logo reveal, logo vectorization, pixel to svg
-- 'logo animation' also names, in rank order: `method:vectorize-a-logo-for-motion-before-animating`
+- 'logo animation' also names, in rank order: `skill:render-box-title-and-logo-sting`, `method:vectorize-a-logo-for-motion-before-animating`
+- 'logo reveal' also names, in rank order: `skill:render-box-title-and-logo-sting`
 
 ## When to use
 

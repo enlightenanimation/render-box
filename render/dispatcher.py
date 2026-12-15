@@ -418,7 +418,8 @@ from dataclasses import dataclass, field, replace as dc_replace
 from pathlib import Path
 from typing import Any, Callable, Iterator, Mapping, Sequence
 
-from .ops import OPS, OpSpec, image_carries_of, reuses, shares
+from .ops import OPS, PUBLIC_VIDEO, OpSpec, egress_hosts, gpu_bound, image_carries_of, reuses, shares
+from .weightsets import NotMirrored
 from .protocol import (KEEP_WARM_MAX_S, KEEP_WARM_S, LINE_MAX_S, OUTPUT_MAX_BYTES, PRIORITIES, TRAINING, SCENE_ACTIONS, SESSION_FAMILIES, BLENDER_SESSION_DEFAULT_MEMORY_GIB, CarriedCall, Input, RenderCall, RenderRefusal, RenderResult,
                        SHA256_RE, SessionOpen, SessionRecord, Tenant, WorkerCall, WorkerResult, WorkerSession, WorldLoad,
                        TERMINAL_STATES, UPLOAD_DEFAULT_SCOPE, canonical_sha256, egress_triple, inputs_sha256, is_error_code, iso, joined,
@@ -1349,6 +1350,14 @@ class _Warm:
     riders: set[str] = field(default_factory=set)
     asked_at: float | None = None
     abandoned: bool = False
+    #: The machine kinds the op it was made for could be given (``OpSpec.machines``: ``cpu``, ``l4``, ``g4``), which the
+    #: image a kind boots follows; empty when not known. An idle machine goes only to an op that runs on every one of
+    #: them, so a GPU-only op never lands on a CPU machine that lacks its tools (``_idle_machine``).
+    machines: tuple[str, ...] = ()
+
+    def runs(self, spec: Any) -> bool:
+        """Whether this machine can serve ``spec``: every kind it could be is one the op runs on (unknown: none)."""
+        return bool(self.machines) and set(self.machines) <= set(spec.machines)
     #: Its call gives it back once its items on it end, and seats no new one there (fair share, module docstring,
     #: Admission): its tenant and scope hold more than their share while another waits in line.
     draining: bool = False
@@ -1520,8 +1529,11 @@ class Dispatcher:
                  poll_interval_s: float = POLL_INTERVAL_S, library: Any = None, worlds: Any = None,
                  carries: Callable[[str], Mapping[str, Any]] = image_carries_of, leases: Any = None,
                  peers: Any = None, training_usd_h: float | None = None,
-                 unit_usd_h: Callable[[str], float | None] | None = None) -> None:
+                 unit_usd_h: Callable[[str], float | None] | None = None, weights: Any = None) -> None:
         self.tiers, self.staging, self.ledger, self.ops = dict(tiers), staging, ledger, dict(ops)
+        #: The engine's weights store (``weightsets.WeightStore``), or None: ``links(op, ttl_s)`` gives the worker's
+        #: call a fresh read link for each file of the sets the op needs. The engine sets it when it was not given.
+        self.weights = weights
         self.carries = carries
         #: The render library (``library.store.Library``): ``sign_file(sha256, ttl_s, ref=)`` gives each attempt's library
         #: inputs fresh links, by the hashes frozen at acceptance.
@@ -1694,11 +1706,35 @@ class Dispatcher:
         rec = self._read(call_id)
         return rec.tenant, rec.scope
 
+    def world_renders(self, tenant: str, scope: Any, world_id: str, version: int | None = None, *,
+                      match: Callable[[RenderCall], bool] | None = None) -> list[RenderResult]:
+        """The top-level calls that loaded this world (one version of it when ``version`` is given), newest first,
+        while the engine holds their records; ``match`` narrows them by the call (a recipe step's op and params). A
+        render diff also loads a world; it is a measure, so it is left out."""
+        scope = scope_of(scope)
+        rows = [c.result for c in [*self._calls.values(), *self._peer_records()]
+                if c.tenant == tenant and c.parent is None and c.call.world is not None
+                and c.call.world.id == world_id and "to" not in c.call.world.sent
+                and scope_of(c.call.scope) == scope and (version is None or c.call.world.version == version)
+                and (match is None or match(c.call))]
+        order = sorted(enumerate(rows), key=lambda row: (row[1].created_at or "", row[0]), reverse=True)
+        return [result for _, result in order]
+
     def list(self, tenant: str, scope: str, tag: str | None, open_only: bool = False) -> list[RenderResult]:
         """The tenant's calls in ``scope`` (``upload_scope``) with ``tag``; open ones only with ``open_only``."""
         return [c.result for c in [*self._calls.values(), *self._peer_records()]
                 if c.tenant == tenant and c.parent is None and (tag is None or c.call.tag == tag)
                 and (not open_only or not c.result.terminal) and c.scope == scope]
+
+    async def read_output(self, call_id: str, path: str, max_bytes: int) -> bytes | None:
+        """The bytes of one staged output of a finished call, read by the engine itself: None when the call holds no
+        output by that path, the output is over ``max_bytes``, or its bytes are gone."""
+        rec = self._read(call_id)
+        out = next((o for o in rec.result.outputs if o.get("path") == path), None)
+        blob = ((rec.grants or {}).get("output_blobs") or {}).get(path)
+        if out is None or blob is None or int(out.get("bytes") or 0) > max_bytes:
+            return None
+        return await self.staging.read(blob)
 
     async def view(self, call_id: str) -> RenderResult:
         """The record with its staging links fresh. Every staging output keeps one read link that expires a day after
@@ -2409,14 +2445,15 @@ class Dispatcher:
         now = self.clock()
         for warm in self._warm.values():
             if (warm.busy is None and warm.state_key is None and warm.tenant == tenant.name and warm.tag == tag
-                    and warm.image_id == image and warm.cls == spec.cls and (warm.idle_since is None or now - warm.idle_since <= WARM_TTL_S)):
+                    and warm.image_id == image and warm.cls == spec.cls and warm.runs(spec)
+                    and (warm.idle_since is None or now - warm.idle_since <= WARM_TTL_S)):
                 return None
         idle = sum(1 for w in self._warm.values() if w.busy is None)
         if self._aca_running() + idle >= self.max_workers:
             return None
         name = spec.worker_name(_new_id("rp_", tenant.name, str(tag), f"{now}:{len(self._warm)}"))
         warm = _Warm(name=name, tenant=tenant.name, image_id=image, cls=spec.cls, sandbox_id=None, handle={},
-                     tier=spec.tier, idle_since=now, tag=tag, prepared=True)
+                     tier=spec.tier, idle_since=now, tag=tag, prepared=True, machines=tuple(spec.machines))
         self._warm[name] = warm
         warm.creating = asyncio.get_running_loop().create_task(self._prepare(warm, spec, tenant))
         self._tasks.add(warm.creating)
@@ -2427,7 +2464,7 @@ class Dispatcher:
         """The prepared worker's create; a failed one leaves the warm set (its call then makes its own worker)."""
         try:
             handle = await self.tiers[spec.tier].prepare(spec, warm.name, tenant=tenant.name, tag=warm.tag,
-                                                         image_id=warm.image_id, hosts=self._hosts(tenant))
+                                                         image_id=warm.image_id, hosts=self._hosts(tenant, spec))
         except Exception:  # noqa: BLE001 - the call that would have taken it makes its own worker
             if self._warm.get(warm.name) is warm and warm.prepared:
                 self._warm.pop(warm.name, None)
@@ -2542,7 +2579,9 @@ class Dispatcher:
         if call.items and shares(spec, call.hold_s) and not call.session_id:
             # a unit is a machine of the call, seats items each; items on states ask the same machines, one state each
             want = self._machines_needed(spec, call.item_count)
-        plain = not call.items and reuses(spec, call.hold_s) and not call.session_id
+        # a call bound to a GPU machine (an EEVEE render) takes no reused machine: an idle one may be a CPU machine
+        plain = (not call.items and reuses(spec, call.hold_s) and not call.session_id
+                 and not gpu_bound(spec, call.params))
         lineable = self._lineable(spec, call)
         # others already in line go first: a new call joins the line behind them (it may still be served at once)
         line_busy = lineable and bool(self._in_line())
@@ -3268,6 +3307,8 @@ class Dispatcher:
         if rec.call.session_id or self._on_states(rec):
             return False
         spec = self.ops[rec.call.op]
+        if gpu_bound(spec, rec.call.params):   # its machine is a GPU one of its own (``ops.gpu_bound``)
+            return False
         if rec.parent is None and not rec.children and not rec.call.items:
             return reuses(spec, rec.call.hold_s)
         return shares(spec, rec.call.hold_s)
@@ -3475,13 +3516,15 @@ class Dispatcher:
         return bool(machines) or rec.create_failures < MACHINE_CREATE_TRIES
 
     def _idle_machine(self, tenant: str, call: RenderCall, spec: OpSpec) -> _Warm | None:
-        """An up, idle machine of the call's tenant, scope, image and class inside its idle hold, any op, or None.
+        """An up, idle machine of the call's tenant, scope, image and class inside its idle hold, any op whose machine
+        kinds cover every kind it could be (``_Warm.machines``), or None.
         Claiming nothing: ``_take_idle_machine`` and ``submit``'s idle-first both match through this one rule."""
         now, scope, image = self.clock(), self._scope(call), self._image(call, spec)
         for warm in self._warm.values():
             if (warm.shared and warm.busy is None and warm.sandbox_id is not None and not warm.abandoned
                     and warm.tenant == tenant and warm.tag == scope and warm.image_id == image
-                    and warm.cls == spec.cls and warm.idle_since is not None and now - warm.idle_since <= MACHINE_IDLE_S):
+                    and warm.cls == spec.cls and warm.idle_since is not None and now - warm.idle_since <= MACHINE_IDLE_S
+                    and warm.runs(spec)):
                 return warm
         return None
 
@@ -3505,7 +3548,7 @@ class Dispatcher:
             if (warm.shared and owner is not None and owner.parent is None and not owner.children
                     and not owner.result.terminal and not warm.abandoned
                     and warm.tenant == tenant and warm.tag == scope and warm.image_id == image and warm.cls == spec.cls
-                    and warm.seats == spec.seats and len(warm.riders) < spec.seats
+                    and warm.seats == spec.seats and len(warm.riders) < spec.seats and warm.runs(spec)
                     and all(r in self._calls and self._calls[r].call.op == call.op for r in warm.riders)):
                 found.append(warm)
         return min(found, key=lambda w: (len(w.riders), w.asked_at or 0.0)) if found else None
@@ -3546,7 +3589,7 @@ class Dispatcher:
     def _machine(self, rec: _Call, spec: OpSpec, name: str, *, owner: str) -> _Warm:
         warm = _Warm(name=name, tenant=rec.tenant, image_id=self._image(rec.call, spec), cls=spec.cls, sandbox_id=None,
                      handle={}, tier=spec.tier, busy=owner, tag=self._scope(rec.call), shared=True, seats=spec.seats,
-                     asked_at=self.clock())
+                     asked_at=self.clock(), machines=tuple(spec.machines))
         self._warm[name] = warm
         self._trim_for_create()
         return warm
@@ -3567,7 +3610,7 @@ class Dispatcher:
             tenant = self._tenant(rec.tenant)
             await self._trimmed()
             handle = await self.tiers[spec.tier].prepare(spec, warm.name, tenant=tenant.name, tag=warm.tag,
-                                                         image_id=warm.image_id, hosts=self._hosts(tenant),
+                                                         image_id=warm.image_id, hosts=self._hosts(tenant, spec),
                                                          stop=lambda: warm.abandoned)
         except Exception as error:  # noqa: BLE001 - the call's waiting items ask again or fail with this error
             if self._warm.get(warm.name) is warm:
@@ -3785,7 +3828,7 @@ class Dispatcher:
                     earlier[key] = round(earlier.get(key, 0.0) + float(done[key]), 3)
         tenant = self._tenant(rec.tenant)
         worker = tier.worker_spec(rec.call, spec, rec.call_id, tenant=tenant.name, name=spec.worker_name(rec.call_id),
-                                  image_id=self._image(rec.call, spec), hosts=self._hosts(tenant), hold_s=0)
+                                  image_id=self._image(rec.call, spec), hosts=self._hosts(tenant, spec), hold_s=0)
         handle = await tier.submit_items(rec.call, worker, [dict(c.worker_call or {}) for c in minted],
                                          nodes=max(1, rec.units))
         rec.handle, rec.attempt, rec.dispatched_at = handle, job, self.clock()
@@ -4045,15 +4088,19 @@ class Dispatcher:
             slots = await self.staging.output_slots(tenant.name, rec.call_id, rec.attempt, spec.slot_count, ttl,
                                                     scope=caller)
         result_slot = await self.staging.result_slot(rec.call_id, rec.attempt, ttl)
+        try:   # an op that needs weights no image carries: their links, or a refusal that costs no worker
+            weights = await asyncio.to_thread(self.weights.links, call.op, ttl) if self.weights is not None else ()
+        except NotMirrored as error:
+            raise RenderRefusal("OP_NOT_ALLOWED", str(error), 503) from None
         now = self.clock()
-        hosts = self._hosts(tenant)
+        hosts = self._hosts(tenant, spec)
         session_id = call.session_id
         worker_call = WorkerCall.build(call_id=rec.call_id, attempt=rec.attempt, op=call.op, op_version=call.op_version,
                                        spec=spec, params=call.params, members=call.members, wall_s=call.wall_s,
                                        inputs=inputs, slots=slots, result_slot=result_slot,
                                        egress=egress_triple(hosts) if self.tiers[spec.tier].egress_wall else None,
                                        now=now,
-                                       lead_s=lead_s, session_id=session_id, removed=removed)
+                                       lead_s=lead_s, session_id=session_id, removed=removed, weights=weights)
         if not session_id or call.inputs:   # the op's own builder refuses what it will not run, before any worker
             try:   # as the image the row names carries it (its MANIFEST.json row); the worker builds from its own
                 spec.command(CarriedCall(worker_call, self.carries(spec.image)))
@@ -4137,7 +4184,12 @@ class Dispatcher:
                                                       caller_scope=caller_scope))
         return [i.to_json() if i.name in minted else next(staged) for i in inputs]
 
-    def _hosts(self, tenant: Tenant) -> tuple[str, ...]:
+    def _hosts(self, tenant: Tenant, spec: OpSpec | None = None) -> tuple[str, ...]:
+        """The hosts a worker of this row may reach: the staging host and the tenant's stores (``blob`` egress); a
+        ``public-video`` row reaches the staging host (its output slots) and the public video hosts its row names, never
+        the tenant's stores (``ops.egress_hosts``)."""
+        if spec is not None and spec.egress == PUBLIC_VIDEO:
+            return egress_hosts(spec, self.staging.host)
         return tuple(sorted({self.staging.host, *tenant.blob_hosts}))
 
     def _image(self, call: RenderCall, spec: OpSpec) -> str | None:
@@ -4169,7 +4221,7 @@ class Dispatcher:
                 try:
                     worker = self._scoped(self._reused(rec, tier.worker_spec(
                         rec.call, spec, rec.call_id, tenant=tenant.name, name=name, image_id=self._image(rec.call, spec),
-                        hosts=self._hosts(tenant), hold_s=rec.call.hold_s, sandbox_id=sandbox_id)), rec.scope)
+                        hosts=self._hosts(tenant, spec), hold_s=rec.call.hold_s, sandbox_id=sandbox_id)), rec.scope)
                     if sandbox_id is None and (on_demand or training):
                         worker = dc_replace(worker, labels={**worker.labels,
                                                             "provisioning": "standard" if on_demand else "spot"})
@@ -4404,7 +4456,7 @@ class Dispatcher:
         none (models), and loaded. A state that fails to open or load is deleted, and the refusal names why."""
         tenant, now = self._tenant(rec.tenant), self.clock()
         state_id = _new_id("st_", tenant.name, key, f"{now}:{rec.call_id}")
-        image_id, hosts, scope = self._image(rec.call, spec), self._hosts(tenant), rec.call.scope or rec.call.tag
+        image_id, hosts, scope = self._image(rec.call, spec), self._hosts(tenant, spec), rec.call.scope or rec.call.tag
         worker = dc_replace(tier.session_spec(spec, state_id, tenant=tenant.name, tag=scope, image_id=image_id, hosts=hosts),
                             slot=Slot(id=state_id, index=1, memory_gib=self._host_budget(tier, spec.cls)))
         script = rec.call.params.get("script")   # a script comes with each call, never loaded with the scene
@@ -4415,7 +4467,7 @@ class Dispatcher:
                             created_at=now, egress_expected=egress_triple(hosts) if tier.egress_wall else None)
         warm = _Warm(name=worker.name, tenant=tenant.name, image_id=image_id, cls=spec.cls, sandbox_id=None, handle={},
                      tier=spec.tier, busy=rec.call_id, tag=scope, state_key=key, state_id=state_id,
-                     deadline=now + STATE_MAX_S)
+                     deadline=now + STATE_MAX_S, machines=tuple(spec.machines))
         self._warm[warm.name] = warm
         self._trim_for_create()
         try:
@@ -4539,7 +4591,7 @@ class Dispatcher:
         for warm in self._warm.values():
             if (reuse and warm.prepared and warm.busy is None and warm.state_key is None and warm.tenant == rec.tenant
                     and warm.tag == rec.call.tag
-                    and warm.image_id == image_id and warm.cls == spec.cls):
+                    and warm.image_id == image_id and warm.cls == spec.cls and warm.runs(spec)):
                 # made for this call while its caller minted the links: taken even while its create is in flight
                 warm.prepared, warm.busy, warm.idle_since = False, rec.call_id, None
                 rec.result = _replace(rec.result, worker={**rec.result.worker, "prepared": True})
@@ -4550,7 +4602,7 @@ class Dispatcher:
         for warm in self._warm.values():
             if (not reuse or warm.busy is not None or warm.state_key is not None or warm.tenant != rec.tenant
                     or warm.tag != rec.call.tag
-                    or warm.image_id != image_id or warm.cls != spec.cls or warm.sandbox_id is None
+                    or warm.image_id != image_id or warm.cls != spec.cls or not warm.runs(spec) or warm.sandbox_id is None
                     or (warm.idle_since is not None and now - warm.idle_since > WARM_TTL_S)):
                 continue
             overlap = sum(max(1, b) for name, (sha, b) in wanted.items() if (warm.held.get(name) or ("",))[0] == sha)
@@ -4562,7 +4614,8 @@ class Dispatcher:
             return best.name, best.sandbox_id
         name = self._attempt_worker(rec, spec)
         self._warm[name] = _Warm(name=name, tenant=rec.tenant, image_id=image_id, cls=spec.cls, sandbox_id=None,
-                                 handle={}, busy=rec.call_id, tag=rec.call.tag, tier=spec.tier)
+                                 handle={}, busy=rec.call_id, tag=rec.call.tag, tier=spec.tier,
+                                 machines=tuple(spec.machines))
         # only a new box can pass ``C``: the trim runs now, never for a call that takes an idle worker (it adds none)
         self._trim_for_create()
         return name, None
@@ -5391,7 +5444,7 @@ class Dispatcher:
         for wait in (*AZURE_FULL_RETRY_S[:SESSION_FULL_TRIES], None):
             try:
                 host.handle = await tier.prepare(spec, host.name, tenant=tenant.name, tag=host.key[1],
-                                                 image_id=host.key[2], hosts=self._hosts(tenant),
+                                                 image_id=host.key[2], hosts=self._hosts(tenant, spec),
                                                  stop=lambda: host.gone or not host.slots)
                 return
             except CreateRefused as refusal:   # Azure has no room now: ask again shortly, then end
@@ -6181,7 +6234,7 @@ class Dispatcher:
                                            caller_scope=request.scope)
                 if not sess.rec.open:   # closed while its inputs were staged: no worker is made for it
                     return
-                hosts = self._hosts(tenant)
+                hosts = self._hosts(tenant, spec)
                 image_id = sess.rec.image_id or self.images.get(spec.image)
                 sess.offer = await self._snapshot_offer(sess, image_id)
                 worker = self._scoped(tier.session_spec(spec, sess.session_id, tenant=tenant.name, tag=sess.rec.tag,
@@ -6339,7 +6392,7 @@ class Dispatcher:
                 h = rec.handle
                 self._warm[h.worker] = _Warm(name=h.worker, tenant=rec.tenant, image_id=h.image_id, cls=h.cls,
                                              sandbox_id=h.ref, handle=h.to_json(), tier=spec.tier, busy=rec.call_id,
-                                             tag=rec.call.tag)
+                                             tag=rec.call.tag, machines=tuple(spec.machines))
         for rec in recs.values():
             self._adopt_machine(rec, folded["worker"])
         deleted = {name for name, row in folded["worker"].items() if row.get("deleted_at") is not None}
@@ -6494,7 +6547,8 @@ class Dispatcher:
                 data={"shared": True}).to_json())
             warm = self._warm[name] = _Warm(name=name, tenant=rec.tenant, image_id=handle.get("image_id"), cls=spec.cls,
                                             sandbox_id=ref, handle=handle, tier=spec.tier, busy=rec.parent or rec.call_id,
-                                            tag=self._scope(rec.call), shared=True, seats=spec.seats)
+                                            tag=self._scope(rec.call), shared=True, seats=spec.seats,
+                                            machines=tuple(spec.machines))
         warm.riders.add(rec.call_id)
         if rec.units:
             warm.busy = rec.call_id   # of the plain calls on one machine, the one holding its unit holds the machine

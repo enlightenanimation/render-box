@@ -8,6 +8,7 @@ Small RF-DETR checkpoint that also outputs instance segmentation masks.
 - Pinned at: rfdetr-1.12.1
 - Licence: Apache-2.0
 - Status: in the open image
+- First published 2026-01-21 (day; the pinned file's Last-Modified at its host (an earlier copy may exist)) · [source](https://repo.roboflow.com/rfdetr/rf-detr-seg-s-ft.pth)
 
 ## Links
 

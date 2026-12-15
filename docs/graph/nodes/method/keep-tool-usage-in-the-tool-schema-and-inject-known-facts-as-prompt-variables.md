@@ -5,6 +5,7 @@ Method · `method:keep-tool-usage-in-the-tool-schema-and-inject-known-facts-as-p
 Write each tool's usage in its own schema description so it appears and disappears with the tool, and fill facts the harness already knows (model name, paths) from typed variables instead of hand-written prose.
 
 - Source: https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/.agents/notes/implemented/architecture/2026-07-05-prompt-variables-and-tool-guidance-ownership.md
+- First published 2026-08-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/deepseek-ai/deepseek-harness)
 - Also called: prompt variables, system prompt drift, tool description placement
 
 ## When to use

@@ -5,6 +5,7 @@ Method · `method:bright-green-tech-system-webgl`
 Design-system preset: structured split layouts, hard-framed dark surfaces, mono utility labels, bright green accent, prominent WebGL visualisation zone
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/bright-green-tech-system-webgl/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: green tech ui
 
 ## When to use

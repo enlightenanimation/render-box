@@ -5,6 +5,7 @@ Method · `method:replace-a-banned-object-with-the-wanted-camera-move`
 When a generation prompt names an object only to exclude it, rewrite the line as the motion or framing you want, because naming the object makes it appear.
 
 - Source: no primary locator meeting the rule for this node type has been verified
+- First published: unknown (no locator is recorded for it)
 - Also called: negative prompt backfire, say what you want
 
 ## When to use

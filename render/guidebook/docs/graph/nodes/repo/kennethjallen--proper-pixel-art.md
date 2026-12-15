@@ -7,6 +7,7 @@ Converts noisy generated pixel art to its true-resolution grid; also works on vi
 - Source: https://github.com/KennethJAllen/proper-pixel-art
 - Pinned at: acc40ed0169366b2f26b58a05a7062e24e716a81
 - Licence: MIT
+- First published 2024-09-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/KennethJAllen/proper-pixel-art)
 - Also called: pixel art cleanup
 - 'pixel art cleanup' also names, in rank order: `repo:vurglepuddle/raster_to_pixel`
 - 'proper pixel art' also names, in rank order: `verifier:synthetic-pixel-grid-detection-benchmark`

@@ -5,6 +5,7 @@ Method · `method:rewrite-short-prompts-with-an-llm-before-generation`
 Expand a short user prompt into the long, detailed caption style the image or video model was trained on, with a language model and a fixed system prompt, before generation.
 
 - Source: https://github.com/nv-tlabs/unirelight/blob/27d86df8e45d3ded6a6bab074edc83410cdf50b3/cosmos_predict1/diffusion/prompt_upsampler/text2world_prompt_upsampler_inference.py
+- First published 2026-03-15 (day; repository created on GitHub) · [source](https://api.github.com/repos/nv-tlabs/UniRelight)
 - Also called: caption upsampling, prompt enhancer, prompt upsampler
 - 'caption upsampling' also names, in rank order: `method:refine-short-video-prompts-into-structured-captions`
 - 'prompt enhancer' also names, in rank order: `method:expand-short-requests-with-the-model-family-enhancer-prompt`, `method:rewrite-an-image-request-in-ordered-committed-steps`, `method:rewrite-edit-prompts-into-the-training-caption-style`

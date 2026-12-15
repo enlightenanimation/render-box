@@ -5,6 +5,7 @@ Method · `method:apply-disney-principles-to-procedural-motion-from-event-poses`
 Treat simulation and interpolation as inputs: state the action, rank primary and secondary motion, block event poses, then pick only the principles that fix the perceived problem, deriving overlap and effects from one deterministic state evaluator.
 
 - Source: https://github.com/vibe-motion/skills/blob/f558ec411484b7b20893dff0a1d4408dd386044c/disney-animation-rule-skill/SKILL.md
+- First published 2026-03-17 (day; repository created on GitHub) · [source](https://api.github.com/repos/vibe-motion/skills)
 - Also called: 12 principles, anticipation follow through, disney principles code, procedural animation feel
 - '12 principles' also names, in rank order: `repo:dylantarre/animation-principles`
 

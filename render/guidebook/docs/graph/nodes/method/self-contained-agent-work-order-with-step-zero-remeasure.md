@@ -5,6 +5,7 @@ Method · `method:self-contained-agent-work-order-with-step-zero-remeasure`
 A paste-and-run order for an unattended coding agent: dated status line, binding operating clause, Step 0 re-derivation of state, scoped files, tasks, checkable definition of done, and a never-blocked table.
 
 - Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/prompts/awaiting-owner/130-forge-hardening-30-rig-tool.md
+- First published 2026-01-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/nirholas/three.ws)
 - Also called: agent prompt file, definition of done, never blocked table, step 0, work order
 - 'definition of done' also names, in rank order: `method:audit-deliverables-against-evidence-before-declaring-a-goal-done`, `method:carry-a-requirement-from-verifiable-expected-effect-to-evidenced-outcome`
 

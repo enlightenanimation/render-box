@@ -5,6 +5,7 @@ Method · `method:groom-a-public-request-into-its-underlying-need`
 Triage step that lists every point of a player request, names the real need, checks what the game already has, drafts two to four versions and picks one that passes fixed tests.
 
 - Source: https://github.com/ROAM-game-org/road-machiners/blob/29f6415f67c2e059ece507d99e64e8c701794de3/factory/prompts/groom.md
+- First published 2026-09-26 (day; repository created on GitHub) · [source](https://api.github.com/repos/ROAM-game-org/road-machiners)
 - Also called: feature request refinement, find the real need, request grooming, triage
 - 'triage' also names, in rank order: `method:write-a-verified-file-and-line-fix-brief`
 

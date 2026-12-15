@@ -5,6 +5,7 @@ Method · `method:anchor-weather-particle-volumes-to-the-camera-frustum`
 Real-time rain and snow from one fixed particle volume wrapped inside the view frustum, density set by draw range, storms derived from the same rain, and lightning as its own light with distance-timed thunder.
 
 - Source: https://github.com/mengto/skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/SCREENSHOTS.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: lightning, threejs rain, threejs snow, weather effect
 
 ## When to use

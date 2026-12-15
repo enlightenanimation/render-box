@@ -5,6 +5,7 @@ Method · `method:use-an-oversized-cursor-as-the-eye-carrier`
 Animate a deliberately large pointer that enters, walks the eye to the next point of interest, clicks to cause the next change and leaves, using transform-only tweens.
 
 - Source: https://github.com/heygen-com/hyperframes/blob/f2aa3c60e2860f37228a0c7b0405189e52304f60/.agents/skills/oversized-cursor/SKILL.md
+- First published 2026-03-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/heygen-com/hyperframes)
 - Also called: click ignition, oversized cursor, pointer-led action
 
 ## When to use

@@ -7,6 +7,7 @@ JavaScript toolkit rendering and editing BPMN 2.0 process diagrams from XML in t
 - Source: https://github.com/bpmn-io/bpmn-js
 - Pinned at: e14cfec583663deedbf3fe54b7d282c382c70d3f
 - Licence: unknown
+- First published 2014-03-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/bpmn-io/bpmn-js)
 
 ## Links
 

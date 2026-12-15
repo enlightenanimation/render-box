@@ -5,6 +5,7 @@ Method · `method:gated-spec-plan-build-test-review-ship`
 Six phases each with exit criteria and an excuse table; the agent may not advance until the current gate is closed, so work is specified before built and verified before reviewed.
 
 - Source: https://github.com/lichamnesia/lich-skills/blob/ebbc355b6db90b445649efba9a58022d049c9ee2/skills/spec-driven-dev/SKILL.md
+- First published 2026-04-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/LichAmnesia/lich-skills)
 - Also called: SDD, phase gates, spec driven development
 
 ## When to use

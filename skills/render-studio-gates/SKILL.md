@@ -83,7 +83,7 @@ the kit's `not-slide` report a `lint.*` failure fails before any vote; `pixel.*`
 `stale_reference`, `missing_tool`, `crash`), and `note` in four lines: WHERE (file, shot, frame range), PROBLEM (what is
 wrong, measured or cited), CHANGE (the one change to make), KEEP (what must not move). Start from `reduced.fix_draft`.
 **No repeat:** a CHANGE already tried escalates; the same criterion failing twice, or a vote score gaining under 0.5,
-bounces at once. Crash repairs count apart (`gate-rules.md`).
+bounces at once. Crash repairs count apart (`gate-rules.md`). Hosted: [frontier first](../render-box-generators/SKILL.md#hosted-frontier-first): on the hosted service, where a step's maker decision is generator first or mixed, one-shot it on a frontier model chosen live with `gen_models`, judge it by the checks above, then edit it, then replace it with the route above. Data that must be true stays code first. **Ask when unsure.** Unsure of a creative choice, a setting or a tool, or you do not remember? Ask the index in plain words before you guess: the answer's `facts` hold the fact, its source and its page. Ready: `docs_list {q: "what is sandbox.run good for and not for"}`; `docs_list {q: "limits of sandbox.run"}`.
 
 ## Calibration (before a voter may vote)
 
@@ -145,3 +145,5 @@ kept. v2's cite goes into the next board's KEEP line. Calibration had barred an 
 **Kit:** `votes`, `records` and `driver` run in the orchestrator; `sheets`, `audio-sheet`, `mix-gate`, `not-slide`,
 `picture` and `lipsync` run in `sandbox.run` (`docs/agents.md#the-studio-kit`). A gate the driver did not sign is not a pass, so
 never start a paid stage on one.
+
+Procedure in the world tree: `procedure.md` beside this page.

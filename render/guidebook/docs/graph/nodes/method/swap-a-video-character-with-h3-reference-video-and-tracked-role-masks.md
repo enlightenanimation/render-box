@@ -5,6 +5,7 @@ Method · `method:swap-a-video-character-with-h3-reference-video-and-tracked-rol
 Replace a person or object in a video while keeping camera, cuts, motion and sound: track people with SAM 3, mask roles, describe shots with a VLM, and regenerate masked segments with MiniMax H3 reference-to-video in chained segments.
 
 - Source: https://github.com/D3voz/openjutsu/blob/7fe118bb5a61fcfac0148e1bfea3dd29884dbf26/README.md
+- First published 2026-10-26 (day; repository created on GitHub) · [source](https://api.github.com/repos/D3voz/openjutsu)
 - Also called: character swap video, genjutsu, motion transfer, object swap
 - 'genjutsu' also names, in rank order: `method:genjutsu-scene`
 

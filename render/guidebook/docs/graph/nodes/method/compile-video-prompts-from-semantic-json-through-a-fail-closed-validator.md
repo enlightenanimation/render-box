@@ -6,6 +6,7 @@ The model writes only semantic JSON under a small strict schema; code compiles t
 
 - Source: https://github.com/kadobot/comfyui-h3-continuity-studio/blob/30f7be23dd19ca38733fe9a3eeb5c3c05d2335af/h3_continuity/h3_prompt_validate.py
 - Licence: MIT
+- First published 2026-11-02 (day; repository created on GitHub) · [source](https://api.github.com/repos/KadoBOT/ComfyUI-H3-Continuity-Studio)
 - Also called: h3 prompt compiler, prompt ir, structured prompt forms
 
 ## When to use

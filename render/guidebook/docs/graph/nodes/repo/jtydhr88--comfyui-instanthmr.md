@@ -7,6 +7,7 @@ ComfyUI nodes recovering body pose, shape, 70 keypoints and MHR meshes from phot
 - Source: https://github.com/jtydhr88/ComfyUI-InstantHMR
 - Pinned at: ef8185aac9f9fe60b8898a4a8b9ad20263920916
 - Licence: Apache-2.0
+- First published 2026-11-07 (day; repository created on GitHub) · [source](https://api.github.com/repos/jtydhr88/ComfyUI-InstantHMR)
 - Also called: hmr, mocap from video
 
 ## Links

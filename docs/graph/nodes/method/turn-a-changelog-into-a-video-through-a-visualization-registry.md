@@ -5,6 +5,7 @@ Method · `method:turn-a-changelog-into-a-video-through-a-visualization-registry
 Route each release-note item to the strongest honest visual (recreated UI, behavioural UI analog, terminal, checklist last) before scripting, then build a branded square film from a fixed skeleton.
 
 - Source: https://github.com/heygen-com/hyperframes/blob/f2aa3c60e2860f37228a0c7b0405189e52304f60/.agents/skills/changelog-video/SKILL.md
+- First published 2026-03-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/heygen-com/hyperframes)
 - Also called: changelog video, mock UI, release video, visualize dont list
 
 ## When to use

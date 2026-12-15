@@ -5,6 +5,7 @@ Method · `method:video-to-superprompt`
 Locate the video, sample frames and motion section by section, describe layout, typography, colours, transitions, scroll behaviour and 3D, list needed assets, and produce one paste-ready recreation prompt with verified asset paths.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/codex/video-to-superprompt/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: motion analysis, superprompt, video to prompt
 
 ## When to use

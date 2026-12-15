@@ -5,6 +5,7 @@ Method · `method:build-game-cooking`
 Define recipes as data rows driving menu, costs, props, timers, servings and effects; build one full meal loop first through inventory, job scheduler and save clock.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-development/build-game-cooking/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: cooking system, crafting, recipes
 
 ## When to use

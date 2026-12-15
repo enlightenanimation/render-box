@@ -5,6 +5,7 @@ Method · `method:order-system-prompt-layers-from-stable-to-volatile-for-prompt-
 Assemble an agent system prompt in one place, layering never-changing contracts first and per-user choices last, and keep request-time context out of the system prompt so the cached prefix survives.
 
 - Source: https://github.com/hkuds/deeptutor/blob/2f3eada2f7e756d8ff1efa0045722357b6ecd3a6/deeptutor/agents/_shared/workspace_prompt.py
+- First published 2025-12-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/HKUDS/DeepTutor)
 - Also called: cache-friendly system prompt, prompt assembly, prompt caching, prompt layer order
 - 'prompt assembly' also names, in rank order: `method:order-system-prompt-sections-for-cache-reuse-and-determinism`, `method:append-conditional-engine-pieces-to-the-callers-prompt-and-freeze-them`
 - 'prompt caching' also names, in rank order: `method:append-system-prompt-changes-in-history-to-keep-the-cached-prefix`, `method:split-an-agent-system-prompt-into-a-cached-stable-prefix-and-dynamic-tail`

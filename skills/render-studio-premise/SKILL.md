@@ -67,7 +67,7 @@ turn is a change of perspective rather than a fight (most person-and-AI films), 
 5. **Vote.** Hand the survivors to the gate below. A revision counts only if it beats its own previous version pairwise
    in both orders; after 2 revisions that do not win (`max_retries=2`), stop and escalate.
 6. **Regenerate the losers.** If fewer than 3 candidates survive, start new writers until 3 do: the lock compares the
-   leader against 2 alternatives.
+   leader against 2 alternatives. Hosted: [frontier first](../render-box-generators/SKILL.md#hosted-frontier-first): on the hosted service, where a step's maker decision is generator first or mixed, one-shot it on a frontier model chosen live with `gen_models`, judge it by the checks above, then edit it, then replace it with the route above. Data that must be true stays code first. **Ask when unsure.** Unsure of a creative choice, a setting or a tool, or you do not remember? Ask the index in plain words before you guess: the answer's `facts` hold the fact, its source and its page. Ready: `docs_list {q: "what is sandbox.run good for and not for"}`; `docs_list {q: "limits of sandbox.run"}`.
 
 ## Checks
 
@@ -120,3 +120,16 @@ felt" to the power cut; round 2 won all 3 voters in both orders, and the rubric 
 - Do not reveal the central element as a surprise or explain what it "is"; the turn changes what we understand it did.
 - Do not write the hook as a claim or a caption: it is an image and a sound that raise a question.
 - Do not lock a premise whose voter wrote it: the generator's family never judges its own work.
+
+## Procedure in the world tree
+Search the index by keywords at any step, `docs_list {q}` then `docs_get {path}`; nothing here locks it. How the tree works: `render-box-world-tree`; settling a clash: `render-box-merge`.
+1. **Ending first on trunk** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_change {world_id, write, if_version}` · check: `ending_image.md` names the frame, the light and the feeling before any beat exists · search: "ending image", "premise"
+2. **Fan out writers as branches** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_branch {world_id, name}` per writer, `premise-a` to `premise-e`; each writes `premise.json` and `beats.json` only · check: each writer saw only the brief and this skill; 3 to 5 branches exist · search: "premise candidates", "independent writers"
+3. **Measure every branch** · ops `sandbox.run` · world `world_call {world_id, schema, op, op_version, params, idempotency_key}` · check: `pipeline/checks/check_premise.py` passes on each branch; a failing branch is revised or dropped · search: "check premise", "beats by runtime"
+4. **Critique and revise on the branch** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_change {world_id, write, if_version}` · check: a revision is a new version of its own branch and counts only if it beats its parent pairwise · search: "cliche list", "revise premise"
+5. **Lock by pairwise vote** · world `world_diff {world_id, version, to_world, to_version}` between survivors beside the ballot, then `world_promote {world_id, branch, if_head}` with the winner · check: 3 of 3 voters prefer the winner; at least 3 candidates were compared · search: "pairwise lock", "premise vote"
+6. **Gate and tag** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_change {world_id, write, if_version}` writes `pipeline/stages/<id>.json` and `pipeline/gates/<id>.json`, then `world_tag {world_id, version, name, checks}` names the gated version · check: the lock record names the promoted branch · search: "premise lock", "lock gate"
+### Assemble by merge
+A premise is picked, never merged: two premises' beats on one trunk would make a third story nobody voted for. The only merge is the winner's promote; a clash cannot arise, because candidates never write trunk.
+### Branch to compare
+Every writer is a branch from the version holding `ending_image.md`. `world_diff` shows each candidate's beats beside the others; the pairwise lock of `render-studio-gates` picks; `world_promote` lands the winner; losers stay unmerged.

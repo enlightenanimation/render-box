@@ -292,12 +292,12 @@ def _seconds(value: Any) -> float | None:
 CARRIES_FIELD = "carries"
 #: What ``render_cpu.sh``'s gates require of the distribution FFmpeg (the recipe fails without one), plus FFmpeg's
 #: native AAC: an image report from that recipe (it records ``ffmpeg-apt`` among its binaries) carries these.
-RENDER_CPU_ENCODERS = ("aac", "gif", "libmp3lame", "libopus", "libsvtav1", "libvorbis", "libvpx-vp9", "libx264",
-                       "libx265", "prores_ks")
+RENDER_CPU_ENCODERS = ("aac", "dxv", "gif", "hap", "libmp3lame", "libopus", "libsvtav1", "libvorbis", "libvpx-vp9",
+                       "libx264", "libx265", "prores_ks")
 #: Per video codec of the media ops, the FFmpeg encoder that makes it. H.264 is libx264, or Cisco's OpenH264 where the
 #: person turned it on (``OPENH264_LIBRARY``); nothing else ever stands in for a codec the call named.
 VIDEO_ENCODERS = {"h264": "libx264", "hevc": "libx265", "vp9": "libvpx-vp9", "av1": "libsvtav1",
-                  "prores": "prores_ks", "gif": "gif"}
+                  "prores": "prores_ks", "gif": "gif", "hap": "hap", "hap_alpha": "hap", "hap_q": "hap", "dxv": "dxv"}
 #: The open image's opt-in H.264 (``codecs.sh enable-openh264``): Cisco's own library in the data volume (the same
 #: place as Blender), under the worker's root, checked against Cisco's checksum for either architecture, as the
 #: image's ``ffmpeg-select`` checks it before it runs the OpenH264 build. Present and matching, ``-c:v libopenh264``
@@ -316,11 +316,16 @@ IMAGE_TOOLS = {
     "python": "/usr/local/bin/python3", "python.gfx": "/opt/tools/gfx/bin/python",
     "python.manim": "/opt/tools/manim/bin/python", "python.ml": "/opt/tools/ml/bin/python",
     "python.cad": "/opt/tools/cad/bin/python", "python.chem": "/opt/tools/chem/bin/python",
+    "python.filmlut": "/opt/tools/filmlut/bin/python",
+    "python.matchering": "/opt/tools/matchering/bin/python", "marp": "/opt/tools/marp/node_modules/.bin/marp",
+    "vhs": "/opt/tools/bin/vhs", "ttyd": "/usr/bin/ttyd",
+    "tony-lut": "/opt/tools/luts/tony_mc_mapface.dds", "mypaint-strokes": "/opt/tools/bin/mypaint-strokes",
     "ffmpeg": "/usr/bin/ffmpeg", "ffprobe": "/usr/bin/ffprobe", "ffmpeg.lgpl": "/opt/render/bin/ffmpeg",
     "blender": "/opt/render/blender/blender", "node": "/opt/tools/node/bin/node", "bash": "/bin/bash",
     "mmdc": "/opt/tools/mermaid/node_modules/.bin/mmdc", "mmdc.config": "/opt/tools/mermaid/puppeteer.json",
-    "dot": "/usr/bin/dot", "typst": "/opt/tools/bin/typst", "resvg": "/opt/tools/bin/resvg",
+    "dot": "/usr/bin/dot", "d2": "/opt/tools/bin/d2", "typst": "/opt/tools/bin/typst", "resvg": "/opt/tools/bin/resvg",
     "rsvg-convert": "/usr/bin/rsvg-convert", "fonts": "/opt/tools/fonts",
+    "gifsicle": "/usr/bin/gifsicle",
     "vips": "/usr/bin/vips", "vipsthumbnail": "/usr/bin/vipsthumbnail", "glslang": "/usr/bin/glslangValidator",
     "whisper": "/opt/tools/bin/whisper-cli", "whisper-server": "/opt/tools/bin/whisper-server",
     "hyperframes": "/opt/tools/hf/node_modules/hyperframes", "vendor": "/opt/tools/vendor", "models": "/opt/tools/models",
@@ -334,18 +339,20 @@ IMAGE_TOOLS = {
     "alicevision": "/opt/tools/alicevision",
     "surgepy": "/opt/tools/surge", "hrtf": "/opt/tools/hrtf",
     "xprite": "/opt/tools/xprite/node_modules/@xprite/pixelate",
+    "style-dictionary": "/opt/tools/style-dictionary/node_modules/style-dictionary/bin/style-dictionary.js",
+    "msdfgen": "/opt/tools/bin/msdfgen",
 }
 
 
 #: What the ML set adds to ``IMAGE_TOOLS`` (``images/render_ml.sh``: the interpreter of ``worker/ml_media.py``, PyTorch
-#: with CUDA, SeedVR2's code, MoGe-2's, LivePortrait's human parts and MoCapAnything's), and the GPU image's simulation interpreter (``python.gpusim``: Warp, MuJoCo Warp and
+#: with CUDA, SeedVR2's code, Depth Anything 3's and Video Depth Anything's, LivePortrait's human parts and MoCapAnything's), and the GPU image's simulation interpreter (``python.gpusim``: Warp, MuJoCo Warp and
 #: MJX, ``images/render_gpu.sh``, through the ``python-gpu`` launcher that puts the venv's own CUDA 13 libraries first
 #: on the library path) that ``physics.batch`` and ``particles.batch`` run in, and ``chem.batch``'s two: OpenMM's
 #: (``python.openmm``) and MACE's (``python.mace``: PyTorch, TorchSim, MACE and cuEquivariance's Apache-2.0 layer), and
 #: Brush's release binary (``brush``, ``images/render_gpu.sh``) that ``splat.train`` runs on Vulkan. Only the hosted image (a record named ``HOSTED_IMAGE``) carries them.
 HOSTED_IMAGE = "render-cpu-film"
-ML_TOOLS = {"python.mlg": "/opt/tools/mlg/bin/python", "seedvr2": "/opt/tools/seedvr2", "moge": "/opt/tools/moge",
-            "liveportrait": "/opt/tools/liveportrait", "mocap": "/opt/tools/mocap",
+ML_TOOLS = {"python.mlg": "/opt/tools/mlg/bin/python", "seedvr2": "/opt/tools/seedvr2", "da3": "/opt/tools/da3",
+            "liveportrait": "/opt/tools/liveportrait", "mocap": "/opt/tools/mocap", "latentsync": "/opt/tools/latentsync",
             "python.gpusim": "/opt/tools/gpusim/bin/python-gpu", "python.openmm": "/opt/tools/openmm/bin/python-gpu",
             "python.mace": "/opt/tools/mace/bin/python-gpu", "brush": "/opt/tools/brush/brush_app"}
 #: What an engine whose image has no ML set says of its operations.
@@ -1258,6 +1265,11 @@ def validate_call(body: Any, op_table: Mapping[str, Any], tenant: Tenant, *, sta
     try:
         return _validate(body, op_table, tenant, staging_host, images, world, world_inputs, issued)
     except RenderRefusal as refusal:
+        op = body.get("op") if isinstance(body, dict) else None
+        if isinstance(op, str) and op in op_table and "ask" not in refusal.details:
+            # The question to ask the index about this refusal: its answer holds the operation's limits and choices.
+            question = f"{op}: {refusal.message.split(';')[0][:120]}".replace('"', "'")
+            refusal.details["ask"] = f'docs_list {{q: "{question}"}}'
         return refusal
 
 
@@ -1664,12 +1676,17 @@ class WorkerCall:
     #: beside its ``inputs``, the head's files the session does not hold yet (the world's R5 difference, S5). Left out
     #: of the file when empty, so every other call reads as before.
     removed: tuple[str, ...] = ()
+    #: The weight sets the op needs that are in no image (``weightsets``): ``{set, path, sha256, bytes, url}`` for
+    #: each file, the link signed for this attempt. The driver puts them on the machine's disk before the op starts
+    #: (``worker/weights.py``). Left out of the file when empty.
+    weights: tuple[Mapping[str, Any], ...] = ()
 
     @classmethod
     def build(cls, *, call_id: str, attempt: int, op: str, op_version: int, spec: Any, params: Mapping[str, Any],
               members: Mapping[str, Any], wall_s: int, inputs: Sequence[Mapping[str, Any]],
               slots: Sequence[Mapping[str, Any]], result_slot: Mapping[str, Any], egress: list | None, now: float,
-              lead_s: int = 0, session_id: str | None = None, removed: Sequence[str] = ()) -> "WorkerCall":
+              lead_s: int = 0, session_id: str | None = None, removed: Sequence[str] = (),
+              weights: Sequence[Mapping[str, Any]] = ()) -> "WorkerCall":
         """Mint the worker's call at dispatch. ``inputs``: ``{name, sha256, bytes, url}`` read links, among them the
         one the op installs (``spec.installs``), which travels apart as ``code``, the field the worker installs from;
         ``slots``: ``spec.slot_count`` write slots ``{url, kind, max_bytes}``, the last for the log; ``result_slot``:
@@ -1693,7 +1710,8 @@ class WorkerCall:
             slots=tuple({"k": k, "url": s["url"], "kind": s["kind"], "max_bytes": int(s["max_bytes"])}
                         for k, s in enumerate(slots)),
             result_slot={"url": result_slot["url"], "kind": "azure_append", "max_bytes": RESULT_MAX_BYTES},
-            egress_expected=egress, log_path=log_path(call_id), session_id=session_id, removed=tuple(removed))
+            egress_expected=egress, log_path=log_path(call_id), session_id=session_id, removed=tuple(removed),
+            weights=tuple(dict(w) for w in weights))
 
     def to_json(self) -> dict[str, Any]:
         doc = asdict(self)
@@ -1703,6 +1721,10 @@ class WorkerCall:
             doc["removed"] = list(self.removed)
         else:
             doc.pop("removed")
+        if self.weights:
+            doc["weights"] = [dict(w) for w in self.weights]
+        else:
+            doc.pop("weights")
         return {"schema": WORKER_CALL_SCHEMA, **doc}
 
     @classmethod
@@ -1713,7 +1735,8 @@ class WorkerCall:
             body = {k: v for k, v in doc.items() if k != "schema"}
             call = cls(**{**body, "declared_outputs": tuple(body["declared_outputs"]),
                           "inputs": tuple(body["inputs"]), "slots": tuple(body["slots"]),
-                          "removed": tuple(body.get("removed") or ())})
+                          "removed": tuple(body.get("removed") or ()),
+                          "weights": tuple(body.get("weights") or ())})
         except (KeyError, TypeError) as error:
             raise _bad(f"the worker call is incomplete: {error}") from None
         if call.output_rule not in OUTPUT_RULES:

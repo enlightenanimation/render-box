@@ -1,0 +1,20 @@
+{
+ "goal": "One phone screen built only from tokens: a settings list with a primary button, at 390 x 844.",
+ "style": "product UI: 8 px spacing grid, two type sizes, one accent, 44 px minimum touch targets",
+ "checks": [
+  "Every colour, size and radius in the page comes from a token in src/tokens.css",
+  "Touch targets are at least 44 px tall",
+  "Text contrast is at least 4.5 to 1",
+  "Spacing values are multiples of 8 px"
+ ],
+ "op": "web.snapshot",
+ "params": {
+  "at": 0
+ },
+ "sources": [
+  "index.html",
+  "src/look.md",
+  "src/timeline.js",
+  "src/tokens.css"
+ ]
+}

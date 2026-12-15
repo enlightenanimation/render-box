@@ -5,6 +5,7 @@ Source repository · `repo:allenai/objaverse`
 Allen AI dataset of hundreds of thousands to millions of 3D objects with per-object licences.
 
 - Source: https://github.com/allenai/objaverse
+- First published: unknown (the repository is not found on GitHub)
 - Also called: Objaverse-XL
 
 ## Linked from

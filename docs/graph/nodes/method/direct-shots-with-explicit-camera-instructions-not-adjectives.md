@@ -6,6 +6,7 @@ Replace words like cinematic with executable shot specs: where the viewer stands
 
 - Source: https://github.com/austinz21/cinematic-skills/blob/0e5b3fe575740cd022d9ffdec7b7568684c885a5/skills/shot-director/SKILL.md
 - Licence: MIT
+- First published 2026-11-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/AustinZ21/cinematic-skills)
 - Also called: camera language, shot director, video prompt camera
 
 ## When to use

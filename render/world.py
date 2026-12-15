@@ -88,7 +88,7 @@ Rules:
   repeat of the same bundle in the same tenant and scope answers the world the first made (``already: true``).
 
 Public API: ``WorldStore`` and ``StoreError``, the port; ``FolderStore(root)``; ``Worlds(store, *, clock=time.time,
-pool=None)`` with ``create(tenant, scope, files, images, *, actor)``, ``fork(tenant, scope, world, version, images,
+pool=None)`` with ``create(tenant, scope, files, images, *, actor, idempotency_key)``, ``fork(tenant, scope, world, version, images,
 *, actor)``, ``change(tenant, scope, world, *, write, move, delete, if_version, images, actor, by)``, ``files(tenant, scope, world, version,
 prefix)``, ``file(tenant, scope, world, version, path)``, ``version(tenant, scope, world, version)`` (None is the
 head everywhere) and ``history(tenant, scope, world)``; ``create`` takes files of either shape, so a world can start
@@ -126,8 +126,8 @@ from pathlib import Path
 from typing import Any, Callable, Mapping, Protocol, Sequence
 
 from . import bundle, perf, retention, worldmerge, worldtypes
-from .protocol import (INPUT_MAX_BYTES, PRIORITIES, SHA256_RE, TAG_RE, WORLD_MAX_FILES, RenderRefusal, https_host,
-                       iso, unix_of, valid_path)
+from .protocol import (IDEMPOTENCY_RE, INPUT_MAX_BYTES, PRIORITIES, SHA256_RE, TAG_RE, WORLD_MAX_FILES,
+                       RenderRefusal, https_host, iso, unix_of, valid_path)
 
 KIND = "render.world_version.v1"
 MAX_FILES = WORLD_MAX_FILES
@@ -333,11 +333,18 @@ class FolderStore:
     def write_once(self, name: str, body: bytes) -> bool:
         path = self.root / name
         path.parent.mkdir(parents=True, exist_ok=True)
+        # Publish the complete object atomically. A losing writer can read it immediately, including on another
+        # process. Opening the final path with "xb" exposed an empty or partial record before the write closed.
+        part = path.with_name(f"{path.name}.{secrets.token_hex(8)}.part")
+        out = open(part, "xb")
         try:
-            with open(path, "xb") as out:
+            with out:
                 out.write(body)
+            os.link(part, path)
         except FileExistsError:
             return False
+        finally:
+            part.unlink(missing_ok=True)
         return True
 
     def read(self, name: str) -> bytes | None:
@@ -492,6 +499,135 @@ def actor_of(raw: Any) -> str | None:
     return raw
 
 
+# One recipe is the editable source for a project render. Older worlds without
+# this control file keep their existing file and session semantics.
+RECIPE = "world.render.json"
+RECIPE_STEPS_MAX = 16
+_DERIVED = re.compile(r"^(?:out(?:puts?)?|renders?|results?|derived|logs?|metrics?|reports?|intermediates?|previews?|proxies|cache|tmp|temp|build|dist|exports?|reviews?|bakes?|scratch|__pycache__)(?:[._-]|$)", re.I)
+
+
+def _recipe_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    value = dict(pairs)
+    if len(value) != len(pairs):
+        raise ValueError("duplicate field")
+    return value
+
+
+#: A world's name (``create(name=)``): its id is derived from it, so a name finds one world per tenant and scope.
+WORLD_NAME_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}")
+
+
+def check_world_name(name: Any) -> None:
+    if not isinstance(name, str) or not WORLD_NAME_RE.fullmatch(name):
+        raise RenderRefusal("BAD_REQUEST", "a world name is 1-64 of [A-Za-z0-9_.:-], starting with a letter or digit")
+
+
+def named_world_id(tenant: str, scope: str, name: str) -> str:
+    """The id of the world named ``name`` in this tenant's ``scope``."""
+    return "w_" + hashlib.sha256(_canonical(["world_name.v1", tenant, scope, name])).hexdigest()[:20]
+
+
+_CONFLICT_RECORD = re.compile(re.escape(worldmerge.CONFLICTS) + r"[1-9][0-9]*\.json")
+
+
+def _project_paths(files: Sequence[Mapping[str, Any]], previous: Sequence[Mapping[str, Any]] = ()) -> bool:
+    paths = {f["path"] for f in files}
+    if RECIPE not in paths:
+        if any(f["path"] == RECIPE for f in previous):
+            raise RenderRefusal("BAD_REQUEST", "Keep world.render.json on the project branch. Edit it in place.")
+        return False
+    if any(f["path"] == RECIPE and f["bytes"] > INLINE_MAX_BYTES for f in files):
+        raise RenderRefusal("BAD_REQUEST", "world.render.json exceeds 256 KiB")
+    # A conflicted merge's own records (conflicts/<n>.json) sit beside the sources until the session resolves them;
+    # world_promote refuses a branch that still holds one, so none reaches the project branch.
+    refused = sorted(p for p in paths - {RECIPE} if not _source_path(p) and not _CONFLICT_RECORD.fullmatch(p))
+    if refused:
+        raise RenderRefusal("BAD_REQUEST", f"Keep only src/ code and assets/ sources here. Review results outside the "
+                            f"world. {refused[0]} is not one: a source sits under src/ or assets/, and no folder or "
+                            f"data file there is named like a result (out, log, metrics, report, render, cache, ...); "
+                            f"rename it, for example a recorded motion as assets/<name>.tracks.json.")
+    return True
+
+
+def _source_path(path: Any) -> bool:
+    if path == "index.html":  # Web captures need this precise root entry point.
+        return True
+    if not isinstance(path, str) or not valid_path(path) or not path.startswith(("src/", "assets/")):
+        return False
+    parts = path.split("/")[1:]
+    # Code often has names like render.py. Reserve derived directories even for code.
+    if path.startswith("src/") and path.endswith((".py", ".ts", ".js", ".mjs", ".html", ".sh", ".lua")):
+        parts.pop()
+    return not any(_DERIVED.match(part.lstrip(".")) for part in parts)
+
+
+def same_params(left: Any, right: Any) -> bool:
+    """JSON numbers round-trip through a JS client. Booleans and numbers must stay distinct."""
+    if isinstance(right, dict):
+        return isinstance(left, dict) and left.keys() == right.keys() and all(
+            same_params(left[k], v) for k, v in right.items())
+    if isinstance(right, list):
+        return isinstance(left, list) and len(left) == len(right) and all(
+            same_params(a, b) for a, b in zip(left, right))
+    return isinstance(left, bool) == isinstance(right, bool) and left == right
+
+
+def project_recipe(raw: bytes | None, files: Sequence[Mapping[str, Any]], *, complete: bool = False) -> dict[str, Any]:
+    """Source declarations may precede an authenticated transfer. A render needs every declared file."""
+    def words(value: Any) -> bool:
+        return isinstance(value, str) and bool(value.strip())
+
+    try:
+        if not raw or len(raw) > INLINE_MAX_BYTES:
+            raise ValueError
+        plan = json.loads(raw.decode("utf-8"), object_pairs_hook=_recipe_object)
+        json.dumps(plan, allow_nan=False, ensure_ascii=False).encode("utf-8")
+    except (ValueError, RecursionError):
+        raise RenderRefusal("BAD_REQUEST", "Use one UTF-8 world.render.json up to 256 KiB with unique keys") from None
+    def run(step: Any) -> bool:
+        return (isinstance(step.get("params"), dict) and words(step.get("op"))
+                and bool(re.fullmatch(r"[a-z0-9_][a-z0-9_.-]{0,63}", step["op"])))
+
+    def chain(steps: Any) -> bool:
+        """An ordered chain: each step one op with its params, its extra inputs outputs of earlier steps only."""
+        if not isinstance(steps, list) or not 1 <= len(steps) <= RECIPE_STEPS_MAX:
+            return False
+        seen: list[str] = []
+        for step in steps:
+            if (not isinstance(step, dict) or not {"id", "op", "params"} <= set(step) <= {"id", "op", "params", "inputs"}
+                    or not isinstance(step["id"], str) or not TAG_RE.fullmatch(step["id"]) or step["id"] in seen
+                    or not run(step) or any(step["op"] == s["op"] and same_params(step["params"], s["params"])
+                                            and same_params(s["params"], step["params"]) for s in steps if s is not step)):
+                return False
+            wired = step.get("inputs", [])
+            if (not isinstance(wired, list) or len(wired) > RECIPE_STEPS_MAX * 4
+                    or not all(isinstance(i, dict) and set(i) == {"name", "step", "path"} and valid_path(i["name"])
+                               and not _source_path(i["name"]) and i["name"] != RECIPE and i["step"] in seen
+                               and valid_path(i["path"]) for i in wired)
+                    or len({i["name"] for i in wired}) != len(wired)):
+                return False
+            seen.append(step["id"])
+        return True
+    base = {"goal", "style", "checks", "sources"}
+    if (not isinstance(plan, dict) or set(plan) not in (base | {"op", "params"}, base | {"steps"})
+            or not words(plan["goal"]) or not words(plan["style"])
+            or not isinstance(plan["checks"], list) or not plan["checks"] or not all(map(words, plan["checks"]))
+            or not (chain(plan["steps"]) if "steps" in plan else run(plan))
+            or not isinstance(plan["sources"], list) or len(plan["sources"]) >= MAX_FILES
+            or not all(map(_source_path, plan["sources"])) or len(set(plan["sources"])) != len(plan["sources"])):
+        raise RenderRefusal("BAD_REQUEST", "world.render.json needs goal, style, checks (nonempty text list), "
+                            "op, params (object) and sources (unique src/ or assets/ paths); or, in place of op "
+                            "and params, steps: [{id, op, params, inputs?: [{name, step, path}]}], each input an "
+                            "output of an earlier step. See docs/world-render.md.")
+    actual = {f["path"] for f in files if not _CONFLICT_RECORD.fullmatch(f["path"])} - {RECIPE}
+    declared = set(plan["sources"])
+    if actual - declared:
+        raise RenderRefusal("BAD_REQUEST", "Undeclared project file. Keep results outside the world and declare each source.")
+    if complete and declared - actual:
+        raise RenderRefusal("WORLD_PATH_MISSING", f"Missing declared sources: {', '.join(sorted(declared - actual))[:500]}")
+    return plan
+
+
 def _canonical(doc: Any) -> bytes:
     return json.dumps(doc, sort_keys=True, separators=(",", ":")).encode()
 
@@ -557,6 +693,105 @@ def lock_path(path: str) -> str:
 def _bytes_of(data: bytes) -> dict[str, Any]:
     """A file the engine writes itself, in ``checked_files``' inline shape."""
     return {"sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data), "content": data}
+
+
+#: Where an identity pack lives in a world: ``packs/<name>/pack.json`` beside its reference files.
+PACKS_DIR, PACK_FILE, PACK_SCHEMA = "packs", "pack.json", "render.identity_pack.v1"
+#: A voice reference is a real recording of the person (``raw``) or made by a model (``generated``).
+VOICE_TAGS = ("raw", "generated")
+_SHA = re.compile(r"[0-9a-f]{64}")
+
+
+def pack_manifest(data: bytes | None, name: str) -> dict[str, Any]:
+    """An identity pack's manifest, checked: ``{schema, name, identity, references: [{slot, path, sha256}],
+    required: [slot], face_match: {op, min_similarity}, sets?: [str], voice?: {path, sha256, tag, source, consent}}``,
+    where the voice's ``tag`` is ``raw`` (a real recording of the person) or ``generated`` and ``consent`` is the
+    ``{path, sha256}`` of the record it rests on; ``PACK_INVALID`` otherwise."""
+    def bad(why: str) -> RenderRefusal:
+        return RenderRefusal("PACK_INVALID", f"{PACKS_DIR}/{name}/{PACK_FILE}: {why}", 422, details={"pack": name})
+    try:
+        doc = json.loads(data or b"")
+    except ValueError:
+        raise bad("not JSON") from None
+    if not isinstance(doc, dict) or not {"schema", "name", "identity", "references", "required", "face_match"} <= set(doc) \
+            or not set(doc) <= {"schema", "name", "identity", "references", "required", "face_match", "sets", "voice"}:
+        raise bad("the manifest is {schema, name, identity, references, required, face_match, sets?, voice?}")
+    if doc["schema"] != PACK_SCHEMA or doc["name"] != name:
+        raise bad(f"schema is {PACK_SCHEMA} and name is the folder's, {name}")
+    if not isinstance(doc["identity"], str) or not doc["identity"].strip():
+        raise bad("identity is the paragraph every shot of this person carries")
+    refs = doc["references"]
+    if (not isinstance(refs, list) or not refs or not all(
+            isinstance(r, dict) and set(r) == {"slot", "path", "sha256"} and isinstance(r["slot"], str) and r["slot"]
+            and isinstance(r["path"], str) and isinstance(r["sha256"], str) and _SHA.fullmatch(r["sha256"])
+            for r in refs) or len({r["slot"] for r in refs}) != len(refs)):
+        raise bad("references are [{slot, path, sha256}], one per slot")
+    slots = {r["slot"] for r in refs}
+    if not isinstance(doc["required"], list) or not doc["required"] or not set(doc["required"]) <= slots:
+        raise bad("required names slots of references")
+    match = doc["face_match"]
+    if (not isinstance(match, dict) or set(match) != {"op", "min_similarity"} or not isinstance(match["op"], str)
+            or not isinstance(match["min_similarity"], (int, float)) or isinstance(match["min_similarity"], bool)
+            or not 0 < match["min_similarity"] <= 1):
+        raise bad("face_match is {op, min_similarity}, the pass line: a similarity above 0, at most 1")
+    if "sets" in doc and not (isinstance(doc["sets"], list) and all(isinstance(x, str) for x in doc["sets"])):
+        raise bad("sets are names")
+    voice = doc.get("voice")
+    if "voice" in doc and not (
+            isinstance(voice, dict) and set(voice) == {"path", "sha256", "tag", "source", "consent"}
+            and isinstance(voice["path"], str) and isinstance(voice["sha256"], str) and _SHA.fullmatch(voice["sha256"])
+            and voice["tag"] in VOICE_TAGS and isinstance(voice["source"], str) and voice["source"].strip()
+            and isinstance(voice["consent"], dict) and set(voice["consent"]) == {"path", "sha256"}
+            and isinstance(voice["consent"]["path"], str) and isinstance(voice["consent"]["sha256"], str)
+            and _SHA.fullmatch(voice["consent"]["sha256"])):
+        raise bad("voice is {path, sha256, tag: raw or generated, source, consent: {path, sha256}}")
+    return doc
+
+
+def pack_answer(manifest: Mapping[str, Any], files: Mapping[str, str], inputs: Any, voiced: Any = False) -> dict[str, Any]:
+    """Which of the pack's slots a planned shot's ``inputs`` (``[{slot, sha256}]``) fill. Refuses
+    ``PACK_FILE_CHANGED`` when a pack file in the world or an input's hash is not the manifest's,
+    ``PACK_SLOT_UNKNOWN`` for a slot the pack does not hold, and ``PACK_SLOT_EMPTY`` (409) when a required slot is
+    left empty; a ``voiced`` shot (the person speaks) needs the pack's voice reference to be a real recording, else
+    ``PACK_VOICE_NOT_RECORDED`` (409). Otherwise answers the filled and empty slots, the identity paragraph, the sets,
+    the pass line and the voice reference."""
+    if not isinstance(voiced, bool):
+        raise RenderRefusal("BAD_REQUEST", "voiced is true when the person speaks in the shot")
+    name = manifest["name"]
+    if not isinstance(inputs, list) or not all(
+            isinstance(i, dict) and set(i) == {"slot", "sha256"} and isinstance(i["slot"], str)
+            and isinstance(i["sha256"], str) for i in inputs):
+        raise RenderRefusal("BAD_REQUEST", "inputs are [{slot, sha256}], the planned shot's files by slot")
+    refs = {r["slot"]: r for r in manifest["references"]}
+    voice = manifest.get("voice")
+    held = list(refs.values()) + ([voice, voice["consent"]] if voice else [])
+    moved = [r["path"] for r in held if files.get(r["path"]) != r["sha256"]]
+    if moved:
+        raise RenderRefusal("PACK_FILE_CHANGED", f"pack {name}: {', '.join(moved)} is missing from the world or not the "
+                            "file the manifest names; save the pack again", 409, details={"pack": name, "paths": moved})
+    unknown = sorted({i["slot"] for i in inputs} - set(refs))
+    if unknown:
+        raise RenderRefusal("PACK_SLOT_UNKNOWN", f"pack {name} holds no slot {', '.join(unknown)}",
+                            details={"pack": name, "slots": unknown})
+    wrong = sorted(i["slot"] for i in inputs if i["sha256"] != refs[i["slot"]]["sha256"])
+    if wrong:
+        raise RenderRefusal("PACK_FILE_CHANGED", f"pack {name}: the shot's {', '.join(wrong)} is not the pack's file",
+                            409, details={"pack": name, "slots": wrong})
+    filled = [s for s in refs if s in {i["slot"] for i in inputs}]
+    empty = [s for s in refs if s not in filled]
+    missing = [s for s in manifest["required"] if s in empty]
+    if missing:
+        raise RenderRefusal("PACK_SLOT_EMPTY", f"pack {name}: required {', '.join(missing)} empty; send every "
+                            "required reference", 409, details={"pack": name, "empty": missing, "filled": filled})
+    if voiced and (voice is None or voice["tag"] != "raw"):
+        why = "has no voice reference" if voice is None else f"voice is generated ({voice['source']})"
+        raise RenderRefusal("PACK_VOICE_NOT_RECORDED", f"pack {name} {why}: a voiced shot needs a real recording of "
+                            "the person, tagged raw, with its consent record", 409,
+                            details={"pack": name, "voice": None if voice is None else voice["tag"]})
+    return {"pack": name, "filled": filled, "empty": empty, "identity": manifest["identity"],
+            "voice": None if voice is None else {**voice, "consent": dict(voice["consent"])},
+            "references": [dict(r) for r in manifest["references"]], "sets": list(manifest.get("sets", [])),
+            "face_match": dict(manifest["face_match"])}
 
 
 def _control_doc(path: str, data: bytes | None) -> None:
@@ -904,6 +1139,9 @@ class Worlds:
         """Write the version record create-only: False when that version exists already. Its file list goes into
         tree manifests first (``_store_trees``), and the record keeps ``tree: {sha256, files, bytes}`` in its place,
         so a version that changes one file writes the manifests of that file's folders and no other."""
+        # Check the final combined tree as well as the incoming edit. Concurrent
+        # changes, forks, merges and imports must obey the same source boundary.
+        self.recipe(tenant, scope, record["files"])
         root = self._store_trees(tenant, scope, record["files"])
         body = _canonical({**{k: v for k, v in record.items() if k != "files"},
                            "tree": tree_summary(record["files"], root)})
@@ -959,6 +1197,15 @@ class Worlds:
         """The bytes of a control file (``owners.json``, ``world.types.json``) a file list holds, None without one."""
         found = next((f for f in files if f["path"] == path), None)
         return self._blob(tenant, scope, found["sha256"]) if found is not None else None
+
+    def recipe(self, tenant: str, scope: Any, files: Sequence[Mapping[str, Any]], *,
+               complete: bool = False) -> dict[str, Any] | None:
+        if not _project_paths(files):
+            return None
+        try:
+            return project_recipe(self._control(tenant, scope_of(scope), files, RECIPE), files, complete=complete)
+        except StoreError:
+            raise RenderRefusal("STAGING_UNAVAILABLE", "Could not read the project recipe", 503) from None
 
     def _lock(self, tenant: str, scope: str, files: Sequence[Mapping[str, Any]], path: str) -> dict[str, Any] | None:
         """The live lock on ``path`` a file list holds (``locks/<path>.json``), None when there is none or it ended."""
@@ -1021,6 +1268,8 @@ class Worlds:
             self._unclashed(tenant, scope, world, base, head, names)
             self._guard(tenant, scope, world, head, base, names, locking, unlocking, actor)
             files = next_files(head["files"], write, move, delete)
+            if _project_paths(files, head["files"]) and (base is None or head["version"] != base["version"]):
+                raise self._moved(tenant, scope, world, base["version"] if base else None, head=head["version"])
             record = version_record(world, head["version"] + 1, {"world": world, "version": head["version"]}, files,
                                     images, iso(self.clock()), actor=actor, by=by, branch=head.get("branch"))
             if self._put(tenant, scope, record):
@@ -1075,14 +1324,60 @@ class Worlds:
             await self._run(again)
 
     async def create(self, tenant: str, scope: Any, files: Any, images: Mapping[str, str], *,
-                     actor: Any = None) -> dict[str, Any]:
-        """A new world whose version 0 holds ``files``."""
+                     actor: Any = None, idempotency_key: str | None = None, name: str | None = None) -> dict[str, Any]:
+        """Make version 0. A keyed create uses that immutable record as its receipt, even after a restart or edit. A
+        named create is keyed by its name (``named_world_id``): the same name and files answer the first version 0,
+        other files ``WORLD_NAME_TAKEN`` naming the world, and ``named`` finds it by that name."""
+        if name is not None:
+            if idempotency_key is not None:
+                raise RenderRefusal("BAD_REQUEST", "send a name or an idempotency_key, not both: a name is the key")
+            check_world_name(name)
         scope, files, actor = scope_of(scope), checked_files(files, "files", self.store.reads), actor_of(actor)
+        if _project_paths(files):
+            recipe = next(f for f in files if f["path"] == RECIPE)
+            if "content" in recipe:
+                project_recipe(recipe["content"], files)
+        by: dict[str, Any] = {"create": True}
+        if name is not None:
+            world, by["name"] = named_world_id(tenant, scope, name), name
+        elif idempotency_key is None:
+            world = new_world_id()
+        else:
+            if not isinstance(idempotency_key, str) or not IDEMPOTENCY_RE.fullmatch(idempotency_key):
+                raise RenderRefusal("BAD_REQUEST", "idempotency_key is 8-128 of [A-Za-z0-9_.:-]")
+            key_hash = hashlib.sha256(_canonical(["world_create.v1", tenant, scope, idempotency_key])).hexdigest()
+            world = "w_" + key_hash[:20]
+            by["keyHash"] = key_hash
+        record = version_record(world, 0, None, sorted(files, key=lambda f: f["path"]), images,
+                                iso(self.clock()), actor=actor, by=by)
+
+        def keyed(*, write: bool) -> dict[str, Any] | None:
+            # The tombstone survives reclaim, even when version 0 is gone. Never reuse a deleted id.
+            if not self._alive(tenant, scope, world):
+                raise RenderRefusal("WORLD_NOT_FOUND", f"no world {world}", 404)
+            if write:
+                if self._put(tenant, scope, record):
+                    return record
+                # A concurrent creator won. Compare its original files, never a later head.
+            elif self.store.held(self._name(tenant, scope, world, 0)) is None:
+                return None
+            first = self._get(tenant, scope, world, 0)
+            if any(first.get(k) != record[k] for k in ("world", "version", "files", "actor", "by", "parent")):
+                if name is not None:
+                    raise RenderRefusal("WORLD_NAME_TAKEN", f"the name {name} already names world {world}; change "
+                                        "that world, or pick another name", 409)
+                raise RenderRefusal("IDEMPOTENCY_CONFLICT", "the key already names another world creation", 409)
+            first.pop("tree", None)  # the storage manifest is absent from the public create answer
+            return first
+
+        once = idempotency_key is not None or name is not None
+        earlier = await self._run(lambda: keyed(write=False)) if once else None
         sweeps = self._sweeps
+        # A repeat still checks link ownership, including for files already held at their hash.
         skipped = await self._hold_all(tenant, scope, files)
-        record = version_record(new_world_id(), 0, None, sorted(files, key=lambda f: f["path"]), images,
-                                iso(self.clock()), actor=actor, by={"create": True})
-        written = await self._run(lambda: self._write(tenant, scope, record))
+        if earlier is not None:
+            return earlier
+        written = await self._run(lambda: self._write(tenant, scope, record) if not once else keyed(write=True))
         await self._held_still(tenant, scope, skipped, sweeps, [written])
         self.wake(tenant, scope, written["world"])
         return written
@@ -1142,7 +1437,15 @@ class Worlds:
             head = self._record(tenant, scope, world, None)
             self._unclashed(tenant, scope, world, base, head, named(write, move, delete))
             self._guard(tenant, scope, world, head, base, named(write, move, delete), locking, unlocking, actor)
-            next_files(head["files"], write, move, delete)
+            proposed = next_files(head["files"], write, move, delete)
+            if _project_paths(proposed, head["files"]):
+                if base is None or head["version"] != if_version:
+                    raise self._moved(tenant, scope, world, if_version, head=head["version"])
+                recipe = next((f for f in write if f["path"] == RECIPE), None)
+                if recipe is None:
+                    self.recipe(tenant, scope, proposed)
+                elif "content" in recipe:
+                    project_recipe(recipe["content"], proposed)
             return base
         base = await self._run(check)
         sweeps = self._sweeps
@@ -1166,7 +1469,9 @@ class Worlds:
 
         def read() -> dict[str, Any]:
             record = self._record(tenant, scope, world, version)
+            recipe = None if prefix else self.recipe(tenant, scope, record["files"])
             return {"world": world, "version": record["version"],
+                    **({"render": recipe} if recipe else {}),
                     "files": [f for f in record["files"] if f["path"].startswith(prefix)]}
         return await self._run(read)
 
@@ -1194,6 +1499,33 @@ class Worlds:
             files = [{**f, "url": self.store.link(f"blobs/{tenant}/{scope}/{f['sha256']}", LINK_TTL_S)}
                      for f in record["files"]]
             return {**record, "files": files}
+        return await self._run(read)
+
+    async def named(self, tenant: str, scope: Any, name: Any) -> dict[str, Any]:
+        """The world a named create made, found by its name: ``history`` with ``name``; ``WORLD_NOT_FOUND`` when no
+        world of this tenant and scope carries it (the name's world never made, or deleted)."""
+        check_world_name(name)
+        found = await self.history(tenant, scope, named_world_id(tenant, scope_of(scope), name))
+        return {**found, "name": name}
+
+    async def pack_check(self, tenant: str, scope: Any, world: str, version: int | None, pack: Any,
+                         inputs: Any, voiced: Any = False) -> dict[str, Any]:
+        """Check a planned shot of one identity against the pack saved at ``packs/<pack>/pack.json``
+        (``pack_answer``): which slots it fills and which stay empty, refusing a required slot left empty or a file
+        whose hash is not the pack's."""
+        scope = scope_of(scope)
+        check_world_name(pack)
+
+        def read() -> dict[str, Any]:
+            record = self._record(tenant, scope, world, version)
+            files = {f["path"]: f["sha256"] for f in record["files"]}
+            path = f"{PACKS_DIR}/{pack}/{PACK_FILE}"
+            if path not in files:
+                raise RenderRefusal("PACK_NOT_FOUND", f"world {world} version {record['version']} holds no {path}",
+                                    404, details={"pack": pack, "path": path})
+            manifest = pack_manifest(self._blob(tenant, scope, files[path]), pack)
+            return {"world": world, "version": record["version"],
+                    **pack_answer(manifest, files, inputs, voiced)}
         return await self._run(read)
 
     async def history(self, tenant: str, scope: Any, world: str) -> dict[str, Any]:
@@ -1560,8 +1892,9 @@ class Worlds:
         scope, actor = scope_of(scope), actor_of(actor)
         if not version_number(if_head):
             raise RenderRefusal("BAD_REQUEST", "if_head is the base's head version you read")
-        if not isinstance(branch, str):
-            raise RenderRefusal("BAD_REQUEST", "branch is the branch's world id")
+        if not isinstance(branch, str) or not WORLD_ID_RE.fullmatch(branch):
+            raise RenderRefusal("BAD_REQUEST", "branch is the branch's world id (the world that world_branch answered), "
+                                "not the branch's name")
 
         def land() -> dict[str, Any]:
             base = self._record(tenant, scope, world, None)
@@ -1577,6 +1910,7 @@ class Worlds:
                 raise RenderRefusal("WORLD_MOVED", f"branch {branch} does not hold version {if_head} of world {world}: "
                                     "merge the base into the branch (world_merge), then promote", 409,
                                     details={"head": if_head, "paths": [], "merge": True})
+            _project_paths(source["files"], base["files"])
             record = version_record(world, if_head + 1, _ref(base), source["files"], images, iso(self.clock()),
                                     actor=actor, by={"promote": _ref(source)}, merged=_ref(source),
                                     branch=base.get("branch"))
@@ -1588,6 +1922,25 @@ class Worlds:
         await self._held_still(tenant, scope, (), sweeps, [written])
         self.wake(tenant, scope, world)
         return written
+
+    def _merge_fork(self, tenant: str, scope: str, ours: Mapping[str, Any], name: str, images: Mapping[str, str],
+                    actor: str | None) -> dict[str, Any]:
+        """The merge branch ``name`` forked from ours' head (``_new_branch``). A merge branch of that name forked from
+        the same version that never got its conflicted version 1 (an earlier merge that failed after claiming it) is
+        taken again; any other branch of that name stays ``WORLD_BRANCH_EXISTS``."""
+        try:
+            return self._new_branch(tenant, scope, ours, name, None, images, actor, merge=True)
+        except RenderRefusal as refusal:
+            taken = (refusal.details or {}).get("branch") if refusal.code == "WORLD_BRANCH_EXISTS" else None
+            if not taken or not taken.get("merge") or taken.get("base") != _ref(ours) or not taken.get("world"):
+                raise
+            try:
+                fork = self._record(tenant, scope, taken["world"], None)
+            except RenderRefusal:
+                raise refusal from None
+            if fork["version"] != 0:
+                raise
+            return fork
 
     async def merge(self, tenant: str, scope: Any, world: str, theirs: Any, *, if_head: Any = None,
                     into: Any = None, images: Mapping[str, str], actor: Any = None) -> dict[str, Any]:
@@ -1650,12 +2003,16 @@ class Worlds:
                 answer["taken"] = done.taken
                 if conflicts:
                     name = into or f"merge-{other['world']}-{other['version']}"
-                    fork = self._new_branch(tenant, scope, ours, name, None, images, actor, merge=True)
+                    # Every check the conflicted version's write makes, before any branch is claimed: a merge that
+                    # cannot be written leaves no branch behind.
+                    self.recipe(tenant, scope, listed)
+                    fork = self._merge_fork(tenant, scope, ours, name, images, actor)
                     record = version_record(fork["world"], 1, _ref(fork), listed, images, at, actor=actor, by=by,
                                             merged=_ref(other), branch=fork["branch"])
                     self._write(tenant, scope, record)
                     return {**answer, "state": "conflicted", "version": None,
                             "branch": {"name": name, "world": fork["world"], "version": 1}, "conflicts": conflicts}
+                _project_paths(listed, ours["files"])
                 record = version_record(world, ours["version"] + 1, _ref(ours), listed, images, at, actor=actor, by=by,
                                         merged=_ref(other), branch=ours.get("branch"))
                 if self._put(tenant, scope, record):
@@ -2395,6 +2752,7 @@ class Worlds:
             listed.append({k: f[k] for k in ("path", "sha256", "bytes")})
         if len(listed) > MAX_FILES or len({f["path"] for f in listed}) != len(listed):
             raise RenderRefusal("BAD_REQUEST", f"a version lists at most {MAX_FILES} files, each path once")
+        _project_paths(listed, head["files"])
         record = version_record(world, if_head + 1, _ref(head), listed, images, iso(self.clock()), actor=actor,
                                 by=by, branch=head.get("branch"))
         if not self._put(tenant, scope, record):

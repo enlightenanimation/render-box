@@ -5,6 +5,7 @@ Method · `method:animate-ink-landscapes`
 Compose the finished plate first, then reveal it in irregular brush passes stored in a small mask atlas when the area enters view, settling into the final wash and discarding masks.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/animate-ink-landscapes/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: brush mask animation, ink reveal
 
 ## When to use

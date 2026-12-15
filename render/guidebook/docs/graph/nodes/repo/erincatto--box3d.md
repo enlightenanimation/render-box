@@ -7,6 +7,7 @@ Deterministic cross-platform 3D game physics in portable C17 with CCD for hulls,
 - Source: https://github.com/erincatto/box3d
 - Pinned at: c49bcc63b0a4adabab43042cdcafd6cf9d5cedf3
 - Licence: MIT
+- First published 2026-05-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/erincatto/box3d)
 - Also called: box3d physics
 
 ## Links

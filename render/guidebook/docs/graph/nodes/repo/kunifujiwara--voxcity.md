@@ -7,6 +7,7 @@ Builds voxel city models from open geodata (buildings, land cover, trees, terrai
 - Source: https://github.com/kunifujiwara/voxcity
 - Pinned at: 6a17c8839698a2fe8cc883ae47e174bf9757bcaf
 - Licence: MIT
+- First published 2024-08-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/kunifujiwara/VoxCity)
 - Also called: urban voxel model, voxcity, voxel city
 
 ## Links

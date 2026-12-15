@@ -5,6 +5,7 @@ Method · `method:review-a-pixel-sprite-as-a-flat-1x-silhouette-with-blind-dual-
 Before outlining or shading, check a flat unoutlined silhouette at native size; after rendering, send review packets to two separate reviewers (art and context) that exclude the author's arguments and each other's scores, and require repair below a threshold.
 
 - Source: https://github.com/tolgrim-arch/pixelai-tools/blob/a7d04dde88a670976a82caa29f38b5df34bcbe4d/AUTONOMOUS_ROADMAP.md
+- First published 2026-11-14 (day; repository created on GitHub) · [source](https://api.github.com/repos/Tolgrim-arch/PixelAI-Tools)
 - Also called: blind review, pixel art QA, silhouette check, sprite review
 - 'blind review' also names, in rank order: `method:iterate-until-verified`, `method:screen-records-with-two-blind-reviewers-and-a-mechanical-merge`, `verifier:blind-audiovisual-review-packet`
 - 'sprite review' also names, in rank order: `verifier:pixel-art-cold-read-and-validate-review`, `verifier:read-only-pixel-sprite-critique`

@@ -5,6 +5,7 @@ Method · `method:benchmark-an-agent-driving-a-sculpting-app-over-mcp`
 Give an agent one fixed sculpt prompt, a tool-call cap and a time cap through a logging proxy, then take the same final views with a second connection and score the saved mesh's detail numerically.
 
 - Source: https://github.com/islandmed/sculptforge/blob/fdc00bd5d5f94af9962cd3e8ee22ea45b32f0357/CHANGELOG.md
+- First published 2026-10-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/islandmed/SculptForge)
 - Also called: MCP benchmark, agent sculpting eval
 
 ## When to use

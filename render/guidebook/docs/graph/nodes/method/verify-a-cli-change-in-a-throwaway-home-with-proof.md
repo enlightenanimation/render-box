@@ -5,6 +5,7 @@ Method · `method:verify-a-cli-change-in-a-throwaway-home-with-proof`
 Prove a command-line change by building once and driving the real binary through a wrapper that isolates HOME, blocks production, and records output, exit codes, state and file hashes.
 
 - Source: https://github.com/agentnativeinc/v2/blob/3db4d922e32390bdc11baaa7ea6baadeb3dd0de0/.claude/skills/verify-v2/SKILL.md
+- First published 2026-11-23 (day; repository created on GitHub) · [source](https://api.github.com/repos/agentnativeinc/v2)
 - Also called: CLI verification, agent verification skill, sandboxed home
 
 ## When to use

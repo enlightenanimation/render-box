@@ -5,6 +5,7 @@ Method · `method:audit-deliverables-against-evidence-before-declaring-a-goal-do
 Before an autonomous agent marks a goal complete, map the objective to concrete deliverables, bind each to fresh evidence from the current state, and run consistency, scope and full-module test checks.
 
 - Source: https://github.com/can1357/oh-my-pi/blob/28d999a1b096beb5f5790340038ef2549b40b13c/packages/coding-agent/src/prompts/goals/goal-continuation.md
+- First published 2025-12-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/can1357/oh-my-pi)
 - Also called: definition of done, goal mode, prewalk checklist
 - 'definition of done' also names, in rank order: `method:self-contained-agent-work-order-with-step-zero-remeasure`, `method:carry-a-requirement-from-verifiable-expected-effect-to-evidenced-outcome`
 

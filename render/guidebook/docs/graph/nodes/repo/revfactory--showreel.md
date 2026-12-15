@@ -6,8 +6,9 @@ MIT motion-reel kit: HTML/JS scene engine captured headless to MP4, with timelin
 
 - Source: https://github.com/revfactory/showreel
 - Licence: MIT
+- First published 2026-10-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/revfactory/showreel)
 - Also called: revfactory showreel, showreel
-- 'showreel' also names, in rank order: `method:build-a-motion-showreel-on-a-measured-beat-grid-with-one-transformed-motif`
+- 'showreel' also names, in rank order: `skill:render-box-showreel-breakdown-and-tool-demo`, `method:build-a-motion-showreel-on-a-measured-beat-grid-with-one-transformed-motif`
 
 ## Links
 

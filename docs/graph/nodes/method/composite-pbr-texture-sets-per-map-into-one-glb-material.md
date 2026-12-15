@@ -5,6 +5,7 @@ Method · `method:composite-pbr-texture-sets-per-map-into-one-glb-material`
 Combine two or more PBR texture sets into one by applying the same crop-and-overlay layout to the diffuse, normal and roughness/ARM maps separately, then package the result as a GLB material.
 
 - Source: https://github.com/julian-adv/openmmo/blob/9a16506ea5479fc0ca5bf3b51b06383ab5f55d29/.claude/commands/compose-texture.md
+- First published 2025-08-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/Julian-adv/OpenMMO)
 - Also called: pbr map merge, texture compositing
 
 ## When to use

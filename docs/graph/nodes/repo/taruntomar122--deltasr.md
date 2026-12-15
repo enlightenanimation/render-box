@@ -7,6 +7,7 @@ Source repository · `repo:taruntomar122/deltasr`
 - Source: https://github.com/TarunTomar122/deltasr
 - Pinned at: 5ce3695d6124115aee7884883388f7f715f578f9
 - Licence: MIT
+- First published 2026-12-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/TarunTomar122/deltasr)
 - Also called: deltasr, video super resolution
 
 ## Links

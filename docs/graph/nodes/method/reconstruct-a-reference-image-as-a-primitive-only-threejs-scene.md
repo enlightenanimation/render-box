@@ -5,6 +5,7 @@ Method · `method:reconstruct-a-reference-image-as-a-primitive-only-threejs-scen
 Turn a low-poly, voxel or isometric reference picture into one plain HTML three.js file built only from boxes, cylinders, cones and spheres, after writing an inventory of camera, palette, grid and objects.
 
 - Source: https://github.com/jasonkneen/tiny-world-builder/blob/9b92e1b86e49275e881cea56f4eeb3d23f8877ce/.agents/skills/threejs-primitive-reconstructor/references/reconstruction-prompt.md
+- First published 2026-05-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/jasonkneen/tiny-world-builder)
 - Also called: image to three.js, isometric diorama code, primitive reconstruction
 - 'image to three js' also names, in rank order: `method:sculpt-a-reference-image-into-procedural-threejs-pass-by-pass`
 

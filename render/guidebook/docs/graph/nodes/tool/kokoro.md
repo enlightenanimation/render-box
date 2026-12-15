@@ -6,8 +6,9 @@ Tool or engine · `tool:kokoro`
 
 - Source: https://huggingface.co/hexgrad/Kokoro-82M
 - Licence: Apache-2.0
+- First published 2024-12-26 (day; first commit of the model repository) · [source](https://huggingface.co/hexgrad/Kokoro-82M/commits/main)
 - Also called: kokoro tts
-- 'kokoro tts' also names, in rank order: `model:hexgrad/kokoro-82m`, `repo:hexgrad/kokoro`
+- 'kokoro tts' also names, in rank order: `repo:hexgrad/kokoro`, `model:hexgrad/kokoro-82m`
 
 ## Links
 

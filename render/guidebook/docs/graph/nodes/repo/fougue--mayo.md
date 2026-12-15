@@ -7,6 +7,7 @@ Open CAD viewer and converter (STEP, IGES, STL and more) with measuring tools, b
 - Source: https://github.com/fougue/mayo
 - Pinned at: 6bc23c0baeacb4578ecb413264268b9a726cd94c
 - Licence: BSD-2-Clause
+- First published 2016-07-29 (day; repository created on GitHub) · [source](https://api.github.com/repos/fougue/mayo)
 - Also called: Mayo CAD
 
 ## Links

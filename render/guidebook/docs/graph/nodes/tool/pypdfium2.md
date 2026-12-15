@@ -8,6 +8,7 @@ Python bindings to PDFium for rendering PDF pages to images and extracting text.
 - Pinned at: 5.15.2
 - Licence: Apache-2.0 OR BSD-3-Clause
 - Status: in the open image
+- First published 2021-12-03 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/pypdfium2/#history)
 
 ## Links
 

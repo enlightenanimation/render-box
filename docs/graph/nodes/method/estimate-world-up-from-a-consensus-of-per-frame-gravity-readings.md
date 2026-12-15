@@ -5,6 +5,7 @@ Method · `method:estimate-world-up-from-a-consensus-of-per-frame-gravity-readin
 Align a video reconstruction to gravity by rotating each frame's camera-space up estimate into world space, keeping only low-uncertainty background-rich frames, finding the largest agreeing cluster within a few degrees, and refusing when too few agree or the spread is wide.
 
 - Source: https://github.com/toyxyz/toyxyz_rgbmocap/blob/90f5a4fee34d6a8a6099113f22020f4a92ddeaaf/mocap/prompthmr_gravity.py
+- First published 2026-10-26 (day; repository created on GitHub) · [source](https://api.github.com/repos/toyxyz/toyxyz_RGBMocap)
 - Also called: geocalib consensus, gravity alignment mocap, world up vector
 
 ## When to use

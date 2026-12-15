@@ -54,7 +54,11 @@ def tool_schema(name: str, schema: Mapping[str, Any]) -> Mapping[str, Any]:
         return schema
     receipt = {"type": "string", "maxLength": 512, "description":
                "Read a relevant SKILL.md with docs_get first. Copy its skill_receipt here. Valid for one hour."}
-    return {**schema, "properties": {**schema["properties"], "skill_receipt": receipt},
+    style = {"style_receipt": {"type": "string", "maxLength": 512, "description":
+             "For project renders also read the style's file (docs/styles/, named by docs_list) or a relevant "
+             "render-studio style skill with docs_get. Use render-box-planning if none applies. Copy its "
+             "style_receipt here."}} if name == "call_start" else {}
+    return {**schema, "properties": {**schema["properties"], "skill_receipt": receipt, **style},
             "required": [*schema.get("required", ()), "skill_receipt"]}
 
 
@@ -77,6 +81,30 @@ def target_op(name: str, args: Mapping[str, Any]) -> str:
     return _SKILL_ALIASES.get(op, op) if isinstance(op, str) else ""
 
 
+# Direction, staging and craft lessons. General process pages cannot stand
+# in for a creative reference. Planning covers unspecified styles.
+_STYLE_SKILLS = frozenset({
+    "skills/render-box-planning/SKILL.md",
+    "skills/render-studio-look-dev/SKILL.md",
+    "skills/render-studio-lighting/SKILL.md",
+    "skills/render-studio-voice/SKILL.md",
+    "skills/render-studio-mix/SKILL.md",
+    "skills/render-studio-animation/SKILL.md",
+    "skills/render-studio-storyboard/SKILL.md",
+    "skills/render-studio-grade-deliver/SKILL.md",
+    "skills/render-studio-edit/SKILL.md",
+    "skills/render-studio-previs/SKILL.md",
+    "skills/render-studio-assets-matte/SKILL.md",
+    "skills/render-studio-shot-cards/SKILL.md",
+    "skills/render-studio-brief/SKILL.md",
+})
+
+
+def _style(path: str) -> bool:
+    """A style's own file (an entry of the graph), or one of the craft lessons above."""
+    return path in GUIDES.styles or (path in _STYLE_SKILLS and any(s["path"] == path for s in GUIDES.index["skills"]))
+
+
 class SkillReceipts:
     """Stateless, key-bound receipts. Restarting the endpoint invalidates old reads."""
 
@@ -85,9 +113,17 @@ class SkillReceipts:
 
     def issue(self, caller: str, page: Mapping[str, Any], expires: int | None = None) -> str:
         until = int(time.time()) + SKILL_TTL if expires is None else expires
-        fields = [caller, page["path"], page["sha256"], page["skill_ops"], until]
+        fields = [caller, page["path"], page["sha256"], page.get("skill_ops"), until]
         signature = hmac.digest(self.key, _dumps(fields).encode(), "sha256").hex()
         return f"{until}:{page['path']}:{signature}"
+
+    def style(self, caller: str, token: Any) -> bool:
+        parts = token.split(":") if isinstance(token, str) and token.isascii() and len(token) <= 512 else []
+        if len(parts) != 3 or not parts[0].isdigit() or len(parts[0]) > 12:
+            return False
+        expires, path = int(parts[0]), parts[1]
+        return (expires > time.time() and _style(path)
+                and hmac.compare_digest(token, self.issue(caller, GUIDES.get(path), expires)))
 
     def require(self, caller: str, op: str, token: Any) -> None:
         parts = token.split(":") if isinstance(token, str) and len(token) <= 512 and token.isascii() else []
@@ -138,11 +174,30 @@ def add_mcp(router: Any, path: str, table: Sequence[Verb], tenant_of: Callable[[
                 raise RenderRefusal("BAD_REQUEST", "Tool arguments must be an object")
             if row.name in NEEDS_SKILL:
                 args = dict(args)
-                receipts.require(caller, target_op(row.name, args), args.pop("skill_receipt", None))
+                method = args.pop("skill_receipt", None)
+                receipts.require(caller, target_op(row.name, args), method)
+            if row.name == "call_start":
+                style = args.pop("style_receipt", None)
+                pin = args.get("world")
+                # Compare the authenticated paths, not the tokens. Reading
+                # one lesson twice does not provide an independent method.
+                separate = receipts.style(caller, style) and style.split(":")[1] != method.split(":")[1]
+                # Only a numbered snapshot can render a project. Legacy worlds
+                # still work without a style read. The normal path reads once.
+                if (isinstance(pin, dict) and isinstance(pin.get("id"), str)
+                        and type(pin.get("version")) is int and not separate):
+                    listing = await host.world_files(tenant, pin["id"], scope=args.get("scope"), version=pin["version"])
+                    if "render" in listing:
+                        raise RenderRefusal("STYLE_REQUIRED", "Read the style's file (docs_list names it) or a separate "
+                                            "render-studio style skill with docs_get and send style_receipt. Use "
+                                            "render-box-planning when none fits.",
+                                            details={"work_started": False})
             path_args, query_args, body = split_args(row, args)
             answer = await row.call(host, tenant, path_args, query_args, body)
             if row.name == "docs_get" and answer.get("skill_ops"):
                 answer = {**answer, "skill_receipt": receipts.issue(caller, answer)}
+            if row.name == "docs_get" and _style(answer["path"]):
+                answer = {**answer, "style_receipt": receipts.issue(caller, answer)}
         except RenderRefusal as refusal:
             return {"content": [{"type": "text", "text": _dumps(refusal_parts(refusal)[1])}], "isError": True}
         return {"content": [{"type": "text", "text": _dumps(answer)}], "isError": False}

@@ -5,6 +5,7 @@ Method · `method:moss-glass-controls`
 Style action pills with a readable face, one-pixel rim, olive gradient, warm top inset, soft contact shadow and a gradient that travels round the edge on hover.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/ui/moss-glass-controls/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: glass button css
 
 ## When to use

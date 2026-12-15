@@ -1,0 +1,20 @@
+{
+ "goal": "One caffeine conformer from SMILES, optimised, ready to render in ball-and-stick.",
+ "style": "ball-and-stick, CPK colours, soft studio light (render step after this call)",
+ "checks": [
+  "chem.run returns one optimised conformer",
+  "chem.measure finds bond lengths within 0.05 angstrom of standard values",
+  "The SMILES source is named on the end card"
+ ],
+ "op": "chem.run",
+ "params": {
+  "smiles": "CN1C=NC2=C1C(=O)N(C(=O)N2C)C",
+  "engine": "mmff",
+  "conformers": 1,
+  "optimize": true
+ },
+ "sources": [
+  "src/look.md",
+  "src/structure.json"
+ ]
+}

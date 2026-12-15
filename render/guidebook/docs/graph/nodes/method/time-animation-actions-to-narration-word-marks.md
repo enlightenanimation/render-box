@@ -5,6 +5,7 @@ Method · `method:time-animation-actions-to-narration-word-marks`
 Put named marks before the words an action waits for in the per-beat narration; TTS returns clip lengths and each mark's start time, and the page schedules actions from those marks.
 
 - Source: https://github.com/DozenTwelve/Papermorph/blob/f8b453fbeee73e9d8c8d365dd6a9be3169b0ab34/.claude/skills/papermorph/references/core/sound.md
+- First published 2026-10-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/DozenTwelve/Papermorph)
 - Also called: [[mark]], beat clock, narration sync, tts word timings, word marks
 
 ## When to use

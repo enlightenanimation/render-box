@@ -5,6 +5,7 @@ Method · `method:scan-a-repository-for-vulnerabilities-through-threat-model-dis
 Phased audit: build or reuse a threat model, discover candidate findings, validate each, trace attack paths source to sink to calibrate severity; diffs review every changed file and follow changed behaviour; deep scans repeat standard passes and merge.
 
 - Source: https://github.com/openai/codex-security/blob/7030cf5dd65294c03cc1d7c91dba1e5d52101205/plugins/codex-security/references/core-scan.md
+- First published 2026-07-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/openai/codex-security)
 - Also called: sast agent, security scan, threat model
 - 'security scan' also names, in rank order: `method:fan-out-bounded-reviewers-and-reconcile-structured-findings`
 - 'threat model' also names, in rank order: `method:keep-fetched-content-as-data-not-instructions-in-an-agent`

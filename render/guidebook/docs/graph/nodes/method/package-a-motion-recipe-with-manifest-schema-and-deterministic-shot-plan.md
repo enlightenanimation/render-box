@@ -5,6 +5,7 @@ Method · `method:package-a-motion-recipe-with-manifest-schema-and-deterministic
 Ship a reusable film recipe as a folder: MOTION.md for motion, DESIGN.md for look, an input schema, presets, a hashed manifest and a script that prints a shot plan from a preset without rendering.
 
 - Source: https://github.com/nexu-io/openmotion/blob/7b923c4a8fd6176c15906c49ec31f05b5ea561ac/packages/motion-package/examples/product-story/README.md
+- First published 2026-05-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/nexu-io/openmotion)
 - Also called: MOTION.md, motion package, recipe package, shot plan
 - 'motion md' also names, in rank order: `method:adapt-a-motion-design-package-preserving-timing`, `method:recreate-a-reference-video-as-an-editable-motion-project-from-a-timed-decision-table`
 - 'motion package' also names, in rank order: `method:adapt-a-motion-design-package-preserving-timing`

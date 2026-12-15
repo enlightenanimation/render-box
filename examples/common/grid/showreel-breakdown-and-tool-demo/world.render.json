@@ -1,0 +1,19 @@
+{
+ "goal": "An 8-second breakdown of one shot: wireframe, clay and final wipe across the same frame, each named.",
+ "style": "breakdown: locked frame, one straight wipe a layer, small lower-left labels, no camera move",
+ "checks": [
+  "The three layers are pixel-aligned: only the wipe line moves",
+  "Each layer holds full-frame for at least 1 second",
+  "The label names the layer on screen"
+ ],
+ "op": "web.capture",
+ "params": {
+  "fps": 30,
+  "seconds": 8.0
+ },
+ "sources": [
+  "index.html",
+  "src/look.md",
+  "src/timeline.js"
+ ]
+}

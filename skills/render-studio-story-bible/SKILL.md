@@ -52,7 +52,7 @@ with its words in `text`, lit and in perspective. Nothing else in the world show
 4. **Judge.** Run the gate below. For every cited contradiction, open the quoted text yourself: a real one is fixed in
    step 3 however the vote went.
 5. **Hand off.** Later stages compile from the bible: a board prompt is the character's `persistent` block plus its
-   `states[]` entry for that scene plus the location's lighting motif. Never paraphrase it by hand.
+   `states[]` entry for that scene plus the location's lighting motif. Never paraphrase it by hand. Hosted: [frontier first](../render-box-generators/SKILL.md#hosted-frontier-first): on the hosted service, where a step's maker decision is generator first or mixed, one-shot it on a frontier model chosen live with `gen_models`, judge it by the checks above, then edit it, then replace it with the route above. Data that must be true stays code first. **Ask when unsure.** Unsure of a creative choice, a setting or a tool, or you do not remember? Ask the index in plain words before you guess: the answer's `facts` hold the fact, its source and its page. Ready: `docs_list {q: "what is sandbox.run good for and not for"}`; `docs_list {q: "limits of sandbox.run"}`.
 
 ## Checks
 
@@ -112,3 +112,14 @@ pitch-following when answering) replaces an expression sheet; look development m
 - Do not let the script or a prompt introduce a fact the bible lacks; add it to the bible first.
 - Do not use real people as references for faces or voices.
 - Do not install a graph database or a schema library for this; a few hundred lines of facts need neither.
+
+## Procedure in the world tree
+Search the index by keywords at any step, `docs_list {q}` then `docs_get {path}`; nothing here locks it. How the tree works: `render-box-world-tree`; settling a clash: `render-box-merge`.
+1. **Lay out the bible on trunk** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_change {world_id, write, if_version}` · check: one stub file per bible part exists: `characters/<id>.json`, `relations.json`, `timeline.json`, `./world_rules.json`, `props.json`, `locations.json` · search: "story bible", "bible files"
+2. **Extract each part on its own branch** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_branch {world_id, name}` per part: `bible-characters`, `bible-world` (rules, locations, props), `bible-time` (timeline, relations) · check: each branch writes only its own files and quotes the premise for every fact · search: "character file", "world rules"
+3. **Measure each branch** · ops `sandbox.run` · world `world_call {world_id, schema, op, op_version, params, idempotency_key}` · check: `pipeline/checks/check_bible.py` passes on the branch's files · search: "check bible", "continuity facts"
+4. **Assemble by merge** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_merge {world_id, theirs, if_head}` in the order characters, world, time · check: after each merge the bible check runs again on the head, so a cross-file contradiction shows at the merge that made it · search: "merge bible", "contradiction"
+5. **Judge and fix** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_change {world_id, write, if_version}` · check: each cited contradiction is opened and fixed in the smallest fact, on trunk · search: "bible vote", "fix contradiction"
+6. **Gate and tag** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_change {world_id, write, if_version}` writes `pipeline/stages/<id>.json` and `pipeline/gates/<id>.json`, then `world_tag {world_id, version, name, checks}` names the gated version · check: the vote passes; later stages compile prompts from the tagged files · search: "bible gate", "hand off"
+### Assemble by merge
+Characters, world and time are built on three branches that own disjoint files, so each merge lands clean. Order: characters first (everything refers to them), then world (rules, places, props), then time (timeline and relations refer to both). Clash rule: a JSON bible file can be typed `json` in `world.types.json`, so different characters merge by key; one fact changed two ways is a clash the session settles by the premise's own words (`take_ours` or `take_theirs`), else `escalate`.

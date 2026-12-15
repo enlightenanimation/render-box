@@ -5,6 +5,7 @@ Method · `method:loop-fresh-agents-until-a-round-reports-the-goal-met`
 Run the same goal in rounds, each with a fresh agent and clean context that reads the state left on disk, and stop when a round reports the goal met.
 
 - Source: https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/packages/experimental/ralph-bundle/docs/DETAIL.md
+- First published 2026-08-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/deepseek-ai/deepseek-harness)
 - Also called: fresh agent rounds, ralph loop, ralph wiggum
 
 ## When to use

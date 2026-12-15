@@ -5,6 +5,7 @@ Method · `method:build-a-refreshable-live-artifact-with-data-and-provenance-fil
 Make a data-backed HTML view refreshable without redesign by splitting it into a bound template, a data file, an artifact descriptor and a provenance record, refreshing only data through connectors with credentials and raw fields kept out.
 
 - Source: https://github.com/nexu-io/open-design/blob/cfd8c4fa3a1eafcbc229808d1c55dd8de086924b/design-templates/live-artifact/SKILL.md
+- First published 2026-04-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/nexu-io/open-design)
 - Also called: live dashboard, refreshable report
 
 ## When to use

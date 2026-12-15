@@ -5,6 +5,7 @@ Method · `method:take-verilog-from-testbench-to-ice40-bitstream`
 Write synthesisable Verilog-2005, simulate with a testbench, synthesise with Yosys, place and route with nextpnr, pack a bitstream, and read utilisation and Fmax.
 
 - Source: https://github.com/autonomous-ai/openharness/blob/3a347819fc7c4cd2089b728e0cc3d3d3670b15a2/store/agents/yosys/AGENTS.md
+- First published 2026-08-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/autonomous-ai/openharness)
 - Also called: fpga, ice40, nextpnr, verilog, yosys
 - 'nextpnr' also names, in rank order: `tool:nextpnr`
 - 'yosys' also names, in rank order: `tool:yosys`

@@ -5,6 +5,7 @@ Method · `method:render-lunar-terrain-from-registered-elevation-and-lunar-refle
 Build lunar terrain from co-registered DEM and imagery at task scale, synthesise only the missing frequency band with crater and rock statistics, shade with a lunar-Lambert or Hapke-style model with bounded opposition, keep albedo free of baked lighting, and spend shadow resolution on the near cascade.
 
 - Source: https://github.com/LunCoSim/lunco-sim/blob/640896eb14dd3d3fa05a08bbbdb142a4c45cd1c7/docs/research/lunar-surface-rendering.md
+- First published 2022-05-20 (day; repository created on GitHub) · [source](https://api.github.com/repos/LunCoSim/lunco-sim)
 - Also called: dem enhancement, hapke, lunar rendering, moon terrain, regolith shading
 
 ## When to use

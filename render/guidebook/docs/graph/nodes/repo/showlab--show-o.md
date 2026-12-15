@@ -7,6 +7,7 @@ Unified transformer for multimodal understanding and generation; Show-o2 adds na
 - Source: https://github.com/showlab/Show-o
 - Pinned at: 45a5a2de01d1ebd10cd5864d29310a76476cdf23
 - Licence: Apache-2.0
+- First published 2024-08-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/showlab/Show-o)
 - Also called: Show-o, Show-o2, unified multimodal model
 
 ## Links

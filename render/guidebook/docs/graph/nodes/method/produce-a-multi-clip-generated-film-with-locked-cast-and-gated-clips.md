@@ -5,6 +5,7 @@ Method · `method:produce-a-multi-clip-generated-film-with-locked-cast-and-gated
 Turn a script into a coherent generated video: intake decides the plan, lock cast, plates and props as references before spending, trial one beat, batch in pairs, accept no clip without measured gates and an in-order temporal review.
 
 - Source: https://github.com/ffroliva/gflow-cli/blob/4e1821b303ce87f7408ff015fcd91421fb1e6816/plugins/gflow/skills/video-production/SKILL.md
+- First published 2026-05-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/ffroliva/gflow-cli)
 - Also called: clip continuity, consistent actors, i2v production, talking head generation, veo multi-shot film
 
 ## When to use

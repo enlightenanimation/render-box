@@ -7,6 +7,7 @@ Plans Gridfinity drawer layouts and exports printable bins and baseplates (param
 - Source: https://github.com/andymai/gridfinity-layout-tool
 - Pinned at: 804cda0c5e6a218125f66e640fa76365502598d6
 - Licence: AGPL-3.0
+- First published 2026-01-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/andymai/gridfinity-layout-tool)
 - Also called: Gridfinity
 - 'gridfinity' also names, in rank order: `method:plan-a-gridfinity-drawer-organizer-through-mcp-tools`
 

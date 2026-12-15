@@ -5,6 +5,7 @@ Method · `method:build-photoreal-scenes-from-material-systems-not-hand-placed-m
 Scene authoring workflow: references with written notes, real-scale blockout and fixed hero cameras, a weathering material system, many small coloured lights, atmosphere, eye-level clutter, then a ranked-difference review loop.
 
 - Source: https://github.com/meshy-dev/threert/blob/127d7a4ab563bf6ea71d372011845701d70b9604/.claude/skills/threert-scene-authoring/references/review-and-performance.md
+- First published 2026-11-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/meshy-dev/ThreeRT)
 - Also called: photoreal street, scene authoring, three.js path tracing
 
 ## When to use

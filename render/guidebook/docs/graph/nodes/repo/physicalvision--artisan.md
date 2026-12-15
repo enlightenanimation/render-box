@@ -7,6 +7,7 @@ Text to articulated 3D asset via three agents: design plans, coding writes proce
 - Source: https://github.com/physicalvision/artisan
 - Pinned at: 92b00324a8e1362d09d0ffeb90be26ea30479696
 - Licence: Apache-2.0
+- First published 2026-10-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/physicalvision/artisan)
 - Also called: artisan
 
 ## Links

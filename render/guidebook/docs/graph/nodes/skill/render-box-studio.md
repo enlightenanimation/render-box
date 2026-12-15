@@ -8,5 +8,5 @@ Make an animated film on Render Box as studio stages (script, boards, animatic, 
 
 ## Links
 
-- uses [ffmpeg.run](../op/ffmpeg.run.md) (`op:ffmpeg.run`): skills/render-box-studio/SKILL.md:66 names ffmpeg.run
-- uses [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`): skills/render-box-studio/SKILL.md:27 names sandbox.run
+- uses [ffmpeg.run](../op/ffmpeg.run.md) (`op:ffmpeg.run`): skills/render-box-studio/SKILL.md:68 names ffmpeg.run
+- uses [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`): skills/render-box-studio/SKILL.md:29 names sandbox.run

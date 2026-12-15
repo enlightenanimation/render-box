@@ -1,0 +1,26 @@
+{
+ "robot": "a passenger car, four wheels (ours)",
+ "notes": "a rigid car of ours driven by throttle and steering; the benchmark's ego planner outputs a trajectory",
+ "actuators": [
+  "throttle",
+  "steering"
+ ],
+ "controller": {
+  "type": "torque"
+ },
+ "action": {
+  "low": [
+   -1.0,
+   -0.7854
+  ],
+  "high": [
+   1.0,
+   0.7854
+  ]
+ },
+ "base": "car",
+ "native": {
+  "controller": "a planned trajectory (poses over the next seconds) tracked by the simulator",
+  "ours": "throttle and steering, 2-D"
+ }
+}

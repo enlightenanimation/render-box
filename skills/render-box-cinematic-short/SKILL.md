@@ -5,6 +5,8 @@ description: Coordinate a short scene with people in it as a swarm on one world.
 
 # A cinematic short as a swarm
 
+The self-hosted template below uses legacy branch storage. For a source-only creative project, follow `render-box-worlds` instead. Store each branch’s results and measurements externally and compare them by version. Do not run this template's save or verdict steps on a recipe world.
+
 The template is `examples/cinematic-short/`: `world/` is version 0 of the world, `world/plan.json`
 (`render.short_plan.v1`) the stages. You, the coordinator, own the trunk, the shared files and every merge. Each
 member owns one branch and only the paths `owners.json` gives it. Read `render-box-worlds` for the verbs and
@@ -39,7 +41,7 @@ previs or lit frame; the board's captions live under its panels, never on a fram
 1. Read its branch head. Each call is `call_start {op, params, world: {id: <branch>, version}}`. Named inputs are
    world paths, and a call marked `kit` also sends the studio kit (`kit.kit_inputs()`; see `render-box-studio`).
    Start calls with no dependency on each other in one message. Variants go as one call's items.
-2. Save each output named in `save` with one `world_change {write, if_version, actor}` on its own branch. A save
+2. Only in the legacy template, use `world_change {write, if_version, actor}` for its named branch saves. A save
    ending `/` is a folder (`out/frames/`).
 3. Do the stage's `edits` on the shared files with `if_version`:
    - **voice:** the line clips' start and end in `perf/short/timeline.json`, from `audio.dialogue_time`'s timing report;
@@ -99,3 +101,17 @@ previs or lit frame; the board's captions live under its panels, never on a fram
 - One coordinator writes the trunk; members write only their branches. Shared files always take `if_version`.
 - A member that cannot pass its gate stops and reports; it never edits another branch's paths or the plan.
 - Write measured times back into `plan.json`'s estimates after a run, so the next price is a measurement.
+
+## Procedure in the world tree
+Search the index by keywords at any step, `docs_list {q}` then `docs_get {path}`; nothing here locks it. How the tree works: `render-box-world-tree`; settling a clash: `render-box-merge`.
+1. **Create the world** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_create {files, idempotency_key}` · check: every file of `world/` is in version 0 · search: "cinematic short", "world"
+2. **Open the group** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_group_open {world_id, name, members}` · check: one member per ready stage, named by its stage id · search: "world group", "members"
+3. **Add members as needs land** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_group_members {world_id, group, add}` · check: a member starts from trunk after its needs are promoted · search: "stage needs", "add member"
+4. **Members work on their branches** · ops `previs.render`, `audio.direct` · world `world_call {world_id, schema, op, op_version, params, idempotency_key}` · check: each writes `verdict.json` last · search: "member stage", "verdict"
+5. **Wait for the group** · world `world_wait {world_id, until}` · check: `met` is true for all members · search: "wait", "settled"
+6. **Merge in the merge order** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_merge {world_id, theirs, if_head}` · check: each merge's typed files merge by unit · search: "merge order", "typed merge"
+7. **Perf check after every merge** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_perf_check {world_id, timeline}` · check: no failure beyond an unmerged stage's · search: "perf check", "timeline"
+8. **Closing comparison** · ops `measure.visual` · world `world_render_diff {world_id, version, to_world, to_version, frames, idempotency_key}` · check: no merge after previs changed what the picture is made from · search: "closing comparison", "render diff"
+9. **Promote, close and tag** · ops `mix.build` · world `world_promote {world_id, branch, if_head}`, `world_group_close {world_id, group, winner}`, then `world_tag {world_id, version, name, checks}` · check: the tag names the checks that passed · search: "promote", "tag"
+### Assemble by merge
+Every stage is a member branch of one group; the session merges each settled member into trunk in the plan's `merge_order`, timeline by clip, panels by id, one cue a file, MIDI regions by note. Clash rule: read both sides with `render-box-merge`, never pick one blind; a `DERIVED_STALE` reruns the stage that derives it. Nothing merges by itself.

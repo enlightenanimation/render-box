@@ -5,6 +5,7 @@ Method · `method:audit-per-request-context-tax-and-tool-budget`
 Inventory everything injected into each request besides the user's message (system prompt, environment, skill list, tool definitions, reminders, tool results) and judge each for necessity, frequency, precision, position and cache impact; trim, defer behind tool search, or switch to programmatic calls.
 
 - Source: https://github.com/minimax-ai/mcode-stack/blob/0db1b4fb3b6270e173080d87b72c28516b299ddd/stacks/ronny/skills/context-tax-audit/SKILL.md
+- First published 2026-10-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/MiniMax-AI/mcode-stack)
 - Also called: cache impact, context tax, prompt bloat audit, tool budget, tool search
 
 ## When to use

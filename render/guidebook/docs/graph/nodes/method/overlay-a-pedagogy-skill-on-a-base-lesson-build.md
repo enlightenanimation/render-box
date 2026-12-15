@@ -5,6 +5,7 @@ Method · `method:overlay-a-pedagogy-skill-on-a-base-lesson-build`
 Keep one base skill that owns how a lesson is built and persisted, and add teaching-method skills (backward design, predict-observe-explain, Feynman teach-back, spiral curriculum, zone of proximal development, SEL, learning to learn) that change only the plan and page briefs.
 
 - Source: https://github.com/thu-maic/openmaic/blob/1e614b3d203abe1058fa049a56866b15d201429c/CHANGELOG.md
+- First published 2026-03-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/THU-MAIC/OpenMAIC)
 - Also called: feynman, pedagogy skill, predict observe explain, spiral curriculum, ubd, zpd
 
 ## When to use

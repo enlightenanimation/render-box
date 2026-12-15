@@ -1,0 +1,22 @@
+{
+ "objects": [
+  {
+   "name": "cabinet",
+   "body": "cabinet",
+   "category": "cabinet",
+   "role": "fixture",
+   "made_by": "carried",
+   "licence": "ours",
+   "joints": [
+    {
+     "name": "cabinet_hinge",
+     "type": "hinge",
+     "range": [
+      0.0,
+      1.57
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -5,6 +5,7 @@ Method · `method:author-a-multi-agent-workflow-script-with-fresh-eyes-and-comma
 Write a large agent job as a compiled workflow script: size the topology to the stakes, give every plan and draft a reviewer with no shared context, type each subagent result, gate loops on real commands, test pieces before submitting.
 
 - Source: https://github.com/zai-org/zcode/blob/82a618d43999f50b22115cfba5d602ec2c6b9e8b/apps/zcode-cli/packages/dynamic-workflow/docs/analysis.md
+- First published 2026-09-20 (day; repository created on GitHub) · [source](https://api.github.com/repos/zai-org/ZCode)
 - Also called: CreateWorkflow, dynamic workflow, planner reviewer loop, subagent fan-out script, workflow holes
 - 'dynamic workflow' also names, in rank order: `method:orchestrate-subagents-with-a-deterministic-workflow-script`
 

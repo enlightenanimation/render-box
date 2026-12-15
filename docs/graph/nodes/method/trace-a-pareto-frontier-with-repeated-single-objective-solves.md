@@ -6,6 +6,7 @@ When objectives conflict with no agreed weighting, sweep weights or bound one ob
 
 - Source: https://github.com/NVIDIA/skills/blob/27b6f9cdf524edaaabdd6a35a7eba42aecd76421/skills/cuopt-multi-objective-exploration/SKILL.md
 - Licence: Apache-2.0
+- First published 2026-02-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/NVIDIA/skills)
 - Also called: multi objective, pareto, trade-off curve
 
 ## When to use

@@ -8,6 +8,7 @@ HTTP server around whisper.cpp that transcribes speech to text locally with time
 - Pinned at: v1.9.5
 - Licence: MIT
 - Status: in the open image
+- First published 2022-09-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/ggml-org/whisper.cpp)
 
 ## Links
 

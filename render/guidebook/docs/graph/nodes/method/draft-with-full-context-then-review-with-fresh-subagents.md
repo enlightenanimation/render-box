@@ -5,6 +5,7 @@ Method · `method:draft-with-full-context-then-review-with-fresh-subagents`
 Have one agent draft a plan with all context, then hand only the draft to new subagents with no shared history to review it.
 
 - Source: https://github.com/google/elephant-goldfish-model/blob/5c230f522a840bbdfdf4efdaa1bdfc5cb4cef803/docs/claude.md
+- First published 2026-09-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/google/elephant-goldfish-model)
 - Also called: fresh context review, independent reviewer
 - 'fresh context review' also names, in rank order: `method:review-a-diff-intent-blind-in-a-fresh-context`
 - 'independent reviewer' also names, in rank order: `method:director-review-rounds-on-contact-sheets-then-on-the-exported-video`

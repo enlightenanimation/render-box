@@ -5,6 +5,7 @@ Method · `method:hold-a-three-js-mobile-frame-budget-by-the-measured-limit`
 Measure which of draw calls, fill rate, triangles or texture memory limits a three.js scene, then apply the matching fix (instancing or batching, pixel-ratio cap and adaptive resolution, LOD, KTX2) against a concrete per-frame budget.
 
 - Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/integrations/grok/threejs-craft/skills/mobile-performance-budget/SKILL.md
+- First published 2026-01-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/nirholas/three.ws)
 - Also called: draw calls, instancing, mobile webgl, three.js performance
 - 'draw calls' also names, in rank order: `method:budget-assets-per-target-platform`, `method:batch-repeated-threejs-meshes-into-instancedmesh-by-measured-draw-calls`, `method:optimize-threejs-games`
 - 'instancing' also names, in rank order: `method:batch-repeated-threejs-meshes-into-instancedmesh-by-measured-draw-calls`

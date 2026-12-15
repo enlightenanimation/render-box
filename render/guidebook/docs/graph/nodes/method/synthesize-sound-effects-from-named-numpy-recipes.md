@@ -5,6 +5,7 @@ Method · `method:synthesize-sound-effects-from-named-numpy-recipes`
 Make knocks, doors, rain, wind, bells, engines, footsteps and similar effects with small numpy synthesis recipes written to mono MP3s, free and consistent across a series, keeping recorded samples only for sounds no recipe covers.
 
 - Source: https://github.com/DozenTwelve/Papermorph/blob/f8b453fbeee73e9d8c8d365dd6a9be3169b0ab34/.claude/skills/papermorph/scripts/sfx.py
+- First published 2026-10-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/DozenTwelve/Papermorph)
 - Also called: numpy sound effects, procedural foley, synthesized sfx
 
 ## When to use

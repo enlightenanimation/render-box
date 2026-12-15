@@ -5,6 +5,7 @@ Method · `method:verify-lut-boundary-behavior-before-using-it-on-extended-value
 A grade needs an explicit plan for samples outside a lookup table’s domain.
 
 - Source: docs/methods-pipeline-packaging.md#verify-lut-boundary-behavior-before-using-it-on-extended-values
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-pipeline-packaging.md#verify-lut-boundary-behavior-before-using-it-on-extended-values)
 
 ## Decide
 

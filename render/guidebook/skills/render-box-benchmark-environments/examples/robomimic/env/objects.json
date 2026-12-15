@@ -1,0 +1,32 @@
+{
+ "objects": [
+  {
+   "name": "SquareNut",
+   "category": "nut",
+   "role": "object",
+   "made_by": "carried",
+   "mass": 0.1,
+   "licence": "ours",
+   "body": "SquareNut",
+   "native_made_by": "cad.build (five boxes here)"
+  },
+  {
+   "name": "peg1",
+   "category": "peg",
+   "role": "fixture",
+   "made_by": "carried",
+   "licence": "ours",
+   "body": "peg1",
+   "native_made_by": "primitive"
+  },
+  {
+   "name": "peg2",
+   "category": "peg",
+   "role": "fixture",
+   "made_by": "carried",
+   "licence": "ours",
+   "body": "peg2",
+   "native_made_by": "primitive"
+  }
+ ]
+}

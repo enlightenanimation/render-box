@@ -7,6 +7,7 @@ Google's open terminal agent for Gemini models.
 - Source: https://github.com/google-gemini/gemini-cli
 - Pinned at: 47337ee168e88a99efc7a3f88fefcb539156d9e6
 - Licence: Apache-2.0
+- First published 2025-04-17 (day; repository created on GitHub) · [source](https://api.github.com/repos/google-gemini/gemini-cli)
 - Also called: gemini cli
 
 ## Links

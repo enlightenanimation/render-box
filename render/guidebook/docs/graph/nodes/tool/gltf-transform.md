@@ -8,6 +8,7 @@ JavaScript toolkit for inspecting, optimising and editing glTF 3D files.
 - Pinned at: 4.5.1
 - Licence: MIT
 - Status: in the open image
+- First published 2018-12-19 (day; package created on npm) · [source](https://www.npmjs.com/package/@gltf-transform/cli?activeTab=versions)
 
 ## Links
 

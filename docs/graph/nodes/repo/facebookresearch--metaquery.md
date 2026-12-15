@@ -7,6 +7,7 @@ Learned queries connect a frozen multimodal LLM to a diffusion image generator, 
 - Source: https://github.com/facebookresearch/metaquery
 - Pinned at: a44e6e20edf25469a8160a244411950f5e4dcd25
 - Licence: unknown
+- First published 2025-06-17 (day; repository created on GitHub) · [source](https://api.github.com/repos/facebookresearch/metaquery)
 - Also called: frozen mllm generation, metaquery
 
 ## Links

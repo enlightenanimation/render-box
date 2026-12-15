@@ -1,0 +1,45 @@
+{
+ "kind": "render.reset.v1",
+ "fixed": {},
+ "variables": [
+  {
+   "target": "joint:slider/qpos",
+   "normal": {
+    "mean": [
+     0.0
+    ],
+    "sd": [
+     0.01
+    ]
+   }
+  },
+  {
+   "target": "joint:hinge_1/qpos",
+   "normal": {
+    "mean": [
+     3.14159265
+    ],
+    "sd": [
+     0.01
+    ]
+   }
+  },
+  {
+   "target": "qvel",
+   "normal": {
+    "mean": [
+     0.0
+    ],
+    "sd": [
+     0.01
+    ]
+   }
+  }
+ ],
+ "reject": [],
+ "settle_steps": 0,
+ "frozen": {
+  "count": 10,
+  "seed": 0
+ }
+}

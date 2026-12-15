@@ -5,6 +5,7 @@ Method · `method:generate-a-3x3-contact-sheet-of-shot-types-from-one-image`
 Feed one approved still and a prompt asking for a 3x3 grid of different shot types of the same scene; pick panels as keyframes and only then spend on video.
 
 - Source: no primary locator meeting the rule for this node type has been verified
+- First published: unknown (no locator is recorded for it)
 - Also called: cinematic contact sheet, coverage grid prompt, nine shot grid
 
 ## When to use

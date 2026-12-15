@@ -5,6 +5,7 @@ Method · `method:generate-reference-inspired-brand-worlds`
 Label each supplied image by role, generate several distinct brands in the reference's visual family while changing identity, subjects and signature composition, then inspect each output and iterate one targeted change at a time.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/codex/generate-reference-inspired-brand-worlds/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: brand campaign generation, moodboard to brands, originality-safe prompts
 
 ## When to use

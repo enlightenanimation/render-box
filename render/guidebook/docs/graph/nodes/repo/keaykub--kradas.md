@@ -7,6 +7,7 @@ Explorable three.js paper world where houses, trees and people fold up from flat
 - Source: https://github.com/keaykub/kradas
 - Pinned at: 7fe86e10b254b46c6e7ca1df7ec3db65f5b686dc
 - Licence: MIT
+- First published 2026-11-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/keaykub/kradas)
 - Also called: paper world three.js
 - 'kradas' also names, in rank order: `method:render-a-code-drawn-paper-diorama-story-clip`
 

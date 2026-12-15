@@ -7,12 +7,28 @@ Local design agent workbench: a daemon composes system prompts from a designer c
 - Source: https://github.com/nexu-io/open-design
 - Pinned at: cfd8c4fa3a1eafcbc229808d1c55dd8de086924b
 - Licence: Apache-2.0
+- First published 2026-04-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/nexu-io/open-design)
 - Also called: design jury, od, open design, open design agent, opendesign
 - 'design jury' also names, in rank order: `verifier:weighted-design-jury-panel`
 
 ## Links
 
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- serves [render-box-2d-sprite-tileset-and-ui-kit](../skill/render-box-2d-sprite-tileset-and-ui-kit.md) (`skill:render-box-2d-sprite-tileset-and-ui-kit`): docs/index/grid-references.jsonl:194
+- serves [render-box-3d-game-ready-model-and-prop](../skill/render-box-3d-game-ready-model-and-prop.md) (`skill:render-box-3d-game-ready-model-and-prop`): docs/index/grid-references.jsonl:194
+- serves [render-box-explainer](../skill/render-box-explainer.md) (`skill:render-box-explainer`): docs/index/grid-references.jsonl:194
+- serves [render-box-game-trailer-and-store-capsule](../skill/render-box-game-trailer-and-store-capsule.md) (`skill:render-box-game-trailer-and-store-capsule`): docs/index/grid-references.jsonl:194
+- serves [render-box-product-ad](../skill/render-box-product-ad.md) (`skill:render-box-product-ad`): docs/index/grid-references.jsonl:194
+- serves [render-box-seamless-loop-and-generative-artwork](../skill/render-box-seamless-loop-and-generative-artwork.md) (`skill:render-box-seamless-loop-and-generative-artwork`): docs/index/grid-references.jsonl:194
+- serves [render-box-title-and-logo-sting](../skill/render-box-title-and-logo-sting.md) (`skill:render-box-title-and-logo-sting`): docs/index/grid-references.jsonl:194
+- serves [Abstract 3D motion design](../style/abstract-3d-motion-design.md) (`style:abstract-3d-motion-design`): docs/index/grid-references.jsonl:194
+- serves [Flat vector](../style/flat-vector.md) (`style:flat-vector`): docs/index/grid-references.jsonl:194
+- serves [Glass and liquid gloss](../style/glass-and-liquid-gloss.md) (`style:glass-and-liquid-gloss`): docs/index/grid-references.jsonl:194
+- serves [Glitch, CRT and Y2K screen](../style/glitch-crt-and-y2k-screen.md) (`style:glitch-crt-and-y2k-screen`): docs/index/grid-references.jsonl:194
+- serves [Kinetic typography](../style/kinetic-typography.md) (`style:kinetic-typography`): docs/index/grid-references.jsonl:194
+- serves [Low poly, voxel and PS1 retro](../style/low-poly-voxel-and-ps1-retro.md) (`style:low-poly-voxel-and-ps1-retro`): docs/index/grid-references.jsonl:194
+- serves [Motion graphics](../style/motion-graphics.md) (`style:motion-graphics`): docs/index/grid-references.jsonl:194
+- serves [Pixel art](../style/pixel-art.md) (`style:pixel-art`): docs/index/grid-references.jsonl:194
 
 ## Linked from
 

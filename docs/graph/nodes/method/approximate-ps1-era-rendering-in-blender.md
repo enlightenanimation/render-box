@@ -5,6 +5,7 @@ Method · `method:approximate-ps1-era-rendering-in-blender`
 Get a PS1/PSX look by budget and render settings: 50-500 triangles per prop, 64-256 px nearest-filtered textures, flat or per-vertex lighting from one directional plus ambient, mandatory distance fog, optional vertex snapping, render at 320x240 or 640x480 with anti-aliasing off and upscale.
 
 - Source: https://github.com/arjun988/blender-skills/blob/904f095d8f36a6e72adaebb08d07f884a074743d/.claude/skills/lowpoly-style/references/ps1-aesthetic.md
+- First published 2026-07-05 (day; repository created on GitHub) · [source](https://api.github.com/repos/arjun988/blender-skills)
 - Also called: affine texture, ps1 look, psx horror, retro low poly
 
 ## When to use

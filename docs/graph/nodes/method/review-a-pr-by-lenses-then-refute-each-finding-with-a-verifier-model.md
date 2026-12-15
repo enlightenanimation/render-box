@@ -5,6 +5,7 @@ Method · `method:review-a-pr-by-lenses-then-refute-each-finding-with-a-verifier
 Run separate reviewer passes per lens under the repository's own rule pack with severity and an evidence ladder, then hand the candidate findings to another model whose job is to refute each against the code before anything is posted.
 
 - Source: https://github.com/minimax-ai/mcode-stack/blob/0db1b4fb3b6270e173080d87b72c28516b299ddd/stacks/jiachen/docs/pr-review.md
+- First published 2026-10-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/MiniMax-AI/mcode-stack)
 - Also called: code review ci, lens review, mcode review, pr review bot, refutation verifier
 
 ## When to use

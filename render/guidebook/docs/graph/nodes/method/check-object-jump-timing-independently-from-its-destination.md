@@ -5,6 +5,7 @@ Method · `method:check-object-jump-timing-independently-from-its-destination`
 Two audio object paths can have the same authored positions but different movement between blocks.
 
 - Source: docs/methods-animation-motion.md#check-object-jump-timing-independently-from-its-destination
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-animation-motion.md#check-object-jump-timing-independently-from-its-destination)
 
 ## Decide
 

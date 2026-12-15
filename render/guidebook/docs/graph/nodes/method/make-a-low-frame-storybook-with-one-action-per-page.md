@@ -5,6 +5,7 @@ Method · `method:make-a-low-frame-storybook-with-one-action-per-page`
 Turn a story into fixed-composition pages at a real 6 fps where each page performs one visible action, holds the result, and hands its end state to the next page through a continuity table.
 
 - Source: https://github.com/WoYun520/gif-factory/blob/e89003a4a6ca4fd0e9e39c8859851b58c82bc368/skills/compact-storybook/SKILL.md
+- First published 2026-11-05 (day; repository created on GitHub) · [source](https://api.github.com/repos/WoYun520/gif-factory)
 - Also called: animated picture book, flip book animation, low frame rate story
 
 ## When to use

@@ -5,6 +5,7 @@ Method · `method:no-ai-design-slop`
 Act as a passive quality gate during UI work: keep the chosen direction, run compact gates whenever a section, component, effect or state is added, and remove generic defaults and established defects.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/ui/no-ai-design-slop/ARTICLE.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: design quality gate, no ai slop
 - 'design quality gate' also names, in rank order: `verifier:design-critique-axis-rubric`
 

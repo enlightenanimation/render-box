@@ -5,6 +5,7 @@ Method · `method:animate-procedural-birds`
 Choose species and scale, put the origin between the feet, build wings from overlapping feather tracts that fold, move head and tail independently, ground the toes and fit a tight shadow camera for close shots.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/3d/animate-procedural-birds/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: bird animation, procedural bird, wing fold
 
 ## When to use

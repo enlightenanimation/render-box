@@ -7,6 +7,7 @@ Seeded procedural sea creatures modelled and lit in 3D, then converted to pixel-
 - Source: https://github.com/JacobKulberg/fish-gen
 - Pinned at: 0faa79003ca50a7d422b618cb59179d9834094f1
 - Licence: MIT
+- First published 2026-10-15 (day; repository created on GitHub) · [source](https://api.github.com/repos/JacobKulberg/fish-gen)
 
 ## Links
 

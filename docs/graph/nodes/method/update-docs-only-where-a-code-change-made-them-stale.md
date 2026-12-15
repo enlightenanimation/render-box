@@ -5,6 +5,7 @@ Method · `method:update-docs-only-where-a-code-change-made-them-stale`
 A docs agent runs after a commit, reads the diff and existing pages, and edits only pages that are now wrong or incomplete, preserving everything else and validating syntax.
 
 - Source: https://github.com/openclaw/openclaw/blob/a3c522651af3e6a1e92916c157bca27931b73d08/taxonomy.yaml
+- First published 2025-11-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/openclaw/openclaw)
 - Also called: doc drift, docs agent
 
 ## When to use

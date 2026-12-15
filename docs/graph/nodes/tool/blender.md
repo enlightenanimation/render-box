@@ -8,6 +8,7 @@ Open-source 3D suite for modelling, rigging, animation, simulation and rendering
 - Pinned at: 5.3.0
 - Licence: GPL-3.0-or-later
 - Status: in the open image
+- First published 2019-10-09 (day; repository created on GitHub, a mirror of an older project: first published on or before this day) · [source](https://api.github.com/repos/blender/blender)
 - 'blender' also names, in rank order: `repo:blender/blender`, `op:blender.preview`
 
 ## Links
@@ -100,23 +101,41 @@ Open-source 3D suite for modelling, rigging, animation, simulation and rendering
 - [Verify each 3D export opens in its target tool](../method/verify-each-3d-export-opens-in-its-target-tool.md) (`method:verify-each-3d-export-opens-in-its-target-tool`) requires this
 - [Wrap a GUI application as an agent-native CLI harness](../method/wrap-a-gui-app-as-an-agent-native-cli-harness.md) (`method:wrap-a-gui-app-as-an-agent-native-cli-harness`) uses this
 - [blender.check](../op/blender.check.md) (`op:blender.check`) uses this
+- [blender.lineart_svg](../op/blender.lineart_svg.md) (`op:blender.lineart_svg`) uses this
 - [blender.preview](../op/blender.preview.md) (`op:blender.preview`) uses this
 - [blender.render](../op/blender.render.md) (`op:blender.render`) uses this
+- [blender.rigid_drop](../op/blender.rigid_drop.md) (`op:blender.rigid_drop`) uses this
 - [chem.run](../op/chem.run.md) (`op:chem.run`) uses this
+- [cloth.drape](../op/cloth.drape.md) (`op:cloth.drape`) uses this
+- [cloth.sim](../op/cloth.sim.md) (`op:cloth.sim`) uses this
+- [face.shapes_from_template](../op/face.shapes_from_template.md) (`op:face.shapes_from_template`) uses this
+- [face.visemes](../op/face.visemes.md) (`op:face.visemes`) uses this
 - [hair.batch](../op/hair.batch.md) (`op:hair.batch`) uses this
 - [human.build](../op/human.build.md) (`op:human.build`) uses this
+- [image.cel_ink](../op/image.cel_ink.md) (`op:image.cel_ink`) uses this
+- [image.tonemap](../op/image.tonemap.md) (`op:image.tonemap`) uses this
+- [liquid.surface](../op/liquid.surface.md) (`op:liquid.surface`) uses this
 - [material.synth](../op/material.synth.md) (`op:material.synth`) uses this
+- [matte.render](../op/matte.render.md) (`op:matte.render`) uses this
 - [measure.mesh_match](../op/measure.mesh_match.md) (`op:measure.mesh_match`) uses this
 - [measure.xray](../op/measure.xray.md) (`op:measure.xray`) uses this
 - [mesh.collision](../op/mesh.collision.md) (`op:mesh.collision`) uses this
+- [mesh.fracture](../op/mesh.fracture.md) (`op:mesh.fracture`) uses this
+- [mesh.skin_transfer](../op/mesh.skin_transfer.md) (`op:mesh.skin_transfer`) uses this
+- [model.bake](../op/model.bake.md) (`op:model.bake`) uses this
 - [motion.retarget](../op/motion.retarget.md) (`op:motion.retarget`) uses this
+- [nodes.build](../op/nodes.build.md) (`op:nodes.build`) uses this
 - [physics.batch](../op/physics.batch.md) (`op:physics.batch`) uses this
+- [physics.keys](../op/physics.keys.md) (`op:physics.keys`) uses this
 - [previs.render](../op/previs.render.md) (`op:previs.render`) uses this
 - [real2sim.fit_pose](../op/real2sim.fit_pose.md) (`op:real2sim.fit_pose`) uses this
 - [real2sim.reconstruct](../op/real2sim.reconstruct.md) (`op:real2sim.reconstruct`) uses this
+- [rig.auto](../op/rig.auto.md) (`op:rig.auto`) uses this
+- [rig.build](../op/rig.build.md) (`op:rig.build`) uses this
 - [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`) uses this
 - [video.camera_solve](../op/video.camera_solve.md) (`op:video.camera_solve`) uses this
 - [video.mocap](../op/video.mocap.md) (`op:video.mocap`) uses this
+- [video.planar_track](../op/video.planar_track.md) (`op:video.planar_track`) uses this
 - [MaPa: Text-driven Photorealistic Material Painting for 3D Shapes](../paper/arxiv--2404.17569.md) (`paper:arxiv:2404.17569`) uses this
 - [PrevisWorld paper](../paper/arxiv--2612.02018.md) (`paper:arxiv:2612.02018`) uses this
 - [BlenderFusion](../paper/blenderfusion.md) (`paper:blenderfusion`) uses this
@@ -162,6 +181,7 @@ Open-source 3D suite for modelling, rigging, animation, simulation and rendering
 - [image-to-sculpt](../repo/gokayfem--image-to-sculpt.md) (`repo:gokayfem/image-to-sculpt`) uses this
 - [blenderwright](../repo/holdmybeer-gg--blenderwright.md) (`repo:holdmybeer-gg/blenderwright`) uses this
 - [bpy-renderer](../repo/huanngzh--bpy-renderer.md) (`repo:huanngzh/bpy-renderer`) uses this
+- [img2threejs](../repo/img2threejs--img2threejs.md) (`repo:img2threejs/img2threejs`) uses this
 - [KIRI 3DGS Render add-on for Blender](../repo/kiri-innovation--3dgs-render-blender-addon.md) (`repo:kiri-innovation/3dgs-render-blender-addon`) uses this
 - [Papercraft Pro](../repo/liatach--papercraft-pro.md) (`repo:liatach/papercraft-pro`) uses this
 - [video-to-texture](../repo/lovisdotio--video-to-texture.md) (`repo:lovisdotio/video-to-texture`) uses this
@@ -174,6 +194,7 @@ Open-source 3D suite for modelling, rigging, animation, simulation and rendering
 - [Sverchok](../repo/nortikin--sverchok.md) (`repo:nortikin/sverchok`) uses this
 - [Magic UV](../repo/nutti--magic-uv.md) (`repo:nutti/magic-uv`) uses this
 - [blueprint](../repo/nyxera0x--blueprint.md) (`repo:nyxera0x/blueprint`) uses this
+- [OctoRig Studio](../repo/octonove--octorig-studio.md) (`repo:octonove/octorig-studio`) uses this
 - [cloud-blender-skills](../repo/patch-gg--cloud-blender-skills.md) (`repo:patch-gg/cloud-blender-skills`) uses this
 - [blender-rigid-body-bones](../repo/pauan--blender-rigid-body-bones.md) (`repo:pauan/blender-rigid-body-bones`) uses this
 - [PrevisWorld](../repo/previsworld--previsworld.md) (`repo:previsworld/previsworld`) uses this
@@ -202,26 +223,75 @@ Open-source 3D suite for modelling, rigging, animation, simulation and rendering
 - [OpenHouse 3D](../repo/yunfanye--openhouse-3d.md) (`repo:yunfanye/openhouse-3d`) uses this
 - [The Scene Language](../repo/zzyunzhi--scene-language.md) (`repo:zzyunzhi/scene-language`) uses this
 - [render-box](../skill/render-box.md) (`skill:render-box`) uses this
+- [render-box-2d-sprite-tileset-and-ui-kit](../skill/render-box-2d-sprite-tileset-and-ui-kit.md) (`skill:render-box-2d-sprite-tileset-and-ui-kit`) uses this
 - [render-box-3d-assets](../skill/render-box-3d-assets.md) (`skill:render-box-3d-assets`) uses this
 - [render-box-3d-code-eval](../skill/render-box-3d-code-eval.md) (`skill:render-box-3d-code-eval`) uses this
+- [render-box-3d-game-ready-model-and-prop](../skill/render-box-3d-game-ready-model-and-prop.md) (`skill:render-box-3d-game-ready-model-and-prop`) uses this
+- [render-box-3d-print-and-cad-part](../skill/render-box-3d-print-and-cad-part.md) (`skill:render-box-3d-print-and-cad-part`) uses this
+- [render-box-architecture-and-interior-walkthrough](../skill/render-box-architecture-and-interior-walkthrough.md) (`skill:render-box-architecture-and-interior-walkthrough`) uses this
+- [render-box-audio-visualizer-and-lyric-video](../skill/render-box-audio-visualizer-and-lyric-video.md) (`skill:render-box-audio-visualizer-and-lyric-video`) uses this
+- [render-box-benchmark-environments](../skill/render-box-benchmark-environments.md) (`skill:render-box-benchmark-environments`) uses this
 - [render-box-blender](../skill/render-box-blender.md) (`skill:render-box-blender`) uses this
+- [render-box-channel-and-broadcast-package](../skill/render-box-channel-and-broadcast-package.md) (`skill:render-box-channel-and-broadcast-package`) uses this
+- [render-box-character-sheet-from-references](../skill/render-box-character-sheet-from-references.md) (`skill:render-box-character-sheet-from-references`) uses this
+- [render-box-character-showcase-and-turnaround](../skill/render-box-character-showcase-and-turnaround.md) (`skill:render-box-character-showcase-and-turnaround`) uses this
 - [render-box-chemistry](../skill/render-box-chemistry.md) (`skill:render-box-chemistry`) uses this
+- [render-box-cutout-inpaint](../skill/render-box-cutout-inpaint.md) (`skill:render-box-cutout-inpaint`) uses this
+- [render-box-digital-twin](../skill/render-box-digital-twin.md) (`skill:render-box-digital-twin`) uses this
+- [render-box-engineering-report-with-plots](../skill/render-box-engineering-report-with-plots.md) (`skill:render-box-engineering-report-with-plots`) uses this
+- [render-box-environment-and-diorama](../skill/render-box-environment-and-diorama.md) (`skill:render-box-environment-and-diorama`) uses this
+- [render-box-explainer](../skill/render-box-explainer.md) (`skill:render-box-explainer`) uses this
+- [render-box-game-engines-physics](../skill/render-box-game-engines-physics.md) (`skill:render-box-game-engines-physics`) uses this
+- [render-box-game-vfx-and-particle-effect](../skill/render-box-game-vfx-and-particle-effect.md) (`skill:render-box-game-vfx-and-particle-effect`) uses this
 - [render-box-glsl](../skill/render-box-glsl.md) (`skill:render-box-glsl`) uses this
+- [render-box-key-art-poster-and-cover-still](../skill/render-box-key-art-poster-and-cover-still.md) (`skill:render-box-key-art-poster-and-cover-still`) uses this
 - [render-box-lottie-thorvg](../skill/render-box-lottie-thorvg.md) (`skill:render-box-lottie-thorvg`) uses this
 - [render-box-manim](../skill/render-box-manim.md) (`skill:render-box-manim`) uses this
+- [render-box-map-story-and-terrain-flythrough](../skill/render-box-map-story-and-terrain-flythrough.md) (`skill:render-box-map-story-and-terrain-flythrough`) uses this
 - [render-box-materials](../skill/render-box-materials.md) (`skill:render-box-materials`) uses this
 - [render-box-merge](../skill/render-box-merge.md) (`skill:render-box-merge`) uses this
+- [render-box-music-video](../skill/render-box-music-video.md) (`skill:render-box-music-video`) uses this
+- [render-box-natural-talking-head](../skill/render-box-natural-talking-head.md) (`skill:render-box-natural-talking-head`) uses this
+- [render-box-planning](../skill/render-box-planning.md) (`skill:render-box-planning`) uses this
 - [render-box-procedural](../skill/render-box-procedural.md) (`skill:render-box-procedural`) uses this
+- [render-box-product-ad](../skill/render-box-product-ad.md) (`skill:render-box-product-ad`) uses this
+- [render-box-real-to-sim-reconstruction](../skill/render-box-real-to-sim-reconstruction.md) (`skill:render-box-real-to-sim-reconstruction`) uses this
+- [render-box-real-to-sim-reconstruction-and-scene-capture](../skill/render-box-real-to-sim-reconstruction-and-scene-capture.md) (`skill:render-box-real-to-sim-reconstruction-and-scene-capture`) uses this
 - [render-box-real2sim](../skill/render-box-real2sim.md) (`skill:render-box-real2sim`) uses this
+- [render-box-rigged-character-and-motion-cycle](../skill/render-box-rigged-character-and-motion-cycle.md) (`skill:render-box-rigged-character-and-motion-cycle`) uses this
+- [render-box-robot-or-mechanism-model](../skill/render-box-robot-or-mechanism-model.md) (`skill:render-box-robot-or-mechanism-model`) uses this
+- [render-box-scene-with-people](../skill/render-box-scene-with-people.md) (`skill:render-box-scene-with-people`) uses this
+- [render-box-scientific-dataset-visualization](../skill/render-box-scientific-dataset-visualization.md) (`skill:render-box-scientific-dataset-visualization`) uses this
+- [render-box-screen-or-sign-replacement](../skill/render-box-screen-or-sign-replacement.md) (`skill:render-box-screen-or-sign-replacement`) uses this
+- [render-box-sensor-simulation](../skill/render-box-sensor-simulation.md) (`skill:render-box-sensor-simulation`) uses this
+- [render-box-short-film](../skill/render-box-short-film.md) (`skill:render-box-short-film`) uses this
+- [render-box-showreel-breakdown-and-tool-demo](../skill/render-box-showreel-breakdown-and-tool-demo.md) (`skill:render-box-showreel-breakdown-and-tool-demo`) uses this
+- [render-box-simulation-study](../skill/render-box-simulation-study.md) (`skill:render-box-simulation-study`) uses this
+- [render-box-single-simulation-study](../skill/render-box-single-simulation-study.md) (`skill:render-box-single-simulation-study`) uses this
+- [render-box-sound-synthesis](../skill/render-box-sound-synthesis.md) (`skill:render-box-sound-synthesis`) uses this
+- [render-box-speech](../skill/render-box-speech.md) (`skill:render-box-speech`) uses this
+- [render-box-storyboard-from-character-sheet](../skill/render-box-storyboard-from-character-sheet.md) (`skill:render-box-storyboard-from-character-sheet`) uses this
+- [render-box-synthetic-dataset-with-labels](../skill/render-box-synthetic-dataset-with-labels.md) (`skill:render-box-synthetic-dataset-with-labels`) uses this
 - [render-box-threejs](../skill/render-box-threejs.md) (`skill:render-box-threejs`) uses this
+- [render-box-title-and-logo-sting](../skill/render-box-title-and-logo-sting.md) (`skill:render-box-title-and-logo-sting`) uses this
+- [render-box-vfx-shot-on-footage](../skill/render-box-vfx-shot-on-footage.md) (`skill:render-box-vfx-shot-on-footage`) uses this
 - [render-box-vision-measure](../skill/render-box-vision-measure.md) (`skill:render-box-vision-measure`) uses this
 - [render-box-worlds](../skill/render-box-worlds.md) (`skill:render-box-worlds`) uses this
+- [render-pipeline-archviz](../skill/render-pipeline-archviz.md) (`skill:render-pipeline-archviz`) uses this
+- [render-pipeline-game-cinematics](../skill/render-pipeline-game-cinematics.md) (`skill:render-pipeline-game-cinematics`) uses this
+- [render-pipeline-led-wall-virtual-production](../skill/render-pipeline-led-wall-virtual-production.md) (`skill:render-pipeline-led-wall-virtual-production`) uses this
+- [render-pipeline-product-viz](../skill/render-pipeline-product-viz.md) (`skill:render-pipeline-product-viz`) uses this
+- [render-pipeline-stop-motion](../skill/render-pipeline-stop-motion.md) (`skill:render-pipeline-stop-motion`) uses this
+- [render-pipeline-vfx-shot](../skill/render-pipeline-vfx-shot.md) (`skill:render-pipeline-vfx-shot`) uses this
+- [render-studio](../skill/render-studio.md) (`skill:render-studio`) uses this
 - [render-studio-animation](../skill/render-studio-animation.md) (`skill:render-studio-animation`) uses this
 - [render-studio-assets-matte](../skill/render-studio-assets-matte.md) (`skill:render-studio-assets-matte`) uses this
 - [render-studio-brief](../skill/render-studio-brief.md) (`skill:render-studio-brief`) uses this
 - [render-studio-grade-deliver](../skill/render-studio-grade-deliver.md) (`skill:render-studio-grade-deliver`) uses this
 - [render-studio-lighting](../skill/render-studio-lighting.md) (`skill:render-studio-lighting`) uses this
+- [render-studio-plate-matchmove](../skill/render-studio-plate-matchmove.md) (`skill:render-studio-plate-matchmove`) uses this
 - [render-studio-previs](../skill/render-studio-previs.md) (`skill:render-studio-previs`) uses this
+- [render-studio-shot-cards](../skill/render-studio-shot-cards.md) (`skill:render-studio-shot-cards`) uses this
 - [Unreal Engine](unreal-engine.md) (`tool:unreal-engine`) alternative to this
 - [Blender asset QA gate](../verifier/blender-asset-qa-gate.md) (`verifier:blender-asset-qa-gate`) uses this
 - [Blender delivery mesh validation](../verifier/blender-delivery-mesh-validate.md) (`verifier:blender-delivery-mesh-validate`) uses this

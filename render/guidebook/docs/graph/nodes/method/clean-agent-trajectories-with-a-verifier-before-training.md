@@ -6,6 +6,7 @@ Before saved agent steps become training data, a verifier model checks each traj
 
 - Source: no primary locator meeting the rule for this node type has been verified
 - Status: proposed
+- First published: unknown (no locator is recorded for it)
 - Also called: rejection sampling, reward hacking, trajectory filtering
 - 'reward hacking' also names, in rank order: `method:debug-rl-training-one-variable-at-a-time-against-task-metrics`
 

@@ -6,6 +6,7 @@ Open vision-language model; backbone of OmniSVG and a common local judge for ima
 
 - Source: https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct
 - Licence: Apache-2.0
+- First published 2025-01-26 (day; first commit of the model repository) · [source](https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct/commits/main)
 - Also called: qwen vl, qwen2.5-vl
 
 ## Links

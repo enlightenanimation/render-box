@@ -5,6 +5,7 @@ Method · `method:3d-falling-leaves`
 Instanced two-sided leaves that tumble through face, edge and back, drift sideways coupled to tumble, share a wind field and recycle out of camera view.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/3d/3d-falling-leaves/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: falling leaves 3d, instanced foliage, leaf particles
 
 ## When to use

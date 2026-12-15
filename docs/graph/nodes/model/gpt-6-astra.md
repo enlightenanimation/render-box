@@ -6,6 +6,7 @@ OpenAI frontier model used for planning and 3D scene writing; compared against O
 
 - Source: https://developers.openai.com/api/docs/models/gpt-6-astra.md
 - Licence: proprietary
+- First published: unknown (the model page states a knowledge cutoff, not a release date)
 - Also called: Astra, GPT-6 Astra High
 
 ## Links

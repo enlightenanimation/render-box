@@ -7,6 +7,7 @@ Space mission simulator connecting physical models of vehicles, suspension, cont
 - Source: https://github.com/luncosim/lunco-sim
 - Pinned at: 640896eb14dd3d3fa05a08bbbdb142a4c45cd1c7
 - Licence: Apache-2.0
+- First published 2022-05-20 (day; repository created on GitHub) · [source](https://api.github.com/repos/LunCoSim/lunco-sim)
 - Also called: lunco sim
 
 ## Links

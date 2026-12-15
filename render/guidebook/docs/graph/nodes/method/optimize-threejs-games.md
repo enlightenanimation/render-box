@@ -5,6 +5,7 @@ Method · `method:optimize-threejs-games`
 Record a deterministic representative scene with device, viewport, quality, frame time, draw calls, triangles and textures, diagnose whether CPU or GPU limits, optimise, and re-run the same encounter checking behaviour too.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-development/optimize-threejs-games/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: draw calls, frame time, three.js performance
 - 'draw calls' also names, in rank order: `method:budget-assets-per-target-platform`, `method:batch-repeated-threejs-meshes-into-instancedmesh-by-measured-draw-calls`, `method:hold-a-three-js-mobile-frame-budget-by-the-measured-limit`
 - 'three js performance' also names, in rank order: `method:hold-a-three-js-mobile-frame-budget-by-the-measured-limit`

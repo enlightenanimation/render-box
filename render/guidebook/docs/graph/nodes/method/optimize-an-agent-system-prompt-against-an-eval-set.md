@@ -6,6 +6,7 @@ Improve an agent by editing only its system prompt in a loop scored on a held-ou
 
 - Source: https://github.com/can1357/oh-my-pi/blob/28d999a1b096beb5f5790340038ef2549b40b13c/packages/coding-agent/src/prompts/tools/ratchet.md
 - Status: proposed
+- First published 2025-12-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/can1357/oh-my-pi)
 - Also called: CLAUDE.md tuning, prompt learning, prompt optimization
 
 ## When to use

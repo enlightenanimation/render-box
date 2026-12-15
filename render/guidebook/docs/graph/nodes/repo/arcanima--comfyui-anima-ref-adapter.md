@@ -7,6 +7,7 @@ ComfyUI reference adapter that carries a character's identity and style from one
 - Source: https://github.com/ArcAnima/ComfyUI-Anima-Ref-Adapter
 - Pinned at: f02d54dd34593b4d4ce27b38de2a996049aeac58
 - Licence: Apache-2.0
+- First published 2026-10-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/ArcAnima/ComfyUI-Anima-Ref-Adapter)
 - Also called: anime consistency, character reference adapter
 
 ## Links

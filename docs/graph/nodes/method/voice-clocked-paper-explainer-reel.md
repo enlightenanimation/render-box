@@ -5,6 +5,7 @@ Method · `method:voice-clocked-paper-explainer-reel`
 Six to eight spoken lines, one scene each; a local TTS voices each line, Whisper aligns every word, and props, stamps and counters land on the words naming them; canvas pages captured headless and muxed.
 
 - Source: https://github.com/haiderfarooq3/paper-reel/blob/9c5bc57b5e10a0cf07d3935c91c2ac30971c69b2/SKILL.md
+- First published 2026-10-23 (day; repository created on GitHub) · [source](https://api.github.com/repos/haiderfarooq3/paper-reel)
 - Also called: faceless reel, paper cutout explainer, voice clocked reel
 
 ## When to use

@@ -5,6 +5,7 @@ Method · `method:run-a-sealed-openings-panel-of-agents-from-different-vendors`
 Turn a question into a decidable motion, have agents from different vendors research it independently with sealed first answers, map claims, press splits, and write a decision that keeps its dissent.
 
 - Source: https://github.com/autonomous-ai/openharness/blob/3a347819fc7c4cd2089b728e0cc3d3d3670b15a2/store/agents/roundtable/AGENTS.md
+- First published 2026-08-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/autonomous-ai/openharness)
 - Also called: decision with dissent, multi-agent debate, panel of models, roundtable
 
 ## When to use

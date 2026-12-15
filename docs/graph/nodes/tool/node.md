@@ -8,6 +8,7 @@ Node.js, the JavaScript runtime used to run scripts, build tools and servers out
 - Pinned at: 22.23.2
 - Licence: MIT
 - Status: in the open image
+- First published 2014-11-26 (day; repository created on GitHub, a mirror of an older project: first published on or before this day) · [source](https://api.github.com/repos/nodejs/node)
 
 ## Links
 

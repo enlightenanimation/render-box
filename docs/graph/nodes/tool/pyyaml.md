@@ -8,6 +8,7 @@ Reads and writes YAML documents.
 - Pinned at: 6.0.3
 - Licence: MIT
 - Status: in the open image
+- First published 2011-07-01 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/pyyaml/#history)
 
 ## Links
 

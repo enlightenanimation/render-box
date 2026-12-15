@@ -5,6 +5,7 @@ Method · `method:attack-a-proposal-with-independent-seats-then-distill`
 Seat 3-5 perspectives defined by the angle they attack from (skeptic, validator, researcher, architect, creative), collect findings before any seat reads another, then cross-attack, then defend/refine/concede, and hand a distilled bundle to a separate planner.
 
 - Source: https://github.com/rlaope/oh-my-hermes/blob/e81ff2fc33afcd0282de64d82258d94419424f71/.claude/agent-skills/omh-adversarial-consensus/references/consensus-protocol.md
+- First published 2026-06-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/rlaope/oh-my-hermes)
 - Also called: adversarial consensus, multi-perspective review, red team planning
 
 ## When to use

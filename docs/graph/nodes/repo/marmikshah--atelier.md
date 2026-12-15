@@ -7,6 +7,7 @@ Offline pixel-art editor for CLIs and agents: layered sprites and animations via
 - Source: https://github.com/marmikshah/atelier
 - Pinned at: e826dff60667000b23e212fade89e1267231dd50
 - Licence: MIT
+- First published 2026-06-07 (day; repository created on GitHub) · [source](https://api.github.com/repos/marmikshah/atelier)
 - Also called: agent sprite editor, atelier
 
 ## Links

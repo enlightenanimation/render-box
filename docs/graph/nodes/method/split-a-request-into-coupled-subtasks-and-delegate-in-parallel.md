@@ -5,6 +5,7 @@ Method · `method:split-a-request-into-coupled-subtasks-and-delegate-in-parallel
 Classify each item of a multi-part request as context, task or wrap-up, group tasks that touch the same code, then delegate independent groups to parallel subagents and run the wrap-up yourself.
 
 - Source: https://github.com/can1357/oh-my-pi/blob/28d999a1b096beb5f5790340038ef2549b40b13c/packages/coding-agent/src/auto-parallel/planner.ts
+- First published 2025-12-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/can1357/oh-my-pi)
 - Also called: auto parallel, task fan-out
 
 ## When to use

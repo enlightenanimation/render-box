@@ -7,6 +7,7 @@ Offline app for voice cloning, voice design, video dubbing, transcription and au
 - Source: https://github.com/debpalash/voicestudio
 - Pinned at: 99d8bd7ec8aa5ffefddad6a49c0649232b18641a
 - Licence: AGPL-3.0
+- First published 2026-04-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/debpalash/VoiceStudio)
 - Also called: voice studio
 
 ## Links

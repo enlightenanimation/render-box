@@ -5,9 +5,10 @@ Method · `method:vectorize-a-logo-for-motion-before-animating`
 Fit a raster logo with the fewest smooth semantic parts that pass an edge-smoothness gate and high overlap, then choreograph those parts from a written motion brief and land exactly on the verified static vector.
 
 - Source: https://github.com/nolangz/pixel2motion/blob/e9faedb28930df0da2acf17da00c80730a78cfe8/SKILL.md
+- First published 2026-06-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/nolangz/pixel2motion)
 - Also called: disney principles, final frame contract, logo animation, logo vectorize, raster to svg
 - 'disney principles' also names, in rank order: `repo:dylantarre/animation-principles`, `method:map-the-twelve-animation-principles-to-a-context-with-numeric-ranges`
-- 'logo animation' also names, in rank order: `method:vectorize-a-raster-logo-by-complexity-ladder-then-animate-to-its-final-frame`
+- 'logo animation' also names, in rank order: `skill:render-box-title-and-logo-sting`, `method:vectorize-a-raster-logo-by-complexity-ladder-then-animate-to-its-final-frame`
 
 ## When to use
 

@@ -8,6 +8,7 @@ React renderer for Three.js that builds 3D scenes from declarative components.
 - Pinned at: 9.8.2
 - Licence: MIT AND BSD-3-Clause
 - Status: in the open image
+- First published 2021-01-23 (day; package created on npm) · [source](https://www.npmjs.com/package/@react-three/fiber?activeTab=versions)
 
 ## Links
 

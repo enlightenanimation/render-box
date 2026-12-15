@@ -5,6 +5,7 @@ Method · `method:train-a-small-model-on-a-constrained-planning-task-with-grpo-r
 Fine-tune a small language model with GRPO on generated problems, using code rewards for output format, rule compliance and an optimisation score, with reasoning in think tags and the answer in its own tags.
 
 - Source: https://github.com/anakin87/qwen-scheduler-grpo/blob/a7efdb897bd8f942c78aa75d5f172684a29a6add/README.md
+- First published 2025-04-15 (day; repository created on GitHub) · [source](https://api.github.com/repos/anakin87/qwen-scheduler-grpo)
 - Also called: GRPO, event scheduler model, reinforcement learning with verifiable rewards
 - 'grpo' also names, in rank order: `method:fine-tune-a-model-from-one-yaml-config-and-inspect-label-masks`
 

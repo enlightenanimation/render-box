@@ -7,6 +7,7 @@ MiniMax's terminal coding agent, shown driving a Flash-tier model to write a pla
 - Source: https://github.com/MiniMax-AI/minimax-code
 - Pinned at: 8928e540d8533886f13cb78687616591cc50fe4c
 - Licence: MIT
+- First published 2026-06-01 (day; repository created on GitHub) · [source](https://api.github.com/repos/MiniMax-AI/minimax-code)
 - Also called: minimax cli agent, minimax code
 
 ## Links

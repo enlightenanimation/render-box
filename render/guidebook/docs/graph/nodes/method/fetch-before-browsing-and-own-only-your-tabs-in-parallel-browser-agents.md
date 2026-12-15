@@ -5,6 +5,7 @@ Method · `method:fetch-before-browsing-and-own-only-your-tabs-in-parallel-brows
 Use plain HTTP for public reads; open a browser only for interaction, login or JS. Each agent names itself, opens its own background tabs, never takes another agent's tab, marks tabs to keep and releases the rest at the end.
 
 - Source: https://github.com/browser-use/browser-use/blob/8ced75f8f0816c9ffdada6ac51840b038bc2d0b2/MIGRATING.md
+- First published 2024-10-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/browser-use/browser-use)
 - Also called: browser skill, multi-agent browser, tab ownership
 
 ## When to use

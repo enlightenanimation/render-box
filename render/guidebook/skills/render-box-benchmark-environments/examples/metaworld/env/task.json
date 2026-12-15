@@ -1,0 +1,9 @@
+{
+ "instructions": [
+  "Reach the red goal marker with the gripper."
+ ],
+ "goal": {
+  "site": "goal",
+  "visible": true
+ }
+}

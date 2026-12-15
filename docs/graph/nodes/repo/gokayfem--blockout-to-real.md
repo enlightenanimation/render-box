@@ -7,6 +7,7 @@ Rebuilds grey Blender blockouts with PBR materials and fitted lights against gen
 - Source: https://github.com/gokayfem/blockout-to-real
 - Pinned at: ac82c32b00b56d6221a08796176cd8036694e123
 - Licence: MIT
+- First published 2026-11-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/gokayfem/blockout-to-real)
 - Also called: blockout to real
 - 'blockout to real' also names, in rank order: `method:make-a-grey-blockout-photoreal-by-target-image-and-uv-backprojection`, `method:rebuild-a-grey-blockout-to-match-a-generated-photo-target`
 

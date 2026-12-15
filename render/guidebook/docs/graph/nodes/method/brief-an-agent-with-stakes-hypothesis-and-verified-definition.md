@@ -5,6 +5,7 @@ Method · `method:brief-an-agent-with-stakes-hypothesis-and-verified-definition`
 Before delegating non-trivial work, write a brief stating the stakes, your own hypothesis, goal and scope in your words, what verified will mean, and whether the agent thinks with you or for you.
 
 - Source: https://github.com/minimax-ai/mcode-stack/blob/0db1b4fb3b6270e173080d87b72c28516b299ddd/stacks/ronny/skills/agent-brief/SKILL.md
+- First published 2026-10-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/MiniMax-AI/mcode-stack)
 - Also called: agent brief, delegation brief, subagent prompt
 
 ## When to use

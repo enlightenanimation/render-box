@@ -7,6 +7,7 @@ ComfyUI nodes around a .char file holding reference images, a locked description
 - Source: https://github.com/omnichar/comfyui-omnichar
 - Pinned at: b4e66ebbfd3392ac7ea39e834fdc7302054cb7b1
 - Licence: GPL-3.0
+- First published 2026-10-02 (day; repository created on GitHub) · [source](https://api.github.com/repos/omnichar/ComfyUI-Omnichar)
 - Also called: character file, consistent character
 - 'character file' also names, in rank order: `repo:omnichar/omnichar`
 

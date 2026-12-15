@@ -7,6 +7,7 @@ JS toolkit: sculpt solids in code or JSON, bake to pixel-art Gaussian splats, an
 - Source: https://github.com/siliconjungle/shapeshift-labs-ink-studio
 - Pinned at: 3f5b5d879dc37455867524953a4eafda1feb2f53
 - Licence: MIT
+- First published 2026-11-16 (day; repository created on GitHub) · [source](https://api.github.com/repos/siliconjungle/shapeshift-labs-ink-studio)
 - Also called: shapeshift labs ink studio
 
 ## Links

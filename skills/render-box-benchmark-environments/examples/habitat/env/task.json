@@ -1,0 +1,7 @@
+{
+ "instructions": [
+  "Move the can from the table to the kitchen counter."
+ ],
+ "pddl_goal": "at(any_targets|0, TARGET_any_targets|0)",
+ "note": "the goal form of habitat/config/habitat/task/rearrange/pddl/*.yaml"
+}

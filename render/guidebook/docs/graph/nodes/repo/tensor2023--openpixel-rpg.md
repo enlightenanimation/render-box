@@ -7,6 +7,7 @@ Turns a photo or address plus a style into a playable pixel JRPG world whose NPC
 - Source: https://github.com/tensor2023/openpixel-rpg
 - Pinned at: 12e6feddcea5b4b2283826ec135ec07e6ee7ea50
 - Licence: unknown
+- First published 2026-05-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/tensor2023/OpenPixel-RPG)
 - Also called: pixel rpg generator
 
 ## Links

@@ -5,6 +5,7 @@ Method · `method:dither-laser-dark-mode`
 Design-system preset: near-black surfaces, subtle ordered-dither texture, thin accent-coloured laser atmosphere with near-white core
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/dither-laser-dark-mode/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: dither dark mode
 
 ## When to use

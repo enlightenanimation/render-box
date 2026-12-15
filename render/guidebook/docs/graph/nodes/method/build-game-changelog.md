@@ -5,8 +5,10 @@ Method · `method:build-game-changelog`
 Keep one authoritative ledger of player-received releases with contiguous versions reconstructed from deployments and Git, display the newest version everywhere, and verify count, order, continuity and the live build.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-development/build-game-changelog/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: changelog, release ledger, versioning
 - 'changelog' also names, in rank order: `method:summarise-commits-by-mapping-file-diffs-then-reducing`
+- 'versioning' also names, in rank order: `skill:render-box-templated-batch-video`
 
 ## When to use
 

@@ -7,6 +7,7 @@ Browser tool turning a logo into liquid metal, heatmap or frosted glass animatio
 - Source: https://github.com/youraipulse/form
 - Pinned at: dfcdb61d9f86832ef1104a97d5141f8592546b07
 - Licence: unknown
+- First published 2026-11-15 (day; repository created on GitHub) · [source](https://api.github.com/repos/youraipulse/Form)
 - Also called: logo material animation
 
 ## Links

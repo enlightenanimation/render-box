@@ -5,7 +5,7 @@ description: Write a film's theme and tempo map after the script (stage 4), then
 
 # Theme, tempo map, score and sound effects (stages 4 and 17)
 
-**Stage 4, id `theme-tempo`.** From `render-studio-script` (the locked script); hands to `render-studio-shot-cards`.
+**Stage 4, id `theme-tempo`.** From `render-studio-script` (the locked script); hands to `render-studio-shot-cards`. More in this folder: [`field-notes.md`](field-notes.md) (notes from published guides).
 
 **Stage 17, id `score-sfx`.** From `render-studio-edit` (the R3 picture lock); hands to `render-studio-mix`.
 
@@ -92,7 +92,7 @@ a cue is hard to read. The audio sheet is evidence for reviewers, never a frame 
    `detune_curve` is the list in `music/detune_curve.json` pasted inline (the gate takes no path there), never the
    per-cue files: B17 and B18 read film-length stems. Read only B15 to B18, B23 and W04 to W06 here; loudness
    belongs to the mix stage. Then `["audio-sheet", "audio_sheet_in.json"]` for the reviewers' strips.
-9. **Adjust** one cue at a time and re-run its checks. Three rounds at most per cue; then recompose from step 2.
+9. **Adjust** one cue at a time and re-run its checks. Three rounds at most per cue; then recompose from step 2. Hosted: [frontier first](../render-box-generators/SKILL.md#hosted-frontier-first): on the hosted service, where a step's maker decision is generator first or mixed, one-shot it on a frontier model chosen live with `gen_models`, judge it by the checks above, then edit it, then replace it with the route above. Data that must be true stays code first. **Ask when unsure.** Unsure of a creative choice, a setting or a tool, or you do not remember? Ask the index in plain words before you guess: the answer's `facts` hold the fact, its source and its page. Ready: `docs_list {q: "what is ffmpeg.run good for and not for"}`; `docs_list {q: "limits of ffmpeg.run"}`.
 
 ## Gate
 
@@ -140,7 +140,6 @@ sharp note on its own channel, bend 8192 + 737). Effect F7 (a CC0 felt hammer) h
 B15 passes. Voters: 3 of 3 at 4 or more.
 
 ## Do not
-
 - Do not compose to picture you have not locked: no cue before R3, and no tempo map change on a cue that drives picture.
 - Do not ask a voter, or yourself, to name an instrument, a word or a sound from a spectrogram.
 - Do not render music from numpy sine partials, or brick-wall a band with FFT bins.

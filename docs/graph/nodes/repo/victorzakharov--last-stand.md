@@ -7,6 +7,7 @@ WebGPU browser action RPG whose models, animation, effects and sound are all mad
 - Source: https://github.com/VictorZakharov/last-stand
 - Pinned at: 5aff5ddb38be235458b97032676bba17593a22b7
 - Licence: MIT
+- First published 2026-09-23 (day; repository created on GitHub) · [source](https://api.github.com/repos/VictorZakharov/last-stand)
 
 ## Links
 

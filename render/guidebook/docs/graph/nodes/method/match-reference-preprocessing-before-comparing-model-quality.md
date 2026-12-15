@@ -5,6 +5,7 @@ Method · `method:match-reference-preprocessing-before-comparing-model-quality`
 Check LFM2 image preprocessing against the reference implementation. Compare image size, resize, grid, tiles, width and height before attributing a difference to the model.
 
 - Source: https://github.com/ggml-org/llama.cpp/blob/4a45de4f2c68f3d144f6c2431ad7c1da7e53c99e/tests/test-mtmd-impl.cpp
+- First published 2023-03-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/ggml-org/llama.cpp)
 - Also called: preprocessing parity, tiling rounding mismatch
 
 ## When to use

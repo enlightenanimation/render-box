@@ -1,0 +1,87 @@
+{
+ "kind": "render.reset.v1",
+ "fixed": {},
+ "variables": [
+  {
+   "target": "site:target/pos.xy",
+   "choice": [
+    [
+     -1,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     -1,
+     -1
+    ],
+    [
+     0,
+     -1
+    ],
+    [
+     1,
+     -1
+    ]
+   ],
+   "noise": 0.25
+  },
+  {
+   "target": "body:particle/pos.xy",
+   "choice": [
+    [
+     -1,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     -1,
+     -1
+    ],
+    [
+     0,
+     -1
+    ],
+    [
+     1,
+     -1
+    ]
+   ],
+   "noise": 0.25
+  }
+ ],
+ "reject": [
+  {
+   "atom": "distance_xy",
+   "a": "site:target",
+   "b": "body:particle",
+   "lt": 0.5
+  }
+ ],
+ "settle_steps": 0,
+ "frozen": {
+  "count": 50,
+  "seed": 0
+ }
+}

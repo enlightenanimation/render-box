@@ -7,6 +7,7 @@ High-level Python API for creating and rendering Blender scenes from research co
 - Source: https://github.com/ptrvilya/blendify
 - Pinned at: 1c26056acbde8e1ec55fc73911844817de09f1cc
 - Licence: GPL-3.0
+- First published 2022-03-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/ptrvilya/blendify)
 - Also called: blender python api, blendify
 
 ## Links

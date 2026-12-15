@@ -5,7 +5,9 @@ Method · `method:annotate-proof-screenshots-and-captioned-videos-of-a-ui-change
 Prove a visual change with captured stills or a recording, marked with measured arrows, outlines, spacing brackets and burned-in captions, keeping the raw capture as evidence.
 
 - Source: https://github.com/openclaw/openclaw/blob/a3c522651af3e6a1e92916c157bca27931b73d08/taxonomy.yaml
+- First published 2025-11-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/openclaw/openclaw)
 - Also called: PR screenshots, annotated video, visual proof
+- 'visual proof' also names, in rank order: `skill:render-box-explainer`
 
 ## When to use
 

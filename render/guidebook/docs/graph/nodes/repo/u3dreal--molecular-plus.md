@@ -7,6 +7,7 @@ Blender add-on giving particles bonds, collisions and soft-body behaviour.
 - Source: https://github.com/u3dreal/molecular-plus
 - Pinned at: fb2e780d9fa5c166e60e66b44a6c347745167c52
 - Licence: GPL-3.0
+- First published 2021-02-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/u3dreal/molecular-plus)
 - Also called: particle dynamics blender
 
 ## Links

@@ -5,6 +5,7 @@ Method · `method:read-usd-real-attributes-regardless-of-authored-precision`
 Read real-valued USD attributes through a reader that accepts float or double and converts, because a typed scalar read matches only the authored precision and silently returns nothing for the other, dropping the value.
 
 - Source: https://github.com/LunCoSim/lunco-sim/blob/640896eb14dd3d3fa05a08bbbdb142a4c45cd1c7/crates/lunco-usd-bevy/AGENTS.md
+- First published 2022-05-20 (day; repository created on GitHub) · [source](https://api.github.com/repos/LunCoSim/lunco-sim)
 - Also called: precision agnostic read, silent attribute drop, usd float double
 
 ## When to use

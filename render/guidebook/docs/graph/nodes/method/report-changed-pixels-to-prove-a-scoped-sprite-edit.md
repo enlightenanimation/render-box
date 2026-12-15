@@ -5,6 +5,7 @@ Method · `method:report-changed-pixels-to-prove-a-scoped-sprite-edit`
 Keep editable source beside each sprite PNG and, after an agent edit, report which pixels changed so you can prove the edit stayed inside its cell.
 
 - Source: https://github.com/Chenamel/deterministic-pixel-art/blob/7c63ebca06b279531918d04fa8c5e64609d163a6/CHANGELOG.md
+- First published 2026-10-20 (day; repository created on GitHub) · [source](https://api.github.com/repos/Chenamel/deterministic-pixel-art)
 
 ## When to use
 

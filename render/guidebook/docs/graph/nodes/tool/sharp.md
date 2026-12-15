@@ -8,6 +8,7 @@ Node.js image processing module for fast resizing, conversion and compositing.
 - Pinned at: 0.35.5
 - Licence: Apache-2.0
 - Status: in the open image
+- First published 2013-08-20 (day; package created on npm) · [source](https://www.npmjs.com/package/sharp?activeTab=versions)
 - 'sharp' also names, in rank order: `repo:apple/ml-sharp`
 
 ## Links

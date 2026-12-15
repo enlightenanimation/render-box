@@ -7,6 +7,7 @@ NVIDIA code for physics-aware image editing that reasons through a short imagine
 - Source: https://github.com/nv-tlabs/chronoedit
 - Pinned at: 37b0da51d8a42928b23e84cc998bba200c246e57
 - Licence: Apache-2.0
+- First published 2025-09-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/nv-tlabs/ChronoEdit)
 - Also called: ChronoEdit, chronoedit
 - 'chronoedit' also names, in rank order: `model:nvidia/chronoedit-14b-diffusers`, `model:nvidia/chronoedit-14b-diffusers-paint-brush-lora`
 

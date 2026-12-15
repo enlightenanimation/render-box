@@ -8,6 +8,7 @@ Intel oneTBB runtime library, a parallel threading dependency of several native 
 - Pinned at: apt snapshot (measured 2021.11.0-2ubuntu2)
 - Licence: Apache-2.0
 - Status: in the open image
+- First published 2016-09-07 (day; repository created on GitHub) · [source](https://api.github.com/repos/uxlfoundation/oneTBB)
 
 ## Links
 

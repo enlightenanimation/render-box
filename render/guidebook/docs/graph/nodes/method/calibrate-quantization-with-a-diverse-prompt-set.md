@@ -5,6 +5,7 @@ Method · `method:calibrate-quantization-with-a-diverse-prompt-set`
 Capture quantisation statistics (Hessians) from a generation model by rendering a fixed set of deliberately diverse prompts covering lighting, texture, typography, motion, dynamic range, speech and effects.
 
 - Source: https://github.com/sfumato-ai/tela/blob/cfbea426bfa9b0b19b799687b8ea09814d37d7fd/docs/calibration/image_prompts.txt
+- First published 2026-11-29 (day; repository created on GitHub) · [source](https://api.github.com/repos/sfumato-ai/tela)
 - Also called: Hessian capture, int8 calibration prompts
 
 ## When to use

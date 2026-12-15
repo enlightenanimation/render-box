@@ -5,6 +5,7 @@ Method · `method:write-procedural-materials-as-row-and-tile-text-recipes`
 Describe a procedural surface as indented text: named rows of tile chains (noise, shape, grid, mix) with parameters set or mapped from other rows, and outputs for colour, roughness and other channels.
 
 - Source: https://github.com/markusmoenig/eldiron/blob/36dacda635c5d65dd776aaabd7026b195f3d8d8b/crates/materialz/docs/architecture.md
+- First published 2022-01-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/markusmoenig/Eldiron)
 - Also called: material recipe, node graph as text, procedural material text
 
 ## When to use

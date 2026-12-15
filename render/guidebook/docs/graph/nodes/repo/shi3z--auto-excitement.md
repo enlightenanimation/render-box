@@ -7,6 +7,7 @@ Uses TRIBE v2 predicted brain response as an automatic excitement or virality sc
 - Source: https://github.com/shi3z/auto-excitement
 - Pinned at: b7888114b014556bfdb4587df0f45bc53c116fdd
 - Licence: unknown
+- First published 2026-05-01 (day; repository created on GitHub) · [source](https://api.github.com/repos/shi3z/auto-excitement)
 - Also called: excitement score
 
 ## Links

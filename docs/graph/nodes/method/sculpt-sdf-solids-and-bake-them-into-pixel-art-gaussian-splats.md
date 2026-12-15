@@ -5,6 +5,7 @@ Method · `method:sculpt-sdf-solids-and-bake-them-into-pixel-art-gaussian-splats
 Write a scene as a seeded JS/JSON build function that unions and subtracts signed-distance primitives with palette material indices, bake the solid to splats, and render the same world headless on CPU or in WebGL.
 
 - Source: https://github.com/siliconjungle/shapeshift-labs-ink-studio/blob/3f5b5d879dc37455867524953a4eafda1feb2f53/README.md
+- First published 2026-11-16 (day; repository created on GitHub) · [source](https://api.github.com/repos/siliconjungle/shapeshift-labs-ink-studio)
 - Also called: code-sculpted scene, ink studio, pixel art splats, sdf sculpt, signed distance modelling
 - 'pixel art splats' also names, in rank order: `method:write-gaussian-splats-from-sdfs-and-pixelate`, `repo:cobanov/pixelart-gaussiansplat`
 

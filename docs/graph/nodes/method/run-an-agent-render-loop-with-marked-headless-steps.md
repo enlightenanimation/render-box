@@ -5,6 +5,7 @@ Method · `method:run-an-agent-render-loop-with-marked-headless-steps`
 Order of work for a coding agent making a video, game or 3D composition: read taste, brief and craft floor; write a frame-pure composition; check; look; render; check again; hand over. Each step is labelled by where it can run.
 
 - Source: https://github.com/shinyobjectz/raea/blob/3ad8c2cd855cd2017cc9e1b274c53d4c45e469d6/docs/manual/start/agents.md
+- First published 2026-10-18 (day; repository created on GitHub) · [source](https://api.github.com/repos/shinyobjectz/raea)
 - Also called: craft floor, headless steps, raea agent loop, read write check look render
 - 'craft floor' also names, in rank order: `method:design-a-frontend-by-visitor-mode-then-build-to-a-craft-floor`
 

@@ -5,6 +5,7 @@ Method · `method:iterate-a-vork-scene-from-cheap-stills-to-measured-final-rende
 Keep a session open, inspect one cheap still after each scene edit, judge materials with a path-traced profile, check animation on a contact sheet, measure the approved still against each request item.
 
 - Source: https://github.com/voyager-so/vork/blob/ec1eccc87a21fdc5abbf95e117cdfb89a34fc6a6/skills/vork/SKILL.md
+- First published 2026-11-05 (day; repository created on GitHub) · [source](https://api.github.com/repos/voyager-so/vork)
 - Also called: contact audit, render iteration, vork scene
 
 ## When to use

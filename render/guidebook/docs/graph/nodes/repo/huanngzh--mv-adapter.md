@@ -7,6 +7,7 @@ Multi-view consistent image generation adapter used to texture meshes from text 
 - Source: https://github.com/huanngzh/mv-adapter
 - Pinned at: 4277e0018232bac82bb2c103caf0893cedb711be
 - Licence: Apache-2.0
+- First published 2024-11-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/huanngzh/MV-Adapter)
 - Also called: MV-Adapter
 
 ## Links

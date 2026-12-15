@@ -5,6 +5,7 @@ Method · `method:cinematic-gsap-lenis-motion-system`
 A full premium motion language: smooth scroll, reveals, staggered text, parallax, pinned scenes, magnetic hover and custom cursor, configured together with shared tokens and mobile limits.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/cinematic-gsap-lenis-motion-system/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: gsap lenis, smooth scroll motion
 
 ## When to use

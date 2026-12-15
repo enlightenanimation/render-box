@@ -5,6 +5,7 @@ Method · `method:state-ordered-priorities-and-measurable-budgets-in-a-build-pro
 Write a one-shot build prompt with priorities ranked for conflicts, hard constraints, an exact target machine and numeric budgets (frame time, size) checked by a scripted run.
 
 - Source: https://github.com/noniv/abyssal-garden/blob/a596354eff400d458bc2aeb9bdf5e0a9734b2bcf/prompt.txt
+- First published 2026-11-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/Noniv/abyssal-garden)
 - Also called: ordered priorities, spec prompt
 
 ## When to use

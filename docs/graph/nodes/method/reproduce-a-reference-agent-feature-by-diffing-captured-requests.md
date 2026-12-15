@@ -5,6 +5,7 @@ Method · `method:reproduce-a-reference-agent-feature-by-diffing-captured-reques
 Run the reference coding agent and your own agent on the same scenario under a recording proxy, then compare request bodies, tool schemas, prompts and terminal output and iterate until the observable contract matches.
 
 - Source: https://github.com/QwenLM/qwen-code/blob/529b461041ec48bc8286b53f285b2182f08a1c94/.qwen/skills/agent-reproduce-feature/SKILL.md
+- First published 2025-06-26 (day; repository created on GitHub) · [source](https://api.github.com/repos/QwenLM/qwen-code)
 - Also called: agent parity, capture http traces, clone a codex feature, tool schema diff
 
 ## When to use

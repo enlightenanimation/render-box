@@ -5,6 +5,7 @@ Method · `method:run-godot-gdscript-tests-headless-with-a-failure-counting-runn
 Godot's exit code reflects only what the runner passes to quit(), so a SceneTree script counts failures itself and ends with quit(1 if failed else 0); import the project headless first on fresh checkouts and never fail tests with bare assert.
 
 - Source: https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/38c4a0267b7fc7e454a53186992ba30d209f04ac/skills/godot/godot-gdscript-headless-testing/SKILL.md
+- First published 2026-06-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/gamedev-skills/awesome-gamedev-agent-skills)
 - Also called: exit code, gdscript ci, godot headless test, scenetree runner
 
 ## When to use

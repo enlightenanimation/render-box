@@ -8,6 +8,7 @@ sfizz's command-line renderer: plays a MIDI file through an SFZ sample instrumen
 - Pinned at: 1.2.3
 - Licence: BSD-2-Clause AND BSD-3-Clause AND Apache-2.0 AND MIT AND BSL-1.0 AND Zlib AND WTFPL
 - Status: in the open image
+- First published 2019-07-29 (day; repository created on GitHub) · [source](https://api.github.com/repos/sfztools/sfizz)
 
 ## Links
 

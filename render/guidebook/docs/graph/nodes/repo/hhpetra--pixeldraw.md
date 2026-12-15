@@ -7,6 +7,7 @@ Local MCP server letting an agent draw palette-locked pixel art by coordinates.
 - Source: https://github.com/hhpetra/pixeldraw
 - Pinned at: db567b54e1017128c6f88ee95012411fff84f6aa
 - Licence: MIT
+- First published 2026-09-07 (day; repository created on GitHub) · [source](https://api.github.com/repos/HHpetra/PixelDraw)
 - Also called: pixel MCP
 
 ## Links

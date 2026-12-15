@@ -7,6 +7,7 @@ C++ and Python library reading, writing and editing layered PSD/PSB (layers, mas
 - Source: https://github.com/emildohne/photoshopapi
 - Pinned at: ffd83cad387aab631d2377289b455f1a48cbcf47
 - Licence: BSD-3-Clause
+- First published 2023-10-20 (day; repository created on GitHub) · [source](https://api.github.com/repos/EmilDohne/PhotoshopAPI)
 - Also called: psd python
 
 ## Links

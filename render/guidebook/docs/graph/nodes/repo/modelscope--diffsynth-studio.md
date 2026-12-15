@@ -6,6 +6,7 @@ Diffusion pipeline library for image and video models (Wan, HunyuanVideo, Contro
 
 - Source: https://github.com/modelscope/DiffSynth-Studio
 - Licence: Apache-2.0
+- First published 2023-12-07 (day; repository created on GitHub) · [source](https://api.github.com/repos/modelscope/DiffSynth-Studio)
 - Also called: diffsynth
 
 ## Links

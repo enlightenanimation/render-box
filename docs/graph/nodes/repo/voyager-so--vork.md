@@ -7,6 +7,7 @@ Rust 3D, VFX and motion-graphics engine for agents (Vulkan/Metal) with scene.jso
 - Source: https://github.com/voyager-so/vork
 - Pinned at: ec1eccc87a21fdc5abbf95e117cdfb89a34fc6a6
 - Licence: unknown
+- First published 2026-11-05 (day; repository created on GitHub) · [source](https://api.github.com/repos/voyager-so/vork)
 - Also called: agent render engine, vork, vork.world
 
 ## Links

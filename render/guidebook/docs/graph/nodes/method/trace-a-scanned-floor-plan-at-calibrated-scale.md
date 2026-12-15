@@ -5,6 +5,7 @@ Method · `method:trace-a-scanned-floor-plan-at-calibrated-scale`
 Put a plan image under the editor, calibrate scale from two points with a known printed dimension (X and Y separately if stretched), detect walls, trace them, overlay to compare, then check room areas against printed areas.
 
 - Source: https://github.com/leandrodaf/3d-new-era-ai/blob/60f4531587d1b3f34b767915d3d4489cf4452103/crates/newera-mcp/src/prompts/trace-a-floor-plan.md
+- First published 2026-09-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/3dneweraai/3d-new-era-ai)
 - Also called: floor plan tracing, plan to walls, scan calibration
 
 ## When to use

@@ -5,6 +5,7 @@ Method · `method:cut-talking-footage-by-word-index-in-a-dialogue-pass`
 First cut of talking footage: read the whole word-timed transcript, remove retakes, false starts, fillers and dead air by word index, then leave natural air so every sentence stays whole and each join sounds hand-cut.
 
 - Source: https://github.com/iterative-computer/powermove/blob/4c7377b659cadc9714f53b977c3a0462cb612615/apps/native/crates/agents/skills/dialogue-pass/SKILL.md
+- First published 2026-08-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/iterative-computer/powermove)
 - Also called: dialogue edit, podcast edit, remove filler words, rough cut talking head, tighten pauses
 
 ## When to use

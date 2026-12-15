@@ -5,6 +5,7 @@ Method · `method:converge-a-review-and-repair-loop-on-local-changes`
 Repeatedly review the working tree or a PR, fix the findings that are real, re-run checks and stop when a round finds nothing new; the same loop answers CI failures and trusted review threads on a PR.
 
 - Source: https://github.com/QwenLM/qwen-code/blob/529b461041ec48bc8286b53f285b2182f08a1c94/.qwen/skills/autofix/SKILL.md
+- First published 2025-06-26 (day; repository created on GitHub) · [source](https://api.github.com/repos/QwenLM/qwen-code)
 - Also called: autofix, fix ci and review comments, review until clean, simplify pass
 
 ## When to use

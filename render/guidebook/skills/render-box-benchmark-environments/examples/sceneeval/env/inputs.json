@@ -1,0 +1,23 @@
+{
+ "inputs": {
+  "room": {
+   "max": [
+    4,
+    3,
+    2.6
+   ],
+   "min": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "refs": [
+  {
+   "licence": "code and annotations: MIT; scene assets under their own terms (not used, not copied)",
+   "name": "SceneEval",
+   "url": "https://github.com/3dlg-hcvc/SceneEval"
+  }
+ ]
+}

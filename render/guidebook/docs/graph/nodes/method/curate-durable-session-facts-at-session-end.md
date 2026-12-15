@@ -5,6 +5,7 @@ Method · `method:curate-durable-session-facts-at-session-end`
 At the end of a session, list what was decided, which commands broke and what repaired them, keep only durable non-obvious facts, confirm them with the user, and store each as one self-contained line.
 
 - Source: https://github.com/vshulcz/deja-vu/blob/e4479947938f31600795ab99b3d33c1282ecef0f/claude-plugin/skills/deja-reflect/SKILL.md
+- First published 2026-07-14 (day; repository created on GitHub) · [source](https://api.github.com/repos/vshulcz/deja-vu)
 - Also called: end of session memory, memory curation, reflect, remember decisions
 
 ## When to use

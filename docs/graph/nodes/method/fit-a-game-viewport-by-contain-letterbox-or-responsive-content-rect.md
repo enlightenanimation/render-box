@@ -5,7 +5,9 @@ Method · `method:fit-a-game-viewport-by-contain-letterbox-or-responsive-content
 Inspect the entry, existing adaptation and input mapping, pick a design surface and one scale policy (contain with bars by default, responsive rect for UI-heavy games, crop only when accepted), never scale axes independently, and verify on several aspect ratios.
 
 - Source: https://github.com/ippclub/dora-ssr/blob/203225a71f1627b59ee3c35c3b25e04d78a5e1e3/Assets/Doc/skills/screen-adaptation/SKILL.md
+- First published 2016-12-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/IppClub/Dora-SSR)
 - Also called: aspect ratio fit, letterbox, responsive game ui, safe area, screen adaptation
+- 'letterbox' also names, in rank order: `style:anamorphic-widescreen-cinema`
 - 'safe area' also names, in rank order: `method:build-mobile-threejs-games`
 
 ## When to use

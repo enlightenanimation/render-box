@@ -1,0 +1,16 @@
+{
+ "kind": "render.answer_score.v1",
+ "metric": "scene_checks",
+ "params": {
+  "note": "the checkable part of the criteria (count and collision), ours; the suite's own grading is a vision model's",
+  "overlap_tolerance": 0.005
+ },
+ "pass_at": 1.0,
+ "pass_mark": "ours",
+ "reference": {
+  "counts": {
+   "leg": 4,
+   "top": 1
+  }
+ }
+}

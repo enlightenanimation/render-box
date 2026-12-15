@@ -7,6 +7,7 @@ HIP (AMD ROCm) C port of MiniMax H3 inference.
 - Source: https://github.com/alexhegit/h3-hip.c
 - Pinned at: a0e6ff3ba60b25b389815aa0e1974636f351a760
 - Licence: MIT
+- First published 2026-08-17 (day; repository created on GitHub) · [source](https://api.github.com/repos/alexhegit/h3-hip.c)
 - Also called: h3 amd, hip h3
 
 ## Links

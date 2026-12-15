@@ -5,6 +5,7 @@ Method · `method:codex-gpt-image-2-5-flare`
 Generate or edit sprites, ornaments and UI graphics with an image tool under an explicit asset contract (purpose, silhouette, padding, openings), then verify real transparency and fidelity rather than trusting RGBA mode, keeping originals byte for byte.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/codex/codex-gpt-image-2-5-flare/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: alpha check, sprite generation, transparent png
 - 'sprite generation' also names, in rank order: `method:route-sprite-requests-to-a-generated-master-or-a-deterministic-renderer`, `method:run-a-local-2d-game-asset-pipeline-with-style-guide-and-qa-repair`, `method:choose-generated-asset-sources-by-type-and-budget`
 

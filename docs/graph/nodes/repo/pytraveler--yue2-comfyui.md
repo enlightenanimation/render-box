@@ -7,6 +7,7 @@ ComfyUI nodes running YuE2-3B locally: style line plus lyrics to 48 kHz stereo s
 - Source: https://github.com/pytraveler/YuE2-ComfyUI
 - Pinned at: 387f5c741daf7d22286d1f094e315b61e54c343c
 - Licence: Apache-2.0
+- First published 2026-09-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/pytraveler/YuE2-ComfyUI)
 - Also called: yue2 comfyui
 
 ## Links

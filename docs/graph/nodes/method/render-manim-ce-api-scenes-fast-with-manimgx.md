@@ -5,6 +5,7 @@ Method · `method:render-manim-ce-api-scenes-fast-with-manimgx`
 Write the animation as a Manim Community-style Scene in Python, inspect layout and timing, then export the video with its editable source, using an engine that typesets with Typst, draws with wgpu and encodes with x264.
 
 - Source: https://github.com/academa-labs/manimgx/blob/1fb4dd7327bf5ed7d0c40d022c05cb816455ae1d/README.md
+- First published 2026-10-05 (day; repository created on GitHub) · [source](https://api.github.com/repos/academa-labs/manimgx)
 - Also called: manim, manimgx, math animation, typst wgpu
 - 'manim' also names, in rank order: `tool:manim`, `repo:manimcommunity/manim`
 - 'manimgx' also names, in rank order: `repo:academa-labs/manimgx`

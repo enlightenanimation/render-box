@@ -7,6 +7,7 @@ Source repository · `repo:inception3d/ttt3r`
 - Source: https://github.com/Inception3D/TTT3R
 - Pinned at: edd6d8c000aaf2ef0f588403e1b3bd3300a54cc4
 - Licence: unknown
+- First published 2025-10-01 (day; repository created on GitHub) · [source](https://api.github.com/repos/Inception3D/TTT3R)
 
 ## Links
 

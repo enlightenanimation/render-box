@@ -5,6 +5,7 @@ Tool or engine · `tool:gsap`
 GreenSock JavaScript animation library; paused timelines are seeked frame by frame by HTML-to-video renderers.
 
 - Source: https://gsap.com
+- First published 2012-09-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/greensock/GSAP)
 - Also called: GreenSock, gsap timeline
 - 'gsap timeline' also names, in rank order: `method:author-a-motion-graphic-as-scoped-html-plus-a-seeked-gsap-timeline`
 

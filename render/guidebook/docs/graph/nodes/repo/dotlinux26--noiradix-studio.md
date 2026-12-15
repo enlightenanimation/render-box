@@ -7,6 +7,7 @@ Free browser editor for pixel art and sprite animation with palettes, symmetry, 
 - Source: https://github.com/dotlinux26/noiradix-studio
 - Pinned at: 18d93881db58cce6eb0a636539cb8caff3ecdd26
 - Licence: unknown
+- First published 2026-11-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/dotlinux26/noiradix-studio)
 - Also called: pixel editor
 - 'pixel editor' also names, in rank order: `repo:orama-interactive/pixelorama`, `repo:comficker/simplepixelart`
 

@@ -5,6 +5,7 @@ Method · `method:look-up-exact-api-signatures-before-writing-engine-script`
 Before an agent writes code for a host application API (RhinoScript, a game engine, a library), it searches the bundled docs for the function, reads the exact signature, types and an example, and only then executes; guessed names are treated as the main failure.
 
 - Source: https://github.com/huggingface/ml-intern/blob/919ecbbd6bfdbb2e7e523d3eaacb921dd1a168ba/agent/prompts/system_prompt_v3.yaml
+- First published 2025-10-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/huggingface/ml-intern)
 - Also called: api lookup before code, docs first, no hallucinated functions, rhinoscript workflow
 
 ## When to use

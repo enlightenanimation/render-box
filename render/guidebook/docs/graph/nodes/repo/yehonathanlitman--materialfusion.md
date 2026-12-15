@@ -7,6 +7,7 @@ Inverse rendering with material diffusion priors recovering relightable material
 - Source: https://github.com/yehonathanlitman/materialfusion
 - Pinned at: 2911da0c2426294484e8e819d748b368ac056e5d
 - Licence: Apache-2.0
+- First published 2024-09-20 (day; repository created on GitHub) · [source](https://api.github.com/repos/yehonathanlitman/MaterialFusion)
 
 ## Links
 

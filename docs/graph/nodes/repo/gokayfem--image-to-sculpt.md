@@ -7,6 +7,7 @@ Agent pipeline that sculpts and paints a character in stock Blender with brush s
 - Source: https://github.com/gokayfem/image-to-sculpt
 - Pinned at: 0fc2e072d9dd7023e0827630adf498ff605cfc16
 - Licence: MIT
+- First published 2026-11-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/gokayfem/image-to-sculpt)
 - Also called: agent sculpting, brush stroke sculpt, image to sculpt, single image 3d
 - 'image to sculpt' also names, in rank order: `method:sculpt-a-mesh-measured-against-one-image`
 - 'single image 3d' also names, in rank order: `method:sculpt-a-mesh-measured-against-one-image`

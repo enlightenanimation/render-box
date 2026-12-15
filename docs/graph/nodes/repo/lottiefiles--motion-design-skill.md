@@ -7,6 +7,7 @@ list of 15 repos teaching agents motion design: HyperFrames, Remotion, GSAP, Lot
 - Source: https://github.com/lottiefiles/motion-design-skill
 - Pinned at: d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb
 - Licence: MIT
+- First published 2026-03-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/LottieFiles/motion-design-skill)
 - Also called: motion design skill
 
 ## Links

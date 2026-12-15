@@ -5,6 +5,7 @@ Method · `method:compare-exr-sample-order-independently-of-scanline-storage-ord
 Scanline write order can favor an access pattern without changing image coordinates or vertical orientation.
 
 - Source: docs/methods-audio-video.md#compare-exr-sample-order-independently-of-scanline-storage-order
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-audio-video.md#compare-exr-sample-order-independently-of-scanline-storage-order)
 
 ## Decide
 

@@ -140,8 +140,11 @@ crop shows the forearm stretching through the table: a real fault, so this candi
 three is measured. SFace median against the reference sheet 0.58: pass.
 
 ## Do not
-
 - Put a measurement overlay, skeleton or box into a delivered shot or a board.
 - Average a metric over a clip without keeping its worst frame.
 - Treat an undetected face, hand or pose as a pass.
 - Read supervision's video helpers (no PyAV here) or load `opencv-python` over the image's OpenCV.
+
+More in this folder: [`field-notes.md`](field-notes.md) (notes from published guides).
+
+**Model choice: newest first.** Each operation row in `render_ops` lists its models with the date each was first published, newest first. Take the newest that fits the licence and size rules; an older one only for the advantage its entry names (`older_wins_when` in `docs/index/model-groups.json`: a vertical task, a measured quality edge, size or speed). The dated list is in what is inside (`docs/ml-models.md#models-by-first-publication-newest-first`).

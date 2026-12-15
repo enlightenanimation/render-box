@@ -5,6 +5,7 @@ Method · `method:capture-engine-stills-offscreen-and-verify-the-png`
 A one-shot capture command launches the game build offscreen, waits for a verified PNG, and closes the process it started; no visible window, no manual shutdown.
 
 - Source: https://github.com/NVIDIA/skills/blob/27b6f9cdf524edaaabdd6a35a7eba42aecd76421/skills/ue-run/SKILL.md
+- First published 2026-02-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/NVIDIA/skills)
 - Also called: Unreal headless capture, offscreen screenshot, ue-run
 
 ## When to use

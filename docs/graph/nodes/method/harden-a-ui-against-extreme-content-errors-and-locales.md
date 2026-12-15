@@ -5,6 +5,7 @@ Method · `method:harden-a-ui-against-extreme-content-errors-and-locales`
 Test an interface with very long and empty text, emoji and RTL, huge numbers and lists, network and API failures and long translations, then fix overflow, wrapping, empty and error states.
 
 - Source: https://github.com/pbakaus/impeccable/blob/5086aca52af224e1a9d90d1155ab919381c6077c/.claude/skills/impeccable/reference/harden.md
+- First published 2025-11-16 (day; repository created on GitHub) · [source](https://api.github.com/repos/pbakaus/impeccable)
 - Also called: edge cases ui, empty states, i18n hardening
 
 ## When to use

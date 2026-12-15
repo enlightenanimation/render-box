@@ -5,6 +5,7 @@ Method · `method:perching-butterfly`
 Hinge four wings at the thorax with mirrored axes and lagged hindwings, store the perch in plant-local coordinates offset along the surface normal, bring feet to the anchor on landing and take off when disturbed.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/3d/perching-butterfly/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: butterfly animation, perch landing
 
 ## When to use

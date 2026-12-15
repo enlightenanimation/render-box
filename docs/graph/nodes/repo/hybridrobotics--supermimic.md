@@ -7,6 +7,7 @@ Humanoid whole-body motion tracking trained with one differentiable world model 
 - Source: https://github.com/hybridrobotics/supermimic
 - Pinned at: 5fb92297ab4fe3d86629d9f0c635334791bb0d5f
 - Licence: Apache-2.0
+- First published 2026-11-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/HybridRobotics/supermimic)
 
 ## Links
 

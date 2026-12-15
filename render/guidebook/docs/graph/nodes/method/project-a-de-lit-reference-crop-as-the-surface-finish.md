@@ -5,6 +5,7 @@ Method · `method:project-a-de-lit-reference-crop-as-the-surface-finish`
 For a patterned or likeness-critical surface, model the geometry procedurally but take the finish from the photo itself: flatten its lighting, estimate a starting camera, align the mesh silhouette to the photo and project then bake the crop into UV space.
 
 - Source: https://github.com/jangtrinh/design-os-3d-blender/blob/0805b60822e51cf01a7ad76672dcf973db614c99/.claude/skills/img2threejs/forge/stage3_build/generate_threejs_factory.py
+- First published 2026-09-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/jangtrinh/design-os-3d-blender)
 - Also called: camera projection bake, de-lit albedo, likeness projection, projected texture from photo
 
 ## When to use

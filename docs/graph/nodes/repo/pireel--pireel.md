@@ -7,6 +7,7 @@ Open AI video editor with canvas, timeline, transcript, captions and chat; agent
 - Source: https://github.com/pireel/pireel
 - Pinned at: 51fb48795c671411a9210b1c5b26038550270e54
 - Licence: AGPL-3.0
+- First published 2026-07-20 (day; repository created on GitHub) · [source](https://api.github.com/repos/pireel/pireel)
 - Also called: ai video editor, mcp editor
 - 'ai video editor' also names, in rank order: `method:edit-video-from-a-packed-transcript-with-hard-ffmpeg-rules`
 

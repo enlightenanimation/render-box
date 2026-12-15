@@ -1,0 +1,17 @@
+{
+ "kind": "render.predicate.v1",
+ "success": {
+  "atom": "distance",
+  "a": "body:mug",
+  "b": "site:mug_goal",
+  "lt": 0.01
+ },
+ "native": {
+  "success": "each object's pose matches the goal: position within 1 cm, or box overlap above a bar (the catalogue row; unverified against the source)"
+ },
+ "not_in_the_form": [
+  {
+   "atom": "openness of each openable object matches"
+  }
+ ]
+}

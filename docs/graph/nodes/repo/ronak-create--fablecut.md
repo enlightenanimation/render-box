@@ -7,6 +7,7 @@ Browser video editor whose timeline is a JSON document (clips, tracks, effects, 
 - Source: https://github.com/ronak-create/fablecut
 - Pinned at: 4b8570074cc90f46316016120f11b6cf2d157944
 - Licence: MIT
+- First published 2026-07-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/ronak-create/FableCut)
 - Also called: fablecut
 - 'fablecut' also names, in rank order: `method:edit-video-by-patching-a-project-file-with-live-preview`
 

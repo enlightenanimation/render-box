@@ -6,6 +6,7 @@ Open-source rigid, soft-body and cloth physics engine used to validate sim-ready
 
 - Source: https://github.com/NVIDIA-Omniverse/PhysX
 - Licence: BSD-3-Clause
+- First published 2022-10-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/NVIDIA-Omniverse/PhysX)
 - Also called: PhysX 5
 
 ## Links

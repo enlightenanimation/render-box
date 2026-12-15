@@ -5,6 +5,7 @@ Method · `method:build-the-screenshot-loop-first-then-gate-module-waves-with-cr
 One prompt for a large agent build: write the architecture contract, build a headless screenshot tool before features, fan out module builders in dependency waves, and gate each module with a non-coding critic scoring against references.
 
 - Source: https://github.com/rawprogress/fable-cities/blob/aea8b1035030952555395de0c1de14ba693a1427/PROMPT.md
+- First published 2026-09-02 (day; repository created on GitHub) · [source](https://api.github.com/repos/rawprogress/fable-cities)
 - Also called: critic agent, multi-agent game build, ultracode, verification loop
 - 'critic agent' also names, in rank order: `method:critic-agent-that-judges-against-owner-standards-but-never-authorises`
 - 'verification loop' also names, in rank order: `method:iterate-until-verified`

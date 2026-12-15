@@ -5,8 +5,9 @@ Method · `method:read-a-screen-capture-through-its-contact-sheet-and-transcript
 Have an agent read a narrated screen recording via its summary, contact sheet, transcript and marked frames rather than the full video.
 
 - Source: https://github.com/anomalyco/hex/blob/7736c0df33b93770abafb91aa322b92cd5975477/docs/cli.md
+- First published 2026-07-17 (day; repository created on GitHub) · [source](https://api.github.com/repos/anomalyco/hex)
 - Also called: annotated capture, contact sheet, screen recording for agents
-- 'contact sheet' also names, in rank order: `verifier:animation-contact-hook-phone-sheet-qa`, `method:cut-a-mod-showcase-video-from-contact-sheets`, `op:image.sheet`
+- 'contact sheet' also names, in rank order: `op:image.sheet`, `verifier:animation-contact-hook-phone-sheet-qa`, `method:cut-a-mod-showcase-video-from-contact-sheets`
 
 ## When to use
 

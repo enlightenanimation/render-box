@@ -5,6 +5,7 @@ Method · `method:prototype-one-mechanic-question-with-keep-kill-signals`
 Write a one-question brief with the core verb, keep and kill signals and a timebox; build a throwaway greybox in a contained folder with a debug HUD; have the user play; record keep, kill or retune.
 
 - Source: https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/38c4a0267b7fc7e454a53186992ba30d209f04ac/skills/workflows/prototype-fast/SKILL.md
+- First published 2026-06-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/gamedev-skills/awesome-gamedev-agent-skills)
 - Also called: greybox mechanic, is it fun, keep kill retune, rapid prototype
 
 ## When to use

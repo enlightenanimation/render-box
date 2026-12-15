@@ -5,6 +5,7 @@ Method · `method:build-an-ai-answer-prompt-portfolio-from-the-measurement-quest
 Before tracking visibility in AI assistants, write the decision the numbers will drive, then pick real buyer-phrased prompts across intent families, version them and run on a fixed cadence.
 
 - Source: https://github.com/coreyhaines31/marketingskills/blob/b985a4d730746020a35e0cc5b40b41ce09b296d4/skills/ai-seo/references/prompt-portfolio.md
+- First published 2026-01-15 (day; repository created on GitHub) · [source](https://api.github.com/repos/coreyhaines31/marketingskills)
 - Also called: AI visibility, GEO prompt tracking, LLM citation tracking
 
 ## When to use

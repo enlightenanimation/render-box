@@ -7,6 +7,7 @@ MCP server with 165 tools letting agents draw sprites in a live Aseprite documen
 - Source: https://github.com/malloythedev/aseprite-mcp
 - Pinned at: 6657b734c1798f0af98daf0da5c216b92db0464e
 - Licence: MIT
+- First published 2026-06-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/MalloyTheDev/aseprite-mcp)
 - Also called: aseprite mcp
 
 ## Links

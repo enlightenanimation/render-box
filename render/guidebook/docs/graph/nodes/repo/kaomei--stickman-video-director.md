@@ -7,6 +7,7 @@ Open skill that writes and renders stickman/cartoon explainer Shorts in a curios
 - Source: https://github.com/kaomei/stickman-video-director
 - Pinned at: c1f4dc68acae595e3858e1a70303513b7ba74339
 - Licence: MIT
+- First published 2026-08-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/doorlessai/stickman-video-director)
 - Also called: stickman video skill
 
 ## Links

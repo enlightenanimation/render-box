@@ -5,6 +5,7 @@ Method · `method:compose-concert-pitch-lilypond-with-checked-instrument-parts`
 Keep music variables at concert pitch in LilyPond, record ensemble and player limits, render full score, transposed parts and practice audio, and check ranges.
 
 - Source: https://github.com/autonomous-ai/openharness/blob/3a347819fc7c4cd2089b728e0cc3d3d3670b15a2/store/agents/score/AGENTS.md
+- First published 2026-08-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/autonomous-ai/openharness)
 - Also called: instrument parts, lilypond, score, transposition
 - 'lilypond' also names, in rank order: `tool:lilypond`
 

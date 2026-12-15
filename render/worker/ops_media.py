@@ -27,6 +27,8 @@ Outputs: ``out/output.<container>`` for a transcode, ``out/audio.<ext>`` for aud
 from __future__ import annotations
 
 import json
+import os
+import re
 from typing import Any, Mapping
 
 from ..protocol import carried, container_video, missing_encoder_message, video_encoder
@@ -34,10 +36,15 @@ from .call_inputs import guard_inputs, input_names, one_input, output_room, refu
 from .ops_tools import TOOL_RUN
 PREFIX = ("-nostdin", "-hide_banner", "-y")
 
+#: The VJ codecs: frames stored as GPU textures (DXT1, DXT5 or YCoCg-DXT5 under Snappy) that a VJ program such as
+#: Resolume or VDMX draws without decoding on the CPU. HAP is Vidvox's open format (FFmpeg's hap encoder, which needs
+#: libsnappy); DXV is Resolume's (FFmpeg's dxv encoder, DXT1, since FFmpeg 7.0). Both live in a QuickTime .mov, both
+#: need a frame whose sides are multiples of 4, and neither takes a CRF or a bitrate.
+VJ_VIDEO = frozenset({"hap", "hap_alpha", "hap_q", "dxv"})
 #: Per container: the video codecs it may hold, the audio codecs, and the defaults when a call names neither.
 CONTAINERS: dict[str, tuple[frozenset, frozenset, str, str]] = {
     "mp4": (frozenset({"h264", "hevc", "av1", "copy", "none"}), frozenset({"aac", "mp3", "opus", "copy", "none"}), "h264", "aac"),
-    "mov": (frozenset({"h264", "hevc", "prores", "copy", "none"}), frozenset({"aac", "pcm", "copy", "none"}), "h264", "aac"),
+    "mov": (frozenset({"h264", "hevc", "prores", *VJ_VIDEO, "copy", "none"}), frozenset({"aac", "pcm", "copy", "none"}), "h264", "aac"),
     "webm": (frozenset({"vp9", "av1", "none"}), frozenset({"opus", "vorbis", "none"}), "vp9", "opus"),
     "mkv": (frozenset({"h264", "hevc", "vp9", "av1", "prores", "copy", "none"}),
             frozenset({"aac", "opus", "mp3", "flac", "pcm", "vorbis", "copy", "none"}), "h264", "aac"),
@@ -49,7 +56,7 @@ CONTAINERS: dict[str, tuple[frozenset, frozenset, str, str]] = {
     "ogg": (frozenset({"none"}), frozenset({"vorbis", "opus"}), "none", "vorbis"),
     "opus": (frozenset({"none"}), frozenset({"opus"}), "none", "opus"),
 }
-CPU_VIDEO = frozenset({"h264", "hevc", "vp9", "av1", "prores", "gif", "copy", "none"})
+CPU_VIDEO = frozenset({"h264", "hevc", "vp9", "av1", "prores", "gif", *VJ_VIDEO, "copy", "none"})
 CPU_AUDIO = frozenset({"aac", "opus", "mp3", "flac", "pcm", "vorbis", "copy", "none"})
 GPU_CONTAINERS = ("mp4", "mov", "mkv")
 GPU_VIDEO = frozenset({"h264", "hevc", "copy", "none"})
@@ -128,9 +135,9 @@ def _codecs(p: Mapping[str, Any], containers: Mapping[str, tuple], video_ok: fro
         raise refuse("a stream copy cannot be scaled or retimed: name a video codec")
     if video == audio == "none":
         raise refuse("a transcode keeps at least one of video and audio")
-    if video in ("none", "copy", "gif", "prores") and p.get("crf") is not None:
+    if (video in ("none", "copy", "gif", "prores") or video in VJ_VIDEO) and p.get("crf") is not None:
         raise refuse(f"params.crf does not apply to video {video}")
-    if video in ("none", "copy") and p.get("video_bitrate_k") is not None:
+    if (video in ("none", "copy") or video in VJ_VIDEO) and p.get("video_bitrate_k") is not None:
         raise refuse(f"params.video_bitrate_k does not apply to video {video}")
     if audio in ("none", "copy", "flac", "pcm") and p.get("audio_bitrate_k") is not None:
         raise refuse(f"params.audio_bitrate_k does not apply to audio {audio}")
@@ -195,6 +202,17 @@ def _cpu_video_args(p: Mapping[str, Any], video: str, container: str,
         return [*vf, "-c:v", "libsvtav1", "-preset", SVT_PRESET[speed], *_rate(p, video, crf), "-pix_fmt", "yuv420p"]
     if video == "prores":
         return [*vf, "-c:v", "prores_ks", "-profile:v", "3", "-pix_fmt", "yuv422p10le"]
+    if video in VJ_VIDEO:
+        # Texture blocks are 4 x 4: a side that is not a multiple of 4 is padded (clear for hap_alpha), never scaled.
+        # DXV's width goes to a multiple of 16: FFmpeg 8.0's DXV decodes a 644 or 648 px wide file skewed (measured
+        # 14 Dec 2026, PSNR 3 dB; 640, 656 and 1920 decode at 37 dB), so the encode pads to a width every reader takes.
+        clear = "black@0" if video == "hap_alpha" else "black"
+        w = 16 if video == "dxv" else 4
+        graph = ",".join([*filters, f"pad=ceil(iw/{w})*{w}:ceil(ih/4)*4:0:0:color={clear}"])
+        if video == "dxv":
+            return ["-vf", graph, "-c:v", "dxv", "-pix_fmt", "rgba"]
+        return ["-vf", graph, "-c:v", "hap", "-format", video, "-compressor", "snappy", "-chunks", "4",
+                "-pix_fmt", "rgba"]
     raise refuse(f"video {video} is not a CPU codec")
 
 
@@ -213,7 +231,10 @@ def transcode_command(call: Any) -> list[str]:
     an encoder this image carries (``protocol.carried``)."""
     carries = carried(call)
     container, video, audio = _codecs(call.params, CONTAINERS, CPU_VIDEO, CPU_AUDIO, "", carries)
-    return _command(tool(call, "ffmpeg"), call, _cpu_video_args(call.params, video, container, carries),
+    # DXV runs on the image's LGPL FFmpeg (``ffmpeg.lgpl``, FFmpeg 7.0 or later): the hosted image's distribution
+    # FFmpeg 6.1 has no DXV encoder. On the open image both names are the one LGPL build.
+    binary = tool(call, "ffmpeg.lgpl" if video == "dxv" else "ffmpeg")
+    return _command(binary, call, _cpu_video_args(call.params, video, container, carries),
                     _audio_args(call.params, audio), container)
 
 
@@ -280,6 +301,191 @@ def audio_command(call: Any) -> list[str]:
             args += ["-b:a", f"{p.get('bitrate_k', FORMAT_BITRATE_K[fmt])}k"]
     refuse_overwrite(call, f"out/audio.{ext}")
     return guard_inputs([*args, f"out/audio.{ext}"])
+
+
+# -- audio.fx and video.grade ------------------------------------------------------------------------------
+
+def _linear(db: float) -> str:
+    """A level in dB as the linear amplitude FFmpeg's dynamics filters take."""
+    return f"{10 ** (float(db) / 20):.6f}"
+
+
+#: ``audio.fx``'s effects in the order they run (clean, shape, dynamics, space, level), each with the parameters that
+#: turn it on and the FFmpeg filter they write. Every filter is LGPL and takes numbers only: no file, no expression.
+FX_CHAIN = (
+    (("highpass_hz",), lambda p: f"highpass=f={_number(p['highpass_hz'])}"),
+    (("lowpass_hz",), lambda p: f"lowpass=f={_number(p['lowpass_hz'])}"),
+    (("denoise_db",), lambda p: f"afftdn=nr={_number(p['denoise_db'])}"),
+    (("gate_db",), lambda p: f"agate=threshold={_linear(p['gate_db'])}"),
+    (("deess",), lambda p: f"deesser=i={_number(p['deess'])}"),
+    (("eq_hz", "eq_gain_db"), lambda p: f"equalizer=f={_number(p['eq_hz'])}:t=q:w={_number(p.get('eq_q', 1))}:g={_number(p['eq_gain_db'])}"),
+    (("compress_threshold_db", "compress_ratio"),
+     lambda p: f"acompressor=threshold={_linear(p['compress_threshold_db'])}:ratio={_number(p['compress_ratio'])}:attack=10:release=150"),
+    (("tempo",), lambda p: f"atempo={_number(p['tempo'])}"),
+    (("echo_delay_ms", "echo_decay"), lambda p: f"aecho=0.8:0.9:{_number(p['echo_delay_ms'])}:{_number(p['echo_decay'])}"),
+    (("gain_db",), lambda p: f"volume={_number(p['gain_db'])}dB"),
+    (("limit_db",), lambda p: f"alimiter=limit={_linear(p['limit_db'])}"),
+)
+
+
+def audio_fx_command(call: Any) -> list[str]:
+    """``audio.fx``: a fixed-order chain of FFmpeg audio filters, each written from numbers the row bounds."""
+    p = call.params
+    source = one_input(call, "audio")
+    filters = []
+    for keys, write in FX_CHAIN:
+        given = [k for k in keys if p.get(k) is not None]
+        if given and len(given) != len(keys):
+            raise refuse(f"params.{' and params.'.join(keys)} go together")
+        if given:
+            filters.append(write(p))
+    if p.get("eq_q") is not None and p.get("eq_hz") is None:
+        raise refuse("params.eq_q shapes the equaliser band: name params.eq_hz and params.eq_gain_db")
+    if not filters:
+        raise refuse("audio.fx needs at least one effect; for format, level and trim alone use audio.process")
+    fmt = p.get("format", "wav")
+    codec = ["-c:a", "pcm_s24le"] if fmt == "wav" else ["-c:a", "flac", "-sample_fmt", "s32", "-bits_per_raw_sample", "24"]
+    refuse_overwrite(call, f"out/fx.{fmt}")
+    return guard_inputs([tool(call, "ffmpeg"), *PREFIX, "-i", source, "-vn", "-map", "0:a:0", "-af", ",".join(filters),
+                         *codec, f"out/fx.{fmt}"])
+
+
+#: A staged file's name may enter a filter graph only when it holds none of the graph's own punctuation.
+GRAPH_SAFE_NAME = re.compile(r"[A-Za-z0-9_./-]+")
+GRADE_FILES = {"lut": (".cube",), "curve": (".acv",)}
+
+
+def grade_command(call: Any) -> list[str]:
+    """``video.grade``: one staged LUT (``lut3d``) or Photoshop curve (``curves``) over a clip, mixed at ``strength``."""
+    p = call.params
+    one_input(call, "video")
+    named = [k for k in GRADE_FILES if p.get(k) is not None]
+    if len(named) != 1:
+        raise refuse("video.grade takes exactly one of params.lut (a .cube file) and params.curve (an .acv file)")
+    kind = named[0]
+    path = one_input(call, kind)
+    if not path.lower().endswith(GRADE_FILES[kind]) or not GRAPH_SAFE_NAME.fullmatch(path):
+        raise refuse(f"params.{kind} names a {GRADE_FILES[kind][0]} input whose name holds only letters, digits, "
+                     "dot, dash, underscore and slash")
+    if kind == "curve" and p.get("interp") is not None:
+        raise refuse("params.interp applies to a LUT, not a curve")
+    grade = (f"lut3d=file={path}:interp={p.get('interp', 'tetrahedral')}" if kind == "lut" else f"curves=psfile={path}")
+    strength = float(p.get("strength", 1))
+    graph = grade if strength >= 1 else f"split[a][b];[b]{grade}[g];[a][g]blend=all_mode=normal:all_opacity={_number(strength)}"
+    carries = carried(call)
+    shaped = {"container": p.get("container", "mp4"), **({"crf": p["crf"]} if p.get("crf") is not None else {})}
+    container, video, audio = _codecs(shaped, CONTAINERS, CPU_VIDEO, CPU_AUDIO, "", carries)
+    video_args = _cpu_video_args(shaped, video, container, carries)
+    mux = ["-movflags", "+faststart"] if container in ("mp4", "mov") else []
+    refuse_overwrite(call, f"out/graded.{container}")
+    return guard_inputs([tool(call, "ffmpeg"), *PREFIX, "-i", p["video"], "-map", "0:v:0", "-map", "0:a:0?", "-vf", graph,
+                         *video_args, *_audio_args(shaped, audio), *mux, f"out/graded.{container}"])
+
+
+# -- video.alpha, video.gif, video.stabilize, audio.loudness, color.ocio_lut ------------------------------------
+
+def _graph_file(call: Any, key: str, suffixes: tuple[str, ...]) -> str:
+    """An input named by ``params[key]`` that may be written into a filter graph: the suffix and a plain name."""
+    path = one_input(call, key)
+    if not path.lower().endswith(suffixes) or not GRAPH_SAFE_NAME.fullmatch(path):
+        raise refuse(f"params.{key} names a {' or '.join(suffixes)} input whose name holds only letters, digits, "
+                     "dot, dash, underscore and slash")
+    return path
+
+
+#: ``video.alpha``'s two containers: the codec arguments that keep the alpha plane, and the pixel format.
+ALPHA_CODEC = {"webm": ["-c:v", "libvpx-vp9", "-pix_fmt", "yuva420p", "-auto-alt-ref", "0", "-row-mt", "1", "-b:v", "0"],
+               "mov": ["-c:v", "prores_ks", "-profile:v", "4444", "-pix_fmt", "yuva444p10le"]}
+
+
+def alpha_command(call: Any) -> list[str]:
+    """``video.alpha``: a clip with an alpha channel, from a source that has one or from a fill and a matte clip."""
+    p = call.params
+    source = one_input(call, "video")
+    matte = one_input(call, "matte", required=False)
+    container = p.get("container", "webm")
+    if container == "mov" and p.get("crf") is not None:
+        raise refuse("params.crf applies to webm (VP9); ProRes 4444 in a mov takes none")
+    codec = list(ALPHA_CODEC[container]) + (["-crf", str(p.get("crf", 30))] if container == "webm" else [])
+    refuse_overwrite(call, f"out/alpha.{container}")
+    head = [tool(call, "ffmpeg"), *PREFIX, "-i", source]
+    if matte is None:
+        body = ["-map", "0:v:0", "-vf", "format=yuva444p"]
+    else:
+        body = ["-i", matte, "-filter_complex", "[0:v]format=rgba[f];[1:v]format=gray[m];[f][m]alphamerge[v]", "-map", "[v]"]
+    return guard_inputs([*head, *body, "-an", *codec, f"out/alpha.{container}"])
+
+
+def gif_command(call: Any) -> list[str]:
+    """``video.gif``: a palette made from the clip, or one the call stages, then used; the two GIF filters in one call."""
+    p = call.params
+    source = one_input(call, "video")
+    palette = _graph_file(call, "palette", (".png",)) if p.get("palette") is not None else None
+    if palette is not None and p.get("colors") is not None:
+        raise refuse("params.colors sizes a palette this op makes; a staged params.palette already has its colours")
+    shape = [f"fps={_number(p.get('fps', 15))}"]
+    if p.get("width") is not None:
+        shape.append(f"scale={p['width']}:-1:flags=lanczos")
+    use = f"paletteuse=dither={p.get('dither', 'sierra2_4a')}"
+    refuse_overwrite(call, "out/anim.gif")
+    head = [tool(call, "ffmpeg"), *PREFIX, "-i", source]
+    if palette is None:
+        graph = ",".join(shape) + f",split[a][b];[a]palettegen=max_colors={p.get('colors', 256)}[p];[b][p]{use}"
+        body = ["-vf", graph]
+    else:
+        body = ["-i", palette, "-filter_complex", f"[0:v]{','.join(shape)}[x];[x][1:v]{use}[v]", "-map", "[v]"]
+    encode = guard_inputs([*head, *body, "-an", "-c:v", "gif", "-loop", str(p.get("loop", 0)), "out/anim.gif"])
+    if p.get("max_kb") is None:
+        return encode
+    refuse_overwrite(call, "out/gif.json")
+    spec = {"ffmpeg": encode, "gifsicle": tool(call, "gifsicle"), "max_kb": int(p["max_kb"])}
+    return [tool(call, "python"), "-I", os.path.join(os.path.dirname(TOOL_RUN), "gif_fit.py"), json.dumps(spec, sort_keys=True)]
+
+
+def stabilize_command(call: Any) -> list[str]:
+    """``video.stabilize`` through ``worker/steady.py``: measured shifts on a smoothed path, moved by FFmpeg's LGPL
+    ``crop``; neither the GPL vid.stab nor ``deshake``, which turns flat pictures."""
+    p = call.params
+    source = one_input(call, "video")
+    reach = int(p.get("range_px", 16))
+    carries = carried(call)
+    shaped = {"container": p.get("container", "mp4"), **({"crf": p["crf"]} if p.get("crf") is not None else {})}
+    container, video, audio = _codecs(shaped, CONTAINERS, CPU_VIDEO, CPU_AUDIO, "", carries)
+    mux = ["-movflags", "+faststart"] if container in ("mp4", "mov") else []
+    refuse_overwrite(call, f"out/stable.{container}")
+    encode = guard_inputs([tool(call, "ffmpeg"), *PREFIX, "-i", source, "-map", "0:v:0", "-map", "0:a:0?", "-vf", "GRAPH",
+                           *_cpu_video_args(shaped, video, container, carries), *_audio_args(shaped, audio), *mux,
+                           f"out/stable.{container}"])
+    spec = {"ffmpeg": encode, "ffprobe": tool(call, "ffprobe"), "video": source, "reach": reach, "edge": p.get("edge", "mirror")}
+    return [tool(call, "python.gfx"), "-I", os.path.join(os.path.dirname(TOOL_RUN), "steady.py"), json.dumps(spec, sort_keys=True)]
+
+
+def loudness_command(call: Any) -> list[str]:
+    """``audio.loudness`` through ``tool_run.py loudness``: loudnorm measures first, then applies what it measured."""
+    one_input(call, "audio")
+    fmt = call.params.get("format", "wav")
+    refuse_overwrite(call, f"out/loudness.{fmt}", "out/loudness.json")
+    spec = {"params": dict(call.params), "inputs": sorted(input_names(call))}
+    return [tool(call, "python"), "-I", TOOL_RUN, "loudness", json.dumps(spec, sort_keys=True)]
+
+
+OCIO_BUILTIN = ("default", "cg-config-latest", "studio-config-latest")
+
+
+def ocio_lut_command(call: Any) -> list[str]:
+    """``color.ocio_lut`` through ``tool_run.py ocio_lut`` on the graphics Python, which carries OpenColorIO."""
+    p = call.params
+    config = one_input(call, "config", required=False)
+    if config is not None and not config.lower().endswith(".ocio"):
+        raise refuse("params.config is an .ocio file")
+    if config is not None and p.get("builtin") is not None:
+        raise refuse("name params.config (a staged .ocio file) or params.builtin, not both")
+    pair = p.get("transform")
+    if not isinstance(pair, list) or len(pair) != 2 or not all(isinstance(v, str) and v.strip() and len(v) <= 120 for v in pair):
+        raise refuse("params.transform is two colour space names: [from, to]")
+    refuse_overwrite(call, "out/ocio.cube", "out/ocio.json")
+    spec = {"params": dict(p), "inputs": sorted(input_names(call))}
+    return [tool(call, "python.gfx"), "-I", TOOL_RUN, "ocio_lut", json.dumps(spec, sort_keys=True)]
 
 
 # -- video.frames -------------------------------------------------------------------------------------------

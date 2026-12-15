@@ -7,6 +7,7 @@ OpenAI's security plugin and CLI for Codex: skills for threat modelling, reposit
 - Source: https://github.com/openai/codex-security
 - Pinned at: 8d0392fccf7a6f560d94e59465305876528c0c14
 - Licence: Apache-2.0
+- First published 2026-07-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/openai/codex-security)
 - Also called: codex security, security scan agent, vulnerability triage agent
 
 ## Links

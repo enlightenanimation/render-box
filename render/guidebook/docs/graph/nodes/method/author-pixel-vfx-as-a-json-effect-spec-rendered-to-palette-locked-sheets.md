@@ -5,7 +5,9 @@ Method · `method:author-pixel-vfx-as-a-json-effect-spec-rendered-to-palette-loc
 The model writes an effect as JSON layers on a tick timeline (shapes, particles, noise, trails, bolts, fire, smoke, water) mapped to palette ramps; scripts simulate, quantize, clean and audit into sprite sheets.
 
 - Source: https://github.com/HoangLong256/spritefx/blob/e5867cc05f6e1dc6207b8e1c3c65cef75e6ba51a/SKILL.md
+- First published 2026-10-29 (day; repository created on GitHub) · [source](https://api.github.com/repos/HoangLong256/spritefx)
 - Also called: effect sprite sheet, explosion sprite, flipbook, pixel vfx
+- 'flipbook' also names, in rank order: `style:hand-drawn-sketch-and-doodle`
 - 'pixel vfx' also names, in rank order: `method:draft-render-look-refine-a-code-drawn-pixel-effect`, `repo:hoanglong256/spritefx`
 
 ## When to use

@@ -1,0 +1,12 @@
+{
+ "kind": "render.predicate.v1",
+ "success": {
+  "atom": "joint",
+  "joint": "drawer_slide",
+  "gt": 0.15
+ },
+ "native": {
+  "success": "the generated reward's success term on the joint state",
+  "threshold": "unverified: 0.15 m is ours"
+ }
+}

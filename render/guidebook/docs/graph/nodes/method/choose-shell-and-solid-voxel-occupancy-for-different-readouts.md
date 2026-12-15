@@ -5,6 +5,7 @@ Method · `method:choose-shell-and-solid-voxel-occupancy-for-different-readouts`
 A shell grid describes where the boundary lies. A filled grid also assigns the enclosed interior.
 
 - Source: docs/methods-geometry-mesh.md#choose-shell-and-solid-voxel-occupancy-for-different-readouts
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-geometry-mesh.md#choose-shell-and-solid-voxel-occupancy-for-different-readouts)
 
 ## Decide
 

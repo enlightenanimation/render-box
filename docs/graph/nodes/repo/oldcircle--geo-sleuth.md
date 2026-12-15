@@ -7,6 +7,7 @@ Agent skill locating where a photo was taken from OSM geometry, skylines, satell
 - Source: https://github.com/oldcircle/geo-sleuth
 - Pinned at: 4f62919e0df45241148ccdd681bf51521a644534
 - Licence: MIT
+- First published 2026-09-18 (day; repository created on GitHub) · [source](https://api.github.com/repos/Oldcircle/geo-sleuth)
 
 ## Links
 

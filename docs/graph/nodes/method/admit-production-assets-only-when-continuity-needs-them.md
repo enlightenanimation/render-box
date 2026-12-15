@@ -5,8 +5,9 @@ Method · `method:admit-production-assets-only-when-continuity-needs-them`
 Register a character, place or prop as a reusable generation asset only if it is visibly on screen, must stay consistent across shots, and is not already covered by another asset.
 
 - Source: https://github.com/saturndec/waoowaoo/blob/dfec20e32298ed675050329e4a41477024148399/src/lib/creative-skills/skills/asset-development/SKILL.md
+- First published 2026-01-22 (day; repository created on GitHub) · [source](https://api.github.com/repos/waooAI/waoowaoo)
 - Also called: asset list, character sheet, continuity, reference assets
-- 'character sheet' also names, in rank order: `repo:ukr8b3g-cmyk/h3-character-sheet-designer`, `method:build-a-visual-novel-character-set-in-staged-comfyui-workflows`
+- 'character sheet' also names, in rank order: `skill:render-box-character-showcase-and-turnaround`, `repo:ukr8b3g-cmyk/h3-character-sheet-designer`, `method:build-a-visual-novel-character-set-in-staged-comfyui-workflows`
 
 ## When to use
 

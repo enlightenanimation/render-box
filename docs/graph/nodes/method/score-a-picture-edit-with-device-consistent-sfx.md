@@ -5,6 +5,7 @@ Method · `method:score-a-picture-edit-with-device-consistent-sfx`
 Inspect the picture and its own audio, mark visible gestures, render a separate SFX track from code recipes, audition it under the original soundtrack, and keep one sound signature per device or surface.
 
 - Source: https://github.com/luminabench/lumina-sfx/blob/81939e56b880532b2cb094954a50c5aa7a2ea302/SKILL.md
+- First published 2026-11-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/LuminaBench/lumina-sfx)
 - Also called: game sound effects code, procedural sound recipes, sfx for screen recording
 
 ## When to use

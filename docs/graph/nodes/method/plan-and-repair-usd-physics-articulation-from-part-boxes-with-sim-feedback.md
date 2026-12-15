@@ -5,6 +5,7 @@ Method · `method:plan-and-repair-usd-physics-articulation-from-part-boxes-with-
 From part names, per-instance bounding boxes and a deterministic motion brief, plan links and joints (revolute, prismatic, fixed) with axes and anchors, author USD Physics, and repair the plan from validator, topology, anchor-geometry and simulation feedback.
 
 - Source: https://github.com/spatiaos/procedura/blob/2bbbbccb891a4c53a96de24750b7b366eebee574/prompts/motion_author_system.md
+- First published 2026-08-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/SpatiaOS/Procedura)
 - Also called: Isaac Sim rigging, USD physics joints, articulation, mechanical joints
 
 ## When to use

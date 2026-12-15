@@ -5,6 +5,7 @@ Method · `method:compose-an-image-from-role-tagged-references`
 Write a multi-reference image prompt that gives each attached picture one role (edge map for layout, style source, object to insert, region circled for replacement) and states removals and no-text rules.
 
 - Source: https://github.com/kiteretsu77/codecopsd/tree/9a0e06b8d7b27ca5fa401c444006d5ace9d1fdad
+- First published 2026-11-22 (day; repository created on GitHub) · [source](https://api.github.com/repos/Kiteretsu77/CodecOPSD)
 - Also called: edge map, multi-reference image prompt, object replace, style reference
 - 'multi reference image prompt' also names, in rank order: `method:compose-an-image-generation-brief-from-ordered-catalog-reference-urls`
 

@@ -7,6 +7,7 @@ Open agent plugin separating design drafting from review: an "elephant" agent dr
 - Source: https://github.com/google/elephant-goldfish-model
 - Pinned at: 5c230f522a840bbdfdf4efdaa1bdfc5cb4cef803
 - Licence: Apache-2.0
+- First published 2026-09-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/google/elephant-goldfish-model)
 - Also called: elephant goldfish, fresh reviewer, spec review agents
 
 ## Links

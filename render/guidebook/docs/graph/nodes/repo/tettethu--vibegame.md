@@ -7,6 +7,7 @@ Framework with an agent team (Claude Code or Codex runtimes) and a Phaser-based 
 - Source: https://github.com/tettethu/VibeGame
 - Pinned at: bbfbe80789c2dc777ce3c397138ebfa39c1273e8
 - Licence: Apache-2.0
+- First published 2026-08-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/tettethu/VibeGame)
 - Also called: vibegame
 
 ## Links

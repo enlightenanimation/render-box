@@ -5,6 +5,7 @@ Method · `method:chain-image-references-for-consistent-generated-characters-and
 Generate a character sheet with no reference, then the hero prop with the character as reference, then every panel with both; key the prop in a flat pure colour and backgrounds in chroma green.
 
 - Source: https://github.com/lemomo-ai/lemo-opuscar/blob/439b98af08b04400f8fd8a8dd19cd773c0c96532/AGENTS.md
+- First published 2026-09-26 (day; repository created on GitHub) · [source](https://api.github.com/repos/lemomo-ai/lemo-opuscar)
 - Also called: character consistency, chroma key panels, reference chain, style suffix
 - 'character consistency' also names, in rank order: `method:carry-continuity-locks-from-visual-settings-into-every-prompt`, `method:climb-the-consistency-ladder-from-prompt-baseline-to-trained-model`
 

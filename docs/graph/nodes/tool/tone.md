@@ -8,6 +8,7 @@ Tone.js, a Web Audio framework for synthesising, scheduling and processing sound
 - Pinned at: 15.1.22
 - Licence: MIT AND 0BSD
 - Status: in the open image
+- First published 2014-08-31 (day; package created on npm) · [source](https://www.npmjs.com/package/tone?activeTab=versions)
 
 ## Links
 

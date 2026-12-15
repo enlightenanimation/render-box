@@ -5,6 +5,7 @@ Method · `method:build-a-reference-atlas-from-id-labelled-contact-sheet-prompts
 Generate many catalogue entries per image call by prompting a fixed grid where each cell carries a printed entry id and one distinct feature, then slice the cells and review content separately from geometry.
 
 - Source: https://github.com/GladosAI/female-appearance-atlas/blob/d04179c1ec2b86b834324ed930d7eee99e92dd59/tools/prepare_image_jobs.py
+- First published 2026-11-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/GladosAI/female-appearance-atlas)
 - Also called: catalogue sheet, character design atlas, contact sheet prompt, reference atlas
 
 ## When to use

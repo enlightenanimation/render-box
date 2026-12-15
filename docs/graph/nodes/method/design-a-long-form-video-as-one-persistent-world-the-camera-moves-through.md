@@ -5,6 +5,7 @@ Method · `method:design-a-long-form-video-as-one-persistent-world-the-camera-mo
 Build the visual layer of a talking-head video as a single space that never resets: elements once drawn stay put, the camera moves between them, a spotlight picks the current item, and open loops stay visibly open until paid off.
 
 - Source: https://github.com/nateherkai/hyperframes-student-kit/blob/10511e5af86fc47756ea89803b397422e2d89284/.claude/skills/video-storytelling/reference/design-system.md
+- First published 2026-04-18 (day; repository created on GitHub) · [source](https://api.github.com/repos/nateherkai/herk-edit-kit)
 - Also called: persistent world, spatial open loop, video storytelling, wall of slots
 
 ## When to use

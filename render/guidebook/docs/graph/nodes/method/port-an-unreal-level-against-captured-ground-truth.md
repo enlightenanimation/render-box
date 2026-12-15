@@ -5,6 +5,7 @@ Method · `method:port-an-unreal-level-against-captured-ground-truth`
 Dump the level's actors, materials, lights and post settings, capture fixed views from Unreal both as display PNG and linear radiometric EXR, then port the content (scripts, seeds, material math) and compare per view.
 
 - Source: https://github.com/meshy-dev/threert/blob/127d7a4ab563bf6ea71d372011845701d70b9604/.claude/skills/threert-scene-authoring/references/ue-port.md
+- First published 2026-11-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/meshy-dev/ThreeRT)
 - Also called: Movie Render Queue capture, UE ground truth, Unreal to three.js
 
 ## When to use

@@ -7,6 +7,7 @@ ComfyUI nodes for ReCaVSR 4x video upscaling with streaming output and flat memo
 - Source: https://github.com/pedromarinhodev/comfyui-recavsr
 - Pinned at: 831769467c89b35ee47926189ac8189be63883d1
 - Licence: GPL-3.0
+- First published 2026-11-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/PedroMarinhoDev/ComfyUI-ReCaVSR)
 - Also called: ReCaVSR ComfyUI
 
 ## Links

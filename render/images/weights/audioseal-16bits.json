@@ -1,0 +1,30 @@
+{
+ "name": "audioseal-16bits",
+ "publisher": "Meta (FAIR)",
+ "licence": "MIT",
+ "licence_url": "https://huggingface.co/facebook/audioseal/blob/3c19eba53390776cf2cc9ed5f6c9ac67ce72ecba/README.md",
+ "operations": [
+  "audio.watermark"
+ ],
+ "total_bytes": 93473621,
+ "files": [
+  {
+   "path": "generator_base.pth",
+   "url": "https://huggingface.co/facebook/audioseal/resolve/3c19eba53390776cf2cc9ed5f6c9ac67ce72ecba/generator_base.pth",
+   "sha256": "7a845b5fbe9364a63a3909d8ab3fe064d13a76ae4c2e983573e08c69b7b51748",
+   "bytes": 58805980
+  },
+  {
+   "path": "detector_base.pth",
+   "url": "https://huggingface.co/facebook/audioseal/resolve/3c19eba53390776cf2cc9ed5f6c9ac67ce72ecba/detector_base.pth",
+   "sha256": "8a78e8a83584113523e161fc599fcab10fd0e94c04d2eb9d2fa1e9ec91ab69d9",
+   "bytes": 34667641
+  }
+ ],
+ "published": {
+  "first_published": "2024-03-11",
+  "precision": "day",
+  "basis": "creation of the model repository",
+  "source": "https://huggingface.co/facebook/audioseal/commits/main"
+ }
+}

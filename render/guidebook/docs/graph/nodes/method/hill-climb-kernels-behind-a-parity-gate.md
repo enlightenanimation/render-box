@@ -5,6 +5,7 @@ Method · `method:hill-climb-kernels-behind-a-parity-gate`
 Let an agent repeatedly modify a geometry kernel, compile, benchmark on fixed cases, keep the change only if outputs stay valid and the score improves, and stop after a plateau.
 
 - Source: https://github.com/wrong-nebula/forma/blob/ef4024e5ae314b951fd5aa147f6e85c9084e0f64/notebooks/sculta_autoresearch_colab.ipynb
+- First published 2026-12-02 (day; repository created on GitHub) · [source](https://api.github.com/repos/wrong-nebula/sculta)
 - Also called: hill climbing, keep or revert, optimization loop
 - 'hill climbing' also names, in rank order: `method:run-an-autonomous-experiment-loop-against-a-frozen-benchmark-script`
 

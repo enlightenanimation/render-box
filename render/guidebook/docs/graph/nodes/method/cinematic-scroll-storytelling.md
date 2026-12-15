@@ -5,6 +5,7 @@ Method · `method:cinematic-scroll-storytelling`
 Scroll-driven landing pages with Lenis, ScrollTrigger progression, masked staggered text, sticky card stacks, parallax, scrubbed transitions, footer reveals and preloaders, with a QA checklist.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/cinematic-scroll-storytelling/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: scroll storytelling
 - 'scroll storytelling' also names, in rank order: `method:turn-a-long-story-into-a-scroll-driven-page-with-one-renderer`
 

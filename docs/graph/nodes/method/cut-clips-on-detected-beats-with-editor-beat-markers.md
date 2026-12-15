@@ -5,6 +5,7 @@ Method · `method:cut-clips-on-detected-beats-with-editor-beat-markers`
 Detect beats locally, cut a clip pool every N beats into an editor draft, and write the editor's native beat markers on the music track so a person can retune.
 
 - Source: https://github.com/yeje-cpu/easy-jianying/blob/181e664ed027b788ba25482518bbe9f3b5f22a92/skills/jyr-beats/SKILL.md
+- First published 2026-10-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/YeJe-cpu/easy-jianying)
 - Also called: beat sync edit, 卡点, 踩点
 - 'beat sync edit' also names, in rank order: `method:remake-a-reference-edit-from-its-measured-blueprint`
 

@@ -8,6 +8,7 @@ React wrapper for postprocessing effects such as bloom and blur on react-three-f
 - Pinned at: 3.2.2
 - Licence: MIT AND Zlib AND ISC AND BSD-3-Clause AND Apache-2.0
 - Status: in the open image
+- First published 2020-09-26 (day; package created on npm) · [source](https://www.npmjs.com/package/@react-three/postprocessing?activeTab=versions)
 
 ## Links
 

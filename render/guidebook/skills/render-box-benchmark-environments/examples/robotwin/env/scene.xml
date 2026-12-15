@@ -1,0 +1,21 @@
+<!-- Handover: a tall red block on the left, a blue pad on the right; the left arm picks, the right arm takes and sets it on the pad. The original runs on SAPIEN with an aloha-agilex pair; the carried model is Menagerie's ALOHA. unverified: table height (from block z 0.842 and half height 0.1), pad z, rates. Written, not run. -->
+<mujoco model="rb_robotwin_handover_block">
+  <compiler angle="radian"/>
+  <option timestep="0.004"/>
+  <asset>
+    <model name="robot" file="assets/robots/aloha/aloha.xml"/>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.8 0.8 0.8" rgb2="0.7 0.7 0.7" width="256" height="256"/>
+    <material name="floor" texture="grid" texrepeat="6 6"/>
+  </asset>
+  <worldbody>
+    <light pos="0 0 3" dir="0 0 -1" diffuse="0.9 0.9 0.9"/>
+    <geom name="floor" type="plane" size="3 3 0.1" material="floor"/>
+    <!-- unverified: <attach model= body= prefix=> on MuJoCo 4.1.0, the carried model's body, joint and actuator names, and that no keyframe of the carried model conflicts -->
+    <body name="mount" pos="0 -0.35 0.742"><attach model="robot" body="aloha_base" prefix="a_"/></body>
+    <geom name="table" type="box" pos="0 0 0.722" size="0.6 0.35 0.02" rgba="0.6 0.5 0.4 1" friction="1 0.005 0.0001"/>
+    <body name="box" pos="-0.15 0.1 0.842" quat="0.981 0 0 0.195"><freejoint name="box_free"/><geom name="box_g" type="box" size="0.03 0.03 0.1" mass="0.1" rgba="1 0 0 1" friction="1 0.005 0.0001"/><site name="box_bottom" pos="0 0 -0.1" size="0.005"/></body>
+    <body name="target_box" pos="0.18 0.17 0.747"><geom name="target_g" type="box" size="0.05 0.05 0.005" rgba="0 0 1 1"/><site name="target_top" pos="0 0 0.005" size="0.005"/></body>
+    <body name="head_camera_aim" pos="0 0.1 0.75"/>
+    <camera name="head_camera" pos="0 -0.5 1.5" mode="targetbody" target="head_camera_aim"/>
+  </worldbody>
+</mujoco>

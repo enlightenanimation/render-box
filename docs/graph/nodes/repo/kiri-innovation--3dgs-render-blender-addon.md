@@ -7,6 +7,7 @@ Blender add-on to import, render and edit Gaussian splats, with painting of spla
 - Source: https://github.com/Kiri-Innovation/3dgs-render-blender-addon
 - Pinned at: 0a1030ff08b82f0e50bd426ee177bb9ef279f0fd
 - Licence: GPL-2.0
+- First published 2024-09-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/Kiri-Innovation/3dgs-render-blender-addon)
 - Also called: 3dgs blender, gaussian splat blender
 
 ## Links

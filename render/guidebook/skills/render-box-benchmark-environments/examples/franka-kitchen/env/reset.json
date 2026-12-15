@@ -1,0 +1,13 @@
+{
+ "kind": "render.reset.v1",
+ "fixed": {
+  "joint:microjoint/qpos": 0.0
+ },
+ "variables": [],
+ "reject": [],
+ "settle_steps": 0,
+ "frozen": {
+  "count": 1,
+  "seed": 0
+ }
+}

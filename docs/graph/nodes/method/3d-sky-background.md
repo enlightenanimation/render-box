@@ -5,7 +5,9 @@ Method · `method:3d-sky-background`
 Build a sky background (panorama, procedural or hybrid) keeping background, reflection environment and direct sun as three explicit parts sharing one sun direction, with a procedural fallback while assets load.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/3d/3d-sky-background/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: PMREM environment, golden hour, procedural sky, skybox
+- 'skybox' also names, in rank order: `skill:render-box-environment-and-diorama`
 
 ## When to use
 

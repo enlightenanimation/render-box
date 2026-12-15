@@ -13,7 +13,12 @@ the npm tree its files were copied or built from (a superset of what the files c
 Browser libraries (folder under /opt/tools/vendor, npm package, licence):
 - rapier/: @dimforge/rapier3d-compat and rapier2d-compat 0.21.0, Apache-2.0 (WebAssembly inlined in each .mjs).
 - jolt-physics/: jolt-physics 1.1.2, the wasm-compat build, MIT.
+- mujoco/: @mujoco/mujoco 4.0.1, MuJoCo compiled to WebAssembly (mujoco.js and the mujoco.wasm it loads, single-threaded build), Apache-2.0; the package ships no licence file and its package.json declares the licence.
 - anime/: animejs 4.5.0, MIT.
+- onnxruntime-web/: onnxruntime-web 1.31.1, MIT (the WebAssembly execution provider: ort.wasm.bundle.min.mjs and the
+  ort-wasm-simd-threaded.wasm it loads); its dependencies are MIT, Apache-2.0 (flatbuffers, long), BSD-3-Clause
+  (protobufjs) and ISC (guid-typescript).
+- 3dmol/: 3dmol 3.0.0, BSD-3-Clause (3Dmol-min.js, a molecule viewer); its dependencies are MIT and MIT AND Zlib (pako).
 - pixi/: pixi.js 8.23.0, MIT; its dependencies are MIT, ISC (earcut) and BSD-3-Clause (tiny-lru).
 - kaplay/: kaplay 3001.0.19, MIT.
 - phaser/: phaser 4.2.1, MIT (eventemitter3, MIT).

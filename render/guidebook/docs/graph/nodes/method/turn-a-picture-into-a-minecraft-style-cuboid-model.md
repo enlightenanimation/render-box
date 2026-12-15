@@ -5,6 +5,7 @@ Method · `method:turn-a-picture-into-a-minecraft-style-cuboid-model`
 Model an object from one picture by hand as code: 20 to 110 flat cuboids at one texel per unit, round parts as a few chamfered tiers, angled parts as one rotated box, and detail painted into textures, exported as GLB with renders.
 
 - Source: https://github.com/codepawl/creator-generalist/blob/8d0e48ff552a804745e40123d19e9b540df8f40e/plugins/3d-generalist/skills/build-minecraft-model-from-image/SKILL.md
+- First published 2026-11-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/codepawl/creator-generalist)
 - Also called: block model from image, cuboid model, minecraft style model
 
 ## When to use

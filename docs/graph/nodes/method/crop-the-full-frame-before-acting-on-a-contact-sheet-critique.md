@@ -5,6 +5,7 @@ Method · `method:crop-the-full-frame-before-acting-on-a-contact-sheet-critique`
 Treat a model's critique of a downscaled contact sheet as a lead: crop the flagged region at full resolution and ask one precise question, and check element entrance times before believing 'missing'.
 
 - Source: https://github.com/rlaope/oh-my-hermes/blob/e81ff2fc33afcd0282de64d82258d94419424f71/.claude/agent-skills/omh-show-reel/references/craft-qa.md
+- First published 2026-06-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/rlaope/oh-my-hermes)
 - Also called: VLM critique triage, contact sheet review
 - 'contact sheet review' also names, in rank order: `verifier:frame-sheet-review-per-timeline-beat`, `verifier:sprite-sheet-inspect-and-contact-sheet-ladder`, `method:director-review-rounds-on-contact-sheets-then-on-the-exported-video`, `verifier:blender-animation-contact-sheet-acceptance-gate`
 

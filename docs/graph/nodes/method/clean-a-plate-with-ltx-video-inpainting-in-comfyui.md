@@ -5,6 +5,7 @@ Method · `method:clean-a-plate-with-ltx-video-inpainting-in-comfyui`
 Remove objects from a video plate by thresholding and growing a painted mask, inpainting with LTX-Video image-to-video in place, and compositing the result back over the untouched plate.
 
 - Source: https://github.com/ainvfx/ainvfx-paintaplate/blob/63eb2b2484a2412bdbcb10656e3b52c2fe7ef500/web/workflows/clean.json
+- First published 2026-10-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/AInVFX/ainvfx-paintaplate)
 - Also called: LTXV inpaint, plate clean, video object removal
 
 ## When to use

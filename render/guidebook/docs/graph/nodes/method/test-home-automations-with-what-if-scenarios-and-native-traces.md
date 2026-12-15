@@ -5,6 +5,7 @@ Method · `method:test-home-automations-with-what-if-scenarios-and-native-traces
 Write Home Assistant automations as YAML with declared test devices and positive and negative scenarios, run them against the real Core to collect traces, and hand off a reviewed kit.
 
 - Source: https://github.com/autonomous-ai/openharness/blob/3a347819fc7c4cd2089b728e0cc3d3d3670b15a2/store/agents/home-assistant/AGENTS.md
+- First published 2026-08-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/autonomous-ai/openharness)
 - Also called: automation yaml, home assistant, scenario test
 
 ## When to use

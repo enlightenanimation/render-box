@@ -5,6 +5,7 @@ Method · `method:hand-write-svg-slides-then-convert-to-native-pptx`
 Routed deck workflow: a strategist plans, an image step supplies pictures, an executor writes each slide as SVG, and tools convert it to editable DrawingML PPTX.
 
 - Source: https://github.com/hugohe3/ppt-master/blob/f2f03da8f81bea8eec6ab680809fcf106cb20041/AGENTS.md
+- First published 2025-12-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/hugohe3/ppt-master)
 - Also called: editable deck generation, ppt master, svg to pptx
 - 'ppt master' also names, in rank order: `repo:hugohe3/ppt-master`
 

@@ -5,6 +5,7 @@ Method · `method:step-and-identify-mujoco-models-in-python`
 Run the MuJoCo Python lifecycle (spec, model, data), step loops, threaded CPU rollouts, and fit model parameters to data with the built-in minimizer and sysid tools.
 
 - Source: https://github.com/google-deepmind/mujoco/blob/241af7b8080906ff837d2e710216ec79b7dcd407/doc/skills/python/SKILL.md
+- First published 2021-08-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/google-deepmind/mujoco)
 - Also called: mujoco python, mujoco.minimize, mujoco.rollout, sysid
 - 'mujoco rollout' also names, in rank order: `method:record-mujoco-rollouts-as-qpos-for-a-live-browser-simulator`
 

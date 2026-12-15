@@ -5,6 +5,7 @@ Paper · `paper:neuralsvg`
 Implicit neural representation that generates ordered, layered SVGs from text using score distillation with nested dropout.
 
 - Source: https://sagipolaczek.github.io/NeuralSVG/
+- First published: unknown (the page declares no machine-readable publication date)
 
 ## Links
 

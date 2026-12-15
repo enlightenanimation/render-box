@@ -5,6 +5,7 @@ Method · `method:sculpt-a-mesh-measured-against-one-image`
 From one image, estimate mask, metric depth, focal length and normals; generate views of the unseen sides and keep only views that agree; carve a visual hull; then run recorded fit passes against every silhouette, normal map and the photo depth in Blender.
 
 - Source: https://github.com/gokayfem/image-to-sculpt/blob/0fc2e072d9dd7023e0827630adf498ff605cfc16/skills/image-to-sculpt/SKILL.md
+- First published 2026-11-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/gokayfem/image-to-sculpt)
 - Also called: fit passes, image to sculpt, single image 3d, visual hull
 - 'image to sculpt' also names, in rank order: `repo:gokayfem/image-to-sculpt`
 - 'single image 3d' also names, in rank order: `repo:gokayfem/image-to-sculpt`

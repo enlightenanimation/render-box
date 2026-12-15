@@ -8,6 +8,7 @@ Plotting library, in the tool venv only because Open3D's package import loads it
 - Pinned at: 7.2.0
 - Licence: MIT
 - Status: in the open image
+- First published 2013-06-12 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/plotly/#history)
 - 'plotly' also names, in rank order: `repo:plotly/plotly.js`
 
 ## Links

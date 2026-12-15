@@ -5,6 +5,7 @@ Method · `method:keep-memory-write-scope-separate-from-search-scope`
 Stamp stored memories with application, agent and user ids, but set the retrieval filter explicitly and never let it inherit the write scope, so one agent can read a shared pool while writing to its own.
 
 - Source: https://github.com/microsoft/agent-framework/blob/f862651e605ec254eb2387b2ddfff46343235a29/python/packages/mem0/AGENTS.md
+- First published 2025-04-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/microsoft/agent-framework)
 - Also called: long-term memory, mem0 scope, memory scoping
 - 'long term memory' also names, in rank order: `method:extract-and-consolidate-durable-agent-memories`
 

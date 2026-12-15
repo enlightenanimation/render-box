@@ -7,6 +7,7 @@ Godot VTuber app driving VRM 0.x models from face tracking.
 - Source: https://github.com/expiredpopsicle/snekstudio
 - Pinned at: 08cf7e6fed606ed806ef06fc6a9ecb9faa7ae4bc
 - Licence: GPL-3.0
+- First published 2024-09-23 (day; repository created on GitHub) · [source](https://api.github.com/repos/ExpiredPopsicle/SnekStudio)
 - Also called: snekstudio vtuber
 
 ## Links

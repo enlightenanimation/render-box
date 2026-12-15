@@ -7,6 +7,7 @@ Builds a SimCity-2000-style isometric pixel-art city from cadastral and OpenStre
 - Source: https://github.com/adamklatovsky/izomapa
 - Pinned at: 5eec31ab479f648c23607750efd56e372e275c3e
 - Licence: AGPL-3.0
+- First published 2026-11-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/adamklatovsky/izomapa)
 - Also called: isometric pixel map
 
 ## Links

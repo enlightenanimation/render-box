@@ -7,7 +7,9 @@ Agent skill turning textbooks into narrated interactive lessons that animate for
 - Source: https://github.com/dozentwelve/papermorph
 - Pinned at: f8b453fbeee73e9d8c8d365dd6a9be3169b0ab34
 - Licence: MIT
+- First published 2026-10-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/DozenTwelve/Papermorph)
 - Also called: lesson video, paper puppet
+- 'paper puppet' also names, in rank order: `style:2d-cut-out-and-rigged-puppet`, `style:2d-cut-out-and-rigged-puppet/paper-cut-out`
 
 ## Links
 

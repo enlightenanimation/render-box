@@ -5,6 +5,7 @@ Method · `method:horizontal-scroll-scenes`
 Advance left-to-right chapters on a fixed stage while the user scrolls vertically, with one pure function from normalised scroll to {scene, dwell, move} so every input (drags, skips, reload at depth) lands on the right frame.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/horizontal-scroll-scenes/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: horizontal scroll, scroll-derived state
 
 ## When to use

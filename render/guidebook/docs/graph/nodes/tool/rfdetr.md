@@ -8,6 +8,7 @@ Roboflow's RF-DETR, a real-time transformer object detection and segmentation mo
 - Pinned at: 1.12.1
 - Licence: Apache-2.0
 - Status: in the open image
+- First published 2025-03-19 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/rfdetr/#history)
 
 ## Links
 

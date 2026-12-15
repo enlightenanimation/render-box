@@ -5,6 +5,7 @@ Method · `method:seeded-scripted-headless-run-of-a-browser-game`
 Inject a driver before game scripts that freezes clock and random seed, steps the game, replays a key/click log or bot, screenshots where it stops and prints run rows; per-step frame hashes show where runs diverge.
 
 - Source: https://github.com/donchitos/claude-code-game-studios/blob/abc0de79d6ceb0b5d7aa693945849b3937afbe6a/.claude/scripts/one-shot-driver.js
+- First published 2026-02-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/Donchitos/Claude-Code-Game-Studios)
 - Also called: deterministic replay, frame hash trace, headless game check, input log
 
 ## When to use

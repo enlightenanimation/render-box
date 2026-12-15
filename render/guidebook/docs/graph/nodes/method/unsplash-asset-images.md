@@ -5,6 +5,7 @@ Method · `method:unsplash-asset-images`
 Choose Unsplash photos for avatars, portraits, backgrounds and wallpapers and deliver page URLs plus resizing instructions for common ratios.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/media/unsplash-asset-images/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: stock photo ratios, unsplash
 
 ## When to use

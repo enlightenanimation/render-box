@@ -5,6 +5,7 @@ Method · `method:content-address-render-passes-for-incremental-rerender`
 Make an offline render a pure function: route it through a pass graph, key each pass by a hash of label, pipeline and shader identity, uniform bytes, input keys and capability/engine fingerprints, and reuse cached outputs only on exact key match.
 
 - Source: https://github.com/milos-agathon/forge3d/blob/85b620c58c88c483c0e221381b3cce212cc53df5/docs/prompts/fable5-moonshots/17-anamnesis.md
+- First published 2025-07-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/milos-agathon/forge3d)
 - Also called: bazel for rendering, content addressed frames, incremental rerender, render cache
 
 ## When to use

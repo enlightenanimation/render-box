@@ -8,6 +8,7 @@ Python library for reading and writing audio files such as WAV and FLAC into arr
 - Pinned at: 0.14.0
 - Licence: BSD-3-Clause
 - Status: in the open image
+- First published 2015-10-21 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/soundfile/#history)
 
 ## Links
 
@@ -16,4 +17,6 @@ Python library for reading and writing audio files such as WAV and FLAC into arr
 ## Linked from
 
 - [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`) uses this
+- [render-box-audio-visualizer-and-lyric-video](../skill/render-box-audio-visualizer-and-lyric-video.md) (`skill:render-box-audio-visualizer-and-lyric-video`) uses this
+- [render-box-music-video](../skill/render-box-music-video.md) (`skill:render-box-music-video`) uses this
 - [render-box-speech-recognition-detail](../skill/render-box-speech-recognition-detail.md) (`skill:render-box-speech-recognition-detail`) uses this

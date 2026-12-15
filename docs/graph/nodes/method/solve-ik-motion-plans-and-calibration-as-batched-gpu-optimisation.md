@@ -5,6 +5,7 @@ Method · `method:solve-ik-motion-plans-and-calibration-as-batched-gpu-optimisat
 Express inverse kinematics, trajectory planning, grasp synthesis and hand-eye calibration as cost terms over robot geometry and solve thousands of problems at once with interchangeable solvers (gradient descent, L-BFGS, iLQR, MPPI).
 
 - Source: https://github.com/openrobokit/robokit/blob/057139f679c0a4608f5052403f5bee71a3956bd0/docs/concepts/optimization.md
+- First published 2026-10-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/openrobokit/robokit)
 - Also called: batched ik, gpu motion planning, hand eye calibration, mppi
 - 'batched ik' also names, in rank order: `repo:openrobokit/robokit`
 

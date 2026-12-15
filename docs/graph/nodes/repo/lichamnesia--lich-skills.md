@@ -7,6 +7,7 @@ Agent skills collection including debug-hypothesis, which forces hypotheses and 
 - Source: https://github.com/lichamnesia/lich-skills
 - Pinned at: ebbc355b6db90b445649efba9a58022d049c9ee2
 - Licence: MIT
+- First published 2026-04-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/LichAmnesia/lich-skills)
 
 ## Links
 

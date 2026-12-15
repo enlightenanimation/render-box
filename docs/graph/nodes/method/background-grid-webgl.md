@@ -5,6 +5,7 @@ Method · `method:background-grid-webgl`
 Design-system preset: perspective grid with distance-faded lines, subtle particle haze, slow forward drift, gentle camera parallax
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/background-grid-webgl/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: webgl grid
 
 ## When to use

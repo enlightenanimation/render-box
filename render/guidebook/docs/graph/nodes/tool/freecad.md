@@ -6,6 +6,7 @@ Open parametric CAD modeller with full Python scripting and headless use, export
 
 - Source: https://github.com/FreeCAD/FreeCAD
 - Licence: LGPL-2.0-or-later
+- First published 2012-09-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/FreeCAD/FreeCAD)
 - Also called: CAD, parametric CAD
 - 'freecad' also names, in rank order: `repo:freecad/freecad`, `method:model-a-measured-part-with-fit-and-interference-checks`
 - 'parametric cad' also names, in rank order: `op:cad.build`, `repo:materializr-cad/materializr`

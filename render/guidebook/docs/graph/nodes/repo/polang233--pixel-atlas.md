@@ -7,6 +7,7 @@ Pixel-art sprite corpus and atlas tooling; licence to verify.
 - Source: https://github.com/polang233/pixel-atlas
 - Pinned at: 49fd6139f02d5b63ec45675f454e2ac80b03c95b
 - Licence: MPL-2.0
+- First published 2026-11-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/polang233/pixel-atlas)
 - Also called: pixel atlas
 
 ## Links

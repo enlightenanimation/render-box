@@ -5,6 +5,7 @@ Method · `method:mesh-a-part-like-an-analyst-look-symmetry-plan-mark-relax`
 Agentic hex meshing: inspect geometry and pictures, defeature findings, mesh one symmetric cell and mirror it, read the block plan before applying, judge by worst elements, mark, relax, show sections.
 
 - Source: https://github.com/tangency-labs/fieldcraft/blob/1d681a15f6e7744cc322491b7e80ca91e523df63/skills/fieldcraft-meshing/SKILL.md
+- First published 2026-10-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/tangency-labs/fieldcraft)
 - Also called: block structured mesh, fea preprocessing, hex meshing, scaled jacobian
 
 ## When to use

@@ -7,6 +7,7 @@ InvokeAI: unified canvas with inpaint, outpaint and node workflows for image gen
 - Source: https://github.com/invoke-ai/invokeai
 - Pinned at: 435c886c0a5581cf374e63889991ebf0c3e269b4
 - Licence: Apache-2.0
+- First published 2022-08-17 (day; repository created on GitHub) · [source](https://api.github.com/repos/invoke-ai/InvokeAI)
 - Also called: invokeai
 
 ## Links

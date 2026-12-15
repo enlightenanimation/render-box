@@ -6,6 +6,7 @@ React framework that renders videos frame by frame from components, headless thr
 
 - Source: https://github.com/remotion-dev/remotion
 - Licence: LicenseRef-remotion
+- First published 2020-06-23 (day; repository created on GitHub) · [source](https://api.github.com/repos/remotion-dev/remotion)
 - Also called: React video
 - 'react video' also names, in rank order: `repo:remotion-dev/remotion`
 - 'remotion' also names, in rank order: `repo:remotion-dev/remotion`

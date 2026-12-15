@@ -93,10 +93,11 @@ EOF
   chmod 644 /opt/tools/share/licenses/shaka-packager/*
   render_record_binary shaka-packager 3.9.3 BSD-3-Clause "$shaka_url" /opt/tools/bin/packager
 
-  # The two source builds share one build-only apt window: every package it adds (the -dev libraries, autotools, and
-  # libheif-dev's libx265, an HEVC encoder) is purged afterwards, so the image keeps only runtime libraries it had.
+  # The two source builds share one build-only apt window: every package it adds (the -dev libraries and autotools) is
+  # purged afterwards, so the image keeps only runtime libraries it had. No HEIC: libheif-dev brings libavcodec, x264 and
+  # x265 into the window, and the open image carries no H.264 or HEVC encoder.
   before="$(dpkg-query -W -f='${db:Status-Abbrev}${Package}\n' | sed -n 's/^ii *//p' | LC_ALL=C sort -u)"
-  apt_install libxml2-dev libheif-dev libjpeg-turbo8-dev libpng-dev libtiff-dev liblcms2-dev libltdl-dev
+  apt_install libxml2-dev libjpeg-turbo8-dev libpng-dev libtiff-dev liblcms2-dev libltdl-dev
 
   # MLT 7.42.0 against the image's own LGPL FFmpeg, GPL modules off: libmlt is LGPL-2.1, the melt program GPL-2.0.
   light_fetch "$mlt_url" "$w/mlt.tar.gz" 6819514 8800e343f43aaa885bd5d9d23553030fa220aa3e2f0c94d9fd6a936d41638cdd
@@ -130,7 +131,7 @@ EOF
   ( cd "$w/im" && ./configure --prefix=/opt/tools/imagemagick --disable-static --enable-shared --with-modules --disable-docs \
       --without-gslib --without-x --without-perl --without-magick-plus-plus --without-raw --without-lqr --without-djvu \
       --without-fftw --without-wmf --without-openexr --without-jxl --without-pango --without-rsvg --without-dps --without-jbig \
-      --with-heic --with-webp --with-jpeg --with-png --with-tiff --with-lcms --with-freetype --with-fontconfig --with-xml \
+      --without-heic --with-webp --with-jpeg --with-png --with-tiff --with-lcms --with-freetype --with-fontconfig --with-xml \
       LDFLAGS="-Wl,-rpath,/opt/tools/imagemagick/lib" > "$w/im-configure.log" \
     && make -j"$jobs" > "$w/im-make.log" && make install > /dev/null ) \
     || { tail -c 3000 "$w/im-configure.log" "$w/im-make.log" >&2 2>/dev/null; render_fail "ImageMagick 7.1.2-36 does not build"; }

@@ -5,6 +5,7 @@ Method · `method:hover-particle-dissolve`
 Keep the original mesh for picking, convert the hit into particle home space, push grains away near the brush with eased exposure and let them reassemble, keeping enough silhouette to read origin.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/3d/hover-particle-dissolve/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: brush particles, hover disintegrate, particle dissolve
 
 ## When to use

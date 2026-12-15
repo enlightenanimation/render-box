@@ -5,6 +5,7 @@ Method · `method:review-a-diff-against-the-repos-already-paid-for-mistake-class
 A review skill holds checklists of bug classes this repository already shipped, each citing its PRs, resolves the review target first, and reports findings calibrated by real incidents.
 
 - Source: https://github.com/xyz-tools/gcode-preview/blob/15239a1c525770bf7b8fa479d554e75db0a4952f/.agents/lessons-learned-review/SKILL.md
+- First published 2017-02-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/xyz-tools/gcode-preview)
 - Also called: code review, lessons learned, regression checklist
 
 ## When to use

@@ -7,6 +7,7 @@ Blender sequencer add-on running generative models (image, video, audio) as stri
 - Source: https://github.com/tin2tin/Pallaidium
 - Pinned at: 9f7e134171a65a0c731573d937d10bf46e05b27e
 - Licence: GPL-3.0
+- First published 2023-03-20 (day; repository created on GitHub) · [source](https://api.github.com/repos/tin2tin/Pallaidium)
 - Also called: blender generative vse, blender vse ai, pallaidium
 
 ## Links

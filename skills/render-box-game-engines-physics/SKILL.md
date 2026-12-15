@@ -81,9 +81,35 @@ Choose a seed, steps and sampling stride. Inspect `out/measures.json` by row bef
 - `crowd.run` takes a `render.crowd.v1` file in `crowd`. Give each group spawn and goal rectangles, speeds,
   radii and variants. Check reached and stuck shares, collisions and obstacle penetration. Widen blocked
   routes before increasing steps. Select `export_row` for `out/cache/tracks.json`.
+- `orbit.run` takes a `render.orbit.v1` file in `orbit`: bodies with mass, position, velocity and radius, and
+  impulsive `burns`. Check `energy_drift_rel` before any period or separation; halve `dt` when it grows. Rows
+  need `jitter`. Select `export_row` and `export_scale` for `out/cache/tracks.json`.
+- `mesh.fracture` cuts `box` or a convex `mesh` into `pieces` Voronoi pieces, clustered at `impact`. Check
+  `volume_error_rel` in `out/pieces.json`, then run `out/fracture.xml` with `physics.run`; add
+  `impactor_radius`, `impactor_mass`, `impactor_pos` and `impactor_vel` to throw a sphere at it. For a Blender film of the fall, give `out/pieces/*.obj` to `blender.rigid_drop` and check `min_z_m` and `settled` in its report before rendering `out/drop.glb`.
 - `particles.batch` takes a three-count `block`, `spacing`, `height` and initial `velocity`. Use `mpm` for
   water in metres with Z up. The `sph` solver uses its own units with Y up. Check divergence in `out/rows.npz`
   and floor leakage and spread in the measurements before sending sampled positions to a renderer.
+
+## Toy recipes: joints, belts, agents, bakes
+
+A toy bakes its own fixed-step run in `sandbox.run` (node with the vendored Rapier, or NumPy), then `web.capture`
+films it. Keep one seed, one step and a frame count equal to the steps you sampled.
+
+- **Joints and motors (doors, drawers, flippers, cranks).** Rapier: `R3.JointData.revolute(anchor1, anchor2, axis)`
+  or `.prismatic(...)` with `setLimits(lo, hi)`, made by `world.createImpulseJoint(data, body1, body2, true)`;
+  a motor is `joint.configureMotorVelocity(speed, damping)` or `configureMotorPosition(target, stiffness, damping)`.
+  Godot: `HingeJoint3D` or `SliderJoint3D` with its motor enabled. Robot-grade joints go to `physics.run`.
+- **Factory toy (belts, sorters, a press).** A belt is a fixed sensor collider; each step every carton touching it
+  gets the belt's speed along it (`body.setLinvel`), keeping its vertical speed. A sorter arm is a kinematic body
+  moved on a timetable. For throughput over a shift, run the same stations in `line.flow`.
+- **Agents (boids, a market, a traffic light).** `crowd.run` with group `waypoints` and timed `gates` gives
+  walkers that queue at a closed door; a flock is a NumPy loop (separation, alignment, cohesion) in `sandbox.run`.
+- **Molecule toy.** A Lennard-Jones box in NumPy with velocity Verlet and periodic walls; check total energy each
+  sample. Real chemistry goes to `chem.run`.
+- **Heat toy.** `heat.grid` with `frames` draws the field on one colour scale; a page replays its `out/rows.npz`.
+- **Tracks out of a bake.** Write `render.tracks.v1` (`{"schema", "fps", "frames", "up", "tracks": {id: {"pos":
+  [[x, y, z]...], "quat": [[w, x, y, z]...]}}}`) from the bake, so a film or a Foley pass reads the same motion.
 
 ## Mistakes people make
 
@@ -121,3 +147,4 @@ Godot cannot render here without `xvfb-run`, and its audio is what the project p
 ## Choosing and checking image components
 
 `mink` expresses differential inverse kinematics tasks. `qpsolvers` supplies the solver interface and `daqp` can solve small dense quadratic programs. If a target stalls, check bounds and residuals before increasing gains. Keep reset seeds and action ranges explicit when comparing a `gymnasium` environment with a `robosuite` task. Compare joint states separately from pictures. `mesa-vulkan-drivers` supplies software Vulkan for CPU rendering, so a slow frame alone tells you little about physics stability.
+- Measure and track: `measure.dynamics` on a `physics.run` trace says whether a motor can make the motion (`within_limits`, joint `peak_Nm`); MyoSuite muscle models sit in `/opt/tools/share/robot-models/myo_models`; `video.tag_poses` (AprilTag 36h11, `pairs`) gives a real hinge's angle or slide's travel for `physics.fit`; `video.people_track` then `track.ground` (four floor marks) gives a real crowd's tracks in metres for `crowd.run`; pages load MuJoCo 4.0.1 WebAssembly from `/opt/tools/vendor/mujoco/mujoco.js`. Orbits: `orbit.tle` seeds from TLEs, `orbit.transfer` plans the burns, `orbit.run` checks them. Cells: `mjcf.conveyor` writes a belt, `measure.clearance` checks fences and keep-out zones. Cracks, exploded views and thermal checks: `fracture.crack` grows a crack in a plate from the material's toughness (`G_c`), so the path is predicted, not drawn; sweep `G_c_values` or fit `target_break_time_s` to a test. `mesh.explode` turns an .obj's parts into an exploded view keyed a frame and a capped section cut for `blender.render`. `thermal.register` lays a thermal camera's whole clip on a `heat.grid` solve by four marks and reports the RMS and gain. `physics.fit` also fits a contact's bounce (`geom_timeconst`, `geom_dampratio`). `orbit.tle` reads two-line elements with `sgp4`.

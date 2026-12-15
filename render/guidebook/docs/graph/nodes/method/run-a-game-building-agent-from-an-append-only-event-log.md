@@ -5,6 +5,7 @@ Method · `method:run-a-game-building-agent-from-an-append-only-event-log`
 The in-app agent's state is an append-only log of everything said, done, seen and changed; its prompt is rebuilt from the log each round, it works pinned to one game folder.
 
 - Source: https://github.com/genex-games/genex-desktop/blob/5a10fa89267e1995404c021d0c4121cd12c4ad64/src/harness-seed/prompts/identity.md
+- First published 2026-10-02 (day; repository created on GitHub) · [source](https://api.github.com/repos/genex-games/genex-desktop)
 - Also called: append-only state, event log agent, game studio agent
 
 ## When to use

@@ -5,6 +5,7 @@ Method · `method:measure-a-cast-shadow-on-an-editable-receiver-layer`
 A shadow should travel with its caster while the plate underneath remains reusable.
 
 - Source: docs/methods-lighting-shading.md#measure-a-cast-shadow-on-an-editable-receiver-layer
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-lighting-shading.md#measure-a-cast-shadow-on-an-editable-receiver-layer)
 
 ## Decide
 

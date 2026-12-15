@@ -5,6 +5,7 @@ Method · `method:art-bible-with-specialist-lenses`
 Write the visual identity document one section at a time, applying an art-direction lens to every section, a UX lens to interface sections and a technical-art lens to budgets, then gate asset production on its sign-off.
 
 - Source: https://github.com/donchitos/claude-code-game-studios/blob/abc0de79d6ceb0b5d7aa693945849b3937afbe6a/.claude/docs/templates/art-bible.md
+- First published 2026-02-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/Donchitos/Claude-Code-Game-Studios)
 - Also called: art bible, style guide, visual identity anchor
 
 ## When to use

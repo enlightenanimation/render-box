@@ -1,0 +1,14 @@
+{
+ "keys": [
+  {
+   "name": "hull_pos",
+   "read": "body:hull/pos.xy",
+   "dim": 2
+  },
+  {
+   "name": "station",
+   "read": "site:station/pos.xy",
+   "dim": 2
+  }
+ ]
+}

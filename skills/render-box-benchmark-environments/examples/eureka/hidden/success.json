@@ -1,0 +1,23 @@
+{
+ "kind": "render.predicate.v1",
+ "form": "ours: the drawer's opening, bounded, stands for the task fitness",
+ "success": {
+  "atom": "joint",
+  "joint": "drawer_top_slide",
+  "gt": 0.39
+ },
+ "reward": [
+  {
+   "atom": "joint",
+   "joint": "drawer_top_slide",
+   "tolerance": {
+    "lo": 0.39,
+    "hi": null,
+    "margin": 0.39
+   }
+  }
+ ],
+ "native": {
+  "fitness": "the drawer is open past 0.39 m (unverified)"
+ }
+}

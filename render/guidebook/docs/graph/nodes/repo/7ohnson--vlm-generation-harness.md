@@ -7,6 +7,7 @@ Harness that splits Blender clay-pass renders from review passes and checks cut 
 - Source: https://github.com/7ohnson/VLM-Generation-Harness
 - Pinned at: 2c64ed4ddcbc6f002e3afd15c7c7492ddd0ae0ca
 - Licence: MIT
+- First published 2026-08-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/7ohnson/VLM-Generation-Harness)
 - Also called: clay previs harness, vlm review loop
 
 ## Links

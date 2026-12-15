@@ -5,6 +5,7 @@ Method · `method:fire-smoke-skill-vfx`
 Ray-marched flame volumes whose turbulence accelerates with buoyancy, a temperature ramp from white core to red tips, walls broken into separate tongues, smoke and embers, composited with tuned bloom and a flash limiter.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-combat/fire-smoke-skill-vfx/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: fire vfx, flame shader, smoke effect, spell vfx
 
 ## When to use

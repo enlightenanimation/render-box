@@ -8,6 +8,7 @@ Python library for reading, editing and analysing MIDI files in a note-based for
 - Pinned at: 0.2.11.post0
 - Licence: MIT
 - Status: in the open image
+- First published 2016-08-16 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/pretty-midi/#history)
 
 ## Links
 

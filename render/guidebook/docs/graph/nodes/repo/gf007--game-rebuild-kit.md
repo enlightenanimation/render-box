@@ -7,6 +7,7 @@ Agent skill to trace a game's algorithms, data and rendering from a build, then 
 - Source: https://github.com/GF007/game-rebuild-kit
 - Pinned at: ad55de4b0d4ea682a4cb7c620ab6edb49575dffd
 - Licence: MIT
+- First published 2026-11-20 (day; repository created on GitHub) · [source](https://api.github.com/repos/GF007/game-rebuild-kit)
 - Also called: game reverse engineering
 - 'game reverse engineering' also names, in rank order: `method:trace-input-to-observable-result-before-rebuilding-game-behavior`
 

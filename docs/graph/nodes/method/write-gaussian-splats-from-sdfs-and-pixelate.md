@@ -5,6 +5,7 @@ Method · `method:write-gaussian-splats-from-sdfs-and-pixelate`
 Generate every splat from signed distance shapes with light baked into its colour, render at a small internal size, pixelate with palette and dither, and upscale by an even integer factor (8x best) before h264 so pixel blocks stay clean.
 
 - Source: https://github.com/codepawl/viz3d/blob/d53c16336f8f4704658d7d3591e32e10f326caf6/README.md
+- First published 2026-10-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/codepawl/viz3d)
 - Also called: code-built splats, pixel art splats
 - 'pixel art splats' also names, in rank order: `method:sculpt-sdf-solids-and-bake-them-into-pixel-art-gaussian-splats`, `repo:cobanov/pixelart-gaussiansplat`
 

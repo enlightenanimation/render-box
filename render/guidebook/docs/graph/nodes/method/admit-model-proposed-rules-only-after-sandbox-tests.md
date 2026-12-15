@@ -6,6 +6,7 @@ Let the model add rules but never change existing behaviour; accept a rule only 
 
 - Source: https://github.com/sihanxu/openworld/blob/0863ec8c3a718ab29ded4096a391c555f3d38a88/README.md
 - Status: proposed
+- First published 2026-09-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/SihanXU/openworld)
 - Also called: admit model-proposed rules only after sandbox tests
 
 ## When to use

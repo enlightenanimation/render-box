@@ -5,6 +5,7 @@ Method · `method:prompt-an-image-model-for-a-registered-sprite-animation-sheet`
 Ask an image model for one production sprite sheet, not concept art: exact grid of equal cells, fixed pivot and body size per cell, transparent padding, fixed overhead camera, identity copied from an approved reference, small in-between motion and a seamless loop; expand frame density from the approved sheet.
 
 - Source: https://github.com/SihanXU/openworld/blob/0863ec8c3a718ab29ded4096a391c555f3d38a88/docs/alberic-art-v5-prompts.json
+- First published 2026-09-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/SihanXU/openworld)
 - Also called: identity preserve sprite, pixel art animation sheet, sprite sheet prompt, top down rpg sprite
 
 ## When to use

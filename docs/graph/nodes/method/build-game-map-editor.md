@@ -5,6 +5,7 @@ Method · `method:build-game-map-editor`
 A paused director view derived from authored placements into a versioned editor document, with outliner, selection, snapping, inspector, AI overlays, local drafts with undo and export, a protected route, and no mutation of live data.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-development/build-game-map-editor/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: director view, level editor, map editor
 
 ## When to use

@@ -5,6 +5,7 @@ Method · `method:port-a-gpu-kernel-between-tile-dsls-from-paired-examples`
 Translate a tile-based GPU kernel (cuTile Python to Triton or Julia) by working from paired before/after examples of growing difficulty, then check numerics against the source kernel.
 
 - Source: https://github.com/NVIDIA/skills/blob/506c82413bc353c275d04dd4688d7f9ea2c242a4/skills/tilegym-converting-cutile-to-triton/SKILL.md
+- First published 2026-02-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/NVIDIA/skills)
 - Also called: TileGym, cuTile to Julia, cuTile to Triton, kernel porting
 
 ## When to use

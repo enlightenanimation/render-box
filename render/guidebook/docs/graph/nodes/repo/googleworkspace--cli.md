@@ -7,6 +7,7 @@ Command line access to Gmail, Drive and other Workspace APIs for agents.
 - Source: https://github.com/googleworkspace/cli
 - Pinned at: 8e945eed02a8230af122ec6247cc218d28c1f1ce
 - Licence: Apache-2.0
+- First published 2026-03-02 (day; repository created on GitHub) · [source](https://api.github.com/repos/googleworkspace/cli)
 - 'google workspace cli' also names, in rank order: `method:generate-an-agent-cli-surface-from-api-discovery-documents`
 
 ## Links

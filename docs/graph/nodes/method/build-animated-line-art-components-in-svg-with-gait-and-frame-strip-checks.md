@@ -5,6 +5,7 @@ Method · `method:build-animated-line-art-components-in-svg-with-gait-and-frame-
 Make thin-pen line-art figures and scenes as live SVG from TypeScript: pin the look, build one figure first, move it with gait, spring and keyed poses, then verify with zoomed frame strips and deterministic capture.
 
 - Source: https://github.com/jdhruv14/line-art-animation/blob/f9be468823ce9efa763be038dca1a90077d2404e/skills/line-art-animation/SKILL.md
+- First published 2026-11-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/JDhruv14/line-art-animation)
 - Also called: SVG walking figure, day night illustration, ink doodle animation, line art animation
 - 'line art animation' also names, in rank order: `repo:jdhruv14/line-art-animation`
 

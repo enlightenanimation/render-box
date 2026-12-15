@@ -8,6 +8,7 @@ Open interchange format and library for editorial timelines, clips and cuts betw
 - Pinned at: 0.18.1
 - Licence: Apache-2.0
 - Status: in the open image
+- First published 2018-04-13 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/opentimelineio/#history)
 - 'opentimelineio' also names, in rank order: `format:otio`
 
 ## Links

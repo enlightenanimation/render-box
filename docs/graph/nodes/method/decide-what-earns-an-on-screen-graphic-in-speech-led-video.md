@@ -5,6 +5,7 @@ Method · `method:decide-what-earns-an-on-screen-graphic-in-speech-led-video`
 For talking-head edits, add a graphic only for hard content speech carries badly, quote it verbatim, keep one idea per graphic and reveal each item on the beat where it is spoken.
 
 - Source: https://github.com/pireel/pireel/blob/51fb48795c671411a9210b1c5b26038550270e54/packages/studio-engine/src/prompts/presets/general.ts
+- First published 2026-07-20 (day; repository created on GitHub) · [source](https://api.github.com/repos/pireel/pireel)
 - Also called: b-roll decision, editorial rules, spoken beat reveal, talking head graphics
 
 ## When to use

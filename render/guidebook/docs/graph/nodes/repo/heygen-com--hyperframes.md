@@ -7,6 +7,7 @@ HeyGen's open renderer turning HTML, CSS, media and seekable animations into det
 - Source: https://github.com/heygen-com/hyperframes
 - Pinned at: 1fbc45f589b4d12dbe8b9f3ed0cbd72ffa49ca9a
 - Licence: Apache-2.0
+- First published 2026-03-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/heygen-com/hyperframes)
 - Also called: HyperFrames, hyperframes
 - 'hyperframes' also names, in rank order: `tool:hyperframes`
 
@@ -14,6 +15,15 @@ HeyGen's open renderer turning HTML, CSS, media and seekable animations into det
 
 - part of [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`): repo:heygen-com/hyperframes locator names 'hyperframes'
 - requires [Apache-2.0](../licence/apache-2.0.md) (`licence:apache-2.0`): licence field: Apache-2.0
+- serves [render-box-explainer](../skill/render-box-explainer.md) (`skill:render-box-explainer`): docs/index/grid-references.jsonl:109
+- serves [render-box-product-ad](../skill/render-box-product-ad.md) (`skill:render-box-product-ad`): docs/index/grid-references.jsonl:109
+- serves [render-box-social-short-with-captions](../skill/render-box-social-short-with-captions.md) (`skill:render-box-social-short-with-captions`): docs/index/grid-references.jsonl:109
+- serves [render-box-templated-batch-video](../skill/render-box-templated-batch-video.md) (`skill:render-box-templated-batch-video`): docs/index/grid-references.jsonl:109
+- serves [render-box-title-and-logo-sting](../skill/render-box-title-and-logo-sting.md) (`skill:render-box-title-and-logo-sting`): docs/index/grid-references.jsonl:109
+- serves [Flat vector](../style/flat-vector.md) (`style:flat-vector`): docs/index/grid-references.jsonl:109
+- serves [Footage with VFX](../style/footage-with-vfx.md) (`style:footage-with-vfx`): docs/index/grid-references.jsonl:109
+- serves [Kinetic typography](../style/kinetic-typography.md) (`style:kinetic-typography`): docs/index/grid-references.jsonl:109
+- serves [Motion graphics](../style/motion-graphics.md) (`style:motion-graphics`): docs/index/grid-references.jsonl:109
 
 ## Linked from
 

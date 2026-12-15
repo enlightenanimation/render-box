@@ -5,6 +5,7 @@ Method · `method:write-a-film-as-an-html-timeline-of-clip-tracks`
 Represent an edit as one HTML file: each section is a track, each media or page element a clip with source in/out, start time, CSS position and CSS keyframe motion; shots are separate pure-of-t pages so a person can trim and reorder them in an editor.
 
 - Source: https://github.com/openfilm/openfilm/blob/c856eb855f1bf31e8184e32a2bbcd857985f645a/plugins/film/skills/film/SKILL.md
+- First published 2026-10-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/openfilm/openfilm)
 - Also called: code video editor, film.html, html video timeline, openfilm
 - 'openfilm' also names, in rank order: `repo:openfilm/openfilm`
 

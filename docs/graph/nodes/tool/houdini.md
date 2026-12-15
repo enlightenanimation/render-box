@@ -6,6 +6,7 @@ SideFX procedural 3D package; scriptable with Python and hython for headless coo
 
 - Source: https://www.sidefx.com
 - Licence: proprietary
+- First published: unknown (a closed product: its page declares no first-release date and links no repository of it)
 - Also called: sidefx houdini
 
 ## Links

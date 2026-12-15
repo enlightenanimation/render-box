@@ -7,6 +7,7 @@ Source repository · `repo:visionxlab/evaomni`
 - Source: https://github.com/VisionXLab/EvaOmni
 - Pinned at: bdae7d813dcee52ee284e07d5b5e3a5d6082dcea
 - Licence: MIT
+- First published 2026-10-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/VisionXLab/EvaOmni)
 - Also called: judge calibration, omni benchmark
 
 ## Links

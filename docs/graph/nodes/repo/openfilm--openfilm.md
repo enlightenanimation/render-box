@@ -7,6 +7,7 @@ Turns a coding agent into a video agent: films combine animated web pages, foota
 - Source: https://github.com/openfilm/openfilm
 - Pinned at: c856eb855f1bf31e8184e32a2bbcd857985f645a
 - Licence: MIT
+- First published 2026-10-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/openfilm/openfilm)
 - Also called: agent video, openfilm
 - 'openfilm' also names, in rank order: `method:write-a-film-as-an-html-timeline-of-clip-tracks`
 

@@ -7,6 +7,7 @@ Sakana's experiment code applying multi-LLM AB-MCTS to ARC-AGI-2.
 - Source: https://github.com/sakanaai/ab-mcts-arc2
 - Pinned at: d1f512ca5107dbb84cecdf75ed2bd2054b320917
 - Licence: Apache-2.0
+- First published 2025-06-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/SakanaAI/ab-mcts-arc2)
 - Also called: ab-mcts arc
 
 ## Links

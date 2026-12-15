@@ -1,0 +1,192 @@
+# render-box-music-video
+
+Render Box skill · `skill:render-box-music-video`
+
+Make a film cut to a song - a performance, concept, narrative or animated music video, a score-first piece where the music and the picture are written together, or a fast vertical edit that hits on the beat - with every cut taken from a measured beat map and the supplied master left untouched. Use it for "make a music video for my song", "cut these clips to this track", "an anime-style video for this chorus", "a 20-second vertical edit that hits on the beat", "write a song idea and make the film with it". Not for graphics driven by the audio signal, lyric type as the picture, or a story film that merely has a score.
+
+- Source: skills/render-box-music-video/SKILL.md
+- Also called: Music video, album visual, amv, animated music video, anime music video, band playing, band video, beat synced music video, beat-synced edit, concert visuals, cut to the beat, dance video to my song, edm visuals, for this song, lip sync the singer, music video, music vidoe, musik video, mv, my single, my song, my track, official video, performance video, rap video, singer lip syncs, singer performs, singing, song visual, stage visuals, techno track, to the beat, tour visuals, video clip for a track, video for my song, video for our band, visuals for a song, vj loop for a track
+- 'animated music video' also names, in rank order: `pipeline:music-video`, `method:code-drawn-music-video-timed-to-lyrics-and-beats`
+- 'beat synced edit' also names, in rank order: `skill:render-box-social-short-with-captions`
+- 'concert visuals' also names, in rank order: `skill:render-box-vj-loop-set`
+- 'stage visuals' also names, in rank order: `skill:render-box-vj-loop-set`
+
+## Links
+
+- uses [audio.align](../op/audio.align.md) (`op:audio.align`): skills/render-box-music-video/SKILL.md:75 names audio.align
+- uses [audio.master_match](../op/audio.master_match.md) (`op:audio.master_match`): skills/render-box-music-video/SKILL.md:13 names audio.master_match
+- uses [audio.separate](../op/audio.separate.md) (`op:audio.separate`): skills/render-box-music-video/SKILL.md:75 names audio.separate
+- uses [audio.stretch](../op/audio.stretch.md) (`op:audio.stretch`): skills/render-box-music-video/SKILL.md:53 names audio.stretch
+- uses [audio.transcribe](../op/audio.transcribe.md) (`op:audio.transcribe`): skills/render-box-music-video/lessons.md:55 names audio.transcribe
+- uses [blender.preview](../op/blender.preview.md) (`op:blender.preview`): skills/render-box-music-video/SKILL.md:42 names blender.preview
+- uses [blender.render](../op/blender.render.md) (`op:blender.render`): skills/render-box-music-video/SKILL.md:44 names blender.render
+- uses [face.readback](../op/face.readback.md) (`op:face.readback`): skills/render-box-music-video/SKILL.md:68 names face.readback
+- uses [ffmpeg.run](../op/ffmpeg.run.md) (`op:ffmpeg.run`): skills/render-box-music-video/SKILL.md:31 names ffmpeg.run
+- uses [glsl.render](../op/glsl.render.md) (`op:glsl.render`): skills/render-box-music-video/SKILL.md:44 names glsl.render
+- uses [image.sheet](../op/image.sheet.md) (`op:image.sheet`): skills/render-box-music-video/SKILL.md:42 names image.sheet
+- uses [measure.cuts](../op/measure.cuts.md) (`op:measure.cuts`): skills/render-box-music-video/SKILL.md:14 names measure.cuts
+- uses [media.concat](../op/media.concat.md) (`op:media.concat`): skills/render-box-music-video/SKILL.md:43 names media.concat
+- uses [media.join](../op/media.join.md) (`op:media.join`): skills/render-box-music-video/lessons.md:36 names media.join
+- uses [media.probe](../op/media.probe.md) (`op:media.probe`): skills/render-box-music-video/SKILL.md:30 names media.probe
+- uses [media.verify](../op/media.verify.md) (`op:media.verify`): skills/render-box-music-video/SKILL.md:15 names media.verify
+- uses [mix.build](../op/mix.build.md) (`op:mix.build`): skills/render-box-music-video/SKILL.md:50 names mix.build
+- uses [music.beats](../op/music.beats.md) (`op:music.beats`): skills/render-box-music-video/SKILL.md:39 names music.beats
+- uses [music.midi](../op/music.midi.md) (`op:music.midi`): skills/render-box-music-video/SKILL.md:50 names music.midi
+- uses [music.render](../op/music.render.md) (`op:music.render`): skills/render-box-music-video/SKILL.md:50 names music.render
+- uses [music.sections](../op/music.sections.md) (`op:music.sections`): skills/render-box-music-video/SKILL.md:39 names music.sections
+- uses [puppet.render](../op/puppet.render.md) (`op:puppet.render`): skills/render-box-music-video/SKILL.md:44 names puppet.render
+- uses [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`): skills/render-box-music-video/SKILL.md:39 names sandbox.run
+- uses [score.from_cuts](../op/score.from_cuts.md) (`op:score.from_cuts`): skills/render-box-music-video/SKILL.md:50 names score.from_cuts
+- uses [sound.measure](../op/sound.measure.md) (`op:sound.measure`): skills/render-box-music-video/SKILL.md:48 names sound.measure
+- uses [svg.render](../op/svg.render.md) (`op:svg.render`): skills/render-box-music-video/SKILL.md:42 names svg.render
+- uses [video.lip_sync](../op/video.lip_sync.md) (`op:video.lip_sync`): skills/render-box-music-video/SKILL.md:44 names video.lip_sync
+- uses [video.lip_sync.sharp](../op/video.lip_sync.sharp.md) (`op:video.lip_sync.sharp`): skills/render-box-music-video/SKILL.md:31 names video.lip_sync.sharp
+- uses [web.capture](../op/web.capture.md) (`op:web.capture`): skills/render-box-music-video/SKILL.md:44 names web.capture
+- uses [web.snapshot](../op/web.snapshot.md) (`op:web.snapshot`): skills/render-box-music-video/SKILL.md:42 names web.snapshot
+- uses [basic-pitch](../tool/basic-pitch.md) (`tool:basic-pitch`): skills/render-box-music-video/SKILL.md:127 names basic-pitch
+- uses [beat-this](../tool/beat-this.md) (`tool:beat-this`): skills/render-box-music-video/lessons.md:9 names beat_this
+- uses [beat_this-final0](../tool/beat-this-final0.md) (`tool:beat-this-final0`): skills/render-box-music-video/lessons.md:9 names beat_this
+- uses [beat_this-small0](../tool/beat-this-small0.md) (`tool:beat-this-small0`): skills/render-box-music-video/lessons.md:9 names beat_this
+- uses [blender](../tool/blender.md) (`tool:blender`): skills/render-box-music-video/lessons.md:31 names Blender
+- uses [librosa](../tool/librosa.md) (`tool:librosa`): skills/render-box-music-video/SKILL.md:39 names librosa
+- uses [python-stretch](../tool/python-stretch.md) (`tool:python-stretch`): skills/render-box-music-video/SKILL.md:53 names python-stretch
+- uses [soundfile](../tool/soundfile.md) (`tool:soundfile`): skills/render-box-music-video/SKILL.md:39 names soundfile
+- uses [vhs](../tool/vhs.md) (`tool:vhs`): skills/render-box-music-video/SKILL.md:92 names vhs
+
+## In each style
+
+- [2D cut-out and rigged puppet](../style/2d-cut-out-and-rigged-puppet.md) (`style:2d-cut-out-and-rigged-puppet`): fit core. Route: music.beats > music.sections > puppet.render > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify. Gap: none. A puppet performer: mouth shapes from the vocal, limb poses keyed on beats, backgrounds swapped per section.
+- [Abstract 3D motion design](../style/abstract-3d-motion-design.md) (`style:abstract-3d-motion-design`): fit core. Route: music.beats > music.sections > blender.preview > blender.render > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify. Gap: none. Soft bodies and loops that pulse with the kick; each section gets a new material world.
+- [Analog film and archive](../style/analog-film-and-archive.md) (`style:analog-film-and-archive`): fit core. Route: music.beats > music.sections > any picture route + ffmpeg.run (grain, weave, burn) > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify. Gap: none. Super 8 and VHS texture over performance or archive footage; flash frames and light leaks on beats.
+- [Anamorphic widescreen cinema](../style/anamorphic-widescreen-cinema.md) (`style:anamorphic-widescreen-cinema`): fit core. Route: music.beats > music.sections > blender.preview > blender.render > sandbox.run (2.39:1 crop, teal and warm split tone, horizontal flare streak, grain 2 %) > measure.grade > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify. Gap: none. The cinema frame and grade laid over the project's own render. For music video: a natural home for this look.
+- [Anime](../style/anime.md) (`style:anime`): fit core. Route: music.beats > music.sections > blender.preview > blender.render + web.capture (impact frames, speed lines) > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify. Gap: none. The anime music video: impact frames and smears on downbeats, held poses through verses, lip flaps on sung lines.
+- [Art deco](../style/art-deco.md) (`style:art-deco`): fit works. Route: music.beats > music.sections > web.snapshot > web.capture > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify > measure.grade (the page's readings). Gap: none. Scenes change on bars and sections, at full song length. Keep: mirror symmetry, gold line bundles and sunbursts on black, spaced capitals centred.
+- [Art Nouveau and Deco poster](../style/art-nouveau-and-deco-poster.md) (`style:art-nouveau-and-deco-poster`): fit works. Route: music.beats > music.sections > web.snapshot > web.capture > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify; finish: image.palette_lut (litho inks). Gap: none. Works well in this look: ornamental frames, muted litho inks, brown keylines and display lettering.
+- [Bauhaus geometric](../style/bauhaus-geometric.md) (`style:bauhaus-geometric`): fit core. Route: music.beats > music.sections > web.snapshot > web.capture > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify > measure.grade (the page's readings). Gap: none. Scenes change on bars and sections, at full song length. Keep: circles, squares, triangles and bars only, the three primaries each 5% or more, moves in 90 degree steps.
+- [Brutalist web](../style/brutalist-web.md) (`style:brutalist-web`): fit rare. Route: music.beats > music.sections > web.snapshot > web.capture > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify > measure.grade (the page's readings). Gap: none. Scenes change on bars and sections, at full song length. Keep: system type, 2 to 4 px black borders, radius 0, hard offset shadows, instant state changes.
+- [Comic book and Ben-Day](../style/comic-book-and-ben-day.md) (`style:comic-book-and-ben-day`): fit core. Route: music.beats > music.sections > blender.preview > blender.render (line and flat shading) > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify; finish: image.dither (Ben-Day screen of the six inks). Gap: none. A main route for this look: keylines, six process inks and dot tints; panels and balloons carry the words.
+- [Constructivist poster](../style/constructivist-poster.md) (`style:constructivist-poster`): fit core. Route: music.beats > music.sections > web.snapshot > web.capture > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify > measure.grade (the page's readings). Gap: none. Scenes change on bars and sections, at full song length. Keep: red and black on cream along a 30 to 45 degree diagonal, red at least 20%, hard-stop thrusts.
+- [Crayon and oil pastel](../style/crayon-and-oil-pastel.md) (`style:crayon-and-oil-pastel`): fit works. Route: music.beats > music.sections > svg.render + web.capture (line boil) > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify; finish: image.boil (crayon redraw on threes). Gap: none. Works well in this look: waxy broken strokes, paper showing through and a crayon-box palette.
+- [Dither, halftone, ASCII and 1-bit](../style/dither-halftone-ascii-and-1-bit.md) (`style:dither-halftone-ascii-and-1-bit`): fit works. Route: music.beats > music.sections > glsl.render or web.capture (post pass over any source) > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify. Gap: none. A post look over footage or 3D; dot size or threshold can follow loudness.
+- [Flat vector](../style/flat-vector.md) (`style:flat-vector`): fit works. Route: music.beats > music.sections > web.snapshot > web.capture > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify. Gap: none. Shape scenes that change on bars; cheap to render at full song length.
+- [Footage with VFX](../style/footage-with-vfx.md) (`style:footage-with-vfx`): fit core. Route: music.beats > music.sections > video.segment + video.camera_solve + blender.render + video.lip_sync > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify. Gap: none. Filmed performance with added effects; effect hits are timed from the beat map, not placed by eye.
+- [Glass and liquid gloss](../style/glass-and-liquid-gloss.md) (`style:glass-and-liquid-gloss`): fit works. Route: music.beats > music.sections > blender.preview > blender.render > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify. Gap: none. Slow refractive forms for ambient and pop; high render cost, so keep shots long and few.
+- [Glitch, CRT and Y2K screen](../style/glitch-crt-and-y2k-screen.md) (`style:glitch-crt-and-y2k-screen`): fit core. Route: music.beats > music.sections > glsl.render or ffmpeg.run (post pass over any source) > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify. Gap: none. Datamosh-style tears and channel splits fired on snares; overuse tires fast, so fire on accents only.
+- [Hand-drawn sketch and doodle](../style/hand-drawn-sketch-and-doodle.md) (`style:hand-drawn-sketch-and-doodle`): fit works. Route: music.beats > music.sections > svg.render + web.capture (line boil) > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify. Gap: none. Rotoscope-style line over simple motion; redraw (boil) every two or three frames, cuts on bars.
+- [Hand-painted 3D](../style/hand-painted-3d.md) (`style:hand-painted-3d`): fit rare. Route: music.beats > music.sections > blender.preview > blender.render > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify. Gap: none. Slow, flowing songs; brush texture boils on a fixed step, so tie the boil rate to the tempo.
+- [High-key studio white](../style/high-key-studio-white.md) (`style:high-key-studio-white`): fit rare. Route: music.beats > music.sections > blender.preview > blender.render > sandbox.run (white sweep clipped above luma 0.92, soft contact shadow 28 %, saturation under 10 %) > measure.grade > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify. Gap: none. The project's subject isolated on clipped white. For music video: an unusual choice; use when the request names it.
+- [Illuminated manuscript and gold leaf](../style/illuminated-manuscript-and-gold-leaf.md) (`style:illuminated-manuscript-and-gold-leaf`): fit rare. Route: music.beats > music.sections > blender.render (hatch shading) or svg.render > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify; finish: image.palette_lut (manuscript pigments and gold). Gap: none. Possible but unusual in this look: vellum, blackletter, an illuminated capital and glinting gold.
+- [Infrared false-colour photo](../style/infrared-false-colour-photo.md) (`style:infrared-false-colour-photo`): fit core. Route: music.beats > music.sections > blender.preview > blender.render > image.segment (vegetation) > sandbox.run (foliage to magenta, sky to deep blue, halation, grain 3 %) > measure.grade > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify. Gap: none. The channel map applied to the project's own pictures, with vegetation in frame. For music video: a natural home for this look.
+- [Isometric and miniature](../style/isometric-and-miniature.md) (`style:isometric-and-miniature`): fit rare. Route: music.beats > music.sections > blender.preview > blender.render > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify. Gap: none. One diorama per section with objects popping in on beats; a fixed camera limits cutting.
+- [Kinetic typography](../style/kinetic-typography.md) (`style:kinetic-typography`): fit core. Route: music.beats > music.sections > audio.separate (vocals) > audio.align (sung word times) > web.snapshot > web.capture > measure.layout > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify. Gap: none. Words as the performers: scale and cut type on the beat, one phrase per bar.
+- [Limited palette and noir](../style/limited-palette-and-noir.md) (`style:limited-palette-and-noir`): fit works. Route: music.beats > music.sections > any picture route + ffmpeg.run (grade) > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify. Gap: none. Two or three colours for the whole video, one accent colour reserved for the chorus.
+- [Low poly, voxel and PS1 retro](../style/low-poly-voxel-and-ps1-retro.md) (`style:low-poly-voxel-and-ps1-retro`): fit works. Route: music.beats > music.sections > blender.preview > blender.render > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify. Gap: none. Low render cost allows a full-length 3D video; affine wobble and low frame rate suit lo-fi and chip music.
+- [Memphis design](../style/memphis-design.md) (`style:memphis-design`): fit core. Route: music.beats > music.sections > web.snapshot > web.capture > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify > measure.grade (the page's readings). Gap: none. Scenes change on bars and sections, at full song length. Keep: black-outlined pastel and primary shapes, pattern fills and confetti on white, bouncy pops.
+- [Mid-century modern](../style/mid-century-modern.md) (`style:mid-century-modern`): fit works. Route: music.beats > music.sections > web.snapshot > web.capture > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify > measure.grade (the page's readings). Gap: none. Scenes change on bars and sections, at full song length. Keep: warm faded palette on cream, offset fills, grain 2 to 4, drawings on twos.
+- [Mid-century modern cartoon](../style/mid-century-modern-cartoon.md) (`style:mid-century-modern-cartoon`): fit works. Route: music.beats > music.sections > web.snapshot > web.capture > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify; finish: image.palette_lut (mid-century inks). Gap: none. Works well in this look: off-register flat colour with dry brush, angular figures and limited animation.
+- [Motion graphics](../style/motion-graphics.md) (`style:motion-graphics`): fit core. Route: music.beats > music.sections > web.snapshot > web.capture > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify. Gap: none. Designed scenes timed to bars; every move ends on a beat. The usual route for electronic and pop releases.
+- [Neon night and light trails](../style/neon-night-and-light-trails.md) (`style:neon-night-and-light-trails`): fit core. Route: music.beats > music.sections > blender.preview > blender.render > sandbox.run (lights accumulated over the exposure window by lighten blend, bloom 3 px, wet reflection) > measure.grade > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify. Gap: none. The project's subject in a dark frame drawn by moving light. For music video: a natural home for this look.
+- [Op art optical](../style/op-art-optical.md) (`style:op-art-optical`): fit core. Route: music.beats > music.sections > web.snapshot > web.capture > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify > measure.grade (the page's readings). Gap: none. Scenes change on bars and sections, at full song length. Keep: regular black and white stripes or rings bent by one distortion field, words on a plate or knocked out.
+- [Painted, watercolour and matte](../style/painted-watercolour-and-matte.md) (`style:painted-watercolour-and-matte`): fit works. Route: music.beats > music.sections > matte.render + web.capture (parallax) > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify. Gap: none. Ballads and ambient tracks: slow parallax moves across paintings, dissolves on section changes instead of hard cuts.
+- [Paper, collage, clay and stop-motion](../style/paper-collage-clay-and-stop-motion.md) (`style:paper-collage-clay-and-stop-motion`): fit core. Route: music.beats > music.sections > blender.preview > blender.render or web.capture (stepped) > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify. Gap: none. Shoot on twos or threes; every pose change sits on a beat subdivision, which stop-motion makes very visible.
+- [Pen-and-ink and engraving](../style/pen-and-ink-and-engraving.md) (`style:pen-and-ink-and-engraving`): fit rare. Route: music.beats > music.sections > blender.render (hatch shading) or svg.render > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify. Gap: none. Suits folk and dark acoustic tracks; hatching density can swell with loudness.
+- [Photoreal 3D](../style/photoreal-3d.md) (`style:photoreal-3d`): fit works. Route: music.beats > music.sections > blender.preview > blender.render > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify. Gap: none. Costly per frame, so plan long takes and let lights and camera hit beats rather than cuts.
+- [Pixel art](../style/pixel-art.md) (`style:pixel-art`): fit core. Route: music.beats > music.sections > web.snapshot > web.capture (nearest-neighbour scale) > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify. Gap: none. Chiptune and lo-fi: low frame rate animation, parallax scrolls, palette swaps on section changes.
+- [Plotter and geometric line art](../style/plotter-and-geometric-line-art.md) (`style:plotter-and-geometric-line-art`): fit rare. Route: music.beats > music.sections > svg.render frames or web.capture > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify. Gap: none. Line drawings that draw on in time with phrases; minimal and electronic music.
+- [Retro 80s and 90s broadcast](../style/retro-80s-and-90s-broadcast.md) (`style:retro-80s-and-90s-broadcast`): fit core. Route: music.beats > glsl.render (grid and sun on the beat) > media.concat. Gap: none. Synthwave sub-look.
+- [Sci-fi and hard surface](../style/sci-fi-and-hard-surface.md) (`style:sci-fi-and-hard-surface`): fit works. Route: music.beats > blender.preview > blender.render (accents pulse on beats) > media.concat. Gap: none. Drive emission strength from the beat list.
+- [Security camera footage](../style/security-camera-footage.md) (`style:security-camera-footage`): fit rare. Route: music.beats > music.sections > blender.preview > blender.render > sandbox.run (grey night mode, a third of the size, barrel 0.18, timestamp overlay, 12 fps hold, JPEG quality 22) > measure.grade > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify. Gap: none. The project's scene as a fixed surveillance camera records it. For music video: an unusual choice; use when the request names it.
+- [Shader and generative](../style/shader-and-generative.md) (`style:shader-and-generative`): fit core. Route: music.beats > music.sections > glsl.render > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify. Gap: none. Whole passages as one shader with beat times as uniforms; cuts are scene switches inside the shader.
+- [Splat and scanned reality](../style/splat-and-scanned-reality.md) (`style:splat-and-scanned-reality`): fit rare. Route: music.beats > music.sections > splat.train + web.capture (camera path) > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify. Gap: none. Fly-throughs of a scanned place with camera moves ending on downbeats; a striking but narrow look.
+- [Stained glass and mosaic](../style/stained-glass-and-mosaic.md) (`style:stained-glass-and-mosaic`): fit works. Route: music.beats > music.sections > web.snapshot > web.capture > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify; finish: image.palette_lut (jewel colours and lead). Gap: none. Works well in this look: jewel cells, thick black leads and a back-lit glow.
+- [Stencil and spray paint](../style/stencil-and-spray-paint.md) (`style:stencil-and-spray-paint`): fit works. Route: music.beats > music.sections > any picture route + ffmpeg.run (grade) > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify; finish: image.palette_lut (spray colours over the wall). Gap: none. Works well in this look: cut stencil layers with overspray and drips on a textured wall.
+- [Stereo anaglyph 3D](../style/stereo-anaglyph-3d.md) (`style:stereo-anaglyph-3d`): fit core. Route: music.beats > music.sections > blender.preview > blender.render > sandbox.run (left eye to red, right eye to green and blue, parallax 6 to 24 px, luma contrast raised first) > measure.grade > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify. Gap: none. The project's subject as a red-cyan stereo pair. For music video: a natural home for this look.
+- [Stylized 3D](../style/stylized-3d.md) (`style:stylized-3d`): fit core. Route: music.beats > music.sections > blender.preview > blender.render > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify. Gap: none. Dance and performance cycles from the motion library retimed so footfalls land on beats.
+- [Swiss grid typography](../style/swiss-international-grid.md) (`style:swiss-international-grid`): fit works. Route: music.beats > music.sections > web.snapshot > web.capture > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify > measure.grade (the page's readings). Gap: none. Scenes change on bars and sections, at full song length. Keep: text left edges on the column grid, baselines on 8 px, black, white and one red.
+- [Thermal and X-ray imaging](../style/thermal-and-x-ray-imaging.md) (`style:thermal-and-x-ray-imaging`): fit core. Route: music.beats > music.sections > blender.preview > blender.render > sandbox.run (heat or density field to a seven-stop ironbow ramp, 9 Hz sensor hold, scale bar and readout) > measure.grade > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify. Gap: none. The project's own scene rendered as an instrument would see it. For music video: a natural home for this look.
+- [Toon and cel](../style/toon-and-cel.md) (`style:toon-and-cel`): fit core. Route: music.beats > music.sections > blender.preview > blender.render (line and flat shading) > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify. Gap: none. Animate on twos; cuts land on even frames, so snap the beat map to the two-frame grid.
+- [Ukiyo-e and Japanese woodblock](../style/ukiyo-e-and-japanese-woodblock.md) (`style:ukiyo-e-and-japanese-woodblock`): fit works. Route: music.beats > music.sections > matte.render + web.capture (parallax) > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify; finish: image.palette_lut (woodblock inks). Gap: none. Works well in this look: keyblock outline, flat inks, one bokashi and wood grain.
+- [Vector display wireframe](../style/vector-display-wireframe.md) (`style:vector-display-wireframe`): fit rare. Route: music.beats > music.sections > svg.render frames or web.capture > glsl.render or sandbox.run (one phosphor colour on black, 1 px lines, 2 px halo, afterglow 0.6) > measure.grade > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify. Gap: none. The project's shapes drawn as glowing lines on black. For music video: an unusual choice; use when the request names it.
+
+## Linked from
+
+- [wav2vec2-base-960h (open CTC model for alignment)](../model/facebook--wav2vec2-base-960h.md) (`model:facebook/wav2vec2-base-960h`) serves this
+- [Music video pipeline](../pipeline/music-video.md) (`pipeline:music-video`) serves this
+- [Music video pipeline](../pipeline/music-video.md) (`pipeline:music-video`) uses this
+- [ACE-Step 1.5](../repo/ace-music--ace-step-1.5.md) (`repo:ace-music/ace-step-1.5`) serves this
+- [ableton-mcp](../repo/ahujasid--ableton-mcp.md) (`repo:ahujasid/ableton-mcp`) serves this
+- [agent-audio](../repo/aiegobot--agent-audio.md) (`repo:aiegobot/agent-audio`) serves this
+- [audio-process-skill](../repo/alexander-kz--audio-process-skill.md) (`repo:alexander-kz/audio-process-skill`) serves this
+- [webgl-noise (with psrdnoise)](../repo/ashima--webgl-noise.md) (`repo:ashima/webgl-noise`) serves this
+- [cinematic-skills](../repo/austinz21--cinematic-skills.md) (`repo:austinz21/cinematic-skills`) serves this
+- [motion-graphics](../repo/barty-bart--motion-graphics.md) (`repo:barty-bart/motion-graphics`) serves this
+- [claude-ai-music-skills](../repo/bitwize-music-studio--claude-ai-music-skills.md) (`repo:bitwize-music-studio/claude-ai-music-skills`) serves this
+- [Coldtype](../repo/coldtype--coldtype.md) (`repo:coldtype/coldtype`) serves this
+- [vcr](../repo/conorluddy--vcr.md) (`repo:conorluddy/vcr`) serves this
+- [Beat This!](../repo/cpjku--beat_this.md) (`repo:cpjku/beat_this`) serves this
+- [craffel/pretty-midi](../repo/craffel--pretty-midi.md) (`repo:craffel/pretty-midi`) serves this
+- [automix-toolkit](../repo/csteinmetz1--automix-toolkit.md) (`repo:csteinmetz1/automix-toolkit`) serves this
+- [csteinmetz1/pyloudnorm](../repo/csteinmetz1--pyloudnorm.md) (`repo:csteinmetz1/pyloudnorm`) serves this
+- [media-os](../repo/damionrashford--media-os.md) (`repo:damionrashford/media-os`) serves this
+- [ai-music-video-skill](../repo/dracowyn--ai-music-video-skill.md) (`repo:dracowyn/ai-music-video-skill`) serves this
+- [SuperCollider-Tutorials](../repo/elifieldsteel--supercollider-tutorials.md) (`repo:elifieldsteel/supercollider-tutorials`) serves this
+- [Sakuga VFX](../repo/finktheartist--sakuga-vfx.md) (`repo:finktheartist/sakuga-vfx`) serves this
+- [FluidSynth/fluidsynth](../repo/fluidsynth--fluidsynth.md) (`repo:fluidsynth/fluidsynth`) serves this
+- [GL Transitions](../repo/gl-transitions--gl-transitions.md) (`repo:gl-transitions/gl-transitions`) serves this
+- [glsl-studies](../repo/gokayfem--glsl-studies.md) (`repo:gokayfem/glsl-studies`) serves this
+- [Shader Skills](../repo/gokayfem--shader-skills.md) (`repo:gokayfem/shader-skills`) serves this
+- [video-to-blender skill](../repo/gokayfem--video-to-blender.md) (`repo:gokayfem/video-to-blender`) serves this
+- [voicefixer](../repo/haoheliu--voicefixer.md) (`repo:haoheliu/voicefixer`) serves this
+- [datasets](../repo/huggingface.co--datasets.md) (`repo:huggingface.co/datasets`) serves this
+- [claude-collider](../repo/jeremyruppel--claude-collider.md) (`repo:jeremyruppel/claude-collider`) serves this
+- [smashcut](../repo/legostin--smashcut.md) (`repo:legostin/smashcut`) serves this
+- [seedance-skills](../repo/leoyeai--seedance-skills.md) (`repo:leoyeai/seedance-skills`) serves this
+- [ctc-forced-aligner](../repo/mahmoudashraf97--ctc-forced-aligner.md) (`repo:mahmoudashraf97/ctc-forced-aligner`) serves this
+- [didder](../repo/makew0rld--didder.md) (`repo:makew0rld/didder`) serves this
+- [canvas-sketch](../repo/mattdesl--canvas-sketch.md) (`repo:mattdesl/canvas-sketch`) serves this
+- [DNS-Challenge](../repo/microsoft--dns-challenge.md) (`repo:microsoft/dns-challenge`) serves this
+- [artcraft-skills](../repo/midasmatterhorn--artcraft-skills.md) (`repo:midasmatterhorn/artcraft-skills`) serves this
+- [mido/mido](../repo/mido--mido.md) (`repo:mido/mido`) serves this
+- [All-In-One music structure analyzer](../repo/mir-aidj--all-in-one.md) (`repo:mir-aidj/all-in-one`) serves this
+- [ModernGL](../repo/moderngl--moderngl.md) (`repo:moderngl/moderngl`) serves this
+- [harken](../repo/montezuma-p--harken.md) (`repo:montezuma-p/harken`) serves this
+- [alpha-skills](../repo/mphinance--alpha-skills.md) (`repo:mphinance/alpha-skills`) serves this
+- [nolanx.ai](../repo/nolanx-ai--nolanx.ai.md) (`repo:nolanx-ai/nolanx.ai`) serves this
+- [python-audio-separator](../repo/nomadkaraoke--python-audio-separator.md) (`repo:nomadkaraoke/python-audio-separator`) serves this
+- [awesome-musicdsp](../repo/olilarkin--awesome-musicdsp.md) (`repo:olilarkin/awesome-musicdsp`) serves this
+- [opentype.js](../repo/opentypejs--opentype.js.md) (`repo:opentypejs/opentype.js`) serves this
+- [pixelfx](../repo/patch-gg--pixelfx.md) (`repo:patch-gg/pixelfx`) serves this
+- [wgpu-shadertoy](../repo/pygfx--shadertoy.md) (`repo:pygfx/shadertoy`) serves this
+- [bird-audio-editing-skill](../repo/rafnuss--bird-audio-editing-skill.md) (`repo:rafnuss/bird-audio-editing-skill`) serves this
+- [audiovisual-production-skills](../repo/rheadsh--audiovisual-production-skills.md) (`repo:rheadsh/audiovisual-production-skills`) serves this
+- [cinematic-video-prompt-skill](../repo/rylaispirit--cinematic-video-prompt-skill.md) (`repo:rylaispirit/cinematic-video-prompt-skill`) serves this
+- [davinci-resolve-mcp](../repo/samuelgursky--davinci-resolve-mcp.md) (`repo:samuelgursky/davinci-resolve-mcp`) serves this
+- [text-to-music](../repo/sander-wood--text-to-music.md) (`repo:sander-wood/text-to-music`) serves this
+- [Matchering 2.0](../repo/sergree--matchering.md) (`repo:sergree/matchering`) serves this
+- [Virtuosity Drums and sfzinstruments CC0 kits](../repo/sfzinstruments--virtuosity_drums.md) (`repo:sfzinstruments/virtuosity_drums`) serves this
+- [Shader Park](../repo/shader-park--shader-park-core.md) (`repo:shader-park/shader-park-core`) serves this
+- [claude-skill-directory](../repo/shivamchopra7--claude-skill-directory.md) (`repo:shivamchopra7/claude-skill-directory`) serves this
+- [Splitting.js (and SplitType)](../repo/shshaw--splitting.md) (`repo:shshaw/splitting`) serves this
+- [agentic-awesome-skills](../repo/sickn33--agentic-awesome-skills.md) (`repo:sickn33/agentic-awesome-skills`) serves this
+- [Signalsmith Stretch](../repo/signalsmith-audio--signalsmith-stretch.md) (`repo:signalsmith-audio/signalsmith-stretch`) serves this
+- [sigsep-mus-db](../repo/sigsep--sigsep-mus-db.md) (`repo:sigsep/sigsep-mus-db`) serves this
+- [sonilo-ai/skills](../repo/sonilo-ai--skills.md) (`repo:sonilo-ai/skills`) serves this
+- [Basic Pitch](../repo/spotify--basic-pitch.md) (`repo:spotify/basic-pitch`) serves this
+- [Pedalboard](../repo/spotify--pedalboard.md) (`repo:spotify/pedalboard`) serves this
+- [musicinformationretrieval.com](../repo/stevetjoa--musicinformationretrieval.com.md) (`repo:stevetjoa/musicinformationretrieval.com`) serves this
+- [supriya](../repo/supriya-project--supriya.md) (`repo:supriya-project/supriya`) serves this
+- [surge](../repo/surge-synthesizer--surge.md) (`repo:surge-synthesizer/surge`) serves this
+- [Koryphaios](../repo/sylorlabs--koryphaios.md) (`repo:sylorlabs/koryphaios`) serves this
+- [thi.ng/umbrella](../repo/thi-ng--umbrella.md) (`repo:thi-ng/umbrella`) serves this
+- [Tonejs/Tone.js](../repo/tonejs--tone.js.md) (`repo:tonejs/tone.js`) serves this
+- [travisjneuman/.claude](../repo/travisjneuman--.claude.md) (`repo:travisjneuman/.claude`) serves this
+- [reaper-mcp](../repo/twelvetake-studios--reaper-mcp.md) (`repo:twelvetake-studios/reaper-mcp`) serves this
+- [urgent2024_challenge](../repo/urgent-challenge--urgent2024_challenge.md) (`repo:urgent-challenge/urgent2024_challenge`) serves this
+- [harmonixset](../repo/urinieto--harmonixset.md) (`repo:urinieto/harmonixset`) serves this
+- [MSAF](../repo/urinieto--msaf.md) (`repo:urinieto/msaf`) serves this
+- [toaster-strudel](../repo/vanities--toaster-strudel.md) (`repo:vanities/toaster-strudel`) serves this
+- [vargHQ/skills](../repo/varghq--skills.md) (`repo:varghq/skills`) serves this
+- [text-to-sc](../repo/vecnode--text-to-sc.md) (`repo:vecnode/text-to-sc`) serves this
+- [AI-Creative-Production-Toolkit](../repo/voyager67--ai-creative-production-toolkit.md) (`repo:voyager67/ai-creative-production-toolkit`) serves this
+- [ai-audio-datasets](../repo/yuan-manx--ai-audio-datasets.md) (`repo:yuan-manx/ai-audio-datasets`) serves this
+- [living-ascii](../repo/yusen-dev--living-ascii.md) (`repo:yusen-dev/living-ascii`) serves this

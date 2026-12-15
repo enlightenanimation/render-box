@@ -5,6 +5,7 @@ Method · `method:assign-a-simulation-feature-to-usd-modelica-rhai-or-rust-by-la
 Before adding behaviour, decide its single owner: scene identity, topology and standard facts in USD; continuous equations and domain state in Modelica; sequencing, policy, checks and verdicts in Rhai scripts; generic mechanisms, parsers and hot paths in Rust.
 
 - Source: https://github.com/LunCoSim/lunco-sim/blob/640896eb14dd3d3fa05a08bbbdb142a4c45cd1c7/skills/rust-rhai-modelica-boundary/SKILL.md
+- First published 2022-05-20 (day; repository created on GitHub) · [source](https://api.github.com/repos/LunCoSim/lunco-sim)
 - Also called: digital twin architecture, layer ownership, usd modelica rhai rust, where does this belong
 
 ## When to use

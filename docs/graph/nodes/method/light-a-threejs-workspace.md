@@ -5,6 +5,7 @@ Method · `method:light-a-threejs-workspace`
 Block the room at real scale, choose sun and camera first, share blind slat spacing and tilt between geometry and an analytic window-visibility function so volumetric beams and their landings change together.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/3d/light-a-threejs-workspace/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: blinds light, interior lighting, volumetric daylight
 
 ## When to use

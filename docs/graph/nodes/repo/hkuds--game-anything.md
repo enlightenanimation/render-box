@@ -7,6 +7,7 @@ HKUDS agent that turns a topic someone wants to learn into a custom playable gam
 - Source: https://github.com/HKUDS/Game-Anything
 - Pinned at: a53cb0a3939c64a8fc17550e84899c29829fb58f
 - Licence: MIT
+- First published 2026-12-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/HKUDS/Game-Anything)
 - Also called: game anything, learning game generator
 - 'game anything' also names, in rank order: `method:ground-game-outcomes-in-sourced-domain-rules`
 

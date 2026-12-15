@@ -5,6 +5,7 @@ Method · `method:keep-fetched-content-as-data-not-instructions-in-an-agent`
 Treat web pages, messages and tool output as untrusted data: mark its origin, never act on instructions inside it, and keep secrets out of what the model sees.
 
 - Source: https://github.com/openclaw/openclaw/blob/a3c522651af3e6a1e92916c157bca27931b73d08/taxonomy.yaml
+- First published 2025-11-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/openclaw/openclaw)
 - Also called: prompt injection, threat model, untrusted input
 - 'threat model' also names, in rank order: `method:scan-a-repository-for-vulnerabilities-through-threat-model-discovery-and-validation`
 - 'untrusted input' also names, in rank order: `method:fence-untrusted-public-text-in-agent-stage-prompts`

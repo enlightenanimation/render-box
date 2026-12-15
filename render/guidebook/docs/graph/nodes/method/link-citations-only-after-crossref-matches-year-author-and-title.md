@@ -5,6 +5,7 @@ Method · `method:link-citations-only-after-crossref-matches-year-author-and-tit
 Cite works from a verified list built from the source's own reference list; look each up and accept a DOI only when year, first author and title all match, else fall back to an ISBN lookup or leave it unlinked.
 
 - Source: https://github.com/DozenTwelve/Papermorph/blob/f8b453fbeee73e9d8c8d365dd6a9be3169b0ab34/.claude/skills/papermorph/scripts/refs.py
+- First published 2026-10-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/DozenTwelve/Papermorph)
 - Also called: citation verification, doi lookup, reference linking
 
 ## When to use

@@ -6,8 +6,10 @@ GPU physics simulation engine built on Warp for robotics and Physical AI, with s
 
 - Source: https://github.com/newton-physics/newton
 - Licence: Apache-2.0
+- First published 2025-04-22 (day; repository created on GitHub) · [source](https://api.github.com/repos/newton-physics/newton)
 - Also called: GPU physics, Newton, newton, newton physics, ovnewton
 - Formerly: `tool:newton`
+- 'newton' also names, in rank order: `benchmark:newton`
 - 'newton physics' also names, in rank order: `method:choose-direct-newton-or-a-shared-stage-bridge`
 - 'ovnewton' also names, in rank order: `method:choose-direct-newton-or-a-shared-stage-bridge`
 

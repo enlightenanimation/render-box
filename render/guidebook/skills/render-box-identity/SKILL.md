@@ -5,8 +5,9 @@ description: Face swap, voice cloning from recorded performances, human identity
 
 # Faces and voices on Render Box
 
-Read `render-box` first for the flow (`ops_list`, `call_start`, `call_wait`). This skill covers what is different
-for performance capture, face and voice changes, and cleanup. It also sets out where they may be used.
+For repeated likeness or voice trials, read `skills/render-box-worlds/SKILL.md`. Store only approved sources and editable instructions in that project. Link the use permissions and review decisions to the exact version in a separate record. Preserve the accepted subject, age and performance across revisions. Do not store unapproved identity material. More in this folder: [`lane-face-clone.md`](lane-face-clone.md) (face clone: today and not available yet), [`lane-human-identity-alignment.md`](lane-human-identity-alignment.md) (human identity alignment: today and not available yet), [`lane-voice-clone.md`](lane-voice-clone.md) (voice clone: today and not available yet).
+
+Read `render-box` first for the flow (`ops_list`, `call_start`, `call_wait`). This skill covers what is different for performance capture, face and voice changes, and cleanup. It also sets out where they may be used.
 
 ## Consent comes first
 
@@ -18,38 +19,32 @@ performance sound like another person's voice. Use either only when you hold doc
 - anyone else the result could be mistaken for.
 
 Consent for one project does not cover another. If you cannot point to that consent, do not start the call. Ask the
-person you work for to confirm it, and say why.
+person you work for to confirm it, and say why. The engine asks for it too: every people operation takes a `render.consent.v1` record as its required `consent` input and refuses without it. Read [the record](people_on_demand.md#the-consent-record-every-people-operation-takes).
 
-Never use these ops to make a real person appear to say or do something they did not, to get past a check that
-relies on a face or a voice, or to make material meant to deceive someone. That holds when the request says it is a
-test, a parody or a joke. Label work made with these ops as altered wherever it is published.
+Never use these ops to make a real person appear to say or do something they did not, to get past a check that relies on a face or a voice, or to make material meant to deceive someone. That holds when the request says it is a test, a parody or a joke. Label work made with these ops as altered wherever it is published.
 
 Add any required watermark yourself. The engine adds none.
 
 Use one alias per approved file. Compare the edit with the same donor. Clarify uncertain references.
 Listen and check timing first. Convert only incompatible inputs. Transcribe only on request or to investigate a specific issue.
-`audio.clean` changes no identity. It removes steady noise, hum and room tone from a take and gives back a take with
-the same length, sample rate and channel count, with the same number of samples, so it lines up with the original. The
-sample values change: that is the cleaning.
+`audio.clean` changes no identity. It removes steady noise, hum and room tone from a take and gives back a take with the same length, sample rate and channel count, with the same number of samples, so it lines up with the original. The sample values change: that is the cleaning.
 
 For a rejected presenter, discard the old base and history. Use current approved photos.
 [Keep age and likeness](portrait_matte.md) covers fresh multi-reference GPT Image or Gemini edits,
 [MODNet](portrait_matte.py) to preserve original pixels and the [offline package](../render-box-cutout-inpaint/portrait_pack.md).
 Approve one still before motion. A patch or match score cannot fix age or prove identity.
 
+## One person in many shots: save the identity pack once
+
+When a person appears in more than one shot, save their approved pack once in the project world and check every shot against it with `world_pack_check` before generating, then score the result with the pack's `face_match` op. Read [the identity pack](identity_pack.md) for the manifest, the voice tag and each refusal.
+
 ## Identity workflows
 
-For a consented face swap, facial landmark alignment or human identity continuity across shots, read
-[Face swap and human identity alignment](face_swap.md). The [checkout helper](face_swap.py) combines
-`video.face_replace`, `video.face_match` and optional LivePortrait expressions. It starts in offline planning mode.
+For a consented face swap, facial landmark alignment or human identity continuity across shots, read [Face swap and human identity alignment](face_swap.md). The [checkout helper](face_swap.py) combines `video.face_replace`, `video.face_match` and optional LivePortrait expressions. It starts in offline planning mode. For a generated face on a whole shot, never one still, use `video.face_swap`: read [its section](face_swap.md#a-generated-face-on-the-whole-shot) first.
 
-For speech-to-speech voice cloning, read [Voice conversion and speaker review](voice_clone.md).
-Use [voice_clone.py](voice_clone.py) with a recorded performance and a cleared reference. Check timing,
-sample count and identity with `audio.speaker_match`. Neither a match nor a signed file proves consent.
+For speech-to-speech voice cloning, read [Voice conversion and speaker review](voice_clone.md). Use [voice_clone.py](voice_clone.py) with a recorded performance and a cleared reference. Check timing, sample count and identity with `audio.speaker_match`. Neither a match nor a signed file proves consent.
 
-For English text plus an approved reference WAV, the [optional Chatterbox Nano adapter](voice_nano.md)
-runs in a separately provisioned offline CPU environment. It is outside the hosted operation list.
-Use its measurement mode to record a warm median before judging speed.
+For English text plus an approved reference WAV, the [optional Chatterbox Nano adapter](voice_nano.md) runs in a separately provisioned offline CPU environment. It is outside the hosted operation list. Use its measurement mode to record a warm median before judging speed. Hosted: [`audio.voice_clone` and `video.portrait_speak`](people_on_demand.md), each behind a consent record.
 
 ## Whole-body motion capture from video
 
@@ -61,12 +56,13 @@ the subject box and posed skeleton height, so inspect raised hands and cropped f
 
 Check reprojection, planted-foot slide and joint limits. For poor tracking, correct framing or occlusion
 before retargeting. Use `measure.motion` on `out/motion.json` and keep the Y-up BVH in metres. Pass a single
-armature `figure` for direct retargeting. For face curves and CPU body tracking use `video.pose_track`.
+armature `figure` for direct retargeting. For face curves and CPU body tracking use `video.pose_track`. For a
+head mesh and the head's pose each frame from a portrait or a clip use `face.head_fit` (MediaPipe Face Landmarker: the
+478-point canonical mesh posed in camera space, out/head.obj and out/fit.json; no identity shape model).
 
 ## Keep every part separately editable
 
-Each op writes its parts as separate files. Keep them as separate assets in your project, under names that say what
-they are:
+Each op writes its parts as separate files. Keep them as separate assets in your project, under names that say what they are:
 
 | Part | Where it comes from | Keep it because |
 | --- | --- | --- |
@@ -104,7 +100,6 @@ The engine caches each of these calls. Sending the same inputs and params again 
 so an unchanged shot or take costs nothing.
 
 ## Check the result before you use it
-
 - **Face.** In `out/report.json`, `outside_matte_max_abs_diff` must be 0. With `lossless: true`, check
   `lossless.outside_matte_max_abs_diff_after_ffv1` too. Under `tracking`, `created_after_start` and `order_swaps`
   should be 0. Otherwise a person may have changed id mid-shot, so look at `track.json` before you trust the
@@ -112,15 +107,13 @@ so an unchanged shot or take costs nothing.
 - **Voice.** `out/timing.json` gives the take's lag against the source. Its `global_lag_samples` should be within one
   frame (2,000 samples at 48 kHz). Listen to every converted take. The measured take has had no listening test.
 - **Clean.** Read the headers of `out/cleaned.wav` and of your input: they must agree on sample rate, channel count
-  and number of samples. Listen to the cleaned take: the measured numbers come from one 40 s take with synthetic
-  noise.
+  and number of samples. Listen to the cleaned take: the measured numbers come from one 40 s take with synthetic noise.
 
 - **Same face, same voice.** `video.face_match {subject, reference}` and `audio.speaker_match {subject, reference}` write
   a number for each still and each 3 s. They are measures with the model makers' own thresholds, never proof of who a
   person is.
 
 ## Limits
-
 - A still donor plate cannot move its mouth or eyes. In a close-up the result reads as a mask. Use a donor clip with
   the expressions you need, or keep the face small in frame.
 - Past a head turn of about 45 degrees only a cheek patch is replaced: a frontal plate has no side view.
@@ -139,7 +132,7 @@ so an unchanged shot or take costs nothing.
 - `video.lip_sync` (the hosted Render Box's ML set) makes a filmed mouth say a new line. The same consents apply, from
   the person shown and from the voice. Cut to one shot where the speaker faces the camera, read
   `out/report.json` (how the mouth follows the line), and look at the frames: its mouth is drawn at 256 pixels, so it looks soft in
-  a very close shot or on a dark face. A whispered line measures low on any face: watch that take with its sound.
+  a very close shot or on a dark face. A whispered line measures low on any face: watch that take with its sound. For a close-up, `video.lip_sync.sharp` draws the mouth at 512 pixels (LatentSync 1.6, weights OpenRAIL++, pulled on the first call): same consents, try the light route first, read `join_flicker` and `closure`; an engine without the weights answers `WEIGHTS_NOT_MIRRORED:latentsync-1.6`.
 - `video.portrait_animate` (the hosted Render Box's ML set) makes a still face perform a filmed performance. The same
   consents apply, from the person in the still and from the performer in the driving clip. Start the driving clip on the
   performer's face at rest, then read `out/metrics.json` before you use the take: `identity_cosine` says whether the
@@ -148,3 +141,5 @@ so an unchanged shot or take costs nothing.
   moves; the body, the hair outside the face and the background stay the still's.
 
 The software support page lists the versions, licences and measured numbers.
+
+**Model choice: newest first.** Each operation row in `render_ops` lists its models with the date each was first published, newest first. Take the newest that fits the licence and size rules; an older one only for the advantage its entry names (`older_wins_when` in `docs/index/model-groups.json`: a vertical task, a measured quality edge, size or speed). The dated list is in what is inside (`docs/ml-models.md#models-by-first-publication-newest-first`).

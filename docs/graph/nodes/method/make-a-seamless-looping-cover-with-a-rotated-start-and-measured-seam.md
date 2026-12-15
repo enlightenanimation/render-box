@@ -5,8 +5,9 @@ Method · `method:make-a-seamless-looping-cover-with-a-rotated-start-and-measure
 Animate one named element of a cover as a pure function of time, capture 180 frames at 20 fps, rotate the loop so frame one shows the finished picture, and measure the first-to-last frame difference instead of eyeballing the seam.
 
 - Source: https://github.com/charlie947/motion-graphics-skills/blob/229022ebca76972e119e36ada23a1648d51665ab/skills/loop-cover/SKILL.md
+- First published 2026-09-26 (day; repository created on GitHub) · [source](https://api.github.com/repos/charlie947/motion-graphics-skills)
 - Also called: looping gif cover, seamless loop
-- 'seamless loop' also names, in rank order: `method:deliver-gif-and-apng-with-shared-palette-and-decoded-output-checks`
+- 'seamless loop' also names, in rank order: `skill:render-box-seamless-loop-and-generative-artwork`, `method:deliver-gif-and-apng-with-shared-palette-and-decoded-output-checks`
 
 ## When to use
 

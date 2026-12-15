@@ -5,6 +5,7 @@ Method · `method:export-simulation-ready-openusd-with-convex-collision`
 Export a generated mesh to USD with units, up axis, preview materials, convex-decomposed collision, mass from volume times a category density, semantic labels and skeletons, then validate every file.
 
 - Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/prompts/archive/864-nvidia-14-openusd-simready-export.md
+- First published 2026-01-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/nirholas/three.ws)
 - Also called: simready usd, usd physics export
 
 ## When to use

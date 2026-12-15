@@ -5,6 +5,7 @@ Method · `method:refine-one-ui-dimension-inside-the-incumbent-visual-world`
 Targeted passes (typography, colour, layout, intensity up or down, simplification, copy clarity, delight, onboarding, polish) that each run a dimension assessment and a detector assessment separately, then change only that dimension without replacing the identity.
 
 - Source: https://github.com/pbakaus/impeccable/blob/5086aca52af224e1a9d90d1155ab919381c6077c/CLAUDE.md
+- First published 2025-11-16 (day; repository created on GitHub) · [source](https://api.github.com/repos/pbakaus/impeccable)
 - Also called: bolder, colorize, distill, polish ui, quieter, typeset
 
 ## When to use

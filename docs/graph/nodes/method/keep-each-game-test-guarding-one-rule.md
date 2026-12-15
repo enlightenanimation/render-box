@@ -5,6 +5,7 @@ Method · `method:keep-each-game-test-guarding-one-rule`
 Test rules for an agent-maintained game: each test guards one named rule, fixers keep every case, seed and roll, never add time limits and never re-pin a golden to what new code produced.
 
 - Source: https://github.com/ROAM-game-org/road-machiners/blob/29f6415f67c2e059ece507d99e64e8c701794de3/game/docs/testing.md
+- First published 2026-09-26 (day; repository created on GitHub) · [source](https://api.github.com/repos/ROAM-game-org/road-machiners)
 - Also called: flaky tests agents, golden repinning, test hygiene
 
 ## When to use

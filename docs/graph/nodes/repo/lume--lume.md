@@ -7,6 +7,7 @@ HTML custom elements for 3D scenes on top of three.js (models, lights, cameras) 
 - Source: https://github.com/lume/lume
 - Pinned at: 6336e365f1c02af6316017bcd6d7f79bd2efe13b
 - Licence: MIT
+- First published 2014-12-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/lume/lume)
 - Also called: 3d html elements, lume
 
 ## Links

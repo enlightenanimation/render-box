@@ -5,6 +5,7 @@ Method · `method:forest-floor-specimen`
 Model a soil core with sunk stones and moss cushions, grow fern rachis with paired folded pinnae and tapering leaflets placed from sampled terrain height, instanced, with height-weighted wind.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/3d/forest-floor-specimen/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: botanical specimen, fern model, procedural plant
 
 ## When to use

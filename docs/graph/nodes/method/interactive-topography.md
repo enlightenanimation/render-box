@@ -5,7 +5,9 @@ Method · `method:interactive-topography`
 Generate thin elevation contours and a raised relief view from one reproducible height function, with interactive years on a route, localized hover highlights and a press-triggered particle wave.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/3d/interactive-topography/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: contours, relief map, topography
+- 'relief map' also names, in rank order: `skill:render-box-map-story-and-terrain-flythrough`
 
 ## When to use
 

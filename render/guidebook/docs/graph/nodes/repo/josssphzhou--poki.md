@@ -7,6 +7,7 @@ An agent app that runs on the iPhone itself and acts on its screen (tap, fill, b
 - Source: https://github.com/josssphzhou/poki
 - Pinned at: f2ad2cce6f467edf19a46c45894c8e21de293fbc
 - Licence: AGPL-3.0-only
+- First published 2026-11-05 (day; repository created on GitHub) · [source](https://api.github.com/repos/JosssphZhou/poki)
 - Also called: iphone agent, mobile control mcp, phone computer use mcp, poki
 
 ## Links

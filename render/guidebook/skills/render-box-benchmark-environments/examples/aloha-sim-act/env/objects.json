@@ -1,0 +1,14 @@
+{
+ "objects": [
+  {
+   "name": "box",
+   "category": "cube",
+   "role": "object",
+   "made_by": "carried",
+   "mass": 0.05,
+   "licence": "ours",
+   "body": "box",
+   "native_made_by": "primitive"
+  }
+ ]
+}

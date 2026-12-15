@@ -8,6 +8,7 @@ MLT multimedia framework for building and rendering video edits from timelines o
 - Pinned at: 7.42.0
 - Licence: LGPL-2.1-or-later AND GPL-2.0-or-later
 - Status: in the open image
+- First published 2012-04-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/mltframework/mlt)
 
 ## Links
 

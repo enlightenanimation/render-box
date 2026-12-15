@@ -7,6 +7,7 @@ Deterministic multicore C++ rigid-body physics with characters, ragdolls and veh
 - Source: https://github.com/jrouwe/JoltPhysics
 - Pinned at: 879106b09be5a88bc68a6316ee5acabd5d28934b
 - Licence: MIT
+- First published 2021-08-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/jrouwe/JoltPhysics)
 - Also called: joltphysics
 
 ## Links

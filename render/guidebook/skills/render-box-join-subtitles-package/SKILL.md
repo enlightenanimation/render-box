@@ -24,7 +24,13 @@ file next to the picture; they are never drawn onto a frame.
    `out/transcript.srt`, `.vtt`, `.ass` and `out/transcript.json` (words with start and end). Then attach the
    `.srt` with `ffmpeg.run`: `["-i", "join.mp4", "-i", "transcript.srt", "-map", "0", "-map", "1", "-c", "copy",
    "-c:s", "mov_text", "out/final.mp4"]`. For `.mkv` use `-c:s srt` (or `ass`), for `.webm` use `-c:s webvtt`.
-4. **Streaming files.** Shaka Packager, on the open image only, in a bash `sandbox.run`: see
+4. **Join with a transition over each cut.** `video.transition {clips: ["a.mp4", "b.mp4", "c.mp4"], transition:
+   "dissolve", duration: 0.5}` writes `out/output.mp4` and `out/transition.json`. `transitions` names one a cut
+   instead (`["fade", "wipeleft"]`). A transition overlaps its two clips, so the film is shorter than the clips by
+   `duration` a cut: time narration and captions on `transition.json` (`cuts[].starts_s`, `duration_s`), never on the
+   clips' sum. A clip no longer than the transitions on its sides is refused; clips are fitted to the first clip's
+   size unless you send `width` and `height`. It runs only on an image that carries its label; an older image answers that the operation is unavailable.
+5. **Streaming files.** Shaka Packager, on the open image only, in a bash `sandbox.run`: see
    [`recipes.md`](recipes.md).
 
 ## Mistakes people make
@@ -77,3 +83,23 @@ file next to the picture; they are never drawn onto a frame.
 ## Choosing and checking image components
 
 Adjust subtitle times with `pysubs2` and check the last cue as well as the first. Drift growing over the cut usually means a frame-rate conversion. Inspect clip boundaries on an `mlt` timeline before encoding. For segmented delivery with `shaka-packager`, compare timestamps and track durations across renditions. An error that first appears at a switch points to segment alignment.
+
+More in this folder: [`field-notes.md`](field-notes.md) (notes from published guides).
+
+**Model choice: newest first.** Each operation row in `render_ops` lists its models with the date each was first published, newest first. Take the newest that fits the licence and size rules; an older one only for the advantage its entry names (`older_wins_when` in `docs/index/model-groups.json`: a vertical task, a measured quality edge, size or speed). The dated list is in what is inside (`docs/ml-models.md#models-by-first-publication-newest-first`).
+
+## Procedure in the world tree
+Search the index by keywords at any step, `docs_list {q}` then `docs_get {path}`; nothing here locks it. How the tree works: `render-box-world-tree`; settling a clash: `render-box-merge`.
+1. **Create the world with its target** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_create {files, idempotency_key}` with `world.render.json` and the parts · check: the target is written first, for example the joined file plays end to end with subtitles in sync; `world_files` lists every path the recipe names · search: "join and package", "join"
+2. **Join** · ops `media.join` · world `world_call {world_id, schema, op, op_version, params, idempotency_key}` · check: parts join · search: "join", "concat"
+3. **Subtitles** · ops `ffmpeg.run` · world `world_call {world_id, schema, op, op_version, params, idempotency_key}` · check: subtitles in sync · search: "subtitles", "sync"
+4. **Lay out the parts on trunk** · ops `media.transcode` (rerun for the check) · world `world_change {world_id, write, if_version}` · check: a stub per part that runs or renders alone, and `owners.json` giving each part's path to its branch; trunk still passes the step before · search: "owners.json", "assemble by merge"
+5. **Build the parts on branches** · ops `ffmpeg.run` · world `world_branch {world_id, name}` per part: `parts`, `subtitles`, `metadata` · check: `parts` writes `pkg/parts.json` (the parts); `subtitles` writes `pkg/subs.json` (subtitles); `metadata` writes `pkg/meta.json` (metadata); each passes its own check alone · search: "subtitles", "package"
+6. **Assemble by merge** · ops `media.transcode` (rerun for the check) · world `world_merge {world_id, theirs, if_head}` per part, in the order below · check: `merged`: rerun the step before on the head before the next merge; `conflicted`: settle with `render-box-merge`, then `world_promote` the merge branch · search: "merge parts", "merge parts"
+7. **Branch and compare** · ops `ffmpeg.run` · world `world_branch {world_id, name}` per alternative (stream copy or re-encode), then `world_compare {world_id, candidates, verifiers}` or `world_render_diff {world_id, version, to_world, to_version, frames, idempotency_key}` · check: both alternatives ran with one op, one seed and one set of params; the better is promoted with `world_promote` · search: "compare alternatives", "re-encode"
+8. **Verify** · ops `media.verify`, `media.probe` · world `world_call {world_id, schema, op, op_version, params, idempotency_key}` · check: every item of How to prove it above passes · search: "how it is verified", "prove it"
+9. **Finish and tag** · ops `media.transcode` · world `world_call {world_id, schema, op, op_version, params, idempotency_key}`, then `world_tag {world_id, version, name, checks}` · check: the tag names the version delivered and every check that passed · search: "join and package delivery", "delivery"
+### Assemble by merge
+Merge parts, then subtitles, then metadata. Caches, bakes, renders and audio never merge: after the last merge the session reruns what derives from the merged sources on trunk (`recompute`). Clash rule: the part order is trunk's: `escalate`. Nothing merges by itself: the session merges, in this order, and settles each clash.
+### Branch to compare
+Branch the alternatives (stream copy or re-encode) from one version; run each with the same op, seed and params; `world_compare` ranks them when each holds its measure report, `world_render_diff` shows pictures side by side; keep one with `world_promote`. Picking one of two is not a merge.

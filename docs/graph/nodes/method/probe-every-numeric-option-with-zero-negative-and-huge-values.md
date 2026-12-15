@@ -5,6 +5,7 @@ Method · `method:probe-every-numeric-option-with-zero-negative-and-huge-values`
 Give every integer or number option of every tool the values 0, -1 and a billion on its minimal call, dry run first, then really run the survivors under a timeout and classify each as hang, out-of-range write, raw backend error, or undocumented meaning.
 
 - Source: https://github.com/kajisho5/ffmpeg-skill/blob/f282621d55f25e8ded02afb369e7b996918b6854/tests/test_contract.py
+- First published 2026-09-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/kajisho5/ffmpeg-skill)
 - Also called: boundary values CLI, edge value probe, idempotence check, option fuzzing
 
 ## When to use

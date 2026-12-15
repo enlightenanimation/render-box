@@ -5,6 +5,7 @@ Method · `method:delegate-to-subagents-with-a-typed-yield-contract`
 Give each worker a role, context, plan reference and isolated worktree; require one structured yield per item and minimal reports, so the parent reads results instead of transcripts.
 
 - Source: https://github.com/can1357/oh-my-pi/blob/28d999a1b096beb5f5790340038ef2549b40b13c/packages/coding-agent/src/prompts/system/subagent-system-prompt.md
+- First published 2025-12-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/can1357/oh-my-pi)
 - Also called: subagents, task tool, worker pool
 
 ## When to use

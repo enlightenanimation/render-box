@@ -5,6 +5,7 @@ Method · `method:scan-ci-artifacts-for-secrets-before-upload`
 A CI job that reads secrets and uploads artifacts must scan those files first, because log masking does not apply to uploaded files.
 
 - Source: https://github.com/comet-ml/opik/blob/a9184e21cbfda8bf3e0e3f9a0bdc1c8c6fa979b6/.github/AGENTS.md
+- First published 2023-05-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/comet-ml/opik)
 - Also called: artifact secret scan
 
 ## When to use

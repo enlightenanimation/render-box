@@ -7,6 +7,7 @@ Local web UI and CLI to search game asset libraries by description and style and
 - Source: https://github.com/digitalhobbit/assetcat
 - Pinned at: e778f0724f2a73a4ebb4ec90a71c7066826e525e
 - Licence: MIT
+- First published 2026-11-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/digitalhobbit/assetcat)
 - Also called: asset catalog
 - 'asset catalog' also names, in rank order: `method:build-vesperfall-review-assets`
 

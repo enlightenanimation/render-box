@@ -121,3 +121,16 @@ each round; the video call was released only after the gate was signed.
 - Ask for a middle anchor to fix a bad end frame: fix the end frame.
 - Put written words, signs or symbols in an anchor unless `props.json` lists them.
 - Trust a vision model's opinion of where the camera is over the measured edges.
+
+## Procedure in the world tree
+Search the index by keywords at any step, `docs_list {q}` then `docs_get {path}`; nothing here locks it. How the tree works: `render-box-world-tree`; settling a clash: `render-box-merge`.
+1. **Pick sources on the shot branch** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_branch {world_id, name}` named `anchors-<id>`, then `world_files {world_id, version, prefix}` with `lighting/ref/` · check: previs shots use the lit references, others the board · search: "anchor frame", "source frame"
+2. **Write the prompt** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_change {world_id, write, if_version}` · check: the prompt names Picture 1 as the source and keeps its composition · search: "anchor prompt", "keep sentence"
+3. **Price, then generate candidates** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_branch {world_id, name}` per candidate, one image each · check: the price is read that day before any spend · search: "anchor price", "image generation"
+4. **Measure every candidate** · ops `measure.visual` · world `world_call {world_id, schema, op, op_version, params, idempotency_key}` · check: each candidate passes the gate's measures against its source · search: "anchor measure", "likeness"
+5. **Re-anchor one change at a time** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_change {world_id, write, if_version}` · check: a change is a version of its candidate branch · search: "re-anchor", "one change"
+6. **Pick, promote, merge** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_promote {world_id, branch, if_head}` the winner into `anchors-<id>`, then `world_merge {world_id, theirs, if_head}` into trunk in film order · check: first and last anchors exist for the shot; no video spend before the gate passes · search: "anchor vote", "before video spend"
+### Assemble by merge
+Anchors are made per shot on `anchors-<id>` and merged in film order; each owns `anchors/<id>_first.png` and `anchors/<id>_last.png`. Images never merge: a clash is an ownership error, `escalate`.
+### Branch to compare
+Candidates are sibling branches of the shot branch; `world_render_diff` against the source beside the ballot; the vote picks; `world_promote`.

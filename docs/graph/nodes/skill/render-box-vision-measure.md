@@ -23,6 +23,7 @@ Compare render replays, hard cuts, DINOv2 likeness and image-text alignment. Use
 - uses [web.capture](../op/web.capture.md) (`op:web.capture`): skills/render-box-vision-measure/SKILL.md:68 names web.capture
 - uses [av](../tool/av.md) (`tool:av`): skills/render-box-vision-measure/SKILL.md:19 names PyAV
 - uses [blender](../tool/blender.md) (`tool:blender`): skills/render-box-vision-measure/SKILL.md:61 names Blender
+- uses [boxes](../tool/boxes.md) (`tool:boxes`): skills/render-box-vision-measure/SKILL.md:9 names boxes
 - uses [depth-anything-v2-small](../tool/depth-anything-v2-small.md) (`tool:depth-anything-v2-small`): skills/render-box-vision-measure/SKILL.md:3 names Depth Anything V2 Small
 - uses [dinov2-small](../tool/dinov2-small.md) (`tool:dinov2-small`): skills/render-box-vision-measure/lessons.md:16 names dinov2-small
 - uses [face_landmarker.task](../tool/face-landmarker-task.md) (`tool:face-landmarker-task`): skills/render-box-vision-measure/SKILL.md:27 names Face Landmarker

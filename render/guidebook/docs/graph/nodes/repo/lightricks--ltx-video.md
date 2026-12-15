@@ -7,6 +7,7 @@ Open real-time-capable video generation model from Lightricks.
 - Source: https://github.com/lightricks/ltx-video
 - Pinned at: 50f0aef1297574a4b29acbdb874e3a363a6d5f2e
 - Licence: Apache-2.0
+- First published 2024-11-20 (day; repository created on GitHub) · [source](https://api.github.com/repos/Lightricks/LTX-Video)
 - Also called: ltx video
 
 ## Links

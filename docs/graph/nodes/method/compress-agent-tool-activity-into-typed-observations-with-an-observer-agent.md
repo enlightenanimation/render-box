@@ -5,6 +5,7 @@ Method · `method:compress-agent-tool-activity-into-typed-observations-with-an-o
 A second agent watches what the working agent reads, edits and runs and writes short typed observations (or an explicit skip); a session summary closes each session and the next session starts from a compact index of them.
 
 - Source: https://github.com/thedotmack/claude-mem/blob/0714da95abbb43b5158215275f6e5583562152e8/plugin/skills/how-it-works/SKILL.md
+- First published 2025-08-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/thedotmack/claude-mem)
 - Also called: agent memory, claude-mem, observer agent, persistent memory across sessions, session memory
 - 'agent memory' also names, in rank order: `repo:thedotmack/claude-mem`, `method:keep-agent-session-memory-on-disk-for-resumption`, `method:distill-a-working-profile-from-agent-memories`, `method:extract-and-consolidate-durable-agent-memories`, `method:ingest-sources-into-an-agent-knowledge-vault-with-snapshot-manifests`, `method:record-modding-field-notes-in-a-shared-searchable-knowledge-base`, `paper:arxiv:2408.03615`, `paper:evidence-linked-memory-llm-agents`, `project:clawvault`
 - 'claude mem' also names, in rank order: `repo:thedotmack/claude-mem`

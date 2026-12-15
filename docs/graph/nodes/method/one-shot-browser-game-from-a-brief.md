@@ -5,6 +5,7 @@ Method · `method:one-shot-browser-game-from-a-brief`
 Ask a few questions, write a one-page brief, build a single-folder HTML game with vendored libraries and a provenance record, run the small check, hand it over, then apply post-play changes or grow it into a full web project.
 
 - Source: https://github.com/donchitos/claude-code-game-studios/blob/abc0de79d6ceb0b5d7aa693945849b3937afbe6a/.claude/skills/prototype/SKILL.md
+- First published 2026-02-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/Donchitos/Claude-Code-Game-Studios)
 - Also called: /prototype, one-shot game, vibe-coded game workflow
 - 'prototype' also names, in rank order: `method:compare-throwaway-fixture-driven-prototype-variants-side-by-side`
 

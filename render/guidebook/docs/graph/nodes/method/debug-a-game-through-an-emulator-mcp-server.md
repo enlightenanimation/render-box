@@ -6,6 +6,7 @@ Let an agent drive an emulator as a tool server: check the server is connected, 
 
 - Source: https://github.com/drhelius/gearboy/blob/b3636f3acf2f7ba3d0165e39a18a6ed2b913f903/skills/gearboy-debugging/SKILL.md
 - Licence: GPL-3.0-only
+- First published 2012-07-19 (day; repository created on GitHub) · [source](https://api.github.com/repos/drhelius/Gearboy)
 - Also called: emulator mcp, game boy debugging, rom hacking agent
 
 ## When to use

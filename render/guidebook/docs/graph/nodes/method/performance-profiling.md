@@ -5,6 +5,7 @@ Method · `method:performance-profiling`
 Pick the profiling workflow by symptom (hangs and CPU, memory, launch, energy, thermal) before changing code, then fix and confirm with real Instruments or MetricKit measurements and signposts.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/codex/performance-profiling/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: Instruments, MetricKit, app hangs, os_signpost
 
 ## When to use

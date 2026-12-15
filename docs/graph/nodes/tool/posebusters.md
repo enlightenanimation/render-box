@@ -8,6 +8,7 @@ Plausibility checks for generated molecule poses: bonds, angles, clashes and ste
 - Pinned at: 0.6.5
 - Licence: BSD-3-Clause
 - Status: in the open image
+- First published 2023-08-12 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/posebusters/#history)
 
 ## Links
 

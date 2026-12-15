@@ -6,6 +6,7 @@ Open 5B image-to-video model from THUDM; base for many camera and control add-on
 
 - Source: https://huggingface.co/THUDM/CogVideoX-5b-I2V
 - Weights (GB): 11
+- First published 2024-09-16 (day; first commit of the model repository) · [source](https://huggingface.co/THUDM/CogVideoX-5b-I2V/commits/main)
 - Also called: cogvideox i2v
 
 ## Links

@@ -15,7 +15,7 @@ codecs, the CUDA filters and the hardware-device options; no GPU is offered); th
 allowlist, ``ops_gpu.ffmpeg_command``, whose options, codecs, formats, filters, inputs and ``out/`` outputs are the
 rule for both builds; ``-protocol_whitelist file,pipe`` then goes before every input (``call_inputs.guard_inputs``).
 
-``blender_preview_command(call)``: the argv ``blender_render_command`` builds, with the patch ``engine: CYCLES``,
+``blender_preview_command(call)``: the argv ``blender_render_command`` builds, with the patch's engine the call's (Cycles unless it says ``BLENDER_EEVEE``),
 ``samples`` (1 to 16, required) and the frame range (required). The scene is the ``blend`` input, or Blender's empty
 startup scene, and an optional ``script`` input (Python run inside Blender) builds or changes it: code to image and
 video with no ``.blend`` at all. One of the two is required. The scene rule runs last, so Cycles renders at
@@ -27,11 +27,13 @@ the script set; the frame count must fit the call's output slots (all but the lo
 --python blender_scene.py -a -- --compute cpu --patch <json>``: the preview's blend and script inputs, then the scene
 rule every Blender path shares (``blender_scene.py``, GPL-3.0-or-later from render-box-blender, applying
 ``scene_rule``: the patch a session call would send, and the CPU device rule), so a
-one-shot render equals a ``blender.render`` session's render of the same patch. The patch is the call's ``engine:
-CYCLES``, ``samples`` (1 to ``RENDER_SAMPLES``, required), the frame range (required), and any of ``denoise``
+one-shot render equals a ``blender.render`` session's render of the same patch. The patch is the call's ``engine``
+(``CYCLES`` when it names none, or ``BLENDER_EEVEE``), ``samples`` (1 to ``RENDER_SAMPLES``, required), the frame range (required), and any of ``denoise``
 (OpenImageDenoise on the CPU), ``format`` (``PNG``, the default, or ``OPEN_EXR``), ``resolution_x``, ``resolution_y``
 and ``resolution_percentage``.
-Cycles is the only engine (``scene_rule``'s CPU rule). One image a frame, ``out/frame_NNNN.png`` or ``.exr``.
+Cycles renders on any machine. EEVEE renders on a GPU machine only (``scene_rule``'s CPU rule; the engine binds such a
+call to one, ``ops.gpu_bound``), takes no ``denoise``, ``passes`` or ``splats`` (``CYCLES_ONLY``), and fails
+``EEVEE_UNAVAILABLE`` rather than draw a Cycles frame. One image a frame, ``out/frame_NNNN.png`` or ``.exr``.
 """
 from __future__ import annotations
 
@@ -40,13 +42,20 @@ import re
 from typing import Any
 
 from ..protocol import RenderRefusal
-from . import ops_gpu, scene_rule
+from . import blender_extension_set, ops_gpu, scene_rule
 from .call_inputs import guard_inputs, input_names, output_room, refuse_overwrite, tool
 
 BLENDER_OUTPUT = ops_gpu.BLENDER_OUTPUT
 MAX_PREVIEW_SAMPLES = 16
 #: ``blender.render``'s samples bound: Cycles' own default sample count, which adaptive sampling usually stops short of.
 RENDER_SAMPLES = 4096
+#: The engines ``blender.preview`` and ``blender.render`` offer: Cycles (the default, on any machine) and EEVEE (on a GPU
+#: machine only: ``ops.eevee_needs_gpu`` binds such a call to one, and ``scene_rule`` refuses it anywhere else).
+#: Workbench is not offered.
+CALL_ENGINES = ("CYCLES", scene_rule.EEVEE)
+#: What an EEVEE ``blender.render`` call may not ask, with why: each is Cycles' own.
+CYCLES_ONLY = {"denoise": "OpenImageDenoise runs on Cycles' frames", "passes": "the depth and object-id passes are "
+               "Cycles'", "splats": "Cycles draws the splats"}
 #: ``blender.render``'s params that are the scene patch (the rest name its inputs).
 RENDER_PATCH = ("samples", "frame_start", "frame_end", "denoise", "format", "resolution_x", "resolution_y",
                 "resolution_percentage")
@@ -114,6 +123,24 @@ def _scene_inputs(call: Any, op: str) -> tuple[str | None, str | None]:
     return blend, script
 
 
+def call_engine(params: Any, op: str) -> str:
+    """The engine a ``blender.preview`` or ``blender.render`` call draws with: its ``engine``, Cycles when it names
+    none. Anything else is refused by name."""
+    engine = params.get("engine", "CYCLES")
+    if engine not in CALL_ENGINES:
+        raise _refuse(f"params.engine is one of {', '.join(CALL_ENGINES)}: {op} offers no other engine")
+    return engine
+
+
+def call_extensions(params: Any) -> list[str]:
+    """``params.extensions``: ids from the image's pinned Blender extension set (``blender_extension_set.py``), none
+    twice. An id the set does not hold is refused by name before any machine starts."""
+    try:
+        return blender_extension_set.checked(params.get("extensions"))
+    except blender_extension_set.ExtensionError as error:
+        raise _refuse(str(error)) from None
+
+
 def blender_preview_command(call: Any) -> list[str]:
     """The headless CPU ``blender.preview`` argv for the call's blend file and/or script, frame range and samples."""
     p = call.params
@@ -131,15 +158,18 @@ def blender_preview_command(call: Any) -> list[str]:
     if not isinstance(samples, int) or isinstance(samples, bool) or not 1 <= samples <= MAX_PREVIEW_SAMPLES:
         raise _refuse(f"params.samples is a whole number from 1 to {MAX_PREVIEW_SAMPLES}: a preview; blender.render "
                       f"renders final frames at up to {RENDER_SAMPLES}")
-    patch = scene_rule.validate_patch({"engine": "CYCLES", "samples": samples, "frame_start": start, "frame_end": end},
+    patch = scene_rule.validate_patch({"engine": call_engine(p, "blender.preview"), "samples": samples,
+                                       "frame_start": start, "frame_end": end},
                                       compute="cpu", max_samples=MAX_PREVIEW_SAMPLES)
-    return ops_gpu.blender_argv(tool(call, "blender"), blend, patch, "cpu", script)
+    return ops_gpu.blender_argv(tool(call, "blender"), blend, patch, "cpu", script, extensions=call_extensions(p))
 
 
 def render_patch(params: Any) -> dict[str, Any]:
-    """``blender.render``'s scene patch from its params, the same for a one-shot render and a warm scene's: Cycles and
-    the ``RENDER_PATCH`` keys the call names (its ``blend`` and ``script`` name inputs, not the scene)."""
-    return {"engine": "CYCLES", **{key: params[key] for key in RENDER_PATCH if key in params}}
+    """``blender.render``'s scene patch from its params, the same for a one-shot render and a warm scene's: the call's
+    engine (Cycles when it names none) and the ``RENDER_PATCH`` keys the call names (its ``blend`` and ``script`` name
+    inputs, not the scene)."""
+    return {"engine": call_engine(params, "blender.render"),
+            **{key: params[key] for key in RENDER_PATCH if key in params}}
 
 
 def blender_render_command(call: Any) -> list[str]:
@@ -149,15 +179,20 @@ def blender_render_command(call: Any) -> list[str]:
     if "frame_start" not in p or "frame_end" not in p or "samples" not in p:
         raise _refuse("blender.render needs params.frame_start, params.frame_end and params.samples")
     patch = render_patch(p)
+    if patch["engine"] != "CYCLES":
+        for key, why in CYCLES_ONLY.items():
+            if p.get(key):
+                raise _refuse(f"params.{key} needs engine CYCLES: {why}")
     try:
         patch = scene_rule.validate_patch(patch, compute="cpu", max_samples=RENDER_SAMPLES)
     except scene_rule.PatchError as error:
         raise _refuse(str(error)) from None
     trace, passes = bool(p.get("trace")), bool(p.get("passes"))
     molecules = molecule_inputs(call)
-    liquid = bool(p.get("liquid"))
+    liquid, smoke = bool(p.get("liquid")), bool(p.get("smoke"))
     reports = [name for name, wanted in (("the trace", trace), ("the molecule report", molecules),
-                                         ("the liquid report", liquid), ("the pass record", passes)) if wanted]
+                                         ("the liquid report", liquid), ("the smoke report", smoke),
+                                         ("the pass record", passes)) if wanted]
     frames, room = patch["frame_end"] - patch["frame_start"] + 1, output_room(call)
     # passes: each frame writes its depth and object-id files beside its colour (blender_passes.py)
     if frames * (PASS_FILES if passes else 1) + len(reports) > room:
@@ -170,12 +205,15 @@ def blender_render_command(call: Any) -> list[str]:
         refuse_overwrite(call, "out/molecules.json")
     if liquid:
         refuse_overwrite(call, "out/liquid.json")
+    if smoke:
+        refuse_overwrite(call, "out/smoke.json")
     if passes:
         refuse_overwrite(call, "out/passes.json", *(f"out/{kind}_{n:04d}.{ext}" for n in range(
             patch["frame_start"], patch["frame_end"] + 1) for kind, ext in (("depth", "exr"), ("object_id", "png"))))
     return ops_gpu.blender_argv(tool(call, "blender"), blend, patch, "cpu", script, trace=trace,
                                 splats=splat_inputs(call), molecules=molecules,
-                                molnodes=tool(call, "molnodes") if molecules else None, liquid=liquid, passes=passes)
+                                molnodes=tool(call, "molnodes") if molecules else None, liquid=liquid, passes=passes,
+                                extensions=call_extensions(p), smoke=smoke)
 
 
 #: The files one frame writes with ``passes: true``: its colour, ``depth_NNNN.exr`` and ``object_id_NNNN.png``.
@@ -206,7 +244,8 @@ MAX_MOLECULES = 16
 
 
 def molecule_inputs(call: Any) -> list[str]:
-    """``params.molecules``: each one of the call's inputs, a ``.pdb``, ``.cif`` or ``.mmcif`` structure, at most
+    """``params.molecules``: each one of the call's inputs, a ``.pdb``, ``.cif`` or ``.mmcif`` structure or an
+    ``.extxyz`` or ``.xyz`` trajectory, at most
     ``MAX_MOLECULES`` and none twice; ``worker/blender_molecules.py`` imports and checks them before the call's script."""
     molecules = call.params.get("molecules") or []
     names = input_names(call)
@@ -215,6 +254,7 @@ def molecule_inputs(call: Any) -> list[str]:
     for value in molecules:
         if not isinstance(value, str) or value.startswith("-") or value not in names:
             raise _refuse("each of params.molecules is one of the call's inputs")
-        if not value.lower().endswith((".pdb", ".cif", ".mmcif")):
-            raise _refuse(f"{value} is not a structure file: params.molecules names .pdb, .cif or .mmcif inputs")
+        if not value.lower().endswith((".pdb", ".cif", ".mmcif", ".extxyz", ".xyz")):
+            raise _refuse(f"{value} is not a structure file: params.molecules names .pdb, .cif or .mmcif structures "
+                          "or .extxyz or .xyz trajectories")
     return molecules

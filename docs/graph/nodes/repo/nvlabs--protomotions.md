@@ -7,6 +7,7 @@ NVIDIA GPU framework for physics-based digital humans and humanoid robots traine
 - Source: https://github.com/nvlabs/protomotions
 - Pinned at: ad3be4df7d0841c30d2cb1e26d2a60262ce43b6d
 - Licence: Apache-2.0
+- First published 2024-09-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/NVlabs/ProtoMotions)
 - Also called: maskedmimic, physics humans
 - 'maskedmimic' also names, in rank order: `paper:maskedmimic`
 

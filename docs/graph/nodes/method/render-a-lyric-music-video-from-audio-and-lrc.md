@@ -5,7 +5,9 @@ Method · `method:render-a-lyric-music-video-from-audio-and-lrc`
 Render a music video with Remotion from an audio file, LRC lyric timings and a title: composition length from audio duration, waveform visualisation and the current lyric line shown.
 
 - Source: https://github.com/ace-music/ace-step-1.5/blob/ca1e85fe9430179831e6bc6be790c332190a3866/.claude/skills/acestep-simplemv/scripts/render-mv.sh
+- First published 2025-09-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/ACE-Music/ACE-Step-1.5)
 - Also called: lyric video, simple MV
+- 'lyric video' also names, in rank order: `skill:render-box-audio-visualizer-and-lyric-video`, `style:kinetic-typography/lyric-typography-edit`
 
 ## When to use
 

@@ -5,6 +5,7 @@ Method · `method:container-lines`
 Draw vertical guides at the content container's edges with mini corner squares for measured, structured layouts, never blocking pointer events.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/container-lines/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: container guides
 
 ## When to use

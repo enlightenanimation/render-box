@@ -9,7 +9,13 @@ Render Box (the engine) runs ops (one tool each) on its own machines and answers
 `render` (tools named `ops_list`, `call_start`, `call_wait` and so on) or over REST at `http://127.0.0.1:8080/render/...`
 with `Authorization: Bearer <key>`. `GET /health` says whether it is up. The README says where the key is.
 
-## 1. Read the ops first
+## 1. Plan the result and find the guidance
+
+For creative work, start with `render-box-planning`. Describe what the audience should see or hear, the things to protect and how to tell when the result works. Suggest a short plan before rendering. Before each step use the index to find the method and the relevant style, then read each applicable page. Reuse valid readings when nothing has changed.
+
+Look first. Define the look before any render: the goal, the style and the checks. `docs_list` with the request in plain words answers with a `grid` object when it names a kind of project or a style: the project's skill, the style's file in `docs/styles/`, and the cell between them (fit, the route of operations, the gap to expect). Read the skill and the style file before the first step and look them up again during each later step. Write only source into a world version, render each version once, judge it against its parent, and add complexity in the order the project skill gives until the brief is met.
+
+For revisions, competing ideas or work that spans calls, open `render-box-worlds` first. Reopen the accepted project or create one when authorized. Keep only the recipe, code and source assets remotely in the project. Compare each candidate against its parent and the brief. Add a step only to correct an observed problem. For a recipe world, use its exact numbered version and send `style_receipt` as well as `skill_receipt` on the open MCP. See `docs/world-render.md`.
 
 `ops_list {}` lists every op this host may run: its name, its `op_version`, its params (names, types, limits), its
 guidance, and whether it is available now. An op the host cannot run says why and what to do. Read the guidance of the
@@ -53,7 +59,7 @@ An input is `{name, url, sha256, bytes}`: `name` is the path the op sees, and pa
 
 - **A world** (best when the files will be reused or changed): `world_create {files: [...]}` with each file as
   `{path, content}` (text as it is), `{path, content_base64}` (small bytes) or `{path, url, sha256, bytes}`, then `call_start {world: {id}}` loads the world's
-  files as inputs under their paths. See `render-box-worlds`.
+  files as inputs under their paths for a legacy world. For new projects use the recipe and numeric version described in `render-box-worlds`.
 - **An upload**: `upload_slots {scope?, files: [{name, sha256, bytes}]}` answers for each file a `url` to name as the input
   and, unless `present` is true (the engine already holds the bytes), an `upload_url` to PUT the bytes to with the header
   `x-ms-blob-type: BlockBlob`, before `expires_at`. Hash the bytes yourself; the engine checks them. Name the same scope in the call, session or world write that reads it.
@@ -94,13 +100,13 @@ well inside its wall:
    (up to 20000 inputs). A row with `ref` instead of `url` is that input unchanged: pass the input itself.
 3. Keep all of a chain's calls, world writes and its `tag` in one `scope`: an output is read only in the scope of the
    call that made it. `tag_cancel` then stops the whole chain.
-4. To resume a chain, keep its state in a world: after a stage, `world_change {write: [{path, url, sha256, bytes}]}`
-   with its outputs, and start the next from the world; its version is the checkpoint. A world holds at most 2048 files
-   and a call that loads one at most 2048 inputs, so checkpoint frames once encoded, or pass them on directly.
+4. To resume a project, keep the code, recipe and source changes in numbered versions. Keep stage
+   outputs outside the project, keyed to the version and job in separate storage. Reuse unchanged steps
+   when their inputs agree. Never checkpoint build products into the source world.
 5. A key names one call, failed or not, until two days after it ends: key each stage by chain, stage and try
    (`film7.render.2`).
-6. Outputs and their links end a day after the call finishes; `call_get` answers fresh links only within that day. Put
-   what you keep longer in a world.
+6. Outputs and their links end a day after the call finishes. Use `call_get` within that day for fresh links.
+   Preserve needed results separately before expiry.
 
 ## 5. Formats
 

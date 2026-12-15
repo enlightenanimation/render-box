@@ -31,7 +31,7 @@ The ES-module bundles import the bare name `three`: the page needs an import map
 
 ## Getting the files into a page
 
-`web.capture` copies only three 0.147.0, babylon, p5, d3 and lottie beside a page (the hosted image also carries GSAP; on the open engine it is `NOT_IN_IMAGE`). Everything above must reach
+`web.capture` copies only three 0.147.0, babylon, p5, p5.brush, d3, lottie, KAPLAY, Vizzu and MapLibre (with pmtiles) beside a page (the hosted image also carries GSAP; on the open engine it is `NOT_IN_IMAGE`). Everything above must reach
 the page as an input under `vendor/`: copy it out of `/opt/tools/vendor` in an earlier `sandbox.run` (for example
 `mkdir -p out/vendor && cp -r /opt/tools/vendor/anime out/vendor/`), then name the stored files as inputs of the capture. Theatre.js's
 editor is not installed (its licence is AGPL); keyframes are hand-written state JSON, as in the image's check.
@@ -81,3 +81,5 @@ No Theatre.js editor, no GSAP-style plugins, no text on a frame, no GPU shaders 
 - Do not draw from the previous frame, or from timers, or from `Math.random`.
 - Do not iterate with `web.capture`: stills first.
 - Do not put text on a frame to explain the beat: re-stage it with light, a prop, a move or a cut.
+
+More in this folder: [`field-notes.md`](field-notes.md) (notes from published guides).

@@ -1,0 +1,12 @@
+{
+ "kind": "render.predicate.v1",
+ "success": {
+  "atom": "on",
+  "a": "body:cup",
+  "region": "tv_stand_top"
+ },
+ "native": {
+  "success": "the object rests on the goal receptacle",
+  "partial": "find the object, pick it, find the receptacle, place it: one quarter each"
+ }
+}

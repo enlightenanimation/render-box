@@ -5,6 +5,7 @@ Method · `method:plan-video-generation-requests-as-drafts-to-estimate-cost-befo
 Split a multi-provider video generation call into a draft phase that materialises resolution, duration and batch settings with unresolved media references and can price itself offline, and a finalise phase that uploads media, resolves tokens and only then sends the request.
 
 - Source: https://github.com/storytold/artcraft/blob/02f782f20aec5e375f199f0fc1030b95786d75a1/crates/api_clients/artcraft/artcraft_router/src/generate/generate_video/AGENTS.md
+- First published 2022-03-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/storytold/artcraft)
 - Also called: cost estimate before upload, draft then finalize, provider adapter, video generation router
 
 ## When to use

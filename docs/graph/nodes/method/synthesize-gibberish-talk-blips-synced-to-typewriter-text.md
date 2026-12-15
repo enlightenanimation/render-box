@@ -5,6 +5,7 @@ Method · `method:synthesize-gibberish-talk-blips-synced-to-typewriter-text`
 Give characters Animal Crossing style voices without TTS: one short pitched blip per character or word token, pitch rising on questions and falling on ellipses, timed so a typewriter reveal at the same step stays in sync.
 
 - Source: https://github.com/hakihakii/bibibobo/blob/f16f57e17abaa03d0c23ed2df9506a8703c470fe/README.en.md
+- First published 2026-11-15 (day; repository created on GitHub) · [source](https://api.github.com/repos/hakihakii/bibibobo)
 - Also called: character babble sound, talk blips, text blip audio
 
 ## When to use

@@ -4,14 +4,9 @@ Tool or engine · `tool:phaser`
 
 Phaser, a 2D HTML5 game framework with physics, sprites and input handling.
 
-- Source: npm:phaser@4.2.1
-- Pinned at: 4.2.1
-- Licence: MIT
-- Status: in the open image
-
-## Links
-
-- requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- Source: no primary locator meeting the rule for this node type has been verified
+- Status: named, not yet described
+- First published 2014-02-17 (day; package created on npm) · [source](https://www.npmjs.com/package/phaser?activeTab=versions)
 
 ## Linked from
 
@@ -26,4 +21,3 @@ Phaser, a 2D HTML5 game framework with physics, sprites and input handling.
 - [melonJS](../repo/melonjs--melonjs.md) (`repo:melonjs/melonjs`) alternative to this
 - [game-creator](../repo/playableintelligence--game-creator.md) (`repo:playableintelligence/game-creator`) uses this
 - [VibeGame](../repo/tettethu--vibegame.md) (`repo:tettethu/vibegame`) uses this
-- [render-box-game-engines-physics](../skill/render-box-game-engines-physics.md) (`skill:render-box-game-engines-physics`) uses this

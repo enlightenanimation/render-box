@@ -8,6 +8,7 @@ The Open Asset Import Library (mesh files of many formats), as a cmeel wheel.
 - Pinned at: 6.0.5
 - Licence: BSD-3-Clause
 - Status: in the open image
+- First published 2022-09-29 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/cmeel-assimp/#history)
 
 ## Links
 

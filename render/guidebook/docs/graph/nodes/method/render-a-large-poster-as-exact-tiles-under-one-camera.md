@@ -5,6 +5,7 @@ Method · `method:render-a-large-poster-as-exact-tiles-under-one-camera`
 Split a very large path-traced plate into non-overlapping tiles that share one global camera and pixel grid, so tiles join without feathering, and feed thematic colour as an aligned RGBA raster rather than a post-render overlay.
 
 - Source: https://github.com/milos-agathon/forge3d/blob/85b620c58c88c483c0e221381b3cce212cc53df5/.claude/skills/map-maker/references/recipes.md
+- First published 2025-07-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/milos-agathon/forge3d)
 - Also called: large plate rendering, poster render tiles, terrain poster, tiled render
 
 ## When to use

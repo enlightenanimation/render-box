@@ -5,7 +5,9 @@ Method · `method:build-a-sourced-visual-explainer-with-proposal-and-independent
 Teach how a system works with a guided, chaptered animation and an interactive explorer: research primary sources first, propose two or three approaches with references, label simplifications, list sources on the page, and have a separate reviewer check each part before delivery.
 
 - Source: https://github.com/andrewalumkal/visuallearning.skill/blob/14799af2bc34327888472a17d6e8a5b48423870f/SKILL.md
+- First published 2026-10-16 (day; repository created on GitHub) · [source](https://api.github.com/repos/andrewalumkal/VisualLearning.Skill)
 - Also called: animated explainer, interactive explorer, visual learning
+- 'animated explainer' also names, in rank order: `pipeline:documentary-explainer`
 
 ## When to use
 

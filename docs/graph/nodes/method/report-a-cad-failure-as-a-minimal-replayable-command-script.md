@@ -5,6 +5,7 @@ Method · `method:report-a-cad-failure-as-a-minimal-replayable-command-script`
 Turn a user complaint into a bug report that reproduces in a fresh design: version, exact message and numbers, a shortest command script, expected versus actual, and a screenshot; state what was seen, never a guessed cause.
 
 - Source: https://github.com/tangency-labs/solidcraft/blob/3ccfe251c9463648fb1b5e9bd82434a1770e7d87/skills/solidcraft-reporting/SKILL.md
+- First published 2026-10-07 (day; repository created on GitHub) · [source](https://api.github.com/repos/tangency-labs/solidcraft)
 - Also called: bug report template, minimal repro, repro first
 
 ## When to use

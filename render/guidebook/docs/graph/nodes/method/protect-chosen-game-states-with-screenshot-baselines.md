@@ -5,6 +5,7 @@ Method · `method:protect-chosen-game-states-with-screenshot-baselines`
 Add screenshot baselines only for two to five valuable, seedable states (active play desktop and mobile, pause, fail, signature scene), and defer them for random or particle-dominated scenes.
 
 - Source: https://github.com/majidmanzarpour/threejs-game-skills/blob/04a71a7ceac0e144a7977f9e60df1cb7520bf5b4/skills/threejs-qa-release/references/visual-test-harness.md
+- First published 2026-06-14 (day; repository created on GitHub) · [source](https://api.github.com/repos/majidmanzarpour/threejs-game-skills)
 - Also called: golden images, screenshot baseline, visual regression
 - 'visual regression' also names, in rank order: `verifier:ssim-matched-resolution-screenshot`, `verifier:remotion-web-renderer-cross-browser-fixture-snapshots`, `verifier:cross-engine-frame-diff-with-recorded-review`, `verifier:seeded-deterministic-screenshot-regression`
 

@@ -7,6 +7,7 @@ Infinite canvas SDK for drawing and diagram apps.
 - Source: https://github.com/tldraw/tldraw
 - Pinned at: 18a8c5a50b37aa90c443b994d60162dee14ee721
 - Licence: unknown
+- First published 2021-05-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/tldraw/tldraw)
 
 ## Links
 

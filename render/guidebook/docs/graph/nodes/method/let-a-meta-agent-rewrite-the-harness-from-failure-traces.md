@@ -6,6 +6,7 @@ A second agent reads the task agent's failed trajectories and edits the harness 
 
 - Source: https://github.com/kevinrgu/autoagent/blob/d18485adea0b3f0d8e8ab6085dc70f0f2143ac78/program.md
 - Status: proposed
+- First published 2026-04-02 (day; repository created on GitHub) · [source](https://api.github.com/repos/thirdlayerinc/autoagent)
 - Also called: AutoAgent, harness engineering loop, self-optimising harness
 - 'autoagent' also names, in rank order: `repo:kevinrgu/autoagent`
 

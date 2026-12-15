@@ -5,9 +5,11 @@ Method · `method:write-only-the-figure-against-a-fixed-scene-kernel-with-a-size
 Ship a frozen kernel (camera, lights, shadows, motion loop, pointer) and page; the agent writes one small scene file within a budget set by the target size (hero, card, mini), from a one-line concept, and builds, validates and looks at it headless.
 
 - Source: https://github.com/educlopez/diorama/blob/96ae64bcc77a6b37c865dccdc21a30088a96be76/skills/diorama/SKILL.md
+- First published 2026-10-16 (day; repository created on GitHub) · [source](https://api.github.com/repos/educlopez/diorama)
 - Also called: diorama, empty state illustration, fixed kernel, isometric illustration, toy town
 - 'diorama' also names, in rank order: `repo:leduardo99/diorama`, `repo:sloemo01/diorama`, `repo:educlopez/diorama`
-- 'isometric illustration' also names, in rank order: `method:explain-a-concept-as-a-crafted-isometric-physical-object`
+- 'isometric illustration' also names, in rank order: `style:isometric-and-miniature`, `method:explain-a-concept-as-a-crafted-isometric-physical-object`, `style:isometric-and-miniature/isometric-tech-illustration`
+- 'toy town' also names, in rank order: `style:isometric-and-miniature`
 
 ## When to use
 

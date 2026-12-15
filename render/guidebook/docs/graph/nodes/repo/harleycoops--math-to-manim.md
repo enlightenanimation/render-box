@@ -7,6 +7,7 @@ Expands a short math prompt into a detailed scene plan, then Manim code.
 - Source: https://github.com/HarleyCoops/Math-To-Manim
 - Pinned at: 67c3b4e32994394b131af787bf2c7e4f41631d92
 - Licence: MIT
+- First published 2025-01-20 (day; repository created on GitHub) · [source](https://api.github.com/repos/HarleyCoops/Math-To-Manim)
 - Also called: prompt expansion manim
 
 ## Links

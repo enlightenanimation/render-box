@@ -8,6 +8,7 @@ Spatial index (libspatialindex bindings) trimesh uses for fast containment and n
 - Pinned at: 1.4.1
 - Licence: MIT
 - Status: in the open image
+- First published 2007-04-13 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/rtree/#history)
 
 ## Links
 

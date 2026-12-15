@@ -5,6 +5,7 @@ Method · `method:direct-a-threejs-game-build-through-routed-specialist-skills`
 A director skill owns scope and one consolidated verification pass, loads specialist skills phase by phase (gameplay, graphics, VFX, UI, asset generation, debug, QA), delegates to at most two workers with separate files, and keeps a progress file.
 
 - Source: https://github.com/majidmanzarpour/threejs-game-skills/blob/8cbda8bbfeb9b47b4c683bc32edb9bf04e3e16e2/AGENTS.md
+- First published 2026-06-14 (day; repository created on GitHub) · [source](https://api.github.com/repos/majidmanzarpour/threejs-game-skills)
 - Also called: game build orchestration, specialist skill routing, threejs game director
 
 ## When to use

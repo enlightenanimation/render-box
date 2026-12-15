@@ -7,6 +7,7 @@ Skill and toolkit turning images, videos, sketches, models, audio or text into p
 - Source: https://github.com/gokayfem/reference-to-game
 - Pinned at: 6a00e491f578bbfcbdba45f0c7bddf4693016e61
 - Licence: MIT
+- First published 2026-11-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/gokayfem/reference-to-game)
 - Also called: reference to game
 - 'reference to game' also names, in rank order: `method:build-a-playable-game-from-visual-references-with-evidence`
 

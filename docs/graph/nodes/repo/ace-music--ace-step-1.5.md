@@ -7,11 +7,14 @@ Open music generation foundation model producing full songs from text and lyrics
 - Source: https://github.com/ace-music/ace-step-1.5
 - Pinned at: ca1e85fe9430179831e6bc6be790c332190a3866
 - Licence: MIT
+- First published 2025-09-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/ACE-Music/ACE-Step-1.5)
 - Also called: ACE-Step, music generation
 
 ## Links
 
 - requires [MIT](../licence/mit.md) (`licence:mit`): licence field: MIT
+- serves [render-box-music-video](../skill/render-box-music-video.md) (`skill:render-box-music-video`): docs/index/grid-toolkits.jsonl:12
+- serves [render-box-product-ad](../skill/render-box-product-ad.md) (`skill:render-box-product-ad`): docs/index/grid-toolkits.jsonl:12
 
 ## Linked from
 

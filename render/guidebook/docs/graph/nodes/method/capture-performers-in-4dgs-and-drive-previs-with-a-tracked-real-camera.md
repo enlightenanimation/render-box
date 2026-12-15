@@ -5,6 +5,7 @@ Method · `method:capture-performers-in-4dgs-and-drive-previs-with-a-tracked-rea
 Put a 4D-Gaussian-splat capture of a real actor in Blender and move the camera from a phone so subtle acting and real shake carry into the generated shot.
 
 - Source: no primary locator meeting the rule for this node type has been verified
+- First published: unknown (no locator is recorded for it)
 - Also called: 4DGS previs, volumetric performer previs
 
 ## When to use

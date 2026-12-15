@@ -5,6 +5,7 @@ Method · `method:compare-renderer-tiers-at-equal-error-separating-noise-from-bi
 Compare a renderer to a reference at two sample counts; if error falls about 4x from 256 to 1,024 samples it is noise-limited and an equal-error speed ratio can be extrapolated, otherwise call it bias-limited and report raw values only.
 
 - Source: https://github.com/codepawl/crucible/blob/182149234edad5b8a123f7a87917ce2d8ef95cbd/bench/tiers/README.md
+- First published 2026-10-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/codepawl/crucible)
 - Also called: bias vs noise, equal error comparison, path tracer benchmark, relmse
 
 ## When to use

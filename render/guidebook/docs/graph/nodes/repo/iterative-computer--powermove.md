@@ -7,6 +7,7 @@ Open Rust video editor designed for agents to drive and rewrite: grading, ProRes
 - Source: https://github.com/iterative-computer/powermove
 - Pinned at: 4c7377b659cadc9714f53b977c3a0462cb612615
 - Licence: AGPL-3.0
+- First published 2026-08-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/iterative-computer/powermove)
 - Also called: agent native video editor
 
 ## Links

@@ -5,6 +5,7 @@ Method · `method:write-marimo-notebooks-as-reactive-python-files`
 Write analysis as a marimo notebook (a plain .py of cells returning their names), convert Jupyter first with the converter, and check WASM compatibility before exporting to the browser.
 
 - Source: https://github.com/autonomous-ai/openharness/blob/3a347819fc7c4cd2089b728e0cc3d3d3670b15a2/store/agents/marimo/AGENTS.md
+- First published 2026-08-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/autonomous-ai/openharness)
 - Also called: anywidget, jupyter to marimo, marimo, reactive notebook
 - 'marimo' also names, in rank order: `tool:marimo`
 

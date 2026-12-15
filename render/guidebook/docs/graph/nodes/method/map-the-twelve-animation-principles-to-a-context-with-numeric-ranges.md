@@ -5,9 +5,11 @@ Method · `method:map-the-twelve-animation-principles-to-a-context-with-numeric-
 Pick a lens (domain, UI element, animation type, duration band, tool, problem) and map each classic animation principle to concrete durations, easing curves, squash amounts, stagger and accessibility cuts.
 
 - Source: https://github.com/dylantarre/animation-principles/tree/83597134ba8ff59838270f94d7ac7282ffa3b54d
+- First published 2025-12-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/dylantarre/animation-principles)
 - Also called: disney principles, easing, motion design, ui animation timing
 - 'disney principles' also names, in rank order: `method:vectorize-a-logo-for-motion-before-animating`, `repo:dylantarre/animation-principles`
-- 'motion design' also names, in rank order: `method:write-a-motion-thesis-before-animating-an-interface`
+- 'easing' also names, in rank order: `style:motion-graphics`
+- 'motion design' also names, in rank order: `style:motion-graphics`, `method:write-a-motion-thesis-before-animating-an-interface`
 
 ## When to use
 

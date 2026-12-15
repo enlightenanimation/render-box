@@ -5,6 +5,7 @@ Method · `method:choose-relay-or-server-authoritative-multiplayer-for-a-web-gam
 Use a relay with automatic smoothing and object ownership for cooperative or casual shared worlds; use a server-run room module where clients send only input and the server decides moves and hits with lag compensation when cheating matters.
 
 - Source: https://github.com/genex-games/genex-desktop/blob/f33e5bc13337ac0c086447a86b00eec00d6d9e66/src/plugins/genex/skills/genex-authoritative-multiplayer/SKILL.md
+- First published 2026-10-02 (day; repository created on GitHub) · [source](https://api.github.com/repos/genex-games/genex-desktop)
 - Also called: lag compensation, multiplayer architecture, server authoritative
 
 ## When to use

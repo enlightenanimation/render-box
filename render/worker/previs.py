@@ -123,8 +123,11 @@ THRESHOLDS: dict[str, Any] = {
     "headroom": {"EWS": [0.0, 0.6], "WS": [0.03, 0.30], "MWS": [0.04, 0.20], "MS": [0.05, 0.15],
                  "MCU": [0.05, 0.10], "CU": [0.0, 0.06], "ECU": None},
     "horizon_px": 2.0, "vp_share": 0.01, "figure_scale": 0.03, "feet_share": 0.03, "seam_delta_e": 6.0,
-    "key_deg": 15.0,
+    "key_deg": 15.0, "projection_grazing": 0.25, "projection_in_view": 0.9,
 }
+
+#: The files a matte layer's ``geometry`` may be: the painting is projected from the camera onto these meshes.
+GEOMETRY_SUFFIXES = (".glb", ".gltf", ".obj", ".blend")
 
 
 class SceneError(ValueError):
@@ -436,9 +439,20 @@ def validate_matte(doc: Any) -> dict[str, Any]:
         _need(isinstance(seams, list) and set(seams) <= {"left", "right", "top", "bottom"}, f"{where}.seams",
               "lists left, right, top or bottom")
         _need(row.get("key_azimuth_deg") is None or _num(row["key_azimuth_deg"]), f"{where}.key_azimuth_deg", "is degrees")
+        geometry = row.get("geometry")
+        if geometry is not None:
+            _need(isinstance(geometry, str) and geometry.lower().endswith(GEOMETRY_SUFFIXES), f"{where}.geometry",
+                  f"is a {', '.join(GEOMETRY_SUFFIXES)} file of the call's inputs")
+            _file(geometry, f"{where}.geometry")
+            _need(not seams, f"{where}.seams", "belong to a card; a layer projected on geometry has none")
+        objects = row.get("objects")
+        _need(objects is None or (geometry is not None and isinstance(objects, list) and 1 <= len(objects) <= 64
+                                  and all(isinstance(o, str) and 0 < len(o) <= 63 for o in objects)),
+              f"{where}.objects", "names 1 to 64 meshes of the layer's geometry (only with geometry)")
         layers.append({"id": row["id"], "image": _file(row.get("image"), f"{where}.image"), "depth_m": row["depth_m"],
                        "horizon_y": horizon, "vanishing_points": vps, "seams": list(seams),
-                       "key_azimuth_deg": row.get("key_azimuth_deg")})
+                       "key_azimuth_deg": row.get("key_azimuth_deg"), "geometry": geometry,
+                       "objects": list(objects) if objects else None})
     _unique(layers, "layers")
     out["layers"] = layers
     figures = []
@@ -476,6 +490,7 @@ def scene_files(doc: Mapping[str, Any]) -> list[str]:
     names: list[str] = []
     if doc.get("schema") == MATTE_SCHEMA:
         names += [la["image"] for la in doc["layers"]]
+        names += [la["geometry"] for la in doc["layers"] if la.get("geometry")]
     else:
         names += [p["image"] for p in doc["set"] if p.get("image")]
         names += [b["src"] for f in doc["figures"] for b in f["body"]]
@@ -995,16 +1010,19 @@ def matte_checks(matte: Mapping[str, Any], dump: Mapping[str, Any], sample: Call
     if line is None:
         out.add("X01_horizon", "blocker", None, None, th["horizon_px"], reason="the camera looks straight up or down")
     else:
-        bad, seen = [], 0
+        bad, seen, worst = [], 0, 0.0
         for layer in matte["layers"]:
             if layer["horizon_y"] is None:
                 continue
             seen += 1
             off = max(abs(layer["horizon_y"][0] - line[0] * h), abs(layer["horizon_y"][1] - line[1] * h))
+            worst = max(worst, off)
             if off > th["horizon_px"]:
                 bad.append({"layer": layer["id"], "painted": layer["horizon_y"],
                             "camera": [round(line[0] * h, 2), round(line[1] * h, 2)], "off_px": round(off, 2)})
-        out.add("X01_horizon", "blocker", None if not seen else not bad, len(bad) if seen else None, th["horizon_px"],
+        # The value is the reading in the limit's units (the worst gap in pixels), never a count of layers: a judge's
+        # hint reads value against limit for its direction (farm loop cell, 14 Dec: "reads 1 against 2, drive it up").
+        out.add("X01_horizon", "blocker", None if not seen else not bad, round(worst, 2) if seen else None, th["horizon_px"],
                 bad, reason=None if seen else "no layer gives its painted horizon")
     bad, seen = [], 0
     for layer in matte["layers"]:
@@ -1025,7 +1043,7 @@ def matte_checks(matte: Mapping[str, Any], dump: Mapping[str, Any], sample: Call
             th["vp_share"], bad, reason=None if seen else "no layer gives its vanishing points")
     figures = (dump.get("figures") or {})
     cam_z = _location(frame)[2] - matte["ground_z"]
-    scale_bad, feet_bad, measured = [], [], 0
+    scale_bad, feet_bad, measured, scale_worst = [], [], 0, 0.0
     layers = {la["id"]: la for la in matte["layers"]}
     for fig in matte["figures"]:
         d = figures.get(fig["id"])
@@ -1047,11 +1065,14 @@ def matte_checks(matte: Mapping[str, Any], dump: Mapping[str, Any], sample: Call
             continue
         ratio = (d["feet"][1] - hv) / tall
         want = cam_z / d.get("height_m", fig["height_m"])
+        scale_worst = max(scale_worst, abs(ratio - want) / want)
         if abs(ratio - want) > th["figure_scale"] * want:
             scale_bad.append({"figure": fig["id"], "horizon_crosses_at": round(ratio, 4), "camera_height_over_figure":
                               round(want, 4), "against": "painted horizon" if painted is not None else "camera horizon"})
     has = bool(matte["figures"])
-    out.add("X03_figure_scale", "blocker", None if not has else not scale_bad, len(scale_bad) if has else None,
+    unmeasured = any("problem" in b for b in scale_bad)   # a figure with no reading has no gap to give
+    out.add("X03_figure_scale", "blocker", None if not has else not scale_bad,
+            (len(scale_bad) if unmeasured else round(scale_worst, 4)) if has else None,
             th["figure_scale"], scale_bad, reason=None if has else "no figures")
     out.add("X04_feet_on_ground", "blocker", None if not measured else not feet_bad, len(feet_bad) if measured else None,
             th["feet_share"], feet_bad, reason=None if measured else "no figure was dumped")
@@ -1072,10 +1093,21 @@ def matte_checks(matte: Mapping[str, Any], dump: Mapping[str, Any], sample: Call
     out.add("X05_seams", "blocker", None if not declared else not seams, len(seams) if declared else None,
             th["seam_delta_e"], seams, reason=None if declared else "no layer declares a seam")
     keyed = [la for la in matte["layers"] if la["key_azimuth_deg"] is not None]
+    gap = lambda la: abs((la["key_azimuth_deg"] - matte["key"]["azimuth_deg"] + 180) % 360 - 180)  # noqa: E731
     off = [{"layer": la["id"], "painted": la["key_azimuth_deg"], "key": matte["key"]["azimuth_deg"]}
-           for la in keyed if abs((la["key_azimuth_deg"] - matte["key"]["azimuth_deg"] + 180) % 360 - 180) > th["key_deg"]]
-    out.add("X06_key_light", "warning", None if not keyed else not off, len(off) if keyed else None, th["key_deg"], off,
+           for la in keyed if gap(la) > th["key_deg"]]
+    out.add("X06_key_light", "warning", None if not keyed else not off, round(max(map(gap, keyed)), 2) if keyed else None,
+            th["key_deg"], off,
             reason=None if keyed else "no layer gives the sun it was painted under")
+    projected, stretched = [la for la in matte["layers"] if la.get("geometry")], []
+    for layer in projected:
+        facts = ((dump.get("layers") or {}).get(layer["id"]) or {}).get("projected")
+        if not isinstance(facts, Mapping):
+            stretched.append({"layer": layer["id"], "problem": "not dumped"})
+        elif facts.get("grazing", 0) > th["projection_grazing"] or facts.get("in_view", 1) < th["projection_in_view"]:
+            stretched.append({"layer": layer["id"], "grazing": facts.get("grazing"), "in_view": facts.get("in_view")})
+    out.add("X07_projection", "warning", None if not projected else not stretched, len(stretched) if projected else None,
+            th["projection_grazing"], stretched, reason=None if projected else "no layer is projected on geometry")
     extra = {"matte": {"layers": len(matte["layers"]), "figures": len(matte["figures"]), "seams_measured": measured_edges,
                        "horizon": None if line is None else [round(line[0] * h, 2), round(line[1] * h, 2)]}}
     return out.rows, out.quality, th, extra, out.events

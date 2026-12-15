@@ -5,6 +5,7 @@ Method · `method:grade-log-footage-then-match-cameras-to-a-reference`
 Convert log clips to Rec.709 first, then match every camera to the best-exposed main camera in order exposure/contrast, white balance, then shadows, highlights and saturation, one grade per camera, before any named look at moderate strength.
 
 - Source: https://github.com/iterative-computer/powermove/blob/4c7377b659cadc9714f53b977c3a0462cb612615/apps/native/crates/agents/skills/color-match/SKILL.md
+- First published 2026-08-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/iterative-computer/powermove)
 - Also called: color match cameras, log to rec709, multicam grade, shot matching
 
 ## When to use

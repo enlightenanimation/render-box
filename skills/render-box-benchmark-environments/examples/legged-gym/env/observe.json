@@ -1,0 +1,50 @@
+{
+ "keys": [
+  {
+   "name": "joint_positions",
+   "read": "qpos",
+   "minus": "default",
+   "dim": 19
+  }
+ ],
+ "not_in_the_form": [
+  {
+   "key": {
+    "name": "base_angular_velocity",
+    "read": "gyro in the base frame",
+    "dim": 3
+   }
+  },
+  {
+   "key": {
+    "name": "projected_gravity",
+    "read": "gravity direction in the base frame",
+    "dim": 3
+   }
+  },
+  {
+   "key": {
+    "name": "command",
+    "read": "vx, vy, wz",
+    "dim": 3
+   }
+  },
+  {
+   "key": {
+    "name": "joint_velocities",
+    "read": "qvel of the joints",
+    "dim": 12
+   }
+  },
+  {
+   "key": {
+    "name": "last_action",
+    "read": "the previous action",
+    "dim": 12
+   }
+  },
+  {
+   "cameras": []
+  }
+ ]
+}

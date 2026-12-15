@@ -5,6 +5,7 @@ Method · `method:author-and-validate-robot-description-files-before-simulator-h
 Write URDF, SDFormat and MoveIt SRDF with explicit frames, limits, inertials and mesh references, validate each, and only then hand them to a simulator or planner.
 
 - Source: https://github.com/autonomous-ai/openharness/blob/3a347819fc7c4cd2089b728e0cc3d3d3670b15a2/store/agents/text-to-cad/skills/sdf/SKILL.md
+- First published 2026-08-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/autonomous-ai/openharness)
 - Also called: gazebo, moveit, sdformat, srdf, urdf
 - 'gazebo' also names, in rank order: `repo:gazebosim/gz-sim`
 - 'srdf' also names, in rank order: `format:srdf`

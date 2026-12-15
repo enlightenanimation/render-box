@@ -7,6 +7,7 @@ SEELE EVA01 open weights: prompt or one image to a game-style GLB; one Qwen3-VL 
 - Source: https://github.com/SeeleAI/OpenEVA
 - Pinned at: 961a488b613caa3ded6505bf6edbafe4cf97af56
 - Licence: unknown
+- First published 2026-06-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/SeeleAI/OpenEVA)
 
 ## Links
 

@@ -5,6 +5,7 @@ Method · `method:choose-document-extraction-output-by-its-consumer`
 Pick the envelope (text/json) and the content rendering (plain/markdown/html/djot/doctags) of an extraction by who reads it next, and batch many files under one shared config.
 
 - Source: https://github.com/xberg-io/xberg/blob/dfaf4e8e2fdbdc543046138d08cf65bd01a9013e/CHANGELOG.md
+- First published 2025-01-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/xberg-io/xberg)
 - Also called: batch extraction, content format, document extraction, kreuzberg, pdf to markdown, xberg
 - 'document extraction' also names, in rank order: `repo:xberg-io/xberg`
 - 'kreuzberg' also names, in rank order: `tool:xberg`

@@ -7,6 +7,7 @@ Path tracing for three.js scenes with shadows, bounce light and emissive lights,
 - Source: https://github.com/meshy-dev/threert
 - Pinned at: 127d7a4ab563bf6ea71d372011845701d70b9604
 - Licence: MIT
+- First published 2026-11-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/meshy-dev/ThreeRT)
 - Also called: three.js path tracer
 
 ## Links

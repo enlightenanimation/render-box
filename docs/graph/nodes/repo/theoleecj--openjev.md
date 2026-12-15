@@ -7,6 +7,7 @@ Independent 'semantic ifs' from open models on a home 3090: fast typed decisions
 - Source: https://github.com/TheoLeeCJ/openjev
 - Pinned at: 23cf1f39fc9534fe81437200959b6dfc7106e45a
 - Licence: MIT
+- First published 2026-09-16 (day; repository created on GitHub) · [source](https://api.github.com/repos/TheoLeeCJ/SemIf-OpenJev)
 - Also called: openjev
 
 ## Links

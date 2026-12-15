@@ -7,6 +7,7 @@ Go vector graphics library: paths, text shaping and layout, rendering to PNG, SV
 - Source: https://github.com/tdewolff/canvas
 - Pinned at: 891200a8cf2be9ef1245cdd063fbfe17d68e8aec
 - Licence: MIT
+- First published 2017-05-20 (day; repository created on GitHub) · [source](https://api.github.com/repos/tdewolff/canvas)
 - Also called: go canvas, go vector graphics, svg pdf renderer go
 
 ## Links

@@ -9,7 +9,7 @@ from statistics import median
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from identity_common import as_input, check_consent, consent_template, make_client, upload_checked  # noqa: E402
+from identity_common import as_input, check_consent, consent_template, engine_record, make_client, upload_checked  # noqa: E402
 
 ROLES = ("donor", "performer", "others")
 MODES = {"swap": ("video.face_replace", "video.face_match"),
@@ -107,15 +107,18 @@ def _ref(plate, role):
     return as_input(role + Path(plate["path"]).suffix, plate)
 
 
-def process(api, approved: dict, mode: str, track: int, frames: int) -> dict:
-    """Run on the approved uploads. Use signed outputs directly, never write a key to the summary."""
+def process(api, approved: dict, mode: str, track: int, frames: int, grant=None) -> dict:
+    """Run on the approved uploads. Use signed outputs directly, never write a key to the summary. ``grant(op, label,
+    **inputs)`` uploads the engine's consent record for one call; the engine refuses a call without it."""
     video, donor = approved["video"], approved["donor"]
     summary = {"mode": mode, "altered": mode != "align", "status": "hold", "notes": []}
     plate = donor
     if mode == "animate":
+        ok = [grant("video.portrait_animate", "portrait", source=donor, driving=video)] if grant else []
         portrait = api.run("video.portrait_animate",
                            {"source": donor["name"], "driving": video["name"], "motion": "expression",
-                            "max_frames": frames}, "portrait", inputs=[donor, video])
+                            "max_frames": frames, **({"consent": ok[0]["name"]} if ok else {})}, "portrait",
+                           inputs=[donor, video, *ok])
         check = _read(api, portrait, "metrics.json", "portrait")
         required = {"identity_cosine", "expression_error", "outside_face_unchanged", "flicker_levels"}
         passed = {c["id"] for c in check["checks"] if c["kind"] == "blocker" and c["status"] == "pass"}
@@ -132,6 +135,10 @@ def process(api, approved: dict, mode: str, track: int, frames: int) -> dict:
         if "occlusion" in approved:
             params["occlusion"] = approved["occlusion"]["name"]
             inputs.append(approved["occlusion"])
+        if grant:
+            ok = grant("video.face_replace", "swap", video=video, donor=plate)
+            params["consent"] = ok["name"]
+            inputs.append(ok)
         swap = api.run("video.face_replace", params, "swap", inputs=inputs)
         report = _read(api, swap, "report.json", "swap")
         if (report["op"] != "video.face_replace" or report["mode"] != "full" or report["track"] != track
@@ -209,7 +216,8 @@ def main(argv=None):
     hashes = check_consent(a.consent, files, ROLES, a.project, scope=scope)
     api = make_client(a.url, a.key_env, a.out, "face-swap")
     api.require(MODES[a.mode])
-    summary = process(api, upload_checked(api, files, hashes), a.mode, a.track, a.max_frames)
+    summary = process(api, upload_checked(api, files, hashes), a.mode, a.track, a.max_frames,
+                      grant=lambda op, label, **slots: engine_record(api, a.consent, a.project, op, label, **slots))
     api.r.save("review.json", json.dumps(summary, indent=2, allow_nan=False).encode())
     print(summary["status"])
     return 0 if summary["status"] == "consistent" else 2

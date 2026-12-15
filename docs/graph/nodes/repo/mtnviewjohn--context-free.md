@@ -7,6 +7,7 @@ C++ generative art program: write a context-free grammar and it draws images of 
 - Source: https://github.com/mtnviewjohn/context-free
 - Pinned at: 6fc911ebe3e01ae7865e3c9f976e24bb1c782c8f
 - Licence: GPL-2.0
+- First published 2015-03-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/MtnViewJohn/context-free)
 - Also called: cfdg, shape grammar
 
 ## Links

@@ -5,6 +5,7 @@ Method · `method:rewrite-short-video-prompts-general-to-specific-with-standard-
 Expand a terse video prompt into an objective description ordered subject and scene first, then details, with camera moves mapped to a fixed vocabulary and none invented.
 
 - Source: https://github.com/tencent-hunyuan/hy-worldplay/blob/033ec318b275c5db8130459a964a1d6206f0bcab/hyvideo/utils/rewrite/t2v_prompt.py
+- First published 2025-12-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/Tencent-Hunyuan/HY-WorldPlay)
 - Also called: hunyuan video rewriter, prompt expansion video
 
 ## When to use

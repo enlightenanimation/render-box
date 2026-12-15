@@ -7,6 +7,7 @@ Command-line photogrammetry for drone, balloon or kite images: classified point 
 - Source: https://github.com/OpenDroneMap/ODM
 - Pinned at: 95bc0d8aab78f8ac1bfb324000958f294479a8e6
 - Licence: AGPL-3.0-only
+- First published 2014-09-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/OpenDroneMap/ODM)
 
 ## Links
 

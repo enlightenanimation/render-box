@@ -7,6 +7,7 @@ Framework-free loaders and writers for 3D, point cloud, geospatial, tabular and 
 - Source: https://github.com/visgl/loaders.gl
 - Pinned at: 7965951d56551b5abfe4858a9bcf71b0348c19f1
 - Licence: MIT
+- First published 2018-09-07 (day; repository created on GitHub) · [source](https://api.github.com/repos/visgl/loaders.gl)
 
 ## Links
 

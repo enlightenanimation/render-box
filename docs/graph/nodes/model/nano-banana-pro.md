@@ -6,6 +6,7 @@ Google closed image generation and editing model (Gemini image); popular for pho
 
 - Source: https://blog.google/intl/ja-jp/company-news/technology/nano-banana-pro/
 - Licence: proprietary
+- First published 2025-11-20 (day; publication date the page declares) · [source](https://blog.google/intl/ja-jp/company-news/technology/nano-banana-pro/)
 - Also called: Gemini 3 Pro Image
 
 ## Links

@@ -7,6 +7,7 @@ Agent toolkit that builds LEGO models as LDraw MPD files from JSON placement pla
 - Source: https://github.com/anteloc/ldraw-nova
 - Pinned at: 4070dfeab438a75719a9777b49be52a38c654f2b
 - Licence: AGPL-3.0
+- First published 2026-09-23 (day; repository created on GitHub) · [source](https://api.github.com/repos/anteloc/ldraw-nova)
 - Also called: brick model generation, ldraw, ldraw agent, ldraw-agent, ldraw-xray, lego agent, lego generator
 - 'ldraw' also names, in rank order: `format:ldraw`
 - 'ldraw xray' also names, in rank order: `method:inspect-ldraw-sections-on-labelled-xray-boards`

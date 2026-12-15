@@ -5,6 +5,7 @@ Method · `method:approve-style-frames-then-split-chapters-to-subagents-with-sea
 Production brief: get style frames, a short sample and music options approved first, then give each chapter to one subagent owning its own files, with contact sheets and seam frame checks.
 
 - Source: https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/prompts/thinkszyg-886066.md
+- First published 2026-09-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/yihui-dev/awesome-opus5-5-videos)
 - Also called: contact sheet check, style frames first, subagent per chapter
 
 ## When to use

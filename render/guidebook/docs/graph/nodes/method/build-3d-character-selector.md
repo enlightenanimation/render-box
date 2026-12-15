@@ -5,6 +5,7 @@ Method · `method:build-3d-character-selector`
 Create characters from identity and full-body references, keep a high master and a budgeted browser GLB, and build a selection screen that frames the full body beside measured controls with token-guarded asynchronous swaps.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-development/build-3d-character-selector/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: GLB characters, character select, roster screen
 
 ## When to use

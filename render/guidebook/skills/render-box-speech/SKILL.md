@@ -9,7 +9,7 @@ Read `render-box` first for the call flow, and `render-box-identity` before `aud
 `audio.voice_convert`. On the hosted Render Box `audio.speak` makes takes; in the open image they come from outside
 the engine (see `render-box-generators`). This skill decides which take is right and lines it up with picture. You cannot hear a take, so a take is "right" only when its transcript, timing,
 pitch and level are measured and match the direction. Picture and sound carry the story: a line that does not land is
-redone as a take, never patched with a caption or text on a frame (frames are film, not slides).
+redone as a take, never patched with a caption or text on a frame (frames are film, not slides). More in this folder: [`lane-lip-sync.md`](lane-lip-sync.md) (lip sync: today and not available yet), [`lane-voice-cleanup-and-audio-fx.md`](lane-voice-cleanup-and-audio-fx.md) (voice cleanup and audio fx: today and not available yet).
 
 ## Tools
 
@@ -133,7 +133,6 @@ choose a closer duration. Verify the words with `audio.line_check` on `out/mix.w
 - **Keep every take and its numbers.** A retake is compared against the kept ones, not regenerated from memory.
 
 ## Worked example (illustrative numbers)
-
 Line `d03`, "Same time tomorrow?", direction: quiet, slightly amused, `final_contour: rise`, `pace_wps` 2.0. Eight
 takes. Take 2's transcript read "same time to borrow": rejected. Take 5 peaked at -0.4 dBFS: rejected. Take 4: exact
 match, 3 words over 1.42 s (2.1 words a second), no undirected gap over 0.12 s; the directed pause after *time*
@@ -143,8 +142,9 @@ measured 0.21 s (target 0.25), median F0 212 Hz (spec neutral 204 Hz, 0.7 semito
 No word starts with P, B or M, so the closure check reports `not_applicable` with that reason.
 
 ## Do not
-
 - Trust `language` auto-detect on short lines, or a transcript from music-heavy audio.
 - Use the mix's transcript to choose a take: music raises the error rate; choose on the dry take.
 - Time-stretch a take to fit a cut: re-time the cut or regenerate with a new pace instruction.
 - Run Rhubarb without the dialogue text, or on arm64 (it is not there).
+
+**Model choice: newest first.** Each operation row in `render_ops` lists its models with the date each was first published, newest first. Take the newest that fits the licence and size rules; an older one only for the advantage its entry names (`older_wins_when` in `docs/index/model-groups.json`: a vertical task, a measured quality edge, size or speed). The dated list is in what is inside (`docs/ml-models.md#models-by-first-publication-newest-first`).

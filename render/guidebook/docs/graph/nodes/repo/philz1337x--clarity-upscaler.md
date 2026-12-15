@@ -7,6 +7,7 @@ Image upscaler built on the Stable Diffusion web UI with tiled diffusion and Con
 - Source: https://github.com/philz1337x/clarity-upscaler
 - Pinned at: cfbdb842c6c839c8e97741722b8cf9a4b7662d98
 - Licence: AGPL-3.0
+- First published 2024-03-15 (day; repository created on GitHub) · [source](https://api.github.com/repos/philz1337x/clarity-upscaler)
 - Also called: clarity ai upscaler, clarity upscaler
 
 ## Links

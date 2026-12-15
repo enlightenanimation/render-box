@@ -5,8 +5,9 @@ Method · `method:build-a-360-sprite-turntable-from-one-front-view`
 Make a clean front view with an image model, generate an orbit video around it, matte and refine 72 transparent frames, and show them in a viewer that maps drag angle to the nearest frame so edges stay sharp.
 
 - Source: https://github.com/arekejoker/sprite-turntable/blob/d1b9f2844835fd11d1b10ea3c1972bb98485fab2/README.md
+- First published 2026-11-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/Arekejoker/sprite-turntable)
 - Also called: 360 sprite, character spin, nearest frame viewer, orbit lora, turntable
-- 'turntable' also names, in rank order: `method:build-bpy-scenes-headless-and-export-gltf-before-rendering`, `method:render-glb-previews-with-a-cpu-software-rasterizer`
+- 'turntable' also names, in rank order: `skill:render-box-character-showcase-and-turnaround`, `method:build-bpy-scenes-headless-and-export-gltf-before-rendering`, `method:render-glb-previews-with-a-cpu-software-rasterizer`
 
 ## When to use
 

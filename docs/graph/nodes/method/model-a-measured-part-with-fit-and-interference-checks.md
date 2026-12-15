@@ -5,6 +5,7 @@ Method · `method:model-a-measured-part-with-fit-and-interference-checks`
 Turn measurements or an existing part into an editable FreeCAD project, check bores, clearances, interference and fastener access, and deliver separate STEP/STL parts and drawings.
 
 - Source: https://github.com/autonomous-ai/openharness/blob/3a347819fc7c4cd2089b728e0cc3d3d3670b15a2/store/agents/freecad/AGENTS.md
+- First published 2026-08-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/autonomous-ai/openharness)
 - Also called: bracket, clearance check, enclosure, freecad
 - 'freecad' also names, in rank order: `tool:freecad`, `repo:freecad/freecad`
 

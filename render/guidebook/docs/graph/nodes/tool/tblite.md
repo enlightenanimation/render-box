@@ -8,6 +8,7 @@ Light tight-binding library: GFN2-xTB energies and forces for molecules, importe
 - Pinned at: 0.8.0
 - Licence: LGPL-3.0-or-later
 - Status: in the open image
+- First published 2022-05-21 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/tblite/#history)
 
 ## Links
 

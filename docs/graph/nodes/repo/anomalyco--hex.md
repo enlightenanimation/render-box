@@ -7,6 +7,7 @@ Local push-to-talk dictation app in Rust for Mac, Windows, Linux; side-by-side s
 - Source: https://github.com/anomalyco/hex
 - Pinned at: 7736c0df33b93770abafb91aa322b92cd5975477
 - Licence: MIT
+- First published 2026-07-17 (day; repository created on GitHub) · [source](https://api.github.com/repos/anomalyco/hex)
 - Also called: dictation, local asr app
 
 ## Links

@@ -7,6 +7,7 @@ MuJoCo multibody physics engine with MJCF models, headless and fast.
 - Source: https://github.com/google-deepmind/mujoco
 - Pinned at: 241af7b8080906ff837d2e710216ec79b7dcd407
 - Licence: Apache-2.0
+- First published 2021-08-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/google-deepmind/mujoco)
 - Also called: mujoco
 - 'mujoco' also names, in rank order: `tool:mujoco`
 

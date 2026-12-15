@@ -5,6 +5,7 @@ Method · `method:qc-generated-images-with-contact-sheets-and-focused-subagent-p
 Review generated image sets by rendering labelled contact sheets in batches, giving each sub-agent one prompt file and one batch, requiring it to open every sheet and return JSON with one entry per sheet, then running narrow passes (limb count, proportion, rating) where general review misses defects.
 
 - Source: https://github.com/wquguru/shisei/blob/6e22358bab73c51eeae0615030635ace199169f8/CHANGELOG.md
+- First published 2026-10-29 (day; repository created on GitHub) · [source](https://api.github.com/repos/wquguru/shisei)
 - Also called: contact sheet qc, limb count check, pose reference qc, subagent image review
 
 ## When to use

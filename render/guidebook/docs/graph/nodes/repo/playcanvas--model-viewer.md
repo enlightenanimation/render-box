@@ -7,6 +7,7 @@ Browser viewer for glTF/GLB scenes and 3D Gaussian splats with HDR environments.
 - Source: https://github.com/playcanvas/model-viewer
 - Pinned at: 64fc51b3949239bd433484be1ee79a7bf0f6180b
 - Licence: MIT
+- First published 2020-07-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/playcanvas/model-viewer)
 - Also called: gltf viewer, splat viewer
 - 'splat viewer' also names, in rank order: `repo:reall3d-com/reall3dviewer`
 

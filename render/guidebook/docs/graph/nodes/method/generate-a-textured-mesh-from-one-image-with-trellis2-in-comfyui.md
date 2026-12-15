@@ -5,6 +5,7 @@ Method · `method:generate-a-textured-mesh-from-one-image-with-trellis2-in-comfy
 Single-image to GLB pipeline: remove the background, take conditioning on black, generate shape at a chosen resolution preset (512, 1024, 1024 cascade, 1536 cascade), clean the mesh to a face budget, texture it, rasterise PBR maps and export GLB.
 
 - Source: https://github.com/pozzettiandrea/comfyui-trellis2/blob/3e696f2cf174dba141c9efce0205e9a2d87e908a/workflows/geometry_texture.json
+- First published 2025-12-17 (day; repository created on GitHub) · [source](https://api.github.com/repos/PozzettiAndrea/ComfyUI-TRELLIS2)
 - Also called: image to 3d, trellis2 comfyui
 - 'image to 3d' also names, in rank order: `method:turn-one-image-into-a-glb-with-a-comfyui-hunyuan3d-graph`, `model:microsoft/trellis`, `method:game-dev-character-model`, `model:hunyuan-3d-3-6`
 

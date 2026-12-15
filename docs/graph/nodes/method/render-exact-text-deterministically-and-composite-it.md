@@ -5,6 +5,7 @@ Method · `method:render-exact-text-deterministically-and-composite-it`
 Text that must be letter-perfect (prices, CTAs, legal lines, end cards) is rendered from a JSON payload with strict template variables through a headless browser or Pillow onto a transparent PNG and composited, never generated.
 
 - Source: https://github.com/scenario-labs/skills/blob/65cdc363ac004173c644c0758265946c1fcdef22/skills/scenario-text-overlay/SKILL.md
+- First published 2026-08-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/scenario-labs/skills)
 - Also called: legal super composite, letter-perfect captions, text overlay
 
 ## When to use

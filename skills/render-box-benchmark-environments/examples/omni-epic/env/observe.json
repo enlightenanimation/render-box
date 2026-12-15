@@ -1,0 +1,25 @@
+{
+ "keys": [
+  {
+   "name": "joint_positions",
+   "read": "qpos",
+   "minus": "default",
+   "dim": 19
+  },
+  {
+   "name": "base_linvel",
+   "read": "body:trunk/linvel",
+   "dim": 3
+  },
+  {
+   "name": "base_angvel",
+   "read": "body:trunk/angvel",
+   "dim": 3
+  },
+  {
+   "name": "base_up",
+   "read": "body:trunk/up",
+   "dim": 3
+  }
+ ]
+}

@@ -5,6 +5,7 @@ Method · `method:rubric-first-refine-loop-with-cheapest-fix-and-round-cap`
 Turn the brief into checkable pass/fail lines before generating, run the smallest cheap batch, critique each asset against the rubric, route each failed line to the cheapest fix that addresses it, and stop after a clean round or a hard cap.
 
 - Source: https://github.com/scenario-labs/skills/blob/65cdc363ac004173c644c0758265946c1fcdef22/skills/scenario-refine-loop/SKILL.md
+- First published 2026-08-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/scenario-labs/skills)
 - Also called: generation QA loop, refine loop, rubric critique retry
 
 ## When to use

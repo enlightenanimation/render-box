@@ -7,6 +7,7 @@ Source repository · `repo:jdxyw/generativeart`
 - Source: https://github.com/jdxyw/generativeart
 - Pinned at: 7beaf7f23f08e4e17e10f845e00a56ffa1ed03e2
 - Licence: MIT
+- First published 2021-02-26 (day; repository created on GitHub) · [source](https://api.github.com/repos/jdxyw/generativeart)
 - Also called: generative art go
 
 ## Links

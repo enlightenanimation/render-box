@@ -7,6 +7,7 @@ Containers converting a mesh repository into latents and training LoRA adapters 
 - Source: https://github.com/suvadityamuk/trellis2-finetuning
 - Pinned at: 9f9a4bcf1480f5d1dab85045a3dd10df50a1ccdc
 - Licence: MIT
+- First published 2026-11-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/suvadityamuk/trellis2-finetuning)
 - Also called: trellis lora
 
 ## Links

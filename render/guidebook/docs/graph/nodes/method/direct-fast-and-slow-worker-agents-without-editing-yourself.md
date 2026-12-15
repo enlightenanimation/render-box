@@ -5,6 +5,7 @@ Method · `method:direct-fast-and-slow-worker-agents-without-editing-yourself`
 Run a director model that never edits or runs code itself and instead spawns, messages and waits on two full worker agents, a fast one for mechanical work and a slow one for hard reasoning, verifying by reading files.
 
 - Source: https://github.com/can1357/oh-my-pi/blob/28d999a1b096beb5f5790340038ef2549b40b13c/packages/coding-agent/src/prompts/system/vibe-mode-active.md
+- First published 2025-12-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/can1357/oh-my-pi)
 - Also called: director worker, vibe mode
 
 ## When to use

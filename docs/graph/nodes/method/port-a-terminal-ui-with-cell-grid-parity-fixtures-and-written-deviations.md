@@ -5,6 +5,7 @@ Method · `method:port-a-terminal-ui-with-cell-grid-parity-fixtures-and-written-
 Rewrite a TUI in another language by replaying the same scripted scenarios through both versions, comparing styled cell grids, and recording every intentional difference as a short deviation note with its reason.
 
 - Source: https://github.com/anomalyco/opencode/blob/a93e3ba50506ca25f701c7630b2a48f16f6d44a3/packages/cli-rs/docs/testing.md
+- First published 2025-04-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/anomalyco/opencode)
 - Also called: cell grid snapshot, golden screen, parity port, tui rewrite
 
 ## When to use

@@ -5,6 +5,7 @@ Method · `method:hold-an-ik-bend-plane-through-a-near-straight-pose`
 Keep an elbow from flipping when the target nearly straightens the chain.
 
 - Source: docs/methods-animation-motion.md#hold-an-ik-bend-plane-through-a-near-straight-pose
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-animation-motion.md#hold-an-ik-bend-plane-through-a-near-straight-pose)
 
 ## Decide
 

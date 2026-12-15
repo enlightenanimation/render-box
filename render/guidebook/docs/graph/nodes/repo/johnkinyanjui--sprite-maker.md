@@ -7,6 +7,7 @@ Local workspace: prompt or reference to sprites, pixel review, AI animation and 
 - Source: https://github.com/johnkinyanjui/sprite-maker
 - Pinned at: 9de73a6136a1a045af2e8769349fbadc17dbef69
 - Licence: MIT
+- First published 2026-08-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/JohnKinyanjui/sprite-maker)
 - Also called: sprite maker
 
 ## Links

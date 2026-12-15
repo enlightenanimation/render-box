@@ -5,6 +5,7 @@ Method · `method:measure-skill-text-against-need-and-no-need-scenarios`
 Tune a skill description by running it on staged scenarios where the action is needed and traps where it is not, with a saturation check, families of traps and sealed holdouts.
 
 - Source: https://github.com/autonomous-ai/openharness/blob/3a347819fc7c4cd2089b728e0cc3d3d3670b15a2/cli/evals/dial-skill/README.md
+- First published 2026-08-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/autonomous-ai/openharness)
 - Also called: offer trap, progress trap, skill description tuning, trigger eval
 - 'skill description tuning' also names, in rank order: `verifier:headless-skill-trigger-eval-with-held-out-prompt-sets`
 - 'trigger eval' also names, in rank order: `verifier:headless-skill-trigger-eval-with-held-out-prompt-sets`

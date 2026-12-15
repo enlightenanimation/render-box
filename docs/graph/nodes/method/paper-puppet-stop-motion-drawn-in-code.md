@@ -5,7 +5,9 @@ Method · `method:paper-puppet-stop-motion-drawn-in-code`
 Characters are SVG paper pieces pinned at joints with a shared paper filter; a pose is a set of numbers; motion runs on a 12 fps clock on twos in front of baked set bitmaps.
 
 - Source: https://github.com/DozenTwelve/Papermorph/blob/f8b453fbeee73e9d8c8d365dd6a9be3169b0ab34/.claude/skills/papermorph/references/picture-books/puppets.md
+- First published 2026-10-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/DozenTwelve/Papermorph)
 - Also called: cut-out animation, paper puppets, south park style puppets, stop motion in svg
+- 'cut out animation' also names, in rank order: `style:2d-cut-out-and-rigged-puppet`
 
 ## When to use
 

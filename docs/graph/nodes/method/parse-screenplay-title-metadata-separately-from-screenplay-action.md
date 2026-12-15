@@ -5,6 +5,7 @@ Method · `method:parse-screenplay-title-metadata-separately-from-screenplay-act
 A printed cover and the opening action can both be plain text but serve different purposes in a render workflow.
 
 - Source: docs/methods-pipeline-packaging.md#parse-screenplay-title-metadata-separately-from-screenplay-action
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-pipeline-packaging.md#parse-screenplay-title-metadata-separately-from-screenplay-action)
 
 ## Decide
 

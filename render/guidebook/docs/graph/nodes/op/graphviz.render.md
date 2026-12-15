@@ -14,7 +14,20 @@ A Graphviz DOT graph to out/graph.<svg|png|pdf>; layout dot (default) for hierar
 
 ## Guidance
 
-A Graphviz DOT graph to out/graph.<svg|png|pdf>; layout dot (default) for hierarchies, neato or fdp for networks. A call's items share machines: each item starts on a machine of its own as soon as one is free, one machine runs up to 4 items at once while more are slow to start, and a machine that finishes an item takes the next at once. While a workspace has calls running, a machine one of them leaves stays up 15 seconds for that workspace's next call, and calls of one workspace started together share a busy machine's 4 seats, so send many files or variants as one call with items, or as calls started together. State: world derived. Its outputs are built from source a world keeps: rebuild them after the source changes, keep them under derived/ in a world, never merge or hand-edit them. An identical repeat call from the same workspace returns the earlier outputs at once, at no cost.
+A Graphviz DOT graph to out/graph.<svg|png|pdf>; layout dot (default) for hierarchies, neato or fdp for networks. A call's items share machines: each item starts on a machine of its own as soon as one is free, one machine runs up to 4 items at once while more are slow to start, and a machine that finishes an item takes the next at once. While a workspace has calls running, a machine one of them leaves stays up 15 seconds for that workspace's next call, and calls of one workspace started together share a busy machine's 4 seats, so send many files or variants as one call with items, or as calls started together. State: world derived. Rebuild after a source change. Keep results outside source-only projects. Never merge or hand-edit a derived result. An identical repeat call from the same workspace returns the earlier outputs at once, at no cost. Best for DOT graphs with automatic layout. Not for Mermaid text: use mermaid.render.
+
+## Choice
+
+- Best for: DOT graphs with automatic layout
+- Not for: Mermaid text
+- Instead: `mermaid.render`
+- Costs: cpu on cpu, start 45.0 s, 2 s per call (estimate)
+- Limits: each item starts on a machine of its own as soon as one is free, one machine runs up to 4 items at once while more are slow to start, and a ; wall 300 s
+- Evidence (best_for, row): ops.py OPS['graphviz.render'] guidance
+- Evidence (costs, estimate): design estimate, not yet measured
+- Evidence (limits, row): ops.py OPS['graphviz.render'] params and guidance
+- Evidence (instead, row): ops.py OPS['mermaid.render'] guidance
+- Empty for want of evidence: model, costs_measured, practitioner_link
 
 ## Links
 
@@ -22,7 +35,13 @@ A Graphviz DOT graph to out/graph.<svg|png|pdf>; layout dot (default) for hierar
 
 ## Linked from
 
+- [render-box-course-lab-and-tutorial](../skill/render-box-course-lab-and-tutorial.md) (`skill:render-box-course-lab-and-tutorial`) uses this
 - [render-box-documents-diagrams](../skill/render-box-documents-diagrams.md) (`skill:render-box-documents-diagrams`) uses this
+- [render-box-engineering-report-with-plots](../skill/render-box-engineering-report-with-plots.md) (`skill:render-box-engineering-report-with-plots`) uses this
+- [render-box-explainer](../skill/render-box-explainer.md) (`skill:render-box-explainer`) uses this
+- [render-box-glsl](../skill/render-box-glsl.md) (`skill:render-box-glsl`) uses this
+- [render-box-infographic-and-diagram](../skill/render-box-infographic-and-diagram.md) (`skill:render-box-infographic-and-diagram`) uses this
+- [render-pipeline-data-infographic](../skill/render-pipeline-data-infographic.md) (`skill:render-pipeline-data-infographic`) uses this
 
 ## Primary sources and limits
 

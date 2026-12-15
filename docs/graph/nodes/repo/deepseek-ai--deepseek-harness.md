@@ -7,6 +7,7 @@ DeepSeek's coding-agent harness: merged code review and git-worktree view, picke
 - Source: https://github.com/deepseek-ai/deepseek-harness
 - Pinned at: da0d9842537f4ce472691d53ad9467eaa5a0b0a8
 - Licence: MIT
+- First published 2026-08-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/deepseek-ai/deepseek-harness)
 - Also called: deepseek harness
 - 'deepseek harness' also names, in rank order: `project:deepseek-harness`
 

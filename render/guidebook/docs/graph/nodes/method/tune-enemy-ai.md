@@ -5,6 +5,7 @@ Method · `method:tune-enemy-ai`
 A small named state machine or utility layer with explicit prerequisites, exits, minimum dwell and cooldowns; perception, intent and motion separated; deterministic fixtures for acquisition, loss, obstruction and pressure cases.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-development/tune-enemy-ai/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: aggro, behaviour states, enemy ai
 
 ## When to use

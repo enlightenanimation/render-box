@@ -5,7 +5,9 @@ Method · `method:pose-pixel-art-parts-on-a-2d-bone-rig-with-an-owner-map`
 Bind separately drawn transparent parts to named bones with parent, start, end and draw order, check pixel ownership in an owner map, then pose by local rotations or two-bone IK and export frames.
 
 - Source: https://github.com/tolgrim-arch/pixelai-tools/blob/a7d04dde88a670976a82caa29f38b5df34bcbe4d/skills/pixelai-articulated-rig/SKILL.md
+- First published 2026-11-14 (day; repository created on GitHub) · [source](https://api.github.com/repos/Tolgrim-arch/PixelAI-Tools)
 - Also called: 2d skeletal sprite, bone rig pixel art, cutout animation, owner map
+- 'cutout animation' also names, in rank order: `style:2d-cut-out-and-rigged-puppet`
 
 ## When to use
 

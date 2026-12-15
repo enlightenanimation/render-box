@@ -5,6 +5,7 @@ Method · `method:record-intentional-odd-behaviour-as-decision-files-with-pinnin
 Keep one file per design decision that looks like a bug, each with its rationale and the test that pins it, and require reviewers and agents to read them before reporting a defect.
 
 - Source: https://github.com/kajisho5/ffmpeg-skill/blob/f282621d55f25e8ded02afb369e7b996918b6854/AGENTS.md
+- First published 2026-09-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/kajisho5/ffmpeg-skill)
 - Also called: decision records, design decisions, false defect reports, looks like a bug
 
 ## When to use

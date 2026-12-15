@@ -1,0 +1,22 @@
+{
+ "objects": [
+  {
+   "name": "drawer",
+   "body": "drawer",
+   "category": "drawer",
+   "role": "fixture",
+   "made_by": "carried",
+   "licence": "ours",
+   "joints": [
+    {
+     "name": "drawer_slide",
+     "type": "slide",
+     "range": [
+      0,
+      0.2
+     ]
+    }
+   ]
+  }
+ ]
+}

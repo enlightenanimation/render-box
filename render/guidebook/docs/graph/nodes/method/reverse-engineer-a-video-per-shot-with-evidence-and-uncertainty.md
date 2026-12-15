@@ -5,6 +5,7 @@ Method · `method:reverse-engineer-a-video-per-shot-with-evidence-and-uncertaint
 Classify each shot's underlying picture (filmed, film clip, AI video, avatar, 3D, 2D, stop motion, code template, screen capture, still push, still), list overlays, user assets and sound sources with sync points, and give a remake route per shot, marking anything unproven as to be confirmed with a likelihood.
 
 - Source: https://github.com/juneyaooo/rea-video/blob/a83b78691d7225a7ad6e9afc2fe4fdc2bc5f13de/README.md
+- First published 2026-10-29 (day; repository created on GitHub) · [source](https://api.github.com/repos/JuneYaooo/rea-video)
 - Also called: how was this made, is it ai, remake plan, shot breakdown, video reverse engineering
 - 'video reverse engineering' also names, in rank order: `repo:juneyaooo/rea-video`
 

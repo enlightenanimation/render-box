@@ -7,6 +7,7 @@ Concept art to character assets: Hunyuan3D proposes, numeric gates, deformation 
 - Source: https://github.com/raydestar/reference-asset-compiler
 - Pinned at: 2d5a2942a28a495b2d3ee6fc8dc8a66c4fa25882
 - Licence: MIT
+- First published 2026-08-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/raydeStar/reference-asset-compiler)
 - Also called: gated asset pipeline
 - 'reference asset compiler' also names, in rank order: `method:compile-a-reference-image-into-a-game-asset-through-a-receipt-ledger`
 

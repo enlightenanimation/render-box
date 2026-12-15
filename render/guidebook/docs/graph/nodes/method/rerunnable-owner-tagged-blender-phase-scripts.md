@@ -5,6 +5,7 @@ Method · `method:rerunnable-owner-tagged-blender-phase-scripts`
 Build an asset as numbered bpy phase scripts that each open the master .blend, delete only objects tagged as theirs, rebuild them and save, so any phase can rerun without losing earlier phases or hand edits.
 
 - Source: https://github.com/majidmanzarpour/blender-game-skills/blob/f5a1a73aad4a75911185df76dcafd60b1a506c6d/README.md
+- First published 2026-09-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/majidmanzarpour/blender-game-skills)
 - Also called: idempotent bpy, phase scripts, rerunnable blender build
 
 ## When to use

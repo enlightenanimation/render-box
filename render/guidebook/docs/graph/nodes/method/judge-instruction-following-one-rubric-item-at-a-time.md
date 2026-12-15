@@ -5,6 +5,7 @@ Method · `method:judge-instruction-following-one-rubric-item-at-a-time`
 Split an instruction-following check into separate rubric questions and ask the judge each one with the full conversation, getting a JSON verdict per item instead of one holistic score.
 
 - Source: https://github.com/open-compass/opencompass/blob/1c373835e256ad7e8ae88018ec44de166eb55569/opencompass/configs/datasets/advancedIF/advancedIF_rawprompt_per_rubric_gen.py
+- First published 2023-06-15 (day; repository created on GitHub) · [source](https://api.github.com/repos/open-compass/opencompass)
 - Also called: AdvancedIF, per-rubric judge, rubric decomposition
 
 ## When to use

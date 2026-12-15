@@ -5,6 +5,7 @@ Method · `method:carry-open-todos-into-the-next-turn-as-a-handoff-block`
 Agents without native session resume lose the task list written as a tool call, so the host renders the unfinished todos into a per-turn handoff block; the agent keeps atomic todos, marks them done only when the artifact lands, and surfaces blockers as todos.
 
 - Source: https://github.com/nexu-io/open-design/blob/cfd8c4fa3a1eafcbc229808d1c55dd8de086924b/packages/contracts/src/prompts/todo-recall.ts
+- First published 2026-04-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/nexu-io/open-design)
 - Also called: task list handoff, todo recall
 
 ## When to use

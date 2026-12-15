@@ -8,6 +8,7 @@ Symmetry-corrected RMSD between molecular poses.
 - Pinned at: 0.9.0
 - Licence: MIT
 - Status: in the open image
+- First published 2020-01-31 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/spyrmsd/#history)
 
 ## Links
 

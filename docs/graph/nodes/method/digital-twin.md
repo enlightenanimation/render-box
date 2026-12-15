@@ -5,7 +5,9 @@ Method · `method:digital-twin`
 Produce stills in your real room, talking clips and cloned-voice lines in gated stages (references, stills, talking drafts, voice), with blind judges and landmark measurements finding faults and the person's own eye deciding.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/media/digital-twin/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: digital twin, likeness pipeline, voice clone scoring
+- 'digital twin' also names, in rank order: `skill:render-box-digital-twin`
 
 ## When to use
 

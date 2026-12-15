@@ -5,6 +5,7 @@ Method · `method:draw-motion-diagrams-on-the-start-image`
 Annotate the image-to-video start frame with arrows and short labels for subject and camera motion so the video model follows them.
 
 - Source: no primary locator meeting the rule for this node type has been verified
+- First published: unknown (no locator is recorded for it)
 - Also called: annotated first frame, diagram to video, motion arrows
 
 ## When to use

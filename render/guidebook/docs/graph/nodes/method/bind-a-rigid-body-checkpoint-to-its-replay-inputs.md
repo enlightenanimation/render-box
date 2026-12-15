@@ -5,6 +5,7 @@ Method · `method:bind-a-rigid-body-checkpoint-to-its-replay-inputs`
 A solver snapshot can preserve the moving state while the authored bodies, collision settings and replay clock live elsewhere.
 
 - Source: docs/methods-simulation-physics.md#bind-a-rigid-body-checkpoint-to-its-replay-inputs
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-simulation-physics.md#bind-a-rigid-body-checkpoint-to-its-replay-inputs)
 
 ## Decide
 

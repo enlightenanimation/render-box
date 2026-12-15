@@ -6,6 +6,7 @@ Use a video model only to restyle a known-camera clay orbit, then fit the frames
 
 - Source: https://github.com/lovisdotio/video-to-texture/blob/b3e7d1112a53ca0b1e3cea1b862c34e59c286eb9/README.md
 - Status: proposed
+- First published 2026-10-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/lovisdotio/video-to-texture)
 - Also called: AI texture from video, orbit projection texturing, video to texture
 - 'video to texture' also names, in rank order: `repo:lovisdotio/video-to-texture`
 

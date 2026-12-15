@@ -5,6 +5,7 @@ Method · `method:gate-fog-returns-by-round-trip-path`
 A pulse measured back at its source has traveled to the scattering point and back.
 
 - Source: docs/methods-compositing-vfx.md#gate-fog-returns-by-round-trip-path
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-compositing-vfx.md#gate-fog-returns-by-round-trip-path)
 
 ## Decide
 

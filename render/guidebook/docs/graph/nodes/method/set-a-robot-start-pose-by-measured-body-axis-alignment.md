@@ -5,6 +5,7 @@ Method · `method:set-a-robot-start-pose-by-measured-body-axis-alignment`
 Translate a visual pose request ("fingers down") into a body-axis dot product, sweep joints within limits, and report the measured alignment before and after.
 
 - Source: https://github.com/isaac-sim/IsaacLab/blob/be13d848242455cd209316a9018a2d5e485bced7/skills/user/diagnose-joint-poses/SKILL.md
+- First published 2022-11-16 (day; repository created on GitHub) · [source](https://api.github.com/repos/isaac-sim/IsaacLab)
 - Also called: end effector alignment, gripper orientation, initial joint pose
 
 ## When to use

@@ -7,6 +7,7 @@ Web tool combining open-licensed Liberated Pixel Cup art into one character spri
 - Source: https://github.com/liberatedpixelcup/universal-lpc-spritesheet-character-generator
 - Pinned at: 5062450da9533a28e24c80fb5da959af3c225b82
 - Licence: GPL-3.0-only
+- First published 2013-02-18 (day; repository created on GitHub) · [source](https://api.github.com/repos/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator)
 
 ## Links
 

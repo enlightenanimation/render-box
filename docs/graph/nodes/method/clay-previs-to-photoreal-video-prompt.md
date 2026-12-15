@@ -5,6 +5,7 @@ Method · `method:clay-previs-to-photoreal-video-prompt`
 Turn a grey-clay previs into photoreal video: the prompt makes the clay clip the sole authority for layout, motion, camera and timing, and text supplies only appearance; phrasing, reference token and segmenting are adapted per model.
 
 - Source: https://github.com/previsworld/previsworld/tree/af2eab3a96323b21496e72285002ad608291afa0
+- First published 2026-12-01 (day; repository created on GitHub) · [source](https://api.github.com/repos/PrevisWorld/PrevisWorld)
 - Also called: V2V prompt, V2V prompt template, clay to live action, clay to photoreal prompt, clay to real, greybox to photoreal, previs restyle prompt, previs to video, previs v2v prompt, reference video authority, reference video authority prompt, video edit prompt, white model realisation, white model to live action, white model video prompt, white model video-to-video
 
 ## When to use

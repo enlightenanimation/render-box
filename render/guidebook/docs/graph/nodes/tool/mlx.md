@@ -6,6 +6,7 @@ Apple's array framework for machine learning on Apple silicon; used to port Huny
 
 - Source: https://github.com/ml-explore/mlx
 - Licence: MIT
+- First published 2023-11-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/ml-explore/mlx)
 - Also called: apple mlx
 
 ## Links

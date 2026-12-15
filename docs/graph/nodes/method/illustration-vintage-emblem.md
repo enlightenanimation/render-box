@@ -5,6 +5,7 @@ Method · `method:illustration-vintage-emblem`
 Compose a badge: one chunky hero object on a sun disc with an ink splash along a hard bottom edge and a condensed wordmark plus serif tagline, in seven flat screen-print colours.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/illustration/illustration-vintage-emblem/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: screen print emblem, vintage badge svg
 
 ## When to use

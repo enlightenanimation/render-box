@@ -7,6 +7,7 @@ C++ skeletal animation runtime and offline tools: sampling, blending, IK, glTF a
 - Source: https://github.com/guillaumeblanc/ozz-animation
 - Pinned at: 744eb9d99f606eda849acb0b1204f7a3dc20bca1
 - Licence: MIT
+- First published 2015-08-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/guillaumeblanc/ozz-animation)
 - Also called: ozz-animation
 - 'ozz animation' also names, in rank order: `method:sample-blend-and-skin-skeletal-animation-as-separate-jobs`
 

@@ -5,6 +5,7 @@ Method · `method:advance-a-task-list-only-on-independent-verification`
 Let a worker agent take one task at a time and move on only after a separate verifier, with its own tools, confirms the result.
 
 - Source: https://github.com/lovekeshanand/excudra/blob/55139e8453fa95c00946abee33d9bcb28c6dcccd/README.md
+- First published 2026-11-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/LovekeshAnand/excudra)
 - Also called: reject stubs, verifier gate per task
 
 ## When to use

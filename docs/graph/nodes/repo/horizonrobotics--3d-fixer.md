@@ -7,6 +7,7 @@ Completes 3D objects from one image using partial geometry as anchors so objects
 - Source: https://github.com/horizonrobotics/3d-fixer
 - Pinned at: eedc1614aabef368881a711ee83201a4b0ecb690
 - Licence: Apache-2.0
+- First published 2026-03-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/HorizonRobotics/3D-Fixer)
 - Also called: scene image to 3D
 
 ## Links

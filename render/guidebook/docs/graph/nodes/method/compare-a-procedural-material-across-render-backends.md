@@ -5,6 +5,7 @@ Method · `method:compare-a-procedural-material-across-render-backends`
 Check that a material’s pattern retains its scale and phase when the scene changes rendering paths.
 
 - Source: docs/methods-lighting-shading.md#compare-a-procedural-material-across-render-backends
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-lighting-shading.md#compare-a-procedural-material-across-render-backends)
 
 ## Decide
 
@@ -29,3 +30,4 @@ Feed the second renderer a one-stripe offset for the control.
 ## Links
 
 - uses [pin](../tool/pin.md) (`tool:pin`): docs/methods-lighting-shading.md#compare-a-procedural-material-across-render-backends names pin
+- uses [three-gpu-pathtracer](../tool/three-gpu-pathtracer.md) (`tool:three-gpu-pathtracer`): docs/methods-lighting-shading.md#compare-a-procedural-material-across-render-backends names three-gpu-pathtracer

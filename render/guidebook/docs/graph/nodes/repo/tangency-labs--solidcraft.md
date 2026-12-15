@@ -7,6 +7,7 @@ Pure-Rust parametric CAD with desktop, web, CLI and MCP server; agents built a r
 - Source: https://github.com/tangency-labs/solidcraft
 - Pinned at: 3ccfe251c9463648fb1b5e9bd82434a1770e7d87
 - Licence: Apache-2.0
+- First published 2026-10-07 (day; repository created on GitHub) · [source](https://api.github.com/repos/tangency-labs/solidcraft)
 
 ## Links
 

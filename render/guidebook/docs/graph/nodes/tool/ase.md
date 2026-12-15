@@ -8,6 +8,7 @@ Atomic Simulation Environment: Python atoms objects, file formats and calculator
 - Pinned at: 3.30.0
 - Licence: LGPL-2.1-or-later
 - Status: in the open image
+- First published 2015-05-28 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/ase/#history)
 
 ## Links
 

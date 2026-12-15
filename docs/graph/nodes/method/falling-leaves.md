@@ -5,6 +5,7 @@ Method · `method:falling-leaves`
 Drive each leaf by its own tumble so it shows a face, thins to an edge and opens again, with sideways slip derived from that tumble; instance quads in 3D (never point sprites) and recycle across the viewport.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/falling-leaves/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: falling leaves, leaf tumble
 
 ## When to use

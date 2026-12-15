@@ -39,6 +39,7 @@ in Python; each call's answer is written as whisper-cli's own files, or whisper-
 """
 from __future__ import annotations
 
+import base64
 import hashlib
 import io
 import json
@@ -51,6 +52,7 @@ import subprocess
 import sys
 import time
 import traceback
+import zlib
 from pathlib import Path
 from typing import Any, Callable, Mapping, Sequence
 
@@ -60,11 +62,16 @@ IMAGE_TOOLS = {
     "python": "/usr/local/bin/python3", "python.gfx": "/opt/tools/gfx/bin/python",
     "python.manim": "/opt/tools/manim/bin/python", "python.ml": "/opt/tools/ml/bin/python",
     "python.cad": "/opt/tools/cad/bin/python", "python.chem": "/opt/tools/chem/bin/python",
+    "python.filmlut": "/opt/tools/filmlut/bin/python",
+    "python.matchering": "/opt/tools/matchering/bin/python", "marp": "/opt/tools/marp/node_modules/.bin/marp",
+    "vhs": "/opt/tools/bin/vhs", "ttyd": "/usr/bin/ttyd",
+    "tony-lut": "/opt/tools/luts/tony_mc_mapface.dds", "mypaint-strokes": "/opt/tools/bin/mypaint-strokes",
     "ffmpeg": "/usr/bin/ffmpeg", "ffprobe": "/usr/bin/ffprobe", "ffmpeg.lgpl": "/opt/render/bin/ffmpeg",
     "blender": "/opt/render/blender/blender", "node": "/opt/tools/node/bin/node", "bash": "/bin/bash",
     "mmdc": "/opt/tools/mermaid/node_modules/.bin/mmdc", "mmdc.config": "/opt/tools/mermaid/puppeteer.json",
-    "dot": "/usr/bin/dot", "typst": "/opt/tools/bin/typst", "resvg": "/opt/tools/bin/resvg",
+    "dot": "/usr/bin/dot", "d2": "/opt/tools/bin/d2", "typst": "/opt/tools/bin/typst", "resvg": "/opt/tools/bin/resvg",
     "rsvg-convert": "/usr/bin/rsvg-convert", "fonts": "/opt/tools/fonts",
+    "gifsicle": "/usr/bin/gifsicle",
     "vips": "/usr/bin/vips", "vipsthumbnail": "/usr/bin/vipsthumbnail", "glslang": "/usr/bin/glslangValidator",
     "whisper": "/opt/tools/bin/whisper-cli", "whisper-server": "/opt/tools/bin/whisper-server",
     "hyperframes": "/opt/tools/hf/node_modules/hyperframes", "vendor": "/opt/tools/vendor", "models": "/opt/tools/models",
@@ -78,13 +85,15 @@ IMAGE_TOOLS = {
     "alicevision": "/opt/tools/alicevision",
     "surgepy": "/opt/tools/surge", "hrtf": "/opt/tools/hrtf",
     "xprite": "/opt/tools/xprite/node_modules/@xprite/pixelate",
+    "style-dictionary": "/opt/tools/style-dictionary/node_modules/style-dictionary/bin/style-dictionary.js",
+    "msdfgen": "/opt/tools/bin/msdfgen",
 }
 
 
 #: ``protocol.ML_TOOLS``, copied: what the hosted image's ML set adds.
 HOSTED_IMAGE = "render-cpu-film"
-ML_TOOLS = {"python.mlg": "/opt/tools/mlg/bin/python", "seedvr2": "/opt/tools/seedvr2", "moge": "/opt/tools/moge",
-            "liveportrait": "/opt/tools/liveportrait", "mocap": "/opt/tools/mocap",
+ML_TOOLS = {"python.mlg": "/opt/tools/mlg/bin/python", "seedvr2": "/opt/tools/seedvr2", "da3": "/opt/tools/da3",
+            "liveportrait": "/opt/tools/liveportrait", "mocap": "/opt/tools/mocap", "latentsync": "/opt/tools/latentsync",
             "python.gpusim": "/opt/tools/gpusim/bin/python-gpu", "python.openmm": "/opt/tools/openmm/bin/python-gpu",
             "python.mace": "/opt/tools/mace/bin/python-gpu", "brush": "/opt/tools/brush/brush_app"}
 
@@ -118,7 +127,11 @@ def _folder(name: str) -> Path | None:
 
 VENDOR = _folder("vendor")
 #: The vendored browser libraries a page may load from ``vendor/`` (no worker reaches a CDN).
-VENDOR_LIBS = ("gsap.min.js", "three.min.js", "babylon.js", "p5.min.js", "d3.min.js", "lottie.min.js")
+VENDOR_LIBS = ("gsap.min.js", "three.min.js", "babylon.js", "p5.min.js", "p5.brush.js", "d3.min.js", "lottie.min.js", "pixi.min.js",
+               "pixi.min.mjs", "tactile.js", "svg2roughjs.umd.min.js", "turf.min.js", "model-viewer.min.js", "kaplay.js", "infographic.min.js", "opentype.min.js", "rough.js",
+               "JsBarcode.all.min.js")
+#: The vendored libraries that are folders of ES modules (the DragonBones player for Pixi imports "pixi.js").
+VENDOR_DIRS = ("dragonbones", "spark", "vizzu", "maplibre", "quarks", "pathtracer", "meshline")
 #: The ML weights; None on a host without the ML tools, whose ML ops are unavailable (``toolchain.unavailable``).
 MODELS = _folder("models")
 REMBG_HOME = None if MODELS is None else MODELS / "rembg"
@@ -156,17 +169,24 @@ def refuse_in_image(reason: str) -> None:
     raise ToolRefusal("NOT_IN_IMAGE", reason)
 
 
+def blender_here() -> bool:
+    """Whether this engine's Blender can start: the image names its path, and the program is there. The open image
+    names the path before the person has fetched Blender, and a call made then is refused by name, not crashed."""
+    path = TOOLS.get("blender")
+    return bool(path) and os.access(path, os.X_OK) and Path(path).is_file()
+
+
 # -- what the image carries (``protocol.image_carries``, copied: this file runs isolated) ------------------------
 
 #: ``protocol.RENDER_CPU_ENCODERS``, ``OPENH264_LIBRARY``, ``OPENH264_MD5S``, ``VIDEO_ENCODERS``, ``HOSTED_CARRIES``
 #: and ``GSAP_MISSING``, copied; ``test_render_open_flavour`` checks each copy against protocol's.
-RENDER_CPU_ENCODERS = ("aac", "gif", "libmp3lame", "libopus", "libsvtav1", "libvorbis", "libvpx-vp9", "libx264",
-                       "libx265", "prores_ks")
+RENDER_CPU_ENCODERS = ("aac", "dxv", "gif", "hap", "libmp3lame", "libopus", "libsvtav1", "libvorbis", "libvpx-vp9",
+                       "libx264", "libx265", "prores_ks")
 OPENH264_LIBRARY = "data/.engine/codecs/libopenh264.so.8"
 OPENH264_IN_DATA = OPENH264_LIBRARY.removeprefix("data/")
 OPENH264_MD5S = ("1859c0aaf825429cbf36f1f496c5e08c", "9394e36085a540e34fc6e5d16929f151")
 VIDEO_ENCODERS = {"h264": "libx264", "hevc": "libx265", "vp9": "libvpx-vp9", "av1": "libsvtav1",
-                  "prores": "prores_ks", "gif": "gif"}
+                  "prores": "prores_ks", "gif": "gif", "hap": "hap", "hap_alpha": "hap", "hap_q": "hap", "dxv": "dxv"}
 HOSTED_CARRIES = {"gsap": True, "encoders": sorted(RENDER_CPU_ENCODERS), "openh264": False, "tools": {**IMAGE_TOOLS, **ML_TOOLS}}
 GSAP_MISSING = ("this scene uses GSAP, which this image does not carry; add it yourself or use the plain timeline")
 #: ``protocol.missing_encoder_message("h264", ...)``, copied.
@@ -408,8 +428,18 @@ def copy_vendor(root: Path) -> None:
     (root / "vendor").mkdir(parents=True, exist_ok=True)
     for name in VENDOR_LIBS:
         target = root / "vendor" / name
-        if not target.exists() and (gsap or name != "gsap.min.js"):
+        # A host made by `render setup` fetches only toolchain.VENDOR (no Pixi, opentype.js, Rough.js or JsBarcode):
+        # a library this host does not carry is not copied, and a page that loads it fails in the browser by name.
+        if not target.exists() and (gsap or name != "gsap.min.js") and (VENDOR / name).is_file():
             copy_new(VENDOR / name, target)
+    for name in VENDOR_DIRS:
+        source, target = VENDOR / name, root / "vendor" / name
+        if source.is_dir() and not target.exists():
+            for path in sorted(source.rglob("*")):
+                if path.is_file():
+                    target_file = target / path.relative_to(source)
+                    target_file.parent.mkdir(parents=True, exist_ok=True)
+                    copy_new(path, target_file)
 
 
 #: A page's load of the image's GSAP: its file (``vendor/gsap.min.js``, any ``gsap*.js``) or an import of the package,
@@ -553,16 +583,18 @@ def set_backdrop(root: Path) -> None:
     write_new(index, text[:at] + BACKDROP_JS + text[at:])
 
 
-def hf_render(root: Path, output: Path, fps: int) -> None:
+def hf_render(root: Path, output: Path, fps: int, browser_gpu: bool = False) -> None:
     """A whole page to ``output``: HyperFrames' default MP4 (x264) where the image has libx264, else its WebM (VP9),
     which the caller names ``.webm`` (``video_ext``) and which carries the page's own backdrop (``set_backdrop``).
-    Always SwiftShader (``--no-browser-gpu``): HyperFrames' default probes for a GPU with an extra Chrome launch and
-    renders with it where one answers, so a host with a GPU would draw other bytes than the CPU fleet."""
+    SwiftShader (``--no-browser-gpu``) unless ``browser_gpu``: HyperFrames' default probes for a GPU with an extra Chrome
+    launch and renders with it where one answers, so a host with a GPU would draw other bytes than the CPU fleet;
+    ``web.capture.gpu`` asks for the hardware path (``--browser-gpu``) on an L4 it has proved first (``verb_capture_gpu``)."""
     x264 = has_x264(carries())
     NOTES["video"] = default_video(carries())
     fresh(output)
     argv = [hyperframes(), "render", ".", "-o", str(output.resolve()), "--fps", str(int(fps)),
-            "--workers", str(capture_workers()), *([] if x264 else ["--format", "webm"]), "--no-browser-gpu", "--quiet"]
+            "--workers", str(capture_workers()), *([] if x264 else ["--format", "webm"]),
+            "--browser-gpu" if browser_gpu else "--no-browser-gpu", "--quiet"]
     if x264:
         run(argv, cwd=root)
     else:   # an image without GSAP may hold a trapped page: what HyperFrames prints is read for the trap
@@ -740,6 +772,57 @@ def verb_capture(spec: Mapping[str, Any]) -> None:
         hf_render(Path("."), OUT / f"capture.{video_ext(carries())}", params.get("fps", 30))
 
 
+#: HyperFrames' hardware browser mode on Linux (its ``getBrowserGpuArgs``): ANGLE over the driver's EGL, which on the
+#: L4 with the NVIDIA 580 driver answers "ANGLE (NVIDIA Corporation, NVIDIA L4/PCIe/SSE2, OpenGL ES 3.2)" (measured 14
+#: Dec 2026: a 64-step raymarched 1080p fragment shader at 3.2 ms a frame, against 1,120 ms in SwiftShader).
+GPU_CHROME_FLAGS = ("--use-gl=angle", "--use-angle=gl-egl", "--ignore-gpu-blocklist", "--enable-gpu-rasterization")
+#: WebGL renderers that are software: a capture that meets one would run at CPU speed on a GPU machine.
+SOFTWARE_RENDERERS = ("swiftshader", "llvmpipe", "softpipe", "lavapipe", "software")
+#: The probe page: WebGL 2's unmasked renderer written into the DOM Chrome dumps.
+WEBGL_PROBE = ("<!doctype html><pre id=r></pre><script>let r='';try{const g=document.createElement('canvas')"
+               ".getContext('webgl2');const e=g&&g.getExtension('WEBGL_debug_renderer_info');r=g?(e?g.getParameter("
+               "e.UNMASKED_RENDERER_WEBGL):g.getParameter(g.RENDERER)):'no webgl2'}catch(x){r='error '+x}"
+               "document.getElementById('r').textContent='RENDERER '+r+' END'</script>")
+
+
+def hardware_renderer(renderer: str) -> bool:
+    """Whether a WebGL renderer string names a hardware GPU (not SwiftShader, llvmpipe or another software one)."""
+    low = renderer.lower()
+    return bool(low) and not low.startswith(("no webgl", "error")) and not any(s in low for s in SOFTWARE_RENDERERS)
+
+
+def webgl_renderer() -> str:
+    """The WebGL renderer the image's Chrome gets with ``GPU_CHROME_FLAGS``, from one headless launch on a probe page."""
+    import tempfile  # noqa: PLC0415
+
+    chrome = os.environ.get("CHROME") or "chrome-headless-shell"
+    with tempfile.TemporaryDirectory() as tmp:
+        page = Path(tmp) / "probe.html"
+        page.write_text(WEBGL_PROBE)
+        contained = in_image() or os.environ.get("RENDER_OP_CONTAINED") == "1" or as_root()
+        argv = [chrome, "--headless", *GPU_CHROME_FLAGS, *(IMAGE_CHROME_FLAGS if contained else ()),
+                f"--user-data-dir={Path(tmp) / 'profile'}", "--dump-dom", page.as_uri()]
+        try:
+            done = subprocess.run(argv, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=120)
+        except (OSError, subprocess.TimeoutExpired) as e:
+            return f"error {type(e).__name__}"
+    found = re.search(r"RENDERER (.*?) END", done.stdout)
+    return found.group(1).strip() if found else "error no answer"
+
+
+def verb_capture_gpu(spec: Mapping[str, Any]) -> None:
+    """``web.capture.gpu``: the call's page captured whole with the browser on the machine's GPU. The GPU is proved
+    first: a Chrome that gets only a software renderer fails the call by name before any frame is drawn, so a capture
+    never runs at CPU speed on a GPU machine unnoticed."""
+    renderer = webgl_renderer()
+    NOTES["webgl_renderer"] = renderer
+    if not hardware_renderer(renderer):
+        fail(f"web.capture.gpu found no hardware GPU: Chrome's WebGL renderer is {renderer!r}; web.capture draws the "
+             "same page in SwiftShader on CPU")
+    copy_vendor(Path("."))
+    hf_render(Path("."), OUT / f"capture.{video_ext(carries())}", spec["params"].get("fps", 30), browser_gpu=True)
+
+
 def verb_capture_join(spec: Mapping[str, Any]) -> None:
     """A split capture's parts (``parts/000.mp4`` on, in order) joined into ``out/capture.mp4`` by HyperFrames'
     assemble with the page's mixed audio. The parts move out of the page first, so this worker plans the very page they
@@ -782,28 +865,224 @@ void main() {
   hf_FragColor = vec4(color.rgb, 1.0);
 }
 """
+#: A buffer pass keeps all four channels it writes: its alpha is state the next frame reads, not coverage.
+SHADERTOY_BUFFER_MAIN = """
+void main() {
+  vec4 color = vec4(0.0);
+  mainImage(color, gl_FragCoord.xy);
+  hf_FragColor = color;
+}
+"""
+#: ``glsl.render``'s picture inputs (``channel0`` to ``channel3``, sampler ``iChannel0`` to ``iChannel3``) and buffer
+#: passes (``buffer_a`` to ``buffer_d``, sampler ``iBufferA`` to ``iBufferD``), in the order the passes run.
+GLSL_CHANNELS = ("channel0", "channel1", "channel2", "channel3")
+GLSL_BUFFERS = ("buffer_a", "buffer_b", "buffer_c", "buffer_d")
+GLSL_TEXTURE_SIDE_MAX = 2048
 VERTEX_SHADER = "#version 300 es\nin vec2 a_pos;\nvoid main(){gl_Position=vec4(a_pos,0.0,1.0);}\n"
 
 
 GLSL_VERSION_LINE = re.compile(r"\A\s*#[ \t]*version[ \t]+([^\r\n]*?)[ \t]*(?:\r?\n|\Z)")
 
 
-def glsl_source(text: str) -> str:
+def glsl_sampler(key: str) -> str:
+    """The sampler name a shader reads a ``channel<n>`` or ``buffer_<x>`` input by: ``iChannel<n>``, ``iBuffer<X>``."""
+    return "iChannel" + key[-1] if key.startswith("channel") else "iBuffer" + key[-1].upper()
+
+
+def glsl_source(text: str, samplers: tuple[str, ...] = (), buffer: bool = False, noise: str = "") -> str:
     """The fragment shader to compile: a Shadertoy ``mainImage`` gets its prelude and ``main``; anything else must
     already be GLSL ES 3.00. A leading ``#version 300 es`` is the version compiled and is accepted in either form (the
-    prelude carries its own, so a ``mainImage`` loses the shader's); any other declared version is refused by name."""
+    prelude carries its own, so a ``mainImage`` loses the shader's); any other declared version is refused by name.
+    ``noise`` (``glsl_noise.assemble``'s text) goes after the prelude, or after the version line with a default
+    float precision, before the shader's own code."""
     declared = GLSL_VERSION_LINE.match(text)
     if declared and declared.group(1).split() != ["300", "es"]:
         fail(f"the shader declares #version {declared.group(1)}, and glsl.render compiles GLSL ES 3.00 only "
              "(#version 300 es)")
     if re.search(r"\bmainImage\s*\(", text) and not re.search(r"\bvoid\s+main\s*\(", text):
-        return SHADERTOY_PRELUDE + (text[declared.end():] if declared else text) + SHADERTOY_MAIN
+        body = text[declared.end():] if declared else text
+        uniforms = "".join(f"uniform sampler2D {name};\n" for name in samplers
+                           if not re.search(rf"\bsampler2D\s+{name}\b", body))
+        return SHADERTOY_PRELUDE + uniforms + noise + body + (SHADERTOY_BUFFER_MAIN if buffer else SHADERTOY_MAIN)
     if not declared:
         fail("the shader is neither a Shadertoy mainImage nor GLSL ES 3.00 (it must start with #version 300 es)")
+    if noise:
+        return text[:declared.end()].rstrip("\r\n") + "\nprecision highp float;\n" + noise + text[declared.end():]
     return text
 
 
-def glsl_script(fragment: str, width: int, height: int, fps: int, seconds: float, timeline: str = "gsap") -> str:
+def glsl_noise_text(names: Any) -> str:
+    """The noise libraries a ``glsl.render`` call names (``glsl_noise.py``), or nothing; a bad list fails by name."""
+    if not names:
+        return ""
+    gn = _beside(Path(__file__).with_name("glsl_noise.py"))
+    try:
+        return gn.assemble(names)
+    except gn.NoiseRefusal as refusal:
+        raise ToolRefusal("BAD_REQUEST", str(refusal)) from None
+
+
+# -- ISF (Interactive Shader Format) generators: a JSON header in a leading comment, GLSL that names ISF built-ins ----
+ISF_HEADER = re.compile(r"\A\s*/\*\s*(\{.*?\})\s*\*/", re.S)
+#: ISF input types glsl.render can set from params.isf_inputs, and the GLSL type and width of each.
+ISF_TYPES = {"float": ("float", 1), "long": ("int", 1), "bool": ("bool", 1), "event": ("bool", 1),
+             "color": ("vec4", 4), "point2D": ("vec2", 2)}
+ISF_BUILTINS = ("#define TIME iTime\n#define TIMEDELTA iTimeDelta\n#define FRAMEINDEX iFrame\n"
+                "#define RENDERSIZE iResolution.xy\n#define isf_FragNormCoord (gl_FragCoord.xy / iResolution.xy)\n"
+                "#define vv_FragNormCoord (gl_FragCoord.xy / iResolution.xy)\n#define DATE vec4(2026.0, 1.0, 1.0, iTime)\n"
+                "#define texture2D texture\n#define PASSINDEX 0\n")
+
+
+def isf_header(text: str) -> dict | None:
+    """The ISF JSON header of ``text``, or None when the shader is not ISF (no leading ``/*{...}*/`` naming INPUTS,
+    ISFVSN or CATEGORIES)."""
+    match = ISF_HEADER.match(text)
+    if not match:
+        return None
+    try:
+        header = json.loads(match.group(1))
+    except ValueError:
+        return None
+    return header if isinstance(header, dict) and {"INPUTS", "ISFVSN", "CATEGORIES"} & set(header) else None
+
+
+def _isf_numbers(text: str, width: int, name: str) -> list[float]:
+    try:
+        values = [float(v) for v in text.split(",")]
+    except ValueError:
+        fail(f"params.isf_inputs {name}: {text!r} is not {width} comma-separated number(s)")
+    if len(values) != width:
+        fail(f"params.isf_inputs {name} takes {width} number(s), not {len(values)}")
+    return values
+
+
+def _isf_literal(kind: str, values: Sequence[float]) -> str:
+    if kind == "int":
+        return str(int(round(values[0])))
+    if kind == "bool":
+        return "true" if values[0] else "false"
+    parts = ", ".join(repr(float(v)) for v in values)
+    return f"{kind}({parts})" if kind != "float" else repr(float(values[0]))
+
+
+def isf_source(text: str, inputs: Sequence[str], seconds: float) -> str:
+    """An ISF generator as GLSL ES 3.00 for glsl.render: the header's inputs become ``#define``s, at their DEFAULT,
+    at a ``name=value`` from ``inputs``, or swinging ``name=a..b`` from a at t=0 to b at half the clip and back to a at
+    its end (a cosine, so the last frame meets the first with no jump); the ISF built-ins name glsl.render's uniforms.
+    Image, audio and multi-pass ISF shaders are refused by name: glsl.render feeds generators."""
+    header = isf_header(text) or {}
+    if header.get("PASSES") or header.get("PERSISTENT_BUFFERS") or header.get("IMPORTED"):
+        fail("this ISF shader has passes, persistent buffers or imported images: glsl.render takes single-pass ISF "
+             "generators (write the passes as buffer_a to buffer_d instead)")
+    declared: dict[str, tuple[str, int, Any]] = {}
+    for item in header.get("INPUTS") or []:
+        name, kind = item.get("NAME"), item.get("TYPE")
+        if kind not in ISF_TYPES:
+            fail(f"the ISF input {name} is of type {kind}: glsl.render feeds generators (float, long, bool, event, "
+                 "color, point2D), not image or audio inputs")
+        if not isinstance(name, str) or not re.fullmatch(r"[A-Za-z_]\w*", name):
+            fail(f"the ISF input name {name!r} is not a GLSL name")
+        declared[name] = (*ISF_TYPES[kind], item.get("DEFAULT"))
+    chosen: dict[str, str] = {}
+    for entry in inputs:
+        name, sep, value = str(entry).partition("=")
+        if not sep or name not in declared:
+            fail(f"params.isf_inputs {entry!r}: each entry is name=value or name=a..b for an input the shader "
+                 f"declares ({', '.join(declared) or 'none'})")
+        chosen[name] = value
+    lines = []
+    for name, (kind, width, default) in declared.items():
+        if name in chosen:
+            low, dots, high = chosen[name].partition("..")
+            if dots:
+                if kind in ("int", "bool"):
+                    fail(f"params.isf_inputs {name} is a {kind}: only float, color and point2D inputs swing")
+                a, b = _isf_literal(kind, _isf_numbers(low, width, name)), _isf_literal(kind, _isf_numbers(high, width, name))
+                expr = f"mix({a}, {b}, 0.5 - 0.5 * cos(6.283185307179586 * iTime / {float(seconds)!r}))"
+            else:
+                expr = _isf_literal(kind, _isf_numbers(low, width, name))
+        else:
+            values = default if isinstance(default, list) else [0.0] * width if default is None else [default]
+            if kind == "vec4" and len(values) == 3:
+                values = [*values, 1.0]
+            expr = _isf_literal(kind, [float(v) for v in values][:width] + [0.0] * (width - len(values)))
+        lines.append(f"#define {name} ({expr})\n")
+    body = text[ISF_HEADER.match(text).end():] if ISF_HEADER.match(text) else text
+    if re.search(r"\bvarying\b|\bIMG_(?:PIXEL|NORM_PIXEL|THIS_PIXEL|SIZE)\b", body):
+        fail("this ISF shader reads an image (IMG_*) or a vertex varying: glsl.render takes single-pass generators")
+    body = re.sub(r"\bgl_FragColor\b", "hf_FragColor", body)
+    return ("#version 300 es\nprecision highp float;\nuniform vec3 iResolution;\nuniform float iTime;\n"
+            "uniform float iTimeDelta;\nuniform int iFrame;\nout vec4 hf_FragColor;\n" + ISF_BUILTINS
+            + "".join(lines) + body)
+
+
+def png_rgba(path: Path) -> tuple[int, int, bytes]:
+    """A PNG's width, height and 8-bit RGBA pixels, top row first, read with the standard library alone (the page
+    interpreter carries no Pillow): 8-bit grey, grey with alpha, RGB or RGBA, not interlaced; anything else is refused
+    by name, so a caller converts it with image.convert first."""
+    data = path.read_bytes()
+    if data[:8] != b"\x89PNG\r\n\x1a\n":
+        fail(f"{path.name} is not a PNG: glsl.render's channel inputs are PNG pictures")
+    pos, chunks, head = 8, [], None
+    while pos + 8 <= len(data):
+        length = int.from_bytes(data[pos:pos + 4], "big")
+        kind, body = data[pos + 4:pos + 8], data[pos + 8:pos + 8 + length]
+        pos += 12 + length
+        if kind == b"IHDR":
+            head = body
+        elif kind == b"IDAT":
+            chunks.append(body)
+        elif kind == b"IEND":
+            break
+    if head is None or len(head) < 13:
+        fail(f"{path.name} has no PNG header")
+    width, height = int.from_bytes(head[0:4], "big"), int.from_bytes(head[4:8], "big")
+    depth, colour, interlace = head[8], head[9], head[12]
+    channels = {0: 1, 2: 3, 4: 2, 6: 4}.get(colour)
+    if depth != 8 or channels is None or interlace:
+        fail(f"{path.name} is a PNG glsl.render cannot read (8-bit grey, grey with alpha, RGB or RGBA, not interlaced): "
+             "convert it with image.convert first")
+    if not (1 <= width <= GLSL_TEXTURE_SIDE_MAX and 1 <= height <= GLSL_TEXTURE_SIDE_MAX):
+        fail(f"{path.name} is {width}x{height}: a channel picture is at most {GLSL_TEXTURE_SIDE_MAX} pixels on a side")
+    raw, stride = zlib.decompress(b"".join(chunks)), width * channels
+    rows, prev = [], bytearray(stride)
+    for y in range(height):
+        kind, line = raw[y * (stride + 1)], bytearray(raw[y * (stride + 1) + 1:(y + 1) * (stride + 1)])
+        for x in range(stride):
+            a = line[x - channels] if x >= channels else 0
+            b, c = prev[x], (prev[x - channels] if x >= channels else 0)
+            if kind == 1:
+                line[x] = (line[x] + a) & 255
+            elif kind == 2:
+                line[x] = (line[x] + b) & 255
+            elif kind == 3:
+                line[x] = (line[x] + (a + b) // 2) & 255
+            elif kind == 4:
+                guess = a + b - c
+                pa, pb, pc = abs(guess - a), abs(guess - b), abs(guess - c)
+                line[x] = (line[x] + (a if pa <= pb and pa <= pc else b if pb <= pc else c)) & 255
+            elif kind != 0:
+                fail(f"{path.name} has an unknown PNG row filter {kind}")
+        rows.append(bytes(line))
+        prev = line
+    out = bytearray()
+    for line in rows:
+        for x in range(width):
+            px = line[x * channels:(x + 1) * channels]
+            out += {1: bytes((px[0], px[0], px[0], 255)), 2: bytes((px[0], px[0], px[0], px[1])),
+                    3: bytes(px) + b"\xff", 4: bytes(px)}[channels]
+    return width, height, bytes(out)
+
+
+def glsl_script(fragment: str, width: int, height: int, fps: int, seconds: float, timeline: str = "gsap",
+                buffers: tuple[tuple[str, str], ...] = (),
+                channels: tuple[tuple[str, int, int, str], ...] = ()) -> str:
+    """The page script: ``buffers`` are (sampler, fragment) passes run in order before the image each frame, each
+    into its own pair of half-float targets (a pass reads its own and later buffers as they were last frame, earlier
+    ones as written this frame: Shadertoy's order); ``channels`` are (sampler, width, height, base64 RGBA) pictures,
+    uploaded with their top row at the top of the screen. A frame that is not the next one replays the buffers from
+    frame 0, so a seek renders the same picture as a run straight through."""
+    passes = [(name, src) for name, src in buffers] + [("", fragment)]
     return (
         f"const canvas=document.getElementById('glsl-canvas');"
         f"const gl=canvas.getContext('webgl2',{{preserveDrawingBuffer:true,antialias:false}});"
@@ -811,18 +1090,43 @@ def glsl_script(fragment: str, width: int, height: int, fps: int, seconds: float
         "function shader(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);"
         "if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error('GLSL_COMPILE_FAILED '+gl.getShaderInfoLog(s));"
         "return s;}"
-        "const prog=gl.createProgram();"
-        f"gl.attachShader(prog,shader(gl.VERTEX_SHADER,{script_json(VERTEX_SHADER)}));"
-        f"gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,{script_json(fragment)}));"
-        "gl.linkProgram(prog);"
-        "if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw new Error('GLSL_LINK_FAILED '+gl.getProgramInfoLog(prog));"
+        f"const VS={script_json(VERTEX_SHADER)};"
+        "function program(src){const p=gl.createProgram();gl.attachShader(p,shader(gl.VERTEX_SHADER,VS));"
+        "gl.attachShader(p,shader(gl.FRAGMENT_SHADER,src));gl.linkProgram(p);"
+        "if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error('GLSL_LINK_FAILED '+gl.getProgramInfoLog(p));"
+        "return p;}"
+        f"const PASSES={script_json([[n, s] for n, s in passes])}.map(([n,s])=>({{name:n,prog:program(s)}}));"
+        f"const CHANNELS={script_json([list(c) for c in channels])};"
         "const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);"
         "gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);"
+        "const tex={};let unit=0;"
+        "gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);"
+        "for(const [n,w,h,b64] of CHANNELS){const bin=atob(b64);const px=new Uint8Array(bin.length);"
+        "for(let i=0;i<bin.length;i++)px[i]=bin.charCodeAt(i);const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);"
+        "gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,px);"
+        "gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);"
+        "gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.REPEAT);"
+        "tex[n]={unit:unit++,read:()=>t,size:[w,h]};}"
+        "gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);"
+        "const BUFS=PASSES.filter(p=>p.name);"
+        "if(BUFS.length&&!gl.getExtension('EXT_color_buffer_float'))throw new Error('GLSL_FLOAT_BUFFER_UNAVAILABLE');"
+        "for(const b of BUFS){b.pair=[0,1].map(()=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);"
+        f"gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA16F,{width},{height},0,gl.RGBA,gl.HALF_FLOAT,null);"
+        "gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);"
+        "gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);"
+        "const f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);"
+        "gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);"
+        "if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw new Error('GLSL_FLOAT_BUFFER_UNAVAILABLE');"
+        "return {t,f};});b.cur=0;"
+        f"tex[b.name]={{unit:unit++,read:()=>b.pair[b.cur].t,size:[{width},{height}]}};}}"
+        "function clearBuffers(){for(const b of BUFS){for(const s of b.pair){gl.bindFramebuffer(gl.FRAMEBUFFER,s.f);"
+        "gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);}b.cur=0;}}"
+        "clearBuffers();"
+        "function run(p,target,f,t){const prog=p.prog;gl.bindFramebuffer(gl.FRAMEBUFFER,target);"
+        f"gl.viewport(0,0,{width},{height});gl.useProgram(prog);"
         "const loc=gl.getAttribLocation(prog,'a_pos');"
-        "const u=n=>gl.getUniformLocation(prog,n);"
-        f"function draw(t){{gl.viewport(0,0,{width},{height});gl.useProgram(prog);"
         "gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);"
-        f"const f=Math.round(t*{fps});"
+        "const u=n=>gl.getUniformLocation(prog,n);"
         f"if(u('iResolution'))gl.uniform3f(u('iResolution'),{width},{height},1);"
         "if(u('iTime'))gl.uniform1f(u('iTime'),t);"
         f"if(u('iTimeDelta'))gl.uniform1f(u('iTimeDelta'),{jsfloat(1 / fps)});"
@@ -830,7 +1134,14 @@ def glsl_script(fragment: str, width: int, height: int, fps: int, seconds: float
         "if(u('iMouse'))gl.uniform4f(u('iMouse'),0,0,0,0);"
         f"if(u('u_resolution'))gl.uniform2f(u('u_resolution'),{width},{height});"
         "if(u('u_time'))gl.uniform1f(u('u_time'),t);"
+        "for(const n in tex){const l=u(n);if(l){gl.activeTexture(gl.TEXTURE0+tex[n].unit);"
+        "gl.bindTexture(gl.TEXTURE_2D,tex[n].read());gl.uniform1i(l,tex[n].unit);}}"
         "gl.drawArrays(gl.TRIANGLES,0,3);}"
+        "let last=-1;"
+        "function step(f){const t=f/" + str(fps) + ";for(const b of BUFS){const w=1-b.cur;run(b,b.pair[w].f,f,t);b.cur=w;}}"
+        f"function draw(t){{const f=Math.round(t*{fps});"
+        "if(BUFS.length){if(f<=last){clearBuffers();last=-1;}while(last<f){last++;step(last);}}"
+        "run(PASSES[PASSES.length-1],null,f,t);}"
         + clock_script(seconds, "draw", timeline))
 
 
@@ -838,20 +1149,31 @@ def verb_glsl(spec: Mapping[str, Any]) -> None:
     p = spec["params"]
     width, height, fps = int(p.get("width", 1080)), int(p.get("height", 1920)), int(p.get("fps", 30))
     seconds = float(p.get("seconds", 4))
-    fragment = glsl_source(Path(p["shader"]).read_text())
+    samplers = tuple(glsl_sampler(k) for k in GLSL_CHANNELS + GLSL_BUFFERS if p.get(k))
     root = Path(".glsl")
     (root / "assets").mkdir(parents=True, exist_ok=True)
-    write_new(root / "shader.frag", fragment)
-    checked = subprocess.run([GLSLANG, "-S", "frag", str(root / "shader.frag")], capture_output=True, text=True)
-    if checked.returncode != 0:
-        fail("the shader does not compile: " + (checked.stdout + checked.stderr).strip()[-1200:])
+    noise = glsl_noise_text(p.get("noise"))
+    text = Path(p["shader"]).read_text()
+    if isf_header(text) is not None:
+        text = isf_source(text, p.get("isf_inputs") or [], seconds)
+    fragment = glsl_source(text, samplers, noise=noise)
+    buffers = tuple((glsl_sampler(k), glsl_source(Path(p[k]).read_text(), samplers, buffer=True, noise=noise))
+                    for k in GLSL_BUFFERS if p.get(k))
+    for label, source in (("shader", fragment), *buffers):
+        write_new(root / f"{label}.frag", source)
+        checked = subprocess.run([GLSLANG, "-S", "frag", str(root / f"{label}.frag")], capture_output=True, text=True)
+        if checked.returncode != 0:
+            fail(f"the {'shader' if label == 'shader' else label + ' pass'} does not compile: "
+                 + (checked.stdout + checked.stderr).strip()[-1200:])
+    pictures = {k: png_rgba(Path(p[k])) for k in GLSL_CHANNELS if p.get(k)}
+    channels = tuple((glsl_sampler(k), w, h, base64.b64encode(px).decode()) for k, (w, h, px) in pictures.items())
     clock = timeline()
     if clock == "gsap":
         copy_new(VENDOR / "gsap.min.js", root / "assets" / "gsap.min.js")
     write_page(root, width, height, seconds,
                f'<canvas id="glsl-canvas" width="{width}" height="{height}" '
                f'style="width:{width}px;height:{height}px;display:block"></canvas>',
-               glsl_script(fragment, width, height, fps, seconds, clock),
+               glsl_script(fragment, width, height, fps, seconds, clock, buffers, channels),
                ("assets/gsap.min.js",) if clock == "gsap" else (), clock)
     if p.get("still"):
         hf_snapshot(root, 0.0, OUT / "frame.png")
@@ -1413,10 +1735,18 @@ def in_image() -> bool:
     return isinstance(record, Mapping) and not isinstance(record.get("tools"), Mapping)
 
 
+def as_root() -> bool:
+    """Whether this process is root, to whom Chrome refuses its own sandbox ("No usable sandbox"): a native builder's
+    smoke row runs its ops so (the render farm, 14 Dec 2026)."""
+    return hasattr(os, "geteuid") and os.geteuid() == 0
+
+
 def pdf_flags() -> tuple[str, ...]:
-    """``PDF_FLAGS``, and ``IMAGE_CHROME_FLAGS`` in a render image or where the driver already contained the op (it
-    names that in ``RENDER_OP_CONTAINED``: a container or a dropped user leaves Chrome no sandbox of its own)."""
-    return (*PDF_FLAGS, *(IMAGE_CHROME_FLAGS if in_image() or os.environ.get("RENDER_OP_CONTAINED") == "1" else ()))
+    """``PDF_FLAGS``, and ``IMAGE_CHROME_FLAGS`` in a render image, where the driver already contained the op (it
+    names that in ``RENDER_OP_CONTAINED``: a container or a dropped user leaves Chrome no sandbox of its own), or as
+    root, where Chrome has none to give."""
+    contained = in_image() or os.environ.get("RENDER_OP_CONTAINED") == "1" or as_root()
+    return (*PDF_FLAGS, *(IMAGE_CHROME_FLAGS if contained else ()))
 
 
 def serve_page(root: Path) -> Any:
@@ -2493,6 +2823,23 @@ def media_match_module():
     return _beside(Path(__file__).with_name("media_match.py"))
 
 
+def verb_region_fix(verb: str) -> Callable[[Mapping[str, Any]], None]:
+    """``video_region_fix.py``'s ``verb`` on the CPU image (``video.inpaint``): the shared whole-clip helper with a
+    model the image already carries."""
+    def go(spec: Mapping[str, Any]) -> None:
+        fix = _beside(Path(__file__).with_name("video_region_fix.py"))
+        if MODELS is None:
+            refuse_in_image("this image names no models folder")
+        try:
+            fix.run(verb, {"params": own_params(spec), "ffmpeg": FFMPEG, "ffprobe": FFPROBE, "models": str(MODELS),
+                           "codec": default_video(carries())})
+        except fix.FixAbsent as absent:
+            refuse_in_image(str(absent))
+        except fix.FixFailure as failure:
+            fail(str(failure))
+    return go
+
+
 def voice_direction_module():
     return _beside(Path(__file__).with_name("voice_direction.py"))
 
@@ -2874,6 +3221,44 @@ def verb_sound(verb: str) -> Callable[[Mapping[str, Any]], None]:
     return go
 
 
+def verb_beside(filename: str, function: str) -> Callable[[Mapping[str, Any]], None]:
+    """A verb whose code is its own file beside this one (``music_read.py``): ``function(params, tools)`` writes under
+    ``out/`` and returns the call's notes. The file's ``Absent`` is the image's lack (``NOT_IN_IMAGE``), its
+    ``Refusal`` a call that cannot be run as asked, its ``Failure`` an input that gave no answer worth using."""
+    def go(spec: Mapping[str, Any]) -> None:
+        module = _beside(Path(__file__).with_name(filename))
+        try:
+            notes = getattr(module, function)(own_params(spec), {k: v for k, v in TOOLS.items() if v})
+        except module.Absent as absent:
+            refuse_in_image(str(absent))
+        except module.Refusal as refusal:
+            raise ToolRefusal("BAD_REQUEST", str(refusal)[:500]) from None
+        except module.Failure as failure:
+            fail(str(failure)[:500])
+        NOTES.update(notes or {})
+    return go
+
+
+def verb_people(filename: str, function: str) -> Callable[[Mapping[str, Any]], None]:
+    """A people verb whose weights are pulled on demand (``voice_clone.py``, ``portrait_speak.py``): as
+    ``verb_beside``, and the file's ``WeightsMissing`` is the plain refusal ``WEIGHTS_NOT_MIRRORED:<set>``."""
+    def go(spec: Mapping[str, Any]) -> None:
+        module = _beside(Path(__file__).with_name(filename))
+        try:
+            notes = getattr(module, function)(own_params(spec), {k: v for k, v in TOOLS.items() if v})
+        except module.Absent as absent:
+            refuse_in_image(str(absent))
+        except module.WeightsMissing as missing:
+            raise ToolRefusal(f"WEIGHTS_NOT_MIRRORED:{missing}",
+                              f"the weight set {missing} is not mirrored to this engine yet") from None
+        except module.Refusal as refusal:
+            raise ToolRefusal("BAD_REQUEST", str(refusal)[:500]) from None
+        except module.Failure as failure:
+            fail(str(failure)[:500])
+        NOTES.update(notes or {})
+    return go
+
+
 def own_params(spec: Mapping[str, Any]) -> dict[str, Any]:
     """The call's params as the op's module reads them: ``media`` (the gemini or minimax choice every call may carry)
     means nothing to these ops, and each module refuses a key it does not know."""
@@ -3207,14 +3592,117 @@ def verb_audio_measure(spec: dict[str, Any]) -> None:
             "rms_dbfs": _dbfs(band_rms),
             "energy_share": round(share, 4),
         })
+    # Where the energy sits (centroid), how tone-like or noise-like it is (flatness), and where 85 % of it lies below.
+    audible = (freqs >= 20.0) & (freqs <= 20000.0)
+    band_p, band_f = power[audible], freqs[audible]
+    band_total = float(np.sum(band_p))
+    if band_total > 1e-18 and len(band_p):
+        centroid = float(np.sum(band_f * band_p) / band_total)
+        flatness = float(np.exp(np.mean(np.log(band_p + 1e-18))) / (np.mean(band_p) + 1e-18))
+        rolloff = float(band_f[min(len(band_f) - 1, int(np.searchsorted(np.cumsum(band_p), 0.85 * band_total)))])
+        spectrum = {"centroid_hz": round(centroid, 1), "flatness": round(min(1.0, flatness), 6), "rolloff_85_hz": round(rolloff, 1)}
+    else:
+        spectrum = {"centroid_hz": None, "flatness": None, "rolloff_85_hz": None}
     result = {
         "duration_s": round(total_s, 4),
         "sample_rate": int(sr),
         "window": {"start_s": round(i0 / sr, 4), "end_s": round(i1 / sr, 4), "duration_s": round(len(seg) / sr, 4)},
-        "loudness": {"rms_dbfs": _dbfs(rms), "peak_dbfs": _dbfs(peak)},
+        "loudness": {"rms_dbfs": _dbfs(rms), "peak_dbfs": _dbfs(peak), "silent": peak == 0.0, "floor_dbfs": -180.0},
         "bands": bands_out,
+        "spectrum": spectrum,
     }
     (OUT / "audio_measure.json").write_text(json.dumps(result, indent=2) + "\n")
+
+
+# -- audio.loudness: loudnorm in two passes ------------------------------------------------------------------------
+
+def _loudnorm_report(stderr: str) -> dict[str, Any]:
+    """The JSON block loudnorm prints last in FFmpeg's log (``print_format=json``)."""
+    found = re.findall(r"\{[^{}]*\"input_i\"[^{}]*\}", stderr, flags=re.S)
+    if not found:
+        raise ToolFailure("FFmpeg's loudnorm printed no measurement: " + stderr.strip()[-300:])
+    return json.loads(found[-1])
+
+
+def verb_loudness(spec: Mapping[str, Any]) -> None:
+    """Pass one measures the whole file; pass two gives loudnorm those numbers so it applies one linear gain."""
+    p = spec["params"]
+    ffmpeg = TOOLS.get("ffmpeg") or "ffmpeg"
+    target, peak, spread = float(p.get("target", -16)), float(p.get("true_peak", -1.5)), float(p.get("range_lu", 11))
+    fmt = p.get("format", "wav")
+    base = f"loudnorm=I={target}:TP={peak}:LRA={spread}"
+    head = [ffmpeg, "-nostdin", "-hide_banner", "-y", *PROTOCOL_WHITELIST, "-i", str(p["audio"]), "-map", "0:a:0", "-vn"]
+    first = subprocess.run([*head, "-af", base + ":print_format=json", "-f", "null", "-"],
+                           stdin=subprocess.DEVNULL, capture_output=True, text=True)
+    if first.returncode != 0:
+        raise ToolRefusal("BAD_REQUEST", f"could not read audio from {p['audio']}: {first.stderr.strip()[-200:]}")
+    seen = _loudnorm_report(first.stderr)
+    if not math.isfinite(float(seen["input_i"])):
+        raise ToolRefusal("BAD_REQUEST", f"{p['audio']} is silent: there is no loudness to set")
+    second = (base + f":measured_I={seen['input_i']}:measured_TP={seen['input_tp']}:measured_LRA={seen['input_lra']}"
+              f":measured_thresh={seen['input_thresh']}:offset={seen['target_offset']}:linear=true:print_format=json"
+              f",aresample={int(p.get('sample_rate', 48000))}:resampler=soxr")
+    codec = {"wav": ["-c:a", "pcm_s24le"], "flac": ["-c:a", "flac", "-sample_fmt", "s32", "-bits_per_raw_sample", "24"],
+             # a delivery: the picture copied untouched, the same audio track (its own layout) at the target
+             "mp4": ["-c:v", "copy", "-c:a", "aac", "-b:a", "320k", "-movflags", "+faststart"]}[fmt]
+    picture = ["-map", "0:v:0?"] if fmt == "mp4" else []
+    target_file = OUT / f"loudness.{fmt}"
+    fresh(target_file)
+    done = subprocess.run([*head[:-1], *picture, *(["-vn"] if fmt != "mp4" else []), "-af", second, *codec,
+                           str(target_file)], stdin=subprocess.DEVNULL, capture_output=True, text=True)
+    if done.returncode != 0:
+        raise ToolFailure("FFmpeg's second loudness pass failed: " + done.stderr.strip()[-300:])
+    out = _loudnorm_report(done.stderr)
+    # The delivered file measured again as it is (its own layout, after any encode): what a viewer hears.
+    check = subprocess.run([ffmpeg, "-nostdin", "-hide_banner", *PROTOCOL_WHITELIST, "-i", str(target_file), "-map",
+                            "0:a:0", "-af", base + ":print_format=json", "-f", "null", "-"],
+                           stdin=subprocess.DEVNULL, capture_output=True, text=True)
+    heard = _loudnorm_report(check.stderr) if check.returncode == 0 else None
+    channels = subprocess.run([TOOLS.get("ffprobe") or "ffprobe", "-v", "error", "-select_streams", "a:0", "-show_entries",
+                               "stream=channels", "-of", "csv=p=0", str(target_file)],
+                              stdin=subprocess.DEVNULL, capture_output=True, text=True).stdout.strip()
+    report = {"target_lufs": target, "true_peak_dbtp": peak, "range_lu": spread,
+              "input": {"lufs": float(seen["input_i"]), "true_peak_dbtp": float(seen["input_tp"]), "range_lu": float(seen["input_lra"])},
+              "output": {"lufs": float(out["output_i"]), "true_peak_dbtp": float(out["output_tp"]), "range_lu": float(out["output_lra"])},
+              "delivered": ({"lufs": float(heard["input_i"]), "true_peak_dbtp": float(heard["input_tp"]),
+                             "channels": int(channels) if channels.isdigit() else None} if heard else None),
+              "normalization": out.get("normalization_type"), "file": f"out/loudness.{fmt}"}
+    write_new(OUT / "loudness.json", json.dumps(report, indent=2) + "\n")
+
+
+# -- color.ocio_lut: one OpenColorIO transform baked to a .cube -------------------------------------------------------
+
+def verb_ocio_lut(spec: Mapping[str, Any]) -> None:
+    import numpy as np  # noqa: PLC0415
+
+    try:
+        import PyOpenColorIO as ocio  # noqa: PLC0415
+    except ImportError:
+        raise ToolRefusal("NOT_IN_IMAGE", "this image's graphics Python carries no OpenColorIO") from None
+    p = spec["params"]
+    source, target = p["transform"]
+    name = p.get("config") or "ocio://" + p.get("builtin", "cg-config-latest")
+    try:
+        config = ocio.Config.CreateFromFile(str(name))
+    except Exception as error:  # noqa: BLE001 - OpenColorIO raises its own exception types
+        raise ToolRefusal("BAD_REQUEST", f"OpenColorIO could not load {name}: {str(error)[:200]}") from None
+    spaces = sorted(config.getColorSpaceNames())
+    missing = [n for n in (source, target) if n not in spaces]
+    if missing:
+        raise ToolRefusal("BAD_REQUEST", f"{name} has no colour space {missing[0]!r}; it holds: {', '.join(spaces)[:1500]}")
+    size = int(p.get("size", 33))
+    axis = np.linspace(0.0, 1.0, size, dtype=np.float32)
+    blue, green, red = np.meshgrid(axis, axis, axis, indexing="ij")     # .cube order: red changes fastest
+    lattice = np.ascontiguousarray(np.stack([red, green, blue], axis=-1).reshape(-1, 3))
+    config.getProcessor(source, target).getDefaultCPUProcessor().applyRGB(lattice)
+    if not np.isfinite(lattice).all():
+        raise ToolFailure(f"the transform {source} to {target} gave values that are not numbers")
+    lines = [f'TITLE "{source} to {target}"', f"LUT_3D_SIZE {size}", "DOMAIN_MIN 0.0 0.0 0.0", "DOMAIN_MAX 1.0 1.0 1.0"]
+    lines += [f"{r:.6f} {g:.6f} {b:.6f}" for r, g, b in lattice.tolist()]
+    write_new(OUT / "ocio.cube", "\n".join(lines) + "\n")
+    write_new(OUT / "ocio.json", json.dumps({"config": str(name), "from": source, "to": target, "size": size,
+                                             "min": round(float(lattice.min()), 6), "max": round(float(lattice.max()), 6),
+                                             "color_spaces": spaces}, indent=2) + "\n")
 
 
 # -- human.build: an open human figure in the image's Blender (MPFB2 and the MakeHuman CC0 assets) ---------------
@@ -3235,7 +3723,7 @@ def verb_human_build(spec: Mapping[str, Any]) -> None:
             or not (root / MPFB_ASSETS / "targets" / "faceunits").is_dir()):
         refuse_in_image(MPFB_ABSENT)
     script = Path(__file__).resolve().parent / "human_build.py"
-    if not script.is_file() or not TOOLS.get("blender"):
+    if not script.is_file() or not blender_here():
         refuse_in_image("this engine has no Blender or no human_build.py (render setup --only blender fetches both)")
     resources = Path(".blender-user").resolve()
     extensions = resources / "extensions" / "user_default"
@@ -3252,13 +3740,149 @@ def verb_human_build(spec: Mapping[str, Any]) -> None:
         fail("human_build.py wrote no out/report.json")
 
 
+# -- rig.auto, face.shapes_from_template, cloth.drape: one Blender script each, judged by the report it leaves ----
+
+def _blender_report(script_name: str, before: list[str], after: list[str], report: str = "report.json") -> None:
+    """``worker/<script_name>`` in the image's Blender. The script always writes its report: the facts, or the
+    blocker that stopped it, which fails the call under the blocker's own name."""
+    script = Path(__file__).resolve().parent / script_name
+    if not script.is_file() or not blender_here():
+        refuse_in_image(f"this engine has no Blender or no {script_name} (render setup --only blender fetches both)")
+    OUT.mkdir(exist_ok=True)
+    run([TOOLS["blender"], "-b", "--factory-startup", "--disable-autoexec", "-noaudio", *before,
+         "--python-exit-code", "3", "--python", str(script), "--", *after, str(OUT.resolve())])
+    written = OUT / report
+    if not written.is_file():
+        fail(f"{script_name} wrote no out/{report}")
+    blocker = json.loads(written.read_text()).get("blocker")
+    if blocker:
+        fail(f"{blocker['code']}: {blocker['reason']}")
+
+
+def verb_rig_auto(spec: Mapping[str, Any]) -> None:
+    params = own_params(spec)
+    _blender_report("blender_rig.py", [], [str(Path(params["mesh"]).resolve()), params.get("template") or "human",
+                                           params.get("bind") or "auto"])
+
+
+def verb_model_bake(spec: Mapping[str, Any]) -> None:
+    """``worker/blender_bake.py`` on a recipe of the call's params: the maps asked for, in a fixed order."""
+    params = own_params(spec)
+    maps = [m for m, d in (("normal", True), ("ao", True), ("diffuse", False)) if params.get(m, d)]
+    recipe = Path(".bake-recipe.json").resolve()
+    recipe.write_text(json.dumps({"high": str(Path(params["high"]).resolve()), "maps": maps,
+                                  "low": str(Path(params["low"]).resolve()) if params.get("low") else None,
+                                  **{k: params[k] for k in ("target_faces", "size", "samples", "cage_extrusion", "margin")
+                                     if params.get(k) is not None}}))
+    _blender_report("blender_bake.py", [], [str(recipe)])
+
+
+def verb_lineart_svg(spec: Mapping[str, Any]) -> None:
+    params = own_params(spec)
+    frame = params.get("frame")
+    _blender_report("blender_lineart.py", [str(Path(params["blend"]).resolve())],
+                    ["-1" if frame is None else str(int(frame)), str(float(params.get("crease_deg", 140)))])
+
+
+def verb_rigid_drop(spec: Mapping[str, Any]) -> None:
+    params = own_params(spec)
+    _blender_report("blender_rigid_drop.py", [], [str(int(params.get("frames", 96))), str(int(params.get("fps", 24))),
+                                                 *(str(float(params.get(k, d))) for k, d in
+                                                   (("drop", 0.5), ("friction", 0.5), ("bounce", 0.1), ("density", 2400))),
+                                                 *(str(Path(p).resolve()) for p in params["pieces"])])
+
+
+def verb_face_shapes(spec: Mapping[str, Any]) -> None:
+    params = own_params(spec)
+    strength = params.get("strength")
+    _blender_report("blender_face_shapes.py", [], [str(Path(params["target"]).resolve()),
+                                                   str(Path(params["template"]).resolve()),
+                                                   str(1.0 if strength is None else float(strength))])
+
+
+def verb_cloth_drape(spec: Mapping[str, Any]) -> None:
+    params = own_params(spec)
+    recipe = Path(".cloth-recipe.json").resolve()
+    recipe.write_text(json.dumps({key: params[key] for key in ("cloth", "colliders", "pin_group", "preset", "quality",
+                                                              "self_collision", "frame_start", "frame_end", "pin_top",
+                                                              "pin_stiffness", "collider_thickness", "collider_friction",
+                                                              "solver", "loop", "loop_warm", "fit_to", "fit",
+                                                              "fit_offset")
+                                  if params.get(key) is not None}))
+    _blender_report("blender_cloth.py", [str(Path(params["blend"]).resolve())], [str(recipe)], report="measures.json")
+
+
+# -- model.sprite_sheet, kit.isometric, rig.build, nodes.build (14 Dec 2026): one Blender script each, judged by its
+# report like the three above
+
+def _sprites(params: Mapping[str, Any], mode: str) -> None:
+    recipe = Path(".sprite-recipe.json").resolve()
+    keys = ("ppm", "projection", "padding", "samples", "angles", "frame_start", "frame_end", "frame_step", "unit",
+            "wall_height")
+    doc = {"mode": mode, **{key: params[key] for key in keys if params.get(key) is not None}}
+    if mode == "model":
+        doc["mesh"] = str(Path(params["mesh"]).resolve())
+    recipe.write_text(json.dumps(doc))
+    _blender_report("blender_sprites.py", [], [str(recipe)])
+
+
+def verb_model_sprite_sheet(spec: Mapping[str, Any]) -> None:
+    _sprites(own_params(spec), "model")
+
+
+def verb_kit_isometric(spec: Mapping[str, Any]) -> None:
+    _sprites(own_params(spec), "kit")
+
+
+def verb_rig_build(spec: Mapping[str, Any]) -> None:
+    params = own_params(spec)
+    _blender_report("blender_rig_build.py", [], [str(Path(params["mesh"]).resolve()),
+                                                 str(Path(params["spec"]).resolve())])
+
+
+def verb_rig_spring(spec: Mapping[str, Any]) -> None:
+    params = own_params(spec)
+    _blender_report("blender_spring_bones.py", [], [str(Path(params["blend"]).resolve()),
+                                                    str(Path(params["chains"]).resolve()),
+                                                    str(params.get("frame_start", -1)), str(params.get("frame_end", -1))])
+
+
+def verb_nodes_build(spec: Mapping[str, Any]) -> None:
+    params = own_params(spec)
+    blend = [str(Path(params["blend"]).resolve())] if params.get("blend") else []
+    _blender_report("blender_nodes.py", blend, [str(Path(params["spec"]).resolve()) if params.get("spec") else "-"])
+
+
+def verb_face_visemes(spec: Mapping[str, Any]) -> None:
+    """``worker/visemes.py`` on the call's transcript: cues, the frame table, the face curves and a report."""
+    vis = _beside(Path(__file__).with_name("visemes.py"))
+    params = own_params(spec)
+    fps, shapes = int(params.get("fps") or 30), int(params.get("shapes") or 9)
+    try:
+        words = json.loads(Path(params["transcript"]).read_text()).get("words")
+    except (ValueError, AttributeError):
+        fail("the transcript is not a JSON object")
+    if not isinstance(words, list):
+        fail("the transcript has no words list (audio.transcribe writes one in out/transcript.json)")
+    try:
+        found = vis.cues(words, fps=fps, min_hold=int(params.get("min_hold") or 2), shapes=shapes)
+    except vis.VisemeError as error:
+        fail(f"VISEMES_NO_WORDS: {error}")
+    table = vis.frames(found, fps)
+    OUT.mkdir(exist_ok=True)
+    for name, doc in (("cues.json", {"schema": vis.SCHEMA, "fps": fps, "shapes": shapes, "cues": found}),
+                      ("frames.json", {"schema": vis.SCHEMA, "fps": fps, "frames": table}),
+                      ("face.json", vis.face(table, fps)), ("report.json", vis.report(found, table, len(words), fps))):
+        (OUT / name).write_text(json.dumps(doc, indent=1, sort_keys=True) + "\n")
+
+
 # -- blender.check: a .blend's facts, judged --------------------------------------------------------------------
 
 def verb_blender_check(spec: Mapping[str, Any]) -> None:
     """``worker/blender_facts.py`` in Blender on the call's file, then ``scene_facts.metrics`` on what it wrote:
     ``out/facts.json`` and ``out/metrics.json`` (and its copy in the op's own folder)."""
     script = Path(__file__).resolve().parent / "blender_facts.py"
-    if not script.is_file() or not TOOLS.get("blender"):
+    if not script.is_file() or not blender_here():
         refuse_in_image("this engine has no Blender or no blender_facts.py (render setup --only blender fetches both)")
     params = own_params(spec)
     OUT.mkdir(exist_ok=True)
@@ -3344,6 +3968,42 @@ MESH_ABSENT = ("this image's graphics interpreter has no mesh preparation set (C
                "NetworkX beside trimesh and MuJoCo in /opt/tools/gfx): it arrives with the next image bake")
 
 
+def verb_tokens_build(spec: Mapping[str, Any]) -> None:
+    """One token file to one file a platform with Style Dictionary (``node`` and its CLI), then ``tokens_check.judge``:
+    ``out/tokens-report.json``. A file that misses a token or writes one twice fails the call; the native-platform
+    warnings (a px size read as rem, a value with no native literal) are reported, not failed."""
+    import tempfile  # noqa: PLC0415
+
+    tc = _beside(Path(__file__).with_name("tokens_check.py"))
+    params = own_params(spec)
+    node, cli = _folder("node"), _folder("style-dictionary")
+    if node is None or cli is None or not cli.is_file():
+        refuse_in_image("tokens.build needs Style Dictionary, which this image does not carry")
+    platforms = list(params.get("platforms") or ["css", "js", "ios-swift", "android"])
+    try:
+        doc = json.loads(Path(params["tokens"]).read_text())
+    except ValueError as error:
+        fail(f"the token file is not JSON: {error}")
+    OUT.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory() as folder:
+        cfg = Path(folder) / "config.json"
+        cfg.write_text(json.dumps(tc.config(params["tokens"], platforms)))
+        run([str(node), str(cli), "build", "--config", str(cfg)])
+    written = {}
+    for name in platforms:
+        path = Path(tc.PLATFORMS[name][1])
+        if not path.is_file():
+            fail(f"Style Dictionary wrote no {path}")
+        written[name] = path.read_text()
+    report = tc.judge(doc, written)
+    (OUT / "tokens-report.json").write_text(json.dumps(report, sort_keys=True, indent=1) + "\n")
+    missed = {name: p for name, p in report["platforms"].items() if not p["ok"]}
+    if missed:
+        fail("not every token appears once in each output: " + "; ".join(
+            f"{p['file']} declares {p['declared']} of {report['tokens']}" + (f", twice: {', '.join(p['twice'])}" if p["twice"] else "")
+            for p in missed.values()))
+
+
 def verb_mesh_collision(spec: Mapping[str, Any]) -> None:
     """The call's mesh made collision geometry and measured (``worker/mesh_collision.py`` in the graphics
     interpreter), then ``collision_check.metrics``: ``out/metrics.json`` (and its copy in the op's own folder). A mesh
@@ -3355,7 +4015,7 @@ def verb_mesh_collision(spec: Mapping[str, Any]) -> None:
         refuse_in_image(MESH_ABSENT)
     OUT.mkdir(exist_ok=True)
     run([str(python), "-I", str(script), params["mesh"], str(OUT.resolve()),
-         json.dumps({k: params[k] for k in ("scale", "threshold", "max_hulls") if k in params})])
+         json.dumps({k: params[k] for k in ("scale", "threshold", "max_hulls", "density", "primitives") if k in params})])
     facts_file = OUT / "facts.json"
     if not facts_file.is_file():
         fail("mesh_collision.py wrote no out/facts.json")
@@ -3485,7 +4145,7 @@ def verb_previs(op: str) -> Callable[[Mapping[str, Any]], None]:
         pv = previs_module()
         params = own_params(spec)
         script = Path(__file__).resolve().parent / "previs_build.py"
-        if not script.is_file() or not TOOLS.get("blender"):
+        if not script.is_file() or not blender_here():
             refuse_in_image("this engine has no Blender or no previs_build.py (render setup --only blender fetches both)")
         try:
             prepared = pv.prepare(op, params, spec.get("inputs") or [])
@@ -3543,7 +4203,7 @@ def verb_motion_match(spec: Mapping[str, Any]) -> None:
 def verb_motion_retarget(spec: Mapping[str, Any]) -> None:
     """``worker/motion_build.py`` in Blender, with the call's spec written beside it (the options file read here)."""
     script = Path(__file__).resolve().parent / "motion_build.py"
-    if not script.is_file() or not TOOLS.get("blender"):
+    if not script.is_file() or not blender_here():
         refuse_in_image("this engine has no Blender or no motion_build.py (render setup --only blender fetches both)")
     params = own_params(spec)
     options = {}
@@ -3568,6 +4228,74 @@ def verb_motion_retarget(spec: Mapping[str, Any]) -> None:
         fail("motion_build.py wrote no out/report.json")
 
 
+#: ``media.fetch``: the default and the longest video it takes, and yt-dlp's words for a video it may not fetch
+#: signed out (``VIDEO_UNAVAILABLE``) and for a refusal of this machine (``VIDEO_REFUSED``, the caller falls back).
+FETCH_MAX_HEIGHT, FETCH_MAX_SECONDS = 720, 1200
+FETCH_UNAVAILABLE = ("private video", "video unavailable", "members-only", "join this channel", "age-restricted",
+                     "inappropriate for some users", "has been removed", "this live event", "premieres in")
+FETCH_REFUSED = ("sign in to confirm", "not a bot", "http error 403", "http error 429", "too many requests")
+FETCH_INFO_KEYS = ("id", "title", "channel", "channel_id", "uploader_id", "duration", "upload_date", "view_count",
+                   "like_count", "comment_count", "width", "height", "fps", "vcodec", "acodec")
+
+
+def _fetch_reason(text: str) -> str:
+    low = text.lower()
+    if any(word in low for word in FETCH_REFUSED):
+        return "VIDEO_REFUSED"
+    if any(word in low for word in FETCH_UNAVAILABLE):
+        return "VIDEO_UNAVAILABLE"
+    return "VIDEO_FAILED"
+
+
+def verb_media_fetch(spec: Mapping[str, Any]) -> None:
+    """``media.fetch``: one public YouTube video by id with yt-dlp, in this process (the tool venv carries it), signed
+    out, no cookie, no proxy: ``out/video.mp4`` (the best MP4 video at most ``max_height`` merged with its best M4A
+    audio by the image's FFmpeg, else the best single MP4) and ``out/info.json`` (``FETCH_INFO_KEYS``). The machine
+    reaches only YouTube's hosts (``ops.PUBLIC_VIDEO``). A failure's message starts with its reason
+    (``_fetch_reason``)."""
+    try:
+        import yt_dlp  # noqa: PLC0415 - only this verb needs it, and only the tool venv carries it
+    except ImportError:
+        refuse_in_image("this image carries no yt-dlp (render_cpu.sh's tool venv, 14 Dec 2026)")
+    params = own_params(spec)
+    video_id = str(params["video_id"])
+    height = int(params.get("max_height") or FETCH_MAX_HEIGHT)
+    longest = int(params.get("max_seconds") or FETCH_MAX_SECONDS)
+    url = f"https://www.youtube.com/watch?v={video_id}"
+    fresh(OUT / "video.mp4", OUT / "info.json")
+    options = {
+        "quiet": True, "no_warnings": False, "noprogress": True, "noplaylist": True, "cachedir": False,
+        "outtmpl": {"default": str(OUT / "video.%(ext)s")}, "merge_output_format": "mp4",
+        "format": (f"bv*[ext=mp4][height<={height}]+ba[ext=m4a]/b[ext=mp4][height<={height}]"
+                   f"/bv*[height<={height}]+ba/b[height<={height}]/b"),
+        "ffmpeg_location": FFMPEG, "js_runtimes": {"node": {"path": shutil.which("node") or "/usr/local/bin/node"}},
+        "remote_components": [], "socket_timeout": 30, "retries": 3, "fragment_retries": 3,
+        "match_filter": yt_dlp.utils.match_filter_func(f"duration <= {longest} & !is_live"),
+    }
+    try:
+        with yt_dlp.YoutubeDL(options) as ydl:
+            info = ydl.extract_info(url, download=True)
+    except Exception as error:  # noqa: BLE001 - yt-dlp's own errors are many classes; the reason is in the words
+        text = str(error)
+        fail(f"{_fetch_reason(text)}: {video_id}: {text[-300:]}")
+    if not info:
+        fail(f"VIDEO_UNAVAILABLE: {video_id}: longer than {longest} s, or live")
+    made = sorted(p for p in OUT.glob("video.*") if p.is_file())
+    if not made:
+        fail(f"VIDEO_FAILED: {video_id}: yt-dlp wrote no file")
+    if made[0].name != "video.mp4":   # a stream with no MP4 form: rewrapped by the image's FFmpeg, never re-encoded
+        run([FFMPEG, "-nostdin", "-hide_banner", "-y", "-i", str(made[0]), "-c", "copy", "-movflags", "+faststart",
+             str(OUT / "video.mp4")])
+        for extra in made:
+            if extra.name != "video.mp4":
+                extra.unlink()
+    kept = {key: info.get(key) for key in FETCH_INFO_KEYS}
+    write_new(OUT / "info.json", json.dumps(kept, indent=1, sort_keys=True))
+    NOTES["video_id"] = video_id
+    NOTES["duration"] = info.get("duration")
+    NOTES["height"] = info.get("height")
+
+
 def verb_pose_track(spec: Mapping[str, Any]) -> None:
     """``video.pose_track``: ``worker/pose_track.py`` with the image's models folder and FFmpeg, in this process."""
     pt = _beside(Path(__file__).with_name("pose_track.py"))
@@ -3584,6 +4312,21 @@ def verb_pose_track(spec: Mapping[str, Any]) -> None:
     NOTES["frames_with_face"] = report.get("frames_with_face")
 
 
+def verb_head_fit(spec: Mapping[str, Any]) -> None:
+    """``face.head_fit``: ``worker/head_fit.py`` with the image's models folder and FFmpeg, in this process."""
+    hf = _beside(Path(__file__).with_name("head_fit.py"))
+    if MODELS is None:
+        refuse_in_image("this image names no models folder")
+    try:
+        doc = hf.run({"params": own_params(spec), "ffmpeg": FFMPEG, "ffprobe": FFPROBE, "models": str(MODELS)})
+    except hf.FitAbsent as absent:
+        refuse_in_image(str(absent))
+    except hf.FitFailure as failure:
+        fail(str(failure))
+    NOTES["frames"] = doc["frames"]
+    NOTES["frames_with_face"] = doc["frames_with_face"]
+
+
 def verb_camera_solve(spec: Mapping[str, Any]) -> None:
     """``video.camera_solve``: ``worker/camera_solve.py`` with the image's AliceVision, FFmpeg and Blender (which runs
     ``camera_solve_blend.py``), in this
@@ -3594,7 +4337,7 @@ def verb_camera_solve(spec: Mapping[str, Any]) -> None:
     if root is None or not (root / "bin" / "aliceVision_globalSfM").is_file():
         refuse_in_image("this image has no AliceVision (/opt/tools/alicevision): it arrives with the next image bake")
     script = Path(__file__).resolve().parent / "camera_solve_blend.py"
-    if not script.is_file() or not TOOLS.get("blender"):
+    if not script.is_file() or not blender_here():
         refuse_in_image("this engine has no Blender or no camera_solve_blend.py (render setup --only blender fetches both)")
     params = own_params(spec)
     named = [params["video"]] if "video" in params else list(params.get("frames") or ())
@@ -3697,21 +4440,23 @@ def verb_pixel_clean(spec: Mapping[str, Any]) -> None:
     NOTES["cols"], NOTES["rows"], NOTES["colors"] = cols, rows, len(palette)
 
 
-VERBS = {"capture": verb_capture, "capture_join": verb_capture_join, "snapshot": verb_snapshot, "glsl": verb_glsl, "lottie": verb_lottie,
+VERBS = {"capture": verb_capture, "capture_gpu": verb_capture_gpu, "capture_join": verb_capture_join, "snapshot": verb_snapshot, "glsl": verb_glsl, "lottie": verb_lottie,
          "manim": verb_manim, "probe": verb_probe, "join": verb_join, "transcribe": verb_transcribe,
          "pdf": verb_pdf, "convert": verb_convert, "trace": verb_trace, "cutout": verb_cutout, "sheet": verb_sheet,
-         "edit": verb_edit, "audio_measure": verb_audio_measure,
+         "edit": verb_edit, "audio_measure": verb_audio_measure, "loudness": verb_loudness, "ocio_lut": verb_ocio_lut,
          "frames": verb_frames, "evidence": verb_evidence, "concat": verb_concat, "rembg": verb_rembg, "detect": verb_detect, "segment": verb_segment,
          "video_segment": verb_video_segment, "verify": verb_verify, "face_replace": verb_face_replace,
-         "voice_convert": verb_voice_convert, "clean": verb_clean, "face_match": verb_match("face_match"),
-         "speaker_match": verb_match("speaker_match"), "depth": verb_match("depth"), "inpaint": verb_match("inpaint"),
+         "voice_convert": verb_voice_convert, "clean": verb_clean, "face_match": verb_match("face_match"), "reframe": verb_match("reframe"), "hand_check": verb_match("hand_check"),
+         "speaker_match": verb_match("speaker_match"), "depth": verb_match("depth"), "inpaint": verb_match("inpaint"), "depth_layers": verb_match("depth_layers"), "inpaint_clip": verb_region_fix("inpaint"), "remove_background_clip": verb_region_fix("remove_background"),
          **{f"measure_{name}": verb_measure(f"measure.{name}") for name in ("replay", "motion", "cuts", "layout", "visual",
                                                                              "text_match", "audio_match", "trace")},
          "face_readback": verb_match("face_readback"), "human_build": verb_human_build,
-         "pose_track": verb_pose_track, "puppet_render": verb_puppet_render, "pixel_clean": verb_pixel_clean,
+         "pose_track": verb_pose_track, "head_fit": verb_head_fit, "media_fetch": verb_media_fetch, "puppet_render": verb_puppet_render, "pixel_clean": verb_pixel_clean,
          "video_camera_solve": verb_camera_solve,
-         "blender_check": verb_blender_check, "cad_build": verb_cad_build, "model_preview": verb_model_preview,
-         "mesh_collision": verb_mesh_collision, "mesh_match": verb_mesh_match, "chem_run": verb_chem_run, "chem_measure": verb_chem_measure,
+         "blender_check": verb_blender_check, "rig_auto": verb_rig_auto, "face_shapes": verb_face_shapes,
+         "cloth_drape": verb_cloth_drape, "model_sprite_sheet": verb_model_sprite_sheet,
+         "kit_isometric": verb_kit_isometric, "rig_build": verb_rig_build, "rig_spring": verb_rig_spring, "nodes_build": verb_nodes_build, "face_visemes": verb_face_visemes, "cad_build": verb_cad_build, "model_preview": verb_model_preview,
+         "tokens_build": verb_tokens_build, "mesh_collision": verb_mesh_collision, "mesh_match": verb_mesh_match, "chem_run": verb_chem_run, "chem_measure": verb_chem_measure,
          **{verb: verb_sound(verb) for verb in ("sound_cues", "music_midi", "music_render", "sound_patch",
                                                 "sound_resample", "sound_measure", "sound_design", "foley_events",
                                                 "mix_build", "sound_spatial", "score_from_cuts")},
@@ -3720,7 +4465,82 @@ VERBS = {"capture": verb_capture, "capture_join": verb_capture_join, "snapshot":
          "material_synth": verb_material_synth,
          "previs_render": verb_previs("previs.render"), "matte_render": verb_previs("matte.render"),
          "board_from_previs": verb_board,
-         "motion_match": verb_motion_match, "motion_retarget": verb_motion_retarget}
+         "motion_match": verb_motion_match, "motion_retarget": verb_motion_retarget,
+         "music_beats": verb_beside("music_read.py", "beats"), "music_sections": verb_beside("music_read.py", "sections"),
+         "planar_track": verb_beside("planar_track.py", "track"),
+         "words_align": verb_beside("words_align.py", "align"),
+         "match": verb_people("match.py", "match"), "voice_clone": verb_people("voice_clone.py", "clone"), "portrait_speak": verb_people("portrait_speak.py", "speak"),
+         "watermark": verb_people("watermark.py", "embed"), "watermark_read": verb_people("watermark.py", "read_mark"),
+         "people_track": verb_beside("people_track.py", "track"),
+         "corner_pin": verb_beside("planar_track.py", "pin"),
+         "env_rollout": verb_beside("env_rollout.py", "rollout"),
+         "policy_train": verb_beside("policy_train.py", "train"),
+         "sensor_simulate": verb_beside("sensor_sim.py", "simulate"),
+         "dataset_labels": verb_beside("dataset_labels.py", "labels"),
+
+         "demo_generate": verb_beside("demo_generate.py", "generate"),
+         "log_read": verb_beside("robot_logs.py", "read"), "log_write": verb_beside("robot_logs.py", "write"),
+         "dataset_read": verb_beside("robot_logs.py", "dataset"),
+         "data_read": verb_beside("data_read.py", "read"),
+         "rl_train": verb_beside("policy_rl.py", "train"), "dataset_render": verb_beside("robot_pictures.py", "render"),
+         "policy_chunks": verb_beside("robot_pictures.py", "chunks"), "labels_points": verb_beside("robot_tools.py", "labels"),
+         "filter_state": verb_beside("robot_tools.py", "filter_state"), "export_fmu": verb_beside("robot_tools.py", "export_fmu"),
+         "sprite_pack": verb_beside("picture_tools.py", "pack"),
+         "printability": verb_beside("print_check.py", "printability"),
+         "cad_drawing": verb_beside("cad_drawing.py", "drawing"), "flipbook": verb_beside("flipbook.py", "flipbook"),
+         "robot_fetch": verb_beside("robot_model.py", "fetch"), "robot_check": verb_beside("robot_model.py", "check"),
+         "robot_convert": verb_beside("robot_model.py", "convert"), "ros2_export": verb_beside("robot_model.py", "ros2"),
+         "mechanism": verb_beside("robot_model.py", "mechanism"),
+         "font_bitmap": verb_beside("game_assets.py", "bitmap_font"),
+         "font_msdf": verb_beside("game_assets.py", "msdf_font"),
+         "sprite_tilemap": verb_beside("game_assets.py", "tilemap"), "sprite_slices": verb_beside("game_assets.py", "slices"),
+         "model_bake": verb_model_bake, "lineart_svg": verb_lineart_svg, "rigid_drop": verb_rigid_drop,
+         "scene_room": verb_beside("procgen.py", "room"), "scene_terrain": verb_beside("procgen.py", "terrain"),
+         "scene_blocks": verb_beside("procgen.py", "blocks"), "measure_grain": verb_beside("look_tools.py", "grain"),
+         "image_streamlines": verb_beside("look_tools.py", "streamlines"),
+         "image_torn_edge": verb_beside("look_tools.py", "torn_edge"),
+         "image_qrcode": verb_beside("qr_code.py", "make"),
+         "film_lut": verb_beside("film_lut.py", "film_lut"),
+         "puppet_export": verb_beside("puppet_export.py", "export"),
+         "svg_morph": verb_beside("svg_morph.py", "morph"),
+         "mesh_skin_transfer": verb_beside("skin_transfer.py", "transfer"),
+         "liquid_surface": verb_beside("liquid_surface.py", "surface"),
+         "chart_truth": verb_beside("chart_truth.py", "chart_truth"), "playtest": verb_beside("play_report.py", "playtest"),
+         "tokens": verb_beside("token_check.py", "tokens"), "slides": verb_beside("slide_check.py", "slides"),
+         "palette_lock": verb_beside("palette_lock.py", "lock"), "splat_path": verb_beside("splat_path.py", "camera_path"), "splat_animate": verb_beside("splat_path.py", "animate"), "splat_proxy": verb_beside("splat_path.py", "proxy"), "paint": verb_beside("paint.py", "paint"),
+         "shadow_threshold": verb_beside("drawn_tools.py", "shadow"), "motion_step": verb_beside("drawn_tools.py", "step"),
+         "point_track": verb_beside("drawn_tools.py", "track"), "svg_strokes": verb_beside("drawn_tools.py", "strokes"),
+         "svg_simplify": verb_beside("svg_simplify.py", "simplify"), "camera_pose": verb_beside("camera_pose.py", "pose"), "png_shrink": verb_beside("png_shrink.py", "shrink"),
+         "steady_style": verb_beside("drawn_tools.py", "steady"),
+         "ink_flow": verb_beside("drawn_tools.py", "ink"), "anime_fx": verb_beside("drawn_tools.py", "fx"),
+         "bots": verb_beside("play_bots.py", "bots"), "slides_write": verb_beside("slide_write.py", "write"),
+         "marp": verb_beside("marp_deck.py", "render"), "vhs": verb_beside("vhs_tape.py", "record"), "tonemap": verb_beside("tonemap.py", "tonemap"),
+         "mypaint": verb_beside("mypaint_paint.py", "paint"), "flow_raft": verb_beside("sea_raft_flow.py", "flow"), "master_match": verb_beside("master_match.py", "master"),
+         "film_look": verb_beside("film_look.py", "film_look"),
+         "credentials": verb_beside("media_credentials.py", "credentials"),
+         "stretch": verb_beside("audio_stretch.py", "stretch"),
+         "calibrate": verb_people("calibrate.py", "calibrate"),
+         "image_hatch": verb_beside("style_frames.py", "hatch"), "image_boil": verb_beside("style_frames.py", "boil"),
+         "image_datamosh": verb_beside("style_frames.py", "mosh"), "grade_measure": verb_beside("grade_scopes.py", "measure"),
+         "report_build": verb_beside("report_build.py", "build"),
+         "notebook_grade": verb_beside("notebook_grade.py", "grade"),
+         "scene_compose": verb_beside("scene_compose.py", "compose"),
+         "physics_assemble": verb_beside("assemble.py", "assemble"), "odometry": verb_beside("odometry_fit.py", "fit"),
+         "fmu_run": verb_beside("fmu_run.py", "simulate"), "physics_keys": verb_beside("physics_keys.py", "keys"),
+         "separate": verb_beside("stem_split.py", "split"),
+         "isolate_voice": verb_people("voice_isolate.py", "isolate"),
+         "audio_watermark": verb_people("audio_watermark.py", "mark"),
+         "restore": verb_beside("speech_restore.py", "restore"),
+         "image_dither": verb_beside("picture_tools.py", "dither"),
+         "palette_lut": verb_beside("picture_tools.py", "palette_lut"),
+         "print_export": verb_beside("print_export.py", "export"),
+         "print_sheet": verb_beside("print_sheet.py", "impose"),
+         "die_cut": verb_beside("die_cut.py", "cut"),
+         "comic_balloons": verb_beside("comic_balloons.py", "place"), "watercolour": verb_beside("watercolour.py", "watercolour"),
+         "cel_ink": verb_beside("cel_ink.py", "cel_ink"),
+         "perspective": verb_beside("perspective.py", "perspective"),
+         "spring": verb_beside("spring_motion.py", "spring"), "puppet_layers": verb_beside("puppet_layers.py", "build"),
+         "video_transition": verb_beside("transition.py", "join")}
 
 
 #: What a model session loads before its first call, per verb: the default BiRefNet for ``rembg``, Grounding DINO

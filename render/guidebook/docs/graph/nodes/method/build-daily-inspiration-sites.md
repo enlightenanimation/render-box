@@ -5,6 +5,7 @@ Method · `method:build-daily-inspiration-sites`
 Turn a five-item inspiration pack into exactly five original landing pages, orchestrated from one task with one independent build task per site, changing brands, names, copy, numbers, people and imagery.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/codex/build-daily-inspiration-sites/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: agent fan-out, inspiration to build, one task per site
 
 ## When to use

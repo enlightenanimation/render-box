@@ -6,6 +6,7 @@ Proprietary real-time 3D and 2D game engine; target of pixel pipelines and glTF 
 
 - Source: https://unity.com
 - Licence: proprietary
+- First published: unknown (a closed product: its page declares no first-release date and links no repository of it)
 - Also called: Unity engine, Unity3D, unity, unity3d
 
 ## Links

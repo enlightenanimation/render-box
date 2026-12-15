@@ -5,7 +5,9 @@ Method · `method:resolve-the-visual-direction-from-system-brand-then-brief`
 Commit to one visual direction at plan time without asking the user: an active design system wins, then a supplied brand source, else infer from the brief using a library of distinct directions with full palette and type specs.
 
 - Source: https://github.com/nexu-io/open-design/blob/cfd8c4fa3a1eafcbc229808d1c55dd8de086924b/apps/daemon/src/prompts/directions.ts
+- First published 2026-04-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/nexu-io/open-design)
 - Also called: art direction, design direction, style picker
+- 'art direction' also names, in rank order: `skill:render-studio-look-dev`
 - 'design direction' also names, in rank order: `method:design-a-frontend-by-visitor-mode-then-build-to-a-craft-floor`
 
 ## When to use

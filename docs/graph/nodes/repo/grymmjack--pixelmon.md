@@ -7,6 +7,7 @@ Text prompt to palette-locked pixel sprites through local ComfyUI, downsized to 
 - Source: https://github.com/grymmjack/pixelmon
 - Pinned at: 83a1678bde831d590d34704044099a524c8191de
 - Licence: MIT
+- First published 2026-06-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/grymmjack/pixelmon)
 
 ## Links
 

@@ -5,6 +5,7 @@ Method · `method:make-an-expression-sprite-set-from-one-character-image`
 Generate a fixed list of emotion sprites (28 classifier labels) for one character by driving a Stable Diffusion WebUI through an app that checks capabilities first, runs the job asynchronously and lets single expressions be regenerated.
 
 - Source: https://github.com/deepratna-awale/emotica/blob/1fd633c500eaa5aafa78fbc0b3c7c9f4fd4546f5/skills/emotica/SKILL.md
+- First published 2023-12-29 (day; repository created on GitHub) · [source](https://api.github.com/repos/deepratna-awale/Emotica)
 - Also called: character emotions set, expression sprites, sillytavern expressions, visual novel sprites
 - 'expression sprites' also names, in rank order: `repo:deepratna-awale/emotica`
 - 'sillytavern expressions' also names, in rank order: `repo:deepratna-awale/emotica`

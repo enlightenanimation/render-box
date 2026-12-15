@@ -5,6 +5,7 @@ Method · `method:funky-purple-container-tech`
 Design-system preset: dark container-led layout, fuchsia-purple accents, layered rounded shells, thin frame lines and corner squares, a few playful focal objects
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/funky-purple-container-tech/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: purple tech ui
 
 ## When to use

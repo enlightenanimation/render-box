@@ -12,8 +12,8 @@ adapted from AHa-3D (https://github.com/KevinXu02/aha-3d, Apache-2.0, Copyright 
 it is copied.
 
 **The world's frame and units.** ``video.camera_solve`` places the first solved camera at the origin looking along +Y,
-up +Z, at an arbitrary scale. ``real2sim.reconstruct`` keeps that frame and makes it metric: MoGe-2's metric depth
-(``image.geometry``) at the solve's own points gives each picture's ratio, their median is the scale, and their
+up +Z, at an arbitrary scale. ``real2sim.reconstruct`` keeps that frame and makes it metric: ``image.geometry``'s metric
+depth at the solve's own points gives each picture's ratio, their median is the scale, and their
 spread is a blocker. Every later file (``world/cameras.json``, depths, point clouds, poses) is in metres in that frame,
 with OpenCV's camera convention (``w2c``: x right, y down, z ahead) as ``render.camera_solve.v1`` writes it.
 
@@ -22,7 +22,7 @@ with OpenCV's camera convention (``w2c``: x right, y down, z ahead) as ``render.
 ``.npz`` float32, 0 where none), ``masks/<object>/``, ``reference/points.ply`` and ``reference/objects/<object>.ply``.
 Given ``tag_size_m``, an AprilTag (36h11, OpenCV's own detector) seen in two or more pictures
 anchors the scale: its corners triangulated from the solve's cameras give its side in the solve's units, so the scale
-is a known size over a measured one, and MoGe's median ratio is kept beside it as a check (``depth_scale``).
+is a known size over a measured one, and the depths' median ratio is kept beside it as a check (``depth_scale``).
 
 **xray** pairs each frame ``blender.render`` drew with ``passes: true`` to the reference frame taken from the same
 camera (rotation within ``PAIR_DEG``, centre within ``PAIR_M``), and writes one overlay a pair, the objects ranked by
@@ -273,14 +273,14 @@ def scaled_cameras(cameras: Mapping[str, Any], scale: float) -> dict[str, Any]:
                 r[3] = round(r[3] * scale, 9)
     world = doc.get("world") or {}
     doc["world"] = {**world, "depth_m": round(float(world.get("depth_m", 1.0)) * scale, 6), "metric_scale": round(scale, 9),
-                    "units": "metres, from MoGe-2's metric depth (real2sim.reconstruct)"}
+                    "units": "metres, from image.geometry's metric depth (real2sim.reconstruct)"}
     return doc
 
 
 # -- real2sim.reconstruct ------------------------------------------------------------------------------------------------
 
 def frame_ratios(points: np.ndarray, w2c: np.ndarray, k: Sequence[float], depth: np.ndarray) -> np.ndarray:
-    """MoGe-2's depth over the solve's depth at each of the solve's points this picture sees where its depth has a
+    """image.geometry's depth over the solve's depth at each of the solve's points this picture sees where its depth has a
     value."""
     px, z = pixels_seen(points, w2c, k, depth.shape)
     d = depth[px[:, 1], px[:, 0]]

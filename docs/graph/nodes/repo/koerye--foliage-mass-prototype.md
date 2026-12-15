@@ -7,6 +7,7 @@ Tool to build trees and rocks (branch editing, image-to-plant, procedural bark, 
 - Source: https://github.com/koerye/foliage-mass-prototype
 - Pinned at: f875982283371b958a6f3e0aa26d4707b14ddcf6
 - Licence: unknown
+- First published 2026-11-20 (day; repository created on GitHub) · [source](https://api.github.com/repos/koerye/foliage-mass-prototype)
 - Also called: tree generator, vegetation studio
 
 ## Links

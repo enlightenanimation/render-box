@@ -5,6 +5,7 @@ Method · `method:build-vesperfall-review-assets`
 For each catalog asset, pair a transparent card PNG with an isolated live model inspector, choosing the actual runtime source first and recording provenance, grounding and tests without confusing catalog media and future contracts.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-development/build-vesperfall-review-assets/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: asset catalog, asset provenance, review pair
 - 'asset catalog' also names, in rank order: `repo:digitalhobbit/assetcat`
 

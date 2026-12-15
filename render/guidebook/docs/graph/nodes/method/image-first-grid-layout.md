@@ -5,6 +5,7 @@ Method · `method:image-first-grid-layout`
 Design-system preset: full-bleed photography led layout, quiet vertical container lines and split-column scaffold over images, bottom-anchored hero copy with a floating quote or metric box in an adjacent lane
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/image-first-grid-layout/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: image-led grid
 
 ## When to use

@@ -6,6 +6,7 @@ Node-graph runner for diffusion image, video and audio models; many model wrappe
 
 - Source: https://github.com/comfyanonymous/ComfyUI
 - Licence: GPL-3.0-only
+- First published 2023-01-17 (day; repository created on GitHub) · [source](https://api.github.com/repos/Comfy-Org/ComfyUI)
 - Also called: Comfy, ComfyUI nodes, comfy, comfyui
 - 'comfyui' also names, in rank order: `repo:comfy-org/comfyui`
 

@@ -5,6 +5,7 @@ Method · `method:remake-a-gif-as-a-three-js-homage-matched-by-overlay`
 Rebuild a short clip as a real-time three.js scene with your own characters: describe it, beat-sheet it, measure feature positions on a source frame, build with a shape kit, and iterate close-up rounds with an overlay comparison against the clip.
 
 - Source: https://github.com/boxwrench/qwen4-35b-a3b-wrench/blob/62dcedf0194cb81279831c5d74bb7e1b974c61f4/skills/meme-gif-maker/SKILL.md
+- First published 2026-12-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/boxwrench/qwen4-35b-a3b-wrench)
 - Also called: caption meme page, gif homage, meme remake 3d
 
 ## When to use

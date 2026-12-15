@@ -24,3 +24,10 @@ Every sentence in this skill is our own. Sources below were read for method; not
 - earshot, https://github.com/Leonxlnx/earshot, MIT code (CLAP Apache-2.0, AST BSD-3; not installed): label a sound a sketch unless it is clean, scores high and passes a second model.
 - mg-styles-15, https://github.com/Vincentwei1021/mg-styles-15, MIT per README (LICENSE file not opened): one shared cue timing sheet drives the whole soundtrack.
 - SuperCollider, https://github.com/supercollider/supercollider, GPL-3.0 (not installed; a separate program at most): non-realtime rendering from a score file for procedural sound design.
+
+## Lane and field notes
+
+Every note is in our own words. A source with no stated licence gave facts only.
+
+- **AIEGOBOT/agent-audio/skills/audio-production/SKILL.md (MIT)**, https://github.com/AIEGOBOT/agent-audio: notes in `field-notes.md`.
+- **vanities/toaster-strudel strudel-test, as a check for every sound sheet (GPL-3.0, studied, nothing copied)**, https://github.com/vanities/toaster-strudel: notes in `field-notes.md`.

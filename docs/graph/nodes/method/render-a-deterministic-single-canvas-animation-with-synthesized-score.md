@@ -5,6 +5,7 @@ Method · `method:render-a-deterministic-single-canvas-animation-with-synthesize
 Make a short explainer or story as one canvas drawn and scored procedurally, deterministic per frame, from an approved storyboard and a pluggable style kit, rendered by a headless browser and ffmpeg, with word-timed voice-over.
 
 - Source: https://github.com/cth9191/animate/blob/7e5eb56feb2dd573f890e1b7b34748af43d58263/README.md
+- First published 2026-10-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/cth9191/animate)
 - Also called: code animation explainer, procedural canvas animation
 
 ## When to use

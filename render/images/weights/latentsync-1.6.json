@@ -1,0 +1,24 @@
+{
+  "name": "latentsync-1.6",
+  "publisher": "ByteDance (huggingface.co/ByteDance/LatentSync-1.6, revision c42c7e6c8e9c213626389fa7d9a3c444b8536353)",
+  "licence": "OpenRAIL++ (the publisher's model card says license: openrail++; commercial use is allowed, with a list of banned uses). The code that loads it is Apache-2.0 (github.com/bytedance/LatentSync).",
+  "licence_url": "https://huggingface.co/ByteDance/LatentSync-1.6/blob/c42c7e6c8e9c213626389fa7d9a3c444b8536353/README.md",
+  "operations": [
+    "video.lip_sync.sharp"
+  ],
+  "total_bytes": 5072222488,
+  "files": [
+    {
+      "path": "latentsync_unet.pt",
+      "url": "https://huggingface.co/ByteDance/LatentSync-1.6/resolve/c42c7e6c8e9c213626389fa7d9a3c444b8536353/latentsync_unet.pt",
+      "sha256": "0a478e89eb660f82da4c35dbdde8a5adfb27f99d1b4e50edd03729e1e98316d3",
+      "bytes": 5072222488
+    }
+  ],
+  "published": {
+    "first_published": "2025-06-11",
+    "precision": "day",
+    "basis": "first commit of the model repository",
+    "source": "https://huggingface.co/ByteDance/LatentSync-1.6/commits/main"
+  }
+}

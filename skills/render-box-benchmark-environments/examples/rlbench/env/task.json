@@ -1,0 +1,45 @@
+{
+ "id": "rlbench/open_drawer",
+ "source": "rlbench/tasks/open_drawer.py (read 13 Dec 2026)",
+ "variations": [
+  {
+   "index": 0,
+   "option": "bottom",
+   "instructions": [
+    "open bottom drawer",
+    "grip the bottom handle and pull the bottom drawer open",
+    "slide the bottom drawer open"
+   ]
+  },
+  {
+   "index": 1,
+   "option": "middle",
+   "instructions": [
+    "open middle drawer",
+    "grip the middle handle and pull the middle drawer open",
+    "slide the middle drawer open"
+   ]
+  },
+  {
+   "index": 2,
+   "option": "top",
+   "instructions": [
+    "open top drawer",
+    "grip the top handle and pull the top drawer open",
+    "slide the top drawer open"
+   ]
+  }
+ ],
+ "expert_waypoints": [
+  "site:waypoint_anchor_<option> approach from +x 0.10 m",
+  "site:waypoint_anchor_<option> close gripper",
+  "pull +x 0.20 m"
+ ],
+ "horizon_steps": 200,
+ "control_hz": 20,
+ "instructions": [
+  "open bottom drawer",
+  "grip the bottom handle and pull the bottom drawer open",
+  "slide the bottom drawer open"
+ ]
+}

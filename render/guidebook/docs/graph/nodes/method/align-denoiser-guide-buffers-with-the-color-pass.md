@@ -5,6 +5,7 @@ Method · `method:align-denoiser-guide-buffers-with-the-color-pass`
 Keep the denoiser’s evidence about edges registered to the image it cleans.
 
 - Source: docs/methods-color-image.md#align-denoiser-guide-buffers-with-the-color-pass
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-color-image.md#align-denoiser-guide-buffers-with-the-color-pass)
 
 ## Decide
 

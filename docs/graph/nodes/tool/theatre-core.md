@@ -8,6 +8,7 @@ Theatre.js core animation library for sequencing and keyframing properties of Ja
 - Pinned at: 0.7.2
 - Licence: Apache-2.0 AND MIT
 - Status: in the open image
+- First published 2021-06-25 (day; package created on npm) · [source](https://www.npmjs.com/package/@theatre/core?activeTab=versions)
 
 ## Links
 

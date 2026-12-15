@@ -5,6 +5,7 @@ Method · `method:follow-a-long-tutorial-as-the-build-spec`
 Have the agent read a long tutorial's transcript and frames, write the shot plan, rebuild stage by stage with the tutorial's free assets and its own scatter and rig code, comparing a test still to the reference each stage.
 
 - Source: https://github.com/mromidev/claude-blender-skills/blob/567116bf3514ce0e469c2cb5cb04fa974fca217a/README.md
+- First published 2026-10-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/mromidev/claude-blender-skills)
 - Also called: recreate tutorial scene, scatter system, tutorial driven
 
 ## When to use

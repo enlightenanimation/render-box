@@ -5,6 +5,7 @@ Method · `method:align-grid-metrics-before-a-voxel-boolean`
 Two index-aligned sparse fields can be shifted or differently scaled in world space and describe different boolean operands.
 
 - Source: docs/methods-geometry-mesh.md#align-grid-metrics-before-a-voxel-boolean
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-geometry-mesh.md#align-grid-metrics-before-a-voxel-boolean)
 
 ## Decide
 

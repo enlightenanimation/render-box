@@ -12,6 +12,7 @@ The owner rule that every frame of a studio film is a photographed or painted sc
 - uses [media.concat](../op/media.concat.md) (`op:media.concat`): skills/render-studio-frames-are-film/SKILL.md:61 names media.concat
 - uses [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`): skills/render-studio-frames-are-film/SKILL.md:43 names sandbox.run
 - uses [video.frames](../op/video.frames.md) (`op:video.frames`): skills/render-studio-frames-are-film/SKILL.md:64 names video.frames
+- uses [boxes](../tool/boxes.md) (`tool:boxes`): skills/render-studio-frames-are-film/SKILL.md:9 names boxes
 - uses [depth-anything-v2-small](../tool/depth-anything-v2-small.md) (`tool:depth-anything-v2-small`): skills/render-studio-frames-are-film/SKILL.md:65 names Depth Anything V2 Small
 - uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): skills/render-studio-frames-are-film/SKILL.md:3 names ffmpeg
 - uses [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`): skills/render-studio-frames-are-film/SKILL.md:3 names HyperFrames

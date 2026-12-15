@@ -7,6 +7,7 @@ Local ComfyUI studio exposing image, video and 3D workflows behind simple panels
 - Source: https://github.com/rhymeas/Creativefield
 - Pinned at: a680502f3f6284e224f3e6af6f1b6891774a8620
 - Licence: GPL-3.0
+- First published 2026-10-22 (day; repository created on GitHub) · [source](https://api.github.com/repos/rhymeas/Creativefield)
 
 ## Links
 

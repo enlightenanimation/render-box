@@ -7,6 +7,7 @@ Tsinghua multi-agent classroom: generates lessons with explanation, 3D visualisa
 - Source: https://github.com/THU-MAIC/OpenMAIC
 - Pinned at: 8cd1f0f759e4dcb0e48f6c786ac4968d62340ad2
 - Licence: MIT
+- First published 2026-03-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/THU-MAIC/OpenMAIC)
 - Also called: multi agent classroom
 - 'openmaic' also names, in rank order: `method:build-a-lesson-stage-plan-first-then-one-page-per-call-then-narration`
 

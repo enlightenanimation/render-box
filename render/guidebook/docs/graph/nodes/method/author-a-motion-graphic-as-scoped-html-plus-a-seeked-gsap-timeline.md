@@ -5,6 +5,7 @@ Method · `method:author-a-motion-graphic-as-scoped-html-plus-a-seeked-gsap-time
 Have the model write one motion graphic as scoped HTML and CSS plus statements on a paused GSAP timeline that the renderer seeks frame by frame, inside a closed runtime; bake anything else to alpha video.
 
 - Source: https://github.com/pireel/pireel/blob/51fb48795c671411a9210b1c5b26038550270e54/packages/studio-engine/src/prompts/fragment-contract.ts
+- First published 2026-07-20 (day; repository created on GitHub) · [source](https://api.github.com/repos/pireel/pireel)
 - Also called: GSAP timeline, HTML overlay, deterministic animation, motion graphic generation
 - 'gsap timeline' also names, in rank order: `tool:gsap`
 

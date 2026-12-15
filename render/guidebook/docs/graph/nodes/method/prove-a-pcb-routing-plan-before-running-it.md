@@ -5,6 +5,7 @@ Method · `method:prove-a-pcb-routing-plan-before-running-it`
 Write a routing plan (fanout, pairs, power nets, order) and check it read-only against the board before any routing runs, with an exit code that separates a crash from a failed rule.
 
 - Source: https://github.com/drandyhaas/kicadroutingtools/blob/7986ddf0e916f175ad4e3a64f5658cdc0ac2acf4/.claude/skills/plan-pcb-routing/scripts/route_plan_check.py
+- First published 2025-12-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/drandyhaas/KiCadRoutingTools)
 - Also called: fail-closed plan, routing plan check
 
 ## When to use

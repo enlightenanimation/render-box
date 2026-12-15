@@ -7,6 +7,7 @@ Agent skills from idea or source novel to short drama or motion comic: source an
 - Source: https://github.com/zenstory-ai/drama-skills
 - Pinned at: 028d8698c5ce18d66dba4d6e975fa82fb294869e
 - Licence: MIT
+- First published 2026-07-16 (day; repository created on GitHub) · [source](https://api.github.com/repos/zenstory-ai/drama-skills)
 - Also called: short drama skills
 
 ## Links

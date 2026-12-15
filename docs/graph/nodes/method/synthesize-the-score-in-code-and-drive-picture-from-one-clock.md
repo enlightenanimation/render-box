@@ -5,6 +5,7 @@ Method · `method:synthesize-the-score-in-code-and-drive-picture-from-one-clock`
 Write the music as code (Web Audio or offline synthesis) and let one timeline drive both sound events and animation, so hits and motion cannot drift.
 
 - Source: https://github.com/yihui-dev/awesome-opus5-5-videos/blob/92aee2f586ac0715cb3cbcb6384834f98a33383d/prompts/0xcodez-474136.md
+- First published 2026-09-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/yihui-dev/awesome-opus5-5-videos)
 - Also called: code music sync, one timeline drives both, web audio soundtrack
 
 ## When to use

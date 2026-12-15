@@ -1,0 +1,54 @@
+<!doctype html>
+<!-- Smallest app demo: three supplied screenshots in a device frame, one feature per shot,
+     a caption per shot. 12 s, 1920x1080. Screens arrive as inputs: screens/1.png .. 3.png. -->
+<html><head><meta charset="utf-8"><style>
+  html,body{margin:0;background:#0F172A}
+  #root{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:"Inter",sans-serif}
+  /* unverified: the font file fonts/Inter.woff2 must be sent as an input; no CDN is reachable */
+  @font-face{font-family:"Inter";src:url("fonts/Inter.woff2")}
+  .device{position:absolute;left:1010px;top:90px;width:430px;height:900px;border-radius:48px;
+          background:#111;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  .device img{position:absolute;left:12px;top:12px;width:406px;height:876px;border-radius:38px;object-fit:cover}
+  .caption{position:absolute;left:140px;top:420px;width:760px;color:#F4F1EA;font-size:64px;font-weight:700;line-height:1.1}
+  .sub{position:absolute;left:140px;top:640px;width:760px;color:#94A3B8;font-size:34px}
+  #cursor{position:absolute;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.85);
+          box-shadow:0 0 0 3px rgba(15,23,42,.6)}
+</style></head><body>
+<div id="root" data-composition-id="main" data-width="1920" data-height="1080" data-duration="12">
+  <div class="device">
+    <img id="s1" src="screens/1.png"><img id="s2" src="screens/2.png"><img id="s3" src="screens/3.png">
+  </div>
+  <div class="caption" id="cap"></div><div class="sub" id="sub"></div>
+  <div id="cursor"></div>
+</div>
+<script src="timeline.js"></script>
+<script>
+// One entry per shot: start time, caption, sub-line, and where the cursor presses (page pixels).
+const SHOTS = [
+  {at: 0, cap: "Plan your week in one view", sub: "Every task, one screen.",        press: [1225, 400]},
+  {at: 4, cap: "Drag to reschedule",         sub: "Move a task and the rest follow.", press: [1180, 620]},
+  {at: 8, cap: "Share with one tap",         sub: "Send the plan to your team.",    press: [1300, 880]},
+];
+const imgs = ["s1","s2","s3"].map((id) => document.getElementById(id));
+const cap = document.getElementById("cap"), sub = document.getElementById("sub"), cur = document.getElementById("cursor");
+function draw(t) {
+  const i = t < 4 ? 0 : t < 8 ? 1 : 2, s = SHOTS[i], local = t - s.at;
+  // Screens cross-fade over 0.4 s at each shot start; the device frame never moves.
+  imgs.forEach((im, k) => { im.style.opacity = k < i ? 1 : k === i ? (i === 0 ? 1 : easeOut(span(local, 0, 0.4))) : 0; });
+  // Caption rises 24 px over 0.5 s and is replaced, never stacked.
+  const e = easeOut(span(local, 0.1, 0.5));
+  cap.textContent = s.cap; sub.textContent = s.sub;
+  cap.style.opacity = sub.style.opacity = e;
+  cap.style.transform = sub.style.transform = `translateY(${(1 - e) * 24}px)`;
+  // Cursor travels from the previous press point, arrives at 1.6 s, presses (scale dip) at 2.0 s.
+  const from = i === 0 ? [1500, 1000] : SHOTS[i - 1].press, m = easeOut(span(local, 0.8, 0.8));
+  const x = from[0] + (s.press[0] - from[0]) * m, y = from[1] + (s.press[1] - from[1]) * m;
+  const dip = 1 - 0.25 * Math.sin(Math.PI * span(local, 1.9, 0.3));
+  cur.style.transform = `translate(${x - 22}px,${y - 22}px) scale(${dip})`;
+  // Layout for measure.layout: read by layout.js in a sandbox.run, or copied by hand (see README).
+  window.__layout = {t, width: 1920, height: 1080, background: "0F172A", elements: [
+    {id: "cap", kind: "text", text: s.cap, font_px: 64, box: [140, 420, 760, 150], color: "F4F1EA", opacity: e},
+    {id: "sub", kind: "text", text: s.sub, font_px: 34, box: [140, 640, 760, 50],  color: "94A3B8", opacity: e}]};
+}
+registerTimeline("main", 12, draw);
+</script></body></html>

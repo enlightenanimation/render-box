@@ -8,6 +8,7 @@ Open-source speech toolkit with models for recognition, speaker identification a
 - Pinned at: 1.1.2
 - Licence: Apache-2.0
 - Status: in the open image
+- First published 2021-03-15 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/speechbrain/#history)
 
 ## Links
 

@@ -5,6 +5,7 @@ Method · `method:draft-render-look-refine-a-code-drawn-pixel-effect`
 Search the catalogue first; otherwise write the effect as code drawing colour and additive light buffers, render a contact sheet, look at it, and refine until it reads hand-animated.
 
 - Source: https://github.com/winkidney/pixelfx-godot/blob/88eeaaf3033987843265eb81f6061510c0dd664d/skills/pixelfx/SKILL.md
+- First published 2026-11-06 (day; repository created on GitHub (a fork)) · [source](https://api.github.com/repos/winkidney/pixelfx-godot)
 - Also called: pixel vfx, pixelfx, sprite effect loop
 - 'pixel vfx' also names, in rank order: `method:author-pixel-vfx-as-a-json-effect-spec-rendered-to-palette-locked-sheets`, `repo:hoanglong256/spritefx`
 - 'pixelfx' also names, in rank order: `repo:patch-gg/pixelfx`

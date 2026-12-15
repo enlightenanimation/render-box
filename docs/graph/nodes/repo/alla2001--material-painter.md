@@ -7,6 +7,7 @@ Free PBR texture painter opening Substance Painter projects: layers, smart mater
 - Source: https://github.com/alla2001/material-painter
 - Pinned at: f176e6c7d86779d0f944482c11346d772a2291b3
 - Licence: GPL-3.0
+- First published 2026-10-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/alla2001/material-painter)
 - Also called: material painter
 
 ## Links

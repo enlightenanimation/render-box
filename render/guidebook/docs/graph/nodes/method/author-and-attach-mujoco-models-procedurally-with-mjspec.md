@@ -5,6 +5,7 @@ Method · `method:author-and-attach-mujoco-models-procedurally-with-mjspec`
 Build or edit MJCF models in code: bodies, geoms, joints, sites, cameras, actuators, defaults, collision masks, procedural meshes; attach sub-models with prefixes; recompile in place.
 
 - Source: https://github.com/google-deepmind/mujoco/blob/241af7b8080906ff837d2e710216ec79b7dcd407/python/mjspec.ipynb
+- First published 2021-08-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/google-deepmind/mujoco)
 - Also called: attach submodel, mjspec, procedural mjcf, recompile
 
 ## When to use

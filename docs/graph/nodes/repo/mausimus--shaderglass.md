@@ -7,6 +7,7 @@ Windows overlay running RetroArch CRT and VHS shaders over the desktop, emulator
 - Source: https://github.com/mausimus/shaderglass
 - Pinned at: 12599475101dc4e64eef11469f33efd653586ba2
 - Licence: GPL-3.0-only
+- First published 2020-10-29 (day; repository created on GitHub) · [source](https://api.github.com/repos/mausimus/ShaderGlass)
 - Also called: CRT overlay
 
 ## Links

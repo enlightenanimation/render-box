@@ -6,6 +6,7 @@ Open 3D globe and 3D Tiles streaming library.
 
 - Source: https://github.com/CesiumGS/cesium
 - Licence: Apache-2.0
+- First published 2012-03-02 (day; repository created on GitHub) · [source](https://api.github.com/repos/CesiumGS/cesium)
 - Also called: 3d tiles, cesium
 - '3d tiles' also names, in rank order: `format:3d-tiles`, `repo:cesiumgs/cesium`
 - 'cesium' also names, in rank order: `repo:cesiumgs/cesium`

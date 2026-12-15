@@ -6,6 +6,7 @@ Python parametric CAD library on the OpenCascade kernel.
 
 - Source: https://github.com/CadQuery/cadquery
 - Licence: Apache-2.0
+- First published 2018-10-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/CadQuery/cadquery)
 - Also called: cadquery
 - 'cadquery' also names, in rank order: `repo:cadquery/cadquery`
 

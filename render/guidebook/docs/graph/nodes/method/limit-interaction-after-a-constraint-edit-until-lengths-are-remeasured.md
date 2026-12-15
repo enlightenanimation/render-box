@@ -5,6 +5,7 @@ Method · `method:limit-interaction-after-a-constraint-edit-until-lengths-are-re
 Changing a rest distance can expose an insufficient solve budget even when the preceding motion was stable.
 
 - Source: docs/methods-simulation-physics.md#limit-interaction-after-a-constraint-edit-until-lengths-are-remeasured
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-simulation-physics.md#limit-interaction-after-a-constraint-edit-until-lengths-are-remeasured)
 
 ## Decide
 

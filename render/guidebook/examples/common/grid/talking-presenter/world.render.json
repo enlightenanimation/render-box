@@ -1,0 +1,20 @@
+{
+ "goal": "The voice take for a 12-second presenter piece: three lines, one voice, two takes to choose from.",
+ "style": "warm and direct: conversational pace, one thought a line, no announcer tone",
+ "checks": [
+  "Each line is one sentence of at most 14 words",
+  "The chosen take is between 10 and 14 seconds",
+  "Every word of the script is heard: the transcript matches"
+ ],
+ "op": "audio.speak",
+ "params": {
+  "script": "src/script.json",
+  "takes": 2,
+  "seed": 7,
+  "language": "English"
+ },
+ "sources": [
+  "src/look.md",
+  "src/script.json"
+ ]
+}

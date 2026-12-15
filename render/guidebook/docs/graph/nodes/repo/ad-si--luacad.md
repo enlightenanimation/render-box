@@ -7,6 +7,7 @@ Parametric 2D and 3D CAD scripted in Lua; opens OpenSCAD files without OpenSCAD,
 - Source: https://github.com/ad-si/luacad
 - Pinned at: fdac2f7df7aef8c1100198ee3e4ca7ca95ae3fd7
 - Licence: AGPL-3.0
+- First published 2025-03-02 (day; repository created on GitHub) · [source](https://api.github.com/repos/ad-si/LuaCAD)
 - Also called: lua cad, openscad alternative
 
 ## Links

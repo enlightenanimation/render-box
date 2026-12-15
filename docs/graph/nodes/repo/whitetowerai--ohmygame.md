@@ -7,6 +7,7 @@ Open AI game studio for solo developers: an agent designs, generates images, vid
 - Source: https://github.com/WhiteTowerAI/ohmygame
 - Pinned at: 12f7e671c7db48ec2e55f2d1d1e81435d21e82ed
 - Licence: Apache-2.0
+- First published 2026-08-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/WhiteTowerAI/ohmygame)
 - Also called: agent game studio, ohmygame
 
 ## Links

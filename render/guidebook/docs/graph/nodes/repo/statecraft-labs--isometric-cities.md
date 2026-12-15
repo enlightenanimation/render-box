@@ -7,6 +7,7 @@ Agent gathers real map data, refines geometry, reviews a styled patch and grows 
 - Source: https://github.com/Statecraft-Labs/isometric-cities
 - Pinned at: c4f26475fc87c74177b1feef2b77a968a0d89cfa
 - Licence: MIT
+- First published 2026-11-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/Statecraft-Labs/isometric-cities)
 - Also called: isometric city map
 - 'isometric city map' also names, in rank order: `method:build-an-isometric-pixel-city-from-cadastre-lidar-and-osm-with-checker-agents`
 

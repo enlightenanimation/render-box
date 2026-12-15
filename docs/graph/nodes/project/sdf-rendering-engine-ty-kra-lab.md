@@ -7,6 +7,7 @@ Private interactive renderer built only on signed distance fields, no hardware r
 - Source: no primary locator meeting the rule for this node type has been verified
 - Licence: proprietary
 - Also called: raymarching, sdf renderer
+- 'raymarching' also names, in rank order: `style:shader-and-generative`, `style:shader-and-generative/ray-marched-distance-fields`
 
 ## Links
 

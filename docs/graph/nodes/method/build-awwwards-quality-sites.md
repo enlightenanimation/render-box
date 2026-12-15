@@ -5,6 +5,7 @@ Method · `method:build-awwwards-quality-sites`
 Build a site whose visual idea, media, type and motion tell one story: name and follow the smallest set of compatible design skills, original reference-inspired imagery, one smooth-scroll engine, GSAP choreography, optional shaders, honest icon/logo/avatar sourcing, accessibility and performance safeguards.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/build-awwwards-quality-sites/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: awwwards site
 
 ## When to use

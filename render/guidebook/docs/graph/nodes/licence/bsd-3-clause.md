@@ -8,33 +8,64 @@ Permissive three-clause BSD licence: keep the notice and do not use the authors'
 
 ## Linked from
 
+- [Aerial Gym Simulator](../benchmark/aerial-gym.md) (`benchmark:aerial-gym`) requires this
+- [CommonRoad](../benchmark/commonroad.md) (`benchmark:commonroad`) requires this
+- [HandoverSim](../benchmark/handoversim.md) (`benchmark:handoversim`) requires this
+- [Infinigen (Indoors and Articulated)](../benchmark/infinigen.md) (`benchmark:infinigen`) requires this
+- [Infinite Mobility](../benchmark/infinite-mobility.md) (`benchmark:infinite-mobility`) requires this
+- [IsaacGymEnvs](../benchmark/isaacgymenvs.md) (`benchmark:isaacgymenvs`) requires this
+- [Kinesis](../benchmark/kinesis.md) (`benchmark:kinesis`) requires this
+- [legged_gym](../benchmark/legged-gym.md) (`benchmark:legged-gym`) requires this
+- [SimBench (ChronoBench)](../benchmark/simbench-chrono.md) (`benchmark:simbench-chrono`) requires this
+- [SoftGym](../benchmark/softgym.md) (`benchmark:softgym`) requires this
+- [TriFinger / Real Robot Challenge sim](../benchmark/trifinger.md) (`benchmark:trifinger`) requires this
+- [CMasher](../repo/1313e--cmasher.md) (`repo:1313e/cmasher`) requires this
+- [OpenColorIO](../repo/academysoftwarefoundation--opencolorio.md) (`repo:academysoftwarefoundation/opencolorio`) requires this
+- [OpenColorIO configs](../repo/academysoftwarefoundation--opencolorio-config-aces.md) (`repo:academysoftwarefoundation/opencolorio-config-aces`) requires this
+- [OpenEXR Python module](../repo/academysoftwarefoundation--openexr.md) (`repo:academysoftwarefoundation/openexr`) requires this
 - [geogram](../repo/brunolevy--geogram.md) (`repo:brunolevy/geogram`) requires this
 - [ALIEN](../repo/chrxh--alien.md) (`repo:chrxh/alien`) requires this
+- [colour (colour-science)](../repo/colour-science--colour.md) (`repo:colour-science/colour`) requires this
+- [music21](../repo/cuthbertlab--music21.md) (`repo:cuthbertlab/music21`) requires this
 - [Dem Bones](../repo/electronicarts--dem-bones.md) (`repo:electronicarts/dem-bones`) requires this
 - [perf-gs](../repo/electronicarts--perf-gs.md) (`repo:electronicarts/perf-gs`) requires this
 - [PhotoshopAPI](../repo/emildohne--photoshopapi.md) (`repo:emildohne/photoshopapi`) requires this
 - [F3D](../repo/f3d-app--f3d.md) (`repo:f3d-app/f3d`) requires this
 - [fabric](../repo/fabric-project--fabric.md) (`repo:fabric-project/fabric`) requires this
+- [skia-pathops](../repo/fonttools--skia-pathops.md) (`repo:fonttools/skia-pathops`) requires this
 - [Skia](../repo/google--skia.md) (`repo:google/skia`) requires this
 - [Isaac Lab](../repo/isaac-sim--isaaclab.md) (`repo:isaac-sim/isaaclab`) requires this
+- [tactile-js](../repo/isohedral--tactile-js.md) (`repo:isohedral/tactile-js`) requires this
 - [morphin](../repo/javierbyte--morphin.md) (`repo:javierbyte/morphin`) requires this
 - [jMonkeyEngine](../repo/jmonkeyengine--jmonkeyengine.md) (`repo:jmonkeyengine/jmonkeyengine`) requires this
+- [VTK](../repo/kitware--vtk.md) (`repo:kitware/vtk`) requires this
+- [ffmpeg-libav-tutorial](../repo/leandromoreira--ffmpeg-libav-tutorial.md) (`repo:leandromoreira/ffmpeg-libav-tutorial`) requires this
 - [libtcod](../repo/libtcod--libtcod.md) (`repo:libtcod/libtcod`) requires this
+- [python-qrcode](../repo/lincolnloop--python-qrcode.md) (`repo:lincolnloop/python-qrcode`) requires this
 - [MapLibre GL JS](../repo/maplibre--maplibre-gl-js.md) (`repo:maplibre/maplibre-gl-js`) requires this
 - [RoMa](../repo/naver--roma.md) (`repo:naver/roma`) requires this
 - [OpenInfraMap](../repo/openinframap--openinframap.md) (`repo:openinframap/openinframap`) requires this
 - [OpenToonz](../repo/opentoonz--opentoonz.md) (`repo:opentoonz/opentoonz`) requires this
+- [PoseLib](../repo/poselib--poselib.md) (`repo:poselib/poselib`) requires this
 - [Infinigen](../repo/princeton-vl--infinigen.md) (`repo:princeton-vl/infinigen`) requires this
+- [SEA-RAFT](../repo/princeton-vl--sea-raft.md) (`repo:princeton-vl/sea-raft`) requires this
 - [chrono](../repo/projectchrono--chrono.md) (`repo:projectchrono/chrono`) requires this
+- [PMTiles](../repo/protomaps--pmtiles.md) (`repo:protomaps/pmtiles`) requires this
+- [Cryptomatte](../repo/psyop--cryptomatte.md) (`repo:psyop/cryptomatte`) requires this
+- [fx-games](../repo/softmarshmallow--fx-games.md) (`repo:softmarshmallow/fx-games`) requires this
 - [Splatter Image](../repo/szymanowiczs--splatter-image.md) (`repo:szymanowiczs/splatter-image`) requires this
 - [ncnn](../repo/tencent--ncnn.md) (`repo:tencent/ncnn`) requires this
 - [Strecs3D](../repo/tomohiron907--strecs3d.md) (`repo:tomohiron907/strecs3d`) requires this
 - [Instant Meshes](../repo/wjakob--instant-meshes.md) (`repo:wjakob/instant-meshes`) requires this
+- [jiggle-physics reference standard](../repo/xloveee--jiggle-physics.md) (`repo:xloveee/jiggle-physics`) requires this
 - [Pi3](../repo/yyfz--pi3.md) (`repo:yyfz/pi3`) requires this
+- [3dmol](../tool/3dmol.md) (`tool:3dmol`) requires this
 - [assimp](../tool/assimp.md) (`tool:assimp`) requires this
 - [av](../tool/av.md) (`tool:av`) requires this
 - [cantera](../tool/cantera.md) (`tool:cantera`) requires this
 - [chrome-headless-shell](../tool/chrome-headless-shell.md) (`tool:chrome-headless-shell`) requires this
+- [cloudpickle](../tool/cloudpickle.md) (`tool:cloudpickle`) requires this
+- [cmasher](../tool/cmasher.md) (`tool:cmasher`) requires this
 - [cmeel-assimp](../tool/cmeel-assimp.md) (`tool:cmeel-assimp`) requires this
 - [cmeel-octomap](../tool/cmeel-octomap.md) (`tool:cmeel-octomap`) requires this
 - [cmeel-urdfdom](../tool/cmeel-urdfdom.md) (`tool:cmeel-urdfdom`) requires this
@@ -44,20 +75,28 @@ Permissive three-clause BSD licence: keep the notice and do not use the authors'
 - [f3d](../tool/f3d.md) (`tool:f3d`) requires this
 - [glslang](../tool/glslang.md) (`tool:glslang`) requires this
 - [h5py](../tool/h5py.md) (`tool:h5py`) requires this
+- [joblib](../tool/joblib.md) (`tool:joblib`) requires this
 - [libpinocchio](../tool/libpinocchio.md) (`tool:libpinocchio`) requires this
 - [lxml](../tool/lxml.md) (`tool:lxml`) requires this
+- [maplibre-gl](../tool/maplibre-gl.md) (`tool:maplibre-gl`) requires this
 - [mve](../tool/mve.md) (`tool:mve`) requires this
 - [mvs-texturing](../tool/mvs-texturing.md) (`tool:mvs-texturing`) requires this
 - [networkx](../tool/networkx.md) (`tool:networkx`) requires this
 - [numpy](../tool/numpy.md) (`tool:numpy`) requires this
+- [onnxruntime-web](../tool/onnxruntime-web.md) (`tool:onnxruntime-web`) requires this
 - [opencolorio](../tool/opencolorio.md) (`tool:opencolorio`) requires this
 - [openexr](../tool/openexr.md) (`tool:openexr`) requires this
 - [pd](../tool/pd.md) (`tool:pd`) requires this
 - [NVIDIA PhysX](../tool/physx.md) (`tool:physx`) requires this
 - [pin](../tool/pin.md) (`tool:pin`) requires this
 - [pixi.js](../tool/pixi-js.md) (`tool:pixi-js`) requires this
+- [pmtiles](../tool/pmtiles.md) (`tool:pmtiles`) requires this
+- [pmtiles-js](../tool/pmtiles-js.md) (`tool:pmtiles-js`) requires this
 - [posebusters](../tool/posebusters.md) (`tool:posebusters`) requires this
+- [poselib](../tool/poselib.md) (`tool:poselib`) requires this
+- [py-dem-bones](../tool/py-dem-bones.md) (`tool:py-dem-bones`) requires this
 - [pypdfium2](../tool/pypdfium2.md) (`tool:pypdfium2`) requires this
+- [qrcode](../tool/qrcode.md) (`tool:qrcode`) requires this
 - [rdkit](../tool/rdkit.md) (`tool:rdkit`) requires this
 - [react-postprocessing](../tool/react-postprocessing.md) (`tool:react-postprocessing`) requires this
 - [react-three-fiber](../tool/react-three-fiber.md) (`tool:react-three-fiber`) requires this
@@ -65,12 +104,17 @@ Permissive three-clause BSD licence: keep the notice and do not use the authors'
 - [scikit-image](../tool/scikit-image.md) (`tool:scikit-image`) requires this
 - [scikit-learn](../tool/scikit-learn.md) (`tool:scikit-learn`) requires this
 - [scipy](../tool/scipy.md) (`tool:scipy`) requires this
+- [sea-raft-code](../tool/sea-raft-code.md) (`tool:sea-raft-code`) requires this
+- [sea-raft-m-spring](../tool/sea-raft-m-spring.md) (`tool:sea-raft-m-spring`) requires this
 - [sfizz_render](../tool/sfizz-render.md) (`tool:sfizz-render`) requires this
 - [shaka-packager](../tool/shaka-packager.md) (`tool:shaka-packager`) requires this
 - [Skia](../tool/skia.md) (`tool:skia`) requires this
+- [skia-pathops](../tool/skia-pathops.md) (`tool:skia-pathops`) requires this
 - [soundfile](../tool/soundfile.md) (`tool:soundfile`) requires this
 - [svgo](../tool/svgo.md) (`tool:svgo`) requires this
+- [tactile-js](../tool/tactile-js.md) (`tool:tactile-js`) requires this
 - [torch](../tool/torch.md) (`tool:torch`) requires this
 - [torchvision](../tool/torchvision.md) (`tool:torchvision`) requires this
 - [torchvision-alexnet](../tool/torchvision-alexnet.md) (`tool:torchvision-alexnet`) requires this
+- [vtk](../tool/vtk.md) (`tool:vtk`) requires this
 - [Two-alternative forced-choice realism study with binomial confidence](../verifier/two-alternative-forced-choice-realism-study-with-binomial-ci.md) (`verifier:two-alternative-forced-choice-realism-study-with-binomial-ci`) requires this

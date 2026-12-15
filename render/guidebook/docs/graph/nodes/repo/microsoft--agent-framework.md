@@ -7,6 +7,7 @@ Microsoft framework for agents that call tools and APIs across multistep tasks.
 - Source: https://github.com/microsoft/agent-framework
 - Pinned at: f862651e605ec254eb2387b2ddfff46343235a29
 - Licence: MIT
+- First published 2025-04-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/microsoft/agent-framework)
 
 ## Links
 

@@ -5,6 +5,7 @@ Method · `method:dry-run-a-canvas-write-before-producing-a-long-artifact`
 Before spending effort on a film or large asset that must be placed in a host canvas, make a tiny dry-run insertion against the real target and placement flags so permission or target errors surface first.
 
 - Source: https://github.com/zhongerxin/cowart/blob/38bdafeff47374ddbc11b12bddbc4f1f4cf14587/skills/cowart-film-gen/SKILL.md
+- First published 2026-06-18 (day; repository created on GitHub) · [source](https://api.github.com/repos/zhongerxin/Cowart)
 - Also called: Cowart film gen, dry run placement, preflight write
 
 ## When to use

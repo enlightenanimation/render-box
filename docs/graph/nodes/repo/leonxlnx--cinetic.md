@@ -7,6 +7,7 @@ Cinetic 2 video skill: 192 animation components, beat-synced music, brand icons,
 - Source: https://github.com/leonxlnx/cinetic
 - Pinned at: 95252313ff821e8c450455e13bdf013acb557369
 - Licence: MIT
+- First published 2026-09-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/Leonxlnx/cinetic)
 - Also called: cinetic
 - 'cinetic' also names, in rank order: `method:direct-code-motion-film-with-frame-measured-gates`
 

@@ -7,6 +7,7 @@ Node-based procedural terrain with 40+ nodes, hydraulic and wind erosion, export
 - Source: https://github.com/jaysmito101/terraforge3d
 - Pinned at: ac3b66085021848eb375bec39adda40cb04b4f28
 - Licence: MIT
+- First published 2021-09-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/Jaysmito101/TerraForge3D)
 
 ## Links
 

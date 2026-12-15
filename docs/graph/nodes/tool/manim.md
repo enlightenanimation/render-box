@@ -8,6 +8,7 @@ Python library for programmatically building mathematical explainer animations.
 - Pinned at: 0.22.1
 - Licence: MIT
 - Status: in the open image
+- First published 2020-11-09 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/manim/#history)
 - 'manim' also names, in rank order: `method:render-manim-ce-api-scenes-fast-with-manimgx`, `repo:manimcommunity/manim`
 
 ## Links
@@ -32,5 +33,10 @@ Python library for programmatically building mathematical explainer animations.
 - [Math-To-Manim](../repo/harleycoops--math-to-manim.md) (`repo:harleycoops/math-to-manim`) uses this
 - [Manim (Community)](../repo/manimcommunity--manim.md) (`repo:manimcommunity/manim`) part of this
 - [render-box](../skill/render-box.md) (`skill:render-box`) uses this
+- [render-box-data-and-documentary-story](../skill/render-box-data-and-documentary-story.md) (`skill:render-box-data-and-documentary-story`) uses this
+- [render-box-explainer](../skill/render-box-explainer.md) (`skill:render-box-explainer`) uses this
+- [render-box-explainer-film-of-a-simulation](../skill/render-box-explainer-film-of-a-simulation.md) (`skill:render-box-explainer-film-of-a-simulation`) uses this
+- [render-box-glsl](../skill/render-box-glsl.md) (`skill:render-box-glsl`) uses this
 - [render-box-manim](../skill/render-box-manim.md) (`skill:render-box-manim`) uses this
+- [render-studio-animation](../skill/render-studio-animation.md) (`skill:render-studio-animation`) uses this
 - [render-studio-script](../skill/render-studio-script.md) (`skill:render-studio-script`) uses this

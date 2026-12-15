@@ -5,6 +5,7 @@ Method · `method:bind-per-face-labels-to-the-connectivity-after-mesh-conversion
 Repacking mesh connectivity can reorder faces with the same surface outline, label totals and area by category. The face labels can still end up on different triangles.
 
 - Source: docs/methods-geometry-mesh.md#bind-per-face-labels-to-the-connectivity-after-mesh-conversion
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-geometry-mesh.md#bind-per-face-labels-to-the-connectivity-after-mesh-conversion)
 
 ## Decide
 
@@ -25,3 +26,7 @@ Give two equal-area regions different categories.
 ## Provenance
 
 [Kitware/VTK pinned source](https://github.com/Kitware/VTK/blob/ded0276f9af0cc5efa8d019e014ea2b6379e9399/Common/DataModel/vtkCellArray.h) · [Rights](https://github.com/Kitware/VTK/blob/ded0276f9af0cc5efa8d019e014ea2b6379e9399/Copyright.txt) (BSD-3-Clause)
+
+## Links
+
+- uses [vtk](../tool/vtk.md) (`tool:vtk`): docs/methods-geometry-mesh.md#bind-per-face-labels-to-the-connectivity-after-mesh-conversion names vtk

@@ -5,8 +5,10 @@ Method · `method:choose-ui-motion-timing-and-easing-from-the-emotional-target`
 Before animating an interface or illustration, fix the emotional target and one motion personality (playful, premium, corporate, energetic) that set duration, easing and overshoot; decelerate entrances, accelerate exits, stage a hero with secondary and ambient layers, and limit distance and simultaneity.
 
 - Source: https://github.com/LottieFiles/motion-design-skill/blob/d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb/skills/motion-design/SKILL.md
+- First published 2026-03-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/LottieFiles/motion-design-skill)
 - Also called: animation duration, easing choice, lottie, motion design principles, ui animation
-- 'lottie' also names, in rank order: `format:lottie`, `repo:airbnb/lottie-web`
+- 'lottie' also names, in rank order: `style:motion-graphics`, `format:lottie`, `repo:airbnb/lottie-web`
+- 'ui animation' also names, in rank order: `skill:render-box-app-and-website-demo`
 
 ## When to use
 

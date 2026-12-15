@@ -5,6 +5,7 @@ Method · `method:bind-a-navigation-bake-to-the-collision-surface-and-agent`
 A saved navigation mesh can still load after a terrain edit. Keep the bake with the geometry and build settings that produced it.
 
 - Source: docs/methods-simulation-physics.md#bind-a-navigation-bake-to-the-collision-surface-and-agent
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-simulation-physics.md#bind-a-navigation-bake-to-the-collision-surface-and-agent)
 
 ## Decide
 

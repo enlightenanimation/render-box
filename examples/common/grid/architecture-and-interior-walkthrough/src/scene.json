@@ -1,0 +1,307 @@
+{
+ "schema": "render.previs_scene.v1",
+ "fps": 24,
+ "resolution": [
+  960,
+  540
+ ],
+ "floor_z": 0.0,
+ "set": [
+  {
+   "id": "floor",
+   "kind": "plane",
+   "location": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    6,
+    8,
+    1
+   ],
+   "rotation_deg": [
+    0,
+    0,
+    0
+   ],
+   "color": [
+    0.55,
+    0.5,
+    0.45
+   ]
+  },
+  {
+   "id": "wall_n",
+   "kind": "box",
+   "location": [
+    0,
+    4,
+    1.4
+   ],
+   "size": [
+    6,
+    0.2,
+    2.8
+   ],
+   "rotation_deg": [
+    0,
+    0,
+    0
+   ],
+   "color": [
+    0.8,
+    0.8,
+    0.78
+   ]
+  },
+  {
+   "id": "wall_e",
+   "kind": "box",
+   "location": [
+    3,
+    0,
+    1.4
+   ],
+   "size": [
+    0.2,
+    8,
+    2.8
+   ],
+   "rotation_deg": [
+    0,
+    0,
+    0
+   ],
+   "color": [
+    0.8,
+    0.8,
+    0.78
+   ]
+  },
+  {
+   "id": "wall_w",
+   "kind": "box",
+   "location": [
+    -3,
+    0,
+    1.4
+   ],
+   "size": [
+    0.2,
+    8,
+    2.8
+   ],
+   "rotation_deg": [
+    0,
+    0,
+    0
+   ],
+   "color": [
+    0.8,
+    0.8,
+    0.78
+   ]
+  },
+  {
+   "id": "window",
+   "kind": "box",
+   "location": [
+    2.88,
+    1.5,
+    1.5
+   ],
+   "size": [
+    0.05,
+    1.6,
+    1.2
+   ],
+   "rotation_deg": [
+    0,
+    0,
+    0
+   ],
+   "color": [
+    0.9,
+    0.95,
+    1.0
+   ],
+   "emission": 4
+  },
+  {
+   "id": "table",
+   "kind": "box",
+   "location": [
+    0,
+    2,
+    0.375
+   ],
+   "size": [
+    1.6,
+    0.9,
+    0.75
+   ],
+   "rotation_deg": [
+    0,
+    0,
+    0
+   ],
+   "color": [
+    0.45,
+    0.33,
+    0.22
+   ]
+  },
+  {
+   "id": "lamp",
+   "kind": "cylinder",
+   "location": [
+    -2.2,
+    3.2,
+    0.8
+   ],
+   "size": [
+    0.3,
+    0.3,
+    1.6
+   ],
+   "rotation_deg": [
+    0,
+    0,
+    0
+   ],
+   "color": [
+    0.2,
+    0.2,
+    0.2
+   ]
+  }
+ ],
+ "figures": [],
+ "lights": [
+  {
+   "id": "sun",
+   "kind": "sun",
+   "location": [
+    8,
+    1.5,
+    5
+   ],
+   "aim": [
+    0,
+    2,
+    0.8
+   ],
+   "energy": 4,
+   "color_k": 5200
+  },
+  {
+   "id": "fill",
+   "kind": "area",
+   "location": [
+    0,
+    0,
+    2.6
+   ],
+   "aim": [
+    0,
+    2,
+    0.8
+   ],
+   "energy": 120,
+   "size_m": 2
+  }
+ ],
+ "world": {
+  "color": [
+   0.6,
+   0.7,
+   0.9
+  ],
+  "strength": 0.4
+ },
+ "shots": [
+  {
+   "id": "enter",
+   "frame_in": 0,
+   "frame_out": 143,
+   "size": "WS",
+   "subjects": [
+    "table"
+   ],
+   "camera": {
+    "focal_mm": 24,
+    "ease": "smooth",
+    "keys": [
+     {
+      "f": 0,
+      "location": [
+       0,
+       -3.5,
+       1.6
+      ],
+      "look_at": [
+       0,
+       2,
+       1.6
+      ]
+     },
+     {
+      "f": 143,
+      "location": [
+       0,
+       -0.6,
+       1.6
+      ],
+      "look_at": [
+       0,
+       2,
+       1.6
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "turn",
+   "frame_in": 144,
+   "frame_out": 239,
+   "size": "MWS",
+   "subjects": [
+    "window"
+   ],
+   "camera": {
+    "focal_mm": 24,
+    "ease": "smooth",
+    "keys": [
+     {
+      "f": 144,
+      "location": [
+       0,
+       -0.6,
+       1.6
+      ],
+      "look_at": [
+       0,
+       2,
+       1.6
+      ]
+     },
+     {
+      "f": 239,
+      "location": [
+       -0.8,
+       0.2,
+       1.6
+      ],
+      "look_at": [
+       2.88,
+       1.5,
+       1.6
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

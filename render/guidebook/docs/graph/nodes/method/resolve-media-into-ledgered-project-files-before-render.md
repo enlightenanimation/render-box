@@ -5,6 +5,7 @@ Method · `method:resolve-media-into-ledgered-project-files-before-render`
 Fetch or generate every music, sound, image, voice or footage asset at build time into the project with a ledger record of its source, so renders never touch the network.
 
 - Source: https://github.com/heygen-com/hyperframes/blob/f2aa3c60e2860f37228a0c7b0405189e52304f60/skills/media-use/SKILL.md
+- First published 2026-03-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/heygen-com/hyperframes)
 - Also called: asset ledger, media resolve, offline render
 - 'asset ledger' also names, in rank order: `method:pick-or-synthesize-game-sfx-within-one-sound-family-and-log-it`
 

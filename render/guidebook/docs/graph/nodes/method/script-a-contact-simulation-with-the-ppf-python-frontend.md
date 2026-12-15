@@ -6,8 +6,9 @@ Build cloth, shell, rod and solid scenes in Python (meshes, assets, placement, p
 
 - Source: https://github.com/st-tech/ppf-contact-solver/blob/810a41b9317b648da608dc812c8fbf0e4848258e/README.md
 - Licence: Apache-2.0
+- First published 2024-11-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/st-tech/ppf-contact-solver)
 - Also called: IPC-style contact, cloth simulation, codimensional simulation, ppf contact solver
-- 'cloth simulation' also names, in rank order: `method:simulate-cloth-and-rods-headless-with-pypbd`
+- 'cloth simulation' also names, in rank order: `skill:render-box-simulation-study`, `system:cloth-rope-and-thin-shells`, `op:cloth.sim`, `method:simulate-cloth-and-rods-headless-with-pypbd`
 - 'ppf contact solver' also names, in rank order: `repo:st-tech/ppf-contact-solver`
 
 ## When to use

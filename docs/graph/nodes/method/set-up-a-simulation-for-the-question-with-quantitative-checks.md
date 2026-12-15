@@ -5,6 +5,7 @@ Method · `method:set-up-a-simulation-for-the-question-with-quantitative-checks`
 Start from the quantity needed, fix units, record material sources, choose the lowest-dimensional idealisation keeping that quantity, model real supports, and check balance, hand estimates and convergence.
 
 - Source: https://github.com/tangency-labs/fieldcraft/blob/1d681a15f6e7744cc322491b7e80ca91e523df63/skills/fieldcraft-modelling/SKILL.md
+- First published 2026-10-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/tangency-labs/fieldcraft)
 - Also called: engineering analysis, fea setup, simulation checks
 
 ## When to use

@@ -7,6 +7,7 @@ MMORPG in a procedurally generated 32 km world where AI agents play through the 
 - Source: https://github.com/julian-adv/openmmo
 - Pinned at: c3ef8b4c163437315e144c67138a77e9f07f42b8
 - Licence: unknown
+- First published 2025-08-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/Julian-adv/OpenMMO)
 - Also called: agents play mmo
 
 ## Links

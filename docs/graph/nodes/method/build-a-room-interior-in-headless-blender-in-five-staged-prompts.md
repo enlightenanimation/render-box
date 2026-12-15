@@ -5,6 +5,7 @@ Method · `method:build-a-room-interior-in-headless-blender-in-five-staged-promp
 One reusable prompt drives an agent to build a lit, textured interior with background Blender Python: plan metric layout and coordinates first, model with bevels and lathed props in named collections, create materials by node type names.
 
 - Source: https://github.com/0xmulight/blender-kitchen/blob/45436143931d8fb87df9b4d3b45d411053ebafe2/PROMPT.md
+- First published 2026-11-26 (day; repository created on GitHub) · [source](https://api.github.com/repos/0xMulight/blender-kitchen)
 - Also called: blender interior, headless blender prompt, kitchen scene
 
 ## When to use

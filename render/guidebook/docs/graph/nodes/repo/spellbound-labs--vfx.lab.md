@@ -7,6 +7,7 @@ Browser 3D effects editor with 26 layered effects (fire, lightning, beams) and 1
 - Source: https://github.com/spellbound-labs/vfx.lab
 - Pinned at: e519733e57c06d85e71da60c31c1fd5455d89b4f
 - Licence: MIT
+- First published 2026-11-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/spellbound-labs/vfx.lab)
 - Also called: vfx lab, web vfx editor
 
 ## Links

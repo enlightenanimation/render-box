@@ -5,6 +5,7 @@ Method · `method:bind-sample-table-index-travel-to-native-sample-count-and-dura
 Use decoded sample positions to verify timing decisions.
 
 - Source: docs/methods-audio-video.md#bind-sample-table-index-travel-to-native-sample-count-and-duration
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-audio-video.md#bind-sample-table-index-travel-to-native-sample-count-and-duration)
 
 ## Decide
 

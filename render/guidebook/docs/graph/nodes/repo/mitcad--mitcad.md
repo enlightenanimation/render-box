@@ -7,6 +7,7 @@ Parametric CAD editor with constrained sketches and a feature timeline, opening 
 - Source: https://github.com/mitcad/mitcad
 - Pinned at: e89ae06000df3ca2cff7d09dabbdfcc754cc840f
 - Licence: MIT
+- First published 2026-10-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/mitcad/Mitcad)
 - Also called: mitcad
 
 ## Links

@@ -5,6 +5,7 @@ Method · `method:five-persona-go-caution-stop-review-before-implementation`
 Before coding a high-stakes change, have five expert personas (architect, security, performance, UX, devil's advocate) assess the proposal independently, debate conflicts, and converge on GO, CAUTION or STOP with a confidence score.
 
 - Source: https://github.com/ffroliva/gflow-cli/blob/4e1821b303ce87f7408ff015fcd91421fb1e6816/skills/predict/SKILL.md
+- First published 2026-05-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/ffroliva/gflow-cli)
 - Also called: adversarial design review, pre-mortem, predict
 
 ## When to use

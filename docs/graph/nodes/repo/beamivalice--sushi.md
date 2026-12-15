@@ -7,6 +7,7 @@ Apple Silicon local LLM runtime with quantised model packs; validates packs by K
 - Source: https://github.com/beamivalice/sushi
 - Pinned at: 9f3e41001f3534caf15171c711d53ff6f7199c2c
 - Licence: unknown
+- First published 2026-09-20 (day; repository created on GitHub) · [source](https://api.github.com/repos/beamivalice/sushi)
 - Also called: mac local llm, sushi llm
 
 ## Links

@@ -5,6 +5,7 @@ Method · `method:freeze-a-rubric-then-bulk-classify-with-a-judge`
 For large classification jobs, write and freeze the rubric before looking at the data, let a batch judge label every item, and read only what it flags, instead of hand-scanning or delegating scans to subagents.
 
 - Source: https://github.com/can1357/oh-my-pi/blob/28d999a1b096beb5f5790340038ef2549b40b13c/packages/coding-agent/src/prompts/system/jevify-notice.md
+- First published 2025-12-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/can1357/oh-my-pi)
 - Also called: bulk classification, judge batch, rubric first
 
 ## When to use

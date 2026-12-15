@@ -5,6 +5,7 @@ Method · `method:decompose-a-reference-image-into-objects-then-generate-and-lay
 Use a reasoning VLM to list the objects and their placement in a reference image, generate each object as its own 3D asset, then assemble the scene in Blender.
 
 - Source: no primary locator meeting the rule for this node type has been verified
+- First published: unknown (no locator is recorded for it)
 - Also called: image to 3D scene, object-wise scene generation
 - 'image to 3d scene' also names, in rank order: `method:decompose-one-image-into-world-plate-objects-and-sounds`
 

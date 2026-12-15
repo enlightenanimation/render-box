@@ -7,6 +7,7 @@ SVG editor where visual edits and clean, human-readable SVG code stay in sync, w
 - Source: https://github.com/mewpurpur/godsvg
 - Pinned at: d9fcf6de7db0fc5e788ccc5c2e75f56cfae0ae15
 - Licence: MIT
+- First published 2023-06-17 (day; repository created on GitHub) · [source](https://api.github.com/repos/MewPurPur/GodSVG)
 - Also called: svg editor
 
 ## Links

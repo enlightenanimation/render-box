@@ -5,7 +5,9 @@ Method · `method:design-a-printable-part-in-phased-previewed-cadquery-steps`
 Source real dimensions, keep them as named parameters with fit clearance, build base shape, features and finish as three phases, each exported to STL, rendered to a multi-view preview, self-reviewed and shown before going on.
 
 - Source: https://github.com/flowful-ai/cad-skill/blob/ebc80490a67b566b30c4a22407acd9f569650958/README.md
+- First published 2026-02-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/flowful-ai/cad-skill)
 - Also called: CadQuery enclosure, parametric 3D printing, printable bracket
+- 'printable bracket' also names, in rank order: `skill:render-box-3d-print-and-cad-part`
 
 ## When to use
 

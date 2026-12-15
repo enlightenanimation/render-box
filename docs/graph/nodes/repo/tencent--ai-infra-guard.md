@@ -7,6 +7,7 @@ Tencent A.I.G scans MCP tools and agent skills for risky behaviour and models fo
 - Source: https://github.com/tencent/ai-infra-guard
 - Pinned at: 97755a63a24905acfab403dfca9ad5cd42d9d8c8
 - Licence: Apache-2.0
+- First published 2024-12-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/Tencent/AI-Infra-Guard)
 - Also called: ai infra guard
 
 ## Links

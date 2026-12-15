@@ -6,6 +6,7 @@ Google's 2D graphics library.
 
 - Source: https://github.com/google/skia
 - Licence: BSD-3-Clause
+- First published 2014-01-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/google/skia)
 - Also called: skia
 - 'skia' also names, in rank order: `repo:google/skia`
 

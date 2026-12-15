@@ -7,6 +7,7 @@ One-minute Chinese ink-wash animation made entirely in code: ten landscapes, lay
 - Source: https://github.com/Leonxlnx/shanshui
 - Pinned at: b5357c0a7dbbadff1692b775432375d5f5447599
 - Licence: MIT
+- First published 2026-10-19 (day; repository created on GitHub) · [source](https://api.github.com/repos/Leonxlnx/shanshui)
 - Also called: ink wash code film
 
 ## Links

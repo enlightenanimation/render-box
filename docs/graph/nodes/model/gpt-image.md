@@ -6,6 +6,7 @@ OpenAI closed image generation and editing model family.
 
 - Source: https://developers.openai.com/api/docs/guides/image-generation
 - Licence: proprietary
+- First published: unknown (the guide names the gpt-image family but no first release date)
 
 ## Links
 

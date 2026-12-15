@@ -7,6 +7,7 @@ Agent framework that writes 3D scenes as Blender code from language, used as the
 - Source: https://github.com/aigeeksgroup/code2worlds
 - Pinned at: c1e3e00a14a9a431da6ce87b235158eb1212fdd0
 - Licence: unknown
+- First published 2026-01-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/AIGeeksGroup/Code2Worlds)
 - Also called: Code2Worlds
 
 ## Links

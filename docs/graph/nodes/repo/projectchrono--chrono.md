@@ -7,6 +7,7 @@ Project Chrono multibody, granular and vehicle dynamics engine with Python bindi
 - Source: https://github.com/projectchrono/chrono
 - Pinned at: 70b583c698292a446f291f2e7d26dc0e83e04a61
 - Licence: BSD-3-Clause
+- First published 2013-09-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/projectchrono/chrono)
 - Also called: chrono
 
 ## Links

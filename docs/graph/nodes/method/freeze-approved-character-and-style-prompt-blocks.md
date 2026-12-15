@@ -5,6 +5,7 @@ Method · `method:freeze-approved-character-and-style-prompt-blocks`
 Once a person approves test clips, save the exact character and style text blocks with the approval quote and rounds, and copy them verbatim into every later shot prompt.
 
 - Source: https://github.com/kadobot/comfyui-h3-continuity-studio/blob/acb407ee6e223e92c61f5e73d703f41c550c6c88/h3_continuity/still_prompt_preparation.py
+- First published 2026-11-02 (day; repository created on GitHub) · [source](https://api.github.com/repos/KadoBOT/ComfyUI-H3-Continuity-Studio)
 - Also called: frozen character block, prompt lock, style consistency across clips
 
 ## When to use

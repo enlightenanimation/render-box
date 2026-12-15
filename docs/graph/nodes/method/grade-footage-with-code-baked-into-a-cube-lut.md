@@ -5,6 +5,7 @@ Method · `method:grade-footage-with-code-baked-into-a-cube-lut`
 Write the grade as maths, bake per-pixel colour operations into a 33-cube .cube LUT that ffmpeg applies, run spatial operations (relight, masked colour) per frame in numpy first, and measure the result; framing and loops stay intact.
 
 - Source: https://github.com/scenario-labs/skills/blob/65cdc363ac004173c644c0758265946c1fcdef22/skills/scenario-video-color-grade/SKILL.md
+- First published 2026-08-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/scenario-labs/skills)
 - Also called: color grade with LUT, cube lut grading, deterministic color correction
 
 ## When to use

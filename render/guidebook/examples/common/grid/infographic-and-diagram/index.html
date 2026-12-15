@@ -1,0 +1,41 @@
+<!doctype html>
+<!-- Infographic, smallest version: 1080 x 1350, one bar chart drawn from inline data. -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; }
+  #stage { position: relative; width: 1080px; height: 1350px; overflow: hidden; }
+  #stage { background: #FAFAF7; font-family: sans-serif; color: #1F2430; }
+  h1 { position: absolute; left: 80px; top: 70px; right: 80px; margin: 0; font-size: 60px; line-height: 1.15; }
+  #source { position: absolute; left: 80px; bottom: 50px; font-size: 28px; color: #6B7280; }
+  svg { position: absolute; left: 0; top: 0; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="main" data-width="1080" data-height="1350" data-duration="1">
+  <h1>Tea outsells every other drink on the menu</h1>
+  <svg id="chart" width="1080" height="1350" viewBox="0 0 1080 1350"></svg>
+  <div id="source">Source: example till data, one week, cups sold</div>
+</div>
+<script src="src/timeline.js"></script>
+<script>
+  // The data lives here and nowhere else: change a number, rebuild, compare with the parent.
+  const DATA = [['Tea', 412], ['Coffee', 298], ['Cocoa', 141], ['Juice', 96], ['Water', 60]];
+  const X0 = 110, BASE = 1150, TOP = 360, BAR = 130, GAP = 50;
+  const max = Math.max(...DATA.map(d => d[1]));
+  const NS = 'http://www.w3.org/2000/svg';
+  const add = (tag, attrs, text) => { const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]); if (text !== undefined) e.textContent = text;
+    document.getElementById('chart').appendChild(e); };
+  DATA.forEach(([name, value], i) => {
+    const h = (BASE - TOP) * value / max, x = X0 + i * (BAR + GAP);        // zero baseline: height is proportional
+    add('rect', { x, y: BASE - h, width: BAR, height: h, fill: i === 0 ? '#D1495B' : '#C9CDD4' });
+    add('text', { x: x + BAR / 2, y: BASE - h - 18, 'text-anchor': 'middle', 'font-size': 34, 'font-weight': 700, fill: '#1F2430' }, value);
+    add('text', { x: x + BAR / 2, y: BASE + 48, 'text-anchor': 'middle', 'font-size': 32, fill: '#1F2430' }, name);
+  });
+  add('line', { x1: 80, y1: BASE, x2: 1000, y2: BASE, stroke: '#1F2430', 'stroke-width': 3 });
+  registerTimeline('main', 1, () => {});      // a still: nothing moves
+</script>
+</body>
+</html>

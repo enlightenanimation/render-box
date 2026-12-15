@@ -67,7 +67,71 @@ def _round(values) -> list[float]:
     return [round(float(v), 6) for v in values]
 
 
-def mjcf(hulls: list[str], *, floor: bool = False, meshdir: str = "hulls", lift: float = 0.0) -> str:
+def mass_properties(vertices, faces, density: float) -> dict:
+    """Mass, centre of mass and inertia about it of a closed, outward-wound triangle mesh of uniform ``density``, by
+    signed tetrahedra from the origin (numpy only). The inertia is the full 3x3 tensor; ``diag`` and ``quat`` are its
+    principal moments and the frame's rotation (w, x, y, z), as MuJoCo's ``<inertial>`` takes them."""
+    import numpy as np  # noqa: PLC0415
+    v = np.asarray(vertices, dtype=float)
+    tri = v[np.asarray(faces)]
+    a, b, c = tri[:, 0], tri[:, 1], tri[:, 2]
+    vol = np.einsum("ij,ij->i", a, np.cross(b, c)) / 6.0
+    volume = float(vol.sum())
+    if not volume > 0:
+        raise Refused("MESH_NOT_WATERTIGHT", "the solid encloses no positive volume, so it has no mass")
+    com = ((a + b + c) * vol[:, None]).sum(0) / (4.0 * volume)
+    # second moments of each tetrahedron (origin, a, b, c): vol/20 * (sum x_i x_j + (sum x_i)(sum x_j))
+    s = a + b + c
+    second = (np.einsum("n,ni,nj->ij", vol, s, s) + sum(np.einsum("n,ni,nj->ij", vol, p, p) for p in (a, b, c))) / 20.0
+    mass = density * volume
+    second_c = density * second - mass * np.outer(com, com)
+    inertia = np.trace(second_c) * np.eye(3) - second_c
+    moments, axes = np.linalg.eigh(inertia)
+    if np.linalg.det(axes) < 0:
+        axes[:, 0] = -axes[:, 0]
+    import mujoco  # noqa: PLC0415
+    quat = np.zeros(4)
+    mujoco.mju_mat2Quat(quat, axes.ravel())
+    return {"density": density, "volume": volume, "mass": mass, "com": _round(com), "inertia": [_round(r) for r in inertia],
+            "diag": _round(np.maximum(moments, 0.0)), "quat": _round(quat)}
+
+
+def fit_box(vertices) -> dict:
+    """The oriented box of a hull's points along their principal axes: centre, half sizes and the rotation (w, x, y, z),
+    and the share of the box the hull fills (1 for a box; about 0.52 for a sphere)."""
+    import mujoco  # noqa: PLC0415
+    import numpy as np  # noqa: PLC0415
+    v = np.asarray(vertices, dtype=float)
+    mean = v.mean(0)
+    _, _, rows = np.linalg.svd(v - mean, full_matrices=False)
+    axes = rows.T
+    if np.linalg.det(axes) < 0:
+        axes[:, 2] = -axes[:, 2]
+    local = (v - mean) @ axes
+    lo, hi = local.min(0), local.max(0)
+    quat = np.zeros(4)
+    mujoco.mju_mat2Quat(quat, axes.ravel())
+    return {"pos": _round(mean + axes @ ((lo + hi) / 2)), "size": _round(np.maximum((hi - lo) / 2, 1e-6)), "quat": _round(quat)}
+
+
+def primitives_mjcf(boxes: list[dict], inertial: dict | None = None) -> str:
+    """One free body ``part`` with a box geom per hull (``fit_box``): the cheap collision a large scene can afford."""
+    geoms = "".join(f'      <geom name="box_{i:03d}" type="box" pos="{" ".join(map(repr, b["pos"]))}" '
+                    f'size="{" ".join(map(repr, b["size"]))}" quat="{" ".join(map(repr, b["quat"]))}"/>\n'
+                    for i, b in enumerate(boxes))
+    return ('<mujoco model="primitives">\n  <worldbody>\n    <body name="part">\n      <freejoint name="part"/>\n'
+            + _inertial(inertial) + geoms + "    </body>\n  </worldbody>\n</mujoco>\n")
+
+
+def _inertial(props: dict | None) -> str:
+    if not props:
+        return ""
+    return (f'      <inertial pos="{" ".join(map(repr, props["com"]))}" mass="{props["mass"]!r}" '
+            f'diaginertia="{" ".join(map(repr, props["diag"]))}" quat="{" ".join(map(repr, props["quat"]))}"/>\n')
+
+
+def mjcf(hulls: list[str], *, floor: bool = False, meshdir: str = "hulls", lift: float = 0.0,
+         inertial: dict | None = None) -> str:
     """The MJCF of one free body ``part`` with a mesh geom per hull file (names relative to ``meshdir``); ``floor``
     adds a ground plane and the drop's timestep, for the contact measure."""
     assets = "".join(f'    <mesh name="{Path(h).stem}" file="{h}"/>\n' for h in hulls)
@@ -78,7 +142,7 @@ def mjcf(hulls: list[str], *, floor: bool = False, meshdir: str = "hulls", lift:
             f'  <compiler meshdir="{meshdir}" angle="radian"/>\n{option}'
             f"  <asset>\n{assets}  </asset>\n"
             f"  <worldbody>\n{ground}"
-            f'    <body name="part" pos="0 0 {float(lift)!r}">\n      <freejoint name="part"/>\n{geoms}    </body>\n'
+            f'    <body name="part" pos="0 0 {float(lift)!r}">\n      <freejoint name="part"/>\n{_inertial(inertial)}{geoms}    </body>\n'
             "  </worldbody>\n</mujoco>\n")
 
 
@@ -259,7 +323,16 @@ def build(source: Path, out: Path, params: dict) -> dict:
         hull.export(hull_dir / name)
         names.append(name)
     facts["hulls"] = [{"file": f"hulls/{n}", **hull_facts(h)} for n, h in zip(names, hulls)]
-    (out / "collision.xml").write_text(mjcf(names))
+    density = params.get("density")
+    if density is not None:
+        facts["mass"] = mass_properties(solid.vertices, solid.faces, float(density))
+    (out / "collision.xml").write_text(mjcf(names, inertial=facts.get("mass")))
+    if params.get("primitives"):
+        boxes = [fit_box(h.vertices) for h in hulls]
+        for box, hull in zip(boxes, hulls):
+            box["fill"] = round(float(hull.volume) / (8.0 * float(box["size"][0] * box["size"][1] * box["size"][2])), 6)
+        facts["primitives"] = {"file": "primitives.xml", "boxes": boxes}
+        (out / "primitives.xml").write_text(primitives_mjcf(boxes, facts.get("mass")))
     facts["mjcf"] = "collision.xml"
     started = time.monotonic()
     facts["coverage"] = {**coverage(solid, hulls), "seconds": round(time.monotonic() - started, 3)}

@@ -5,6 +5,7 @@ Method · `method:compare-cloth-sag-with-its-pin-and-stretch-constraints`
 Measure how a pinned fabric swatch sags and stretches under two constraint settings.
 
 - Source: docs/methods-simulation-physics.md#compare-cloth-sag-with-its-pin-and-stretch-constraints
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-simulation-physics.md#compare-cloth-sag-with-its-pin-and-stretch-constraints)
 
 ## Decide
 

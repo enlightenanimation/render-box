@@ -5,7 +5,9 @@ Method · `method:documentary-brutalist-agency`
 Open with a billboard-scale positioning line, then let real project imagery carry proof in hard black-and-white chapters with exposed grids, irregular collages, restrained parallax and accessible FAQ controls.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/documentary-brutalist-agency/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: brutalist website
+- 'brutalist website' also names, in rank order: `style:brutalist-web`
 
 ## When to use
 

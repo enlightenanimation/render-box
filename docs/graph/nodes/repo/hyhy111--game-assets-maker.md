@@ -7,6 +7,7 @@ Footage on a plain background becomes aligned transparent animation frames: extr
 - Source: https://github.com/hyhy111/game-assets-maker
 - Pinned at: c3d6faf7a38e03d4faf3acc5ff28c60037885059
 - Licence: MIT
+- First published 2026-09-26 (day; repository created on GitHub) · [source](https://api.github.com/repos/hyhy111/game-assets-maker)
 - Also called: game assets maker
 
 ## Links

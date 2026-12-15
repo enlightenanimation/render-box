@@ -5,6 +5,7 @@ Method · `method:gate-game-design-documents-with-genre-weighted-section-and-dat
 Each genre adds a contract file listing required design-document sections with minimum weights and typed data tables (fields, min rows, unique ids, references, branch graphs) that a lint checks before building.
 
 - Source: https://github.com/hkuds/game-anything/blob/a53cb0a3939c64a8fc17550e84899c29829fb58f/harness/skills/ga-production/workflows/_base.json
+- First published 2026-12-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/HKUDS/Game-Anything)
 - Also called: design doc lint, game design template, genre contract, prd gate, spec check
 
 ## When to use

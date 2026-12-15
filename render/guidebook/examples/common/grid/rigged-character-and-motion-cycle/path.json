@@ -1,0 +1,5 @@
+{"fps": 30, "blend": 8, "start_deg": 0,
+ "points": [
+  {"at": [0, 0], "intent": "walk", "pace_mps": 1.3},
+  {"at": [0, 4], "intent": "walk", "pace_mps": 1.3}
+ ]}

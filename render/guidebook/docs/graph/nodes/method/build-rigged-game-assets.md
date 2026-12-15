@@ -5,6 +5,7 @@ Method · `method:build-rigged-game-assets`
 Build each character or monster as one package (model, skeleton, animation library, sockets, collision contract, separate equipment, optimised runtime files, catalog media, moveset inspector) declared in a manifest that a validator checks before and after building.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-development/build-rigged-game-assets/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: asset manifest, moveset inspector, rigged game assets
 - 'asset manifest' also names, in rank order: `verifier:export-round-trip-reimport-report`
 

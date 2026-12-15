@@ -7,6 +7,7 @@ Three.js city generated from a seed on a coastline and simulated live in the bro
 - Source: https://github.com/rawprogress/fable-cities
 - Pinned at: aea8b1035030952555395de0c1de14ba693a1427
 - Licence: unknown
+- First published 2026-09-02 (day; repository created on GitHub) · [source](https://api.github.com/repos/rawprogress/fable-cities)
 - Also called: fable cities
 
 ## Links

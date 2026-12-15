@@ -8,6 +8,7 @@ Small Video Depth Anything checkpoint that estimates temporally consistent depth
 - Pinned at: 256875362cff76724b920335dfb4b29dd611f66e
 - Licence: Apache-2.0
 - Status: in the open image
+- First published 2025-01-21 (day; first commit of the model repository) · [source](https://huggingface.co/depth-anything/Video-Depth-Anything-Small/commits/main)
 
 ## Links
 
@@ -15,5 +16,7 @@ Small Video Depth Anything checkpoint that estimates temporally consistent depth
 
 ## Linked from
 
+- [image.depth_layers](../op/image.depth_layers.md) (`op:image.depth_layers`) uses this
+- [image.geometry](../op/image.geometry.md) (`op:image.geometry`) uses this
 - [video.depth](../op/video.depth.md) (`op:video.depth`) uses this
 - [render-box-detect-track-depth](../skill/render-box-detect-track-depth.md) (`skill:render-box-detect-track-depth`) uses this

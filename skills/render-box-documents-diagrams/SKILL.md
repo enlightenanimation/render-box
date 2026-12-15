@@ -17,6 +17,7 @@ around a film, never inside it.
 | Prose, tables, images, maths to lay out | `typst.compile` | `.typ` | `out/document.pdf`, or `out/page-NN.png` / `.svg` a page |
 | Steps, sequence, state or class diagram | `mermaid.render` | `.mmd`, `.mermaid`, `.txt` | `out/diagram.<svg\|png\|pdf>` |
 | A graph where you want to pick the layout | `graphviz.render` | `.dot`, `.gv` | `out/graph.<svg\|png\|pdf>` |
+| An architecture or system diagram with nested containers | `d2.render` | `.d2` | `out/diagram.svg` |
 
 Read each op's guidance in `ops_list` for its `op_version` and limits. `mermaid.render` runs a browser (Chrome) behind
 mermaid-cli; Typst and Graphviz do not. A wrong suffix is refused by name before anything runs.
@@ -32,6 +33,10 @@ mermaid-cli; Typst and Graphviz do not. A wrong suffix is refused by name before
 3. **A big or networked graph.** Send `net.gv`; call `graphviz.render {graph: "net.gv", layout: "dot"}` for a
    hierarchy, `neato` or `fdp` for a network (also `sfdp`, `circo`, `twopi`, `osage`, `patchwork`). `dpi` (36 to 600)
    sizes a PNG or PDF.
+4. **A system with boxes inside boxes.** Send `arch.d2`; call `d2.render {diagram: "arch.d2", layout: "elk"}`
+   for dense graphs and containers (`dagre`, the default, for plain flows). `theme` takes a D2 theme id, `sketch:
+   true` draws it by hand, `pad` sets the margin. It writes SVG only: pass `out/diagram.svg` to `svg.render` for a
+   PNG. Check that every node name in the `.d2` appears as text in the SVG.
 
 [`recipes.md`](recipes.md) holds one call body to copy.
 

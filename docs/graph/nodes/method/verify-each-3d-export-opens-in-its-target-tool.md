@@ -5,6 +5,7 @@ Method · `method:verify-each-3d-export-opens-in-its-target-tool`
 Exports must be checked in the tools they target, after decoding any mesh compression, because a forgiving in-app viewer hides format bugs.
 
 - Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/prompts/archive/139-forge-hardening-39-core-export-formats.md
+- First published 2026-01-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/nirholas/three.ws)
 - Also called: export format check, gltf decode before export
 
 ## When to use

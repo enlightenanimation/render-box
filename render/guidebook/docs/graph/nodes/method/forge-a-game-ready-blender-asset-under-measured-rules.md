@@ -5,6 +5,7 @@ Method · `method:forge-a-game-ready-blender-asset-under-measured-rules`
 Make or fix a 3D asset through staged config, brief, source, import, cleanup, texturing, rig, animate, optimise and export in Blender over MCP, following measured rules: metres, transparent single-view concepts, T-pose measured for bipeds, merge-by-distance only when safe, apply geometry nodes before glTF export, audit materials, log licences.
 
 - Source: https://github.com/elithril/blender-kiln/blob/63c229f7c2179c0e0557e1557914c16e20c55b4c/plugin/SKILL.md
+- First published 2026-04-01 (day; repository created on GitHub) · [source](https://api.github.com/repos/elithril/blender-kiln)
 - Also called: blender asset pipeline, blender mcp workflow, game ready glb
 
 ## When to use

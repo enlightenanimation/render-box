@@ -8,6 +8,7 @@ SuperCollider's audio synthesis server, which renders sound from synthesis comma
 - Pinned at: 1:3.13.0+repack-1ubuntu3
 - Licence: GPL-3.0-or-later
 - Status: in the open image
+- First published 2012-05-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/supercollider/supercollider)
 
 ## Links
 

@@ -1,0 +1,11 @@
+{
+ "kind": "render.predicate.v1",
+ "success": {
+  "atom": "on",
+  "a": "body:blue_cube",
+  "region": "red_top"
+ },
+ "native": {
+  "success": "unverified: from the catalogue row, not read in the source"
+ }
+}

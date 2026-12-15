@@ -1,0 +1,17 @@
+{
+  "size": [512, 512],
+  "fps": 24,
+  "background": "#ff00ff",
+  "px_per_m": 200,
+  "ground_y": 480,
+  "parts": [
+    {"id": "body", "image": "parts/body.png", "pivot": [60, 100], "at": [256, 300], "z": 0},
+    {"id": "upper_arm", "image": "parts/upper_arm.png", "pivot": [20, 12], "at": [100, 30], "parent": "body", "z": 2,
+     "limits": {"rot": [-150, 30]}},
+    {"id": "forearm", "image": "parts/forearm.png", "pivot": [18, 10], "at": [20, 100], "parent": "upper_arm", "z": 3,
+     "limits": {"rot": [-120, 0]}},
+    {"id": "mouth", "image": "parts/mouth_closed.png", "pivot": [20, 4], "at": [60, 40], "parent": "body", "z": 4,
+     "sprites": {"closed": "parts/mouth_closed.png", "open": "parts/mouth_open.png"}}
+  ],
+  "mouth": {"part": "mouth", "channel": "jawOpen", "sprites": [["closed", 0.0], ["open", 0.3]]}
+}

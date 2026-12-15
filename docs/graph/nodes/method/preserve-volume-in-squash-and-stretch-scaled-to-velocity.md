@@ -5,6 +5,7 @@ Method · `method:preserve-volume-in-squash-and-stretch-scaled-to-velocity`
 Deform so the object widens when it squashes and narrows when it stretches, with amount matched to speed and material elasticity (even rigid objects get one or two percent), stretch for anticipation and ripple squash into follow-through.
 
 - Source: https://github.com/dylantarre/animation-principles/blob/83597134ba8ff59838270f94d7ac7282ffa3b54d/skills/11-by-principle-focus/squash-stretch-mastery/SKILL.md
+- First published 2025-12-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/dylantarre/animation-principles)
 - Also called: squash and stretch, volume preservation
 
 ## When to use

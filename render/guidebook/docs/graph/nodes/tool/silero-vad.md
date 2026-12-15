@@ -8,6 +8,7 @@ Small neural voice activity detector that finds where speech occurs in audio.
 - Pinned at: 6.3
 - Licence: MIT
 - Status: in the open image
+- First published 2020-11-23 (day; repository created on GitHub) · [source](https://api.github.com/repos/snakers4/silero-vad)
 
 ## Links
 

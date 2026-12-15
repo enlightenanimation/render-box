@@ -5,6 +5,7 @@ Method · `method:author-engine-collision-proxies-by-recipe-and-naming-conventio
 Build simple collision from primitives per asset type (crate one box, chair seat box plus leg boxes, character capsule, vehicle 3-8 convex pieces) and name it for the target engine: UCX_SM_Name_## convex pieces sharing the render pivot for Unreal, COL_ meshes or shapes for Unity and Godot.
 
 - Source: https://github.com/arjun988/blender-skills/blob/904f095d8f36a6e72adaebb08d07f884a074743d/.claude/skills/collision-proxy/SKILL.md
+- First published 2026-07-05 (day; repository created on GitHub) · [source](https://api.github.com/repos/arjun988/blender-skills)
 - Also called: collision proxy, convex collider naming, ucx collision
 
 ## When to use

@@ -5,6 +5,7 @@ Method · `method:return-a-3d-scene-from-an-mcp-tool-as-a-validated-artifact`
 An MCP tool returns an interactive 3D scene as structured content with three required fields (version, kind, https GLB URL) plus optional camera, environment, animation and AR blocks, validated and linted for data minimisation before sending.
 
 - Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/packages/spatial-mcp/plugins/spatial-mcp/skills/spatial-mcp-artifacts/SKILL.md
+- First published 2026-01-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/nirholas/three.ws)
 - Also called: mcp 3d result, spatial mcp, structuredContent
 
 ## When to use

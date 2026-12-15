@@ -5,6 +5,7 @@ Method · `method:compare-animation-styles-on-one-fixed-story`
 Redraw one short fixed story in many code-drawn styles (SVG filters or canvas, no generative model) so styles can be compared side by side, and reuse a shared shapes file for each new idea.
 
 - Source: https://github.com/deenukhan/animation-styles/blob/7f7afbd4c5a216135e51be354cb245dcfabedb3a/SKILL.md
+- First published 2026-11-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/deenukhan/animation-styles)
 - Also called: animation styles, code drawn animation, remotion styles, whiteboard style
 - 'animation styles' also names, in rank order: `repo:deenukhan/animation-styles`
 

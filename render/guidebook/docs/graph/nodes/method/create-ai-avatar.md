@@ -5,7 +5,9 @@ Method · `method:create-ai-avatar`
 Build an avatar from three separate parts: a HeyGen twin trained on your footage, your own cloned ElevenLabs voice as an audio file, and one lip-sync engine; change one part at a time and judge by stacked mouth crops.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/media/create-ai-avatar/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: ai avatar, digital twin video, lip sync comparison
+- 'ai avatar' also names, in rank order: `skill:render-box-talking-presenter`
 
 ## When to use
 

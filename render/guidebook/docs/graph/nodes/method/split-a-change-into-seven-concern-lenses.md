@@ -5,6 +5,7 @@ Method · `method:split-a-change-into-seven-concern-lenses`
 Classify a request along structure, execution, data and state, UI, platform, performance and correctness lenses (primary, touched, clear with evidence) to decide which checks and skills a change needs, or walk a system lens by lens at increasing zoom.
 
 - Source: https://github.com/n1m21n/infinite/blob/39ec718d970ba72913176c8c6ee0b07e9a7e9381/.claude/skills/codebase-lenses/SKILL.md
+- First published 2026-08-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/n1m21n/Infinite)
 - Also called: codebase lenses, concern map, deep dive
 
 ## When to use

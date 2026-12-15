@@ -5,6 +5,7 @@ Method · `method:derive-a-personal-skill-from-the-users-own-history`
 Inventory the user's past sessions and outputs, find recurring choices with evidence, and write them as a reusable skill instead of deciding their preferences in advance.
 
 - Source: https://github.com/thu-maic/openmaic/blob/1e614b3d203abe1058fa049a56866b15d201429c/CHANGELOG.md
+- First published 2026-03-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/THU-MAIC/OpenMAIC)
 - Also called: learn from history, personal skill, skill authoring
 - 'skill authoring' also names, in rank order: `method:article-prompts-to-skills`, `method:write-host-neutral-agent-skills`
 

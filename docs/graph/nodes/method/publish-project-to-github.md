@@ -5,6 +5,7 @@ Method · `method:publish-project-to-github`
 Scope a clean repository, write a project-specific README with a real preview and remix prompt, push safely, configure Pages when compatible, and verify the live URL; a push is not proof the site works.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/codex/publish-project-to-github/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: GitHub Pages, open source a demo, publish repo
 
 ## When to use

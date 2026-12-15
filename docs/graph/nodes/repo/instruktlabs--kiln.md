@@ -7,6 +7,7 @@ Local tool where a coding agent writes JavaScript with geometry and material hel
 - Source: https://github.com/instruktlabs/kiln
 - Pinned at: e94c2dd861fe2474af0132783e0580b7bd0105e9
 - Licence: MIT
+- First published 2026-06-23 (day; repository created on GitHub) · [source](https://api.github.com/repos/instruktlabs/kiln)
 - Also called: kiln 3d
 - 'kiln' also names, in rank order: `tool:kiln`, `repo:codeofaxel/kiln`
 

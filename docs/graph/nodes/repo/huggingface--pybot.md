@@ -7,6 +7,7 @@ Source repository · `repo:huggingface/pybot`
 - Source: https://github.com/huggingface/pybot
 - Pinned at: 7d63c7fbebb44c7e466e5c8b5c1f341ab767929e
 - Licence: Apache-2.0
+- First published 2026-11-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/huggingface/pybot)
 - Also called: agent swarm codebase
 
 ## Links

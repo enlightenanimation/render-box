@@ -5,6 +5,7 @@ Method · `method:schedule-prompt-edits-across-diffusion-steps`
 Change parts of a diffusion prompt at chosen fractions of the sampling steps with bracket syntax, so early steps set layout and later steps set detail.
 
 - Source: https://github.com/philz1337x/clarity-upscaler/blob/cfbdb842c6c839c8e97741722b8cf9a4b7662d98/modules/prompt_parser.py
+- First published 2024-03-15 (day; repository created on GitHub) · [source](https://api.github.com/repos/philz1337x/clarity-upscaler)
 - Also called: prompt editing, prompt scheduling a1111
 
 ## When to use

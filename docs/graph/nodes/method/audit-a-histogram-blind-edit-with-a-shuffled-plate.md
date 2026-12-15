@@ -5,6 +5,7 @@ Method · `method:audit-a-histogram-blind-edit-with-a-shuffled-plate`
 A luminance histogram cannot distinguish frames with the same counts arranged in different ways.
 
 - Source: docs/methods-color-image.md#audit-a-histogram-blind-edit-with-a-shuffled-plate
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-color-image.md#audit-a-histogram-blind-edit-with-a-shuffled-plate)
 
 ## Decide
 

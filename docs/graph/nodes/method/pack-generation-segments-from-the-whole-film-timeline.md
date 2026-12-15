@@ -5,6 +5,7 @@ Method · `method:pack-generation-segments-from-the-whole-film-timeline`
 Plan video generation by first fixing the whole timeline, then directing, then packing into as few generation segments as possible, each with one structured final prompt.
 
 - Source: https://github.com/saturndec/waoowaoo/blob/dfec20e32298ed675050329e4a41477024148399/src/lib/creative-skills/skills/video-direction/SKILL.md
+- First published 2026-01-22 (day; repository created on GitHub) · [source](https://api.github.com/repos/waooAI/waoowaoo)
 - Also called: segment packing, shot timing, video generation plan
 
 ## When to use

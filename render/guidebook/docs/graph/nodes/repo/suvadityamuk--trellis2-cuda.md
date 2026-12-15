@@ -7,6 +7,7 @@ C++/CUDA port of TRELLIS.2 image-to-mesh with no Python at runtime; parity build
 - Source: https://github.com/suvadityamuk/trellis2-cuda
 - Pinned at: 2c074091215661b24ad5985c5dbb21d4e395e30f
 - Licence: Apache-2.0
+- First published 2026-10-07 (day; repository created on GitHub) · [source](https://api.github.com/repos/suvadityamuk/trellis2-cuda)
 
 ## Links
 

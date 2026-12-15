@@ -5,6 +5,7 @@ Method · `method:3d-kasumidera-ultra-realism`
 Art-direct a walkable scene that reads painterly from afar (light, colour, silhouette) and real up close (joinery, rafters, materials at 200% zoom), with a shot-failure table telling what to fix first.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/3d/3d-kasumidera-ultra-realism/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: Kasumidera, environment art direction, painterly realism
 
 ## When to use

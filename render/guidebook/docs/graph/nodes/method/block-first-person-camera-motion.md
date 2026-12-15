@@ -5,6 +5,7 @@ Method · `method:block-first-person-camera-motion`
 Store a target point in the prop's local space, transform it to world after the prop pose updates, and animate motivated head turns and push-ins that land precisely; judge from the eye at speed and frame by frame.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/procedural-film/block-first-person-camera-motion/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: first person camera, push-in
 
 ## When to use

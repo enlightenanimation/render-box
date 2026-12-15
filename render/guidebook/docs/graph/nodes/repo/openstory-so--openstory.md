@@ -7,6 +7,7 @@ Script-to-film app with character reference sheets, per-scene dialogue lip-synce
 - Source: https://github.com/openstory-so/openstory
 - Pinned at: 27df9b25ff10ead41eb4c17d7fb844a011f80af0
 - Licence: MIT
+- First published 2025-08-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/openstory-so/openstory)
 - Also called: script to film
 
 ## Links

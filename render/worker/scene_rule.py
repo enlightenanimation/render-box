@@ -22,18 +22,23 @@ Three paths use it, so a one-shot render, a session render and the node's boot p
   only those, prints ``BLENDER_DEVICE OPTIX <names>`` to the call's log, and raises ``BLENDER_OPTIX_UNAVAILABLE`` when
   Cycles lists none, which ``--python-exit-code 3`` turns into a failed call rather than a CPU render billed at the GPU
   node's rate. EEVEE and Workbench render through Blender's GPU backend; after the first frame the process's mapped
-  libraries must include NVIDIA's (``gpu_libraries``), otherwise the render stops with ``BLENDER_GPU_UNAVAILABLE``
-  (exit 3): a software renderer on a GPU node is never billed as a GPU render.
+  libraries must include NVIDIA's (``gpu_libraries``), otherwise the render stops (exit 3) with ``EEVEE_UNAVAILABLE``
+  for EEVEE and ``BLENDER_GPU_UNAVAILABLE`` for Workbench: a software renderer on a GPU node is never billed as a GPU
+  render.
 - ``cpu``: Cycles on the CPU device with every core of the worker (``threads_mode`` ``AUTO``, whatever the file saved)
   and, when the patch denoises, OpenImageDenoise on the CPU. One image serves both machine kinds, so on a machine with
   an NVIDIA GPU (``nvidia_gpu_present``) that Cycles lists as an OptiX device the rule renders on OptiX instead, only
   the OptiX devices selected, denoising on the GPU allowed, and prints ``BLENDER_DEVICE OPTIX <names>`` as ``gpu`` does.
   A GPU Cycles cannot use as OptiX prints one ``BLENDER_DEVICE CPU`` line saying so and renders on the CPU: the
   customer's job never fails for it. A machine with no GPU pays one file check and prints what it always did.
-  Cycles is the only engine: an ``engine`` patch of EEVEE or
-  Workbench, or a file whose engine is one of them, stops with ``BLENDER_ENGINE_NEEDS_GPU`` (exit 3). The image carries
-  Mesa's GL but no proof that either engine renders headless on it (the image recipe never ran one), so nothing is
-  billed for a render that may not be one; a caller sends ``engine: CYCLES`` to render such a file with Cycles.
+  EEVEE is the second engine, on a machine with an NVIDIA GPU only (Bell, 13 Dec 2026): an ``engine`` patch of EEVEE,
+  or a file whose engine is EEVEE when the call names none, stops with ``BLENDER_ENGINE_NEEDS_GPU`` (exit 3) on a
+  machine without one, before any frame, because the image carries Mesa's GL but no proof that EEVEE renders headless
+  on it and a software frame is never billed as a render. On a GPU machine EEVEE draws through Blender's GPU backend
+  and prints ``BLENDER_DEVICE EEVEE``; an EEVEE that cannot start there, or that drew through anything but NVIDIA's
+  driver, stops with ``EEVEE_UNAVAILABLE`` (exit 3). It is never replaced by a Cycles frame. Workbench is not rendered
+  here: its patch, or a file saved with it, stops with ``BLENDER_ENGINE_NEEDS_GPU``; a caller sends ``engine: CYCLES``
+  or ``BLENDER_EEVEE`` to render such a file.
 
 Both rules refuse a file that asks more Cycles samples than the op allows (``max_samples``, ``BLENDER_SAMPLES``) when
 the patch names none, so a render never runs at a file's own 4096 samples on an op that promised fewer.
@@ -67,8 +72,10 @@ import os
 from typing import Any, Mapping
 
 ENGINES = ("CYCLES", "BLENDER_EEVEE", "BLENDER_WORKBENCH")
-#: The engines each device rule renders (the module docstring).
-COMPUTE_ENGINES = {"cpu": ("CYCLES",), "gpu": ENGINES}
+#: The engines each device rule renders (the module docstring). Under ``cpu`` EEVEE needs a machine with an NVIDIA GPU
+#: (``machine_refusal``); what an op offers of these is its own row's choice.
+COMPUTE_ENGINES = {"cpu": ("CYCLES", "BLENDER_EEVEE"), "gpu": ENGINES}
+EEVEE = "BLENDER_EEVEE"
 COMPUTE = tuple(COMPUTE_ENGINES)
 FORMATS = ("PNG", "OPEN_EXR")
 MAX_SAMPLES = 65536
@@ -78,6 +85,8 @@ OPTIX_UNAVAILABLE = "BLENDER_OPTIX_UNAVAILABLE"
 GPU_UNAVAILABLE = "BLENDER_GPU_UNAVAILABLE"
 TARGET_MISSING = "BLENDER_PATCH_TARGET_MISSING"
 ENGINE_NEEDS_GPU = "BLENDER_ENGINE_NEEDS_GPU"
+#: EEVEE could not start on a GPU machine, or drew through a software backend there. Never answered with Cycles.
+EEVEE_UNAVAILABLE = "EEVEE_UNAVAILABLE"
 TOO_MANY_SAMPLES = "BLENDER_SAMPLES"
 #: Blender's exit code when this script raises or refuses (``--python-exit-code``).
 EXIT_CODE = 3
@@ -243,11 +252,27 @@ def nvidia_gpu_present() -> bool:
         return False
 
 
+def machine_refusal(compute: str, engine: str, gpu_present: bool | None = None) -> str | None:
+    """Before a frame: the refusal when this machine does not render ``engine`` under ``compute``. EEVEE under ``cpu``
+    needs an NVIDIA GPU on the machine (``nvidia_gpu_present``; a test passes ``gpu_present``)."""
+    if engine not in COMPUTE_ENGINES[compute]:
+        return (f"{ENGINE_NEEDS_GPU}: {engine} is not rendered here; "
+                f"send engine {' or '.join(COMPUTE_ENGINES[compute])}")
+    if compute == "cpu" and engine == EEVEE and not (nvidia_gpu_present() if gpu_present is None else gpu_present):
+        return (f"{ENGINE_NEEDS_GPU}: EEVEE renders on a GPU machine only, and this machine has no NVIDIA GPU; "
+                "choose a GPU machine, or send engine CYCLES")
+    return None
+
+
 def gpu_check(compute: str, engine: str) -> str | None:
-    """After a frame: the refusal when a GPU render of EEVEE or Workbench ran on anything but NVIDIA's driver."""
-    if compute != "gpu" or engine == "CYCLES":
+    """After a frame: the refusal when EEVEE or Workbench drew through anything but NVIDIA's driver. EEVEE is checked
+    under both rules (under ``cpu`` it was admitted only on a GPU machine); Workbench renders under ``gpu`` alone."""
+    if engine == "CYCLES":
         return None
     found = gpu_libraries()
-    if found != "nvidia":
-        return f"{GPU_UNAVAILABLE}: {engine} rendered with a {found} GPU backend on a GPU node"
-    return None
+    if found == "nvidia":
+        return None
+    if engine == EEVEE:
+        return (f"{EEVEE_UNAVAILABLE}: EEVEE rendered with a {found} GPU backend on a GPU machine; "
+                "no Cycles frame takes its place")
+    return f"{GPU_UNAVAILABLE}: {engine} rendered with a {found} GPU backend on a GPU node"

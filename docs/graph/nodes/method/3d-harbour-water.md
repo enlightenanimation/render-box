@@ -5,6 +5,7 @@ Method · `method:3d-harbour-water`
 Waterfront water in three.js: reflector with oblique clip plane and depth-aware distortion so pilings meet their reflections, capillary ripples, rain rings, hulls riding the swell, and wakes stored along the actual route.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/3d/3d-harbour-water/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: boat wake, harbour water, rain ripples, reflection water
 
 ## When to use

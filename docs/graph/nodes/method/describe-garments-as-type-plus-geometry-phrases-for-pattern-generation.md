@@ -5,6 +5,7 @@ Method · `method:describe-garments-as-type-plus-geometry-phrases-for-pattern-ge
 Ask a vision-language model to describe each outer garment as a type name and a list of geometry-only phrases (length, width, sleeves, collar, hem), never colour or material, returned as JSON per body slot, then map them into sewing-pattern configs.
 
 - Source: https://github.com/biansy000/ChatGarment/blob/798c34ac04319668aaa0e3a3a02d44284fbd70ec/docs/prompts/smplified_image_description.txt
+- First published 2025-03-01 (day; repository created on GitHub) · [source](https://api.github.com/repos/biansy000/ChatGarment)
 - Also called: chatgarment prompt, garment captioning, sewing pattern from image
 
 ## When to use

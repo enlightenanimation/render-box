@@ -5,6 +5,7 @@ Method · `method:turn-a-folder-into-a-queryable-knowledge-graph-with-extracted-
 Parse code deterministically with tree-sitter and docs with a model, tag every edge as extracted from source or inferred, cluster communities, and serve the graph over MCP so agents query it before reading raw files and update it after edits.
 
 - Source: https://github.com/graphify-labs/graphify/blob/10e7522ede1b4ddd1421bdc6c710988dfe9bc35a/CHANGELOG.md
+- First published 2026-04-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/Graphify-Labs/graphify)
 - Also called: code graph, graphify, graphrag, repo knowledge graph
 - 'graphify' also names, in rank order: `repo:graphify-labs/graphify`
 

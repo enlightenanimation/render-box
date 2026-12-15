@@ -5,6 +5,7 @@ Method · `method:replay-recorded-agent-sessions-as-keyless-regression-tests`
 Record one real agent session per scenario, normalise volatile ids and prompt bodies into tokens, then replay it offline through the shipped profile and compare persisted output and the final workspace with committed expectations.
 
 - Source: https://github.com/deepseek-ai/deepseek-harness/blob/da0d9842537f4ce472691d53ad9467eaa5a0b0a8/snapshots/AGENTS.md
+- First published 2026-08-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/deepseek-ai/deepseek-harness)
 - Also called: cassette test, llm replay, record and replay agent, session snapshot test
 
 ## When to use

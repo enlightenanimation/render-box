@@ -1,0 +1,12 @@
+{
+ "kind": "render.predicate.v1",
+ "success": {
+  "atom": "distance",
+  "a": "body:rope_9",
+  "b": "site:cable_goal",
+  "lt": 0.04
+ },
+ "native": {
+  "success": "unverified: from the catalogue row, not read in the source"
+ }
+}

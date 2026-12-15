@@ -5,6 +5,7 @@ Method · `method:anchor-each-upscale-tile-to-its-own-conditioning`
 Tiled video refinement where every tile is conditioned on its own crop of the plate, references and re-encoded text, sampled over one shared noise field and crossfaded with overlap, instead of inheriting refined neighbour borders.
 
 - Source: https://github.com/hashu786/ComfyUI-Tessera/blob/1e35ce7726e79298384f494d32e4ae3902bc0fab/docs/LAWS.md
+- First published 2026-10-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/hashu786/ComfyUI-Tessera)
 - Also called: tile seams, tiled upscaling, video upscale 4k
 - 'tile seams' also names, in rank order: `method:build-a-lineless-16-tile-wang-autotile-and-check-atlas-seams`
 

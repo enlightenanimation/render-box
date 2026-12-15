@@ -7,6 +7,7 @@ Procedural engine generating editable voxel terrain, vegetation, cities and buil
 - Source: https://github.com/fegennari/3DWorld
 - Pinned at: 52e0f68c0483123867bb3ff2e0fe9674048376ea
 - Licence: GPL-3.0
+- First published 2018-04-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/fegennari/3DWorld)
 - Also called: 3dworld
 
 ## Links

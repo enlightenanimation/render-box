@@ -134,3 +134,15 @@ Result: OCR 0 hits, largest flat rectangle 6%, 4 depth bands, 0 slide votes: pas
 - Do not burn shot codes, timecodes or numbers into a film frame; they live in sidecar JSON.
 - Do not lower a threshold to pass a frame. Thresholds change only through calibration, with the hard negatives.
 - Do not judge a hit away by eye: declare an exemption or fix the frame.
+
+**Model choice: newest first.** Each operation row in `render_ops` lists its models with the date each was first published, newest first. Take the newest that fits the licence and size rules; an older one only for the advantage its entry names (`older_wins_when` in `docs/index/model-groups.json`: a vertical task, a measured quality edge, size or speed). The dated list is in what is inside (`docs/ml-models.md#models-by-first-publication-newest-first`).
+
+## Procedure in the world tree
+Search the index by keywords at any step, `docs_list {q}` then `docs_get {path}`; nothing here locks it. How the tree works: `render-box-world-tree`; settling a clash: `render-box-merge`.
+1. **Lint before making anything** · ops `sandbox.run` · world `world_call {world_id, schema, op, op_version, params, idempotency_key}` · check: the not-slide lint passes on cards and props · search: "not slide", "frames are film"
+2. **Make the picture in its own stage** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_branch {world_id, name}` (the stage's own branch) · check: the stage's procedure runs unchanged · search: "picture stage", "lit prop"
+3. **Sample frames** · ops `video.frames` · world `world_call {world_id, schema, op, op_version, params, idempotency_key}` · check: one frame a board or anchor; one a second for a shot · search: "sample frames", "every second"
+4. **Depth and pixel checks** · ops `sandbox.run` · world `world_call {world_id, schema, op, op_version, params, idempotency_key}` · check: the pixel checks pass on the sampled frames · search: "pixel check", "depth map"
+5. **Vote and decide** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_change {world_id, write, if_version}` writes the decision beside the stage's gate record · check: the slide question is one criterion of the stage's own ballot · search: "slide vote", "decide"
+### Assemble by merge
+This check runs on every picture branch before its merge: a merge into trunk of a branch whose frames fail is refused by the session. After each merge the sampled frames across the new cut are checked again, because a cut can join two clean shots into a slide-like sequence.

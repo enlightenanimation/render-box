@@ -5,6 +5,7 @@ Method · `method:plan-a-sourced-book-as-a-concept-graph-then-typed-block-pages`
 From approved sources, draft a concept graph with prerequisite edges and a chapter spine in topological order, then plan each page as a mix of typed blocks (prose, callout, quiz, cards, figure, interactive, animation, timeline) that hand briefs to renderers.
 
 - Source: https://github.com/hkuds/deeptutor/blob/2f3eada2f7e756d8ff1efa0045722357b6ecd3a6/deeptutor/book/prompts/en/page_planner.yaml
+- First published 2025-12-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/HKUDS/DeepTutor)
 - Also called: book generation, concept graph curriculum, interactive textbook, page planner blocks
 
 ## When to use

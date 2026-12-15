@@ -5,6 +5,7 @@ Method · `method:design-first-ui-prompting`
 Turn a fuzzy UI idea into a skimmable spec prompt with structure, constraints, typography and spacing rules, variations and a two-pass iteration workflow.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/ui/design-first-ui-prompting/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: design-first prompting, ui prompt structure
 
 ## When to use

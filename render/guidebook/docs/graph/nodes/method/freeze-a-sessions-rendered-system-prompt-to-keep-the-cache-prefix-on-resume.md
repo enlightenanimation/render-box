@@ -5,6 +5,7 @@ Method · `method:freeze-a-sessions-rendered-system-prompt-to-keep-the-cache-pre
 Record the system blocks a session actually sent and resend them on cold resume, so a new agent version does not change every old session's cache prefix; keep per-process facts out of those blocks.
 
 - Source: https://github.com/zai-org/zcode/blob/82a618d43999f50b22115cfba5d602ec2c6b9e8b/apps/zcode-cli/docs/design/v2/loop/prompt-snapshot.md
+- First published 2026-09-20 (day; repository created on GitHub) · [source](https://api.github.com/repos/zai-org/ZCode)
 - Also called: cold resume cache, prompt cache prefix, prompt snapshot, stable system prompt contract, system prompt snapshot
 - 'prompt snapshot' also names, in rank order: `verifier:system-prompt-byte-budget-snapshot`
 

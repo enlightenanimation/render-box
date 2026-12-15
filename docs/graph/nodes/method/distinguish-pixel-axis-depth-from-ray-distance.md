@@ -5,6 +5,7 @@ Method · `method:distinguish-pixel-axis-depth-from-ray-distance`
 Select the correct distance measure when reading a rendered pixel as geometry.
 
 - Source: docs/methods-compositing-vfx.md#distinguish-pixel-axis-depth-from-ray-distance
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-compositing-vfx.md#distinguish-pixel-axis-depth-from-ray-distance)
 
 ## Decide
 

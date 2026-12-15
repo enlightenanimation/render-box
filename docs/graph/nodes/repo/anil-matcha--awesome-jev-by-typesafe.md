@@ -7,6 +7,7 @@ Use cases, patterns, prompts and starter code for TypeSafe Jev, a fast System On
 - Source: https://github.com/Anil-matcha/awesome-jev-by-typesafe
 - Pinned at: 0caa1261f2de600cef05feccb277459c5963d49c
 - Licence: MIT
+- First published 2026-10-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/Anil-matcha/awesome-jev-by-typesafe)
 - Also called: awesome-jev-by-typesafe
 
 ## Links

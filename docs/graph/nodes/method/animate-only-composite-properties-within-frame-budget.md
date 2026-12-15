@@ -5,6 +5,7 @@ Method · `method:animate-only-composite-properties-within-frame-budget`
 Keep web animation smooth by animating transform and opacity, moving motion off a busy main thread, and profiling dropped frames to their cause.
 
 - Source: https://github.com/emilkowalski/skills/blob/f2a50de0df80919bea4a498af1c7d2b38bce5ebf/skills/animation-performance/SKILL.md
+- First published 2026-03-16 (day; repository created on GitHub) · [source](https://api.github.com/repos/emilkowalski/skills)
 - Also called: animation performance, jank fix
 - 'animation performance' also names, in rank order: `method:optimize-web-animations`
 

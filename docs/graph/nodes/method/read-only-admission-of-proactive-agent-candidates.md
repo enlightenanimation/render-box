@@ -5,6 +5,7 @@ Method · `method:read-only-admission-of-proactive-agent-candidates`
 Before an agent acts on something it merely noticed, assess the thread against enabled policy rules with read-only tools and record a decision; message text is untrusted data.
 
 - Source: https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/prompts/admission.md
+- First published 2026-10-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/deepseek-ai/dsh-superagent-prototype)
 - Also called: policy gated agent work, proactive agent admission, untrusted message assessment
 
 ## When to use

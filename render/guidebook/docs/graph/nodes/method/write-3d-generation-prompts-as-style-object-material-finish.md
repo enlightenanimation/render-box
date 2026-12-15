@@ -5,6 +5,7 @@ Method · `method:write-3d-generation-prompts-as-style-object-material-finish`
 Text-to-3D prompts work best as one object described by style, specific features, material and finish; describe shape first since colour may be lost.
 
 - Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/docs/tutorials/prompts-for-3d.md
+- First published 2026-01-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/nirholas/three.ws)
 - Also called: 3d prompt recipe, text to 3d prompt
 
 ## When to use

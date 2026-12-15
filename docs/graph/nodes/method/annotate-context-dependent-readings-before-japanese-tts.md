@@ -5,6 +5,7 @@ Method · `method:annotate-context-dependent-readings-before-japanese-tts`
 Before synthesising generated Japanese dialogue, have a model mark words whose reading depends on context so the speech engine does not pick the wrong one, since dictionary front ends read them the same way everywhere.
 
 - Source: https://github.com/maai-kyoto/maai-synth/blob/7e36d2b2472ab63c6b61376047735fc9e6fb5a23/prompts/yomi_common.yaml
+- First published 2026-11-22 (day; repository created on GitHub) · [source](https://api.github.com/repos/MaAI-Kyoto/MaAI-Synth)
 - Also called: Japanese TTS misreading, reading annotation, yomi annotation
 
 ## When to use

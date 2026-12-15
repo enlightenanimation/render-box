@@ -5,6 +5,7 @@ Method · `method:lock-character-attributes-in-a-structured-json-image-prompt`
 Write image prompts as JSON with separate meta (camera, lens, aspect, style) and character_lock blocks so the same identity fields repeat verbatim across shots.
 
 - Source: no primary locator meeting the rule for this node type has been verified
+- First published: unknown (no locator is recorded for it)
 - Also called: JSON prompt, character lock, structured image prompt
 
 ## When to use

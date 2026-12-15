@@ -5,6 +5,7 @@ Method · `method:split-orchestrator-routing-from-worker-implementation`
 An orchestrator only routes chat and issue requests to tickets (accept, attach, stop, ignore); workers own investigation, choices and verification; routing never rewrites the request.
 
 - Source: https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/prompts/dispatch.md
+- First published 2026-10-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/deepseek-ai/dsh-superagent-prototype)
 - Also called: accept attach stop ignore, orchestrator worker split, ticket routing agent
 
 ## When to use

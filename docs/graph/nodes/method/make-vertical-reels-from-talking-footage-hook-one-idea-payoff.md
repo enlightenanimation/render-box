@@ -5,6 +5,7 @@ Method · `method:make-vertical-reels-from-talking-footage-hook-one-idea-payoff`
 Pick 20-60 s moments a stranger follows with no setup, open on the hook with no greeting, end on the payoff, and build each as its own 9:16 composition with captions and punch-ins, leaving the long edit untouched.
 
 - Source: https://github.com/iterative-computer/powermove/blob/4c7377b659cadc9714f53b977c3a0462cb612615/apps/native/crates/agents/skills/reels/SKILL.md
+- First published 2026-08-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/iterative-computer/powermove)
 - Also called: auto clips, clip finder, reel cutting, shorts from long video, vertical clips
 - 'shorts from long video' also names, in rank order: `method:cut-a-long-video-into-topic-clips-via-outline-then-timestamp-prompts`
 - 'vertical clips' also names, in rank order: `repo:iamajmeena/neonclipping`

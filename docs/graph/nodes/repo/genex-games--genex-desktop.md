@@ -7,6 +7,7 @@ Electron studio where an in-app agent builds web and engine games with the user:
 - Source: https://github.com/genex-games/genex-desktop
 - Pinned at: 7e79389c9dd1f323d1552be55ae9963d5509e2c1
 - Licence: MIT
+- First published 2026-10-02 (day; repository created on GitHub) · [source](https://api.github.com/repos/genex-games/genex-desktop)
 - Also called: game agent, game building agent, genex, genex studio, playtest agent
 
 ## Links

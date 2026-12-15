@@ -5,6 +5,7 @@ Method · `method:build-a-specified-scene-ground-first-then-place-objects`
 Pick the scene route from whether the user specified the look: library kit if not, terrain then placed props if yes, reconstruction only for enclosed high-fidelity interiors.
 
 - Source: https://github.com/OpenDCAI/GameFactory-3A/blob/7a066e580d9d801379b317933861e9de53c3af03/agent_skills/asset_qa/3d_scene/SKILL.md
+- First published 2026-07-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/OpenDCAI/GameFactory-3A)
 - Also called: scene strategy, worldplay vs layout
 
 ## When to use

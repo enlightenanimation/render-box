@@ -10,3 +10,17 @@ image's own manifest and build checks and from `docs/ml-models.md`.
 - Chirp, https://github.com/uilianks/chirp, MIT with MPL-2.0 for resvg-js (at the image's pinned commit): `chirp build ... --out ... --no-preview`, the three example scripts.
 - pretty-midi, https://github.com/craffel/pretty-midi, MIT: `PrettyMIDI`, `Instrument`, `Note`, `write`, `get_piano_roll` (its GPL SoundFont is deleted in the image).
 - FFmpeg filters documentation, https://ffmpeg.org/ffmpeg-filters.html, licence unstated (link only): `ebur128=peak=true`.
+
+## Lane and field notes
+
+Every note is in our own words. A source with no stated licence gave facts only.
+
+- **legostin/smashcut/skills/studio-music-as-code/SKILL.md (MIT)**, https://github.com/legostin/smashcut: notes in `lane-music.md`.
+- **vanities/toaster-strudel strudel-arrangement, strudel-transitions (GPL-3.0, studied, nothing copied)**, https://github.com/vanities/toaster-strudel: notes in `lane-music.md`.
+- **vanities/toaster-strudel strudel-mixing (GPL-3.0, studied, nothing copied)**, https://github.com/vanities/toaster-strudel: notes in `lane-music.md`.
+- **vanities/toaster-strudel strudel-test (GPL-3.0, studied, nothing copied)**, https://github.com/vanities/toaster-strudel: notes in `lane-music.md`.
+- **vanities/toaster-strudel strudel-automation (GPL-3.0, studied, nothing copied)**, https://github.com/vanities/toaster-strudel: notes in `lane-music.md`.
+- **jeremyruppel/claude-collider songwriting and arrange-tape (MIT)**, https://github.com/jeremyruppel/claude-collider: notes in `lane-music.md`.
+- **conorluddy/vcr/skills/supercollider/SKILL.md (Apache-2.0)**, https://github.com/conorluddy/vcr: notes in `lane-music.md`.
+- **vecnode/text-to-sc supercollider-synthdefs (MIT)**, https://github.com/vecnode/text-to-sc: notes in `lane-music.md`.
+- **bitwize-music-studio/claude-ai-music-skills mastering-engineer (CC0-1.0)**, https://github.com/bitwize-music-studio/claude-ai-music-skills: notes in `lane-music.md`.

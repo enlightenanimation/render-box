@@ -7,6 +7,7 @@ Beginner-friendly AI short-drama maker: one prompt drives script writing, direct
 - Source: https://github.com/chatfire-AI/huobao-drama
 - Pinned at: c624e5b91ea1645ad6fd8737e7167dec4c99d60e
 - Licence: unknown
+- First published 2026-01-05 (day; repository created on GitHub) · [source](https://api.github.com/repos/chatfire-AI/huobao-drama)
 - Also called: ai short drama, huobao drama
 - 'ai short drama' also names, in rank order: `repo:forget-c/jellyfish`
 

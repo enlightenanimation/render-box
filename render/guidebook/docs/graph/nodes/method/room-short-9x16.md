@@ -5,6 +5,7 @@ Method · `method:room-short-9x16`
 Put roughly 60% product demo on the creator's real devices rendered in Blender on a rented GPU and 40% the creator on camera generated from approved stills, checked against a written brief.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/video-editing/room-short-9x16/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: blender device screens, room short
 
 ## When to use

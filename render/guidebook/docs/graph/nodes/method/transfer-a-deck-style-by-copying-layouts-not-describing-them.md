@@ -5,6 +5,7 @@ Method · `method:transfer-a-deck-style-by-copying-layouts-not-describing-them`
 To make new content look like an existing deck, duplicate the source page whose layout fits and rewrite the copy element by element; describing palette and fonts to a generator does not carry them over.
 
 - Source: https://github.com/thu-maic/openmaic/blob/1e614b3d203abe1058fa049a56866b15d201429c/CHANGELOG.md
+- First published 2026-03-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/THU-MAIC/OpenMAIC)
 - Also called: deck restyle, style transfer slides, template clone
 
 ## When to use

@@ -5,6 +5,7 @@ Method · `method:export-a-standalone-kepler-gl-html-map-from-python`
 Load a DataFrame, GeoDataFrame or GeoJSON into the keplergl Python package, set layer config, and save one HTML file that loads the renderer from a CDN and needs no build or server.
 
 - Source: https://github.com/keplergl/kepler.gl/blob/97ccb7b49c8e1bc2281d446609195d1cfd796966/plugins/kepler.gl/skills/keplergl-python/SKILL.md
+- First published 2018-02-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/keplergl/kepler.gl)
 - Also called: geospatial html map, kepler python, keplergl export
 
 ## When to use

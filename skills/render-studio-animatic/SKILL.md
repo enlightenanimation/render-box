@@ -114,3 +114,16 @@ yes; `locks.json` freezes the motif, tempo map and pitch-to-hue curve.
 - Do not lock with a placeholder where a real scratch take exists; the take's real length is the point.
 - Do not show voters the script while they retell; the retell tests the pictures alone.
 - Do not change the motif or tempo map after the lock without reopening this stage.
+
+## Procedure in the world tree
+Search the index by keywords at any step, `docs_list {q}` then `docs_get {path}`; nothing here locks it. How the tree works: `render-box-world-tree`; settling a clash: `render-box-merge`.
+1. **Temp score and spec on trunk** · ops `sandbox.run` · world `world_change {world_id, write, if_version}` · check: `spec.json` lists every shot in film order with its board and duration · search: "animatic", "temp score"
+2. **Assemble and encode** · ops `media.concat`, `sandbox.run` · world `world_call {world_id, schema, op, op_version, params, idempotency_key}` · check: `animatic/animatic.otio` and `animatic/cuts.json` written in one call · search: "assemble animatic", "otio timeline"
+3. **Picture and sound evidence** · ops `audio.speak` · world `world_call {world_id, schema, op, op_version, params, idempotency_key}` · check: a frame per shot midpoint and the audio sheet exist · search: "picture evidence", "audio sheet"
+4. **Retell and adjust** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_change {world_id, write, if_version}` · check: a silent retell from the keyframes matches the beats; timing changes go into the shot cards, never into the spec alone · search: "silent retell", "timing change"
+5. **Alternative timings as branches** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_branch {world_id, name}` per timing to test, each changing `animatic/cuts.json` only · check: each branch's cut plays end to end at the runtime · search: "timing alternative", "cut timing"
+6. **Lock and tag** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_change {world_id, write, if_version}` writes `pipeline/stages/<id>.json` and `pipeline/gates/<id>.json`, then `world_tag {world_id, version, name, checks}` names the gated version · check: the owner approves; `animatic/locks.json` freezes the motif, tempo map and curves by sha256 · search: "animatic lock", "owner approval"
+### Assemble by merge
+The animatic assembles the merged boards; it merges no parts itself. `animatic/cuts.json` can be typed `timeline` in `world.types.json`, so two timing branches that moved different clips merge by clip; one clip's end moved two ways is a clash the session settles by the retell (`take_ours` or `take_theirs`), never `take_both`.
+### Branch to compare
+Branch timing alternatives from the assembled version; render each proxy; `world_render_diff` across the cut; the lock picks; `world_promote`.

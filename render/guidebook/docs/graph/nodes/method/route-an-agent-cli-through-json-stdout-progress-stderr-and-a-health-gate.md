@@ -5,6 +5,7 @@ Method · `method:route-an-agent-cli-through-json-stdout-progress-stderr-and-a-h
 Expose a local engine to agents through a CLI: health checked first, final JSON on stdout, progress on stderr, structured failures, no silent fallback, run ids for resumption.
 
 - Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/apps/forge-desktop/tools/forge-cli/SKILL.md
+- First published 2026-01-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/nirholas/three.ws)
 - Also called: agent cli, image to 3d cli, json output
 - 'agent cli' also names, in rank order: `repo:hkuds/cli-anything`
 

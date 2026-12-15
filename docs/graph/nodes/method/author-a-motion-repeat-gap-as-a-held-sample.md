@@ -5,6 +5,7 @@ Method · `method:author-a-motion-repeat-gap-as-a-held-sample`
 A deliberate beat between repetitions is visible even when both iterations have the same speed. Uniformly stretching their keyframes replaces a pause with slower motion.
 
 - Source: docs/methods-animation-motion.md#author-a-motion-repeat-gap-as-a-held-sample
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-animation-motion.md#author-a-motion-repeat-gap-as-a-held-sample)
 
 ## Decide
 

@@ -7,8 +7,10 @@ Open robotics simulator with several physics engines and noisy sensor models (ca
 - Source: https://github.com/gazebosim/gz-sim
 - Pinned at: 58998e57569678757b1c6e60508ca3946c42c76c
 - Licence: Apache-2.0
+- First published 2020-04-15 (day; repository created on GitHub) · [source](https://api.github.com/repos/gazebosim/gz-sim)
 - Also called: gazebo, robot simulation
 - 'gazebo' also names, in rank order: `method:author-and-validate-robot-description-files-before-simulator-handoff`
+- 'robot simulation' also names, in rank order: `skill:render-box-simulation-study`
 
 ## Links
 

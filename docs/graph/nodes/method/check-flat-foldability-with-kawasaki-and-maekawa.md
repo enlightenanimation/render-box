@@ -5,8 +5,10 @@ Method · `method:check-flat-foldability-with-kawasaki-and-maekawa`
 Test each interior vertex of a crease pattern: mountain minus valley count is plus or minus two, and alternating angle sums are 180 degrees; draw the pattern with mountain/valley colouring.
 
 - Source: https://github.com/zhubryan/foldforge/blob/31c6d4e1dffa4aee5d466a26511f36dab0025eb2/tests/test_geometry.py
+- First published 2026-07-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/ZhuBryan/FoldForge)
 - Also called: crease pattern, flat foldable, kawasaki theorem, origami
 - 'crease pattern' also names, in rank order: `repo:zhubryan/foldforge`
+- 'origami' also names, in rank order: `style:paper-collage-clay-and-stop-motion`
 
 ## When to use
 

@@ -6,6 +6,7 @@ Open image relighting model by lllyasviel conditioned on text or background ligh
 
 - Source: https://github.com/lllyasviel/IC-Light
 - Licence: Apache-2.0
+- First published 2024-05-07 (day; repository created on GitHub) · [source](https://api.github.com/repos/lllyasviel/IC-Light)
 - Also called: relight image
 
 ## Links

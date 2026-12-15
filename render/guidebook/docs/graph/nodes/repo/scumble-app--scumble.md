@@ -7,6 +7,7 @@ Windows AI inpainting editor returning colour-matched, feathered layers via loca
 - Source: https://github.com/scumble-app/scumble
 - Pinned at: f9a9837e8e6a37b80e41aba1a12b1e1ff23824ac
 - Licence: GPL-3.0
+- First published 2026-09-07 (day; repository created on GitHub) · [source](https://api.github.com/repos/scumble-app/scumble)
 
 ## Links
 

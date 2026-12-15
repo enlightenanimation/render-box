@@ -5,6 +5,7 @@ Method · `method:pick-video-model-speed-flags-by-psnr-against-the-same-seed-qua
 Rank speed knobs of a local video model by wall time saved and by PSNR/SSIM against the same prompt, size and seed without the flag, then keep a recipe table per clip class.
 
 - Source: https://github.com/alexhegit/h3-spark.c/blob/bbc9ec68850e564d7c34fed996fce6bcabf25a2e/docs/BEST_PRACTICE.md
+- First published 2026-08-17 (day; repository created on GitHub) · [source](https://api.github.com/repos/alexhegit/h3-spark.c)
 - Also called: psnr floor, speed vs quality knobs, step reuse vs token reduction
 
 ## When to use

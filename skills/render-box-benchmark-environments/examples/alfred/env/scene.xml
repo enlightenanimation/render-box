@@ -1,0 +1,27 @@
+<!-- ALFRED pick_heat_then_place_in_recep: heat the potato in the microwave, put it on the counter. The microwave has a door hinge and a power button (slide). -->
+<mujoco model="alfred_heat">
+  <compiler angle="radian"/>
+  <option timestep="0.002"/>
+  <default><geom friction="0.9 0.005 0.0001"/><default class="wall"><geom type="box" rgba=".85 .85 .8 1"/></default></default>
+  <include file="robot_stretch.xml"/>
+  <worldbody>
+    <light pos="0 0 2.6" dir="0 0 -1"/>
+    <camera name="overview" pos="0 -3.6 3.2" xyaxes="1 0 0 0 0.66 0.75"/>
+    <geom name="floor" type="plane" size="4 4 .1" rgba=".7 .65 .6 1"/>
+    <geom class="wall" name="wall_n" pos="0 2 1.25" size="2.5 .05 1.25"/>
+    <geom class="wall" name="wall_s" pos="0 -2 1.25" size="2.5 .05 1.25" rgba=".85 .85 .8 .2"/>
+    <geom class="wall" name="wall_e" pos="2.5 0 1.25" size=".05 2 1.25"/>
+    <geom class="wall" name="wall_w" pos="-2.5 0 1.25" size=".05 2 1.25"/>
+    <body name="counter" pos="0 1.6 0"><geom type="box" pos="0 0 .45" size="1.6 .35 .45" rgba=".55 .5 .45 1"/><site name="countertop" type="box" pos="-.7 0 .96" size=".8 .35 .06" rgba="0 0 1 .05"/>
+      <body name="microwave" pos="1.0 0 .9">
+        <geom type="box" pos="0 .2 .17" size=".28 .02 .17" rgba=".2 .2 .2 1"/><geom type="box" pos="-.27 0 .17" size=".01 .2 .17" rgba=".2 .2 .2 1"/><geom type="box" pos=".27 0 .17" size=".01 .2 .17" rgba=".2 .2 .2 1"/>
+        <geom type="box" pos="0 0 .33" size=".28 .2 .01" rgba=".2 .2 .2 1"/><geom type="box" pos="0 0 .01" size=".28 .2 .01" rgba=".25 .25 .25 1"/>
+        <site name="microwave_inside" type="box" pos="0 0 .17" size=".26 .19 .15" rgba="1 .5 0 .05"/>
+        <body name="microwave_door" pos="-.28 -.2 .17"><joint name="microwave_door_hinge" type="hinge" axis="0 0 1" range="-1.6 0" damping=".5" frictionloss=".2"/><geom type="box" pos=".28 0 0" size=".28 .01 .16" rgba=".1 .1 .1 .6" mass="1"/></body>
+        <body name="microwave_button" pos=".3 -.2 .08"><joint name="microwave_button_slide" type="slide" axis="0 1 0" range="0 .01" stiffness="200" damping="2"/><geom type="box" size=".015 .008 .015" rgba=".9 .1 .1 1" mass=".02"/></body>
+      </body>
+    </body>
+    <body name="potato" pos="-0.6 1.55 0.95"><freejoint/><geom name="potato_g" type="ellipsoid" size=".045 .035 .03" rgba=".7 .55 .35 1" mass="0.2"/></body>
+  <!-- unverified: MuJoCo Menagerie hello_robot_stretch_3 merged to one file in sandbox.run; not in the image today -->
+  </worldbody>
+</mujoco>

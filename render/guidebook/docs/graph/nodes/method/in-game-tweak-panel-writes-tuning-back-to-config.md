@@ -5,6 +5,7 @@ Method · `method:in-game-tweak-panel-writes-tuning-back-to-config`
 Keep every tuning value in one config with min, max and step; a dev-only panel bound to a key edits them live; saving copies a block that a script writes into the config and a feel log.
 
 - Source: https://github.com/donchitos/claude-code-game-studios/blob/abc0de79d6ceb0b5d7aa693945849b3937afbe6a/.claude/docs/templates/one-shot-lean/tune.js
+- First published 2026-02-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/Donchitos/Claude-Code-Game-Studios)
 - Also called: feel log, live tuning, tweak panel
 - 'tweak panel' also names, in rank order: `method:tweak-a-design-through-live-css-variable-controls`
 

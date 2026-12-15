@@ -5,6 +5,7 @@ Method · `method:adapt-a-ui-to-ios-and-android-platform-conventions`
 Port or check a design across devices and native platforms: Human Interface Guidelines and Material 3 govern structure, navigation and interaction while brand expresses through platform theming; verify on simulators per device class.
 
 - Source: https://github.com/pbakaus/impeccable/blob/5086aca52af224e1a9d90d1155ab919381c6077c/CLAUDE.md
+- First published 2025-11-16 (day; repository created on GitHub) · [source](https://api.github.com/repos/pbakaus/impeccable)
 - Also called: human interface guidelines, material 3, native ui
 
 ## When to use

@@ -5,6 +5,7 @@ Method · `method:gate-a-beginner-video-build-through-interview-storyboard-and-p
 Run a first-time user's video request through numbered gates: inventory existing assets, interview one question at a time, extract style without imposing a brand, storyboard, scaffold scoped compositions, then structural preflight and pre-delivery checklists.
 
 - Source: https://github.com/nateherkai/hyperframes-student-kit/blob/10511e5af86fc47756ea89803b397422e2d89284/.claude/skills/make-a-video/references/build-checklist.md
+- First published 2026-04-18 (day; repository created on GitHub) · [source](https://api.github.com/repos/nateherkai/herk-edit-kit)
 - Also called: guided video build, interview gates, make a video
 
 ## When to use

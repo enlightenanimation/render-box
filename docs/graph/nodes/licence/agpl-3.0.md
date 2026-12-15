@@ -8,6 +8,7 @@ GNU Affero GPL v3: strong copyleft that also covers software offered over a netw
 
 ## Linked from
 
+- [LLMPhy / TraySim](../benchmark/llmphy.md) (`benchmark:llmphy`) requires this
 - [LuaCAD](../repo/ad-si--luacad.md) (`repo:ad-si/luacad`) requires this
 - [izomapa](../repo/adamklatovsky--izomapa.md) (`repo:adamklatovsky/izomapa`) requires this
 - [voxarium](../repo/ahmadmansy--voxarium.md) (`repo:ahmadmansy/voxarium`) requires this

@@ -7,6 +7,7 @@ Agent skill that turns abstract teaching concepts into interactive animations an
 - Source: https://github.com/andrewalumkal/VisualLearning.Skill
 - Pinned at: 14799af2bc34327888472a17d6e8a5b48423870f
 - Licence: MIT
+- First published 2026-10-16 (day; repository created on GitHub) · [source](https://api.github.com/repos/andrewalumkal/VisualLearning.Skill)
 - Also called: education animation skill, visual teaching skill
 
 ## Links

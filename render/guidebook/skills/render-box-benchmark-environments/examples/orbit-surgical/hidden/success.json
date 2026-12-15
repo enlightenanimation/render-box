@@ -1,0 +1,27 @@
+{
+ "kind": "render.predicate.v1",
+ "form": "ours: one bounded distance term stands for the original's position, orientation and action-rate terms",
+ "success": {
+  "atom": "distance",
+  "a": "site:psm_tool_tip",
+  "b": "site:target",
+  "lt": 0.01
+ },
+ "reward": [
+  {
+   "atom": "distance",
+   "a": "site:psm_tool_tip",
+   "b": "site:target",
+   "tolerance": {
+    "lo": null,
+    "hi": 0.0,
+    "margin": 0.5
+   },
+   "weight": 1.0
+  }
+ ],
+ "native": {
+  "reward": "end-effector position and orientation tracking with action penalties (Isaac Lab reach)",
+  "note": "unverified: the registered id"
+ }
+}

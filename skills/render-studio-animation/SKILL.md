@@ -6,7 +6,7 @@ description: Animate rigged characters for a staged film in three passes (blocki
 # Animation: blocking, spline, polish, face
 
 **Stage 14, id `animation-<shot>`.** From `render-studio-voice` (the picked takes) and the shot's anchors; hands
-to `render-studio-shots`.
+to `render-studio-shots`. More in this folder: [`field-notes.md`](field-notes.md) (notes from published guides), [`lane-cloth-animation.md`](lane-cloth-animation.md) (cloth animation: today and not available yet), [`lane-complex-rigging.md`](lane-complex-rigging.md) (complex rigging: today and not available yet), [`lane-facial-animation.md`](lane-facial-animation.md) (facial animation: today and not available yet).
 
 Read `render-box` and `render-box-blender` first. This stage gives every rigged character in an in-engine
 shot (routes A and E, and the 2D route) its performance. Generated shots (routes B and C) have no rig curves; their

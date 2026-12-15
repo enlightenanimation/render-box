@@ -1,0 +1,43 @@
+{
+ "_note": "unverified: keys as in habitat-sim's scene dataset format; meshes are GLB exports of the MJCF bodies (Blender), y-up.",
+ "stage_instance": {
+  "template_name": "stages/apt",
+  "translation": [
+   0,
+   0,
+   0
+  ]
+ },
+ "object_instances": [
+  {
+   "template_name": "objects/table",
+   "motion_type": "STATIC",
+   "translation": [
+    -2.2,
+    0,
+    -0.5
+   ]
+  },
+  {
+   "template_name": "objects/counter",
+   "motion_type": "STATIC",
+   "translation": [
+    2.2,
+    0,
+    -2.0
+   ]
+  },
+  {
+   "template_name": "objects/sofa",
+   "motion_type": "STATIC",
+   "translation": [
+    -2.4,
+    0,
+    1.2
+   ]
+  }
+ ],
+ "articulated_object_instances": [],
+ "navmesh_instance": "apt_navmesh",
+ "default_lighting": "lighting/apt"
+}

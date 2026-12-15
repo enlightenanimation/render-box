@@ -5,6 +5,7 @@ Method · `method:clip-a-triangle-that-crosses-the-near-plane`
 Keep the visible part of a triangle that straddles the camera’s near plane.
 
 - Source: docs/methods-geometry-mesh.md#clip-a-triangle-that-crosses-the-near-plane
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-geometry-mesh.md#clip-a-triangle-that-crosses-the-near-plane)
 
 ## Decide
 

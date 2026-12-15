@@ -39,3 +39,14 @@ The default is 120 frames, with a maximum of 300 per swap. Each individual call 
 - `swap/alignment.json` records the selected face's two eye centres, nose and mouth anchors as fitted transforms. Apply `to_512` to a working-frame column vector `[x,y,1]` for a registered 512-square view. Apply `from_512` to map an edit back. Inspect high `rmse_px` values, large turns and missing frames. Registration never substitutes another track.
 - `review.json` reports the lowest cosine, its timestamp, median, missing detections and cast conflicts. Results cover one sample every 0.2 seconds, up to 240 samples. Add `--alternate other.png` to both commands for a second approved reference. A closer or equally close alternate flags that moment for review.
 - Any score below 0.363, unresolved cast conflict, failed portrait blocker, empty matte, outside change or unreliable track puts the result on hold. Missing samples or a median below 0.5 prompt review. These are production heuristics. The model's [published LFW threshold](https://docs.opencv.org/4.x/d0/dd4/tutorial_dnn_face.html) is dataset-specific. Even a high score cannot establish identity or consent. Exit 0 means consistent samples, 2 means inspect or hold, and 1 means the job stopped on an error.
+
+## A generated face on the whole shot
+
+When there is no filmed donor plate, use `video.face_swap` on the whole shot, never on one still: it
+follows the face through the clip, puts the person's own face (`face`, one clear picture) on every frame, steadies the
+result over time and keeps the sound. It is for a person's own face, with the documented consent of that person and of
+the person in the clip. Read `out/report.json` before using the take: `identity.median_cosine_after` at or above 0.363
+with `frames_under_it` 0, and `flicker.steady` true. If `steady` is false, raise `steady_frames` or change `seed` and
+run the shot again; do not patch single frames. Its weights are pulled the first time (16.35 GB); a service that has
+not mirrored them answers `WEIGHTS_NOT_MIRRORED`. No real edit has run yet: treat the first takes as a trial and look
+at every one in motion.

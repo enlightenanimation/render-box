@@ -5,6 +5,7 @@ Source repository · `repo:open-compass/vlmevalkit`
 Open evaluation toolkit for vision-language models across many benchmarks; vendored inside MMaDA.
 
 - Source: https://github.com/open-compass/VLMEvalKit
+- First published 2023-12-01 (day; repository created on GitHub) · [source](https://api.github.com/repos/open-compass/VLMEvalKit)
 - Also called: vlm evaluation toolkit
 
 ## Linked from

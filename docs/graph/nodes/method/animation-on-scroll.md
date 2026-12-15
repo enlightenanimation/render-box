@@ -5,6 +5,7 @@ Method · `method:animation-on-scroll`
 Provide keyframes, Tailwind-friendly classes and an IntersectionObserver snippet that adds animation classes when elements enter view, once or repeating.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/animation-on-scroll/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: intersection observer, scroll reveal
 
 ## When to use

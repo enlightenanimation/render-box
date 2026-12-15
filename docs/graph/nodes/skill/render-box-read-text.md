@@ -11,6 +11,7 @@ Read text out of images and PDFs on Render Box with rapidocr, python-doctr and p
 - uses [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`): skills/render-box-read-text/SKILL.md:3 names sandbox.run
 - uses [typst.compile](../op/typst.compile.md) (`op:typst.compile`): skills/render-box-read-text/SKILL.md:48 names typst.compile
 - uses [video.frames](../op/video.frames.md) (`op:video.frames`): skills/render-box-read-text/SKILL.md:69 names video.frames
+- uses [boxes](../tool/boxes.md) (`tool:boxes`): skills/render-box-read-text/SKILL.md:73 names boxes
 - uses [ch_PP-OCRv5_det_mobile](../tool/ch-pp-ocrv5-det-mobile.md) (`tool:ch-pp-ocrv5-det-mobile`): skills/render-box-read-text/SKILL.md:73 names ch_PP-OCRv5_det_mobile
 - uses [ch_PP-OCRv5_rec_mobile](../tool/ch-pp-ocrv5-rec-mobile.md) (`tool:ch-pp-ocrv5-rec-mobile`): skills/render-box-read-text/SKILL.md:73 names ch_PP-OCRv5_rec_mobile
 - uses [doctr-crnn_mobilenet_v3_small_pt](../tool/doctr-crnn-mobilenet-v3-small-pt.md) (`tool:doctr-crnn-mobilenet-v3-small-pt`): skills/render-box-read-text/SKILL.md:73 names doctr-crnn_mobilenet_v3_small_pt

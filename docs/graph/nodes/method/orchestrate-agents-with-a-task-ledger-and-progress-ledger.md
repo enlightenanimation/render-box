@@ -5,6 +5,7 @@ Method · `method:orchestrate-agents-with-a-task-ledger-and-progress-ledger`
 A manager model writes a fact sheet and plan (task ledger), then each round asks a JSON-structured progress question (done? looping? who speaks next with what instruction?), replans by refreshing facts and plan when stalled, and writes the final answer.
 
 - Source: https://github.com/microsoft/agent-framework/blob/f862651e605ec254eb2387b2ddfff46343235a29/python/samples/03-workflows/orchestrations/magentic_custom_prompts.py
+- First published 2025-04-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/microsoft/agent-framework)
 - Also called: magentic one, magentic orchestration, progress ledger, replanning manager, task ledger
 
 ## When to use

@@ -5,6 +5,7 @@ Method · `method:photograph-a-clay-set-once-in-blender-and-move-its-pieces-on-t
 Render a clay tabletop headless in Blender as plates (set without movers) and sprites (movers with caught shadows), then move those pieces on the page's narration clock.
 
 - Source: https://github.com/DozenTwelve/Papermorph/blob/f8b453fbeee73e9d8c8d365dd6a9be3169b0ab34/.claude/skills/papermorph/references/core/clay.md
+- First published 2026-10-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/DozenTwelve/Papermorph)
 - Also called: 2.5d clay animation, blender plates and sprites, clay look
 
 ## When to use

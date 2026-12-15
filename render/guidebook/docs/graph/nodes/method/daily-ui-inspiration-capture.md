@@ -5,6 +5,7 @@ Method · `method:daily-ui-inspiration-capture`
 Run a project runbook to produce a dated article-ready bundle of UI inspirations (screenshots, motion clips, builder prompts) with a manifest and a duplicate check against earlier days.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/codex/daily-ui-inspiration-capture/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: daily bundle, duplicate check, inspiration capture
 
 ## When to use

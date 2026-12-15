@@ -7,6 +7,7 @@ Source repository · `repo:noniv/abyssal-garden`
 - Source: https://github.com/noniv/abyssal-garden
 - Pinned at: a596354eff400d458bc2aeb9bdf5e0a9734b2bcf
 - Licence: MIT
+- First published 2026-11-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/Noniv/abyssal-garden)
 - Also called: code-only scene
 
 ## Links

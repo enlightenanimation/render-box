@@ -1,0 +1,13 @@
+{
+ "answer": {
+  "kind": "program",
+  "language": "blender-python",
+  "made_by": "blender.render",
+  "note": "the edited program is rendered to an 8 by 8 grey image with values 0 to 1",
+  "produces": "image"
+ },
+ "goal": {},
+ "instructions": [
+  "Edit the start scene so that its render matches inputs.goal_image: move the bright square."
+ ]
+}

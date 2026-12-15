@@ -12,7 +12,9 @@
     "gsap": false,
     "encoders": [
      "aac",
+     "dxv",
      "gif",
+     "hap",
      "libmp3lame",
      "libopus",
      "libsvtav1",
@@ -83,6 +85,56 @@
    "sha256": null,
    "spdx": "ISC",
    "source": "npm:d3@7.9.2",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "tactile-js",
+   "version": "1.0.0",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "npm:tactile-js@1.0.0",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "svg2roughjs",
+   "version": "3.2.3",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "npm:svg2roughjs@3.2.3",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "turf",
+   "version": "7.4.0",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "npm:@turf/turf@7.4.0",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "model-viewer",
+   "version": "4.4.0",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "npm:@google/model-viewer@4.4.0",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "antv-infographic",
+   "version": "0.2.20",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "npm:@antv/infographic@0.2.20",
    "images": [
     "render-box"
    ]
@@ -160,6 +212,16 @@
    ]
   },
   {
+   "name": "gifsicle",
+   "version": "apt snapshot 20261110T230000Z",
+   "sha256": null,
+   "spdx": "GPL-2.0-only",
+   "source": "apt:gifsicle",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
    "name": "librsvg",
    "version": "apt snapshot 20261110T230000Z",
    "sha256": null,
@@ -220,6 +282,56 @@
    ]
   },
   {
+   "name": "cmasher",
+   "version": "1.9.4",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "pypi:cmasher==1.9.4",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "colorspacious",
+   "version": "1.1.2",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:colorspacious==1.1.2",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "vpype",
+   "version": "1.15.0",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:vpype==1.15.0",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "boxes",
+   "version": "1.2",
+   "sha256": null,
+   "spdx": "GPL-3.0-or-later",
+   "source": "git:https://github.com/florianfesti/boxes@84e392b39191d81db6d381bf1c20a7fc6ae0c8ce",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "qiji-font",
+   "version": "0.0.4",
+   "sha256": "2ee30738d37b102bfa90e56cd04fde2620ccef012b44390b77b0703cf995cf5b",
+   "spdx": "OFL-1.1",
+   "source": "https://github.com/LingDong-/qiji-font/releases/download/0.0.4/qiji.ttf",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
    "name": "mediapipe",
    "version": "1.2.0",
    "sha256": null,
@@ -270,6 +382,46 @@
    ]
   },
   {
+   "name": "inworld-voice-isolation",
+   "version": "1.0.0",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "pypi:inworld-voice-isolation==1.0.0",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "audioseal",
+   "version": "0.2.1",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:audioseal==0.2.1",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "rtmlib",
+   "version": "0.0.16",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "pypi:rtmlib==0.0.16",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "pyarrow",
+   "version": "26.0.1",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "pypi:pyarrow==26.0.1",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
    "name": "opencv-contrib-python",
    "version": "5.0.0.93",
    "sha256": null,
@@ -295,6 +447,16 @@
    "sha256": null,
    "spdx": "LGPL-2.1-only",
    "source": "npm:p5@2.3.4",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "p5.brush",
+   "version": "3.0.0",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "npm:p5.brush@3.0.0",
    "images": [
     "render-box"
    ]
@@ -345,6 +507,16 @@
    "sha256": null,
    "spdx": "Apache-2.0 OR MIT",
    "source": "https://github.com/linebender/resvg/releases/download/v0.49.0/resvg-linux-x86_64.tar.gz (arm64: https://github.com/linebender/resvg/releases/download/v0.49.0/resvg-linux-aarch64.tar.gz)",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "msdfgen",
+   "version": "1.13.1",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "https://github.com/Chlumsky/msdfgen/archive/refs/tags/v1.13.1.tar.gz",
    "images": [
     "render-box"
    ]
@@ -420,6 +592,16 @@
    ]
   },
   {
+   "name": "d2",
+   "version": "0.11.0",
+   "sha256": null,
+   "spdx": "MPL-2.0",
+   "source": "https://github.com/terrastruct/d2/releases/download/v0.11.0/d2-v0.11.0-linux-amd64.tar.gz (arm64: https://github.com/terrastruct/d2/releases/download/v0.11.0/d2-v0.11.0-linux-arm64.tar.gz)",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
    "name": "util-linux-setpriv",
    "version": "apt snapshot 20261110T230000Z",
    "sha256": null,
@@ -448,6 +630,27 @@
    "images": [
     "render-box"
    ]
+  },
+  {
+   "name": "sgp4",
+   "version": "2.27",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:sgp4==2.27",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "c2pa-python",
+   "version": "0.39.1",
+   "sha256": null,
+   "spdx": "MIT OR Apache-2.0",
+   "source": "pypi:c2pa-python==0.39.1",
+   "images": [
+    "render-box"
+   ],
+   "note": "media.credentials"
   },
   {
    "name": "whisper.cpp",
@@ -837,6 +1040,21 @@
    ]
   },
   {
+   "name": "ntsc-rs",
+   "version": "0.9.7",
+   "sha256": "968fdb21d1d34d53004e7f822d941ba6a93b1cce067e492d2095f071d43567d1",
+   "spdx": "GPL-3.0-only",
+   "source": "https://github.com/valadaptive/ntsc-rs/releases/download/v0.9.7/ntsc-rs-linux-standalone.zip",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set: in the image for sandbox.run, no engine operation of its own; amd64 image only (the release has no Linux arm64 asset); ntsc-rs-cli in /opt/tools/bin, loading Debian's GStreamer (gstreamer1.0-plugins-base, -good, -libav; LGPL) at run time; sha256 is the zip's",
+   "licence_files": [
+    "/opt/tools/share/licenses/ntsc-rs/NOTICE.txt",
+    "/opt/tools/share/licenses/ntsc-rs/LICENSE-GPL-3.0"
+   ]
+  },
+  {
    "name": "vmaf",
    "version": "3.2.1",
    "sha256": "7469083046f30fc97ebca01b06f4e4df572142e62f56fd65833c010653c5240f",
@@ -1077,6 +1295,21 @@
    ]
   },
   {
+   "name": "mujoco",
+   "version": "4.0.1",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "npm:@mujoco/mujoco@4.0.1",
+   "images": [
+    "render-box"
+   ],
+   "note": "wave two (web_libs): in the image for sandbox.run and pages, no engine operation of its own; /opt/tools/vendor/mujoco/ (mujoco.js and mujoco.wasm, the single-threaded build), the same MuJoCo the physics operations run, so a page can step a model in the browser; the copied files must be the bytes and sha256 images/open/wave2/web_libs-vendor.txt lists",
+   "licence_files": [
+    "/opt/tools/share/licenses/web-libs/NOTICE.txt",
+    "/opt/tools/vendor/mujoco/THIRD-PARTY-LICENSES.txt"
+   ]
+  },
+  {
    "name": "animejs",
    "version": "4.5.0",
    "sha256": null,
@@ -1089,6 +1322,36 @@
    "licence_files": [
     "/opt/tools/share/licenses/web-libs/NOTICE.txt",
     "/opt/tools/vendor/anime/THIRD-PARTY-LICENSES.txt"
+   ]
+  },
+  {
+   "name": "onnxruntime-web",
+   "version": "1.31.1",
+   "sha256": null,
+   "spdx": "MIT AND Apache-2.0 AND BSD-3-Clause AND ISC",
+   "source": "npm:onnxruntime-web@1.31.1",
+   "images": [
+    "render-box"
+   ],
+   "note": "wave two (web_libs): in the image for sandbox.run and pages, no engine operation of its own; /opt/tools/vendor/onnxruntime-web/ (ONNX Runtime's WebAssembly build, single-threaded in a page, for a policy network beside MuJoCo); the copied files must be the bytes and sha256 images/open/wave2/web_libs-vendor.txt lists, and the npm tree they came from images/open/wave2/web_libs-trees.txt's",
+   "licence_files": [
+    "/opt/tools/share/licenses/web-libs/NOTICE.txt",
+    "/opt/tools/vendor/onnxruntime-web/THIRD-PARTY-LICENSES.txt"
+   ]
+  },
+  {
+   "name": "3dmol",
+   "version": "3.0.0",
+   "sha256": null,
+   "spdx": "BSD-3-Clause AND MIT AND Zlib",
+   "source": "npm:3dmol@3.0.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "wave two (web_libs): in the image for sandbox.run and pages, no engine operation of its own; /opt/tools/vendor/3dmol/ (3Dmol.js, a molecule viewer that plays a trajectory as frames); the copied files must be the bytes and sha256 images/open/wave2/web_libs-vendor.txt lists, and the npm tree they came from images/open/wave2/web_libs-trees.txt's",
+   "licence_files": [
+    "/opt/tools/share/licenses/web-libs/NOTICE.txt",
+    "/opt/tools/vendor/3dmol/THIRD-PARTY-LICENSES.txt"
    ]
   },
   {
@@ -1114,26 +1377,6 @@
    "source": "npm:kaplay@3001.0.19",
    "images": [
     "render-box"
-   ],
-   "note": "wave two (web_libs): in the image for sandbox.run, no engine operation of its own; /opt/tools/vendor/kaplay/ (kaplay.mjs and kaplay.js); it runs its own requestAnimationFrame loop on real time, so frame capture needs a time shim; the copied files must be the bytes and sha256 images/open/wave2/web_libs-vendor.txt lists, and the npm tree they came from images/open/wave2/web_libs-trees.txt's",
-   "licence_files": [
-    "/opt/tools/share/licenses/web-libs/NOTICE.txt",
-    "/opt/tools/vendor/kaplay/THIRD-PARTY-LICENSES.txt"
-   ]
-  },
-  {
-   "name": "phaser",
-   "version": "4.2.1",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "npm:phaser@4.2.1",
-   "images": [
-    "render-box"
-   ],
-   "note": "wave two (web_libs): in the image for sandbox.run, no engine operation of its own; /opt/tools/vendor/phaser/ (phaser.esm.min.js and phaser.min.js); the copied files must be the bytes and sha256 images/open/wave2/web_libs-vendor.txt lists, and the npm tree they came from images/open/wave2/web_libs-trees.txt's",
-   "licence_files": [
-    "/opt/tools/share/licenses/web-libs/NOTICE.txt",
-    "/opt/tools/vendor/phaser/THIRD-PARTY-LICENSES.txt"
    ]
   },
   {
@@ -1771,6 +2014,17 @@
    "note": "story.compile and interactive.play compile and play ink with it, in the image's Node; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
   },
   {
+   "name": "style-dictionary",
+   "version": "5.8.0",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "npm:style-dictionary@5.8.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "tokens.build runs its CLI in the image's Node; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
+  },
+  {
    "name": "xprite-pixelate",
    "version": "0.2.3",
    "sha256": null,
@@ -1780,17 +2034,6 @@
     "render-box"
    ],
    "note": "image.pixel_clean recovers pixel art's grid and palette with it (its WASM inside), in the image's Node; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
-  },
-  {
-   "name": "mujoco",
-   "version": "4.1.0",
-   "sha256": null,
-   "spdx": "Apache-2.0",
-   "source": "pypi:mujoco==4.1.0",
-   "images": [
-    "render-box"
-   ],
-   "note": "physics.run, physics.measure, physics.control, physics.fit and measure.trajectory: MuJoCo C's Python bindings in /opt/tools/gfx, resolved at its own cutoff 2026-12-02T00:00:00Z (MUJOCO_PIN_TIME) with mujoco-core, mujoco-studio, glfw and pyopengl; the robotics and mesh.collision sets install beside it with --no-deps and the recipe fails if they move it; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
   },
   {
    "name": "build123d",
@@ -2118,6 +2361,593 @@
     "render-box"
    ],
    "note": "music.render's surge: instruments: Surge XT's Python module built from release_xt_1.3.4 with its submodules (common.sh render_stage_surge, the surgepy target only) into /opt/tools/surge; run only as its own program (worker/surge_xt_render.py); bundles JUCE 7.0.12 (ISC core, GPL-3.0 dsp and audio_formats, not AGPL) and MIT, BSD and 0BSD libraries, texts in /opt/tools/surge/licenses; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
+  },
+  {
+   "name": "fmpy",
+   "version": "0.3.32",
+   "sha256": null,
+   "spdx": "BSD-2-Clause",
+   "source": "pypi:fmpy==0.3.32",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "py360convert",
+   "version": "1.0.4",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:py360convert==1.0.4",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "skia-pathops",
+   "version": "0.9.2",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "pypi:skia-pathops==0.9.2",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "picosvg",
+   "version": "0.23.0",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "pypi:picosvg==0.23.0",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "absl-py",
+   "version": "2.5.1",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "pypi:absl-py==2.5.1",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "poselib",
+   "version": "2.0.5",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "pypi:poselib==2.0.5",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "pyoxipng",
+   "version": "9.1.1",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:pyoxipng==9.1.1",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "svgpathtools",
+   "version": "1.8.0",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:svgpathtools==1.8.0",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "svgwrite",
+   "version": "1.4.3",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:svgwrite==1.4.3",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "pyroomacoustics",
+   "version": "0.11.0",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:pyroomacoustics==0.11.0",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "noisereduce",
+   "version": "3.0.3",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:noisereduce==3.0.3",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "tqdm",
+   "version": "4.70.1",
+   "sha256": null,
+   "spdx": "MPL-2.0 AND MIT",
+   "source": "pypi:tqdm==4.70.1",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "joblib",
+   "version": "1.6.0",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "pypi:joblib==1.6.0",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "cloudpickle",
+   "version": "3.1.3",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "pypi:cloudpickle==3.1.3",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "pillow-lut",
+   "version": "1.1.0",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:pillow-lut==1.1.0",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "pmtiles",
+   "version": "3.8.2",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "pypi:pmtiles==3.8.2",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "pixi-dragonbones-runtime",
+   "version": "8.0.3",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "npm:pixi-dragonbones-runtime@8.0.3",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "spark",
+   "version": "2.4.0",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "npm:@sparkjsdev/spark@2.4.0",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "three.meshline",
+   "version": "2.0.0",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "npm:three.meshline@2.0.0",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "three-module",
+   "version": "0.181.2",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "npm:three@0.181.2",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "osmnx",
+   "version": "2.2.0",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:osmnx==2.2.0",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "pyvista",
+   "version": "0.49.3",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:pyvista==0.49.3",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "vtk",
+   "version": "9.7.2",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "pypi:vtk==9.7.2",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "py-dem-bones",
+   "version": "0.13.1",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "pypi:py-dem-bones==0.13.1",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "basic-pitch",
+   "version": "0.4.0",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "pypi:basic-pitch==0.4.0",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "imagecorruptions",
+   "version": "1.1.2",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "git:bethgelab/imagecorruptions@c959e659c9713837d2acd7ce785a81202d4be799",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "leonardo-contrast-colors",
+   "version": "1.1.0",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "npm:@adobe/leonardo-contrast-colors@1.1.0",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "python-stretch",
+   "version": "0.3.1",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:python-stretch==0.3.1",
+   "images": [
+    "render-box"
+   ],
+   "note": "audio.stretch (Signalsmith Stretch, MIT)"
+  },
+  {
+   "name": "c2pa-python",
+   "version": "0.39.1",
+   "sha256": null,
+   "spdx": "MIT OR Apache-2.0",
+   "source": "pypi:c2pa-python==0.39.1",
+   "images": [
+    "render-box"
+   ],
+   "note": "media.credentials"
+  },
+  {
+   "name": "kornia",
+   "version": "0.9.2",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "pypi:kornia==0.9.2",
+   "images": [
+    "render-box"
+   ],
+   "note": "image.calibrate (GeoCalib)"
+  },
+  {
+   "name": "geocalib",
+   "version": "1.0+1dedb29f94",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "https://github.com/cvg/GeoCalib/archive/1dedb29f94fc11b896c5f572005978aeebccd67f.tar.gz",
+   "images": [
+    "render-box"
+   ],
+   "note": "image.calibrate; weights pulled on demand (images/weights/geocalib-pinhole.json)"
+  },
+  {
+   "name": "opentype.js",
+   "version": "2.0.0",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "npm:opentype.js@2.0.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "vendor/opentype.min.js, web.capture and web.snapshot pages"
+  },
+  {
+   "name": "roughjs",
+   "version": "4.6.6",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "npm:roughjs@4.6.6",
+   "images": [
+    "render-box"
+   ],
+   "note": "vendor/rough.js, web.capture and web.snapshot pages (hand-drawn strokes)"
+  },
+  {
+   "name": "jsbarcode",
+   "version": "3.12.3",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "npm:jsbarcode@3.12.3",
+   "images": [
+    "render-box"
+   ],
+   "note": "vendor/JsBarcode.all.min.js, web.capture and web.snapshot pages (barcodes)"
+  },
+  {
+   "name": "vizzu",
+   "version": "0.18.0",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "npm:vizzu@0.18.0",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "maplibre-gl",
+   "version": "6.18.0",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "npm:maplibre-gl@6.18.0",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "pmtiles-js",
+   "version": "4.5.0",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "npm:pmtiles@4.5.0",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "kaplay",
+   "version": "3001.0.19",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "npm:kaplay@3001.0.19",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "marp-cli",
+   "version": "4.5.1",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "npm:@marp-team/marp-cli@4.5.1",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "vhs",
+   "version": "2.0.0",
+   "sha256": "d6c9a967824f4e324194c042f40bc692dc8441c0d60028d38ec8cb6f4924293b",
+   "spdx": "MIT",
+   "source": "https://github.com/charmbracelet/vhs/releases/download/v2.0.0/vhs_2.0.0_Linux_x86_64.tar.gz",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "ttyd",
+   "version": "1.7.4",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "apt:ttyd",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "matchering",
+   "version": "2.0.6",
+   "sha256": null,
+   "spdx": "GPL-3.0-only",
+   "source": "pypi:matchering==2.0.6",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "tony-mc-mapface",
+   "version": "0f249d36",
+   "sha256": "a492a9f4dd981e05ff5f1edbf6775ac26b8c8bbeaaecc8b48207873bf46dbdf0",
+   "spdx": "MIT OR Apache-2.0",
+   "source": "https://raw.githubusercontent.com/h3r2tic/tony-mc-mapface/0f249d366c9e960aa9828818786a6d5900fd85d9/shader/tony_mc_mapface.dds",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "libmypaint",
+   "version": "apt snapshot 20261110T230000Z",
+   "sha256": null,
+   "spdx": "ISC",
+   "source": "apt:libmypaint-dev",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "mypaint-brushes",
+   "version": "apt snapshot 20261110T230000Z",
+   "sha256": null,
+   "spdx": "CC0-1.0",
+   "source": "apt:mypaint-brushes",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "sea-raft-code",
+   "version": "9137517b",
+   "sha256": "4bb02c831f04b16a27fd016c8bb4ecfcf5834ea88f40e84fac9d2555864d5979",
+   "spdx": "BSD-3-Clause",
+   "source": "https://codeload.github.com/princeton-vl/SEA-RAFT/tar.gz/9137517ba24e628442aec097d3afe71d03503b75",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "qrcode",
+   "version": "8.2",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "pypi:qrcode==8.2",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "llvmlite",
+   "version": "0.50.0",
+   "sha256": null,
+   "spdx": "BSD-2-Clause AND Apache-2.0 WITH LLVM-exception",
+   "source": "pypi:llvmlite==0.50.0",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "numba",
+   "version": "0.68.1",
+   "sha256": null,
+   "spdx": "BSD-2-Clause",
+   "source": "pypi:numba==0.68.1",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "spectral_film_lut",
+   "version": "0.18.14",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:spectral_film_lut==0.18.14",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "vocos",
+   "version": "451e522f7a11c3652c9522f63ea6780736d93de0",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "git+https://github.com/langtech-bsc/vocos@451e522f7a11c3652c9522f63ea6780736d93de0",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "satori",
+   "version": "0.63.2",
+   "sha256": null,
+   "spdx": "MPL-2.0",
+   "source": "npm:satori@0.63.2",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "three.quarks",
+   "version": "0.16.0",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "npm:three.quarks@0.16.0",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "quarks.core",
+   "version": "0.16.0",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "npm:quarks.core@0.16.0",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "three-gpu-pathtracer",
+   "version": "0.0.24",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "npm:three-gpu-pathtracer@0.0.24",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "gstreamer",
+   "version": "apt snapshot 20261110T230000Z",
+   "sha256": null,
+   "spdx": "LGPL-2.1-or-later",
+   "source": "apt:gstreamer1.0-plugins-base gstreamer1.0-plugins-good",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "yt-dlp",
+   "version": "2026.12.12",
+   "sha256": null,
+   "spdx": "Unlicense",
+   "source": "pypi:yt-dlp==2026.12.12",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "yt-dlp-ejs",
+   "version": "0.9.0",
+   "sha256": null,
+   "spdx": "Unlicense",
+   "source": "pypi:yt-dlp-ejs==0.9.0",
+   "images": [
+    "render-box"
+   ]
   }
  ],
  "weights": [
@@ -2151,6 +2981,16 @@
    "spdx": "Apache-2.0",
    "source": "https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2net.onnx",
    "size_bytes": 175997641,
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "wav2vec2-base-960h",
+   "version": "22aad52d435eb6dbaf354bdad9b0da84ce7d6156",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "https://huggingface.co/facebook/wav2vec2-base-960h",
    "images": [
     "render-box"
    ]
@@ -2694,6 +3534,37 @@
     "render-box"
    ],
    "note": "music.render's lib:<name> instruments, twelve VCSL instruments under /opt/tools/instruments; the sha256 is images/licenses/vcsl/FILES.tsv's, which pins every file by size and sha256"
+  },
+  {
+   "name": "sea-raft-m-spring",
+   "version": "eb97ef34ba5d856c3fa2cdcd073150c057ac8b69",
+   "sha256": "cb8cfbf14c5e0f6734b64add383708b7ff68cc6089a0007c67165d4761346102",
+   "spdx": "BSD-3-Clause",
+   "source": "https://huggingface.co/MemorySlices/Tartan-C-T-TSKH-spring540x960-M",
+   "size_bytes": 78778760,
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "lavasr-v2-enhancer",
+   "version": "b98dc8be472da45ab7b6346ad7997e1dfeb5911d",
+   "sha256": "d100db961b2c125d77a52a12215c689e44cd9926a72f117513395b7e25e6de12",
+   "spdx": "Apache-2.0",
+   "source": "https://huggingface.co/YatharthS/LavaSR/resolve/b98dc8be472da45ab7b6346ad7997e1dfeb5911d/enhancer_v2/pytorch_model.bin",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "lavasr-denoiser",
+   "version": "b98dc8be472da45ab7b6346ad7997e1dfeb5911d",
+   "sha256": "20556014835fe3ac4a2976a844ed12fc2a3aca79f92b89a4ad9991b8de15aed9",
+   "spdx": "Apache-2.0",
+   "source": "https://huggingface.co/YatharthS/LavaSR/resolve/b98dc8be472da45ab7b6346ad7997e1dfeb5911d/denoiser/denoiser.bin",
+   "images": [
+    "render-box"
+   ]
   }
  ]
 }

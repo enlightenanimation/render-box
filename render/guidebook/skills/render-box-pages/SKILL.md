@@ -38,7 +38,10 @@ enough:
 </script>
 ```
 
-Three.js, Babylon.js, p5.js and D3 draw from `t` the same way (call your render function from `draw`). CSS animations and
+Three.js, Babylon.js, p5.js and D3 draw from `t` the same way (call your render function from `draw`). For pencil,
+charcoal, marker, spray or watercolour marks, load `vendor/p5.brush.js` after `vendor/p5.min.js`, make a `WEBGL`
+canvas, call `brush.instance(p)` in instance mode, and call `randomSeed` and `noiseSeed` inside your draw with a fixed
+seed: they seed the brushes as well, so every seek of the same `t` gives the same marks. CSS animations and
 Web Animations can be driven by setting each animation's `currentTime` to `t * 1000` inside `draw`.
 
 ## Libraries
@@ -46,10 +49,14 @@ Web Animations can be driven by setting each animation's `currentTime` to `t * 1
 Do not depend on the network. A hosted engine has none, and a self-hosted engine does not block it (a page there can
 reach the network and the engine host's loopback services; see the security page), so a page that fetches anything
 renders differently, or not at all, from one machine to the next. A page loads libraries from `vendor/`: `three.min.js`, `babylon.js`, `p5.min.js`,
-`d3.min.js` and `lottie.min.js` are provided by the engine; anything else must be a call input with the same relative
+`p5.brush.js`, `d3.min.js`, `lottie.min.js`, `tactile.js` (exact tilings), `svg2roughjs.umd.min.js` (SVG redrawn hand-drawn), `turf.min.js` (route lengths and paths), `model-viewer.min.js` (one-GLB turntable), `kaplay.js`, `vizzu/vizzu.min.js` (an ES module with its `cvizzu.wasm`) and `maplibre/` (`maplibre-gl.mjs`, its worker, `maplibre-gl.css` and `pmtiles.js`) are provided by the engine; anything else must be a call input with the same relative Rough.js is the npm package roughjs 4.6.6, vendored as `vendor/rough.js`; `vendor/tactile.js` is tactile-js 1.0.0 (Craig S. Kaplan, BSD-3-Clause), the 81 isohedral tiling types for a tiled pattern page.
 path. **GSAP is not carried by the open engine**: its licence excludes no-code animation tools, and a page that calls `gsap.*`
 is refused `NOT_IN_IMAGE` there unless the call sends its own `vendor/gsap.min.js` (the hosted image carries it). Animate with CSS animations and transitions, the Web Animations API, or your own code over the
-`hf-seek` time. Do not load fonts or images from a CDN: send them as inputs and refer to them by relative path.
+`hf-seek` time. Do not load fonts or images from a CDN: send them as inputs and refer to them by relative path. The image also installs Qiji, a Chinese woodblock-print face (qiji-font 0.0.4, OFL-1.1), at /usr/local/share/fonts/film/qiji.ttf.
+
+For Voronoi cells (stained glass, mosaic tiles, op-art cells), `d3.min.js` already holds d3-delaunay:
+`d3.Delaunay.from(points).voronoi([0, 0, width, height])` gives one closed polygon per point, clipped to the frame;
+draw `cellPolygon(i)` for each and seed the points so every seek draws the same cells.
 
 ## Long pages
 

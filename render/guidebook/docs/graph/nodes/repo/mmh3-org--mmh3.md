@@ -7,6 +7,7 @@ MiniMax H3 inference engine named in a roundup of native engines; read pending.
 - Source: https://github.com/mmh3-org/mmh3
 - Pinned at: 63594b5070ac7a83403418362c759aab006e207f
 - Licence: MIT
+- First published 2026-09-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/mmh3-org/mmh3)
 - Also called: mmh3
 
 ## Links

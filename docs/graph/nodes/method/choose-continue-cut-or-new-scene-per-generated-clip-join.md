@@ -6,6 +6,7 @@ For each generated clip pick its join: continue (carry the last latent frames an
 
 - Source: https://github.com/kadobot/comfyui-h3-continuity-studio/blob/30f7be23dd19ca38733fe9a3eeb5c3c05d2335af/skills/h3-continuity-joins/SKILL.md
 - Licence: MIT
+- First published 2026-11-02 (day; repository created on GitHub) · [source](https://api.github.com/repos/KadoBOT/ComfyUI-H3-Continuity-Studio)
 - Also called: clip joins, seam control, video continuation
 
 ## When to use

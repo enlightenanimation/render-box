@@ -5,6 +5,7 @@ Method · `method:build-docx-xlsx-and-pdf-from-one-structured-source`
 Keep report content and numbers in one JSON source, generate an editable DOCX, a formula-driven XLSX and a fresh PDF preview, inspect every page and reconcile numbers to source.
 
 - Source: https://github.com/autonomous-ai/openharness/blob/3a347819fc7c4cd2089b728e0cc3d3d3670b15a2/store/agents/sheet-docs/AGENTS.md
+- First published 2026-08-04 (day; repository created on GitHub) · [source](https://api.github.com/repos/autonomous-ai/openharness)
 - Also called: docx generation, libreoffice pdf, xlsx formulas
 - 'docx generation' also names, in rank order: `method:build-office-files-by-cli-and-check-rendered-pages`
 

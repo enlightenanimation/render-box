@@ -7,6 +7,7 @@ Isometric browser RPG generating every texture, mesh, rig, animation and sound a
 - Source: https://github.com/iamlukethedev/the-ninth-vigil
 - Pinned at: d476c9ba4ac39cee16c7391aa9c9bcc76acf7aa8
 - Licence: MIT
+- First published 2026-07-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/iamlukethedev/The-Ninth-Vigil)
 - Also called: the ninth vigil
 
 ## Links

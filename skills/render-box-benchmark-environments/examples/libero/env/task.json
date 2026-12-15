@@ -1,0 +1,9 @@
+{
+ "instructions": [
+  "Open the middle layer of the drawer",
+  "open the middle drawer of the cabinet"
+ ],
+ "obj_of_interest": [
+  "wooden_cabinet_1_middle_region"
+ ]
+}

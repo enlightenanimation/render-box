@@ -5,6 +5,7 @@ Method · `method:glass-dark-mode-clock`
 Design-system preset: dark glass with frosted shells, soft beam grids, circular calibration dials and sci-fi instrument framing with smoky fills
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/glass-dark-mode-clock/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: glass instrument ui
 
 ## When to use

@@ -5,6 +5,7 @@ Method · `method:author-an-sdf-splat-scene-from-a-prompt-and-judge-its-screensh
 Write a scene as SDF primitives grouped into rigid parts from a template, let workers sample Gaussian splats on the surfaces with baked lighting, shoot it headless with a script that fails on console errors or an unfinished bake, then open the PNG and judge it against the authoring checklist.
 
 - Source: https://github.com/iamvillain/SyntaxSplat/blob/c940f5f5e1c9eb688c2bb271701eeb68fdf31934/CLAUDE.md
+- First published 2026-11-15 (day; repository created on GitHub) · [source](https://api.github.com/repos/iamvillain/SyntaxSplat)
 - Also called: prompt to 3d scene, screenshot judge, sdf to splats, syntaxsplat
 - 'syntaxsplat' also names, in rank order: `repo:iamvillain/syntaxsplat`
 

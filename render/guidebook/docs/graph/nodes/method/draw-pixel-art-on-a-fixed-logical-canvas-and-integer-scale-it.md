@@ -5,6 +5,7 @@ Method · `method:draw-pixel-art-on-a-fixed-logical-canvas-and-integer-scale-it`
 Render pixel animation to an offscreen canvas at a fixed small logical resolution with all coordinates snapped to integers, then blit it to the display canvas at the largest integer factor that fits, centred, with smoothing disabled.
 
 - Source: https://github.com/guanmo-ai/awesome-ai-motion/blob/8c6f51d9a4d3ee7be573cc2bcfc065bdd33ae7df/prompts/2102476258948927543.txt
+- First published 2026-09-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/guanmo-ai/awesome-ai-motion)
 - Also called: integer scaling, pixel art canvas
 
 ## When to use

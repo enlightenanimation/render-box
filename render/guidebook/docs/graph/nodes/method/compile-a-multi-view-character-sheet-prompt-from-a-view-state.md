@@ -5,6 +5,7 @@ Method · `method:compile-a-multi-view-character-sheet-prompt-from-a-view-state`
 Generate the image prompt for a character turnaround from structured state: selected views become one panel line each, with scaffolding that changes for single versus multiple views and explicit facing directions.
 
 - Source: https://github.com/ukr8b3g-cmyk/H3-Character-Sheet-Designer/blob/3be40ad73b94af0ce203e5e969cd9108b473a146/tests/test_reference13_prompt_contract.py
+- First published 2026-10-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/ukr8b3g-cmyk/H3-Character-Sheet-Designer)
 - Also called: character turnaround prompt, multi-view prompt compiler, reference sheet prompt
 - 'reference sheet prompt' also names, in rank order: `method:generate-a-hard-surface-reference-kit-turnaround-first-then-edited-detail-sheets`
 

@@ -7,6 +7,7 @@ Go 2D game engine with a Go-like shader language (Kage), automatic texture atlas
 - Source: https://github.com/hajimehoshi/ebiten
 - Pinned at: 35c627a775c9e92c6ed78a579e494e83fb03a9e0
 - Licence: Apache-2.0
+- First published 2013-06-16 (day; repository created on GitHub) · [source](https://api.github.com/repos/hajimehoshi/ebiten)
 - Also called: Ebiten, ebiten, ebitengine, go game engine, kage shader
 - 'ebiten' also names, in rank order: `tool:ebitengine`
 - 'ebitengine' also names, in rank order: `tool:ebitengine`

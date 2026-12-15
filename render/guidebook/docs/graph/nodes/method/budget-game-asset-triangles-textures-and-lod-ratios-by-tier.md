@@ -5,6 +5,7 @@ Method · `method:budget-game-asset-triangles-textures-and-lod-ratios-by-tier`
 Pick a triangle and texture budget from the asset's tier (hero, standard, background, small) and class (prop, character, vehicle, weapon, modular kit), adjust by style, then build LODs at about 100/50/25/10 percent with a silhouette check at each transition.
 
 - Source: https://github.com/arjun988/blender-skills/blob/904f095d8f36a6e72adaebb08d07f884a074743d/.claude/skills/references/polycount-budgets.md
+- First published 2026-07-05 (day; repository created on GitHub) · [source](https://api.github.com/repos/arjun988/blender-skills)
 - Also called: decimate lod, lod ratios, polycount budget, texture budget
 
 ## When to use

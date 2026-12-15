@@ -5,6 +5,7 @@ Method · `method:3d-feature-objects`
 Give each product feature a small recognisable 3D object in an HTML card, rotate it on hover inside a neutral pivot and ease it back to its composed three-quarter pose.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/3d/3d-feature-objects/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: feature grid 3d, hover turntable, product card 3d
 
 ## When to use

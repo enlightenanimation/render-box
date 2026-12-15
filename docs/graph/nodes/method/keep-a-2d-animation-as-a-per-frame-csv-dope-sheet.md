@@ -5,6 +5,7 @@ Method · `method:keep-a-2d-animation-as-a-per-frame-csv-dope-sheet`
 Store a cut-out animation as one CSV row per frame (head angle, eyes, mouth, gesture, background, zoom) so edits are cell changes and rebuilds need no model call.
 
 - Source: https://github.com/Automate-Animation/synctoon/blob/c7bb8942a2ecfc81b4d39fa495e611d9a7cb0efb/README.md
+- First published 2024-08-17 (day; repository created on GitHub) · [source](https://api.github.com/repos/Automate-Animation/synctoon)
 
 ## When to use
 

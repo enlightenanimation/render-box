@@ -5,6 +5,7 @@ Method · `method:path-scope-agent-rules-to-the-files-they-govern`
 Keep short rule files that load only when the agent touches matching paths; each names the owning module and the closest check to run, and one source file is mirrored to other agent loaders.
 
 - Source: https://github.com/trinity-works/frostwind/blob/537ed51d215096df54ab45770f4f811481a2986b/README.md
+- First published 2026-11-19 (day; repository created on GitHub) · [source](https://api.github.com/repos/trinity-works/frostwind)
 - Also called: claude rules paths, cursor mdc rules, path scoped rules
 - 'path scoped rules' also names, in rank order: `method:path-scoped-rules-and-write-read-guard-hooks`
 

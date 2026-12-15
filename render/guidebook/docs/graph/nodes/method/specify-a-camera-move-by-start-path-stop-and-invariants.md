@@ -6,6 +6,7 @@ Write each shot's camera instruction as four parts so an agent or model executes
 
 - Source: https://github.com/AustinZ21/cinematic-skills/blob/0e5b3fe575740cd022d9ffdec7b7568684c885a5/README.md
 - Status: proposed
+- First published 2026-11-12 (day; repository created on GitHub) · [source](https://api.github.com/repos/AustinZ21/cinematic-skills)
 - Also called: camera move spec, cinematic skills, shot direction
 - 'cinematic skills' also names, in rank order: `repo:austinz21/cinematic-skills`
 

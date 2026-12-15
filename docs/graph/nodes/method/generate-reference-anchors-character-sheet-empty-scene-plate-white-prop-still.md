@@ -5,6 +5,7 @@ Method · `method:generate-reference-anchors-character-sheet-empty-scene-plate-w
 Before any shot, make one neutral reference image per entity: a character sheet with a face close-up beside equal-height front, side and back full-body views; an establishing wide plate of each location with no people and fixed layout; a white-background product still for each key prop.
 
 - Source: https://github.com/chatfire-ai/huobao-drama/blob/c624e5b91ea1645ad6fd8737e7167dec4c99d60e/backend/workspace/prompts/prompt_generator.en.md
+- First published 2026-01-05 (day; repository created on GitHub) · [source](https://api.github.com/repos/chatfire-AI/huobao-drama)
 - Also called: character turnaround sheet, consistency anchor, empty scene plate, establishing shot reference, prop reference image, 三视图
 
 ## When to use

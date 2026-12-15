@@ -5,6 +5,7 @@ Method · `method:one-shot-autonomous-build-with-headless-self-check`
 Give a builder agent one request and no follow-up; it decides alone, checks its own page by screenshot, records the WebGL renderer, and checks audio numerically because it cannot hear.
 
 - Source: https://github.com/wquguru/fable52-fps-repro/blob/a7e1df3ce32eb2bb05e23ae457fe5fe2bffab961/prompts/builder_system.md
+- First published 2026-11-11 (day; repository created on GitHub) · [source](https://api.github.com/repos/wquguru/fable52-fps-repro)
 - Also called: autonomous builder prompt, no-question agent run
 
 ## When to use

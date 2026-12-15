@@ -5,6 +5,7 @@ Method · `method:bound-fitted-curve-error-around-a-drawn-cusp`
 A low overall outline error can still round off one deliberate sharp decision in a drawing.
 
 - Source: docs/methods-geometry-mesh.md#bound-fitted-curve-error-around-a-drawn-cusp
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-geometry-mesh.md#bound-fitted-curve-error-around-a-drawn-cusp)
 
 ## Decide
 

@@ -1,0 +1,66 @@
+{
+ "kind": "render.predicate.v1",
+ "success": {
+  "and": [
+   {
+    "and": [
+     {
+      "atom": "offset",
+      "a": "body:carrot",
+      "b": "body:plate",
+      "axis": "x",
+      "lo": -0.099,
+      "hi": 0.099
+     },
+     {
+      "atom": "offset",
+      "a": "body:carrot",
+      "b": "body:plate",
+      "axis": "y",
+      "lo": -0.099,
+      "hi": 0.099
+     },
+     {
+      "atom": "offset",
+      "a": "body:carrot",
+      "b": "body:plate",
+      "axis": "z",
+      "lo": 0.0,
+      "hi": 0.04
+     }
+    ]
+   },
+   {
+    "atom": "contact",
+    "a": "body:carrot",
+    "b": "body:plate"
+   }
+  ]
+ },
+ "not_in_the_form": [
+  {
+   "atom": {
+    "atom": "contact",
+    "a": "carrot",
+    "b": "r_*"
+   }
+  },
+  {
+   "dropped_from": "and",
+   "entries": [
+    {
+     "not": {
+      "atom": "contact",
+      "a": "carrot",
+      "b": "r_*"
+     }
+    }
+   ]
+  }
+ ],
+ "native": {
+  "success": "src_on_target: xy_flag and z_flag, with z_flag_required_offset 0.02",
+  "max_episode_steps": 60,
+  "read": "mani_skill2_real2sim/envs/custom_scenes/put_on_in_scene.py:43, :84-92, :284 (read 13 Dec 2026); the xy bound was not read"
+ }
+}

@@ -5,6 +5,7 @@ Method · `method:convert-provider-api-docs-into-an-importable-adapter-config-wi
 A fixed prompt makes an LLM read a third-party image API's documentation and emit a JSON adapter (submit, image-to-image, async poll endpoints, status values, result paths, allowed parameter values) that the app imports, leaving the key blank for the user.
 
 - Source: https://github.com/CookSleep/gpt_image_playground/blob/a7eada80dfbc9381b725265a290396e19f682195/docs/custom-provider-llm-prompt.md
+- First published 2026-04-23 (day; repository created on GitHub) · [source](https://api.github.com/repos/CookSleep/gpt_image_playground)
 - Also called: api doc to config, custom provider prompt, llm adapter generation
 
 ## When to use

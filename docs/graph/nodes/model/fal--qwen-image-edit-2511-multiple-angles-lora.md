@@ -5,6 +5,7 @@ Model · `model:fal/qwen-image-edit-2511-multiple-angles-lora`
 fal LoRA on Qwen-Image-Edit-2511 that re-renders a still from a requested camera azimuth, elevation and distance; a Gradio 3D camera widget drives it. Cheap novel-view generation for boards and look references.
 
 - Source: https://huggingface.co/fal/Qwen-Image-Edit-2511-Multiple-Angles-LoRA
+- First published 2026-01-07 (day; first commit of the model repository) · [source](https://huggingface.co/fal/Qwen-Image-Edit-2511-Multiple-Angles-LoRA/commits/main)
 - Also called: camera angle edit, multiple angles lora, novel view lora
 - 'multiple angles lora' also names, in rank order: `project:dx8152-qwen-image-edit-loras`, `model:akhaliq/qwen-image-2.1-multiple-angles-lora`
 

@@ -6,6 +6,7 @@ MiniMax video-with-audio model family (T2VA, I2VA, reference modes); hosted API,
 
 - Source: https://huggingface.co/minimaxai/minimax-h3
 - Licence: proprietary
+- First published 2026-08-03 (day; first commit of the model repository) · [source](https://huggingface.co/minimaxai/minimax-h3/commits/main)
 - Also called: H3, Hailuo H3, fl2va, h3, h3 video model, minimax video, ref2va
 
 ## Links

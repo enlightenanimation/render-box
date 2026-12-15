@@ -5,6 +5,7 @@ Method · `method:stop-agent-scope-at-caller-breaking-changes`
 A worker carries focused changes through checks and review without size limits, and pauses with an honest draft only when callers break, module roles change or approaches keep failing.
 
 - Source: https://github.com/deepseek-ai/dsh-superagent-prototype/blob/8c32a9dc5d72c033816c6a8110b37f40cf94fba4/prompts/team/scope.md
+- First published 2026-10-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/deepseek-ai/dsh-superagent-prototype)
 - Also called: agent scope policy, draft PR on blocker, when should an agent stop
 
 ## When to use

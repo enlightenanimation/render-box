@@ -7,6 +7,7 @@ Agent skill for printable parametric parts in CadQuery: enclosures from board si
 - Source: https://github.com/flowful-ai/cad-skill
 - Pinned at: ebc80490a67b566b30c4a22407acd9f569650958
 - Licence: unknown
+- First published 2026-02-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/flowful-ai/cad-skill)
 - Also called: 3d printing, cadquery skill
 
 ## Links

@@ -41,3 +41,12 @@ tone/Tone.js 345500 e290952fa43d9a7a780182a83c6fccf44d79cb7ae2cba102ef1f2b9d9812
 tone/THIRD-PARTY-LICENSES.txt - built THIRD-PARTY-LICENSES.txt
 bone2d/bone2d.js - built out/bone2d.js
 bone2d/LICENSE 1077 8f854b22fc5be73b1ff8769577c9146c8d4ae0e77ceedfece374559545390599 LICENSE
+mujoco/mujoco.js 294550 6ab204c4c51d0a5f68a5c96e56f607314551b7b1e2770603d84c7a1318e70070 node_modules/@mujoco/mujoco/mujoco.js
+mujoco/mujoco.wasm 11201302 904645316cfe464162473b063550e9c0f5c15e06fba77a7b9dd6fdd1c47b3f7c node_modules/@mujoco/mujoco/mujoco.wasm
+mujoco/THIRD-PARTY-LICENSES.txt - built THIRD-PARTY-LICENSES.txt
+onnxruntime-web/ort.wasm.bundle.min.mjs 77024 51bd7168175767324ab0acfcfc4ca94a096a3826e3ebac9ccc4f195eb865f8dd node_modules/onnxruntime-web/dist/ort.wasm.bundle.min.mjs
+onnxruntime-web/ort-wasm-simd-threaded.mjs 24738 30ed0b5cd1182ede931fea448afb567d4dc705ec957af09f108a2be5f770dac3 node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.mjs
+onnxruntime-web/ort-wasm-simd-threaded.wasm 14848852 4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.wasm
+onnxruntime-web/THIRD-PARTY-LICENSES.txt - built THIRD-PARTY-LICENSES.txt
+3dmol/3Dmol-min.js 580276 a886e24944310cea8111915209efb2c1246e327858a898ad56ac90fccc314053 node_modules/3dmol/build/3Dmol-min.js
+3dmol/THIRD-PARTY-LICENSES.txt - built THIRD-PARTY-LICENSES.txt

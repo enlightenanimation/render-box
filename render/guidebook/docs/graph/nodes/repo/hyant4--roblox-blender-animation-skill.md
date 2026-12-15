@@ -7,6 +7,7 @@ Skill splitting a story idea into writer, script review, art direction and camer
 - Source: https://github.com/hyant4/roblox-blender-animation-skill
 - Pinned at: cdda4a93701b76996e1253ab2b6fdead9c32805f
 - Licence: unknown
+- First published 2026-11-30 (day; repository created on GitHub) · [source](https://api.github.com/repos/Hyant4/Roblox-Blender-Animation-Skill)
 - Also called: roblox animation skill
 
 ## Links

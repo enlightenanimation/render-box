@@ -5,6 +5,7 @@ Method · `method:write-sourced-articles-from-a-genre-template`
 Pick a genre template (insight, news analysis, story, tutorial, research paper, long-form essay) that fixes topic rules, outline order and ending, and always separate source facts from the writer judgment, never inventing experiences, numbers or details.
 
 - Source: https://github.com/krillinai/OpenCreator/blob/27776a28fe33deec428a5a87625039eced2ddd05/packages/writing-templates/templates/official/insight/skill/SKILL.md
+- First published 2024-12-17 (day; repository created on GitHub) · [source](https://api.github.com/repos/krillinai/OpenCreator)
 - Also called: article templates, long form writing skill, news analysis outline, tutorial writing
 
 ## When to use

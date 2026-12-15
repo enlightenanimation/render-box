@@ -1,0 +1,12 @@
+{
+ "episodes": 50,
+ "seeds": [
+  0
+ ],
+ "metric": "success_rate",
+ "submission": "policy.onnx",
+ "splits": [
+  "hidden"
+ ],
+ "end_on_success": true
+}

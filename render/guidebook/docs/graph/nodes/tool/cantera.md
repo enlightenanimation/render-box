@@ -8,6 +8,7 @@ Chemical kinetics, thermodynamics and transport: reactors, flames and equilibriu
 - Pinned at: 3.2.0
 - Licence: BSD-3-Clause
 - Status: in the open image
+- First published 2022-01-13 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/cantera/#history)
 
 ## Links
 

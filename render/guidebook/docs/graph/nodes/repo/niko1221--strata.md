@@ -7,6 +7,7 @@ Local inference engine for large MoE models: hot experts on GPU, full expert set
 - Source: https://github.com/Niko1221/Strata
 - Pinned at: 3c18849d1ec6a9d737c05a691b0f339f502da6e5
 - Licence: MIT
+- First published 2026-09-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/Niko1221/Strata)
 - Also called: expert cache, moe offload, strata
 - 'expert cache' also names, in rank order: `project:strata`
 - 'moe offload' also names, in rank order: `repo:mw00/project-maya`

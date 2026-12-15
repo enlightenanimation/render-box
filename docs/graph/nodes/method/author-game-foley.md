@@ -5,6 +5,7 @@ Method · `method:author-game-foley`
 Find the frame where the world changes, write event, emitter, material and perspective before sourcing, make a small family of variations, and verify contact against waveform onset in a full mix.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-development/author-game-foley/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: foley, game sfx
 
 ## When to use

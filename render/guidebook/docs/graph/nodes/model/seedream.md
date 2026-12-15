@@ -6,6 +6,7 @@ ByteDance lists the Seedream image generation family in its model catalogue. Thi
 
 - Source: no primary locator meeting the rule for this node type has been verified
 - Licence: proprietary
+- First published 2025-03-10 (day; the family's first technical report (Seedream 2.0): first version of the paper) · [source](https://arxiv.org/abs/2503.07703v1)
 - [Provider documentation](https://seed.bytedance.com/en/models/) · Check weights, terms and access separately.
 
 ## Links

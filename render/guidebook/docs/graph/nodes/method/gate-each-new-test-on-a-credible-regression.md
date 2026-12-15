@@ -5,6 +5,7 @@ Method · `method:gate-each-new-test-on-a-credible-regression`
 Before adding a test, name the observable behavior it protects and the realistic bug that would make it fail; reject tests that only restate the implementation.
 
 - Source: https://github.com/openclaw/openclaw/blob/a3c522651af3e6a1e92916c157bca27931b73d08/AGENTS.md
+- First published 2025-11-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/openclaw/openclaw)
 - Also called: junk tests, regression test, test audit
 - 'test audit' also names, in rank order: `method:test-a-feature-at-the-widest-stable-boundary`
 

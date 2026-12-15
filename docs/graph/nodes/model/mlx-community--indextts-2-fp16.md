@@ -6,6 +6,7 @@ MLX conversion of IndexTTS-2 for Apple Silicon: expressive zero-shot TTS with em
 
 - Source: https://huggingface.co/mlx-community/IndexTTS-2-fp16
 - Licence: unknown
+- First published 2026-07-09 (day; first commit of the model repository) · [source](https://huggingface.co/mlx-community/IndexTTS-2-fp16/commits/main)
 - Also called: IndexTTS2, emotional TTS
 
 ## Links

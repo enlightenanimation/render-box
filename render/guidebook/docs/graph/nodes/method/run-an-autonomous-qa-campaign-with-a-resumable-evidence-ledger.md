@@ -5,6 +5,7 @@ Method · `method:run-an-autonomous-qa-campaign-with-a-resumable-evidence-ledger
 Hunt defects across independent subsystem lanes, count only verified root-cause fixes, and keep a numbered ledger and report so the campaign resumes where it stopped.
 
 - Source: https://github.com/openclaw/openclaw/blob/a3c522651af3e6a1e92916c157bca27931b73d08/.agents/skills/auto-qa/SKILL.md
+- First published 2025-11-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/openclaw/openclaw)
 - Also called: auto QA, bug campaign, repair sweep
 
 ## When to use

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Policy in the page</title>
+<style>html,body{margin:0;background:#101418;color:#dde;font:14px system-ui}canvas{display:block;margin:0 auto;background:#182028}
+#hud{position:absolute;left:12px;top:8px}</style>
+</head>
+<body>
+<div id="hud"></div>
+<canvas id="c" width="800" height="450"></canvas>
+<script type="module">
+// A walking policy runs in the page: MuJoCo WebAssembly steps the robot, ONNX Runtime Web runs the network.
+// Beside this page: model.xml (the humanoid or quadruped physics.run verified, meshes inlined or beside it),
+// policy.onnx (the network policy training exported) and io.json, which says how the network was trained:
+//   {"obs": [{"field": "qpos", "from": 7}, {"field": "qvel", "from": 6}, {"field": "last_action"},
+//            {"field": "command"}], "obs_scale": 1, "action": {"default": [...], "scale": 0.25}, "decimation": 4,
+//    "command": [vx, vy, yaw_rate], "input": "obs", "output": "actions"}
+// The action is a position target offset: ctrl = default + scale * action, held for decimation physics steps.
+// Copy /opt/tools/vendor/mujoco and /opt/tools/vendor/onnxruntime-web beside this page.
+// Verify: the page's qpos after N control steps equals physics.control's (same model, same policy through
+// env.rollout) within 1e-4; the base height stays above io.json's fall_height_m on the scripted run; frame time logged.
+// interactive.play drives window.__game {step(dt), sendAction(name, down), getState(), actions}.
+import loadMujoco from "./vendor/mujoco/mujoco.js";
+import * as ort from "./vendor/onnxruntime-web/ort.wasm.bundle.min.mjs";
+ort.env.wasm.wasmPaths = "./vendor/onnxruntime-web/";
+ort.env.wasm.numThreads = 1;
+const [xml, io, onnx] = await Promise.all([fetch("./model.xml").then((r) => r.text()), fetch("./io.json").then((r) => r.json()),
+                                           fetch("./policy.onnx").then((r) => r.arrayBuffer())]);
+const mj = await loadMujoco();
+mj.FS.writeFile("/model.xml", xml);
+const model = mj.MjModel.from_xml_path ? mj.MjModel.from_xml_path("/model.xml") : mj.MjModel.loadFromXML("/model.xml");
+const data = new mj.MjData(model);
+const session = await ort.InferenceSession.create(new Uint8Array(onnx), { executionProviders: ["wasm"] });
+const input = io.input || session.inputNames[0], output = io.output || session.outputNames[0];
+const def = Float32Array.from(io.action.default), scale = io.action.scale, dec = io.decimation || 4;
+const dtPhys = model.opt.timestep;
+let last = new Float32Array(def.length), command = Float32Array.from(io.command || [0, 0, 0]), control = 0, busy = false;
+function observe() {
+  const parts = [];
+  for (const o of io.obs) {
+    if (o.field === "last_action") parts.push(...last);
+    else if (o.field === "command") parts.push(...command);
+    else parts.push(...Array.from(data[o.field]).slice(o.from || 0, o.to));
+  }
+  return Float32Array.from(parts, (v) => v * (io.obs_scale || 1));
+}
+async function act() {   // one control step: observe, run the network, set the targets, step decimation times
+  const obs = observe();
+  const out = await session.run({ [input]: new ort.Tensor("float32", obs, [1, obs.length]) });
+  last = Float32Array.from(out[output].data);
+  for (let k = 0; k < def.length; k++) data.ctrl[k] = def[k] + scale * last[k];
+  for (let k = 0; k < dec; k++) mj.mj_step(model, data);
+  control += 1;
+}
+function reset() { mj.mj_resetData(model, data); mj.mj_forward(model, data); last = new Float32Array(def.length); control = 0; }
+function getState() {
+  return { control, t: +data.time.toFixed(6), base_height: +data.qpos[2].toFixed(6), qpos: Array.from(data.qpos, (v) => +v.toFixed(6)) };
+}
+const cv = document.getElementById("c"), cx = cv.getContext("2d"), hud = document.getElementById("hud");
+function draw() {   // a side view of every body's centre: enough to see a gait; swap in three.js for a full view
+  cx.clearRect(0, 0, cv.width, cv.height);
+  const s = 200, x0 = data.qpos[0];
+  cx.fillStyle = "#9cf";
+  for (let b = 1; b < model.nbody; b++) {
+    const x = data.xpos[3 * b], z = data.xpos[3 * b + 2];
+    cx.beginPath(); cx.arc(cv.width / 2 + (x - x0) * s, cv.height - 20 - z * s, 4, 0, 7); cx.fill();
+  }
+  const st = getState();
+  hud.textContent = `t ${st.t.toFixed(2)} s  base ${st.base_height.toFixed(3)} m  command ${Array.from(command).join(", ")}  arrows steer, R resets`;
+}
+window.__game = {
+  actions: ["forward", "back", "left", "right", "reset"],
+  async step(dt) { for (let k = Math.max(1, Math.round(dt / (dtPhys * dec))); k > 0; k--) await act(); },
+  getState,
+  sendAction(name, down) {
+    const v = down ? 1 : 0;
+    if (name === "forward") command[0] = 0.5 * v; if (name === "back") command[0] = -0.3 * v;
+    if (name === "left") command[2] = 0.5 * v; if (name === "right") command[2] = -0.5 * v;
+    if (name === "reset" && down) reset();
+  },
+};
+reset();
+const keys = { ArrowUp: "forward", ArrowDown: "back", ArrowLeft: "left", ArrowRight: "right", r: "reset", R: "reset" };
+addEventListener("keydown", (e) => keys[e.key] && window.__game.sendAction(keys[e.key], true));
+addEventListener("keyup", (e) => keys[e.key] && window.__game.sendAction(keys[e.key], false));
+(async function loop() { if (!busy) { busy = true; await act(); busy = false; } draw(); requestAnimationFrame(loop); })();
+</script>
+</body>
+</html>

@@ -5,6 +5,7 @@ Method · `method:atmosphere-background`
 Design-system preset: dark base, drifting vertical light folds, screen-blended glow, one concentrated luminous corner or lower-edge bloom
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/atmosphere-background/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: atmospheric background
 
 ## When to use

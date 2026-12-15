@@ -5,6 +5,7 @@ Method · `method:pair-bilingual-subtitles-under-a-grapheme-limit`
 Ask a model to split each source sentence into aligned source/target subtitle pairs that each fit a per-side grapheme limit, covering the source exactly once in order without rewriting it, and keeping names, numbers, negation and uncertainty.
 
 - Source: https://github.com/krillinai/OpenCreator/blob/27776a28fe33deec428a5a87625039eced2ddd05/runtime/krillinai/internal/service/paired_translation_prompt.txt
+- First published 2024-12-17 (day; repository created on GitHub) · [source](https://api.github.com/repos/krillinai/OpenCreator)
 - Also called: bilingual subtitles, line length limit, paired srt, subtitle translation
 
 ## When to use

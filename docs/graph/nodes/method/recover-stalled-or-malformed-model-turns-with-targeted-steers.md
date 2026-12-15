@@ -5,6 +5,7 @@ Method · `method:recover-stalled-or-malformed-model-turns-with-targeted-steers`
 Classify why an agent turn ended badly (empty reply, length cut, malformed tool call, announced-but-undone work, stream stall, leaked tool markup) and inject a short hidden steer matched to that cause instead of failing the run.
 
 - Source: https://github.com/can1357/oh-my-pi/tree/28d999a1b096beb5f5790340038ef2549b40b13c
+- First published 2025-12-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/can1357/oh-my-pi)
 - Also called: auto continue, empty response retry, unexpected stop detection
 
 ## When to use

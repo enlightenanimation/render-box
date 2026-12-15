@@ -5,6 +5,7 @@ Method · `method:punch-in-across-jump-cuts-and-on-emphasis`
 Scale a talking head about 110-115% across a jump cut and about 120% on a line that deserves weight, holding each framing 2-3 s or more, eyes a third down, never past what the source resolution holds.
 
 - Source: https://github.com/iterative-computer/powermove/blob/4c7377b659cadc9714f53b977c3a0462cb612615/apps/native/crates/agents/skills/punch-in/SKILL.md
+- First published 2026-08-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/iterative-computer/powermove)
 - Also called: jump cut hiding, punch in, scale in on speaker, zoom cut
 
 ## When to use

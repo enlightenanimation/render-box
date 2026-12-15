@@ -5,6 +5,7 @@ Method · `method:extract-and-consolidate-durable-agent-memories`
 Turn finished sessions into long-term memory in two passes: a strict-JSON extractor keeps only durable decisions, pitfalls and workflows (or returns empty), and a later consolidator merges them into a bank that is recalled as background, not instructions.
 
 - Source: https://github.com/can1357/oh-my-pi/blob/28d999a1b096beb5f5790340038ef2549b40b13c/packages/coding-agent/src/memories/index.ts
+- First published 2025-12-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/can1357/oh-my-pi)
 - Also called: agent memory, long-term memory, memory consolidation
 - 'agent memory' also names, in rank order: `repo:thedotmack/claude-mem`, `method:keep-agent-session-memory-on-disk-for-resumption`, `method:compress-agent-tool-activity-into-typed-observations-with-an-observer-agent`, `method:distill-a-working-profile-from-agent-memories`, `method:ingest-sources-into-an-agent-knowledge-vault-with-snapshot-manifests`, `method:record-modding-field-notes-in-a-shared-searchable-knowledge-base`, `paper:arxiv:2408.03615`, `paper:evidence-linked-memory-llm-agents`, `project:clawvault`
 - 'long term memory' also names, in rank order: `method:keep-memory-write-scope-separate-from-search-scope`

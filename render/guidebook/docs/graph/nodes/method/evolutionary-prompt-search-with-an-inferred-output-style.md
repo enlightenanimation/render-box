@@ -5,6 +5,7 @@ Method · `method:evolutionary-prompt-search-with-an-inferred-output-style`
 Infer the desired output style from a few dataset examples, then evolve a population of prompts by mutation and crossover guided by that style, scoring each generation.
 
 - Source: https://github.com/comet-ml/opik/blob/a9184e21cbfda8bf3e0e3f9a0bdc1c8c6fa979b6/sdks/opik_optimizer/src/opik_optimizer/algorithms/evolutionary_optimizer/prompts.py
+- First published 2023-05-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/comet-ml/opik)
 - Also called: evolutionary prompt optimizer, genetic prompt search
 
 ## When to use

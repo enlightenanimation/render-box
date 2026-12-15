@@ -6,6 +6,7 @@ LoRA for Qwen-Image-Edit-2509 that composites a product image into a new backgro
 
 - Source: https://huggingface.co/dx8152/Fusion_lora
 - Licence: unknown
+- First published 2025-10-22 (day; first commit of the model repository) · [source](https://huggingface.co/dx8152/Fusion_lora/commits/main)
 - Also called: Fusion LoRA, product composite LoRA
 
 ## Links

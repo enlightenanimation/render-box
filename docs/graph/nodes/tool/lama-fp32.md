@@ -8,6 +8,7 @@ LaMa inpainting model in full precision that fills in masked regions of an image
 - Pinned at: c3c0c9e468934d62e79c329e35d82dd09ff8c444
 - Licence: Apache-2.0
 - Status: in the open image
+- First published 2024-05-10 (day; first commit of the model repository) · [source](https://huggingface.co/Carve/LaMa-ONNX/commits/main)
 
 ## Links
 

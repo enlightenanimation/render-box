@@ -1,0 +1,11 @@
+{
+ "kind": "render.predicate.v1",
+ "success": {
+  "atom": "height",
+  "a": "body:can",
+  "gt": 0.9
+ },
+ "native": {
+  "success": "unverified: the object is grasped and the arm is back at rest with the robot static; a 0.05 m lift is ours"
+ }
+}

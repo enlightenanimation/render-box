@@ -1,0 +1,11 @@
+{
+ "kind": "render.predicate.v1",
+ "success": {
+  "atom": "in",
+  "a": "body:block",
+  "region": "container_inside"
+ },
+ "native": {
+  "success": "the dragged object is inside the base object (within its bounds)"
+ }
+}

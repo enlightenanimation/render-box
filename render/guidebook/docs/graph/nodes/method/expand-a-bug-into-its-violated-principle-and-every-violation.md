@@ -5,6 +5,7 @@ Method · `method:expand-a-bug-into-its-violated-principle-and-every-violation`
 Before designing a fix, restate the bug, name the principle it breaks, describe correct behaviour, list every violation as file:line, and plan one fix of the shared cause with verification hypotheses.
 
 - Source: https://github.com/ROAM-game-org/road-machiners/blob/29f6415f67c2e059ece507d99e64e8c701794de3/factory/prompts/design-bug.md
+- First published 2026-09-26 (day; repository created on GitHub) · [source](https://api.github.com/repos/ROAM-game-org/road-machiners)
 - Also called: bug expansion, find every violation, root cause
 - 'root cause' also names, in rank order: `method:list-debug-hypotheses-with-evidence-before-changing-code`, `method:trace-a-defects-chain-of-cause-before-patching`, `method:debug-by-ranked-hypotheses-with-a-discriminating-check`, `method:diagnose-agent-readiness-as-a-vitals-dependency-graph`, `method:fix-the-first-wrong-decision-not-the-symptom`
 

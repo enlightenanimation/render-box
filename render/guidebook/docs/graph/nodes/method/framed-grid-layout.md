@@ -5,6 +5,7 @@ Method · `method:framed-grid-layout`
 Lay out sections inside thin visible boundary lines with L-shaped corner brackets, subtle diagonal texture and strict alignment.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/web-design/framed-grid-layout/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: framed layout
 
 ## When to use

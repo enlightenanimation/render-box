@@ -5,6 +5,7 @@ Method · `method:map-bone-names-after-loader-name-sanitization`
 Canonical-skeleton retargeting must match the names the runtime actually sees; three.js strips characters like ":" from node names, so map the sanitized spelling too, and make gates and diagnostics use the same view.
 
 - Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/prompts/awaiting-owner/116-forge-hardening-16-trellis2-lane-diagnosis.md
+- First published 2026-01-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/nirholas/three.ws)
 - Also called: HumanIK Character1:Hips, bone name canonicalization, sanitizeNodeName retarget
 
 ## When to use

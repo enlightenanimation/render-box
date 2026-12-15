@@ -5,6 +5,7 @@ Method · `method:prune-tool-prompts-by-probing-what-the-schema-already-implies`
 Ask a panel of models to predict a tool's description from its name, JSON schema and a blank outline; lines they reliably recover are prune candidates, lines no model recovers are load-bearing and stay.
 
 - Source: https://github.com/can1357/oh-my-pi/blob/28d999a1b096beb5f5790340038ef2549b40b13c/.omp/skills/tool-prompt-optimization/SKILL.md
+- First published 2025-12-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/can1357/oh-my-pi)
 - Also called: schema overlap probe, tool description optimization, tool prompt trimming
 
 ## When to use

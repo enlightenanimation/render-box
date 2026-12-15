@@ -5,6 +5,7 @@ Method · `method:choose-explainer-art-route-by-observed-image-generation`
 Before a pixel-art explainer, check whether an image generator is actually callable; with one, make 4x4 action sheets and separate expression sheets from a reference; without one, build flat-faced code-drawn characters; both get scene and narration.
 
 - Source: https://github.com/hruiccc/ruic-pixel-explainer/blob/16b539a12a3e863d8f731463a21822a7e99b0613/SKILL.md
+- First published 2026-10-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/HRuiCcc/RuiC-pixel-explainer)
 - Also called: code-drawn characters, image-gen capability check, pixel explainer
 - 'pixel explainer' also names, in rank order: `repo:hruiccc/ruic-pixel-explainer`, `project:8bitscience-style-pixel-explainer-skill`
 

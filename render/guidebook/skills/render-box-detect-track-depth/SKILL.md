@@ -48,6 +48,16 @@ licence grounds.
    features=64, out_channels=[48, 96, 192, 384])`, load `video_depth_anything_vits.pth` with `weights_only=True` (`model.load_state_dict(state, strict=True)`, then `model.eval()` and `torch.inference_mode()`), then
    `depths, _ = model.infer_video_depth(frames, 24, input_size=280, device="cpu", fp32=True)`. `frames` is a
    uint8 RGB array `(n, h, w, 3)`; `depths` is `(n, h, w)` floats. Set `torch.set_num_threads` to the core count.
+4. **Follow a flat surface** (a screen, a sign, a wall) with one call instead of a script: `video.planar_track
+   {video: "clip.mp4", quad: ["120,80", "240,80", "240,180", "120,180"]}`, the four corners on `ref_frame` (default
+   0), clockwise from the top left. It writes `out/track.json`, for every frame the corners and the 3x3 matrix from
+   the reference frame, and `out/check.png` to look at. `feature_region: "ring"` (default) takes points around the
+   quad, for a screen whose picture changes; `"inside"` for a printed surface. The call fails when the quad does not
+   come home within `max_drift_px` (default 1.5) or a frame keeps fewer than 12 points. Then `video.corner_pin
+   {video: "clip.mp4", track: "track.json", insert: "screen.png"}` lays a picture or a clip on it (`out/pinned.mp4`,
+   `out/pin.json`, `out/check.png`): `fit` is `cover`, `contain` or `stretch`, `feather` softens the edge. It is the
+   warp and the blend only: anything crossing in front is covered, and blur, reflection and grain are yours to match.
+   It runs only on an image that carries its label; an older image answers that the operation is unavailable.
 
 ## Mistakes people make
 
@@ -84,3 +94,22 @@ measured by the repository: its numbers come from synthetic frames.
 ## Choosing and checking image components
 
 For a moving camera, `alicevision` finds and matches features across frames before solving poses. Check reprojection error and the number of registered views. Tracks confined to a moving subject can give a plausible camera path that slides against the background.
+
+**Model choice: newest first.** Each operation row in `render_ops` lists its models with the date each was first published, newest first. Take the newest that fits the licence and size rules; an older one only for the advantage its entry names (`older_wins_when` in `docs/index/model-groups.json`: a vertical task, a measured quality edge, size or speed). The dated list is in what is inside (`docs/ml-models.md#models-by-first-publication-newest-first`).
+
+## Procedure in the world tree
+Search the index by keywords at any step, `docs_list {q}` then `docs_get {path}`; nothing here locks it. How the tree works: `render-box-world-tree`; settling a clash: `render-box-merge`.
+1. **Create the world with its target** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_create {files, idempotency_key}` with the clip and `world.render.json` · check: the target is written first, for example the tracked box stays on the object across the clip; `world_files` lists every path the recipe names · search: "detect, track and depth", "detect objects"
+2. **Detect** · ops `image.detect` · world `world_call {world_id, schema, op, op_version, params, idempotency_key}` · check: boxes on the first frame · search: "detect", "object boxes"
+3. **Track** · ops `video.segment` · world `world_call {world_id, schema, op, op_version, params, idempotency_key}` · check: the mask follows the object · search: "track", "segment video"
+4. **Depth** · ops `video.depth` · world `world_call {world_id, schema, op, op_version, params, idempotency_key}` · check: relative depth reads near to far · search: "depth", "relative depth"
+5. **Lay out the parts on trunk** · ops `sandbox.run` (rerun for the check) · world `world_change {world_id, write, if_version}` · check: a stub per part that runs or renders alone, and `owners.json` giving each part's path to its branch; trunk still passes the step before · search: "owners.json", "assemble by merge"
+6. **Build the parts on branches** · ops `image.detect`, `video.segment`, `video.depth` · world `world_branch {world_id, name}` per part: `boxes`, `masks`, `depth` · check: `boxes` writes `track/boxes.json` (detections); `masks` writes `track/masks.json` (tracked masks); `depth` writes `track/depth.json` (depth); each passes its own check alone · search: "track", "depth"
+7. **Assemble by merge** · ops `sandbox.run` (rerun for the check) · world `world_merge {world_id, theirs, if_head}` per part, in the order below · check: `merged`: rerun the step before on the head before the next merge; `conflicted`: settle with `render-box-merge`, then `world_promote` the merge branch · search: "merge parts", "merge tracks"
+8. **Branch and compare** · ops `video.depth` · world `world_branch {world_id, name}` per alternative (two detectors), then `world_compare {world_id, candidates, verifiers}` or `world_render_diff {world_id, version, to_world, to_version, frames, idempotency_key}` · check: both alternatives ran with one op, one seed and one set of params; the better is promoted with `world_promote` · search: "compare alternatives", "detector"
+9. **Verify** · ops `sandbox.run` · world `world_call {world_id, schema, op, op_version, params, idempotency_key}` · check: every item of Prove it above passes · search: "how it is verified", "prove it"
+10. **Finish and tag** · ops `sandbox.run` · world `world_call {world_id, schema, op, op_version, params, idempotency_key}`, then `world_tag {world_id, version, name, checks}` · check: the tag names the version delivered and every check that passed · search: "detect, track and depth delivery", "measure"
+### Assemble by merge
+Merge boxes, then masks, then depth. Caches, bakes, renders and audio never merge: after the last merge the session reruns what derives from the merged sources on trunk (`recompute`). Clash rule: measurements never merge by hand: rerun on trunk (`recompute`). Nothing merges by itself: the session merges, in this order, and settles each clash.
+### Branch to compare
+Branch the alternatives (two detectors) from one version; run each with the same op, seed and params; `world_compare` ranks them when each holds its measure report, `world_render_diff` shows pictures side by side; keep one with `world_promote`. Picking one of two is not a merge.

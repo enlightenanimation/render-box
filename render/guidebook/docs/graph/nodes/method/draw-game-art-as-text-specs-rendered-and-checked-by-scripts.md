@@ -5,6 +5,7 @@ Method · `method:draw-game-art-as-text-specs-rendered-and-checked-by-scripts`
 The model writes pixel specs, portable SVG, rigs, FX, autotile and layout specs as text; scripts render them palette-exactly and run QA and review sheets.
 
 - Source: https://github.com/0x0funky/agent-sprite-forge/blob/7c9266a681eb78b0061fe3a497274b4576acf71a/skills/codeart2d/SKILL.md
+- First published 2026-04-23 (day; repository created on GitHub) · [source](https://api.github.com/repos/0x0funky/agent-sprite-forge)
 - Also called: code drawn sprites, codeart2d, pixelspec
 - 'pixelspec' also names, in rank order: `method:design-with-an-image-model-then-interpret-into-pixels`
 

@@ -5,6 +5,7 @@ Method · `method:pin-the-deliverable-findings-first-in-context-compaction`
 When an agent compacts its context, give the compaction prompt a ranked keep-list whose first, non-droppable entry is the deliverable itself (findings with file, line, evidence), and test the template for that section.
 
 - Source: https://github.com/tencent/ai-infra-guard/blob/97755a63a24905acfab403dfca9ad5cd42d9d8c8/agent-scan/agent_scan/prompt/system/compact.md
+- First published 2024-12-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/Tencent/AI-Infra-Guard)
 - Also called: context compaction, keep findings on compaction, summary prompt priority
 
 ## When to use

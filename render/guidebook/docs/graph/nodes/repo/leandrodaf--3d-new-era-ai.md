@@ -7,6 +7,7 @@ Open home design editor driven by MCP clients: draw walls, furnish, check lighti
 - Source: https://github.com/leandrodaf/3d-new-era-ai
 - Pinned at: 60f4531587d1b3f34b767915d3d4489cf4452103
 - Licence: Apache-2.0
+- First published 2026-09-13 (day; repository created on GitHub) · [source](https://api.github.com/repos/3dneweraai/3d-new-era-ai)
 - Also called: home design mcp
 
 ## Links

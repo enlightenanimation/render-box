@@ -5,6 +5,7 @@ Method · `method:html-reel`
 Read a source's words, media, fonts and colours; pick a structure (promo, showcase, found-this, explainer, before/after); voice with word timestamps; build HTML scenes on one clock; render frames to MP4 checking the safe area every frame; assemble in an editor with cuts on words.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/media/html-reel/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: 9:16 short from tweet, html reel, source to reel
 
 ## When to use

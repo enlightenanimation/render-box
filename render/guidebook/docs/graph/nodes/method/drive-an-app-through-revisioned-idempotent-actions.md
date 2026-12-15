@@ -5,6 +5,7 @@ Method · `method:drive-an-app-through-revisioned-idempotent-actions`
 An embedded agent first reads the job context (allowed actions, stage ids, latest revision), changes state only through one apply-action tool carrying the expected revision and a unique idempotency key, waits on async stage runs until a terminal state, and re-reads context after a conflict or argument error.
 
 - Source: https://github.com/krillinai/OpenCreator/blob/27776a28fe33deec428a5a87625039eced2ddd05/apps/daemon/runtime/opencreator-runtime/SKILL.md
+- First published 2024-12-17 (day; repository created on GitHub) · [source](https://api.github.com/repos/krillinai/OpenCreator)
 - Also called: agent tool contract, async stage wait, idempotency key, optimistic concurrency agent
 
 ## When to use

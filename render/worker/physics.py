@@ -57,7 +57,9 @@ and ``contacts``) and reduces it per row (``MEASURES``):
 **The stability report.** ``report.json``'s ``stability`` reads every row against what the call measured: a row is
 unstable when its state stopped being finite (``diverged``), when it ``exploded`` (``speed``), when a joint went past
 its limit by more than ``limit_tolerance`` (``limits``), or when a contact sank deeper than ``penetration_tolerance``
-(default ``PENETRATION_TOLERANCE``; ``penetration``); energy drift (``energy``) is reported, never judged, since actuators, damping and contacts move it
+(default ``PENETRATION_TOLERANCE``; ``penetration``), or when a cloth's edge stretched past its rest length by more than
+``strain_tolerance`` (default ``STRAIN_TOLERANCE``, a share; ``strain``: a cloth that tears through a stretch looks
+steady to every other measure); energy drift (``energy``) is reported, never judged, since actuators, damping and contacts move it
 on purpose. It counts the stable rows and names up to ``UNSTABLE_LISTED`` unstable ones with their reasons. A
 robotics scene check asks for ``penetration``, ``energy``, ``limits`` and ``speed`` together.
 
@@ -84,10 +86,13 @@ results, not failures.
 
 Outputs: ``out/rows.npz`` (``row_id``, ``t``, ``qpos`` and ``qvel`` as [row, sample, coordinate], ``final_qpos``,
 ``final_qvel``, ``diverged``), ``out/measures.json`` (``{measures, rows: [{id, ...}]}``), ``out/report.json`` (engine,
-versions, device, model and structure hashes, buffer sizes and how they were chosen, determinism, cache, timings,
+versions, device, model and structure hashes, buffer sizes and how they were chosen, determinism, cache; its timings
+go to the call's log, never the file (``VOLATILE``),
 ``state_hash`` = sha256 of the final state's bytes and ``output_hash`` = sha256 over every array of ``rows.npz`` by
 name, dtype, shape and bytes, then ``measures.json``'s bytes), and for a GPU call that compiled kernels
-``out/kernel_cache.tar``. ``physics.measure`` writes ``measures.json`` and ``report.json`` from a ``rows.npz``.
+``out/kernel_cache.tar``. ``physics.measure`` writes ``measures.json`` and ``report.json`` from a ``rows.npz``. Both also write
+``out/metrics.json`` (``stability_metrics``): the stability report as a ``studio.report.v1`` envelope of op
+``physics.measure``, which ``world_compare`` ranks.
 
 Cloth is a flex model (``flexcomp``) run by the same verbs. The ``strain`` measure reads every flex edge's length
 against its rest length at each sample (``strain_max``, the largest stretch; ``strain_final_p95``). ``export_row``
@@ -103,6 +108,7 @@ from __future__ import annotations
 
 import ctypes.util
 import hashlib
+import importlib.util
 import io
 import json
 import math
@@ -118,6 +124,14 @@ from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Sequence
 
 import numpy as np
+
+try:
+    from .. import run_record as rr
+except ImportError:   # run by path (``-I``): the package's module beside the worker folder
+    _rr = importlib.util.spec_from_file_location("render_run_record", Path(__file__).resolve().parent.parent / "run_record.py")
+    rr = importlib.util.module_from_spec(_rr)
+    sys.modules[_rr.name] = rr
+    _rr.loader.exec_module(rr)
 
 # MuJoCo's renderer picks its GL platform when it is first imported: EGL, the headless one (verification frames), where
 # this machine has libEGL (every render image does: Mesa's llvmpipe on CPU, the NVIDIA driver's on a GPU). Without it,
@@ -145,10 +159,11 @@ EVENTS_PER_ROW = 64
 #: The stability report's default bounds (module docstring), each a call's to change: a joint this far past its range
 #: (radians or metres, ``limit_tolerance``), a contact this deep (metres, ``penetration_tolerance``: a dropped body's
 #: first impact sinks about 1.5 cm into MuJoCo's soft contact), a coordinate's velocity past this (m/s or rad/s,
-#: ``explode_above``).
+#: ``explode_above``), a flex edge stretched past its rest length by this share (``strain_tolerance``).
 LIMIT_TOLERANCE = 0.02    # the stock humanoid presses a knee 0.017 rad past its stop as it falls
 PENETRATION_TOLERANCE = 0.02
 EXPLODE_ABOVE = 100.0
+STRAIN_TOLERANCE = 0.1    # woven cloth stretches a few per cent; 10 % past rest reads as rubber
 LIMITS_PER_ROW = 16
 UNSTABLE_LISTED = 16
 #: Verification frames: the default size, the bounds, and how many frames sit side by side in a camera's sheet.
@@ -503,6 +518,7 @@ def stability(names: Sequence[str], ids: Sequence[str], rows: Sequence[Mapping[s
               params: Mapping[str, Any]) -> dict[str, Any]:
     """``report.json``'s ``stability`` (module docstring): each row read against the measures the call asked for."""
     tolerance = float(params.get("penetration_tolerance", PENETRATION_TOLERANCE))
+    strain_tolerance = float(params.get("strain_tolerance", STRAIN_TOLERANCE))
     unstable, worst = [], {}
     for i, (rid, row) in enumerate(zip(ids, rows)):
         why = []
@@ -515,18 +531,62 @@ def stability(names: Sequence[str], ids: Sequence[str], rows: Sequence[Mapping[s
                        f"{row['limit_violations'][0]['past_m_or_rad']}")
         if "penetration" in names and (row.get("penetration_max_m") or 0.0) > tolerance:
             why.append(f"penetration {row['penetration_max_m']} m")
+        if "strain" in names and (row.get("strain_max") or 0.0) > strain_tolerance:
+            why.append(f"stretched: strain {row['strain_max']} past {strain_tolerance}")
         if why:
             unstable.append({"id": rid, "why": why})
-        for key in ("penetration_max_m", "limit_violation_max", "qvel_max"):
+        for key in ("penetration_max_m", "limit_violation_max", "qvel_max", "strain_max"):
             if isinstance(row.get(key), float):
                 worst[key] = max(worst.get(key, 0.0), row[key])
         if isinstance(row.get("energy_drift"), float):
             worst["energy_drift_abs"] = max(worst.get("energy_drift_abs", 0.0), abs(row["energy_drift"]))
-    return {"judged": [m for m in ("limits", "speed", "penetration") if m in names] + ["diverged"],
+    return {"judged": [m for m in ("limits", "speed", "penetration", "strain") if m in names] + ["diverged"],
             "rows": len(ids), "stable_rows": len(ids) - len(unstable), "unstable": unstable[:UNSTABLE_LISTED],
             "unstable_dropped": max(0, len(unstable) - UNSTABLE_LISTED), "worst": worst,
             "tolerances": {"limit": float(params.get("limit_tolerance", LIMIT_TOLERANCE)), "penetration_m": tolerance,
-                           "explode_above": float(params.get("explode_above", EXPLODE_ABOVE))}}
+                           "explode_above": float(params.get("explode_above", EXPLODE_ABOVE)), "strain": strain_tolerance}}
+
+
+#: The op a run's own ``metrics.json`` names: the stability judgement ``physics.measure`` makes, so a rubric row
+#: ``{op: "physics.measure"}`` ranks a ``physics.run`` take and a later ``physics.measure`` alike.
+JUDGE_OP = "physics.measure"
+
+
+def stability_metrics(names: Sequence[str], rows: Sequence[Mapping[str, Any]], stab: Mapping[str, Any],
+                      inputs: Mapping[str, str]) -> dict[str, Any]:
+    """``out/metrics.json``: the stability report as a ``studio.report.v1`` envelope, so ``world_compare`` ranks
+    physics takes. ``P01`` (blocker): every row stable. Its quality is how far inside its tolerances the worst row sat
+    (penetration, speed, limits, strain, each as 1 minus worst over tolerance, the mean of those judged), so of two stable
+    takes the steadier ranks first. ``P02`` (warning, only when ``upright`` was measured): no row fell; its quality is
+    the share of rows still upright. ``P03`` (blocker, only when ``strain`` was measured): the worst flex edge stretched
+at most ``strain_tolerance`` past rest, its value the stretch, so of two stretched cloths the tighter is nearer. Energy drift stays reported, never judged (module docstring). Pure."""
+    n, stable, worst, tol = stab["rows"], stab["stable_rows"], stab["worst"], stab["tolerances"]
+    margins, over = [], []
+    for measure, key, limit in (("penetration", "penetration_max_m", tol["penetration_m"]),
+                                ("speed", "qvel_max", tol["explode_above"]),
+                                ("limits", "limit_violation_max", tol["limit"]),
+                                ("strain", "strain_max", tol.get("strain", STRAIN_TOLERANCE))):
+        if measure in names and limit > 0:
+            value = float(worst.get(key, 0.0))
+            margins.append(min(1.0, max(0.0, 1.0 - value / limit)))
+            if value > limit:   # which measure broke, so the next take knows what to change
+                over.append(f"{measure} {value:.4g} over {limit:.4g}")
+    why = f"{n - stable} of {n} rows unstable" + (f": worst {', '.join(over)}" if over else "")
+    checks = [rr.check("P01", "blocker", "pass" if stable == n else "fail", stable, n, tool="mujoco",
+                       reason=None if stable == n else why)]
+    quality = {"P01": round(sum(margins) / len(margins), 4) if margins else 1.0}
+    if "upright" in names:
+        fallen = int(sum(bool(r.get("fallen")) for r in rows))
+        checks.append(rr.check("P02", "warning", "pass" if not fallen else "fail", n - fallen, n, tool="mujoco"))
+        quality["P02"] = round((n - fallen) / n, 4) if n else 0.0
+    if "strain" in names:   # the worst stretch as its own blocker, so compare sees a cloth stretched less as nearer
+        limit, most = tol.get("strain", STRAIN_TOLERANCE), float(worst.get("strain_max", 0.0))
+        checks.append(rr.check("P03", "blocker", "pass" if most <= limit else "fail", round(most, 6), limit, tool="mujoco",
+                               reason=None if most <= limit else f"a flex edge stretched {most:.3g} past its rest length"))
+        quality["P03"] = round(min(1.0, max(0.0, 1.0 - most / limit)), 4) if limit > 0 else 1.0
+    return rr.metrics_doc(JUDGE_OP, inputs=inputs, thresholds=dict(tol), checks=checks,
+                          code_digest=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(), quality=quality,
+                          extra={"stable_rows": stable, "rows": n})
 
 
 def contact_onsets(t: np.ndarray, samples: Sequence[Mapping[tuple[str, str, str, str], Mapping[str, Any]]],
@@ -587,6 +647,11 @@ def read_trace(path: Path) -> dict[str, np.ndarray]:
 
 
 # -- the engines -------------------------------------------------------------------------------------------------
+
+#: Keys of the report that change between two runs of the same state: the verb returns them (the call's log) and
+#: leaves them out of ``out/report.json``, so the same version rendered twice files the same bytes.
+VOLATILE = ("timings",)
+
 
 def flex_edges(model: Any) -> tuple[np.ndarray, np.ndarray]:
     """Every flex edge as global vertex pairs [edge, 2] (``flexvert_xpos`` rows) and its rest length."""
@@ -667,7 +732,8 @@ class MujocoC:
                     break
         return ncon, nefc
 
-    def step_rows(self, model: Any, rows: Mapping[str, Any], steps: int, stride: int, **_: Any) -> dict[str, Any]:
+    def step_rows(self, model: Any, rows: Mapping[str, Any], steps: int, stride: int, *, policy: Any = None,
+                  act_every: int = 1, **_: Any) -> dict[str, Any]:
         n, nsample = len(rows["ids"]), steps // stride + 1
         qpos = np.zeros((n, nsample, model.nq))
         qvel = np.zeros((n, nsample, model.nv))
@@ -677,6 +743,8 @@ class MujocoC:
             data = self._data(model, rows, i)
             qpos[i, 0], qvel[i, 0] = data.qpos, data.qvel
             for step in range(1, steps + 1):
+                if policy is not None and (step - 1) % act_every == 0:
+                    data.ctrl[:] = policy(data.qpos[None], data.qvel[None])[0]
                 self.mj.mj_step(model, data)
                 if step % stride == 0:
                     qpos[i, step // stride], qvel[i, step // stride] = data.qpos, data.qvel
@@ -971,7 +1039,7 @@ class MujocoWarp(MujocoC):
         return f"sm_{self.wp.get_device().arch}"
 
     def step_rows(self, model: Any, rows: Mapping[str, Any], steps: int, stride: int, *, sizes: Mapping[str, Any] = {},
-            determinism: str = "ALL") -> dict[str, Any]:
+            determinism: str = "ALL", policy: Any = None, act_every: int = 1) -> dict[str, Any]:
         wp, mjw = self.wp, self.mjw
         n, nsample = len(rows["ids"]), steps // stride + 1
         t0 = time.perf_counter()
@@ -995,6 +1063,9 @@ class MujocoWarp(MujocoC):
         over = np.zeros(n, dtype=bool)
         t0 = time.perf_counter()
         for step in range(1, steps + 1):
+            if policy is not None and (step - 1) % act_every == 0:
+                # the policy reads every row's state and sets every row's controls between two launches
+                d.ctrl.assign(policy(d.qpos.numpy(), d.qvel.numpy()).astype(np.float32))
             wp.capture_launch(graph)
             if step % stride == 0:
                 k = step // stride
@@ -1134,6 +1205,50 @@ def export_row(engine: Any, model: Any, params: Mapping[str, Any], ids: Sequence
     return {"row": row, "id": str(ids[row]), "files": files}
 
 
+def batch_policy(policy: Path, weights: Path, nq: int, nv: int, nu: int) -> Any:
+    """A policy.json of the policy contract (kind mlp or linear, tanh, obs ["qpos", "qvel"] in any order, optional
+    obs_norm and act_scale) with its weights.npz, as one function over every row at once: [rows, obs] -> [rows, nu].
+    The same arithmetic as env.rollout's policy, batched, so physics.run and physics.batch step it in the loop."""
+    try:
+        doc = json.loads(policy.read_text())
+    except (OSError, ValueError) as error:
+        fail(f"params.policy .json did not read: {error}")
+    widths = {"qpos": nq, "qvel": nv}
+    names = doc.get("obs") if isinstance(doc, dict) else None
+    if doc.get("kind") not in ("mlp", "linear") or doc.get("act_dim") != nu or doc.get("activation", "tanh") != "tanh":
+        fail(f"params.policy is a policy.json of kind mlp or linear, tanh, act_dim {nu} (the model's actuators)")
+    if not isinstance(names, list) or not names or any(name not in widths for name in names):
+        fail("params.policy obs names qpos and qvel, in the order the policy reads them")
+    hidden = [int(h) for h in doc.get("hidden") or []]
+    if doc["kind"] == "linear" and hidden:
+        fail("params.policy: a linear policy has no hidden layer")
+    sizes = [sum(widths[name] for name in names), *hidden, nu]
+    layers = []
+    with np.load(weights) as cols:
+        for k in range(len(sizes) - 1):
+            if f"W{k}" not in cols.files or f"b{k}" not in cols.files:
+                fail(f"params.weights holds no W{k} and b{k}: {len(sizes) - 1} layers are W0, b0, W1, b1, ...")
+            w, b = np.asarray(cols[f"W{k}"], float), np.asarray(cols[f"b{k}"], float).ravel()
+            if w.shape == (sizes[k + 1], sizes[k]) and sizes[k] != sizes[k + 1]:
+                w = w.T                                   # [out, in] as well as the contract's [in, out]
+            if w.shape != (sizes[k], sizes[k + 1]) or b.shape != (sizes[k + 1],):
+                fail(f"params.weights W{k} is [{sizes[k]}, {sizes[k + 1]}] (in, out) and b{k} [{sizes[k + 1]}]")
+            layers.append((w, b))
+    norm = doc.get("obs_norm") or {"mean": [0.0] * sizes[0], "std": [1.0] * sizes[0]}
+    mean, std = np.asarray(norm["mean"], float), np.asarray(norm["std"], float)
+    scale = np.asarray(doc.get("act_scale", [1.0] * nu), float)
+    if mean.shape != (sizes[0],) or std.shape != (sizes[0],) or not np.all(std > 0) or scale.shape != (nu,):
+        fail(f"params.policy obs_norm mean and std hold {sizes[0]} numbers (std above 0) and act_scale {nu}")
+
+    def act(qpos: np.ndarray, qvel: np.ndarray) -> np.ndarray:
+        parts = {"qpos": np.asarray(qpos, float).reshape(len(qpos), -1), "qvel": np.asarray(qvel, float).reshape(len(qvel), -1)}
+        x = (np.concatenate([parts[name] for name in names], axis=1) - mean) / std
+        for w, b in layers[:-1]:
+            x = np.tanh(x @ w + b)
+        return np.tanh(x @ layers[-1][0] + layers[-1][1]) * scale
+    return act
+
+
 def simulate(spec: Mapping[str, Any], engine: Any, *, gpu: bool, kernel_dir: Path | None = None,
              seed: Mapping[str, Any] | None = None) -> dict[str, Any]:
     """One ``physics.batch`` (``gpu``) or ``physics.run`` call with ``engine``; writes the outputs, returns the report."""
@@ -1172,7 +1287,16 @@ def simulate(spec: Mapping[str, Any], engine: Any, *, gpu: bool, kernel_dir: Pat
         cache.update(restore_cache(Path(params["kernel_cache"]) if params.get("kernel_cache") else None,
                                    kernel_dir, cache["key"]))
         before = cache_files(kernel_dir)
-    ran = engine.step_rows(model, rows, steps, stride, sizes=sizes, determinism=determinism)
+    policy = None
+    if params.get("policy"):
+        if not params.get("weights") or not model.nu:
+            fail("params.policy needs params.weights (its weights.npz) and a model with actuators")
+        policy = batch_policy(Path(params["policy"]), Path(params["weights"]), model.nq, model.nv, model.nu)
+    act_every = int(params.get("act_every", 1))
+    if not 1 <= act_every <= steps:
+        fail("params.act_every is 1 to params.steps")
+    looped = {"policy": policy, "act_every": act_every} if policy is not None else {}
+    ran = engine.step_rows(model, rows, steps, stride, sizes=sizes, determinism=determinism, **looped)
     over = np.asarray(ran["overflow"], dtype=bool)
     if over.any():
         raise overflow_failure(rows["ids"], over, sizes)
@@ -1211,7 +1335,10 @@ def simulate(spec: Mapping[str, Any], engine: Any, *, gpu: bool, kernel_dir: Pat
                     "s_probe": round(s_probe, 4), "s_measure": round(s_measure, 4),
                     "s_call": round(time.perf_counter() - started, 4)},
         "state_hash": state_hash(ran["final_qpos"], ran["final_qvel"]), "output_hash": output.hexdigest()}
-    (OUT / "report.json").write_text(json.dumps(report, sort_keys=True, indent=1, default=str))
+    (OUT / "report.json").write_text(json.dumps({k: v for k, v in report.items() if k not in VOLATILE},
+                                                sort_keys=True, indent=1, default=str))
+    (OUT / "metrics.json").write_text(json.dumps(stability_metrics(
+        names, measured_rows, report["stability"], {"model": report["model"]["sha256"]}), sort_keys=True, indent=1))
     return report
 
 
@@ -1252,6 +1379,9 @@ def verb_measure(spec: Mapping[str, Any], engine: Any = None) -> dict[str, Any]:
               "fallen_rows": int(sum(r.get("fallen", False) for r in rows)), "export": exported,
               "output_hash": hashlib.sha256(doc).hexdigest(), "s_call": round(time.perf_counter() - started, 4)}
     (OUT / "report.json").write_text(json.dumps(report, sort_keys=True, indent=1))
+    (OUT / "metrics.json").write_text(json.dumps(stability_metrics(
+        names, rows, report["stability"], {"model": report["model"]["sha256"], "trace": report["trace"]["sha256"]}),
+        sort_keys=True, indent=1))
     return report
 
 

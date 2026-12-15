@@ -7,6 +7,7 @@ Design-engineering agent skills on animation and interface polish.
 - Source: https://github.com/emilkowalski/skills
 - Pinned at: f2a50de0df80919bea4a498af1c7d2b38bce5ebf
 - Licence: MIT
+- First published 2026-03-16 (day; repository created on GitHub) · [source](https://api.github.com/repos/emilkowalski/skills)
 - Also called: apple design skill, emil design engineering, ui motion rules
 
 ## Links

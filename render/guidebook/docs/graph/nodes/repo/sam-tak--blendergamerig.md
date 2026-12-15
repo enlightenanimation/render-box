@@ -7,6 +7,7 @@ Rigify fork for games: fit a metarig and generate rigs that keep the original bo
 - Source: https://github.com/sam-tak/blendergamerig
 - Pinned at: c624d588900a2ebfaa4742498cd5ac31078af836
 - Licence: GPL-2.0-or-later
+- First published 2018-10-18 (day; repository created on GitHub) · [source](https://api.github.com/repos/SAM-tak/BlenderGameRig)
 
 ## Links
 

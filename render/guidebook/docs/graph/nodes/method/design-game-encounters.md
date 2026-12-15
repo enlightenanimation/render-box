@@ -5,6 +5,7 @@ Method · `method:design-game-encounters`
 Define objective, space, enemy roles, spawn timing, hazards, resources, exits, recovery and reward; add one pressure source at a time; cap simultaneous attackers and protect readable paths.
 
 - Source: https://github.com/MengTo/Skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/agent-skills/game-development/design-game-encounters/SKILL.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: difficulty, encounter design, spawn pacing
 
 ## When to use

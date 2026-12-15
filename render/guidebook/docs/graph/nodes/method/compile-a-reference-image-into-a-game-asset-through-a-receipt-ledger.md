@@ -5,6 +5,7 @@ Method · `method:compile-a-reference-image-into-a-game-asset-through-a-receipt-
 Treat the approved reference image as immutable; AI stages produce isolated candidates; each stage is promoted only with hashed evidence and a named reviewer, and an audit checks hashes and stage order.
 
 - Source: https://github.com/raydestar/reference-asset-compiler/blob/2d5a2942a28a495b2d3ee6fc8dc8a66c4fa25882/README.md
+- First published 2026-08-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/raydeStar/reference-asset-compiler)
 - Also called: evidence ledger, rac audit, reference asset compiler
 - 'rac audit' also names, in rank order: `verifier:rac-ledger-audit`
 - 'reference asset compiler' also names, in rank order: `repo:raydestar/reference-asset-compiler`

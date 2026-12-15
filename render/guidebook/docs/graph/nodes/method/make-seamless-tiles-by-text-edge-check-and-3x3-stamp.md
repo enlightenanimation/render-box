@@ -5,7 +5,9 @@ Method · `method:make-seamless-tiles-by-text-edge-check-and-3x3-stamp`
 Fix the grid from the game, draw a tile's interior, make first/last columns and rows continue in the text grid, then stamp 3x3 to spot seams; keep repeating tiles low-contrast and put features in variants.
 
 - Source: https://github.com/with-pebbly/aseprite-ai-artist/blob/cd1bd2fa812b7bd2bdfb02c90462d986a33745f8/skills/tileset/SKILL.md
+- First published 2026-09-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/with-pebbly/aseprite-ai-artist)
 - Also called: autotile blob-47, seamless tile, tileset
+- 'tileset' also names, in rank order: `skill:render-box-2d-sprite-tileset-and-ui-kit`
 
 ## When to use
 

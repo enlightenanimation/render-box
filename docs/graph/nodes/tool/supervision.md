@@ -8,6 +8,7 @@ Roboflow's Python toolkit for working with detections: annotating frames, zones,
 - Pinned at: 0.32.3
 - Licence: MIT
 - Status: in the open image
+- First published 2023-01-19 (day; first file uploaded to PyPI) · [source](https://pypi.org/project/supervision/#history)
 
 ## Links
 

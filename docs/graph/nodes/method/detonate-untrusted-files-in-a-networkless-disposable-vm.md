@@ -5,6 +5,7 @@ Method · `method:detonate-untrusted-files-in-a-networkless-disposable-vm`
 Run a suspect file as a double-click would, with auditing on and no network adapter, record processes, persistence and lookups, then destroy the machine.
 
 - Source: https://github.com/shanselman/sandbox-mcp/blob/57db757610cc9bd937786c8db608868a92d09d68/skills/windows-sandbox-detonate/SKILL.md
+- First published 2026-11-06 (day; repository created on GitHub) · [source](https://api.github.com/repos/shanselman/sandbox-mcp)
 - Also called: detonate file, malware sandbox, what does this exe do
 
 ## When to use

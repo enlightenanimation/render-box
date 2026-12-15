@@ -7,6 +7,7 @@ Browser pixel editor with drawing tools, layers, onion skin and a running game p
 - Source: https://github.com/ravelroot/pixel-art-matrix-editor
 - Pinned at: 83f4446124852d6045e67ed2e0f3a6eeefc254b1
 - Licence: unknown
+- First published 2026-10-21 (day; repository created on GitHub) · [source](https://api.github.com/repos/ravelroot/Pixel-Art-Matrix-Editor)
 - Also called: Crivo
 
 ## Links

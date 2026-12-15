@@ -1,0 +1,35 @@
+{
+ "kind": "render.predicate.v1",
+ "form": "exact: 1 a step within 0.5 m of the target (planar)",
+ "reward": [
+  {
+   "atom": "distance_xy",
+   "a": "body:particle",
+   "b": "site:target",
+   "tolerance": {
+    "lo": null,
+    "hi": 0.5,
+    "margin": 0
+   }
+  }
+ ],
+ "native": {
+  "reward": {
+   "sum": [
+    {
+     "term": "at_target",
+     "weight": 1.0,
+     "read": "distance(particle, target) <= 0.5"
+    }
+   ]
+  },
+  "metric": "mean_return",
+  "normalize": {
+   "ref_min_score": 23.85,
+   "ref_max_score": 161.86,
+   "formula": "100 * (return - ref_min) / (ref_max - ref_min)"
+  },
+  "scale": "normalized score / 100",
+  "read": "d4rl/infos.py:108 and :198 (reference scores 23.85 and 161.86), d4rl/pointmaze/__init__.py:63-65 (max_episode_steps 300) (read 13 Dec 2026)"
+ }
+}

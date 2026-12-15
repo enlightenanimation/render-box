@@ -7,6 +7,7 @@ Godot project generating breedable pixel creatures from genes across nine famili
 - Source: https://github.com/idlerunner00/procedural-pixel-creatures
 - Pinned at: a2207c4bd6f1be51d426684cf58f11668def7579
 - Licence: MIT
+- First published 2026-10-01 (day; repository created on GitHub) · [source](https://api.github.com/repos/idlerunner00/procedural-pixel-creatures)
 - Also called: pixel creature generator
 
 ## Links

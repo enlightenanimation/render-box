@@ -5,6 +5,7 @@ Method · `method:extract-tables-with-a-layout-model-then-cell-reconstruction`
 Turn on layout detection so tables are found as regions, rebuild their cell grid with a table model, and emit both a structured cells array and inline markdown tables.
 
 - Source: https://github.com/xberg-io/xberg/blob/dfaf4e8e2fdbdc543046138d08cf65bd01a9013e/CHANGELOG.md
+- First published 2025-01-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/xberg-io/xberg)
 - Also called: layout detection, pdf tables, table extraction, table structure recognition, tatr
 
 ## When to use

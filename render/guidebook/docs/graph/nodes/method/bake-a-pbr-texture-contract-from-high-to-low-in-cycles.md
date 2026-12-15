@@ -5,6 +5,7 @@ Method · `method:bake-a-pbr-texture-contract-from-high-to-low-in-cycles`
 Bake normal and AO from HIGH to LOW with a cage, bake base colour, roughness and metallic from the low mesh's material, then rebuild materials as plain Principled BSDF on the images for glTF.
 
 - Source: https://github.com/majidmanzarpour/blender-game-skills/blob/f5a1a73aad4a75911185df76dcafd60b1a506c6d/README.md
+- First published 2026-09-24 (day; repository created on GitHub) · [source](https://api.github.com/repos/majidmanzarpour/blender-game-skills)
 - Also called: pbr bake glb, selected to active, texture baking
 
 ## When to use

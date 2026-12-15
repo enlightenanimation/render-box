@@ -5,6 +5,7 @@ Method · `method:brief-a-sprite-before-drawing`
 Turn an open pixel-art request into six fixed decisions (canvas size, palette, view, light direction, outline, destination), confirm once, then create the document with palette and layers before any pixel.
 
 - Source: https://github.com/with-pebbly/aseprite-ai-artist/blob/cd1bd2fa812b7bd2bdfb02c90462d986a33745f8/skills/brief/SKILL.md
+- First published 2026-09-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/with-pebbly/aseprite-ai-artist)
 - Also called: new sprite document, pixel art planning, sprite brief
 
 ## When to use

@@ -5,6 +5,7 @@ Method · `method:generate-architecture-from-a-parametric-part-vocabulary`
 Build towers, pagodas, castles and domes in Three.js from a small set of parametric parts (tiers, hip roofs with flying eaves, spires) instead of mesh files, and film them assembling with a moving clipping plane.
 
 - Source: https://github.com/mengto/skills/blob/6f5ed48224e2ae56f5f9b18cbbd804dbfc233076/SCREENSHOTS.md
+- First published 2026-02-03 (day; repository created on GitHub) · [source](https://api.github.com/repos/MengTo/Skills)
 - Also called: build animation, pagoda, procedural architecture threejs, procedural building
 - 'build animation' also names, in rank order: `method:animate-3d-construction`
 

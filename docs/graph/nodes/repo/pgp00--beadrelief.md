@@ -7,6 +7,7 @@ Converts an image into a bead-relief print project and exports grouped multi-col
 - Source: https://github.com/pgp00/beadrelief
 - Pinned at: bf98a8ea91c67aa7c0ece7a348e0f183bfdf1f41
 - Licence: MIT
+- First published 2026-08-29 (day; repository created on GitHub) · [source](https://api.github.com/repos/pgp00/beadrelief)
 - Also called: bambu 3mf export, bead chart, bead relief 3mf, print relief
 
 ## Links

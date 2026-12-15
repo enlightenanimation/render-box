@@ -1,0 +1,18 @@
+{
+ "palette": [
+  "#F2E8D5",
+  "#2B211B",
+  "#E0A526",
+  "#2A7F7A",
+  "#D2601A",
+  "#7A8B3A"
+ ],
+ "ground": "#F2E8D5",
+ "ink": "#2B211B",
+ "accent": "#E0A526",
+ "kind": "midcentury",
+ "type": [
+  "sans-serif",
+  "700"
+ ]
+}

@@ -7,6 +7,7 @@ Relights a single image with a controllable point light (direction and intensity
 - Source: https://github.com/sbharadwajj/genlit
 - Pinned at: a1a8a811c917443fa41ccc910523aea555d01e38
 - Licence: unknown
+- First published 2025-12-16 (day; repository created on GitHub) · [source](https://api.github.com/repos/sbharadwajj/genlit)
 - Also called: genlit, point light relighting
 
 ## Links

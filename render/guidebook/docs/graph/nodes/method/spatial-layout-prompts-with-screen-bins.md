@@ -5,6 +5,7 @@ Method · `method:spatial-layout-prompts-with-screen-bins`
 Use coarse screen regions, viewer-frame relations, north-up pinned maps and foreground/background layers; avoid percentages, metric sizes and object-frame left/right; keep under about eight grouped constraints.
 
 - Source: https://github.com/eren23/openflipbook/blob/862a75b51ade76aa66c3c2e89700bd5534ff5173/docs/research/09-spatial-prompting.md
+- First published 2026-04-23 (day; repository created on GitHub) · [source](https://api.github.com/repos/eren23/openflipbook)
 - Also called: layout clause, placement prompt, spatial prompting
 
 ## When to use

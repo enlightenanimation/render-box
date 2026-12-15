@@ -7,6 +7,7 @@ Seeded Three.js dungeon generator with connected rooms, loops and shortcuts; the
 - Source: https://github.com/majidmanzarpour/threejs-procedural-dungeon
 - Pinned at: 0a2aa0980028cbbc77af6642b4232b45713dc5de
 - Licence: MIT
+- First published 2026-07-05 (day; repository created on GitHub) · [source](https://api.github.com/repos/majidmanzarpour/threejs-procedural-dungeon)
 
 ## Links
 

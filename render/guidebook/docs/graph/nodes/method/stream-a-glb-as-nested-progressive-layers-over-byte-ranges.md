@@ -5,6 +5,7 @@ Method · `method:stream-a-glb-as-nested-progressive-layers-over-byte-ranges`
 Pack a model so layer 0 is a complete skinned GLB and later layers refine it in place, served as one static file over HTTP Range, with a deep check that the result equals the source.
 
 - Source: https://github.com/nirholas/three.ws/blob/3c76d2481b49acd7e9072aab8da4246ec7d6ea6e/packages/avatar-stream/plugins/avatar-stream/skills/avatar-stream/SKILL.md
+- First published 2026-01-08 (day; repository created on GitHub) · [source](https://api.github.com/repos/nirholas/three.ws)
 - Also called: byte range streaming, level of detail streaming, progressive glb
 
 ## When to use

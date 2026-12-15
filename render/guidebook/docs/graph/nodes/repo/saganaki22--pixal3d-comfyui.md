@@ -7,6 +7,7 @@ ComfyUI nodes running TencentARC Pixal3D locally to make a textured GLB from an 
 - Source: https://github.com/Saganaki22/Pixal3D-ComfyUI
 - Pinned at: d7e579e6608e74dada99cbf7623d7810e8f6b9ca
 - Licence: MIT
+- First published 2026-05-14 (day; repository created on GitHub) · [source](https://api.github.com/repos/Saganaki22/Pixal3D-ComfyUI)
 - Also called: pixal3d comfyui
 
 ## Links

@@ -5,6 +5,7 @@ Method · `method:quote-and-plan-generated-assets-before-spending`
 Write concept, full asset list with exact prompts, model per asset by capability and calibrated cost, get approval, then generate in an order where later assets anchor on earlier ones and log every prompt.
 
 - Source: https://github.com/Moh4696/open-3d-skills/blob/abb53d2322de84e18c644c4fb43bbddd2cb6ca7e/skills/motion-assets/SKILL.md
+- First published 2026-10-31 (day; repository created on GitHub) · [source](https://api.github.com/repos/Moh4696/open-3d-skills)
 - Also called: ai asset cost, asset plan, generation budget
 
 ## When to use

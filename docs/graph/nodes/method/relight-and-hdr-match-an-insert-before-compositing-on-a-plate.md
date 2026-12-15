@@ -5,6 +5,7 @@ Method · `method:relight-and-hdr-match-an-insert-before-compositing-on-a-plate`
 Before compositing generated or edited elements onto a plate, transfer the plate's lighting, match HDR range, fit to plate size, then composite by mask and write deliverables.
 
 - Source: https://github.com/ainvfx/ainvfx-paintaplate/blob/63eb2b2484a2412bdbcb10656e3b52c2fe7ef500/web/workflows/export.json
+- First published 2026-10-25 (day; repository created on GitHub) · [source](https://api.github.com/repos/AInVFX/ainvfx-paintaplate)
 - Also called: HDR match comp, relight transfer
 
 ## When to use

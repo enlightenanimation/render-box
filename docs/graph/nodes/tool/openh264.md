@@ -8,6 +8,7 @@ Cisco's open-source H.264 video codec library for encoding and decoding.
 - Pinned at: 2.6.0
 - Licence: BSD-2-Clause
 - Status: in the open image
+- First published 2013-10-27 (day; repository created on GitHub) · [source](https://api.github.com/repos/cisco/openh264)
 
 ## Links
 

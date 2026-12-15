@@ -5,6 +5,7 @@ Method · `method:author-a-motion-film-as-an-addressable-scene-table`
 Build a reusable motion film as one canvas driven by a GSAP master clock, with a config holding total duration as the single source and a scene table (id, duration, build, reuse slots) from which scene starts are accumulated, so any time can be addressed and content swapped without retiming.
 
 - Source: https://github.com/nexu-io/open-design/blob/cfd8c4fa3a1eafcbc229808d1c55dd8de086924b/docs/motion-templates/README.md
+- First published 2026-04-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/nexu-io/open-design)
 - Also called: gsap master timeline, motion template, scene table
 - 'motion template' also names, in rank order: `method:rebrand-a-finished-motion-template`, `method:fill-a-tested-animation-recipe-with-content-data`
 

@@ -5,6 +5,7 @@ Method · `method:change-a-live-audio-control-with-a-continuous-ramp`
 Change an audio control during a sustained sound without introducing an audible jump.
 
 - Source: docs/methods-audio-video.md#change-a-live-audio-control-with-a-continuous-ramp
+- First published 2026-12-08 (day; first written in this engine's method pages) · [source](docs/methods-audio-video.md#change-a-live-audio-control-with-a-continuous-ramp)
 
 ## Decide
 

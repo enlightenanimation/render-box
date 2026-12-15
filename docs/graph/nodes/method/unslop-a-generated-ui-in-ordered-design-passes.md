@@ -5,6 +5,7 @@ Method · `method:unslop-a-generated-ui-in-ordered-design-passes`
 Audit an AI-looking interface for known tells, set a five-line direction from the product, then fix it in nine passes in fixed order (spacing, colour, icons, copy, type, layout, details, visuals, motion), keeping one rich element and quiet chrome.
 
 - Source: https://github.com/heydamir/unslop/blob/8091f22aaf303843caf45528541f746b4767e3de/skills/unslop/SKILL.md
+- First published 2026-10-29 (day; repository created on GitHub) · [source](https://api.github.com/repos/heydamir/unslop)
 - Also called: ai slop ui, design redline, unslop, vibecoded ui polish
 - 'unslop' also names, in rank order: `repo:heydamir/unslop`
 

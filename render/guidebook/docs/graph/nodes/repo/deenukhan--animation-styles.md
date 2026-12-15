@@ -7,6 +7,7 @@ Claude Code skill retelling a story as 5-second silent MP4 clips in 39 code-draw
 - Source: https://github.com/deenukhan/animation-styles
 - Pinned at: 7f7afbd4c5a216135e51be354cb245dcfabedb3a
 - Licence: MIT
+- First published 2026-11-10 (day; repository created on GitHub) · [source](https://api.github.com/repos/deenukhan/animation-styles)
 - Also called: animation styles skill
 - 'animation styles' also names, in rank order: `method:compare-animation-styles-on-one-fixed-story`
 

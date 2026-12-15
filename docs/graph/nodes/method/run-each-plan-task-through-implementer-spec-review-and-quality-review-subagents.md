@@ -5,6 +5,7 @@ Method · `method:run-each-plan-task-through-implementer-spec-review-and-quality
 Execute a written plan task by task: a fresh implementer subagent builds and self-reviews, then a spec reviewer checks it matches the task, then a code-quality reviewer; failures go back to the implementer before the task is marked done.
 
 - Source: https://github.com/zai-org/zcode/blob/82a618d43999f50b22115cfba5d602ec2c6b9e8b/apps/zcode-cli/packages/superpowers-plugin/skills/subagent-driven-development/SKILL.md
+- First published 2026-09-20 (day; repository created on GitHub) · [source](https://api.github.com/repos/zai-org/ZCode)
 - Also called: executing plans, implementer prompt, spec reviewer, subagent driven development, two stage review
 - 'subagent driven development' also names, in rank order: `repo:obra/superpowers`
 

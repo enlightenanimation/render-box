@@ -5,6 +5,7 @@ Method · `method:drive-a-local-speech-server-by-discovery-and-probe-every-outpu
 Before generating speech or transcripts through a local voice backend, check health, read its OpenAPI and voice list, use discovered ids, and decode each saved file before reporting it as audio.
 
 - Source: https://github.com/debpalash/voicestudio/blob/99d8bd7ec8aa5ffefddad6a49c0649232b18641a/skills/voicestudio/SKILL.md
+- First published 2026-04-09 (day; repository created on GitHub) · [source](https://api.github.com/repos/debpalash/VoiceStudio)
 - Also called: OpenAI-compatible speech endpoint, local TTS API, voice studio skill
 
 ## When to use

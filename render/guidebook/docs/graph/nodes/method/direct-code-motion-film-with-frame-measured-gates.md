@@ -5,8 +5,10 @@ Method · `method:direct-code-motion-film-with-frame-measured-gates`
 Treat a Remotion film as directed work: a story with a turn at 20-30 percent, a beat every 0.8-2.2 s, one world, joins that carry the subject, constant motion, type as an event; a checker measures every frame (still runs, loop seam, fps, colour tags).
 
 - Source: https://github.com/leonxlnx/cinetic/blob/95252313ff821e8c450455e13bdf013acb557369/skills/cinetic/SKILL.md
+- First published 2026-09-28 (day; repository created on GitHub) · [source](https://api.github.com/repos/Leonxlnx/cinetic)
 - Also called: Remotion film, cinetic, kinetic type, launch video, motion design direction
 - 'cinetic' also names, in rank order: `repo:leonxlnx/cinetic`
+- 'kinetic type' also names, in rank order: `style:kinetic-typography`
 - 'launch video' also names, in rank order: `method:brand-owned-idea-motion-film-with-measured-curves`
 
 ## When to use

@@ -8,6 +8,7 @@ PixiJS, a fast 2D rendering library for the browser using WebGL or WebGPU.
 - Pinned at: 8.23.0
 - Licence: MIT AND ISC AND BSD-3-Clause
 - Status: in the open image
+- First published 2014-01-05 (day; package created on npm) · [source](https://www.npmjs.com/package/pixi.js?activeTab=versions)
 
 ## Links
 
@@ -19,3 +20,5 @@ PixiJS, a fast 2D rendering library for the browser using WebGL or WebGPU.
 
 - [Split a web game into pure rules, a page loop and a check hook](../method/web-game-scaffold-with-pure-rules-and-state-hook.md) (`method:web-game-scaffold-with-pure-rules-and-state-hook`) uses this
 - [render-box-game-engines-physics](../skill/render-box-game-engines-physics.md) (`skill:render-box-game-engines-physics`) uses this
+- [render-box-interactive-piece](../skill/render-box-interactive-piece.md) (`skill:render-box-interactive-piece`) uses this
+- [pixi-dragonbones-runtime](pixi-dragonbones-runtime.md) (`tool:pixi-dragonbones-runtime`) part of this
