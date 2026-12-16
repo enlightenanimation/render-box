@@ -631,6 +631,30 @@
       "sha256": "45c6121f539588f995177451dcb7b6677fa1b5f05097b4ef240c7cadcbf6c95e",
       "what": "eight stills, one each from the style gallery: ukiyo-e-and-japanese-woodblock (hero), neon-night-and-light-trails (hero), swiss-international-grid (chart), art-deco (title), retro-80s-and-90s-broadcast (hero), stylized-3d (chart), thermal-and-x-ray-imaging (hero), comic-book-and-ben-day (title)",
       "render": "Render Box style gallery, 14 December 2026; each still passed the gallery's text and layout judge; the brand and chart figures are example brief data"
+    },
+    "loop-ukiyo-e-squall.webp": {
+      "sha256": "33edc52702e8bd2f7bb8ec684734a34764eb87f74da808fffec0aff03f562722",
+      "film": "ukiyo-e-squall",
+      "cut": "0 to 10 s of ukiyo-e-squall-720.mp4 (the file on release showcase-v0.2.2), 640x360 animated WebP, picture only, RIFF metadata stripped",
+      "render": "hosted Render Box, 15 December 2026: rc_d77063abcd286778 (sandbox.run), rc_3700cc7252f548f5 (web.snapshot), rc_b6d463d4e81760ce (measure.grade), rc_12856440e5438d5f (sandbox.run audio), rc_3fd3ed780128d17e (web.capture), rc_84c963135ad46f09 (sandbox.run package), verified by rc_18acccc5a0a9596b (media.verify)"
+    },
+    "loop-chromatic-caustics.webp": {
+      "sha256": "ab796cc83d8601b6691b28a901a971ec1ad8e46e14cb8f68227458e83116887e",
+      "film": "chromatic-caustics",
+      "cut": "0 to 8 s of chromatic-caustics-720.mp4 (the file on release showcase-v0.2.2), 640x360 at 15 fps seamless animated WebP, picture only, RIFF metadata stripped",
+      "render": "hosted Render Box, 15 December 2026: rc_85bf33adb00f6522 (glsl.render), rc_fb91595e1db37eef (sandbox.run audio), rc_22c9c38c6281c776 (ffmpeg.run mux), rc_1ce410c359f5fd0e (ffmpeg.run WebP), rc_075260ec7d260cd2 (sandbox.run strip), rc_2fccbc04bb58dc8a (measure.visual), verified by rc_ea65b67bdc82aebd (media.verify)"
+    },
+    "loop-pixel-harbor-night.webp": {
+      "sha256": "13b15a24cc7ee8d300cf38ba663cae127a59192297331313ad364ae52b57755e",
+      "film": "pixel-harbor-night",
+      "cut": "0 to 8 s of pixel-harbor-night-720.mp4 (the file on release showcase-v0.2.2), 96 frames 16-bit indexed-palette animated WebP, picture only, RIFF metadata stripped",
+      "render": "hosted Render Box, 15 December 2026: rc_349010a8f55fe89a, rc_17717dfc8bf361b9 and rc_9f7ec90d8aadaed5 (sandbox.run), rc_7f9933fb59276d2d (image.palette_lock), verified by rc_b34192711dbb1c10 (media.verify)"
+    },
+    "loop-swiss-world-merge.webp": {
+      "sha256": "356b94372fb8096c4e8d25f120da7e4ff422fcbc641920b2f1ac2182d425d24f",
+      "film": "swiss-world-merge",
+      "cut": "0 to 10 s of swiss-world-merge-720.mp4 (the file on release showcase-v0.2.2), animated WebP, picture only, RIFF metadata stripped",
+      "render": "hosted Render Box, 15 December 2026: rc_7795790c67d14fd9 (web.snapshot), rc_b8f3a74ad2dde77e (measure.layout), rc_ffd25d0505bca917 (web.capture), rc_191f1322593477e6 (sandbox.run audio/mux/WebP), verified by rc_02d52b5f80f421d2 (media.verify)"
     }
   }
 }

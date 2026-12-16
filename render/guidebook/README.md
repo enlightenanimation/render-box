@@ -4,7 +4,7 @@
 
 # Render Box: bridge discrete LLMs to the continuous visual world
 
-### Render Box v0.2 is a render server you run yourself.
+### Render Box v0.2.2 is an Apache-2.0 headless render server for AI agents.
 
 AI agents call it over HTTP or MCP to make films, images, documents, 3D models and simulations with Blender, FFmpeg, Typst, a browser and physics engines.<br>
 **It ships an index that the agent reads to learn what the server can do.**<br>
@@ -13,7 +13,7 @@ AI agents call it over HTTP or MCP to make films, images, documents, 3D models a
 [![License](https://img.shields.io/badge/license-Apache--2.0-111111)](LICENSE) [![Checks](https://github.com/enlightenanimation/render-box/actions/workflows/doors.yml/badge.svg)](https://github.com/enlightenanimation/render-box/actions/workflows/doors.yml)<br>
 ![Linux](https://img.shields.io/badge/Linux-FCC624?logo=linux&logoColor=black) ![macOS](https://img.shields.io/badge/macOS-000000?logo=apple&logoColor=white) ![Windows](https://img.shields.io/badge/Windows-0078D4?logo=windows&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 
-**[First render](docs/first-render.md)** &nbsp;·&nbsp; **[Agents](docs/agents.md)** &nbsp;·&nbsp; **[Self-hosting](docs/self-hosting.md)** &nbsp;·&nbsp; **[Films](docs/films.md)** &nbsp;·&nbsp; **[What's new in v0.2](docs/release-notes.md#v02-december-2026)**
+**[First render](docs/first-render.md)** &nbsp;·&nbsp; **[Agents](docs/agents.md)** &nbsp;·&nbsp; **[Self-hosting](docs/self-hosting.md)** &nbsp;·&nbsp; **[Cloud Render Box](https://superdirector.app/render)** &nbsp;·&nbsp; **[Films](docs/films.md)** &nbsp;·&nbsp; **[What's new in v0.2](docs/release-notes.md#v02-december-2026)**
 
 <br>
 
@@ -25,11 +25,30 @@ AI agents call it over HTTP or MCP to make films, images, documents, 3D models a
 
 <br>
 
+| 6× closer 3D previs | 10×–33× Cloud GPU speed | Zero silent exit-0 cuts |
+| :-- | :-- | :-- |
+| `0.010` vs `0.060` mean centre error; `r = 0.99` vs `0.53` motion timing ([3D previs](docs/previs-to-footage.md) · [Performance](docs/performance-footage.md)) | Blender Cycles glass scene in `13.9s` (`0.26¢`) on L4 and `4.2s` (`0.20¢`) on RTX PRO 6000 vs `141.1s` CPU ([GPU benchmark](docs/gpu-benchmark.md)) | Every output carries SHA-256 receipts, pixel/layout/grade checks, and visual Sound Sheets ([First render](docs/first-render.md) · [Sound skill](skills/render-box-audio/SKILL.md)) |
+
 ## What it makes
 
 <img src="docs/media/style-strip.webp" width="100%" alt="Eight stills Render Box rendered in eight styles: a hand balm bottle as an ukiyo-e print, under neon light trails, on an 80s broadcast grid and through a thermal camera; a bar chart in Swiss grid and stylised 3D; a title card in Art Deco and in comic-book halftone">
 
 <sub>Eight stills from Render Box's style gallery, from three example briefs (the brand and the chart figures are example data).</sub>
+
+### Beyond photoreal 3D — built from the Knowledge Index
+
+Four non-photoreal animations built by querying the live Knowledge Index — zero video-generation models, zero Blender scripts, 100% Apache-2.0.
+
+<table>
+<tr>
+<td width="50%" valign="top"><a href="docs/styles/ukiyo-e-and-japanese-woodblock.md"><img src="docs/media/loop-ukiyo-e-squall.webp" width="100%" alt="Sudden Squall at Shinagawa: ukiyo-e woodblock waves, rain streaks and Edo harbor silhouettes"></a><br><b>Sudden Squall at Shinagawa</b> — <i>Ukiyo-e &amp; Japanese woodblock</i><br>Query: <code>ukiyo-e woodblock great wave rain</code> · <code>sandbox.run</code> + <code>web.capture</code> + <code>measure.grade</code><br><a href="https://github.com/enlightenanimation/render-box/releases/download/showcase-v0.2.2/ukiyo-e-squall-720.mp4">Watch</a> · <a href="https://github.com/enlightenanimation/render-box/releases/download/showcase-v0.2.2/ukiyo-e-squall-src.tar.gz">Source</a> · <a href="docs/styles/ukiyo-e-and-japanese-woodblock.md">Style</a></td>
+<td width="50%" valign="top"><a href="docs/styles/shader-and-generative.md"><img src="docs/media/loop-chromatic-caustics.webp" width="100%" alt="Refraction Study No. 4: ray-marched optical glass SDF with chromatic caustics on an obsidian backdrop"></a><br><b>Refraction Study No. 4</b> — <i>Shader &amp; generative ray-marched SDF</i><br>Query: <code>raymarched signed distance field glass shader loop</code> · <code>glsl.render</code> + <code>measure.visual</code> (SSIM <code>0.99996</code> seamless loop)<br><a href="https://github.com/enlightenanimation/render-box/releases/download/showcase-v0.2.2/chromatic-caustics-720.mp4">Watch</a> · <a href="https://github.com/enlightenanimation/render-box/releases/download/showcase-v0.2.2/chromatic-caustics-src.tar.gz">Source</a> · <a href="docs/styles/shader-and-generative.md">Style</a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="docs/styles/pixel-art.md"><img src="docs/media/loop-pixel-harbor-night.webp" width="100%" alt="Harbor Crossing, 23:40: 16-bit pixel art night harbor with ferry lights reflecting on dark water"></a><br><b>Harbor Crossing, 23:40</b> — <i>16-bit pixel art scenery loop</i><br>Query: <code>pixel art scenery loop palette lock 16-bit</code> · <code>sandbox.run</code> + <code>image.palette_lock</code> (24 hue-shifted colors, 0 off-palette px)<br><a href="https://github.com/enlightenanimation/render-box/releases/download/showcase-v0.2.2/pixel-harbor-night-720.mp4">Watch</a> · <a href="https://github.com/enlightenanimation/render-box/releases/download/showcase-v0.2.2/pixel-harbor-night-src.tar.gz">Source</a> · <a href="docs/styles/pixel-art.md">Style</a></td>
+<td width="50%" valign="top"><a href="docs/styles/kinetic-typography.md"><img src="docs/media/loop-swiss-world-merge.webp" width="100%" alt="How a World Merges: Swiss International Grid kinetic typography explaining versioned world branching and merging"></a><br><b>How a World Merges</b> — <i>Swiss International Grid &amp; kinetic typography</i><br>Query: <code>swiss international grid kinetic typography mask reveal</code> · <code>web.capture</code> + <code>measure.layout</code> (100% OCR, 0 overlaps)<br><a href="https://github.com/enlightenanimation/render-box/releases/download/showcase-v0.2.2/swiss-world-merge-720.mp4">Watch</a> · <a href="https://github.com/enlightenanimation/render-box/releases/download/showcase-v0.2.2/swiss-world-merge-src.tar.gz">Source</a> · <a href="docs/styles/kinetic-typography.md">Style</a></td>
+</tr>
+</table>
 
 An agent finds out how to make a thing by searching the index, and keeps the work in a versioned world.
 
@@ -122,6 +141,12 @@ python -m render.cli setup --only typst fonts
 python -m render.cli serve
 ```
 
+In a second terminal (in the same checkout), get a key with:
+
+```bash
+export RENDER_KEY="$(python3 -m render.cli key)"
+```
+
 See [Self-hosting](docs/self-hosting.md) for the Docker image and native setup options.
 
 </details>
@@ -129,7 +154,7 @@ See [Self-hosting](docs/self-hosting.md) for the Docker image and native setup o
 **2 · Get a key for your agent.** In a second terminal, in the same folder:
 
 ```bash
-export RENDER_KEY="$(python3 -m render.cli key)"
+export RENDER_KEY="$(uvx render-box key)"
 ```
 
 **3 · Ask for a render.** Open your agent in the repository folder and paste:
@@ -157,6 +182,25 @@ as `call_start` or `world_change`.
 | **A script**, or an agent that runs commands | `render <noun> <verb>` on the command line, or plain HTTP | Every step of the first-render page over plain HTTP, on a Mac |
 
 [Connect an AI agent](docs/agents.md) shows the commands we ran, the tools the agent gets and one complete call.
+
+## Self-host free or run on Cloud Render Box
+
+| | Self-hosted (open source) | [Superdirector Cloud Render Box](https://superdirector.app/render) |
+| :-- | :-- | :-- |
+| **License & price** | Apache-2.0, free forever on your laptop or server | Hosted pay-as-you-go service on Spot & On-Demand GPUs |
+| **Hardware** | Runs on CPU (Linux, macOS, Windows, Docker); no GPU needed | NVIDIA L4 24 GB and RTX PRO 6000 96 GB, zero CUDA setup |
+| **Tools & models** | Full open engine, Knowledge Index, versioned worlds, Blender, FFmpeg, Typst, Chromium, SAM 2.1, Grounding DINO, Depth Anything | Everything in the open engine plus hosted GPU-exclusive models (SeedVR2 3B upscale, lip sync, relighting, directed voices, grade matching, FILM interpolation) |
+
+Measured wall time and machine cost per job (Spot / On-Demand, from [docs/gpu-benchmark.md](docs/gpu-benchmark.md)):
+
+| Operation | 16-vCPU CPU | NVIDIA L4 24 GB | RTX PRO 6000 96 GB |
+| :-- | :-- | :-- | :-- |
+| Blender Cycles, glass scene | `141.1s` (`1.59¢` / `2.65¢`) | `13.9s` (`0.26¢` / `0.44¢`) | `4.2s` (`0.20¢` / `0.52¢`) |
+| Interpolation (FILM) | `351.0s` (`3.95¢` / `6.59¢`) | `18.5s` (`0.35¢` / `0.59¢`) | `6.1s` (`0.29¢` / `0.76¢`) |
+| Upscale (SeedVR2 3B) | GPU only | `49.2s` (`0.94¢` / `1.57¢`) | `14.7s` (`0.71¢` / `1.84¢`) |
+| Tracking (SAM 2.1) | `69.6s` (`0.78¢` / `1.31¢`) | `29.0s` (`0.55¢` / `0.92¢`) | `11.8s` (`0.57¢` / `1.48¢`) |
+
+See [Self-hosting](docs/self-hosting.md) to run your own server, or try [Superdirector Cloud Render Box](https://superdirector.app/render) when you want managed GPUs.
 
 ## How it fits together
 
@@ -250,7 +294,7 @@ code, and the music is made from free samples. All sources are credited in
 </tr>
 </table>
 
-[All films and how each one is built](docs/films.md)
+[All films and how each one is built](docs/films.md) &nbsp;·&nbsp; [Beyond photoreal 3D showcase](#beyond-photoreal-3d--built-from-the-knowledge-index)
 
 ### Pre-vis and real-person workflow
 

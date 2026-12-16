@@ -425,7 +425,7 @@ from .protocol import (KEEP_WARM_MAX_S, KEEP_WARM_S, LINE_MAX_S, OUTPUT_MAX_BYTE
                        TERMINAL_STATES, UPLOAD_DEFAULT_SCOPE, canonical_sha256, egress_triple, inputs_sha256, is_error_code, iso, joined,
                        request_sha256, unix_of, upload_scope)
 from .tiers.base import SHARED_DELETE_S, CreateRefused, Slot, TierHandle, batch_job_record
-from .lease import SKEW_S
+from .lease import LedgerFenced, SKEW_S
 from . import run_record
 from .world import scope_of, touched
 
@@ -3064,6 +3064,11 @@ class Dispatcher:
                                refuse=lambda error: self._settle(rec, "failed", error),
                                elsewhere=lambda: self._call_settled_elsewhere(rec),
                                asked=lambda what: self.cancel(rec.call_id))
+        elif rec.parent is None:
+            try:
+                await held
+            except LedgerFenced:
+                return
         else:
             await held
 
@@ -3071,6 +3076,15 @@ class Dispatcher:
 
     async def _off(self, fn: Callable[..., Any], *args: Any) -> Any:
         return await asyncio.get_running_loop().run_in_executor(None, fn, *args)
+
+    def _ledger_files(self) -> LedgerFiles | None:
+        files = getattr(self.ledger, "files", None)
+        return files if isinstance(files, LedgerFiles) else None
+
+    def _check_ledger_fence(self) -> None:
+        files = self._ledger_files()
+        if files is not None:
+            files.check_fence()
 
     async def _leased(self, kind: str, unit: str, ended: Callable[[], bool], work: Any, *,
                       key: tuple[str, str, str], refuse: Callable[[dict[str, Any]], Any],
@@ -3088,6 +3102,11 @@ class Dispatcher:
         lease = None
         reserved = False
         while lease is None:
+            try:
+                await self._off(self._check_ledger_fence)
+            except LedgerFenced:
+                work.close()
+                return
             if ended():
                 work.close()
                 return
@@ -3120,6 +3139,12 @@ class Dispatcher:
             while not task.done():
                 await asyncio.sleep(self.leases.ttl_s / 3)
                 try:
+                    await self._off(self._check_ledger_fence)
+                except LedgerFenced:
+                    fenced[0] = True
+                    task.cancel()
+                    return
+                try:
                     renewed = await self._off(self.leases.renew, box[0])
                 except Exception:  # noqa: BLE001 - skipped; the lease still runs to its until
                     continue
@@ -3137,6 +3162,8 @@ class Dispatcher:
         renewer = asyncio.ensure_future(renew())
         try:
             await task
+        except LedgerFenced:
+            fenced[0] = True
         except asyncio.CancelledError:
             if not fenced[0]:
                 raise
@@ -3144,6 +3171,10 @@ class Dispatcher:
             renewer.cancel()
             if ended() and not fenced[0]:
                 try:
+                    files = self._ledger_files()
+                    if files is not None:
+                        await files.settled()
+                        await self._off(files.check_fence)
                     await self._off(self.leases.end, box[0])
                 except Exception:  # noqa: BLE001 - a lease left behind lapses by itself
                     pass
@@ -3165,6 +3196,8 @@ class Dispatcher:
                 await self._continue(rec, tier)
             else:
                 await self._attempts(rec, tier)
+        except LedgerFenced:
+            raise
         except RenderRefusal as refusal:
             if rec.cancel_requested and rec.handle is None:
                 await self._settle_open_items(rec, "cancelled", None)
@@ -6262,7 +6295,10 @@ class Dispatcher:
                                elsewhere=lambda: self._session_settled_elsewhere(sess),
                                asked=lambda what: self.close_session(sess.session_id))
         else:
-            await held
+            try:
+                await held
+            except LedgerFenced:
+                return
 
     async def _run_session_held(self, sess: _Session) -> None:
         """Open the worker, wait for the scene to load, then hold it until close, idle or the hard maximum."""
@@ -6359,6 +6395,8 @@ class Dispatcher:
                                                 {"code": "SESSION_LOST", "message": "the session worker ended"})
                         return
                 await self._pause(sess, self.poll_interval_s)
+        except LedgerFenced:
+            raise
         except RenderRefusal as refusal:
             await self._end_session(sess, "failed", "open", refusal.doc() if refusal.code in (
                 "WORKER_CREATE_FAILED", "EGRESS_POLICY_UNVERIFIED", "INPUT_UNREADABLE", "INPUT_COPY_FAILED",

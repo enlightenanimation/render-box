@@ -175,3 +175,14 @@ https://wiki.laptop.org/go/Sound_samples; the piano is Splendid Grand Piano, pub
 are made again.
 
 [Watch](https://github.com/enlightenanimation/render-box/releases/download/tutorial-films-2/rain-720.mp4) ([1080p](https://github.com/enlightenanimation/render-box/releases/download/tutorial-films-2/rain.mp4)) · [How it is made](../examples/rain/README.md)
+
+## Diverse style showcase (v0.2.2)
+
+Four non-photoreal animations built by querying the live Knowledge Index — zero video-generation models, zero Blender scripts, 100% Apache-2.0.
+
+| Piece | Style guide | Knowledge Index query | Operations chain | Links |
+| :-- | :-- | :-- | :-- | :-- |
+| **Sudden Squall at Shinagawa** | [Ukiyo-e & Japanese woodblock](styles/ukiyo-e-and-japanese-woodblock.md) | `ukiyo-e woodblock great wave rain` | `sandbox.run` + `web.capture` + `measure.grade` + `media.verify` | [Watch](https://github.com/enlightenanimation/render-box/releases/download/showcase-v0.2.2/ukiyo-e-squall-720.mp4) · [Source](https://github.com/enlightenanimation/render-box/releases/download/showcase-v0.2.2/ukiyo-e-squall-src.tar.gz) |
+| **Refraction Study No. 4** | [Shader & generative](styles/shader-and-generative.md) | `raymarched signed distance field glass shader loop` | `glsl.render` + `measure.visual` (SSIM `0.99996` seamless loop) + `ffmpeg.run` + `media.verify` | [Watch](https://github.com/enlightenanimation/render-box/releases/download/showcase-v0.2.2/chromatic-caustics-720.mp4) · [Source](https://github.com/enlightenanimation/render-box/releases/download/showcase-v0.2.2/chromatic-caustics-src.tar.gz) |
+| **Harbor Crossing, 23:40** | [Pixel art](styles/pixel-art.md) | `pixel art scenery loop palette lock 16-bit` | `sandbox.run` + `image.palette_lock` (24 hue-shifted colors, 0 off-palette px) + `media.verify` | [Watch](https://github.com/enlightenanimation/render-box/releases/download/showcase-v0.2.2/pixel-harbor-night-720.mp4) · [Source](https://github.com/enlightenanimation/render-box/releases/download/showcase-v0.2.2/pixel-harbor-night-src.tar.gz) |
+| **How a World Merges** | [Kinetic typography](styles/kinetic-typography.md) | `swiss international grid kinetic typography mask reveal` | `web.capture` + `measure.layout` (100% OCR, 0 overlaps) + `sandbox.run` + `media.verify` | [Watch](https://github.com/enlightenanimation/render-box/releases/download/showcase-v0.2.2/swiss-world-merge-720.mp4) · [Source](https://github.com/enlightenanimation/render-box/releases/download/showcase-v0.2.2/swiss-world-merge-src.tar.gz) |

@@ -37,7 +37,8 @@
     "The Chain Reaction",
     "A Door Opens in the Courtyard",
     "Weather in a Jar",
-    "Rain"
+    "Rain",
+    "Diverse style showcase (v0.2.2)"
    ],
    "summary": "Eleven films, each made by code.",
    "title": "The films"
@@ -512,6 +513,7 @@
     "Is Render Box for you?",
     "Quick start",
     "Supported agents",
+    "Self-host free or run on Cloud Render Box",
     "How it fits together",
     "What it does",
     "Documentation",
