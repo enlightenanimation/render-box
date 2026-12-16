@@ -1,0 +1,34 @@
+{
+ "kind": "render.reset.v1",
+ "fixed": {},
+ "variables": [
+  {
+   "target": "qpos",
+   "uniform": {
+    "lo": [
+     -0.01
+    ],
+    "hi": [
+     0.01
+    ]
+   }
+  },
+  {
+   "target": "qvel",
+   "uniform": {
+    "lo": [
+     -0.01
+    ],
+    "hi": [
+     0.01
+    ]
+   }
+  }
+ ],
+ "reject": [],
+ "settle_steps": 0,
+ "frozen": {
+  "count": 20,
+  "seed": 0
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "kind": "render.predicate.v1",
+ "success": {
+  "and": [
+   {
+    "atom": "edge",
+    "a": 20,
+    "relation": "ON",
+    "b": 10
+   },
+   {
+    "atom": "edge",
+    "a": 21,
+    "relation": "ON",
+    "b": 10
+   }
+  ]
+ },
+ "native": {
+  "metric": "steps to finish the shared goal (efficiency improvement over one agent)",
+  "agents": 2
+ }
+}

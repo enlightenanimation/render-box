@@ -1,0 +1,11 @@
+{
+ "kind": "render.predicate.v1",
+ "form": "ours: within 1 m of the sofa",
+ "success": {
+  "atom": "distance_xy",
+  "a": "body:base_link",
+  "b": "body:sofa",
+  "lt": 1.0
+ },
+ "native": {}
+}

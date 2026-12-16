@@ -1,0 +1,16 @@
+OpenUSD Python wheel, usd-core 26.11
+
+Source: PyPI, usd-core 26.11 (uploaded 2026-10-21), the cp312 manylinux_2_28 wheel of each architecture by its PyPI
+sha256, installed into /opt/tools/gfx with --no-deps (it declares no dependency):
+- linux/amd64: usd_core-26.11-cp312-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl, 28776103 bytes,
+  sha256 c412fa1d2a5dd0c7bc65484ffe34add8f3fc7b03510867e7e019bcaf06b76177
+- linux/arm64: usd_core-26.11-cp312-none-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl, 27722662 bytes,
+  sha256 f546816f4a565731bb9e1e8c168b074cfb3c2f44131e18e8df926baeb52a2d5e
+
+Licence: LicenseRef-TOST-1.0, the Tomorrow Open Source Technology License 1.0: the Apache License 2.0 text with
+Section 6 (Trademarks) changed (OpenUSD's LICENSE.txt at tag v26.11.0). The full text, with the notices of the
+third-party code OpenUSD includes, is the wheel's own usd_core-26.11.dist-info/licenses/LICENSE.txt in
+/opt/tools/gfx. The wheel bundles oneTBB (Apache-2.0) as usd_core.libs/libtbb-*.so.12 and its own libusd_ms.
+
+The wheel has the pxr Python modules only, no usdcat or usdview. No engine operation uses it. It is available to
+scripts run by sandbox.run.

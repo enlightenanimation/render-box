@@ -1,0 +1,36 @@
+{
+ "keys": [
+  {
+   "name": "qpos_without_x",
+   "read": "qpos",
+   "slice": [
+    1,
+    null
+   ],
+   "dim": 5
+  },
+  {
+   "name": "qvel_clipped",
+   "read": "qvel",
+   "clip": [
+    -10.0,
+    10.0
+   ],
+   "dim": 6
+  }
+ ],
+ "not_in_the_form": [
+  {
+   "cameras": [
+    {
+     "name": "track",
+     "width": 480,
+     "height": 480,
+     "modalities": [
+      "rgb"
+     ]
+    }
+   ]
+  }
+ ]
+}

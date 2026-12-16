@@ -1,0 +1,20 @@
+subject_definitions:
+<Subject 1> is the invented woman in <Picture 1>: early thirties, short dark curly hair, olive skin, a mustard-yellow knit sweater, dark jeans with rolled cuffs and plain white canvas sneakers.
+<Subject 2> is the flat grey concrete rooftop at dusk in <Picture 1>, with a low concrete parapet behind her and a soft out-of-focus city skyline far below.
+
+summary:
+[reference generation] One unbroken 6-second static full-body shot: <Subject 1> stands on <Subject 2>, does one side step-touch to her right, then one big arm gesture, her right arm sweeping overhead while her left arm opens wide, and returns to rest.
+
+retention_analysis:
+<Subject 1> (appears in [Shot 1]): fully_preserved - her face, curly hair, mustard sweater, dark jeans and white sneakers are kept.
+<Subject 2> (appears in [Shot 1]): partially_preserved - the concrete roof, the parapet and the distant skyline are kept; the framing is a wide full-body view.
+
+detailed_description:
+The target video is a natural, photographic live-action shot at dusk with soft warm light, one unbroken take with no cuts and no written words anywhere.
+[Shot 1] A static eye-level wide shot on a 35mm lens, the camera locked off about five metres from her. <Subject 1> stands in the middle of <Subject 2>, facing the camera, her whole body in frame from her hair to her white sneakers, with clear space above her head and a strip of concrete below her feet. Warm low sun comes from the left, the sky is cool blue, the parapet runs behind her at hip height and the city lies far below. From 0.0 to 0.7 seconds she stands relaxed, arms loose, and gives one small bounce, knees bending and straightening. From 0.7 to 1.8 seconds she does one dance step: she lifts her right foot and steps it wide out to her right (screen left), shifts her weight onto it, then brings her left foot in to tap its toe beside her right foot; her hips sway with the step and her arms swing low and open at her sides, elbows soft. She ends about half a metre to the screen left of where she began. From 1.8 to 2.4 seconds she dips slightly at the knees. From 2.4 to 4.2 seconds she makes one big arm gesture: her right arm sweeps out sideways and up in a wide arc until it points straight up over her head, while her left arm opens out flat to the side at shoulder height; her chest lifts and she tilts her head up toward her raised hand, and she holds that open reach. From 4.2 to 5.4 seconds both arms float slowly down to her sides, and from 5.4 to 6.0 seconds she stands still, breathing, with a small smile. Her feet stay on the ground and in frame the whole time; the camera never moves.
+
+overall_soundscape:
+Light wind across the open roof, a distant low city hum, and the soft scuff of her sneakers on the concrete as she steps and taps.
+
+non_diegetic_music:
+N/A

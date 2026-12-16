@@ -1,0 +1,362 @@
+[
+ {
+  "name": "multihop-score-music-from-midi-with-soundfont",
+  "stratum": "multihop",
+  "brief": "I need to write a short music cue for my film as MIDI notes, turn it into actual audio with a general-purpose instrument bank, and then check its loudness against a target, all without being able to listen to it. What should I load first?",
+  "expected": [
+   "skill:render-box-audio"
+  ],
+  "path": [
+   "skill:render-box-audio",
+   "tool:fluidsynth"
+  ]
+ },
+ {
+  "name": "multihop-check-dialogue-take-word-timings",
+  "stratum": "multihop",
+  "brief": "Before I pick which recorded take of a line goes into the edit, I want a transcript with per-word start and end times so I can check speaking pace, pauses and whether the actor actually said the scripted words.",
+  "expected": [
+   "skill:render-box-speech"
+  ],
+  "path": [
+   "skill:render-box-speech",
+   "tool:whisper-cpp"
+  ]
+ },
+ {
+  "name": "multihop-remove-object-fill-clean-plate",
+  "stratum": "multihop",
+  "brief": "There's a lamp post in the middle of my background photo. I want to mask it out and have a model paint the empty area back in so I get a clean plate, and separately cut the actor out with transparency.",
+  "expected": [
+   "skill:render-box-cutout-inpaint"
+  ],
+  "path": [
+   "skill:render-box-cutout-inpaint",
+   "op:image.inpaint"
+  ]
+ },
+ {
+  "name": "multihop-measure-shot-type-classifier-on-unseen-clips",
+  "stratum": "multihop",
+  "brief": "We built a tool that labels each shot of an ad as filmed, AI-generated, 3D, screen recording and so on, with reasons and confidence. How do we honestly score how often those labels are right, without fooling ourselves by tuning on the same clips we test on?",
+  "expected": [
+   "verifier:shot-production-type-classification-holdout-accuracy"
+  ],
+  "path": [
+   "verifier:shot-production-type-classification-holdout-accuracy",
+   "method:reverse-engineer-a-video-per-shot-with-evidence-and-uncertainty"
+  ]
+ },
+ {
+  "name": "multihop-scripted-browsers-test-3d-landing-page",
+  "stratum": "multihop",
+  "brief": "My scroll-driven WebGL landing page looks fine in Chrome on my laptop but I'm worried about Safari and phones. I want an automated script that drives real headless browsers through every section at several screen widths and fails if the canvas is blank, something overflows or requests error out.",
+  "expected": [
+   "verifier:multi-browser-headless-page-check"
+  ],
+  "path": [
+   "verifier:multi-browser-headless-page-check",
+   "tool:playwright"
+  ]
+ },
+ {
+  "name": "multihop-game-fire-effect-sheet-with-audits",
+  "stratum": "multihop",
+  "brief": "For my retro game I want an agent to produce a looping fireball impact as a frame sheet locked to my palette, described as data instead of hand-painted frames, and an automatic battery of checks should reject any sheet with stray colours or semi-transparent pixels before export.",
+  "expected": [
+   "method:author-pixel-vfx-as-a-json-effect-spec-rendered-to-palette-locked-sheets"
+  ],
+  "path": [
+   "method:author-pixel-vfx-as-a-json-effect-spec-rendered-to-palette-locked-sheets",
+   "verifier:spritefx-checks"
+  ]
+ },
+ {
+  "name": "multihop-score-llm-written-puzzle-solvers",
+  "stratum": "multihop",
+  "brief": "I'm having a model write little Python functions that map example coloured input grids to output grids for abstract reasoning puzzles. I need a scorer that goes beyond pass/fail and tells me per colour how close the wrong answers got.",
+  "expected": [
+   "verifier:arc-grid-exact-match-and-label-iou"
+  ],
+  "path": [
+   "verifier:arc-grid-exact-match-and-label-iou",
+   "method:prompt-an-llm-to-write-a-grid-transform-program"
+  ]
+ },
+ {
+  "name": "multihop-visible-sim-window-checked-over-http",
+  "stratum": "multihop",
+  "brief": "An agent is assembling a rover in our simulator piece by piece and must stop after each part until the scene state agrees with the screenshot. How do I have it run the real app with a visible window and push commands and read results over a local port instead of clicking, without it quietly switching to an offscreen mode?",
+  "expected": [
+   "verifier:drive-and-verify-a-headful-simulator-through-its-event-api"
+  ],
+  "path": [
+   "verifier:drive-and-verify-a-headful-simulator-through-its-event-api",
+   "method:author-an-assembly-one-component-at-a-time-with-live-readback-gates"
+  ]
+ },
+ {
+  "name": "multihop-tiling-brick-surface-without-node-editor",
+  "stratum": "multihop",
+  "brief": "I want an agent to author a weathered brick wall texture for a game engine without any visual node editor: just a strict indented text file with layers of noise and patterns feeding colour and roughness outputs, where a typo in a parameter name is a hard error.",
+  "expected": [
+   "method:write-procedural-materials-as-row-and-tile-text-recipes"
+  ],
+  "path": [
+   "method:write-procedural-materials-as-row-and-tile-text-recipes",
+   "format:materialz-material"
+  ]
+ },
+ {
+  "name": "multihop-robot-sim-physics-speed-numbers",
+  "stratum": "multihop",
+  "brief": "Before swapping our robot-learning simulation over to a different GPU physics backend, I want ready-made scripts that time loading articulated robots, contacts, IMU and raycast sensors and camera rendering, so I can compare backends on CPU and GPU.",
+  "expected": [
+   "verifier:isaaclab-asset-sensor-and-render-benchmark-suites"
+  ],
+  "path": [
+   "verifier:isaaclab-asset-sensor-and-render-benchmark-suites",
+   "tool:physx"
+  ]
+ },
+ {
+  "name": "multihop-bim-and-drawing-importers-robustness",
+  "stratum": "multihop",
+  "brief": "Our viewer imports architects' building-model files plus AutoCAD drawings. How should we test the importers on real customer files we're not allowed to put in the repo, and also prove that corrupted or crafted files fail gracefully instead of crashing?",
+  "expected": [
+   "verifier:cad-file-reader-corpus-and-malformed-input-tests"
+  ],
+  "path": [
+   "verifier:cad-file-reader-corpus-and-malformed-input-tests",
+   "format:ifc"
+  ]
+ },
+ {
+  "name": "multihop-train-small-model-from-saved-agent-traces",
+  "stratum": "multihop",
+  "brief": "We have thousands of logged judge decisions and want to turn them into a small cheap model using an open training framework driven by a single config file, and I want to look at which tokens are actually trained on before spending GPU hours.",
+  "expected": [
+   "method:fine-tune-a-model-from-one-yaml-config-and-inspect-label-masks"
+  ],
+  "path": [
+   "method:fine-tune-a-model-from-one-yaml-config-and-inspect-label-masks",
+   "repo:axolotl-ai-cloud/axolotl"
+  ]
+ },
+ {
+  "name": "multihop-two-voice-conversation-audio-dataset",
+  "stratum": "multihop",
+  "brief": "I'm building training audio of two people chatting naturally, with backchannels and overlaps. I want LLM-written scripts that sound like real talk for different situations like introductions or Q&A, sharing one set of quality checks, then voiced per speaker. Which approach from that open conversation-synthesis project fits?",
+  "expected": [
+   "method:generate-spoken-dialogue-data-with-scenario-prompt-packs"
+  ],
+  "path": [
+   "method:generate-spoken-dialogue-data-with-scenario-prompt-packs",
+   "repo:maai-kyoto/maai-synth"
+  ]
+ },
+ {
+  "name": "multihop-agent-shades-flat-sprite-in-editor",
+  "stratum": "multihop",
+  "brief": "My coding agent paints directly into an open sprite editor through a plugin. The character it drew is flat; how should it add shadows and highlights so it looks rounded rather than just darker, without the colour count exploding?",
+  "expected": [
+   "method:hue-shift-shading-one-step-at-a-time"
+  ],
+  "path": [
+   "method:hue-shift-shading-one-step-at-a-time",
+   "repo:with-pebbly/aseprite-ai-artist"
+  ]
+ },
+ {
+  "name": "multihop-rough-3d-sketch-handed-to-agent",
+  "stratum": "multihop",
+  "brief": "Is there a tool where I can quickly rough out a shape with curves, lofts and extrusions in 3D, then export the layered scene file plus pictures and notes so an agent rebuilds it properly in Blender or Houdini?",
+  "expected": [
+   "repo:felixbfx/mulecreate"
+  ],
+  "path": [
+   "repo:felixbfx/mulecreate",
+   "format:usd"
+  ]
+ },
+ {
+  "name": "multihop-pyxel-playtest-mistake-fixtures",
+  "stratum": "multihop",
+  "brief": "My agent keeps writing little 8-bit Python arcade games that forget to wipe the screen each tick or mix up degrees and radians. Is there a set of known-mistake test scripts plus screenshot-to-screenshot comparison that ships with the MCP server agents use to playtest those games?",
+  "expected": [
+   "verifier:pyxel-game-anti-pattern-fixtures-and-frame-diff-checks"
+  ],
+  "path": [
+   "verifier:pyxel-game-anti-pattern-fixtures-and-frame-diff-checks",
+   "repo:kitao/pyxel-mcp"
+  ]
+ },
+ {
+  "name": "multihop-popup-diorama-flyover",
+  "stratum": "multihop",
+  "brief": "I want a 45-second promo where a camera glides over a tabletop paper city and each district's cardboard figures fold upright as we arrive, dusk falling as it goes. I'd like to build the scene with the JavaScript WebGL scene library and capture it frame by frame in a headless browser. How do I set that up?",
+  "expected": [
+   "method:film-a-pop-up-paper-map-in-one-continuous-camera-move"
+  ],
+  "path": [
+   "method:film-a-pop-up-paper-map-in-one-continuous-camera-move",
+   "tool:three"
+  ]
+ },
+ {
+  "name": "multihop-regression-suite-for-app-wrapper",
+  "stratum": "multihop",
+  "brief": "We turned a desktop audio editor into a command-line tool an agent can drive. Now I need a way to drop in small task modules, run each in its own scratch folder, and save timestamped results so I can tell whether the next version of that wrapper got worse.",
+  "expected": [
+   "verifier:task-registry-eval-runner-for-a-tool-harness"
+  ],
+  "path": [
+   "verifier:task-registry-eval-runner-for-a-tool-harness",
+   "method:wrap-a-gui-app-as-an-agent-native-cli-harness"
+  ]
+ },
+ {
+  "name": "multihop-chiptune-from-a-note-file",
+  "stratum": "multihop",
+  "brief": "Make me a short chiptune sting from code: I want to write the notes and tempo into a MIDI file with a Python library, count them back, then turn it into audio on the render machines without relying on a General MIDI soundfont.",
+  "expected": [
+   "skill:render-box-sound-synthesis"
+  ],
+  "path": [
+   "skill:render-box-sound-synthesis",
+   "tool:pretty-midi"
+  ]
+ },
+ {
+  "name": "multihop-invoice-rows-and-columns",
+  "stratum": "multihop",
+  "brief": "Scanned invoices and financial statements come out of our document-parsing CLI as reflowed paragraphs. How do I get the grids back as real rows and columns, with markdown tables inline, by finding table regions on the page first and then rebuilding the cells?",
+  "expected": [
+   "method:extract-tables-with-a-layout-model-then-cell-reconstruction"
+  ],
+  "path": [
+   "method:extract-tables-with-a-layout-model-then-cell-reconstruction",
+   "tool:xberg"
+  ]
+ },
+ {
+  "name": "multihop-score-instruction-edits",
+  "stratum": "multihop",
+  "brief": "I'm benchmarking an image model that edits pictures from text commands, the way ByteDance's unified multimodal model was evaluated. I need vision-model judge prompts that rate whether the edit followed the instruction and whether the result looks clean.",
+  "expected": [
+   "verifier:viescore-instruction-edit-judge"
+  ],
+  "path": [
+   "verifier:viescore-instruction-edit-judge",
+   "repo:bytedance-seed/bagel"
+  ]
+ },
+ {
+  "name": "multihop-mascot-matches-front-side-top",
+  "stratum": "multihop",
+  "brief": "Rebuilding a mascot in 3D from front, side and top drawings with an agent's modelling skills: how do I check each view's flat outline against the drawings, with overlap and named-point offsets per view, and keep fixing until every view passes?",
+  "expected": [
+   "verifier:multiview-silhouette-and-landmark-fit-report"
+  ],
+  "path": [
+   "verifier:multiview-silhouette-and-landmark-fit-report",
+   "repo:roble3/cc-blender-skill"
+  ]
+ },
+ {
+  "name": "multihop-gif-proof-in-pull-request",
+  "stratum": "multihop",
+  "brief": "Every pull request that changes our web UI should carry a short animated clip of the real app doing the new thing, scripted through browser automation and then encoded with a fixed palette by the usual command-line video encoder, split if it is over the attachment size.",
+  "expected": [
+   "method:record-a-truthful-browser-demo-gif-for-each-ui-change"
+  ],
+  "path": [
+   "method:record-a-truthful-browser-demo-gif-for-each-ui-change",
+   "tool:ffmpeg"
+  ]
+ },
+ {
+  "name": "multihop-reshoot-clip-from-new-angle",
+  "stratum": "multihop",
+  "brief": "I have a finished clip and want the same action as if the camera stood a bit to the left. Is there an adapter for MiniMax's reference-to-video model that takes a depth-warped render plus the original footage and re-films it from the offset viewpoint?",
+  "expected": [
+   "model:cseti/minimax-h3_ref2va-lora-crossview-warp_v1"
+  ],
+  "path": [
+   "model:cseti/minimax-h3_ref2va-lora-crossview-warp_v1",
+   "model:minimax-h3"
+  ]
+ },
+ {
+  "name": "multihop-idea-to-3d-short-with-proof",
+  "stratum": "multihop",
+  "brief": "Take my one-line idea to a finished vertical 3D animated short: lock the style and storyboard in files, build scenes with Python in the open-source 3D suite, render the frames on the cloud box's 3D render step without losing work if it restarts, and hand back a hashed report proving the final file matches the spec.",
+  "expected": [
+   "method:staged-blender-story-video-with-verified-delivery"
+  ],
+  "path": [
+   "method:staged-blender-story-video-with-verified-delivery",
+   "op:blender.render"
+  ]
+ },
+ {
+  "name": "multihop-vegetation-that-grows-on-import",
+  "stratum": "multihop",
+  "brief": "Our procedural trees and crops land in the game engine static. I want each one to ship as an Autodesk interchange file with a playable sprouting clip baked in, twigs emerging from their parent tips and leaves popping out, not floating.",
+  "expected": [
+   "method:export-generated-plants-with-growth-animation-by-default"
+  ],
+  "path": [
+   "method:export-generated-plants-with-growth-animation-by-default",
+   "format:fbx"
+  ]
+ },
+ {
+  "name": "multihop-which-commit-slowed-renders",
+  "stratum": "multihop",
+  "brief": "Cycles renders in the open-source 3D suite got slower somewhere between two builds. Is there a harness that fetches several revisions, times the same test scenes on each, and narrows the slowdown to one commit?",
+  "expected": [
+   "verifier:blender-performance-benchmark-with-revision-bisect"
+  ],
+  "path": [
+   "verifier:blender-performance-benchmark-with-revision-bisect",
+   "tool:blender"
+  ]
+ },
+ {
+  "name": "multihop-bracket-must-fit-my-calipers",
+  "stratum": "multihop",
+  "brief": "I'm printing a bracket that has to clamp a pipe I measured with calipers. I want the measurements, tolerances and clearance variants kept in their own file, the code-based solid modeller building each variant to STL, and nothing loosened just to make a check pass.",
+  "expected": [
+   "method:keep-measured-requirements-apart-from-the-parametric-model"
+  ],
+  "path": [
+   "method:keep-measured-requirements-apart-from-the-parametric-model",
+   "tool:openscad"
+  ]
+ },
+ {
+  "name": "multihop-parser-fixtures-for-ligatures",
+  "stratum": "multihop",
+  "brief": "We're writing a Rust document reader and keep breaking on encrypted files, ligatures, multi-column pages and vertical Japanese text. I want a big library of sample Acrobat documents with per-feature tests compared against markdown answers, using Pdfium as an oracle.",
+  "expected": [
+   "verifier:pdf-text-extraction-regression-fixtures"
+  ],
+  "path": [
+   "verifier:pdf-text-extraction-regression-fixtures",
+   "format:pdf"
+  ]
+ },
+ {
+  "name": "multihop-particle-sim-identical-frames",
+  "stratum": "multihop",
+  "brief": "I need a 60 fps clip of a particle swarm that comes out byte-identical every time I capture it. The plan is one self-contained web page whose drawing depends only on the time value, stepped and grabbed frame by frame. How should I structure it?",
+  "expected": [
+   "method:write-a-simulation-video-as-a-pure-function-of-time-and-capture-frames"
+  ],
+  "path": [
+   "method:write-a-simulation-video-as-a-pure-function-of-time-and-capture-frames",
+   "format:html"
+  ]
+ }
+]

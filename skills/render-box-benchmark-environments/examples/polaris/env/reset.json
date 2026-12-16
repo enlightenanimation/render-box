@@ -1,0 +1,38 @@
+{
+ "kind": "render.reset.v1",
+ "fixed": {},
+ "variables": [
+  {
+   "target": "body:marker/pos.xy",
+   "uniform": {
+    "lo": [
+     -0.07,
+     -0.12000000000000001
+    ],
+    "hi": [
+     -0.030000000000000002,
+     -0.08
+    ]
+   }
+  },
+  {
+   "target": "body:cup/pos.xy",
+   "uniform": {
+    "lo": [
+     0.08,
+     0.13
+    ],
+    "hi": [
+     0.12000000000000001,
+     0.16999999999999998
+    ]
+   }
+  }
+ ],
+ "reject": [],
+ "settle_steps": 50,
+ "frozen": {
+  "count": 20,
+  "seed": 0
+ }
+}

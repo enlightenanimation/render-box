@@ -1,0 +1,21 @@
+FluidSynth (command line only) and the MuseScore General SoundFont
+
+Source: Ubuntu 24.04's packages fluidsynth and musescore-general-soundfont, installed with --no-install-recommends.
+The versions are the ones /opt/render/apt-packages.txt lists (measured: fluidsynth 2.3.4-1build3,
+musescore-general-soundfont 0.2.1-1). Each package's copyright file is /usr/share/doc/<package>/copyright.
+
+FluidSynth: LGPL-2.1-or-later; as shipped, LGPL-2.1-or-later AND GPL-3.0-or-later, because the program is linked with
+GNU readline through its library. Its library package, libfluidsynth3, depends on GPL components of the distribution,
+among them GNU readline (libreadline8t64, GPL-3.0) and libraries whose copyright files name GPL parts (JACK, PulseAudio,
+PipeWire, libsamplerate, libsndfile, FLAC, AppArmor, SDL2). The rule in this image: FluidSynth is used only as the
+separate program /usr/bin/fluidsynth, started as its own process. Nothing in the image loads libfluidsynth into another
+process: no Python binding (pyfluidsynth, pretty_midi) is installed, and the build fails if any library or extension
+module under /opt/tools or /opt/render names libfluidsynth.
+
+SoundFont: MuseScore General (MIT; parts public domain or CC0, as the package's copyright file sets out), installed by
+the musescore-general-soundfont package at /usr/share/sounds/sf3/MuseScore_General_Full.sf3. It is installed before
+FluidSynth so that it satisfies libfluidsynth3's soundfont dependency. TimGM6mb (GPL-2.0) is never installed: the
+build fails if the timgm6mb-soundfont package is present.
+
+No engine operation uses either. Scripts run by sandbox.run can start fluidsynth, for example
+fluidsynth -ni -q -r 44100 -T wav -F out.wav /usr/share/sounds/sf3/MuseScore_General_Full.sf3 song.mid

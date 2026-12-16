@@ -1,0 +1,22 @@
+{
+ "kind": "render.reset.v1",
+ "fixed": {},
+ "variables": [],
+ "reject": [],
+ "settle_steps": 100,
+ "frozen": {
+  "count": 24,
+  "seed": 0
+ },
+ "not_in_the_form": [
+  {
+   "variable": {
+    "name": "layout",
+    "target": "body:carrot/pos",
+    "dist": "choice",
+    "values": "24 frozen layouts: carrot and plate on two of four grid corners (centre -0.16, 0.00; half edge 0.075), two carrot yaws",
+    "also": "body:plate/pos"
+   }
+  }
+ ]
+}

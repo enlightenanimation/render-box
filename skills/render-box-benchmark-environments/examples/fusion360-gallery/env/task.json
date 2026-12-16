@@ -1,0 +1,13 @@
+{
+ "answer": {
+  "kind": "program",
+  "language": "build123d",
+  "made_by": "cad.build",
+  "note": "the open kernel stands in for Fusion 360: cad.build runs the sketch-and-extrude program and points are sampled on the solid",
+  "produces": "points"
+ },
+ "goal": {},
+ "instructions": [
+  "Rebuild the target solid in inputs.target_points with sketch-and-extrude steps only: sketch a profile on a plane, extrude it, and repeat (metres)."
+ ]
+}

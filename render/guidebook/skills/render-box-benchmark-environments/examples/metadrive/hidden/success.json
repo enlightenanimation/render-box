@@ -1,0 +1,6 @@
+{"kind": "render.predicate.v1", "success": {"atom": "info", "key": "arrive_dest"},
+ "terminate": {"or": ["arrive_dest", "out_of_road", "crash_vehicle", "crash_object", "crash_human"]},
+ "reward": {"sum": [{"term": "driving", "weight": 1.0, "read": "progress along the lane this step (m)"},
+                    {"term": "speed", "weight": 0.1, "read": "speed / max speed"}],
+            "on_success": 10.0, "on_out_of_road": -5.0, "on_crash_vehicle": -5.0, "on_crash_object": -5.0},
+ "metric": "success_rate"}

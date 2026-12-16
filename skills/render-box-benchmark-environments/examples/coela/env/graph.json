@@ -1,0 +1,117 @@
+{
+ "nodes": [
+  {
+   "id": 1,
+   "class_name": "kitchen",
+   "category": "Rooms",
+   "states": [],
+   "properties": []
+  },
+  {
+   "id": 2,
+   "class_name": "livingroom",
+   "category": "Rooms",
+   "states": [],
+   "properties": []
+  },
+  {
+   "id": 10,
+   "class_name": "kitchentable",
+   "category": "Furniture",
+   "states": [],
+   "properties": [
+    "SURFACES"
+   ]
+  },
+  {
+   "id": 11,
+   "class_name": "cabinet",
+   "category": "Furniture",
+   "states": [
+    "CLOSED"
+   ],
+   "properties": [
+    "CAN_OPEN",
+    "CONTAINERS"
+   ]
+  },
+  {
+   "id": 12,
+   "class_name": "coffeetable",
+   "category": "Furniture",
+   "states": [],
+   "properties": [
+    "SURFACES"
+   ]
+  },
+  {
+   "id": 20,
+   "class_name": "plate",
+   "category": "Props",
+   "states": [],
+   "properties": [
+    "GRABBABLE"
+   ]
+  },
+  {
+   "id": 21,
+   "class_name": "cupcake",
+   "category": "Food",
+   "states": [],
+   "properties": [
+    "GRABBABLE"
+   ]
+  },
+  {
+   "id": 30,
+   "class_name": "alice",
+   "category": "Characters",
+   "states": [],
+   "properties": []
+  },
+  {
+   "id": 31,
+   "class_name": "bob",
+   "category": "Characters",
+   "states": [],
+   "properties": []
+  }
+ ],
+ "edges": [
+  {
+   "from_id": 10,
+   "relation_type": "INSIDE",
+   "to_id": 1
+  },
+  {
+   "from_id": 11,
+   "relation_type": "INSIDE",
+   "to_id": 1
+  },
+  {
+   "from_id": 12,
+   "relation_type": "INSIDE",
+   "to_id": 2
+  },
+  {
+   "from_id": 20,
+   "relation_type": "INSIDE",
+   "to_id": 11
+  },
+  {
+   "from_id": 21,
+   "relation_type": "ON",
+   "to_id": 12
+  },
+  {
+   "from_id": 30,
+   "relation_type": "INSIDE",
+   "to_id": 1
+  },
+  {
+   "from_id": 31,
+   "relation_type": "INSIDE",
+   "to_id": 2
+  }
+ ]
+}

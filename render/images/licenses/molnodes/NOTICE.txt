@@ -1,0 +1,14 @@
+Molecular Nodes 520.3.0 (blender.render's molecules), in /opt/tools/molnodes
+
+Molecular Nodes, the Blender extension for molecular data, by Brady Johnston and its contributors.
+Source: the GitHub release molecularnodes-520.3.0-linux_x64.zip (145638910 bytes, sha256
+36101b5d544e1c465fa00097253e6551504aeb6067aa8823e8c962f140586f1e), installed unmodified by Blender's own
+"extension install-file" into /opt/tools/molnodes/extensions. Code: https://github.com/BradyAJohnston/MolecularNodes.
+Licence: GPL-3.0-or-later, as its blender_manifest.toml and repository declare. It runs only inside the image's Blender
+(GPL-3.0-or-later, whose licence text ships with Blender in /opt/render/blender), for blender.render's molecules; no
+engine code links to it.
+
+The release zip carries the Python wheels the extension needs, unpacked by the same install into
+/opt/tools/molnodes/extensions/.local, each with its own licence file in its .dist-info folder: among them biotite
+(BSD-3-Clause), MDAnalysis (GPL-2.0-or-later), databpy and nodebpy (GPL-3.0-or-later), SciPy (BSD-3-Clause), pandas
+(BSD-3-Clause) and matplotlib (PSF-based Matplotlib licence).

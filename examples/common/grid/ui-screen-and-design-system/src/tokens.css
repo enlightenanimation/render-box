@@ -1,0 +1,10 @@
+:root {
+  /* Colour */
+  --bg: #F7F7F8; --surface: #FFFFFF; --text: #111827; --muted: #4B5563; --accent: #2563EB; --on-accent: #FFFFFF; --line: #E5E7EB;
+  /* Type: two sizes only */
+  --font: system-ui, sans-serif; --size-body: 17px; --size-title: 28px;
+  /* Space: the 8 px grid */
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px;
+  /* Shape and targets */
+  --radius: 12px; --target: 48px;
+}

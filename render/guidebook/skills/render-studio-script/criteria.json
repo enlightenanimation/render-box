@@ -1,0 +1,12 @@
+{
+ "gate": "script",
+ "criteria": [
+  {"id": "causality", "temporal": true, "question": "Does each beat follow from the one before it and lead to the ending image?", "anchors": {"1": "Beats could be reordered without loss", "3": "Most beats cause the next; one is a detour", "5": "Every beat is caused by the last and needed by the next"}},
+  {"id": "subtext", "question": "Do characters act on what they want instead of naming what they feel?", "anchors": {"1": "Characters state their feelings or the theme aloud", "3": "One line explains what the scene already shows", "5": "Every feeling is shown by action, choice or silence"}},
+  {"id": "carrier", "question": "Is every beat carried by picture or sound, with no caption, card, slide or interface doing the work, and is every spoken line something the picture and sound cannot already say?", "anchors": {"1": "The story only works if the words are read or heard, or several lines describe what is on screen", "3": "One beat leans on a line or on text, or one line repeats the picture", "5": "With the sound off and no text, the beats still read; with the picture off, the sound still tells where we are; no line repeats the picture"}},
+  {"id": "hook_payoff", "question": "Does the opening raise one concrete question that the ending answers?", "anchors": {"1": "No question, or it is never answered", "3": "A question is raised but answered by a line, not an image", "5": "The first image asks it and the ending image answers it"}},
+  {"id": "originality", "question": "Does the script avoid every entry in cliches.md and the default version of its premise?", "anchors": {"1": "Built on a listed cliche", "3": "One listed beat or image appears in passing", "5": "No listed cliche; the central image is specific to this story"}},
+  {"id": "type_fit", "question": "Does the script meet its content rule file (structure, budgets, hook and ending rules)?", "anchors": {"1": "Wrong shape for the type", "3": "Shape right, one rule missed", "5": "Every rule in the content file met"}},
+  {"id": "continuity", "question": "Do names, ages, props, places, time of day and who-knows-what agree with the bible? Quote the bible line for any conflict.", "anchors": {"1": "A conflict with the bible changes the story", "3": "A minor conflict (a prop, a time of day)", "5": "No conflict found"}}
+ ]
+}

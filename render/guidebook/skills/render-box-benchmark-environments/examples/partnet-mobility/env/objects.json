@@ -1,0 +1,22 @@
+{
+ "objects": [
+  {
+   "name": "cabinet_drawer",
+   "body": "cabinet_drawer",
+   "category": "drawer",
+   "role": "fixture",
+   "made_by": "carried",
+   "licence": "ours",
+   "joints": [
+    {
+     "name": "cabinet_drawer_slide",
+     "type": "slide",
+     "range": [
+      0,
+      0.2
+     ]
+    }
+   ]
+  }
+ ]
+}

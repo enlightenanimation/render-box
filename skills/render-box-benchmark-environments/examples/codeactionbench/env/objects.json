@@ -1,0 +1,14 @@
+{
+ "objects": [
+  {
+   "name": "box",
+   "body": "box",
+   "category": "box",
+   "role": "object",
+   "made_by": "carried",
+   "mass": 0.3,
+   "licence": "ours",
+   "native_made_by": "primitive (stand-in for the benchmark's own mesh)"
+  }
+ ]
+}

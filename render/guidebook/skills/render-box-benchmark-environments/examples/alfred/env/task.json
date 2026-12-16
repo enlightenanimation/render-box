@@ -1,0 +1,17 @@
+{
+ "instructions": [
+  "Put a heated potato on the counter.",
+  "Open the microwave, put the potato inside, close it, turn it on, then take the potato out and put it on the countertop."
+ ],
+ "alfred": {
+  "task_type": "pick_heat_then_place_in_recep",
+  "pddl_params": {
+   "object_target": "Potato",
+   "parent_target": "CounterTop",
+   "mrecep_target": "",
+   "toggle_target": "",
+   "object_sliced": false
+  },
+  "note": "the fields of traj_data.json's pddl_params (unverified names)"
+ }
+}

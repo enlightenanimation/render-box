@@ -1,0 +1,31 @@
+OpenImageIO 3.2.2.0 and OpenColorIO 2.6.0 (PyPI wheels, in /opt/tools/gfx)
+
+Source: pypi:openimageio==3.2.2.0 and pypi:opencolorio==2.6.0, installed unmodified with --no-deps.
+OpenImageIO: Apache-2.0 (https://github.com/AcademySoftwareFoundation/OpenImageIO, tag v3.2.2.0).
+OpenColorIO: BSD-3-Clause (https://github.com/AcademySoftwareFoundation/OpenColorIO, tag v2.6.0).
+
+How the wheels are built: OpenImageIO's pyproject.toml at v3.2.2.0 sets OpenImageIO_BUILD_MISSING_DEPS=all and
+LINKSTATIC=1, so the image libraries it uses are compiled from source and linked statically into libOpenImageIO. The
+wheel's own licence files are only LICENSE.md and THIRD-PARTY.md (pyproject.toml, wheel.license-files); the OpenColorIO
+wheel's only licence file is its LICENSE. The licence texts of the statically linked libraries are not inside either
+package, and this image does not yet ship them: several of those licences (BSD, MIT, libpng, libtiff, IJG) ask for
+their text to accompany binary copies. That text is open work; each project's licence is in its upstream repository.
+
+What can be linked in: OpenImageIO v3.2.2.0 has build recipes (src/cmake/build_*.cmake) only for Freetype (FTL or
+GPL-2.0, used under the FTL), giflib (MIT), Imath (BSD-3-Clause), libjxl (BSD-3-Clause), OpenColorIO (BSD-3-Clause),
+OpenEXR (BSD-3-Clause), OpenJPEG (BSD-2-Clause), libpng (libpng-2.0), robin-map (MIT), libtiff (libtiff), libwebp
+(BSD-3-Clause), zlib (Zlib), expat (MIT), {fmt} (MIT), libdeflate (MIT), libjpeg-turbo (IJG AND BSD-3-Clause AND Zlib),
+libultrahdr (Apache-2.0), minizip-ng (Zlib), OpenJPH (BSD-2-Clause), nanobind and pybind11 (BSD-3-Clause), pystring
+(BSD-3-Clause), yaml-cpp (MIT) and zstd (BSD-3-Clause). It has none for FFmpeg, libheif or LibRaw, and the Linux wheel
+workflow (.github/workflows/wheel.yml) installs no extra system packages before building; its before-all step only sets
+up ccache. Which of these the wheel actually contains is what library_list.txt records. The static dependencies of the
+OpenColorIO wheel have not been inventoried; OpenColorIO's build can fetch expat, yaml-cpp, pystring, Imath, minizip-ng
+and zlib, all permissive.
+
+Checked at build time: the image build asks OpenImageIO for its format plugins and libraries
+(get_string_attribute("format_list") and ("library_list")) and fails if it has an ffmpeg, heif or raw plugin or names
+FFmpeg, libav*, libheif, libde265, x264, x265, OpenH264 or LibRaw. The build also fails if any library under the venvs or
+/opt/tools/gltf carries x264 or x265, or is an FFmpeg configured with --enable-gpl, --enable-nonfree, libx264 or libx265.
+The list OpenImageIO reported in this image is library_list.txt in this folder.
+
+No engine operation uses them. They are available to scripts run by sandbox.run.

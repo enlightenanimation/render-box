@@ -1,0 +1,12 @@
+{
+ "kind": "render.predicate.v1",
+ "success": {
+  "atom": "on",
+  "a": "body:akita_black_bowl_1",
+  "region": "plate_1_top"
+ },
+ "native": {
+  "bddl_goal": "(On akita_black_bowl_1 plate_1)",
+  "perturbations": "camera, robot initial state, language, light, background, sensor noise, object layout"
+ }
+}

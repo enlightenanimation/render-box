@@ -1,0 +1,323 @@
+[
+ {
+  "name": "op-flubbed-line-swap",
+  "stratum": "op",
+  "brief": "There's one fluffed line in the finished film's soundtrack. I recorded a new take; drop it in so it sits like the original and still fits the actor's mouth.",
+  "expected": [
+   "op:audio.adr"
+  ]
+ },
+ {
+  "name": "op-plaza-pedestrians",
+  "stratum": "op",
+  "brief": "I need a few hundred extras walking across a station concourse to their exits without bumping into each other or the pillars, as per-frame positions I can animate.",
+  "expected": [
+   "op:crowd.run"
+  ]
+ },
+ {
+  "name": "op-bracket-from-script",
+  "stratum": "op",
+  "brief": "Write a mounting bracket with two bolt holes and a fillet as a Python script with dimensions in mm, and get a solid model I can export for machining.",
+  "expected": [
+   "op:cad.build"
+  ]
+ },
+ {
+  "name": "op-music-lands-on-cuts",
+  "stratum": "op",
+  "brief": "The edit is locked. Work out the tempo so the music's downbeats land on the hard cuts and on the moment the door slams.",
+  "expected": [
+   "op:score.from_cuts"
+  ]
+ },
+ {
+  "name": "op-vr-sound-placement",
+  "stratum": "op",
+  "brief": "Place footsteps behind the viewer and a helicopter overhead, and give me a headphone version plus an ambisonic bed for a 360 video.",
+  "expected": [
+   "op:sound.spatial"
+  ]
+ },
+ {
+  "name": "op-choppy-12fps-clip",
+  "stratum": "op",
+  "brief": "This stop-motion clip was shot at 12 frames a second and looks jerky. Can new in-between frames be generated so it plays at 48?",
+  "expected": [
+   "op:video.interpolate"
+  ]
+ },
+ {
+  "name": "op-rerun-without-cache-proof",
+  "stratum": "op",
+  "brief": "How can I prove that running exactly the same render call a second time, with nothing cached, gives the same outputs?",
+  "expected": [
+   "op:measure.replay"
+  ]
+ },
+ {
+  "name": "op-tune-sim-to-recording",
+  "stratum": "op",
+  "brief": "I have a recorded trajectory of a pendulum swinging. Tune damping and mass in my MJCF model, within limits, until its simulated swing matches the recording.",
+  "expected": [
+   "op:physics.fit"
+  ]
+ },
+ {
+  "name": "op-grade-to-reference-still",
+  "stratum": "op",
+  "brief": "Make my drone footage take on the colour look of this film still, and give me the result as a LUT I can keep adjusting in my editor.",
+  "expected": [
+   "op:video.grade_match"
+  ]
+ },
+ {
+  "name": "op-same-person-voice-check",
+  "stratum": "op",
+  "brief": "Is the voice in this new interview recording the same person as in last year's clip? I want a similarity score, not a transcript.",
+  "expected": [
+   "op:audio.speaker_match"
+  ]
+ },
+ {
+  "name": "skill-ocr-scanned-invoices",
+  "stratum": "skill",
+  "brief": "I have scanned receipts and some PDFs and need the printed text pulled out reliably, with some way to prove the read is right.",
+  "expected": [
+   "skill:render-box-read-text"
+  ]
+ },
+ {
+  "name": "skill-bodymovin-two-renderers",
+  "stratum": "skill",
+  "brief": "I exported an After Effects animation as JSON with the Bodymovin plugin. Render it two independent ways and show the two agree before I put it in a shot.",
+  "expected": [
+   "skill:render-box-lottie-thorvg"
+  ]
+ },
+ {
+  "name": "skill-story-ideas-first",
+  "stratum": "skill",
+  "brief": "We're starting a short animated film from scratch. Before any script, help me draft a handful of one-sentence story ideas, thinking about the final image first.",
+  "expected": [
+   "skill:render-studio-premise"
+  ]
+ },
+ {
+  "name": "skill-conflicting-edits-settle",
+  "stratum": "skill",
+  "brief": "Two agents changed the same scene file on separate branches and the automatic combine stopped with conflicts. How do I finish it?",
+  "expected": [
+   "skill:render-box-merge"
+  ]
+ },
+ {
+  "name": "skill-light-before-textures",
+  "stratum": "skill",
+  "brief": "How do I light each shot on untextured grey models and prove the contrast between main and fill light and the colour temperatures with numbers?",
+  "expected": [
+   "skill:render-studio-lighting"
+  ]
+ },
+ {
+  "name": "skill-speech-start-stop-second-transcript",
+  "stratum": "skill",
+  "brief": "In a long podcast recording I need to find exactly where people start and stop talking, and get a second transcript from a different model to cross-check the first.",
+  "expected": [
+   "skill:render-box-speech-recognition-detail"
+  ]
+ },
+ {
+  "name": "skill-frames-look-like-slides",
+  "stratum": "skill",
+  "brief": "Reviewers say some frames in our animated short look like a slide deck or a web card. What is the rule, and how is it checked?",
+  "expected": [
+   "skill:render-studio-frames-are-film"
+  ]
+ },
+ {
+  "name": "skill-seeded-terrain-same-everywhere",
+  "stratum": "skill",
+  "brief": "Generate hills and scattered rocks from a seed so that the preview tool and the final renderer draw exactly the same landscape.",
+  "expected": [
+   "skill:render-box-procedural"
+  ]
+ },
+ {
+  "name": "method-blank-long-screenshot",
+  "stratum": "method",
+  "brief": "Long screenshots of my landing page come out empty below the fold where the WebGL hero and lazy images load. How do I get a dependable capture of the whole page?",
+  "expected": [
+   "method:stitched-full-page-capture"
+  ]
+ },
+ {
+  "name": "method-gif-cover-no-jump",
+  "stratum": "method",
+  "brief": "I want an animated thumbnail that repeats forever with no visible jump where it restarts, and the first frame should show the finished picture.",
+  "expected": [
+   "method:make-a-seamless-looping-cover-with-a-rotated-start-and-measured-seam"
+  ]
+ },
+ {
+  "name": "method-livecoded-track-offline",
+  "stratum": "method",
+  "brief": "I wrote a live-coded cyclic music pattern as one JavaScript expression in a browser REPL. How do I check it parses and will play without fetching sample packs from the internet?",
+  "expected": [
+   "method:check-a-strudel-pattern-offline-with-the-repl-parser"
+  ]
+ },
+ {
+  "name": "method-robot-demo-live-in-browser",
+  "stratum": "method",
+  "brief": "Instead of a baked video, I want the robot arm demo on our site to replay live in the browser from a saved run of my controller.",
+  "expected": [
+   "method:record-mujoco-rollouts-as-qpos-for-a-live-browser-simulator"
+  ]
+ },
+ {
+  "name": "method-logo-ring-fills-solid",
+  "stratum": "method",
+  "brief": "My emblem's inner ring shows as a hole in one SVG renderer and filled solid in another, with identical path data. Why?",
+  "expected": [
+   "method:choose-the-fill-rule-for-a-nested-vector-emblem"
+  ]
+ },
+ {
+  "name": "method-sort-meshes-before-rigging",
+  "stratum": "method",
+  "brief": "Before sending a folder of models to an automatic skeleton service, how should I sort humans from four-legged animals and plain props, and reject the ones it cannot handle?",
+  "expected": [
+   "method:route-and-gate-auto-rigging-by-subject-class"
+  ]
+ },
+ {
+  "name": "method-price-on-end-card-misspelled",
+  "stratum": "method",
+  "brief": "The generated video ad keeps garbling the price and the legal disclaimer on the end card. How should text that must be exactly right get into the frame?",
+  "expected": [
+   "method:render-exact-text-deterministically-and-composite-it"
+  ]
+ },
+ {
+  "name": "verifier-flag-morphing-clip-cheaply",
+  "stratum": "verifier",
+  "brief": "A cheap check to flag a generated clip that suddenly jumps or warps mid-shot, before I pay for a proper model review?",
+  "expected": [
+   "verifier:consecutive-frame-difference-prescreen"
+  ]
+ },
+ {
+  "name": "verifier-multi-plate-print-package-check",
+  "stratum": "verifier",
+  "brief": "Check my multi-plate, multi-colour print package (instances, transforms, plate limits) before I publish it on a 3D printing model site.",
+  "expected": [
+   "verifier:makerworld-3mf-plate-validator"
+  ]
+ },
+ {
+  "name": "verifier-does-mix-grader-catch-faults",
+  "stratum": "verifier",
+  "brief": "How do I know my automatic soundtrack grader really catches a mix that is muffled, in mono, or far too quiet?",
+  "expected": [
+   "verifier:soundtrack-critique-scorecard-against-known-bad-mixes"
+  ]
+ },
+ {
+  "name": "verifier-skin-weights-collision-gate",
+  "stratum": "verifier",
+  "brief": "Before export, fail any character with vertices that have no skin weights or too many bone influences, negative scale, or collision shapes that aren't closed.",
+  "expected": [
+   "verifier:blender-delivery-mesh-validate"
+  ]
+ },
+ {
+  "name": "tool-timeline-edit-framework",
+  "stratum": "tool",
+  "brief": "Which open framework renders a video edit described as a timeline of clips and filters, the engine that apps like Shotcut and Kdenlive sit on?",
+  "expected": [
+   "tool:mlt"
+  ]
+ },
+ {
+  "name": "tool-run-exported-network-cpu",
+  "stratum": "tool",
+  "brief": "What runs a neural network exported to .onnx quickly on a CPU from Python?",
+  "expected": [
+   "tool:onnxruntime"
+  ]
+ },
+ {
+  "name": "tool-python-vector-drawing-lib",
+  "stratum": "tool",
+  "brief": "Python library bound to a 2D vector graphics engine for drawing shapes and text straight to PNG or PDF.",
+  "expected": [
+   "tool:pycairo"
+  ]
+ },
+ {
+  "name": "model-change-shop-sign-wording",
+  "stratum": "model",
+  "brief": "An open model that can rewrite the Chinese and English wording on a shop sign in a photo while keeping the rest of the picture.",
+  "expected": [
+   "model:qwen/qwen-image-edit"
+  ]
+ },
+ {
+  "name": "repo-open-step-file-measure",
+  "stratum": "repo",
+  "brief": "A free desktop app to open STEP and IGES parts from a supplier, measure them and convert to STL.",
+  "expected": [
+   "repo:fougue/mayo"
+  ]
+ },
+ {
+  "name": "paper-keypoints-to-any-character",
+  "stratum": "paper",
+  "brief": "Research on moving any full-body character mesh from tracked 2D or 3D keypoints, with no skeleton and no template body.",
+  "expected": [
+   "paper:smf-animation-transfer"
+  ]
+ },
+ {
+  "name": "format-tile-map-xml",
+  "stratum": "format",
+  "brief": "What is the XML file the Tiled level editor saves, with tile layers, object layers and custom properties?",
+  "expected": [
+   "format:tmx"
+  ]
+ },
+ {
+  "name": "project-human-votes-3d-generators",
+  "stratum": "project",
+  "brief": "Where can I see a ranking of text-prompt and image-prompt 3D model generators decided by people voting between pairs?",
+  "expected": [
+   "project:3dgen-arena"
+  ]
+ },
+ {
+  "name": "negative-research-only-weights-client-ad",
+  "stratum": "negative",
+  "brief": "I want to use an image model whose weights are released for research and non-commercial use only, for a paying client's campaign. Can the box run it?",
+  "expected": [
+   "licence:cc-by-nc-4.0",
+   "licence:cc-by-nc-sa-4.0"
+  ]
+ },
+ {
+  "name": "negative-network-copyleft-clipper",
+  "stratum": "negative",
+  "brief": "Can you install a vertical-clip app licensed under the Affero GPL into the render image so I can call it from my workflow?",
+  "expected": [
+   "licence:agpl-3.0"
+  ]
+ },
+ {
+  "name": "negative-repo-with-no-license-file",
+  "stratum": "negative",
+  "brief": "I found a great GitHub repo for my effect but it has no license file at all. Can the engine run it for me?",
+  "expected": [
+   "licence:unknown"
+  ]
+ }
+]

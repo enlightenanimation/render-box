@@ -1,0 +1,18 @@
+{
+ "kind": "render.predicate.v1",
+ "success": {
+  "atom": "distance",
+  "a": "body:needle",
+  "b": "site:entry_1",
+  "lt": 0.01
+ },
+ "native": {
+  "success": "task 2: the needle is driven from the entry to the exit point within position and angle thresholds",
+  "threshold": "unverified: 0.01 m is ours"
+ },
+ "not_in_the_form": [
+  {
+   "atom": "the needle passes from entry_1 to exit_1"
+  }
+ ]
+}

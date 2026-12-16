@@ -1,0 +1,13 @@
+{
+ "instructions": [
+  "Together, put the plate and the cupcake on the kitchen table."
+ ],
+ "action_vocabulary": [
+  "walk",
+  "grab",
+  "putback",
+  "open",
+  "close",
+  "send_message"
+ ]
+}

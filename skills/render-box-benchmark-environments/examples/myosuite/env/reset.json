@@ -1,0 +1,26 @@
+{
+ "kind": "render.reset.v1",
+ "fixed": {},
+ "variables": [],
+ "reject": [],
+ "settle_steps": 0,
+ "frozen": {
+  "count": 50,
+  "seed": 0
+ },
+ "not_in_the_form": [
+  {
+   "fixed": {
+    "state": "model default"
+   }
+  },
+  {
+   "variable": {
+    "target": "target:r_elbow_flex",
+    "dist": "uniform",
+    "lo": 0.0,
+    "hi": 2.27
+   }
+  }
+ ]
+}

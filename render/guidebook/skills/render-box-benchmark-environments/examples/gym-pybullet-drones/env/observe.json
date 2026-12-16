@@ -1,0 +1,24 @@
+{
+ "keys": [
+  {
+   "name": "position",
+   "read": "body:drone/pos",
+   "dim": 3
+  },
+  {
+   "name": "orientation_quat",
+   "read": "body:drone/quat",
+   "dim": 4
+  },
+  {
+   "name": "velocity",
+   "read": "body:drone/linvel",
+   "dim": 3
+  },
+  {
+   "name": "angular_velocity",
+   "read": "body:drone/angvel",
+   "dim": 3
+  }
+ ]
+}

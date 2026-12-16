@@ -1,0 +1,34 @@
+{
+  "schema": "studio.props.v1",
+  "props": [
+    {
+      "id": "calendar_page",
+      "text": "14",
+      "words": [
+        "14"
+      ],
+      "lit": true,
+      "lit_by": "morning sun from the window, frame left",
+      "in_perspective": true,
+      "surface": "paper tear-off calendar on the kitchen wall, 30 cm tall",
+      "shots": [
+        "S05"
+      ]
+    },
+    {
+      "id": "tide_table",
+      "text": "HIGH LOW",
+      "words": [
+        "HIGH",
+        "LOW"
+      ],
+      "lit": true,
+      "lit_by": "the lamp's sweep, once every 6 s",
+      "in_perspective": true,
+      "surface": "printed sheet pinned inside the lamp room door, curling at one corner",
+      "shots": [
+        "S11"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+ "kind": "render.predicate.v1",
+ "success": {
+  "atom": "distance",
+  "a": "body:block",
+  "b": "site:fixture_slot",
+  "lt": 0.01
+ },
+ "native": {
+  "success": "the block's pose is within 0.01 m and 15 degrees of the fixture's (ravens tasks/task.py)",
+  "metric": "partial reward by matched poses"
+ }
+}

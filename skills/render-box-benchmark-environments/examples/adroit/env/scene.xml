@@ -1,0 +1,32 @@
+<!-- Adroit door: a hinged door with a latch whose bolt sits behind a catch until the handle is turned. The hand (24 joints) and arm (4) are carried. unverified: door, latch and catch geometry, the hand file's path and root body. Written, not run. -->
+<mujoco model="rb_adroit_door">
+  <compiler angle="radian"/>
+  <option timestep="0.002"/>
+  <asset>
+    <model name="robot" file="assets/robots/adroit/hand.xml"/>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.8 0.8 0.8" rgb2="0.7 0.7 0.7" width="256" height="256"/>
+    <material name="floor" texture="grid" texrepeat="6 6"/>
+  </asset>
+  <worldbody>
+    <light pos="0 0 3" dir="0 0 -1" diffuse="0.9 0.9 0.9"/>
+    <geom name="floor" type="plane" size="3 3 0.1" material="floor"/>
+    <!-- unverified: <attach model= body= prefix=> on MuJoCo 4.1.0, the carried model's body, joint and actuator names, and that no keyframe of the carried model conflicts -->
+    <body name="mount" pos="0 -0.7 0.2"><attach model="robot" body="forearm" prefix=""/></body>
+    <body name="frame" pos="-0.25 0.3 0.3">
+      <geom name="frame_post" type="box" pos="0.3 0 0" size="0.02 0.02 0.3" rgba="0.5 0.4 0.3 1"/>
+      <body name="door" pos="0.28 0 0">
+        <joint name="door_hinge" type="hinge" axis="0 0 1" range="0 1.57" damping="1" frictionloss="2"/>
+        <geom name="door_panel" type="box" pos="-0.28 0 0" size="0.28 0.015 0.3" mass="2" rgba="0.6 0.5 0.4 1"/>
+        <body name="latch" pos="-0.5 -0.06 0">
+          <joint name="latch" type="hinge" axis="0 1 0" range="0 1.8" damping="0.1" springref="0" stiffness="1"/>
+          <geom name="handle" type="capsule" fromto="0 0 0 0.12 0 0" size="0.012" mass="0.1"/>
+          <geom name="bolt" type="box" pos="-0.04 0.075 0" size="0.03 0.005 0.01" mass="0.05"/>
+          <site name="S_handle" pos="0.06 0 0" size="0.01"/>
+        </body>
+      </body>
+      <geom name="catch" type="box" pos="-0.3 0.03 0" size="0.02 0.03 0.04" rgba="0.5 0.4 0.3 1"/>
+    </body>
+    <body name="fixed_aim" pos="0 0.1 0.3"/>
+    <camera name="fixed" pos="0.9 -0.7 0.7" mode="targetbody" target="fixed_aim"/>
+  </worldbody>
+</mujoco>

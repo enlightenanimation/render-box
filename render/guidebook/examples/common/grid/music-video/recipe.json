@@ -1,0 +1,109 @@
+{
+ "what": "Smallest useful music video: a beat map, a cut plan, held stills cut on beats, the untouched song under them.",
+ "world_source": [
+  "song.wav",
+  "shots.json",
+  "beats.sh",
+  "beats.py",
+  "plan_cuts.py",
+  "stills/s01.png ... s08.png"
+ ],
+ "calls": [
+  {
+   "step": 1,
+   "op": "media.probe",
+   "why": "length and sample rate of song.wav"
+  },
+  {
+   "step": 2,
+   "op": "sandbox.run",
+   "params": {
+    "runtime": "bash",
+    "entry": "beats.sh"
+   },
+   "outputs": [
+    "out/song/beats.json",
+    "out/plan.json"
+   ]
+  },
+  {
+   "step": 3,
+   "op": "ffmpeg.run",
+   "why": "one clip per still, held for (end_frame - start_frame) frames",
+   "params": {
+    "args": [
+     "-loop",
+     "1",
+     "-framerate",
+     "30",
+     "-i",
+     "stills/s01.png",
+     "-frames:v",
+     "<end_frame - start_frame>",
+     "-vf",
+     "scale=512:-2,format=yuv420p",
+     "-c:v",
+     "libopenh264",
+     "out/s01.mp4"
+    ]
+   },
+   "note": "unverified: that -loop and -frames:v are on the option allowlist; send the eight stills as items of one call"
+  },
+  {
+   "step": 4,
+   "op": "media.concat",
+   "why": "join the clips in plan order",
+   "params": {
+    "clips": [
+     {
+      "input": "s01.mp4"
+     },
+     {
+      "input": "s02.mp4"
+     }
+    ],
+    "fps": 30,
+    "width": 512,
+    "height": 512
+   },
+   "note": "parameter names read in render_ops; it re-encodes, so clip lengths must be whole frames at fps; output out/output.mp4. It can also cut: {input, in_s, out_s}."
+  },
+  {
+   "step": 5,
+   "op": "measure.cuts",
+   "params": {
+    "video": "animatic.mp4",
+    "cuts": "<cuts_s from out/plan.json>",
+    "tolerance_frames": 1
+   }
+  },
+  {
+   "step": 6,
+   "op": "ffmpeg.run",
+   "why": "mux the untouched master",
+   "params": {
+    "args": [
+     "-i",
+     "animatic.mp4",
+     "-i",
+     "song.wav",
+     "-map",
+     "0:v",
+     "-map",
+     "1:a",
+     "-c:v",
+     "copy",
+     "-c:a",
+     "aac",
+     "-shortest",
+     "out/video.mp4"
+    ]
+   }
+  },
+  {
+   "step": 7,
+   "op": "media.verify",
+   "why": "container, streams and duration"
+  }
+ ]
+}

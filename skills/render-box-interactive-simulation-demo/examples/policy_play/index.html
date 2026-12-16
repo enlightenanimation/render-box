@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Policy play</title>
+<!-- onnxruntime-web, MIT licence, pinned by version. Swap the scene below for the page kit's MuJoCo model
+     (a quadruped or humanoid) and keep the policy loop: observation vector in, action vector out. -->
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+<style>
+  body { margin: 0; background: #111; color: #ddd; font: 14px system-ui, sans-serif; }
+  canvas { display: block; margin: 12px auto; background: #1b1b1b; }
+  p { text-align: center; }
+</style>
+</head>
+<body>
+<canvas id="view" width="480" height="320"></canvas>
+<p id="status">loading policy.onnx</p>
+<script>
+// A pendulum on a motor stands in for the robot: state [angle, velocity], one torque action in [-1, 1].
+// With ./policy.onnx beside the page (input: float32 [1, obs], output: float32 [1, act], as rl.train writes it),
+// the policy drives; without it a PD controller does, so interactive.play can still check the page.
+const ORT_VERSION = "1.20.1";
+const sim = { q: 2.6, v: 0, t: 0, torque: 0, push: 0 };
+const PARAMS = { g: 9.81, l: 1.0, m: 1.0, damping: 0.05, maxTorque: 12, dt: 1 / 240 };
+let session = null, inputName = null, outputName = null, mode = "pd";
+
+function observe() { return Float32Array.from([Math.cos(sim.q), Math.sin(sim.q), sim.v / 8]); }
+
+function stepPhysics(dt) {
+  const { g, l, m, damping, maxTorque } = PARAMS;
+  const tau = Math.max(-1, Math.min(1, sim.torque)) * maxTorque + sim.push;
+  const acc = (-g / l) * Math.sin(sim.q) + (tau - damping * sim.v) / (m * l * l);
+  sim.v += acc * dt;
+  sim.q += sim.v * dt;
+  sim.t += dt;
+}
+
+function pd() {
+  const err = Math.atan2(Math.sin(sim.q - Math.PI), Math.cos(sim.q - Math.PI));
+  return -(2.5 * err + 0.6 * sim.v) / PARAMS.maxTorque * 4;
+}
+
+async function act() {
+  if (!session) { sim.torque = pd(); return; }
+  const obs = observe();
+  const out = await session.run({ [inputName]: new ort.Tensor("float32", obs, [1, obs.length]) });
+  sim.torque = out[outputName].data[0];
+}
+
+window.__game = {
+  actions: ["push_left", "push_right"],
+  step(dt) { let left = dt; while (left > 1e-9) { const h = Math.min(PARAMS.dt, left); stepPhysics(h); left -= h; } },
+  sendAction(name, down) { sim.push = down ? (name === "push_left" ? -6 : 6) : 0; },
+  getState() { return { t: sim.t, q: sim.q, v: sim.v, torque: sim.torque, mode, ort: ORT_VERSION,
+                        upright: Math.cos(sim.q) < -0.95 }; },
+};
+
+function draw() {
+  const c = document.getElementById("view").getContext("2d");
+  c.clearRect(0, 0, 480, 320);
+  const x = 240 + 110 * Math.sin(sim.q), y = 170 + 110 * Math.cos(sim.q);
+  c.strokeStyle = "#8ab4f8"; c.lineWidth = 6;
+  c.beginPath(); c.moveTo(240, 170); c.lineTo(x, y); c.stroke();
+  c.fillStyle = "#f28b82"; c.beginPath(); c.arc(x, y, 14, 0, 2 * Math.PI); c.fill();
+  c.fillStyle = "#ddd"; c.fillText(`torque ${sim.torque.toFixed(2)}  (${mode})`, 12, 20);
+}
+
+async function boot() {
+  try {
+    ort.env.wasm.wasmPaths = `https://cdn.jsdelivr.net/npm/onnxruntime-web@${ORT_VERSION}/dist/`;
+    session = await ort.InferenceSession.create("./policy.onnx", { executionProviders: ["wasm"] });
+    [inputName] = session.inputNames; [outputName] = session.outputNames; mode = "policy";
+  } catch (e) {
+    session = null; mode = "pd";
+  }
+  document.getElementById("status").textContent =
+    mode === "policy" ? "policy.onnx drives the motor; arrow keys push" : "no policy.onnx: a PD controller drives; arrow keys push";
+  let last = performance.now();
+  const frame = async (now) => {
+    const dt = Math.min((now - last) / 1000, 1 / 30); last = now;
+    await act();
+    window.__game.step(dt);
+    draw();
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+}
+
+addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") window.__game.sendAction("push_left", true);
+                                     if (e.key === "ArrowRight") window.__game.sendAction("push_right", true); });
+addEventListener("keyup", () => { window.__game.sendAction("push_left", false); });
+boot();
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+ "name": "caffeine",
+ "smiles": "CN1C=NC2=C1C(=O)N(C(=O)N2C)C",
+ "source": "SMILES as supplied",
+ "representation": "ball-and-stick",
+ "colours": "CPK"
+}

@@ -1,0 +1,18 @@
+{
+ "kind": "render.predicate.v1",
+ "success": {
+  "held": {
+   "steps": 40,
+   "of": {
+    "atom": "height",
+    "a": "body:bottle",
+    "lo": 1.01,
+    "hi": 1.11
+   }
+  }
+ },
+ "native": {
+  "success": "the object stays within a tolerance of the goal height for two seconds",
+  "tolerance": "unverified: a 0.05 m band either side is ours"
+ }
+}

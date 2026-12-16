@@ -1,0 +1,12 @@
+#!/bin/sh
+# /opt/tools/chromium/chrome-headless-shell: the open image's Chrome, which HyperFrames, mermaid-cli and web.pdf run
+# (env.sh names it as CHROME, HYPERFRAMES_BROWSER_PATH, PRODUCER_HEADLESS_SHELL_PATH and PUPPETEER_EXECUTABLE_PATH).
+# Keep this file's name: HyperFrames uses its fast HeadlessExperimental.beginFrame capture only for a binary called
+# chrome-headless-shell.
+#
+# It runs Debian 13's chromium-headless-shell (images/open/chromium.sh) on the libraries that build was linked
+# against, from /opt/tools/chromium/lib. That directory's libopenh264.so.8 is a stub whose encoder never starts
+# (images/open/noopenh264.c).
+LD_LIBRARY_PATH="/opt/tools/chromium/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export LD_LIBRARY_PATH
+exec /opt/tools/chromium/app/chromium-headless-shell "$@"

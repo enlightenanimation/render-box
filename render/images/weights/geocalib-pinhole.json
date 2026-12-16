@@ -1,0 +1,24 @@
+{
+ "name": "geocalib-pinhole",
+ "publisher": "ETH Zurich, Computer Vision and Geometry Group (cvg/GeoCalib)",
+ "licence": "CC-BY-4.0 AND Apache-2.0 (the weights under LICENSE-WEIGHTS, CC-BY-4.0; the repository's code, which GitHub declares, Apache-2.0)",
+ "licence_url": "https://github.com/cvg/GeoCalib/blob/1dedb29f94fc11b896c5f572005978aeebccd67f/LICENSE-WEIGHTS",
+ "operations": [
+  "image.calibrate"
+ ],
+ "total_bytes": 116074121,
+ "files": [
+  {
+   "path": "geocalib-pinhole.tar",
+   "url": "https://github.com/cvg/GeoCalib/releases/download/v1.0/geocalib-pinhole.tar",
+   "sha256": "86d6aeacd8bbd974c59ce39f61854e00d36911c732ad89be471476fd708722ac",
+   "bytes": 116074121
+  }
+ ],
+ "published": {
+  "first_published": "2024-09-08",
+  "precision": "day",
+  "basis": "file uploaded to release v1.0",
+  "source": "https://github.com/cvg/GeoCalib/releases/tag/v1.0"
+ }
+}

@@ -1,0 +1,25 @@
+docTR pretrained models (PyTorch)
+
+Files, unmodified, in /opt/tools/models/doctr/models/, from Mindee's docTR GitHub releases
+(https://github.com/mindee/doctr/releases/download/<tag>/<file>):
+- fast_base-688a8b34.pt (v0.8.1), 65814772 bytes, sha256 688a8b3489e9f5d0290c476c6272ec3b18de3ee646c8a0dc158203b1a9c62ace
+- db_mobilenet_v3_large-21748dd0.pt (v0.8.1), 16991778 bytes, sha256
+  21748dd02c0e40475d9ea53e72817c4f08ba90adea5231d0dc2c1a65d7d6b4e1
+- crnn_vgg16_bn-0417f351.pt (v0.12.0), 63303144 bytes, sha256
+  0417f3511f5c75369bdcbe06539853b9c2d170aa3baceb2acc454c775ddac087
+- crnn_mobilenet_v3_small_pt-3b919a02.pt (v0.3.1), 8420979 bytes, sha256
+  3b919a024482e79893bdc3819a1a5ae7003249f7b73fe0ea36ba9cebed02024b
+GitHub publishes a digest for crnn_vgg16_bn only. For the other three the sha256 was measured on the 2026-11-27
+amd64 and arm64 runs (the same on both), after their sizes (GitHub API) and the sha256 prefix docTR puts in each
+file name were checked.
+
+Licence: Apache-2.0. docTR's LICENSE at v1.2.0 is the Apache License 2.0, and Mindee releases these weights in the
+same repository. LICENSE-APACHE beside this file is the Apache License 2.0 text.
+
+Open: no statement covers the training data's terms.
+
+No engine operation uses them. They are available to scripts run by sandbox.run, with the ml venv's python-doctr
+1.2.0: set DOCTR_CACHE_DIR=/opt/tools/models/doctr, then ocr_predictor(det_arch="fast_base",
+reco_arch="crnn_vgg16_bn", pretrained=True) (or db_mobilenet_v3_large with crnn_mobilenet_v3_small) finds them there
+and downloads nothing. pypdfium2 (docTR's PDF reader) ships PDFium and its dependencies' licence texts in its own
+.dist-info folder, which the build checks.

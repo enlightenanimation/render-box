@@ -1,0 +1,12 @@
+{
+ "schema": "seed-world.expected.v2",
+ "sizes": {
+  "ci": {"width": 640, "height": 360, "samples": 4},
+  "film": {"width": 1920, "height": 1080, "samples": 80}
+ },
+ "v1": {
+  "edit": {"from": "\"gust\": 1", "to": "\"gust\": 0"},
+  "shots": [5, 6, 7, 8, 9, 10, 11],
+  "ran": ["bake", "frames", "sound", "finish"]
+ }
+}

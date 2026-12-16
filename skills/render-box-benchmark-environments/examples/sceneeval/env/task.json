@@ -1,0 +1,10 @@
+{
+ "answer": {
+  "kind": "scene",
+  "note": "{objects: [{category, min, max}]}: axis boxes in metres"
+ },
+ "goal": {},
+ "instructions": [
+  "Lay out a bedroom with one bed, two nightstands and one lamp."
+ ]
+}

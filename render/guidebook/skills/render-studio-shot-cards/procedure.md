@@ -1,0 +1,13 @@
+## Procedure in the world tree
+
+For `render-studio-shot-cards`: its page (SKILL.md beside this file) is at the skills' line budget, so its procedure lives here and is indexed with it.
+
+Search the index by keywords at any step, `docs_list {q}` then `docs_get {path}`; nothing here locks it. How the tree works: `render-box-world-tree`; settling a clash: `render-box-merge`.
+1. **Lay out the cards on trunk** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_change {world_id, write, if_version}` · check: one stub `shots/<id>.json` per shot in film order and `shots/targets.json` · search: "shot card", "shot list"
+2. **Write each scene's cards on its own branch** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_branch {world_id, name}` per scene, `cards-sc1`, `cards-sc2`, ...; `owners.json` gives each scene's card globs to its branch · check: a branch writes only its own scene's cards · search: "scene cards", "craft defaults"
+3. **Lint the numbers and the rule** · ops `sandbox.run` · world `world_call {world_id, schema, op, op_version, params, idempotency_key}` · check: the card lint and the kit's not-slide lint report no failed blocker on the branch · search: "card lint", "not slide"
+4. **Translate for the route** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_change {world_id, write, if_version}` · check: each card's prompt follows the route's skeleton · search: "route prompt", "prompt skeleton"
+5. **Assemble by merge** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_merge {world_id, theirs, if_head}` per scene branch, in film order · check: after each merge the card lint runs over all cards so far; shot ids stay unique and contiguous · search: "merge cards", "film order"
+6. **Gate and tag** · ops `sandbox.run` (a short script of yours reads the written files and asserts the check) · world `world_change {world_id, write, if_version}` writes `pipeline/stages/<id>.json` and `pipeline/gates/<id>.json`, then `world_tag {world_id, version, name, checks}` names the gated version · check: the vote passes on the merged set · search: "shot cards gate", "card vote"
+### Assemble by merge
+Scenes are built on their own branches and merged in film order; each owns `shots/<id>.json` for its shots, so merges land clean. `shots/targets.json` is trunk's: a scene that needs a different target writes its request to `inbox/`, trunk changes the targets once, and open scene branches merge trunk in. Clash rule: a card both changed is a decision of the script, which is locked: `escalate`.

@@ -1,0 +1,20 @@
+{
+ "goal": "A three-shot story in 12 seconds: someone crosses a room, finds a box, and the box is gone.",
+ "style": "clay previs animatic: one idea a shot, cuts on action, no dialogue",
+ "checks": [
+  "Each shot answers one question: who, what, then what changed",
+  "The figure's screen direction holds across the cut from shot 1 to shot 2",
+  "The whole animatic is 288 frames at 24 fps"
+ ],
+ "op": "previs.render",
+ "params": {
+  "scene": "src/scene.json",
+  "tier": "clay",
+  "render": "keys"
+ },
+ "sources": [
+  "src/look.md",
+  "src/scene.json",
+  "src/shots.md"
+ ]
+}

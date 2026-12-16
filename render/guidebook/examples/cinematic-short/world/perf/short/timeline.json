@@ -1,0 +1,157 @@
+{
+ "kind": "studio.timeline.v1",
+ "fps": 24,
+ "frames": 240,
+ "tolerance": {
+  "sync_frames": 1,
+  "line_frames": 1
+ },
+ "lanes": [
+  {
+   "id": "cam",
+   "kind": "camera",
+   "clips": [
+    {
+     "id": "S01",
+     "start": 0,
+     "end": 80,
+     "src": "previs/scene.json"
+    },
+    {
+     "id": "S02",
+     "start": 80,
+     "end": 160,
+     "src": "previs/scene.json"
+    },
+    {
+     "id": "S03",
+     "start": 160,
+     "end": 240,
+     "src": "previs/scene.json"
+    }
+   ]
+  },
+  {
+   "id": "ada.voice",
+   "kind": "voice",
+   "character": "ada",
+   "clips": [
+    {
+     "id": "L01",
+     "start": 92,
+     "end": 136,
+     "src": "voice/takes/L01.wav"
+    }
+   ]
+  },
+  {
+   "id": "ben.voice",
+   "kind": "voice",
+   "character": "ben",
+   "clips": [
+    {
+     "id": "L02",
+     "start": 172,
+     "end": 214,
+     "src": "voice/takes/L02.wav"
+    }
+   ]
+  },
+  {
+   "id": "ada.lipsync",
+   "kind": "face",
+   "character": "ada",
+   "layer": "lipsync",
+   "op": "set",
+   "clips": [
+    {
+     "id": "ls1",
+     "start": 92,
+     "end": 136,
+     "offset": 92,
+     "src": "perf/ada/face/lipsync.curves.jsonl",
+     "sync": "L01",
+     "derived_from": {
+      "path": "voice/takes/L01.wav",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ada.eyes",
+   "kind": "face",
+   "character": "ada",
+   "layer": "eyes",
+   "op": "set",
+   "clips": [
+    {
+     "id": "bl1",
+     "start": 0,
+     "end": 240,
+     "src": "perf/ada/face/eyes.curves.jsonl"
+    }
+   ]
+  },
+  {
+   "id": "ben.lipsync",
+   "kind": "face",
+   "character": "ben",
+   "layer": "lipsync",
+   "op": "set",
+   "clips": [
+    {
+     "id": "ls2",
+     "start": 172,
+     "end": 214,
+     "offset": 172,
+     "src": "perf/ben/face/lipsync.curves.jsonl",
+     "sync": "L02",
+     "derived_from": {
+      "path": "voice/takes/L02.wav",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ben.eyes",
+   "kind": "face",
+   "character": "ben",
+   "layer": "eyes",
+   "op": "set",
+   "clips": [
+    {
+     "id": "bl2",
+     "start": 0,
+     "end": 240,
+     "src": "perf/ben/face/eyes.curves.jsonl"
+    }
+   ]
+  },
+  {
+   "id": "cues",
+   "kind": "cue",
+   "clips": [
+    {
+     "id": "rain",
+     "start": 0,
+     "end": 240,
+     "src": "sound/cues/rain.cue.json"
+    },
+    {
+     "id": "pad",
+     "start": 0,
+     "end": 240,
+     "src": "sound/cues/pad.cue.json"
+    },
+    {
+     "id": "bus",
+     "start": 210,
+     "end": 240,
+     "src": "sound/cues/bus.cue.json"
+    }
+   ]
+  }
+ ]
+}

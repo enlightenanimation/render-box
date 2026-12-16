@@ -1,0 +1,92 @@
+{
+ "schema": "render.kind_proof.v1",
+ "kind": "game-cinematics",
+ "date": "2026-12-14",
+ "where": "one n2 machine, Godot 4 Compatibility renderer (farm round r1214-223146-533b)",
+ "ref": "b0940c2875",
+ "piece": "a two-shot pre-rendered Godot 4 cinematic from cut.json, 120 frames at 30 fps, Movie Maker under Xvfb",
+ "result": "pass",
+ "checks": [
+  {
+   "check": "plan: every shot has a route, a range and an owner; ranges meet with exclusive ends",
+   "pass": true,
+   "measured": {
+    "shots": [
+     [
+      "sh010",
+      0,
+      60
+     ],
+     [
+      "sh020",
+      60,
+      120
+     ]
+    ]
+   }
+  },
+  {
+   "check": "render: Movie Maker wrote one frame per planned frame",
+   "pass": true,
+   "measured": {
+    "frames": 120,
+    "planned": 120
+   }
+  },
+  {
+   "check": "sequence: cuts land on the planned frames",
+   "pass": true,
+   "measured": {
+    "found": [
+     60
+    ],
+    "planned": [
+     60
+    ],
+    "cut_diff": [
+     6.84
+    ]
+   }
+  },
+  {
+   "check": "render: no first-frame pop (frame 1 to 2 within 3x the shot's own motion)",
+   "pass": true,
+   "measured": {
+    "first": 0.118,
+    "median": 0.124
+   }
+  },
+  {
+   "check": "render: no cut flash (frame after each cut against the next, luma within 3 percent)",
+   "pass": true,
+   "measured": {
+    "luma_after_cut": [
+     [
+      60,
+      103.5,
+      103.5
+     ]
+    ]
+   }
+  },
+  {
+   "check": "sequence: the cut changes the picture (measure.visual)",
+   "pass": true,
+   "measured": {
+    "verdict": "pass",
+    "blockers_failed": [],
+    "score": 1.0
+   }
+  },
+  {
+   "check": "grade-deliver: the movie is 4 s at 960x540",
+   "pass": true,
+   "measured": {
+    "duration": 4.0,
+    "w": 960,
+    "h": 540
+   }
+  }
+ ],
+ "not_run": []
+}

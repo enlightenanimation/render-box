@@ -1,0 +1,57 @@
+{
+ "kind": "render.reset.v1",
+ "fixed": {},
+ "variables": [
+  {
+   "target": "body:trunk/pos.xy",
+   "uniform": {
+    "lo": [
+     -0.5
+    ],
+    "hi": [
+     0.5
+    ]
+   }
+  },
+  {
+   "target": "body:trunk/yaw",
+   "uniform": {
+    "lo": [
+     -3.14
+    ],
+    "hi": [
+     3.14
+    ]
+   }
+  }
+ ],
+ "reject": [],
+ "settle_steps": 0,
+ "frozen": {
+  "count": 32,
+  "seed": 0
+ },
+ "not_in_the_form": [
+  {
+   "fixed": {
+    "state": "keyframe home"
+   }
+  },
+  {
+   "variable": {
+    "target": "command",
+    "dist": "uniform",
+    "lo": [
+     -1.5,
+     -0.8,
+     -1.2
+    ],
+    "hi": [
+     1.5,
+     0.8,
+     1.2
+    ]
+   }
+  }
+ ]
+}

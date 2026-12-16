@@ -1,0 +1,28 @@
+{
+ "kind": "render.predicate.v1",
+ "form": "exact for the angle rule: 1 a step while the pole is within 12 degrees (0.2095 rad); the 2.4 m cart bound is outside this rail",
+ "reward": [
+  {
+   "atom": "joint",
+   "joint": "hinge",
+   "tolerance": {
+    "lo": -0.2095,
+    "hi": 0.2095,
+    "margin": 0
+   }
+  }
+ ],
+ "terminate": {
+  "not": {
+   "atom": "joint",
+   "joint": "hinge",
+   "lo": -0.2095,
+   "hi": 0.2095
+  }
+ },
+ "native": {
+  "reward": "1 every step",
+  "terminate": "|angle| > 12 degrees or |x| > 2.4",
+  "action": "discrete: push left or right with 10 N"
+ }
+}

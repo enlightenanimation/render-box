@@ -1,0 +1,53 @@
+{
+ "schema": "render.kind_proof.v1",
+ "kind": "print-editorial",
+ "date": "2026-12-14",
+ "where": "farm round r1214-214402-b7d7 (one n2 machine, render-farm-base-20261214-1358), open engine operations stage by stage",
+ "ref": "84a60db855",
+ "piece": "one A5 page with 3 mm bleed: a 300 ppi photo, title, deck, two-column body and a footer from the approved copy file, set in Typst",
+ "result": "pass",
+ "checks": [
+  {
+   "check": "images: placed photo at 300 ppi or more",
+   "pass": true,
+   "measured": {
+    "ppi": 300.0
+   }
+  },
+  {
+   "check": "prepress: page equals trim plus 3 mm bleed (154 x 216 mm)",
+   "pass": true,
+   "measured": {
+    "mm": [
+     154.0,
+     216.0
+    ]
+   }
+  },
+  {
+   "check": "type and proof: every word of the approved copy is on the page (OCR at 300 ppi)",
+   "pass": true,
+   "measured": {
+    "missing": [],
+    "words_read": 43,
+    "err": null
+   }
+  },
+  {
+   "check": "layout: no copy in the edge zone (3 mm bleed + 5 mm safe)",
+   "pass": true,
+   "measured": {
+    "outside": [],
+    "copy_words": 43
+   }
+  },
+  {
+   "check": "layout: no two words overlap",
+   "pass": true,
+   "measured": {
+    "overlaps": []
+   }
+  }
+ ],
+ "not_run": []
+}

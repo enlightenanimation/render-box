@@ -1,0 +1,55 @@
+{
+ "robot": "ant stand-in (IsaacGymEnvs' nv_ant names) in place of dm_control's own ant walker",
+ "actuators": [
+  "hip_1",
+  "ankle_1",
+  "hip_2",
+  "ankle_2",
+  "hip_3",
+  "ankle_3",
+  "hip_4",
+  "ankle_4"
+ ],
+ "controller": {
+  "type": "torque",
+  "map": "action * motor gear * powerScale 1.0"
+ },
+ "action": {
+  "low": [
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0
+  ],
+  "high": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "base": "torso",
+ "stand_in": {
+  "file": "assets/nv_ant.xml",
+  "real_model": "the Ant of IsaacGymEnvs (nv_ant.xml)",
+  "licence": "BSD-3-Clause (IsaacGymEnvs); joint names unverified",
+  "joint_ranges": "unverified: every joint is given -1.57 to 1.57",
+  "note": "primitive shapes with the real robot's joint and actuator names; the loader uses the real model where the machine holds it and the names and widths agree, and says which one ran",
+  "real": {
+   "model": "nv_ant",
+   "file": "nv_ant.xml",
+   "repository": "isaac-sim/IsaacGymEnvs",
+   "commit": "aeed298638a1f7b5421b38f5f3cc2d1079b6d9c3",
+   "directory": "assets/mjcf",
+   "licence": "BSD-3-Clause"
+  }
+ }
+}

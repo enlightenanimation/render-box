@@ -1,0 +1,27 @@
+MVE (Multi-View Environment) programs and mvs-texturing's texrecon, built from source
+
+Source, each at a fixed git commit (git checks every object against it; neither project publishes releases):
+- MVE: https://github.com/simonfuhrmann/mve at bf2279f161ba962072ecac85224c15e82bc5f52e. Built: makescene, sfmrecon,
+  dmrecon, scene2pset, fssrecon, meshclean, in /opt/tools/mve/bin and on PATH through /opt/tools/bin.
+- mvs-texturing: https://github.com/nmoehrle/mvs-texturing at f3374298ac959cb5afe47a14e4d35d2ac7fbdbb1. Built:
+  texrecon. Its build would clone three libraries unpinned; they are fetched at fixed commits instead:
+  nmoehrle/mve 91c0f3fde0781399b2fe872d8e52e4899274a84a, nmoehrle/rayint b62c8905f6dd11a179128517e814e0e00f9bb809
+  and dthuerck/mapmap_cpu fa526e0963ca3e431a02aa7b9e87b85ba8a8e304. Eigen is Ubuntu noble's libeigen3-dev 3.4.0
+  headers (instead of an MD5-only Eigen 3.3.2 download).
+Changes: sfmrecon is patched to use SIFT features only (upstream asks for SIFT and SURF; SURF's code carries a patent
+notice in libs/sfm and is still compiled into the library, never called by the shipped sfmrecon). The build is
+portable (no -march=native, -msse* or -mfpmath=sse). The build packages (libpng-dev, libjpeg-dev, libtiff-dev,
+libtbb-dev, libeigen3-dev, as /opt/tools/mve/share/build-apt.txt lists them) are removed after the build.
+
+Licences, as the pinned trees state them (the texts are copied from those trees into this folder at build time):
+- MVE and nmoehrle/mve: BSD-3-Clause (mve.txt). libs/mve/image_exif.cc is adapted from easyexif under BSD-2-Clause
+  (easyexif.txt, its header comment).
+- mvs-texturing: BSD-3-Clause (mvs-texturing.txt). rayint: BSD-3-Clause (rayint.txt). mapmap_cpu: BSD-3-Clause
+  (mapmap_cpu.txt), with its bundled ext/dset under the zlib licence (dset-zlib.txt).
+- Eigen 3.4.0 headers compiled into texrecon: MPL-2.0 (eigen-copyright.txt, Ubuntu's copyright file for
+  libeigen3-dev). Eigen's source is https://gitlab.com/libeigen/eigen at tag 3.4.0, and Ubuntu's source package eigen3.
+- oneTBB, dynamically linked from Ubuntu's libtbb12 (apt): Apache-2.0 (libtbb12-copyright.txt).
+- libpng, libjpeg-turbo and libtiff: the image's own runtime libraries, dynamically linked. FLAGGED: Ubuntu's libtiff6
+  depends on libjbig0 (JBIG-KIT, GPL-2.0-or-later), so it is loaded indirectly, as by the base image's libvips.
+
+No engine operation uses them. They are available to scripts run by sandbox.run.

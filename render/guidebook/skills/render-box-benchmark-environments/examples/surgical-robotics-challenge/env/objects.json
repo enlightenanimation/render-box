@@ -1,0 +1,22 @@
+{
+ "objects": [
+  {
+   "name": "phantom",
+   "body": "phantom",
+   "category": "phantom",
+   "role": "fixture",
+   "made_by": "carried",
+   "licence": "ours"
+  },
+  {
+   "name": "needle",
+   "body": "needle",
+   "category": "needle",
+   "role": "object",
+   "made_by": "carried",
+   "mass": 0.003,
+   "licence": "ours",
+   "native_made_by": "primitive (stand-in for the benchmark's own mesh)"
+  }
+ ]
+}

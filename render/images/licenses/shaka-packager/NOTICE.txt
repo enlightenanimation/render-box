@@ -1,0 +1,20 @@
+Shaka Packager 3.9.3 (static release binary)
+
+Source: the release assets of https://github.com/shaka-project/shaka-packager/releases/tag/v3.9.3, installed
+unmodified as /opt/tools/bin/packager:
+- linux/amd64: packager-linux-x64, 10289600 bytes, sha256 7a3cf35ad146fd7810b4ededab363c8a3e6121d1b2c8391f53863126186f9ee6
+- linux/arm64: packager-linux-arm64, 9741480 bytes, sha256 d3a50cecc139b54435be1bbbfba5c0ea822d9e1e7edc3531f7821fba65ceebb0
+
+Licence: BSD-3-Clause. LICENSE beside this file is the repository's LICENSE at tag v3.9.3, byte for byte.
+
+The binary is linked statically with the libraries the tag's packager/third_party builds: Abseil and Mbed TLS
+(Apache-2.0), c-ares, nlohmann/json, libxml2 and mimalloc (MIT), curl (the curl licence), libpng (libpng), libwebm and
+Protocol Buffers (BSD-3-Clause) and zlib (Zlib). Mongoose (GPL-2.0) is in the tree only for the test web server
+(packager/media/test) and is not linked into the packager program; GoogleTest is test-only too. Each linked library's
+licence file, at the submodule commit the tag pins, ships beside this file as <library>-<file> (abseil-cpp-LICENSE,
+c-ares-LICENSE.md, curl-COPYING, json-LICENSE.MIT, libpng-LICENSE, libwebm-LICENSE.TXT and PATENTS.TXT,
+libxml2-Copyright, mbedtls-LICENSE, mimalloc-LICENSE, protobuf-LICENSE, zlib-LICENSE). The build fetches them by size
+and sha256 (images/open/wave2/cli_tools.sh), because some carry their authors' email addresses.
+
+It packages and encrypts media FFmpeg has encoded (DASH and HLS); it has no encoder of its own. No engine operation
+uses it. It is available to scripts run by sandbox.run.

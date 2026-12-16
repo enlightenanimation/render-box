@@ -1,0 +1,68 @@
+{
+ "objects": [
+  {
+   "name": "obstacle_0",
+   "body": "obstacle_0",
+   "category": "obstacle",
+   "role": "fixture",
+   "made_by": "carried",
+   "licence": "ours"
+  },
+  {
+   "name": "obstacle_1",
+   "body": "obstacle_1",
+   "category": "obstacle",
+   "role": "fixture",
+   "made_by": "carried",
+   "licence": "ours"
+  },
+  {
+   "name": "obstacle_2",
+   "body": "obstacle_2",
+   "category": "obstacle",
+   "role": "fixture",
+   "made_by": "carried",
+   "licence": "ours"
+  },
+  {
+   "name": "obstacle_3",
+   "body": "obstacle_3",
+   "category": "obstacle",
+   "role": "fixture",
+   "made_by": "carried",
+   "licence": "ours"
+  },
+  {
+   "name": "obstacle_4",
+   "body": "obstacle_4",
+   "category": "obstacle",
+   "role": "fixture",
+   "made_by": "carried",
+   "licence": "ours"
+  },
+  {
+   "name": "obstacle_5",
+   "body": "obstacle_5",
+   "category": "obstacle",
+   "role": "fixture",
+   "made_by": "carried",
+   "licence": "ours"
+  },
+  {
+   "name": "obstacle_6",
+   "body": "obstacle_6",
+   "category": "obstacle",
+   "role": "fixture",
+   "made_by": "carried",
+   "licence": "ours"
+  },
+  {
+   "name": "obstacle_7",
+   "body": "obstacle_7",
+   "category": "obstacle",
+   "role": "fixture",
+   "made_by": "carried",
+   "licence": "ours"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "kind": "render.predicate.v1",
+ "success": {
+  "and": [
+   {
+    "atom": "in",
+    "a": "body:apple",
+    "region": "fridge_inside"
+   },
+   {
+    "atom": "joint",
+    "joint": "fridge_door_hinge",
+    "gt": -0.05
+   }
+  ]
+ },
+ "native": {
+  "horizon": 2000
+ }
+}

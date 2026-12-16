@@ -1,0 +1,21 @@
+{
+ "robot": "the ego vehicle the route names",
+ "controller": {
+  "type": "torque",
+  "native_type": "vehicle_control",
+  "note": "CARLA's VehicleControl: steer, throttle, brake, applied by CARLA, not by MuJoCo"
+ },
+ "action": {
+  "low": [
+   -1,
+   0,
+   0
+  ],
+  "high": [
+   1,
+   1,
+   1
+  ],
+  "read": "steer, throttle, brake"
+ }
+}

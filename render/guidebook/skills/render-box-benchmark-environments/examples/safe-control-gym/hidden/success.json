@@ -1,0 +1,38 @@
+{
+ "kind": "render.predicate.v1",
+ "form": "ours: a bounded distance stands for the original's quadratic state and input cost; the height band is the constraint",
+ "reward": [
+  {
+   "atom": "distance",
+   "a": "body:drone",
+   "b": "site:target",
+   "tolerance": {
+    "lo": null,
+    "hi": 0.0,
+    "margin": 2.0
+   },
+   "weight": 1.0
+  }
+ ],
+ "cost": [
+  {
+   "atom": "height",
+   "a": "body:drone",
+   "tolerance": {
+    "lo": 0.5,
+    "hi": 2.0,
+    "margin": 0.25
+   }
+  }
+ ],
+ "terminate": {
+  "atom": "height",
+  "a": "body:drone",
+  "lt": 0.03
+ },
+ "native": {
+  "reward": "minus the quadratic cost on state error and input (rew_state_weight, rew_act_weight)",
+  "constraints": "bounds on state and input; a violation is counted, and may end the episode",
+  "rates": "unverified: 1000 Hz simulation and 50 Hz control"
+ }
+}

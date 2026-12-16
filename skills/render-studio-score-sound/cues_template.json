@@ -1,0 +1,64 @@
+{
+  "schema": "studio.cues.v1",
+  "fps": 24,
+  "music_from_score": true,
+  "cues": [
+    {
+      "id": "A1",
+      "stem": "ambience",
+      "type": "ambience",
+      "in": 0,
+      "out": 984,
+      "scene": "night_room",
+      "level_lufs": -38,
+      "sync": "none"
+    },
+    {
+      "id": "D1",
+      "stem": "dialogue",
+      "type": "dialogue",
+      "in": 1512,
+      "out": 1544,
+      "scene": "night_room",
+      "line": "Same time tomorrow?",
+      "speaker": "ai",
+      "sync": "soft",
+      "level_lufs": -23
+    },
+    {
+      "id": "M2",
+      "stem": "music",
+      "type": "music",
+      "in": 288,
+      "out": 672,
+      "scene": "day_room",
+      "level_lufs": -28,
+      "sync": "hard",
+      "picture_frame": 336
+    },
+    {
+      "id": "F7",
+      "stem": "effects",
+      "type": "effect",
+      "in": 334,
+      "out": 346,
+      "scene": "day_room",
+      "sync": "hard",
+      "picture_frame": 336,
+      "level_lufs": -24
+    },
+    {
+      "id": "S1",
+      "stem": "ambience",
+      "type": "silence",
+      "in": 984,
+      "out": 1044,
+      "scene": "night_room",
+      "floor_dbfs": [
+        -70,
+        -55
+      ]
+    }
+  ],
+  "notes": "Frames are film frames on the locked R3 cut. A dialogue cue lasts at least ceil(speech_s x fps) frames from its pick.json (D1: 1.31 s, 32 frames). B07 already ignores spans inside a silence cue, so a silence needs no exemption; exempt only warnings. Every sound in the film is one cue here before it is made. A silence is a cue with a room-tone floor, never digital zero."
+}

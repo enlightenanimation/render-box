@@ -1,0 +1,31 @@
+{
+ "kind": "render.predicate.v1",
+ "form": "ours: a bounded distance is the reward, a fall ends the episode",
+ "success": {
+  "atom": "distance_xy",
+  "a": "body:pelvis",
+  "b": "body:target_object",
+  "lt": 1.0
+ },
+ "reward": [
+  {
+   "atom": "distance_xy",
+   "a": "body:pelvis",
+   "b": "body:target_object",
+   "tolerance": {
+    "lo": null,
+    "hi": 0.0,
+    "margin": 4.0
+   },
+   "weight": 1.0
+  }
+ ],
+ "terminate": {
+  "atom": "height",
+  "a": "body:pelvis",
+  "lt": 0.4
+ },
+ "native": {
+  "success": "unverified: the robot ends near the described object; 1 m is ours"
+ }
+}

@@ -1,0 +1,52 @@
+{
+  "schema": "studio.brief.v1",
+  "title": "Out of Tune",
+  "content_type": "short-drama",
+  "variant": "3d",
+  "logline_hint": "A piano teacher who stopped playing and the flat's AI, which only runs the humidifier.",
+  "runtime_s": 75,
+  "runtime_tolerance": 0.02,
+  "fps": 24,
+  "frames": 1800,
+  "resolution": [1920, 1080],
+  "card_s": 5,
+  "shot_cap": 22,
+  "routes_allowed": ["A", "B", "C", "E"],
+  "spoken_share_max": 0.30,
+  "audio": {
+    "silent": false,
+    "sample_rate": 48000,
+    "target_lufs": -16,
+    "tolerance_lu": 1,
+    "true_peak_dbtp": -1,
+    "lra": [4, 12]
+  },
+  "delivery": [{"name": "final.webm", "video": "vp9", "audio": "opus"}],
+  "budget": {
+    "currency": "USD",
+    "cap": 120,
+    "reserve_share": 0.4,
+    "prices_checked_on": "YYYY-MM-DD",
+    "lines": [
+      {"item": "look-dev images", "stage": "look-dev", "unit_cost": 0.125, "count": 40, "total": 5.0, "paid": true, "approved": false, "spent": 0},
+      {"item": "boards and anchors images", "stage": "boards", "unit_cost": 0.046, "count": 130, "total": 5.98, "paid": true, "approved": false, "spent": 0},
+      {"item": "table read TTS", "stage": "script", "unit_cost": 0.01, "count": 30, "total": 0.3, "paid": true, "approved": false, "spent": 0},
+      {"item": "route C drafts", "stage": "shots", "route": "C", "unit_cost": 0.375, "count": 8, "total": 3.0, "paid": true, "approved": false, "spent": 0},
+      {"item": "route C finals", "stage": "shots", "route": "C", "unit_cost": 0.75, "count": 16, "total": 12.0, "paid": true, "approved": false, "spent": 0},
+      {"item": "route B takes", "stage": "shots", "route": "B", "unit_cost": 0.5, "count": 4, "total": 2.0, "paid": true, "approved": false, "spent": 0},
+      {"item": "voice takes", "stage": "voice", "unit_cost": 0.05, "count": 20, "total": 1.0, "paid": true, "approved": false, "spent": 0},
+      {"item": "voter calls", "stage": "all gates", "unit_cost": 0.02, "count": 450, "total": 9.0, "paid": true, "approved": false, "spent": 0}
+    ]
+  },
+  "machine": {"max_parallel": 8, "cycles_benchmark": "not measured"},
+  "voters": {"families": ["family-a", "family-b", "family-c"], "paid_approved": false},
+  "human_gates": ["animatic", "mix", "grade-deliver"],
+  "frames_are_film": {"title_cards_max": 1, "credit_cards_max": 1, "cards_total_s_max": 8},
+  "assumptions": ["fps 24: request gave none", "card_s 5: one end title and one credit card"],
+  "approvals": [],
+  "allowed_licences": ["own", "CC0-1.0", "CC-BY-4.0", "MIT", "Apache-2.0", "BSD-3-Clause"],
+  "licence_ledger": [
+    {"item": "MuseScore General SoundFont", "source": "/usr/share/sounds/sf3/MuseScore_General_Full.sf3", "licence": "MIT", "use": "score render", "credit": "MuseScore General SoundFont (MIT)"},
+    {"item": "FluidSynth", "source": "/usr/bin/fluidsynth, command line", "licence": "LGPL-2.1-or-later AND GPL-3.0-or-later (with GNU readline)", "use": "score render, run as a separate program", "credit": "FluidSynth (LGPL-2.1-or-later)", "flag": "separate program"}
+  ]
+}

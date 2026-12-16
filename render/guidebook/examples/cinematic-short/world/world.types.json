@@ -1,0 +1,50 @@
+[
+ {
+  "glob": "perf/**/*.curves.jsonl",
+  "type": "curves"
+ },
+ {
+  "glob": "perf/short/timeline.json",
+  "type": "timeline"
+ },
+ {
+  "glob": "board/panels.json",
+  "type": "panels"
+ },
+ {
+  "glob": "sound/cues/*.cue.json",
+  "type": "cue"
+ },
+ {
+  "glob": "music/regions/*.region.json",
+  "type": "midi_region"
+ },
+ {
+  "glob": "previs/scene.json",
+  "type": "json"
+ },
+ {
+  "glob": "perf/*/face_track.json",
+  "type": "json",
+  "derived": true,
+  "derived_from": [
+   "perf/short/timeline.json"
+  ],
+  "recipe": "face stage: kit face-layers"
+ },
+ {
+  "glob": "render/**",
+  "type": "json",
+  "derived": true,
+  "recipe": "previs stage"
+ },
+ {
+  "glob": "music/score.mid",
+  "type": "json",
+  "derived": true,
+  "derived_from": [
+   "music/regions/*.region.json"
+  ],
+  "recipe": "sound stage: music.midi"
+ }
+]

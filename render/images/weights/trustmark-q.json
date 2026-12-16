@@ -1,0 +1,28 @@
+{
+ "name": "trustmark-q",
+ "publisher": "Adobe (Content Authenticity Initiative)",
+ "licence": "MIT",
+ "licence_url": "https://github.com/adobe/trustmark/blob/4c60b9fdb4125fca3001f0803e6890a6b55371ac/LICENSE",
+ "operations": [
+  "image.watermark",
+  "image.watermark_read"
+ ],
+ "total_bytes": 64713430,
+ "files": [
+  {
+   "path": "encoder_Q.onnx",
+   "url": "https://cai-watermark.adobe.net/watermarking/trustmark-models/encoder_Q.onnx",
+   "sha256": "19b3d1b25836130ffd78775a8f61539f993375d1823ef0e59ba5b8dffb4f892d",
+   "bytes": 17312208
+  },
+  {
+   "path": "decoder_Q.onnx",
+   "url": "https://cai-watermark.adobe.net/watermarking/trustmark-models/decoder_Q.onnx",
+   "sha256": "ee3268f057c9dabef680e169302f5973d0589feea86189ed229a896cc3aa88df",
+   "bytes": 47401222
+  }
+ ],
+ "published": {
+  "unknown": "the Q encoder and decoder are served from Adobe's model host, which shows no upload date; the TrustMark repository's releases do not carry the files"
+ }
+}

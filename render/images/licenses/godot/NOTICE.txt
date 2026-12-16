@@ -1,0 +1,22 @@
+Godot Engine 4.7.2-stable (the official Linux editor binary), and Xvfb for its Movie Maker
+
+Source: the release assets of https://github.com/godotengine/godot/releases/tag/4.7.2-stable, installed unmodified in
+/opt/tools/godot and started as /opt/tools/bin/godot:
+- linux/amd64: Godot_v4.7.2-stable_linux.x86_64.zip, 77860424 bytes, sha256 cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4
+- linux/arm64: Godot_v4.7.2-stable_linux.arm64.zip, 77008699 bytes, sha256 5dd0d86405cf7e8adf79fb6377b38ba682a2846cb378ffe5364f38c01ad29b9d
+Each zip holds the one executable. The export templates are not in the image.
+
+Licence: MIT. LICENSE.txt beside this file is the repository's LICENSE.txt at tag 4.7.2-stable, byte for byte.
+COPYRIGHT.txt beside it is the repository's COPYRIGHT.txt at the same tag (fetched at build time by its size and
+sha256, 100108 bytes, cb1980c88089573bcacd7221d777c689bb8bbd778799f24c27fca0fe5f774d6d, as it names contributors' email addresses): the copyright and licence of every
+third-party component compiled into the engine (Expat, Apache-2.0, BSD-2-Clause, BSD-3-Clause, Zlib, MPL-2.0, OFL-1.1,
+BSL-1.0, FTL, CC0-1.0, CC-BY-4.0, Unlicense and similar permissive or file-level weak copyleft licences, with their
+full texts at its end). None is GPL, AGPL or non-commercial.
+
+Movie Maker (--write-movie) needs a display, so the image carries Ubuntu 24.04's xvfb with xauth, libxcursor1 and
+libxinerama1, which Godot's X11 backend loads. Their licences are the X.Org MIT/X11-style permissive licences set out
+in /usr/share/doc/<package>/copyright; none of them names the GPL. Run it as
+xvfb-run -a -s "-screen 0 1280x720x24" godot --path <project> --rendering-driver opengl3 --write-movie out.png --fixed-fps 30 --quit-after <frames>
+(the Compatibility renderer on Mesa's llvmpipe).
+
+No engine operation uses either. They are available to scripts run by sandbox.run.

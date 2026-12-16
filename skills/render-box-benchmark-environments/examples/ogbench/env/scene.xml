@@ -1,0 +1,12 @@
+<mujoco model="ige-ant-scene">
+  <!-- the ant is the repository's assets/mjcf/nv_ant.xml, carried unchanged into env/assets/.
+       unverified: that the file compiles under MuJoCo 4.1 as it is (it was written for Isaac Gym's MJCF reader),
+       that its root body is named "torso" and that it brings its own ground plane (add one here if not) -->
+  <include file="assets/nv_ant.xml"/>
+  <option timestep="0.0083333333"/>
+  <worldbody>
+    <site name="goal" pos="3 0 0.3" size="0.3" rgba="0 1 0 0.4"/>
+    <light pos="0 0 6" directional="true"/>
+    <camera name="side" pos="0 -6 2" xyaxes="1 0 0 0 0.3 1"/>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,16 @@
+{
+  "schema": "studio.audio_sheet_in.v1",
+  "fps": 24,
+  "stems": {
+    "dialogue": "stems/dialogue.wav",
+    "music": "stems/music.wav",
+    "effects": "stems/effects.wav",
+    "ambience": "stems/ambience.wav"
+  },
+  "cues": "sound/cues.json",
+  "cuts": "edit/cuts.json",
+  "words": "transcripts/dialogue_dry.json",
+  "score": "music/score.mid",
+  "window_s": 24,
+  "width_px": 1600
+}

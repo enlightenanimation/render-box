@@ -1,0 +1,327 @@
+[
+ {
+  "name": "op-replace-one-line-in-mix",
+  "stratum": "op",
+  "brief": "In the finished cut one actor's line is mumbled. I've recorded a fresh take and want it swapped into the final sound so it matches the old line's tone and still lines up with his mouth.",
+  "expected": [
+   "op:audio.adr"
+  ]
+ },
+ {
+  "name": "op-music-follows-edit",
+  "stratum": "op",
+  "brief": "The editor keeps changing the cut. Can the score's tempo be worked out from the frames where the music must hit, so the cues land on the edit?",
+  "expected": [
+   "op:score.from_cuts"
+  ]
+ },
+ {
+  "name": "op-prove-call-reruns-same",
+  "stratum": "op",
+  "brief": "I need evidence that if a render job is run a second time with nothing cached, it produces the same result as the first run. How do I compare the two run records?",
+  "expected": [
+   "op:measure.replay"
+  ]
+ },
+ {
+  "name": "op-stadium-exit-pedestrians",
+  "stratum": "op",
+  "brief": "Simulate a few hundred people leaving a stadium concourse, each heading to an exit while steering around each other and around pillars, with no trained AI policy.",
+  "expected": [
+   "op:crowd.run"
+  ]
+ },
+ {
+  "name": "op-match-clip-to-reference-look",
+  "stratum": "op",
+  "brief": "My drone footage looks flat and blue. I'd like it colour-matched to a still from a film I love, and I want the result back as something I can keep tweaking in my editor, not baked pixels.",
+  "expected": [
+   "op:video.grade_match"
+  ]
+ },
+ {
+  "name": "op-many-hairstyles-gpu",
+  "stratum": "op",
+  "brief": "For a character turnaround I want to try dozens of stiffness settings for a head of long strands at the same time on a graphics card and see how each one hangs and swings.",
+  "expected": [
+   "op:hair.batch"
+  ]
+ },
+ {
+  "name": "op-impact-sounds-from-sim-contacts",
+  "stratum": "op",
+  "brief": "I simulated dice tumbling onto a table. I want clack sounds placed exactly when and as hard as each contact happened in the simulation.",
+  "expected": [
+   "op:foley.events"
+  ]
+ },
+ {
+  "name": "op-add-key-light-to-filmed-clip",
+  "stratum": "op",
+  "brief": "The interview shot is too evenly lit. Is there a way to add a single light from the left onto existing footage, using an estimate of the scene's depth, without needing a GPU?",
+  "expected": [
+   "op:video.relight"
+  ]
+ },
+ {
+  "name": "op-check-svg-frame-text-boxes",
+  "stratum": "op",
+  "brief": "Before rendering, I want to check an SVG frame so no caption runs outside its box or collides with another text block.",
+  "expected": [
+   "op:measure.layout"
+  ]
+ },
+ {
+  "name": "op-tune-sim-params-to-recorded-motion",
+  "stratum": "op",
+  "brief": "I have a target trajectory from a real pendulum. Find the damping and mass values in my MJCF model, within limits, that make the simulation move the same way.",
+  "expected": [
+   "op:physics.fit",
+   "method:step-and-identify-mujoco-models-in-python"
+  ]
+ },
+ {
+  "name": "skill-ocr-scans-and-pdfs",
+  "stratum": "skill",
+  "brief": "An agent keeps guessing what a screenshot of a receipt says. What's the right way to pull the actual words out of scanned pages and PDFs on the box and check the reading is trustworthy?",
+  "expected": [
+   "skill:render-box-read-text"
+  ]
+ },
+ {
+  "name": "skill-shared-versioned-file-set",
+  "stratum": "skill",
+  "brief": "Several agents need to edit the same bundle of scene files, branch off experiments and render from any version, over many calls. How should that be set up?",
+  "expected": [
+   "skill:render-box-worlds"
+  ]
+ },
+ {
+  "name": "skill-measured-three-point-lighting-clay",
+  "stratum": "skill",
+  "brief": "For each in-engine shot of our short, I want the key, fill and practical lights set in colour temperature on untextured grey models, with the key-to-fill ratio and clipping checked by numbers before anything final.",
+  "expected": [
+   "skill:render-studio-lighting"
+  ]
+ },
+ {
+  "name": "skill-pick-film-idea-ending-first",
+  "stratum": "skill",
+  "brief": "We have a brief approved for a two-minute animated short. Next step is to come up with a handful of competing one-sentence story ideas, starting from the final image, and vote on one.",
+  "expected": [
+   "skill:render-studio-premise"
+  ]
+ },
+ {
+  "name": "skill-both-branches-changed-blend",
+  "stratum": "skill",
+  "brief": "Two agents each changed the same .blend on separate branches and the automatic combine stopped with conflicts. How do I resolve it and record why before promoting?",
+  "expected": [
+   "skill:render-box-merge"
+  ]
+ },
+ {
+  "name": "skill-seeded-terrain-same-everywhere",
+  "stratum": "skill",
+  "brief": "I generate hills and scattered rocks from noise. The Python preview, the web page and Blender all have to show exactly the same landscape for a given seed. Where's the guidance?",
+  "expected": [
+   "skill:render-box-procedural"
+  ]
+ },
+ {
+  "name": "skill-voice-activity-second-transcript",
+  "stratum": "skill",
+  "brief": "I need cut points where people actually start and stop talking, plus a transcript from a model other than whisper to cross-check, and a number for how alike two voices sound.",
+  "expected": [
+   "skill:render-box-speech-recognition-detail"
+  ]
+ },
+ {
+  "name": "skill-no-slides-in-film",
+  "stratum": "skill",
+  "brief": "Our generated film keeps sneaking in shots that look like a PowerPoint slide or a webpage. What's the rule and the automated check that stops that?",
+  "expected": [
+   "skill:render-studio-frames-are-film"
+  ]
+ },
+ {
+  "name": "method-floor-plan-image-units",
+  "stratum": "method",
+  "brief": "I'm extruding walls from a JPEG of an apartment plan and the rooms come out the wrong size. How do I get the real-world units right from the drawing first?",
+  "expected": [
+   "method:calibrate-a-floor-plan-scale-bar-before-building-the-space"
+  ]
+ },
+ {
+  "name": "method-downloaded-rig-tiny-and-rotated",
+  "stratum": "method",
+  "brief": "A rigged character I downloaded from Adobe's auto-rigging site imports into Blender lying on its back at one hundredth size. Want a script that straightens it out with no GUI.",
+  "expected": [
+   "method:fix-a-mixamo-armature-rotation-and-unit-scale-in-headless-blender"
+  ]
+ },
+ {
+  "name": "method-auto-draw-walls-on-tilemap",
+  "stratum": "method",
+  "brief": "When I block out a 2D level roughly, I want the edges, shorelines and wall corners filled in automatically by pattern rules in the map editor.",
+  "expected": [
+   "method:automap-tile-layers-with-rule-maps"
+  ]
+ },
+ {
+  "name": "method-tests-fail-randomly-ci",
+  "stratum": "method",
+  "brief": "Our browser UI tests pass locally but randomly fail on CI, and people keep adding sleep calls. What's a better approach?",
+  "expected": [
+   "method:control-test-time-instead-of-sleeping"
+  ]
+ },
+ {
+  "name": "method-dimensioned-views-from-part",
+  "stratum": "method",
+  "brief": "For a machined bracket modelled in code, I need a PDF with front, top and side views, hole sizes and a title block that update whenever the model changes.",
+  "expected": [
+   "method:project-an-engineering-drawing-from-the-3d-part"
+  ]
+ },
+ {
+  "name": "method-speaker-name-captions-interview",
+  "stratum": "method",
+  "brief": "For a documentary interview, when should the on-screen name and job of each speaker appear, and what if we don't actually know someone's name?",
+  "expected": [
+   "method:add-lower-thirds-on-first-appearance-without-inventing-names"
+  ]
+ },
+ {
+  "name": "method-which-competitor-reels-overperformed",
+  "stratum": "method",
+  "brief": "I'm studying competitors' Instagram reels. How do I tell which ones genuinely did unusually well for that account rather than just having big view counts?",
+  "expected": [
+   "method:rank-reels-by-outlier-multiple-over-the-accounts-own-median"
+  ]
+ },
+ {
+  "name": "verifier-web-page-contrast-labels-gate",
+  "stratum": "verifier",
+  "brief": "Before I capture my HTML landing page to video, I want an automatic check for poor colour contrast, unlabelled controls and broken structure.",
+  "expected": [
+   "verifier:pa11y"
+  ]
+ },
+ {
+  "name": "verifier-transcriber-accuracy-standard-sets",
+  "stratum": "verifier",
+  "brief": "How accurate is the speech-to-text model on standard read audiobooks and earnings calls, with text normalized before comparing?",
+  "expected": [
+   "verifier:normalized-wer-on-librispeech-and-earnings21"
+  ]
+ },
+ {
+  "name": "verifier-platformer-rooms-completable",
+  "stratum": "verifier",
+  "brief": "For my platformer, I want automated proof each room can be finished and every collectible reached, plus how often the route survives one-frame input timing mistakes.",
+  "expected": [
+   "verifier:solver-proves-every-level-room-beatable"
+  ]
+ },
+ {
+  "name": "verifier-two-language-captions-one-line",
+  "stratum": "verifier",
+  "brief": "Our bilingual captions sometimes wrap onto a second line on screen. I want a test that measures each cue with the real font in the page and fails if it doesn't fit on one line.",
+  "expected": [
+   "verifier:subtitle-single-line-fit-at-real-font"
+  ]
+ },
+ {
+  "name": "tool-mouth-shapes-from-voice-2d",
+  "stratum": "tool",
+  "brief": "For a 2D cartoon, what can turn a recorded voice track into timings of which mouth drawing to show when?",
+  "expected": [
+   "tool:rhubarb"
+  ]
+ },
+ {
+  "name": "tool-realtime-fire-smoke-vdb",
+  "stratum": "tool",
+  "brief": "Looking for a fast standalone fire and smoke simulator that exports volume sequences I can bring into Blender.",
+  "expected": [
+   "tool:embergen"
+  ]
+ },
+ {
+  "name": "tool-adaptive-streaming-packaging",
+  "stratum": "tool",
+  "brief": "I have encoded renditions of a video and need them packaged for adaptive streaming playlists, maybe with encryption.",
+  "expected": [
+   "tool:shaka-packager"
+  ]
+ },
+ {
+  "name": "model-predict-viewer-engagement-neuro",
+  "stratum": "model",
+  "brief": "Is there a model that estimates how a viewer's brain would react to a clip, so I can score which edit is most gripping?",
+  "expected": [
+   "model:facebookresearch/tribev2",
+   "repo:facebookresearch/tribev2"
+  ]
+ },
+ {
+  "name": "repo-procedural-bug-field-guide",
+  "stratum": "repo",
+  "brief": "Example of a web page that builds dozens of insect bodies entirely from code, no mesh or texture assets.",
+  "expected": [
+   "repo:xr843/insect-world"
+  ]
+ },
+ {
+  "name": "paper-single-image-object-on-floor",
+  "stratum": "paper",
+  "brief": "When I reconstruct an object from one photo it seems to hover and its shadow looks wrong. Is there research that recovers how the object sits on the ground relative to the camera?",
+  "expected": [
+   "paper:floating-no-more"
+  ]
+ },
+ {
+  "name": "project-vote-image-to-3d-models",
+  "stratum": "project",
+  "brief": "Where can I see how image-to-3D generators compare based on people picking the better of two results?",
+  "expected": [
+   "project:3d-arena",
+   "project:3dgen-arena"
+  ]
+ },
+ {
+  "name": "format-branching-npc-conversations",
+  "stratum": "format",
+  "brief": "Writers want to author branching NPC conversations in a screenplay-like plain-text file that a game runtime can compile and play.",
+  "expected": [
+   "format:yarn"
+  ]
+ },
+ {
+  "name": "negative-raw-x264-command",
+  "stratum": "negative",
+  "brief": "I tried passing -c:v libx264 in a raw encoder command on the box and it was refused. How am I supposed to get an H.264 MP4?",
+  "expected": [
+   "op:media.transcode",
+   "op:ffmpeg.run"
+  ]
+ },
+ {
+  "name": "negative-noncommercial-weights-client-ad",
+  "stratum": "negative",
+  "brief": "Can I run a model whose weights are released for non-commercial use only on Render Box to make a paid client ad?",
+  "expected": [
+   "licence:cc-by-nc-4.0",
+   "licence:cc-by-nc-sa-4.0"
+  ]
+ },
+ {
+  "name": "negative-network-copyleft-tool-in-image",
+  "stratum": "negative",
+  "brief": "I'd like to bundle a tool under the Affero GNU licence into the render image, since it's served over the network anyway. Is that allowed?",
+  "expected": [
+   "licence:agpl-3.0"
+  ]
+ }
+]

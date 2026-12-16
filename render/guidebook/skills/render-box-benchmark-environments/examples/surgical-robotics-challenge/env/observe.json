@@ -1,0 +1,32 @@
+{
+ "keys": [
+  {
+   "name": "robot_joint_pos",
+   "read": "qpos",
+   "joints": [
+    "psm_yaw_joint",
+    "psm_pitch_end_joint",
+    "psm_main_insertion_joint",
+    "psm_tool_roll_joint",
+    "psm_tool_pitch_joint",
+    "psm_tool_yaw_joint"
+   ],
+   "dim": 6
+  },
+  {
+   "name": "eef_pos",
+   "read": "site:psm_tool_tip/pos",
+   "dim": 3
+  },
+  {
+   "name": "needle_pos",
+   "read": "body:needle/pos",
+   "dim": 3
+  }
+ ],
+ "not_in_the_form": [
+  {
+   "cameras": "the benchmark's RGB (and depth) cameras; the form holds no camera read"
+  }
+ ]
+}

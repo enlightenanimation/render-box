@@ -1,0 +1,26 @@
+{
+ "robot": "a round pusher (the scene carries it)",
+ "notes": "the action is the pusher's target position, as in the original; the gain is ours",
+ "actuators": [
+  "pusher_x_act",
+  "pusher_y_act"
+ ],
+ "controller": {
+  "type": "joint_position"
+ },
+ "action": {
+  "low": [
+   -0.25,
+   -0.25
+  ],
+  "high": [
+   0.25,
+   0.25
+  ]
+ },
+ "base": "pusher",
+ "native": {
+  "action": "target x, y in pixels, 0 to 512",
+  "ours": "target x, y in metres about the centre"
+ }
+}

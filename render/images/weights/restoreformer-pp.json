@@ -1,0 +1,24 @@
+{
+ "name": "restoreformer-pp",
+ "publisher": "Zhouxia Wang (wzhouxiff)",
+ "licence": "Apache-2.0",
+ "licence_url": "https://github.com/wzhouxiff/RestoreFormerPlusPlus/blob/59d250f45d6b11a3e620d62e6e067ca1288f93a9/LICENSE",
+ "operations": [
+  "video.face_restore"
+ ],
+ "total_bytes": 294028815,
+ "files": [
+  {
+   "path": "RestoreFormer++.ckpt",
+   "url": "https://github.com/wzhouxiff/RestoreFormerPlusPlus/releases/download/v1.0.0/RestoreFormer%2B%2B.ckpt",
+   "sha256": "613fe52805f86bf8c2bffff08ae9f7a0b99f408be1bf221767af6183038be3a2",
+   "bytes": 294028815
+  }
+ ],
+ "published": {
+  "first_published": "2023-09-15",
+  "precision": "day",
+  "basis": "file uploaded to release v1.0.0",
+  "source": "https://github.com/wzhouxiff/RestoreFormerPlusPlus/releases/tag/v1.0.0"
+ }
+}

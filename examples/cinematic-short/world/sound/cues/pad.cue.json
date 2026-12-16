@@ -1,0 +1,15 @@
+{
+ "schema": "studio.cue.v2",
+ "id": "pad",
+ "kind": "music",
+ "at": {
+  "bar": 1,
+  "beat": 1
+ },
+ "length_s": 10,
+ "intent": "a held minor pad under the whole scene",
+ "level_db": -18,
+ "track": "music",
+ "source": "pad",
+ "onset": false
+}

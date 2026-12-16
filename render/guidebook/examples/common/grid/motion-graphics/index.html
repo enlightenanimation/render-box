@@ -1,0 +1,56 @@
+<!doctype html>
+<!-- Motion graphics first test: two 1 s scenes joined by a carried circle. 512 x 288, 2 s. -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #101418; overflow: hidden; }
+  #stage { position: relative; width: 512px; height: 288px; overflow: hidden; background: #101418; }
+  .bar { position: absolute; left: 96px; height: 20px; background: #E9E4D8; transform-origin: left center; }
+  #b1 { top: 104px; width: 320px; } #b2 { top: 134px; width: 240px; } #b3 { top: 164px; width: 280px; }
+  /* The carried shape: a small accent in scene one that grows into scene two's ground. */
+  #carry { position: absolute; left: 400px; top: 60px; width: 24px; height: 24px; border-radius: 50%; background: #FF5A36; }
+  #mark { position: absolute; left: 216px; top: 104px; width: 80px; height: 80px; background: #101418; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="main" data-width="512" data-height="288" data-duration="2">
+  <div class="bar" id="b1"></div><div class="bar" id="b2"></div><div class="bar" id="b3"></div>
+  <div id="carry"></div>
+  <div id="mark"></div>
+</div>
+<script>
+  const out = 'cubic-bezier(0.16, 1, 0.3, 1)';   // 80% of the move in the first 30% of the time
+  const q = id => document.getElementById(id);
+  const A = [];
+  // Scene one, 0 to 1 s: three bars wipe in, staggered 60 ms, then leave.
+  ['b1', 'b2', 'b3'].forEach((id, i) => {
+    A.push(q(id).animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
+      { duration: 450, delay: 60 * i, easing: out, fill: 'both' }));
+    A.push(q(id).animate([{ opacity: 1 }, { opacity: 0 }],
+      { duration: 150, delay: 850, fill: 'forwards' }));
+  });
+  // The accent pops in on the first hit, then grows to cover the frame at 1.0 s: a carried cut, not a hard cut.
+  A.push(q('carry').animate([{ transform: 'scale(0)' }, { transform: 'scale(1)' }],
+    { duration: 250, delay: 300, easing: out, fill: 'both' }));
+  A.push(q('carry').animate([{ transform: 'scale(1)' }, { transform: 'scale(60)' }],
+    { duration: 500, delay: 750, easing: 'cubic-bezier(0.7, 0, 0.84, 0)', fill: 'forwards', composite: 'replace' }));
+  // Scene two, 1 to 2 s: a dark square lands on the accent ground and turns a quarter.
+  A.push(q('mark').animate([{ transform: 'scale(0) rotate(-90deg)' }, { transform: 'scale(1) rotate(0deg)' }],
+    { duration: 500, delay: 1100, easing: out, fill: 'both' }));
+  A.forEach(a => a.pause());
+  function seek(t) { A.forEach(a => { a.currentTime = t * 1000; }); }
+  // Same shape as the other page examples in this folder (seek, time, duration, pause, play, paused).
+  // unverified: which of these methods the capture actually calls
+  let now = 0;
+  const tl = {
+    seek(v) { now = Math.max(0, Math.min(Number(v) || 0, 2)); seek(now); return tl; },
+    time(v) { return v === undefined ? now : tl.seek(v); },
+    duration() { return 2; }, pause() { return tl; }, play() { return tl; }, paused() { return true; }
+  };
+  window.__timelines = window.__timelines || {};
+  window.__timelines['main'] = tl;
+  seek(0);
+</script>
+</body>
+</html>

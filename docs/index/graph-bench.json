@@ -1,0 +1,485 @@
+{
+ "about": "Written by build_index.py from graph_bench.py on the dev probes; never edit it.",
+ "graph_version": "10745a029f5350f0",
+ "probes": 149,
+ "probes_sha256": "af5d0d0f82dec18ca6557beddd08dab609973c863374272c96b6e9ed4a87c720",
+ "scorer_sha256": "5f8a2502965628fb072147fa0ec4b141e805ce6c64e21bf80b399c790daef95f",
+ "systems": {
+  "agent": {
+   "all": {
+    "mrr@10": 0.7946,
+    "n": 149,
+    "recall@1": 0.7517,
+    "recall@5": 0.8456
+   },
+   "by_stratum": {
+    "format": {
+     "mrr@10": 0.75,
+     "n": 2,
+     "recall@1": 0.5,
+     "recall@5": 1.0
+    },
+    "legacy": {
+     "mrr@10": 0.6706,
+     "n": 21,
+     "recall@1": 0.619,
+     "recall@5": 0.7619
+    },
+    "licence": {
+     "mrr@10": 1.0,
+     "n": 2,
+     "recall@1": 1.0,
+     "recall@5": 1.0
+    },
+    "method": {
+     "mrr@10": 1.0,
+     "n": 8,
+     "recall@1": 1.0,
+     "recall@5": 1.0
+    },
+    "model": {
+     "mrr@10": 1.0,
+     "n": 4,
+     "recall@1": 1.0,
+     "recall@5": 1.0
+    },
+    "multihop": {
+     "mrr@10": 0.4,
+     "n": 5,
+     "recall@1": 0.4,
+     "recall@5": 0.4
+    },
+    "negative": {
+     "mrr@10": 0.8,
+     "n": 5,
+     "recall@1": 0.8,
+     "recall@5": 0.8
+    },
+    "no_answer": {
+     "mrr@10": 0.7,
+     "n": 20,
+     "recall@1": 0.7,
+     "recall@5": 0.7
+    },
+    "op": {
+     "mrr@10": 0.8966,
+     "n": 29,
+     "recall@1": 0.8276,
+     "recall@5": 0.9655
+    },
+    "paper": {
+     "mrr@10": 1.0,
+     "n": 2,
+     "recall@1": 1.0,
+     "recall@5": 1.0
+    },
+    "project": {
+     "mrr@10": 0.6667,
+     "n": 3,
+     "recall@1": 0.6667,
+     "recall@5": 0.6667
+    },
+    "repo": {
+     "mrr@10": 1.0,
+     "n": 4,
+     "recall@1": 1.0,
+     "recall@5": 1.0
+    },
+    "skill": {
+     "mrr@10": 0.7702,
+     "n": 40,
+     "recall@1": 0.7,
+     "recall@5": 0.85
+    },
+    "tool": {
+     "mrr@10": 1.0,
+     "n": 1,
+     "recall@1": 1.0,
+     "recall@5": 1.0
+    },
+    "verifier": {
+     "mrr@10": 1.0,
+     "n": 3,
+     "recall@1": 1.0,
+     "recall@5": 1.0
+    }
+   },
+   "missed": [
+    "legacy-audio-event",
+    "legacy-graphic-and-clip",
+    "legacy-localized-cut",
+    "legacy-quick-model-preview",
+    "legacy-real-city-set",
+    "multihop-agent-team-city-sky-sweep",
+    "multihop-machine-rig-from-mesh-validated",
+    "multihop-walkthrough-legs-jump-screen",
+    "negative-same-chart-print-and-motion",
+    "no_answer-copyright-registration",
+    "no_answer-deepfake-check",
+    "no_answer-flight-booking",
+    "no_answer-git-history-shrink",
+    "no_answer-home-cctv-nvr",
+    "no_answer-render-rig-overheating",
+    "op-photo-subject-isolate",
+    "project-hundred-looks-for-code-films",
+    "skill-boxes-and-follow-point",
+    "skill-paid-outside-models",
+    "skill-rain-on-tin-roof",
+    "skill-swap-actor-face",
+    "skill-typeset-report-flowchart"
+   ]
+  },
+  "bm25": {
+   "all": {
+    "mrr@10": 0.5809,
+    "n": 149,
+    "recall@1": 0.5101,
+    "recall@5": 0.6846
+   },
+   "by_stratum": {
+    "format": {
+     "mrr@10": 0.5,
+     "n": 2,
+     "recall@1": 0.5,
+     "recall@5": 0.5
+    },
+    "legacy": {
+     "mrr@10": 0.5317,
+     "n": 21,
+     "recall@1": 0.4762,
+     "recall@5": 0.5714
+    },
+    "licence": {
+     "mrr@10": 0.25,
+     "n": 2,
+     "recall@1": 0.0,
+     "recall@5": 0.5
+    },
+    "method": {
+     "mrr@10": 1.0,
+     "n": 8,
+     "recall@1": 1.0,
+     "recall@5": 1.0
+    },
+    "model": {
+     "mrr@10": 0.3958,
+     "n": 4,
+     "recall@1": 0.25,
+     "recall@5": 0.75
+    },
+    "multihop": {
+     "mrr@10": 0.4,
+     "n": 5,
+     "recall@1": 0.4,
+     "recall@5": 0.4
+    },
+    "negative": {
+     "mrr@10": 0.5,
+     "n": 5,
+     "recall@1": 0.4,
+     "recall@5": 0.6
+    },
+    "no_answer": {
+     "mrr@10": 0.0,
+     "n": 20,
+     "recall@1": 0.0,
+     "recall@5": 0.0
+    },
+    "op": {
+     "mrr@10": 0.8164,
+     "n": 29,
+     "recall@1": 0.7586,
+     "recall@5": 0.8966
+    },
+    "paper": {
+     "mrr@10": 1.0,
+     "n": 2,
+     "recall@1": 1.0,
+     "recall@5": 1.0
+    },
+    "project": {
+     "mrr@10": 0.6667,
+     "n": 3,
+     "recall@1": 0.6667,
+     "recall@5": 0.6667
+    },
+    "repo": {
+     "mrr@10": 0.75,
+     "n": 4,
+     "recall@1": 0.5,
+     "recall@5": 1.0
+    },
+    "skill": {
+     "mrr@10": 0.6482,
+     "n": 40,
+     "recall@1": 0.525,
+     "recall@5": 0.85
+    },
+    "tool": {
+     "mrr@10": 0.2,
+     "n": 1,
+     "recall@1": 0.0,
+     "recall@5": 1.0
+    },
+    "verifier": {
+     "mrr@10": 1.0,
+     "n": 3,
+     "recall@1": 1.0,
+     "recall@5": 1.0
+    }
+   },
+   "missed": [
+    "format-digital-signal-waveform-dump",
+    "legacy-agent-cad-part",
+    "legacy-audio-event",
+    "legacy-browser-cloth",
+    "legacy-graphic-and-clip",
+    "legacy-localized-cut",
+    "legacy-quick-model-preview",
+    "legacy-real-city-set",
+    "legacy-simulation-replay",
+    "licence-permissive-commercial-attribution",
+    "model-change-product-photo-lighting",
+    "multihop-agent-team-city-sky-sweep",
+    "multihop-machine-rig-from-mesh-validated",
+    "multihop-walkthrough-legs-jump-screen",
+    "negative-paid-2d-skeletal-runtime",
+    "negative-same-chart-print-and-motion",
+    "no_answer-ad-bid-optimiser",
+    "no_answer-box-office-forecast",
+    "no_answer-camera-rental-desk",
+    "no_answer-copyright-registration",
+    "no_answer-deepfake-check",
+    "no_answer-dmx-stage-cues",
+    "no_answer-flight-booking",
+    "no_answer-git-history-shrink",
+    "no_answer-home-cctv-nvr",
+    "no_answer-leaky-faucet",
+    "no_answer-lightroom-nas-sync",
+    "no_answer-meal-plan",
+    "no_answer-mortgage-refinance",
+    "no_answer-puppy-training",
+    "no_answer-render-rig-overheating",
+    "no_answer-rtmp-multistream",
+    "no_answer-sd-card-recovery",
+    "no_answer-upload-moderation",
+    "no_answer-webinar-hosting",
+    "no_answer-wordpress-host-move",
+    "op-own-script-over-inputs",
+    "op-planned-edits-match",
+    "project-hundred-looks-for-code-films",
+    "skill-bouncing-boxes-clip",
+    "skill-boxes-and-follow-point",
+    "skill-paid-outside-models",
+    "skill-what-does-scan-say"
+   ]
+  },
+  "docs_only": {
+   "all": {
+    "mrr@10": 0.2883,
+    "n": 149,
+    "recall@1": 0.2819,
+    "recall@5": 0.2953
+   },
+   "by_stratum": {
+    "format": {
+     "mrr@10": 0.0,
+     "n": 2,
+     "recall@1": 0.0,
+     "recall@5": 0.0
+    },
+    "legacy": {
+     "mrr@10": 0.0635,
+     "n": 21,
+     "recall@1": 0.0476,
+     "recall@5": 0.0952
+    },
+    "licence": {
+     "mrr@10": 0.0,
+     "n": 2,
+     "recall@1": 0.0,
+     "recall@5": 0.0
+    },
+    "method": {
+     "mrr@10": 0.0,
+     "n": 8,
+     "recall@1": 0.0,
+     "recall@5": 0.0
+    },
+    "model": {
+     "mrr@10": 0.0,
+     "n": 4,
+     "recall@1": 0.0,
+     "recall@5": 0.0
+    },
+    "multihop": {
+     "mrr@10": 0.0,
+     "n": 5,
+     "recall@1": 0.0,
+     "recall@5": 0.0
+    },
+    "negative": {
+     "mrr@10": 0.0,
+     "n": 5,
+     "recall@1": 0.0,
+     "recall@5": 0.0
+    },
+    "no_answer": {
+     "mrr@10": 1.0,
+     "n": 20,
+     "recall@1": 1.0,
+     "recall@5": 1.0
+    },
+    "op": {
+     "mrr@10": 0.0,
+     "n": 29,
+     "recall@1": 0.0,
+     "recall@5": 0.0
+    },
+    "paper": {
+     "mrr@10": 0.0,
+     "n": 2,
+     "recall@1": 0.0,
+     "recall@5": 0.0
+    },
+    "project": {
+     "mrr@10": 0.0,
+     "n": 3,
+     "recall@1": 0.0,
+     "recall@5": 0.0
+    },
+    "repo": {
+     "mrr@10": 0.0,
+     "n": 4,
+     "recall@1": 0.0,
+     "recall@5": 0.0
+    },
+    "skill": {
+     "mrr@10": 0.5406,
+     "n": 40,
+     "recall@1": 0.525,
+     "recall@5": 0.55
+    },
+    "tool": {
+     "mrr@10": 0.0,
+     "n": 1,
+     "recall@1": 0.0,
+     "recall@5": 0.0
+    },
+    "verifier": {
+     "mrr@10": 0.0,
+     "n": 3,
+     "recall@1": 0.0,
+     "recall@5": 0.0
+    }
+   },
+   "missed": [
+    "format-branching-npc-conversation-text",
+    "format-digital-signal-waveform-dump",
+    "legacy-agent-cad-part",
+    "legacy-audio-event",
+    "legacy-blurry-pixel-art",
+    "legacy-browser-cloth",
+    "legacy-compact-context",
+    "legacy-edit-mechanism",
+    "legacy-eroded-terrain",
+    "legacy-graphic-and-clip",
+    "legacy-harness-from-failures",
+    "legacy-judge-ties",
+    "legacy-low-detail-asset",
+    "legacy-playable-levels",
+    "legacy-quick-model-preview",
+    "legacy-real-city-set",
+    "legacy-rig-a-machine",
+    "legacy-sandbox-secrets",
+    "legacy-simulation-replay",
+    "legacy-splat-renderer-tradeoff",
+    "legacy-vlm-gate-robustness",
+    "licence-network-copyleft-blocker",
+    "licence-permissive-commercial-attribution",
+    "method-copy-rhythm-lock-typefaces",
+    "method-faster-local-video-diffusion",
+    "method-generated-walk-frames-grid-qa",
+    "method-glob-loaded-rules-and-tool-refusals",
+    "method-lidar-anchored-real-distances",
+    "method-pick-your-hero-screen-glb",
+    "method-trust-llm-grader-before-gating",
+    "method-which-game-runtime-for-watcher",
+    "model-budget-1080p-video-per-second",
+    "model-change-product-photo-lighting",
+    "model-open-narration-voice-cloning",
+    "model-small-vlm-pdf-reading-order",
+    "multihop-agent-team-city-sky-sweep",
+    "multihop-desk-gadget-explainer-voiced",
+    "multihop-machine-rig-from-mesh-validated",
+    "multihop-printable-mount-phased-cad",
+    "multihop-walkthrough-legs-jump-screen",
+    "negative-fast-tier-google-video-superseded",
+    "negative-paid-2d-skeletal-runtime",
+    "negative-proprietary-sculptor-open-swap",
+    "negative-same-chart-print-and-motion",
+    "negative-token-free-vector-map-fork",
+    "op-bitmap-to-paths",
+    "op-blockout-scene-text",
+    "op-find-described-objects",
+    "op-flowchart-text-to-image",
+    "op-fragment-shader-clip",
+    "op-frames-vs-prompt-score",
+    "op-headless-player-reach",
+    "op-hum-and-room-tone-removal",
+    "op-impact-sounds-from-contacts",
+    "op-lanes-ducking-final-mix",
+    "op-liquid-splash-choices",
+    "op-listener-placement-headphones",
+    "op-markup-doc-to-pages",
+    "op-mesh-quick-still",
+    "op-molecule-run-grading",
+    "op-own-script-over-inputs",
+    "op-painted-backdrop-with-people",
+    "op-paper-doll-animation",
+    "op-parameters-to-match-motion",
+    "op-parametric-bracket-code",
+    "op-photo-subject-isolate",
+    "op-planned-edits-match",
+    "op-pure-data-synthesis",
+    "op-raw-command-line-args",
+    "op-seamless-surface-graph",
+    "op-strand-simulation-gpu",
+    "op-stream-facts-json",
+    "op-tempo-follows-the-edit",
+    "op-trim-and-stitch-vertical",
+    "paper-material-fields-from-images",
+    "paper-train-agents-on-small-composable-skills",
+    "project-hundred-looks-for-code-films",
+    "project-outfit-swap-orbit-recipe",
+    "project-room-capture-to-metric-mesh",
+    "repo-free-blender-lowpoly-from-scan",
+    "repo-mmd-rigidbody-to-cloth-leg-ik",
+    "repo-visual-identity-spec-for-agents",
+    "repo-windows-vocaloid-dance-studio",
+    "skill-animated-vector-icon",
+    "skill-bouncing-boxes-clip",
+    "skill-boxes-and-follow-point",
+    "skill-chalkboard-equation-insert",
+    "skill-film-sound-no-ears",
+    "skill-final-colour-and-encode",
+    "skill-fragment-shader-sky",
+    "skill-orbit-camera-webgl",
+    "skill-rain-on-tin-roof",
+    "skill-refine-the-cut",
+    "skill-resolve-clashing-branches",
+    "skill-shrink-mesh-files",
+    "skill-spoken-line-checks",
+    "skill-stitch-parts-captions",
+    "skill-swap-actor-face",
+    "skill-typeset-report-flowchart",
+    "skill-what-does-scan-say",
+    "tool-csg-code-solid-modeller",
+    "verifier-autorig-glb-acceptance",
+    "verifier-drive-terminal-agent-like-user",
+    "verifier-headless-export-collection-gate"
+   ]
+  }
+ },
+ "version": 2
+}

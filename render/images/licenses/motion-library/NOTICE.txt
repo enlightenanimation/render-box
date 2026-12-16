@@ -1,0 +1,24 @@
+Render Box motion library (/opt/tools/motion)
+
+library.npz and index.json are built at bake time by worker/motion_library.py from the files that
+images/motion_library.json pins by URL, size and SHA-256. Every clip is retargeted onto one skeleton (the
+Universal Animation Library 2 rig's 22 core bones) and resampled to 30 fps. index.json names each clip's source
+and licence.
+
+1. Universal Animation Library (Standard) and Universal Animation Library 2 (Standard), by Quaternius
+   Source: https://opengameart.org/content/universal-animation-library and
+           https://opengameart.org/content/universal-animation-library-2
+   Licence: CC0-1.0 (public domain dedication), as declared on both pages.
+   No attribution is required; Quaternius is credited here as the author.
+
+2. CMU Graphics Lab Motion Capture Database (149 selected takes)
+   Source: http://mocap.cs.cmu.edu/ , in the BVH conversion at
+           https://github.com/una-dinosauria/cmu-mocap (commit 09a07f54f3bbb58797325f009282d0b2048a2871)
+   Terms: the database's own FAQ lets anyone use the data, including in commercial products; it asks that the
+   data itself not be resold, even converted, and that users credit the database. This library is distributed
+   only inside the Render Box images, at no charge for the data, and is not sold on its own.
+   Credit: motion data from the CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), created with
+   funding from NSF EIA-0196217.
+
+Sets under non-commercial terms (for example AMASS and its sub-licences) and Mixamo's animations are not
+included.

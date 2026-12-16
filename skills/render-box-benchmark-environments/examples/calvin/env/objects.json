@@ -1,0 +1,36 @@
+{
+ "objects": [
+  {
+   "name": "drawer_link",
+   "category": "drawer",
+   "role": "fixture",
+   "made_by": "carried",
+   "joints": [
+    {
+     "name": "base__drawer",
+     "type": "slide",
+     "range": [
+      0,
+      0.24
+     ]
+    }
+   ],
+   "licence": "ours",
+   "body": "drawer_link",
+   "native_made_by": "cad.build (boxes here)",
+   "native_articulation": {
+    "open_above": 0.12
+   }
+  },
+  {
+   "name": "block_red",
+   "category": "block",
+   "role": "object",
+   "made_by": "carried",
+   "mass": 0.05,
+   "licence": "ours",
+   "body": "block_red",
+   "native_made_by": "primitive"
+  }
+ ]
+}

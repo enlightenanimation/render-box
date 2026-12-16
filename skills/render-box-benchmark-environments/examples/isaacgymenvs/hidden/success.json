@@ -1,0 +1,95 @@
+{
+ "kind": "render.predicate.v1",
+ "form": "weighted mean of bounded terms (ours): the original's terms are kept as prose under native; forward speed saturates at 1 m/s",
+ "reward": [
+  {
+   "atom": "velocity",
+   "a": "body:torso",
+   "axis": "x",
+   "tolerance": {
+    "lo": 1.0,
+    "hi": null,
+    "margin": 1.0
+   },
+   "weight": 1.0
+  },
+  {
+   "atom": "height",
+   "a": "body:torso",
+   "tolerance": {
+    "lo": 0.31,
+    "hi": null,
+    "margin": 0
+   },
+   "weight": 0.5
+  },
+  {
+   "atom": "up",
+   "a": "body:torso",
+   "tolerance": {
+    "lo": 0.93,
+    "hi": null,
+    "margin": 0.93
+   },
+   "weight": 0.1
+  },
+  {
+   "atom": "control",
+   "tolerance": {
+    "lo": null,
+    "hi": 0.0,
+    "margin": 1.0
+   },
+   "weight": 0.005
+  }
+ ],
+ "terminate": {
+  "atom": "height",
+  "a": "body:torso",
+  "lt": 0.31
+ },
+ "native": {
+  "reward": {
+   "sum": [
+    {
+     "term": "progress",
+     "weight": 1.0,
+     "read": "change of -distance to (1000, 0) / dt"
+    },
+    {
+     "term": "alive",
+     "weight": 0.5
+    },
+    {
+     "term": "up",
+     "weight": 0.1,
+     "read": "up projection > 0.93"
+    },
+    {
+     "term": "heading",
+     "weight": 0.5,
+     "read": "1 above 0.8, else projection / 0.8"
+    },
+    {
+     "term": "actions",
+     "weight": -0.005,
+     "read": "sum(action^2)"
+    },
+    {
+     "term": "energy",
+     "weight": -0.05,
+     "read": "sum(|action * scaled joint velocity|)"
+    },
+    {
+     "term": "at_limit",
+     "weight": -0.1,
+     "read": "count(scaled joint position > 0.99)"
+    }
+   ],
+   "on_terminate": -2.0
+  },
+  "terminate": "torso height < 0.31",
+  "metric": "mean_return",
+  "scale": "return / 6000 (ours; unverified reference return)"
+ }
+}

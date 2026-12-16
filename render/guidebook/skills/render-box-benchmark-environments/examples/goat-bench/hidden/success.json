@@ -1,0 +1,25 @@
+{
+ "kind": "render.predicate.v1",
+ "form": "ours: the first goal of the sequence only, within 1.5 m in the plane (the bed is 1 m across)",
+ "success": {
+  "atom": "distance_xy",
+  "a": "body:base_link",
+  "b": "body:bed",
+  "lt": 1.5
+ },
+ "native": {
+  "success": "each subtask: stop within 1 m of the goal instance (unverified)",
+  "metric": "success and SPL a subtask"
+ },
+ "not_in_the_form": [
+  {
+   "atom": "the agent called stop"
+  },
+  {
+   "subtask": "a goal given as a description: the chair next to the table"
+  },
+  {
+   "subtask": "a goal given as an image"
+  }
+ ]
+}

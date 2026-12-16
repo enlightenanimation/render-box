@@ -1,0 +1,424 @@
+# sandbox.run
+
+Render Box operation · `op:sandbox.run`
+
+Runs your own script over the call's inputs: runtime python (numpy, Pillow, matplotlib on Agg, CMasher), node (Node 22) or bash (on PATH: ffmpeg, ffprobe, tesseract, typst, whisper-cli, dot, vips, resvg, pdflatex, jq; Blender is...
+
+- Source: ops.py (OPS['sandbox.run'])
+- Status: offered
+- State: world_source
+- Operation version 1
+- Eligible workers in preference order · cpu
+- Also called: custom code, dicom volume, isosurface, netcdf, run a script, sandbox.run, vtk, 体数据等值面, 沙箱脚本
+- 'isosurface' also names, in rank order: `skill:render-box-scientific-dataset-visualization`
+- 'netcdf' also names, in rank order: `skill:render-box-scientific-dataset-visualization`
+- 'vtk' also names, in rank order: `tool:vtk`, `repo:kitware/vtk`
+
+## Guidance
+
+Runs your own script over the call's inputs: runtime python (numpy, Pillow, matplotlib on Agg, CMasher), node (Node 22) or bash (on PATH: ffmpeg, ffprobe, tesseract, typst, whisper-cli, dot, vips, resvg, pdflatex, jq; Blender is /opt/render/blender/blender), entry one of the inputs, argv its arguments. A node entry may import satori 0.63.2 (Vercel, MPL-2.0) from /opt/tools/weblibs/node_modules/satori/dist/index.js (hosted image): it lays out an element tree ({type, props: {style, children}}) with flexbox, not CSS grid, and returns SVG with the text as paths; give it a TTF or OTF read from /usr/share/fonts (not a TTC). Boxes land on whole pixels: a 3 by 2 grid of 357.33 px cells came back within 0.67 px of the stated grid (14 Dec). Best for exact grid layouts, cards and style-guide sheets as SVG. Not for capturing a live web page: use web.capture or web.snapshot. A bash entry also reaches /opt/tools/venv/bin/python (numpy, Pillow, OpenCV, MediaPipe) and /opt/tools/ml/bin/python (torch on CPU, transformers, rembg, onnxruntime). The light set adds, by venv: PySceneDetect, mido, pysubs2, OpenTimelineIO, trackers and scipy in /opt/tools/venv, whose MediaPipe reads the face, pose and hand bundles in /opt/tools/models; librosa, soundfile, torchaudio and beat_this (run it with dbn=False) in /opt/tools/ml, with Depth Anything V2 Small at /opt/tools/models/depth-anything-v2-small for its transformers; and on PATH rhubarb (amd64 only), fluidsynth (the program, no Python binding) and vmaf. The sci venv, /opt/tools/sci/bin/python, carries adopted toolkits: OSMnx (street networks read from a saved .osm file with ox.graph_from_xml; its place and bbox readers need the internet and fail), PyVista on VTK (offscreen stills with pv.OFF_SCREEN, VTK files read), py-dem-bones (a baked mesh animation to bones and skin weights), Basic Pitch (audio to MIDI on its bundled ONNX model) and imagecorruptions (camera damage, severity 1 to 5); a node entry imports Leonardo's contrast colours from /opt/tools/nodekit/node_modules/@adobe/leonardo-contrast-colors/index.js. The hosted and the open image both carry it. In runtime python, import cmasher registers CMasher's colour maps (Ellert van der Velden, BSD-3-Clause) in matplotlib as cmr.<name>: sequential ember, torch, sunburst, rainforest, freeze, cosmic, amber and more, diverging iceburn, fusion, redshift; cmasher.take_cmap_colors(name, N) gives N evenly spaced stops and cmasher.get_sub_cmap cuts a range. Their lightness rises monotonically, so brighter always reads as more. Best for value-to-colour ramps of heat, density and measured fields, and their legends. Not for a fixed instrument palette (the ironbow's seven stops): build that as a ListedColormap from its hex stops. Two programs on PATH serve line work: vpype (Antoine Beyeler, MIT) reads an SVG's paths and writes them back ordered for a pen plotter or a laser, vpype read in.svg linemerge --tolerance 0.1mm linesort reloop linesimplify --tolerance 0.05mm write out.svg, with stat before and after printing the pen-up length it saved; it keeps layers and geometry and drops fills and text styling. Best for plotter and laser line art (traced, streamlined or generated paths) before it is drawn or animated as strokes. Not for filled artwork: it reads only outlines. boxes (boxes.py, Florian Festi, GPL-3.0-or-later, run as its own program) draws flat patterns of laser-cut boxes with finger joints, boxes <Generator> --x 100 --y 80 --h 50 --thickness 3 --burn 0 --output out/box.svg (boxes --list names the generators: ClosedBox, UniversalBox, TrayInsert, Shelves and about 200 more); sizes are inside measurements in mm unless --outside 1, and --burn (default 0.1 mm) widens each edge for the laser's kerf. Best for laser-cut and card boxes, trays and displays drawn to size. Not for folding carton dielines with glue flaps: draw those as the packaging skill's own SVG. On PATH in the amd64 image, ntsc-rs-cli (ntsc-rs 0.9.7, GPL-3.0, a separate program) simulates the analogue NTSC and VHS signal itself, not a film stock: ntsc-rs-cli -i in.mp4 -o out.mkv -c ffv1 -y -j '{"version":1,"random_seed":7,"chroma_delay_horizontal":6}' (any setting of its JSON preset: chroma_lowpass_in, composite_noise, head_switching, tracking_noise, vhs_settings and more; a fixed random_seed gives the same frames), then FFmpeg to H.264. Measured 14 Dec on SMPTE bars (640x480, 1 s, Debian GStreamer 1.24): the mean chroma error against the source grew from 22.3 to 23.8, 25.3 and 28.2 as chroma_delay_horizontal went 0, 3, 6, 12, the same seed gave identical frames, and a second of 640x480 took 0.4 s and 169 MB. Best for a retro broadcast, VHS or security-camera look with real colour bleed and tape faults. Not for a film stock's colour and grain: use image.film_look. The studio kit (docs/agents.md: audio sheets, the mix gate, the not-slide check) runs here as inputs. No internet; it runs as an unprivileged user in its own process namespace, and everything it started dies at the wall. Outputs: tree (default) returns every file under out/ (at most 64); declared returns the paths you list. You pay for the seconds your script runs, including a run that fails or exhausts the machine's memory (64 GiB on the hosted CPU machine) or its disk. For many independent runs (seeds, settings, inputs), send one call with items, one argv each, or separate calls started together: each runs on its own 16 vCPU machine at once, not one after another. State: world source. Save only editable source selected for reuse. Merge text by unit or line. Best for your own Python, Node or bash over inputs. Not for anything a named op does: use ffmpeg.run.
+
+## Choice
+
+- Best for: your own Python, Node or bash over inputs
+- Not for: anything a named op does
+- Instead: `ffmpeg.run`
+- Costs: cpu on cpu, start 45.0 s, 60 s per call (estimate)
+- Limits: tree (default) returns every file under out/ (at most 64); wall 3600 s
+- Evidence (best_for, row): ops.py OPS['sandbox.run'] guidance
+- Evidence (costs, estimate): design estimate: the script decides; its wall_s bounds it
+- Evidence (limits, row): ops.py OPS['sandbox.run'] params and guidance
+- Evidence (instead, row): ops.py OPS['ffmpeg.run'] guidance
+- Empty for want of evidence: model, costs_measured, practitioner_link
+
+## Links
+
+- uses [beat-this](../tool/beat-this.md) (`tool:beat-this`): ops.py row sandbox.run: its guidance names beat_this
+- uses [beat_this-final0](../tool/beat-this-final0.md) (`tool:beat-this-final0`): ops.py row sandbox.run: its guidance names beat_this
+- uses [beat_this-small0](../tool/beat-this-small0.md) (`tool:beat-this-small0`): ops.py row sandbox.run: its guidance names beat_this
+- uses [blender](../tool/blender.md) (`tool:blender`): ops.py row sandbox.run: its guidance names Blender
+- uses [boxes](../tool/boxes.md) (`tool:boxes`): ops.py row sandbox.run: its guidance names boxes
+- uses [cmasher](../tool/cmasher.md) (`tool:cmasher`): ops.py row sandbox.run: its guidance names cmasher
+- uses [depth-anything-v2-small](../tool/depth-anything-v2-small.md) (`tool:depth-anything-v2-small`): ops.py row sandbox.run: its guidance names Depth Anything V2 Small
+- uses [ffmpeg](../tool/ffmpeg.md) (`tool:ffmpeg`): ops.py row sandbox.run: its guidance names ffmpeg
+- uses [fluidsynth](../tool/fluidsynth.md) (`tool:fluidsynth`): ops.py row sandbox.run: its guidance runs fluidsynth: "…depth-anything-v2-small for its transformers; and on PATH rhubarb (amd64 only), fluidsynth (the program, no Python binding) and vmaf. The hosted and the open image both c…"
+- uses [gstreamer](../tool/gstreamer.md) (`tool:gstreamer`): ops.py row sandbox.run: its guidance names gstreamer
+- uses [imagecorruptions](../tool/imagecorruptions.md) (`tool:imagecorruptions`): ops.py row sandbox.run: its guidance names imagecorruptions
+- uses [leonardo-contrast-colors](../tool/leonardo-contrast-colors.md) (`tool:leonardo-contrast-colors`): ops.py row sandbox.run: its guidance names leonardo-contrast-colors
+- uses [librosa](../tool/librosa.md) (`tool:librosa`): ops.py row sandbox.run: its guidance names librosa
+- uses [matplotlib](../tool/matplotlib.md) (`tool:matplotlib`): ops.py row sandbox.run: its guidance names matplotlib
+- uses [mediapipe](../tool/mediapipe.md) (`tool:mediapipe`): ops.py row sandbox.run: its guidance names MediaPipe
+- uses [mido](../tool/mido.md) (`tool:mido`): ops.py row sandbox.run: its guidance names mido
+- uses [ntsc-rs](../tool/ntsc-rs.md) (`tool:ntsc-rs`): ops.py row sandbox.run: its guidance names ntsc-rs
+- uses [numpy](../tool/numpy.md) (`tool:numpy`): ops.py row sandbox.run: its guidance names numpy
+- uses [onnxruntime](../tool/onnxruntime.md) (`tool:onnxruntime`): ops.py row sandbox.run: its guidance names onnxruntime
+- uses [opencv-contrib-python](../tool/opencv-contrib-python.md) (`tool:opencv-contrib-python`): ops.py row sandbox.run: its guidance names OpenCV
+- uses [opentimelineio](../tool/opentimelineio.md) (`tool:opentimelineio`): ops.py row sandbox.run: its guidance names OpenTimelineIO
+- uses [osmnx](../tool/osmnx.md) (`tool:osmnx`): ops.py row sandbox.run: its guidance names osmnx
+- uses [pillow](../tool/pillow.md) (`tool:pillow`): ops.py row sandbox.run: its guidance names Pillow
+- uses [py-dem-bones](../tool/py-dem-bones.md) (`tool:py-dem-bones`): ops.py row sandbox.run: its guidance names py-dem-bones
+- uses [pysubs2](../tool/pysubs2.md) (`tool:pysubs2`): ops.py row sandbox.run: its guidance names pysubs2
+- uses [pyvista](../tool/pyvista.md) (`tool:pyvista`): ops.py row sandbox.run: its guidance names pyvista
+- uses [rembg](../tool/rembg.md) (`tool:rembg`): ops.py row sandbox.run: its guidance names rembg
+- uses [resvg](../tool/resvg.md) (`tool:resvg`): ops.py row sandbox.run: its guidance names resvg
+- uses [rhubarb](../tool/rhubarb.md) (`tool:rhubarb`): ops.py row sandbox.run: its guidance runs rhubarb: "…at /opt/tools/models/depth-anything-v2-small for its transformers; and on PATH rhubarb (amd64 only), fluidsynth (the program, no Python binding) and vmaf. The hosted…"
+- uses [satori](../tool/satori.md) (`tool:satori`): ops.py row sandbox.run: its guidance names satori
+- uses [scenedetect](../tool/scenedetect.md) (`tool:scenedetect`): ops.py row sandbox.run: its guidance names PySceneDetect
+- uses [scipy](../tool/scipy.md) (`tool:scipy`): ops.py row sandbox.run: its guidance names scipy
+- uses [soundfile](../tool/soundfile.md) (`tool:soundfile`): ops.py row sandbox.run: its guidance names soundfile
+- uses [torchaudio](../tool/torchaudio.md) (`tool:torchaudio`): ops.py row sandbox.run: its guidance names torchaudio
+- uses [trackers](../tool/trackers.md) (`tool:trackers`): ops.py row sandbox.run: its guidance runs trackers: "…The light set adds, by venv: PySceneDetect, mido, pysubs2, OpenTimelineIO, trackers and scipy in /opt/tools/venv, whose MediaPipe reads the face, pose and hand bun…"
+- uses [transformers](../tool/transformers.md) (`tool:transformers`): ops.py row sandbox.run: its guidance names transformers
+- uses [typst](../tool/typst.md) (`tool:typst`): ops.py row sandbox.run: its guidance runs typst: "…atplotlib on Agg), node (Node 22) or bash (on PATH: ffmpeg, ffprobe, tesseract, typst, whisper-cli, dot, vips, resvg, pdflatex, jq; Blender is /opt/render/blender/bl…"
+- uses [vhs](../tool/vhs.md) (`tool:vhs`): ops.py row sandbox.run: its guidance names vhs
+- uses [vmaf](../tool/vmaf.md) (`tool:vmaf`): ops.py row sandbox.run: its guidance names vmaf
+- uses [vpype](../tool/vpype.md) (`tool:vpype`): ops.py row sandbox.run: its guidance names vpype
+- uses [vtk](../tool/vtk.md) (`tool:vtk`): ops.py row sandbox.run: its guidance names vtk
+
+## Linked from
+
+- [OpenColorIO configs](../repo/academysoftwarefoundation--opencolorio-config-aces.md) (`repo:academysoftwarefoundation/opencolorio-config-aces`) uses this
+- [OpenEXR Python module](../repo/academysoftwarefoundation--openexr.md) (`repo:academysoftwarefoundation/openexr`) uses this
+- [Coldtype](../repo/coldtype--coldtype.md) (`repo:coldtype/coldtype`) uses this
+- [bar_chart_race](../repo/dexplo--bar_chart_race.md) (`repo:dexplo/bar_chart_race`) uses this
+- [skia-pathops](../repo/fonttools--skia-pathops.md) (`repo:fonttools/skia-pathops`) uses this
+- [OSMnx](../repo/gboeing--osmnx.md) (`repo:gboeing/osmnx`) uses this
+- [Tony McMapface](../repo/h3r2tic--tony-mc-mapface.md) (`repo:h3r2tic/tony-mc-mapface`) uses this
+- [hitherdither](../repo/hbldh--hitherdither.md) (`repo:hbldh/hitherdither`) uses this
+- [Spectral Film LUT](../repo/janlohse--spectral_film_lut.md) (`repo:janlohse/spectral_film_lut`) uses this
+- [drawbot-skia](../repo/justvanrossum--drawbot-skia.md) (`repo:justvanrossum/drawbot-skia`) uses this
+- [svgpathtools](../repo/mathandy--svgpathtools.md) (`repo:mathandy/svgpathtools`) uses this
+- [Revideo](../repo/midrender--revideo.md) (`repo:midrender/revideo`) uses this
+- [ModernGL](../repo/moderngl--moderngl.md) (`repo:moderngl/moderngl`) uses this
+- [PhiFlow](../repo/tum-pbs--phiflow.md) (`repo:tum-pbs/phiflow`) uses this
+- [render-box-2d-sprite-tileset-and-ui-kit](../skill/render-box-2d-sprite-tileset-and-ui-kit.md) (`skill:render-box-2d-sprite-tileset-and-ui-kit`) uses this
+- [render-box-3d-assets](../skill/render-box-3d-assets.md) (`skill:render-box-3d-assets`) uses this
+- [render-box-3d-code-eval](../skill/render-box-3d-code-eval.md) (`skill:render-box-3d-code-eval`) uses this
+- [render-box-3d-game-ready-model-and-prop](../skill/render-box-3d-game-ready-model-and-prop.md) (`skill:render-box-3d-game-ready-model-and-prop`) uses this
+- [render-box-architecture-and-interior-walkthrough](../skill/render-box-architecture-and-interior-walkthrough.md) (`skill:render-box-architecture-and-interior-walkthrough`) uses this
+- [render-box-audio](../skill/render-box-audio.md) (`skill:render-box-audio`) uses this
+- [render-box-audio-visualizer-and-lyric-video](../skill/render-box-audio-visualizer-and-lyric-video.md) (`skill:render-box-audio-visualizer-and-lyric-video`) uses this
+- [render-box-benchmark-environments](../skill/render-box-benchmark-environments.md) (`skill:render-box-benchmark-environments`) uses this
+- [render-box-benchmark-task-with-verifier](../skill/render-box-benchmark-task-with-verifier.md) (`skill:render-box-benchmark-task-with-verifier`) uses this
+- [render-box-brand-identity-and-style-guide](../skill/render-box-brand-identity-and-style-guide.md) (`skill:render-box-brand-identity-and-style-guide`) uses this
+- [render-box-card-game-deck](../skill/render-box-card-game-deck.md) (`skill:render-box-card-game-deck`) uses this
+- [render-box-channel-and-broadcast-package](../skill/render-box-channel-and-broadcast-package.md) (`skill:render-box-channel-and-broadcast-package`) uses this
+- [render-box-character-showcase-and-turnaround](../skill/render-box-character-showcase-and-turnaround.md) (`skill:render-box-character-showcase-and-turnaround`) uses this
+- [render-box-chemistry](../skill/render-box-chemistry.md) (`skill:render-box-chemistry`) uses this
+- [render-box-cinematic-short](../skill/render-box-cinematic-short.md) (`skill:render-box-cinematic-short`) uses this
+- [render-box-comic-page-and-webtoon-strip](../skill/render-box-comic-page-and-webtoon-strip.md) (`skill:render-box-comic-page-and-webtoon-strip`) uses this
+- [render-box-course-lab-and-tutorial](../skill/render-box-course-lab-and-tutorial.md) (`skill:render-box-course-lab-and-tutorial`) uses this
+- [render-box-cutout-inpaint](../skill/render-box-cutout-inpaint.md) (`skill:render-box-cutout-inpaint`) uses this
+- [render-box-data-and-documentary-story](../skill/render-box-data-and-documentary-story.md) (`skill:render-box-data-and-documentary-story`) uses this
+- [render-box-demonstration-generation](../skill/render-box-demonstration-generation.md) (`skill:render-box-demonstration-generation`) uses this
+- [render-box-detect-track-depth](../skill/render-box-detect-track-depth.md) (`skill:render-box-detect-track-depth`) uses this
+- [render-box-digital-twin](../skill/render-box-digital-twin.md) (`skill:render-box-digital-twin`) uses this
+- [render-box-documents-diagrams](../skill/render-box-documents-diagrams.md) (`skill:render-box-documents-diagrams`) uses this
+- [render-box-engineering-report-with-plots](../skill/render-box-engineering-report-with-plots.md) (`skill:render-box-engineering-report-with-plots`) uses this
+- [render-box-environment-and-diorama](../skill/render-box-environment-and-diorama.md) (`skill:render-box-environment-and-diorama`) uses this
+- [render-box-explainer](../skill/render-box-explainer.md) (`skill:render-box-explainer`) uses this
+- [render-box-explainer-film-of-a-simulation](../skill/render-box-explainer-film-of-a-simulation.md) (`skill:render-box-explainer-film-of-a-simulation`) uses this
+- [render-box-failure-and-stress-test](../skill/render-box-failure-and-stress-test.md) (`skill:render-box-failure-and-stress-test`) uses this
+- [render-box-game-engines-physics](../skill/render-box-game-engines-physics.md) (`skill:render-box-game-engines-physics`) uses this
+- [render-box-game-or-toy-physics-prototype](../skill/render-box-game-or-toy-physics-prototype.md) (`skill:render-box-game-or-toy-physics-prototype`) uses this
+- [render-box-game-trailer-and-store-capsule](../skill/render-box-game-trailer-and-store-capsule.md) (`skill:render-box-game-trailer-and-store-capsule`) uses this
+- [render-box-game-vfx-and-particle-effect](../skill/render-box-game-vfx-and-particle-effect.md) (`skill:render-box-game-vfx-and-particle-effect`) uses this
+- [render-box-geometry-clean-up-meshing-and-case-setup](../skill/render-box-geometry-clean-up-meshing-and-case-setup.md) (`skill:render-box-geometry-clean-up-meshing-and-case-setup`) uses this
+- [render-box-glsl](../skill/render-box-glsl.md) (`skill:render-box-glsl`) uses this
+- [render-box-hardware-design-check](../skill/render-box-hardware-design-check.md) (`skill:render-box-hardware-design-check`) uses this
+- [render-box-identity](../skill/render-box-identity.md) (`skill:render-box-identity`) uses this
+- [render-box-image-convert-vector](../skill/render-box-image-convert-vector.md) (`skill:render-box-image-convert-vector`) uses this
+- [render-box-imitation-learning-and-small-vision-language-action-policies](../skill/render-box-imitation-learning-and-small-vision-language-action-policies.md) (`skill:render-box-imitation-learning-and-small-vision-language-action-policies`) uses this
+- [render-box-imitation-learning-from-demonstrations](../skill/render-box-imitation-learning-from-demonstrations.md) (`skill:render-box-imitation-learning-from-demonstrations`) uses this
+- [render-box-interactive-piece](../skill/render-box-interactive-piece.md) (`skill:render-box-interactive-piece`) uses this
+- [render-box-interactive-simulation-demo](../skill/render-box-interactive-simulation-demo.md) (`skill:render-box-interactive-simulation-demo`) uses this
+- [render-box-join-subtitles-package](../skill/render-box-join-subtitles-package.md) (`skill:render-box-join-subtitles-package`) uses this
+- [render-box-key-art-poster-and-cover-still](../skill/render-box-key-art-poster-and-cover-still.md) (`skill:render-box-key-art-poster-and-cover-still`) uses this
+- [render-box-lottie-thorvg](../skill/render-box-lottie-thorvg.md) (`skill:render-box-lottie-thorvg`) uses this
+- [render-box-manim](../skill/render-box-manim.md) (`skill:render-box-manim`) uses this
+- [render-box-map-story-and-terrain-flythrough](../skill/render-box-map-story-and-terrain-flythrough.md) (`skill:render-box-map-story-and-terrain-flythrough`) uses this
+- [render-box-mapping-localisation-and-navigation](../skill/render-box-mapping-localisation-and-navigation.md) (`skill:render-box-mapping-localisation-and-navigation`) uses this
+- [render-box-materials](../skill/render-box-materials.md) (`skill:render-box-materials`) uses this
+- [render-box-motion-comic](../skill/render-box-motion-comic.md) (`skill:render-box-motion-comic`) uses this
+- [render-box-motion-planning-and-inverse-kinematics](../skill/render-box-motion-planning-and-inverse-kinematics.md) (`skill:render-box-motion-planning-and-inverse-kinematics`) uses this
+- [render-box-music-video](../skill/render-box-music-video.md) (`skill:render-box-music-video`) uses this
+- [render-box-packaging-and-label-design](../skill/render-box-packaging-and-label-design.md) (`skill:render-box-packaging-and-label-design`) uses this
+- [render-box-parameter-sweep-and-design-optimisation](../skill/render-box-parameter-sweep-and-design-optimisation.md) (`skill:render-box-parameter-sweep-and-design-optimisation`) uses this
+- [render-box-parameter-sweep-robustness-and-design-optimisation](../skill/render-box-parameter-sweep-robustness-and-design-optimisation.md) (`skill:render-box-parameter-sweep-robustness-and-design-optimisation`) uses this
+- [render-box-physics-experiment-explainer](../skill/render-box-physics-experiment-explainer.md) (`skill:render-box-physics-experiment-explainer`) uses this
+- [render-box-playable-game-prototype](../skill/render-box-playable-game-prototype.md) (`skill:render-box-playable-game-prototype`) uses this
+- [render-box-policy-or-controller-evaluation](../skill/render-box-policy-or-controller-evaluation.md) (`skill:render-box-policy-or-controller-evaluation`) uses this
+- [render-box-procedural](../skill/render-box-procedural.md) (`skill:render-box-procedural`) uses this
+- [render-box-product-ad](../skill/render-box-product-ad.md) (`skill:render-box-product-ad`) uses this
+- [render-box-read-text](../skill/render-box-read-text.md) (`skill:render-box-read-text`) uses this
+- [render-box-real-to-sim-reconstruction](../skill/render-box-real-to-sim-reconstruction.md) (`skill:render-box-real-to-sim-reconstruction`) uses this
+- [render-box-real-to-sim-reconstruction-and-scene-capture](../skill/render-box-real-to-sim-reconstruction-and-scene-capture.md) (`skill:render-box-real-to-sim-reconstruction-and-scene-capture`) uses this
+- [render-box-real2sim](../skill/render-box-real2sim.md) (`skill:render-box-real2sim`) uses this
+- [render-box-reinforcement-learning-policy](../skill/render-box-reinforcement-learning-policy.md) (`skill:render-box-reinforcement-learning-policy`) uses this
+- [render-box-rigged-character-and-motion-cycle](../skill/render-box-rigged-character-and-motion-cycle.md) (`skill:render-box-rigged-character-and-motion-cycle`) uses this
+- [render-box-robot-or-mechanism-model](../skill/render-box-robot-or-mechanism-model.md) (`skill:render-box-robot-or-mechanism-model`) uses this
+- [render-box-robotics-export](../skill/render-box-robotics-export.md) (`skill:render-box-robotics-export`) uses this
+- [render-box-ros-2-and-robot-software-integration](../skill/render-box-ros-2-and-robot-software-integration.md) (`skill:render-box-ros-2-and-robot-software-integration`) uses this
+- [render-box-scene-and-task-environment](../skill/render-box-scene-and-task-environment.md) (`skill:render-box-scene-and-task-environment`) uses this
+- [render-box-scene-with-people](../skill/render-box-scene-with-people.md) (`skill:render-box-scene-with-people`) uses this
+- [render-box-scientific-dataset-visualization](../skill/render-box-scientific-dataset-visualization.md) (`skill:render-box-scientific-dataset-visualization`) uses this
+- [render-box-screen-or-sign-replacement](../skill/render-box-screen-or-sign-replacement.md) (`skill:render-box-screen-or-sign-replacement`) uses this
+- [render-box-scripted-controller-and-trajectory](../skill/render-box-scripted-controller-and-trajectory.md) (`skill:render-box-scripted-controller-and-trajectory`) uses this
+- [render-box-seamless-loop-and-generative-artwork](../skill/render-box-seamless-loop-and-generative-artwork.md) (`skill:render-box-seamless-loop-and-generative-artwork`) uses this
+- [render-box-sensor-simulation](../skill/render-box-sensor-simulation.md) (`skill:render-box-sensor-simulation`) uses this
+- [render-box-short-film](../skill/render-box-short-film.md) (`skill:render-box-short-film`) uses this
+- [render-box-showreel-breakdown-and-tool-demo](../skill/render-box-showreel-breakdown-and-tool-demo.md) (`skill:render-box-showreel-breakdown-and-tool-demo`) uses this
+- [render-box-sim-ready-asset-preparation](../skill/render-box-sim-ready-asset-preparation.md) (`skill:render-box-sim-ready-asset-preparation`) uses this
+- [render-box-sim-to-real-preparation](../skill/render-box-sim-to-real-preparation.md) (`skill:render-box-sim-to-real-preparation`) uses this
+- [render-box-simulation-study](../skill/render-box-simulation-study.md) (`skill:render-box-simulation-study`) uses this
+- [render-box-single-simulation-study](../skill/render-box-single-simulation-study.md) (`skill:render-box-single-simulation-study`) uses this
+- [render-box-social-short-with-captions](../skill/render-box-social-short-with-captions.md) (`skill:render-box-social-short-with-captions`) uses this
+- [render-box-solver-or-simulator-written-from-scratch](../skill/render-box-solver-or-simulator-written-from-scratch.md) (`skill:render-box-solver-or-simulator-written-from-scratch`) uses this
+- [render-box-sound-synthesis](../skill/render-box-sound-synthesis.md) (`skill:render-box-sound-synthesis`) uses this
+- [render-box-speech](../skill/render-box-speech.md) (`skill:render-box-speech`) uses this
+- [render-box-speech-recognition-detail](../skill/render-box-speech-recognition-detail.md) (`skill:render-box-speech-recognition-detail`) uses this
+- [render-box-sticker-and-emoji-pack](../skill/render-box-sticker-and-emoji-pack.md) (`skill:render-box-sticker-and-emoji-pack`) uses this
+- [render-box-studio](../skill/render-box-studio.md) (`skill:render-box-studio`) uses this
+- [render-box-synthetic-dataset-with-labels](../skill/render-box-synthetic-dataset-with-labels.md) (`skill:render-box-synthetic-dataset-with-labels`) uses this
+- [render-box-system-identification-and-parameter-fitting](../skill/render-box-system-identification-and-parameter-fitting.md) (`skill:render-box-system-identification-and-parameter-fitting`) uses this
+- [render-box-talking-presenter](../skill/render-box-talking-presenter.md) (`skill:render-box-talking-presenter`) uses this
+- [render-box-teleoperation-and-demonstration-data](../skill/render-box-teleoperation-and-demonstration-data.md) (`skill:render-box-teleoperation-and-demonstration-data`) uses this
+- [render-box-templated-batch-video](../skill/render-box-templated-batch-video.md) (`skill:render-box-templated-batch-video`) uses this
+- [render-box-threejs](../skill/render-box-threejs.md) (`skill:render-box-threejs`) uses this
+- [render-box-timefunc](../skill/render-box-timefunc.md) (`skill:render-box-timefunc`) uses this
+- [render-box-title-and-logo-sting](../skill/render-box-title-and-logo-sting.md) (`skill:render-box-title-and-logo-sting`) uses this
+- [render-box-ui-screen-and-design-system](../skill/render-box-ui-screen-and-design-system.md) (`skill:render-box-ui-screen-and-design-system`) uses this
+- [render-box-validation-against-experiment-or-theory](../skill/render-box-validation-against-experiment-or-theory.md) (`skill:render-box-validation-against-experiment-or-theory`) uses this
+- [render-box-vfx-shot-on-footage](../skill/render-box-vfx-shot-on-footage.md) (`skill:render-box-vfx-shot-on-footage`) uses this
+- [render-box-vision-measure](../skill/render-box-vision-measure.md) (`skill:render-box-vision-measure`) uses this
+- [render-box-vj-loop-set](../skill/render-box-vj-loop-set.md) (`skill:render-box-vj-loop-set`) uses this
+- [render-box-web-motion-libraries](../skill/render-box-web-motion-libraries.md) (`skill:render-box-web-motion-libraries`) uses this
+- [render-box-worlds](../skill/render-box-worlds.md) (`skill:render-box-worlds`) uses this
+- [render-pipeline-archviz](../skill/render-pipeline-archviz.md) (`skill:render-pipeline-archviz`) uses this
+- [render-pipeline-data-infographic](../skill/render-pipeline-data-infographic.md) (`skill:render-pipeline-data-infographic`) uses this
+- [render-pipeline-game-cinematics](../skill/render-pipeline-game-cinematics.md) (`skill:render-pipeline-game-cinematics`) uses this
+- [render-pipeline-led-wall-virtual-production](../skill/render-pipeline-led-wall-virtual-production.md) (`skill:render-pipeline-led-wall-virtual-production`) uses this
+- [render-pipeline-live-action-film](../skill/render-pipeline-live-action-film.md) (`skill:render-pipeline-live-action-film`) uses this
+- [render-pipeline-print-editorial](../skill/render-pipeline-print-editorial.md) (`skill:render-pipeline-print-editorial`) uses this
+- [render-pipeline-vfx-shot](../skill/render-pipeline-vfx-shot.md) (`skill:render-pipeline-vfx-shot`) uses this
+- [render-studio](../skill/render-studio.md) (`skill:render-studio`) uses this
+- [render-studio-anchors](../skill/render-studio-anchors.md) (`skill:render-studio-anchors`) uses this
+- [render-studio-animatic](../skill/render-studio-animatic.md) (`skill:render-studio-animatic`) uses this
+- [render-studio-animation](../skill/render-studio-animation.md) (`skill:render-studio-animation`) uses this
+- [render-studio-assets-matte](../skill/render-studio-assets-matte.md) (`skill:render-studio-assets-matte`) uses this
+- [render-studio-brief](../skill/render-studio-brief.md) (`skill:render-studio-brief`) uses this
+- [render-studio-edit](../skill/render-studio-edit.md) (`skill:render-studio-edit`) uses this
+- [render-studio-frames-are-film](../skill/render-studio-frames-are-film.md) (`skill:render-studio-frames-are-film`) uses this
+- [render-studio-gates](../skill/render-studio-gates.md) (`skill:render-studio-gates`) uses this
+- [render-studio-grade-deliver](../skill/render-studio-grade-deliver.md) (`skill:render-studio-grade-deliver`) uses this
+- [render-studio-lighting](../skill/render-studio-lighting.md) (`skill:render-studio-lighting`) uses this
+- [render-studio-look-dev](../skill/render-studio-look-dev.md) (`skill:render-studio-look-dev`) uses this
+- [render-studio-mix](../skill/render-studio-mix.md) (`skill:render-studio-mix`) uses this
+- [render-studio-premise](../skill/render-studio-premise.md) (`skill:render-studio-premise`) uses this
+- [render-studio-previs](../skill/render-studio-previs.md) (`skill:render-studio-previs`) uses this
+- [render-studio-review](../skill/render-studio-review.md) (`skill:render-studio-review`) uses this
+- [render-studio-score-sound](../skill/render-studio-score-sound.md) (`skill:render-studio-score-sound`) uses this
+- [render-studio-script](../skill/render-studio-script.md) (`skill:render-studio-script`) uses this
+- [render-studio-shot-cards](../skill/render-studio-shot-cards.md) (`skill:render-studio-shot-cards`) uses this
+- [render-studio-shots](../skill/render-studio-shots.md) (`skill:render-studio-shots`) uses this
+- [render-studio-story-bible](../skill/render-studio-story-bible.md) (`skill:render-studio-story-bible`) uses this
+- [render-studio-storyboard](../skill/render-studio-storyboard.md) (`skill:render-studio-storyboard`) uses this
+- [render-studio-voice](../skill/render-studio-voice.md) (`skill:render-studio-voice`) uses this
+- [2D cut-out and rigged puppet](../style/2d-cut-out-and-rigged-puppet.md) (`style:2d-cut-out-and-rigged-puppet`) uses this
+- [Abstract 3D motion design](../style/abstract-3d-motion-design.md) (`style:abstract-3d-motion-design`) uses this
+- [Analog film and archive](../style/analog-film-and-archive.md) (`style:analog-film-and-archive`) uses this
+- [16mm documentary](../style/analog-film-and-archive--16mm-documentary.md) (`style:analog-film-and-archive/16mm-documentary`) uses this
+- [35mm cinema emulation](../style/analog-film-and-archive--35mm-cinema-emulation.md) (`style:analog-film-and-archive/35mm-cinema-emulation`) uses this
+- [Faded colour print](../style/analog-film-and-archive--faded-colour-print.md) (`style:analog-film-and-archive/faded-colour-print`) uses this
+- [Film damage and leader](../style/analog-film-and-archive--film-damage-and-leader.md) (`style:analog-film-and-archive/film-damage-and-leader`) uses this
+- [Halation and bloom only](../style/analog-film-and-archive--halation-and-bloom-only.md) (`style:analog-film-and-archive/halation-and-bloom-only`) uses this
+- [Silent-era and newsreel](../style/analog-film-and-archive--silent-era-and-newsreel.md) (`style:analog-film-and-archive/silent-era-and-newsreel`) uses this
+- [Super 8 home movie](../style/analog-film-and-archive--super-8-home-movie.md) (`style:analog-film-and-archive/super-8-home-movie`) uses this
+- [Anamorphic widescreen cinema](../style/anamorphic-widescreen-cinema.md) (`style:anamorphic-widescreen-cinema`) uses this
+- [Desert epic](../style/anamorphic-widescreen-cinema--desert-epic.md) (`style:anamorphic-widescreen-cinema/desert-epic`) uses this
+- [Modern blockbuster](../style/anamorphic-widescreen-cinema--modern-blockbuster.md) (`style:anamorphic-widescreen-cinema/modern-blockbuster`) uses this
+- [Night neon scope](../style/anamorphic-widescreen-cinema--night-neon-scope.md) (`style:anamorphic-widescreen-cinema/night-neon-scope`) uses this
+- [Seventies scope drama](../style/anamorphic-widescreen-cinema--seventies-scope-drama.md) (`style:anamorphic-widescreen-cinema/seventies-scope-drama`) uses this
+- [Trailer title card](../style/anamorphic-widescreen-cinema--trailer-title-card.md) (`style:anamorphic-widescreen-cinema/trailer-title-card`) uses this
+- [Anime](../style/anime.md) (`style:anime`) uses this
+- [Art deco](../style/art-deco.md) (`style:art-deco`) uses this
+- [Art Nouveau and Deco poster](../style/art-nouveau-and-deco-poster.md) (`style:art-nouveau-and-deco-poster`) uses this
+- [Bauhaus geometric](../style/bauhaus-geometric.md) (`style:bauhaus-geometric`) uses this
+- [Brutalist web](../style/brutalist-web.md) (`style:brutalist-web`) uses this
+- [Comic book and Ben-Day](../style/comic-book-and-ben-day.md) (`style:comic-book-and-ben-day`) uses this
+- [Four-colour newsprint](../style/comic-book-and-ben-day--four-colour-newsprint.md) (`style:comic-book-and-ben-day/four-colour-newsprint`) uses this
+- [Black-and-white screentone](../style/comic-book-and-ben-day--screentone-black-and-white.md) (`style:comic-book-and-ben-day/screentone-black-and-white`) uses this
+- [Constructivist poster](../style/constructivist-poster.md) (`style:constructivist-poster`) uses this
+- [Crayon and oil pastel](../style/crayon-and-oil-pastel.md) (`style:crayon-and-oil-pastel`) uses this
+- [Child's drawing](../style/crayon-and-oil-pastel--childs-drawing.md) (`style:crayon-and-oil-pastel/childs-drawing`) uses this
+- [Kraft-paper crayon](../style/crayon-and-oil-pastel--kraft-paper-crayon.md) (`style:crayon-and-oil-pastel/kraft-paper-crayon`) uses this
+- [Wax resist](../style/crayon-and-oil-pastel--wax-resist.md) (`style:crayon-and-oil-pastel/wax-resist`) uses this
+- [Dither, halftone, ASCII and 1-bit](../style/dither-halftone-ascii-and-1-bit.md) (`style:dither-halftone-ascii-and-1-bit`) uses this
+- [ASCII and glyph cells](../style/dither-halftone-ascii-and-1-bit--ascii-and-glyph-cells.md) (`style:dither-halftone-ascii-and-1-bit/ascii-and-glyph-cells`) uses this
+- [Bitmap texture (brutalist print)](../style/dither-halftone-ascii-and-1-bit--bitmap-texture-brutalist-print.md) (`style:dither-halftone-ascii-and-1-bit/bitmap-texture-brutalist-print`) uses this
+- [Error-diffusion stills](../style/dither-halftone-ascii-and-1-bit--error-diffusion-stills.md) (`style:dither-halftone-ascii-and-1-bit/error-diffusion-stills`) uses this
+- [Halftone dots](../style/dither-halftone-ascii-and-1-bit--halftone-dots.md) (`style:dither-halftone-ascii-and-1-bit/halftone-dots`) uses this
+- [Ordered dither (retro screen)](../style/dither-halftone-ascii-and-1-bit--ordered-dither-retro-screen.md) (`style:dither-halftone-ascii-and-1-bit/ordered-dither-retro-screen`) uses this
+- [Risograph two-ink](../style/dither-halftone-ascii-and-1-bit--risograph-two-ink.md) (`style:dither-halftone-ascii-and-1-bit/risograph-two-ink`) uses this
+- [Flat vector](../style/flat-vector.md) (`style:flat-vector`) uses this
+- [Infographic flat](../style/flat-vector--infographic-flat.md) (`style:flat-vector/infographic-flat`) uses this
+- [Footage with VFX](../style/footage-with-vfx.md) (`style:footage-with-vfx`) uses this
+- [Drawn effects on footage](../style/footage-with-vfx--drawn-effects-on-footage.md) (`style:footage-with-vfx/drawn-effects-on-footage`) uses this
+- [Glass and liquid gloss](../style/glass-and-liquid-gloss.md) (`style:glass-and-liquid-gloss`) uses this
+- [Glitch, CRT and Y2K screen](../style/glitch-crt-and-y2k-screen.md) (`style:glitch-crt-and-y2k-screen`) uses this
+- [Pixel sort](../style/glitch-crt-and-y2k-screen--pixel-sort.md) (`style:glitch-crt-and-y2k-screen/pixel-sort`) uses this
+- [Hand-drawn sketch and doodle](../style/hand-drawn-sketch-and-doodle.md) (`style:hand-drawn-sketch-and-doodle`) uses this
+- [Pencil test and rough animation](../style/hand-drawn-sketch-and-doodle--pencil-test-and-rough-animation.md) (`style:hand-drawn-sketch-and-doodle/pencil-test-and-rough-animation`) uses this
+- [Scribble fill and marker doodle](../style/hand-drawn-sketch-and-doodle--scribble-fill-and-marker-doodle.md) (`style:hand-drawn-sketch-and-doodle/scribble-fill-and-marker-doodle`) uses this
+- [Hand-painted 3D](../style/hand-painted-3d.md) (`style:hand-painted-3d`) uses this
+- [Comic-print 3D (Spider-Verse look)](../style/hand-painted-3d--comic-print-3d-spider-verse-look.md) (`style:hand-painted-3d/comic-print-3d-spider-verse-look`) uses this
+- [Oil paint filter still](../style/hand-painted-3d--oil-paint-filter-still.md) (`style:hand-painted-3d/oil-paint-filter-still`) uses this
+- [Painterly animation (stroke-shaded 3D)](../style/hand-painted-3d--painterly-animation-stroke-shaded-3d.md) (`style:hand-painted-3d/painterly-animation-stroke-shaded-3d`) uses this
+- [Stroke geometry (brush cards on surfaces)](../style/hand-painted-3d--stroke-geometry-brush-cards-on-surfaces.md) (`style:hand-painted-3d/stroke-geometry-brush-cards-on-surfaces`) uses this
+- [Watercolour 3D with line](../style/hand-painted-3d--watercolour-3d-with-line.md) (`style:hand-painted-3d/watercolour-3d-with-line`) uses this
+- [High-key studio white](../style/high-key-studio-white.md) (`style:high-key-studio-white`) uses this
+- [E-commerce packshot](../style/high-key-studio-white--e-commerce-packshot.md) (`style:high-key-studio-white/e-commerce-packshot`) uses this
+- [Flat lay on white](../style/high-key-studio-white--flat-lay-on-white.md) (`style:high-key-studio-white/flat-lay-on-white`) uses this
+- [High-key portrait](../style/high-key-studio-white--high-key-portrait.md) (`style:high-key-studio-white/high-key-portrait`) uses this
+- [Illuminated manuscript and gold leaf](../style/illuminated-manuscript-and-gold-leaf.md) (`style:illuminated-manuscript-and-gold-leaf`) uses this
+- [Insular knotwork page](../style/illuminated-manuscript-and-gold-leaf--insular-knotwork.md) (`style:illuminated-manuscript-and-gold-leaf/insular-knotwork`) uses this
+- [Infrared false-colour photo](../style/infrared-false-colour-photo.md) (`style:infrared-false-colour-photo`) uses this
+- [Aerochrome colour](../style/infrared-false-colour-photo--aerochrome-colour.md) (`style:infrared-false-colour-photo/aerochrome-colour`) uses this
+- [Black and white infrared](../style/infrared-false-colour-photo--black-and-white-infrared.md) (`style:infrared-false-colour-photo/black-and-white-infrared`) uses this
+- [Dreamy infrared portrait](../style/infrared-false-colour-photo--dreamy-infrared-portrait.md) (`style:infrared-false-colour-photo/dreamy-infrared-portrait`) uses this
+- [False-colour satellite](../style/infrared-false-colour-photo--false-colour-satellite.md) (`style:infrared-false-colour-photo/false-colour-satellite`) uses this
+- [Golden infrared](../style/infrared-false-colour-photo--golden-infrared.md) (`style:infrared-false-colour-photo/golden-infrared`) uses this
+- [Isometric and miniature](../style/isometric-and-miniature.md) (`style:isometric-and-miniature`) uses this
+- [Isometric game tiles](../style/isometric-and-miniature--isometric-game-tiles.md) (`style:isometric-and-miniature/isometric-game-tiles`) uses this
+- [Kinetic typography](../style/kinetic-typography.md) (`style:kinetic-typography`) uses this
+- [Type as texture](../style/kinetic-typography--type-as-texture.md) (`style:kinetic-typography/type-as-texture`) uses this
+- [Variable-font animation](../style/kinetic-typography--variable-font-animation.md) (`style:kinetic-typography/variable-font-animation`) uses this
+- [Limited palette and noir](../style/limited-palette-and-noir.md) (`style:limited-palette-and-noir`) uses this
+- [Duotone](../style/limited-palette-and-noir--duotone.md) (`style:limited-palette-and-noir/duotone`) uses this
+- [Film noir](../style/limited-palette-and-noir--film-noir.md) (`style:limited-palette-and-noir/film-noir`) uses this
+- [Handheld four-shade palette](../style/limited-palette-and-noir--handheld-four-shade-palette.md) (`style:limited-palette-and-noir/handheld-four-shade-palette`) uses this
+- [Monochrome tint](../style/limited-palette-and-noir--monochrome-tint.md) (`style:limited-palette-and-noir/monochrome-tint`) uses this
+- [Screen print and risograph](../style/limited-palette-and-noir--screen-print-and-risograph.md) (`style:limited-palette-and-noir/screen-print-and-risograph`) uses this
+- [Selective colour](../style/limited-palette-and-noir--selective-colour.md) (`style:limited-palette-and-noir/selective-colour`) uses this
+- [Low poly, voxel and PS1 retro](../style/low-poly-voxel-and-ps1-retro.md) (`style:low-poly-voxel-and-ps1-retro`) uses this
+- [Sprite stacking](../style/low-poly-voxel-and-ps1-retro--sprite-stacking.md) (`style:low-poly-voxel-and-ps1-retro/sprite-stacking`) uses this
+- [Memphis design](../style/memphis-design.md) (`style:memphis-design`) uses this
+- [Mid-century modern](../style/mid-century-modern.md) (`style:mid-century-modern`) uses this
+- [Mid-century modern cartoon](../style/mid-century-modern-cartoon.md) (`style:mid-century-modern-cartoon`) uses this
+- [Overprint picture book](../style/mid-century-modern-cartoon--overprint-picture-book.md) (`style:mid-century-modern-cartoon/overprint-picture-book`) uses this
+- [Textile pattern print](../style/mid-century-modern-cartoon--textile-pattern-print.md) (`style:mid-century-modern-cartoon/textile-pattern-print`) uses this
+- [Motion graphics](../style/motion-graphics.md) (`style:motion-graphics`) uses this
+- [Neon night and light trails](../style/neon-night-and-light-trails.md) (`style:neon-night-and-light-trails`) uses this
+- [Light painting](../style/neon-night-and-light-trails--light-painting.md) (`style:neon-night-and-light-trails/light-painting`) uses this
+- [Neon reflections in rain](../style/neon-night-and-light-trails--neon-reflections-in-rain.md) (`style:neon-night-and-light-trails/neon-reflections-in-rain`) uses this
+- [Star trails](../style/neon-night-and-light-trails--star-trails.md) (`style:neon-night-and-light-trails/star-trails`) uses this
+- [Steel wool spin](../style/neon-night-and-light-trails--steel-wool-spin.md) (`style:neon-night-and-light-trails/steel-wool-spin`) uses this
+- [Traffic trails](../style/neon-night-and-light-trails--traffic-trails.md) (`style:neon-night-and-light-trails/traffic-trails`) uses this
+- [Op art optical](../style/op-art-optical.md) (`style:op-art-optical`) uses this
+- [Checker bulge](../style/op-art-optical--checker-bulge.md) (`style:op-art-optical/checker-bulge`) uses this
+- [Colour vibration](../style/op-art-optical--colour-vibration.md) (`style:op-art-optical/colour-vibration`) uses this
+- [Painted, watercolour and matte](../style/painted-watercolour-and-matte.md) (`style:painted-watercolour-and-matte`) uses this
+- [Anime background painting (gouache)](../style/painted-watercolour-and-matte--anime-background-painting-gouache.md) (`style:painted-watercolour-and-matte/anime-background-painting-gouache`) uses this
+- [Film matte painting with projection](../style/painted-watercolour-and-matte--film-matte-painting-with-projection.md) (`style:painted-watercolour-and-matte/film-matte-painting-with-projection`) uses this
+- [Footage turned to painting](../style/painted-watercolour-and-matte--footage-turned-to-painting.md) (`style:painted-watercolour-and-matte/footage-turned-to-painting`) uses this
+- [Ink wash landscape](../style/painted-watercolour-and-matte--ink-wash-landscape.md) (`style:painted-watercolour-and-matte/ink-wash-landscape`) uses this
+- [Oil and impasto](../style/painted-watercolour-and-matte--oil-and-impasto.md) (`style:painted-watercolour-and-matte/oil-and-impasto`) uses this
+- [Paper, collage, clay and stop-motion](../style/paper-collage-clay-and-stop-motion.md) (`style:paper-collage-clay-and-stop-motion`) uses this
+- [Pen-and-ink and engraving](../style/pen-and-ink-and-engraving.md) (`style:pen-and-ink-and-engraving`) uses this
+- [Stippling](../style/pen-and-ink-and-engraving--stippling.md) (`style:pen-and-ink-and-engraving/stippling`) uses this
+- [Photoreal 3D](../style/photoreal-3d.md) (`style:photoreal-3d`) uses this
+- [Pixel art](../style/pixel-art.md) (`style:pixel-art`) uses this
+- [1-bit pixel](../style/pixel-art--1-bit-pixel.md) (`style:pixel-art/1-bit-pixel`) uses this
+- [16-bit detailed](../style/pixel-art--16-bit-detailed.md) (`style:pixel-art/16-bit-detailed`) uses this
+- [Console 8-bit](../style/pixel-art--console-8-bit.md) (`style:pixel-art/console-8-bit`) uses this
+- [Handheld 4-tone](../style/pixel-art--handheld-4-tone.md) (`style:pixel-art/handheld-4-tone`) uses this
+- [Isometric pixel](../style/pixel-art--isometric-pixel.md) (`style:pixel-art/isometric-pixel`) uses this
+- [Pixel scenery loop](../style/pixel-art--pixel-scenery-loop.md) (`style:pixel-art/pixel-scenery-loop`) uses this
+- [Plotter and geometric line art](../style/plotter-and-geometric-line-art.md) (`style:plotter-and-geometric-line-art`) uses this
+- [Flow-field line plots](../style/plotter-and-geometric-line-art--flow-field-line-plots.md) (`style:plotter-and-geometric-line-art/flow-field-line-plots`) uses this
+- [Hatched plots](../style/plotter-and-geometric-line-art--hatched-plots.md) (`style:plotter-and-geometric-line-art/hatched-plots`) uses this
+- [Hidden-line 3D](../style/plotter-and-geometric-line-art--hidden-line-3d.md) (`style:plotter-and-geometric-line-art/hidden-line-3d`) uses this
+- [Map and terrain lines](../style/plotter-and-geometric-line-art--map-and-terrain-lines.md) (`style:plotter-and-geometric-line-art/map-and-terrain-lines`) uses this
+- [One-line drawing](../style/plotter-and-geometric-line-art--one-line-drawing.md) (`style:plotter-and-geometric-line-art/one-line-drawing`) uses this
+- [String art and spirographs](../style/plotter-and-geometric-line-art--string-art-and-spirographs.md) (`style:plotter-and-geometric-line-art/string-art-and-spirographs`) uses this
+- [Retro 80s and 90s broadcast](../style/retro-80s-and-90s-broadcast.md) (`style:retro-80s-and-90s-broadcast`) uses this
+- [Sci-fi and hard surface](../style/sci-fi-and-hard-surface.md) (`style:sci-fi-and-hard-surface`) uses this
+- [Security camera footage](../style/security-camera-footage.md) (`style:security-camera-footage`) uses this
+- [Bodycam](../style/security-camera-footage--bodycam.md) (`style:security-camera-footage/bodycam`) uses this
+- [Daytime colour CCTV](../style/security-camera-footage--daytime-colour-cctv.md) (`style:security-camera-footage/daytime-colour-cctv`) uses this
+- [Doorbell camera](../style/security-camera-footage--doorbell-camera.md) (`style:security-camera-footage/doorbell-camera`) uses this
+- [Multi-camera grid](../style/security-camera-footage--multi-camera-grid.md) (`style:security-camera-footage/multi-camera-grid`) uses this
+- [Night-mode CCTV](../style/security-camera-footage--night-mode-cctv.md) (`style:security-camera-footage/night-mode-cctv`) uses this
+- [Shader and generative](../style/shader-and-generative.md) (`style:shader-and-generative`) uses this
+- [Audio-reactive visuals](../style/shader-and-generative--audio-reactive-visuals.md) (`style:shader-and-generative/audio-reactive-visuals`) uses this
+- [Flow fields](../style/shader-and-generative--flow-fields.md) (`style:shader-and-generative/flow-fields`) uses this
+- [Generative geometry (code art prints)](../style/shader-and-generative--generative-geometry-code-art-prints.md) (`style:shader-and-generative/generative-geometry-code-art-prints`) uses this
+- [Reaction-diffusion and cellular](../style/shader-and-generative--reaction-diffusion-and-cellular.md) (`style:shader-and-generative/reaction-diffusion-and-cellular`) uses this
+- [Splat and scanned reality](../style/splat-and-scanned-reality.md) (`style:splat-and-scanned-reality`) uses this
+- [Splat dissolve and transition](../style/splat-and-scanned-reality--splat-dissolve-and-transition.md) (`style:splat-and-scanned-reality/splat-dissolve-and-transition`) uses this
+- [Stained glass and mosaic](../style/stained-glass-and-mosaic.md) (`style:stained-glass-and-mosaic`) uses this
+- [Byzantine gold mosaic](../style/stained-glass-and-mosaic--byzantine-gold-mosaic.md) (`style:stained-glass-and-mosaic/byzantine-gold-mosaic`) uses this
+- [Opalescent lamp glass](../style/stained-glass-and-mosaic--opalescent-lamp-glass.md) (`style:stained-glass-and-mosaic/opalescent-lamp-glass`) uses this
+- [Roman floor mosaic](../style/stained-glass-and-mosaic--roman-floor-mosaic.md) (`style:stained-glass-and-mosaic/roman-floor-mosaic`) uses this
+- [Stencil and spray paint](../style/stencil-and-spray-paint.md) (`style:stencil-and-spray-paint`) uses this
+- [Roller mural](../style/stencil-and-spray-paint--roller-mural.md) (`style:stencil-and-spray-paint/roller-mural`) uses this
+- [Throw-up bubble letters](../style/stencil-and-spray-paint--throw-up-bubble-letters.md) (`style:stencil-and-spray-paint/throw-up-bubble-letters`) uses this
+- [Two-layer political stencil](../style/stencil-and-spray-paint--two-layer-political-stencil.md) (`style:stencil-and-spray-paint/two-layer-political-stencil`) uses this
+- [Stereo anaglyph 3D](../style/stereo-anaglyph-3d.md) (`style:stereo-anaglyph-3d`) uses this
+- [Dubois colour anaglyph](../style/stereo-anaglyph-3d--dubois-colour-anaglyph.md) (`style:stereo-anaglyph-3d/dubois-colour-anaglyph`) uses this
+- [Grey anaglyph](../style/stereo-anaglyph-3d--grey-anaglyph.md) (`style:stereo-anaglyph-3d/grey-anaglyph`) uses this
+- [Pop-out title](../style/stereo-anaglyph-3d--pop-out-title.md) (`style:stereo-anaglyph-3d/pop-out-title`) uses this
+- [Side-by-side stereo pair](../style/stereo-anaglyph-3d--side-by-side-stereo-pair.md) (`style:stereo-anaglyph-3d/side-by-side-stereo-pair`) uses this
+- [Stylized 3D](../style/stylized-3d.md) (`style:stylized-3d`) uses this
+- [Swiss grid typography](../style/swiss-international-grid.md) (`style:swiss-international-grid`) uses this
+- [Thermal and X-ray imaging](../style/thermal-and-x-ray-imaging.md) (`style:thermal-and-x-ray-imaging`) uses this
+- [Ironbow thermal](../style/thermal-and-x-ray-imaging--ironbow-thermal.md) (`style:thermal-and-x-ray-imaging/ironbow-thermal`) uses this
+- [Night-vision green](../style/thermal-and-x-ray-imaging--night-vision-green.md) (`style:thermal-and-x-ray-imaging/night-vision-green`) uses this
+- [Rainbow scientific heat map](../style/thermal-and-x-ray-imaging--rainbow-heat-map.md) (`style:thermal-and-x-ray-imaging/rainbow-heat-map`) uses this
+- [White-hot monochrome](../style/thermal-and-x-ray-imaging--white-hot-monochrome.md) (`style:thermal-and-x-ray-imaging/white-hot-monochrome`) uses this
+- [X-ray radiograph](../style/thermal-and-x-ray-imaging--x-ray-radiograph.md) (`style:thermal-and-x-ray-imaging/x-ray-radiograph`) uses this
+- [Toon and cel](../style/toon-and-cel.md) (`style:toon-and-cel`) uses this
+- [Ukiyo-e and Japanese woodblock](../style/ukiyo-e-and-japanese-woodblock.md) (`style:ukiyo-e-and-japanese-woodblock`) uses this
+- [Landscape and famous places](../style/ukiyo-e-and-japanese-woodblock--landscape-and-famous-places.md) (`style:ukiyo-e-and-japanese-woodblock/landscape-and-famous-places`) uses this
+- [Shin-hanga twilight](../style/ukiyo-e-and-japanese-woodblock--shin-hanga-twilight.md) (`style:ukiyo-e-and-japanese-woodblock/shin-hanga-twilight`) uses this
+- [Vector display wireframe](../style/vector-display-wireframe.md) (`style:vector-display-wireframe`) uses this
+- [Green phosphor](../style/vector-display-wireframe--green-phosphor.md) (`style:vector-display-wireframe/green-phosphor`) uses this
+- [Oscilloscope music](../style/vector-display-wireframe--oscilloscope-music.md) (`style:vector-display-wireframe/oscilloscope-music`) uses this
+- [Radar sweep](../style/vector-display-wireframe--radar-sweep.md) (`style:vector-display-wireframe/radar-sweep`) uses this
+- [Articulated objects and furniture](../system/articulated-objects-and-furniture.md) (`system:articulated-objects-and-furniture`) uses this
+- [Bimanual and mobile manipulator](../system/bimanual-and-mobile-manipulator.md) (`system:bimanual-and-mobile-manipulator`) uses this
+- [Boat and underwater vehicle](../system/boat-and-underwater-vehicle.md) (`system:boat-and-underwater-vehicle`) uses this
+- [Cloth, rope and thin shells](../system/cloth-rope-and-thin-shells.md) (`system:cloth-rope-and-thin-shells`) uses this
+- [Crowds, traffic and agents](../system/crowds-traffic-and-agents.md) (`system:crowds-traffic-and-agents`) uses this
+- [Custom mechanism, actuator and home-built robot](../system/custom-mechanism-actuator-and-home-built-robot.md) (`system:custom-mechanism-actuator-and-home-built-robot`) uses this
+- [Dexterous hand](../system/dexterous-hand.md) (`system:dexterous-hand`) uses this
+- [Drone and aerial vehicle](../system/drone-and-aerial-vehicle.md) (`system:drone-and-aerial-vehicle`) uses this
+- [Factory cell, conveyor and warehouse](../system/factory-cell-conveyor-and-warehouse.md) (`system:factory-cell-conveyor-and-warehouse`) uses this
+- [Fixed-base arm and gripper](../system/fixed-base-arm-and-gripper.md) (`system:fixed-base-arm-and-gripper`) uses this
+- [Fracture and destruction](../system/fracture-and-destruction.md) (`system:fracture-and-destruction`) uses this
+- [Granular material and powders](../system/granular-material-and-powders.md) (`system:granular-material-and-powders`) uses this
+- [Heat transfer and thermal management](../system/heat-transfer-and-thermal-management.md) (`system:heat-transfer-and-thermal-management`) uses this
+- [Human body and biomechanics](../system/human-body-and-biomechanics.md) (`system:human-body-and-biomechanics`) uses this
+- [Humanoid](../system/humanoid.md) (`system:humanoid`) uses this
+- [Liquids](../system/liquids.md) (`system:liquids`) uses this
+- [Molecules and particles](../system/molecules-and-particles.md) (`system:molecules-and-particles`) uses this
+- [Orbits and many-body gravity](../system/orbits-and-many-body-gravity.md) (`system:orbits-and-many-body-gravity`) uses this
+- [Quadruped and legged robot](../system/quadruped-and-legged-robot.md) (`system:quadruped-and-legged-robot`) uses this
+- [Rigid bodies and contact](../system/rigid-bodies-and-contact.md) (`system:rigid-bodies-and-contact`) uses this
+- [Road vehicle and driving](../system/road-vehicle-and-driving.md) (`system:road-vehicle-and-driving`) uses this
+- [Smoke, gas and aerodynamics](../system/smoke-gas-and-aerodynamics.md) (`system:smoke-gas-and-aerodynamics`) uses this
+- [Soft and continuum robot](../system/soft-and-continuum-robot.md) (`system:soft-and-continuum-robot`) uses this
+- [Soft bodies, elastic solids and soft robots](../system/soft-bodies-elastic-solids-and-soft-robots.md) (`system:soft-bodies-elastic-solids-and-soft-robots`) uses this
+- [Structures under load](../system/structures-under-load.md) (`system:structures-under-load`) uses this
+- [Waves, optics and fields](../system/waves-optics-and-fields.md) (`system:waves-optics-and-fields`) uses this
+- [Wheeled and tracked robot](../system/wheeled-and-tracked-robot.md) (`system:wheeled-and-tracked-robot`) uses this
+- [boxes](../tool/boxes.md) (`tool:boxes`) uses this
+- [cmasher](../tool/cmasher.md) (`tool:cmasher`) uses this
+- [pyvista](../tool/pyvista.md) (`tool:pyvista`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [Python interpreter script arguments](https://docs.python.org/3/library/sys.html#sys.argv) · Reviewed 2026-12-12 · sandbox.run with runtime python invokes the graphics interpreter on the supplied .py entry. The script receives argv strings after the script name, each limited by the wrapper to 4096 characters.
+  **Limit** · Python argument semantics establish neither isolation nor installed packages. Node and Bash have separate entry rules, and local isolation depends on the engine.

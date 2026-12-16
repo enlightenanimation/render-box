@@ -1,0 +1,155 @@
+# render-box-teleoperation-and-demonstration-data
+
+Render Box skill · `skill:render-box-teleoperation-and-demonstration-data`
+
+Generate episodes of a task done correctly without teleoperation: training data for an imitation policy, a reference set for a benchmark, test traffic for an evaluation, with observations, actions and simulator states. Use it for "200 successful pick-and-place episodes for this scene". Not for labelled still images, one hand-made trajectory or recording a person.
+
+- Source: skills/render-box-teleoperation-and-demonstration-data/SKILL.md
+- Also called: Demonstration generation, Teleoperation and demonstration data, collect demonstrations, demonstration data, demonstration dataset, record demonstrations, teleoperation
+
+## Links
+
+- uses [crowd.run](../op/crowd.run.md) (`op:crowd.run`): skills/render-box-teleoperation-and-demonstration-data/SKILL.md:79 names crowd.run
+- uses [dataset.read](../op/dataset.read.md) (`op:dataset.read`): skills/render-box-teleoperation-and-demonstration-data/SKILL.md:114 names dataset.read
+- uses [demo.generate](../op/demo.generate.md) (`op:demo.generate`): skills/render-box-teleoperation-and-demonstration-data/SKILL.md:114 names demo.generate
+- uses [env.rollout](../op/env.rollout.md) (`op:env.rollout`): skills/render-box-teleoperation-and-demonstration-data/SKILL.md:114 names env.rollout
+- uses [log.write](../op/log.write.md) (`op:log.write`): skills/render-box-teleoperation-and-demonstration-data/SKILL.md:114 names log.write
+- uses [measure.trajectory](../op/measure.trajectory.md) (`op:measure.trajectory`): skills/render-box-teleoperation-and-demonstration-data/SKILL.md:62 names measure.trajectory
+- uses [motion.retarget](../op/motion.retarget.md) (`op:motion.retarget`): skills/render-box-teleoperation-and-demonstration-data/SKILL.md:92 names motion.retarget
+- uses [physics.batch](../op/physics.batch.md) (`op:physics.batch`): skills/render-box-teleoperation-and-demonstration-data/SKILL.md:76 names physics.batch
+- uses [physics.control](../op/physics.control.md) (`op:physics.control`): skills/render-box-teleoperation-and-demonstration-data/SKILL.md:47 names physics.control
+- uses [physics.measure](../op/physics.measure.md) (`op:physics.measure`): skills/render-box-teleoperation-and-demonstration-data/SKILL.md:52 names physics.measure
+- uses [physics.run](../op/physics.run.md) (`op:physics.run`): skills/render-box-teleoperation-and-demonstration-data/SKILL.md:44 names physics.run
+- uses [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`): skills/render-box-teleoperation-and-demonstration-data/SKILL.md:48 names sandbox.run
+- uses [mujoco](../tool/mujoco.md) (`tool:mujoco`): skills/render-box-teleoperation-and-demonstration-data/SKILL.md:19 names mujoco
+- uses [pyarrow](../tool/pyarrow.md) (`tool:pyarrow`): skills/render-box-teleoperation-and-demonstration-data/SKILL.md:24 names pyarrow
+
+## In each style
+
+- [Articulated objects and furniture](../system/articulated-objects-and-furniture.md) (`system:articulated-objects-and-furniture`): fit core. Route: define task and success predicate > demo.generate (expert plan: sampling planner on the package's reward terms; or expert waypoints: a scripted action table; for this system: handle-grasp then arc-following expert computed from the joint axis) > keep successes only > env.rollout (record states) runs the expert's policy.py > render env episodes --to robomimic or lerobot (also d4rl, minari, rlds). Gap: none. Build first.
+- [Bimanual and mobile manipulator](../system/bimanual-and-mobile-manipulator.md) (`system:bimanual-and-mobile-manipulator`): fit core. Route: define task and success predicate > demo.generate (expert plan: sampling planner on the package's reward terms; or expert waypoints: a scripted action table; for this system: scripted waypoint expert per arm with a hand-over phase; model-written expert checked over seeds) > keep successes only > physics.run replays stored states > write HDF5 and LeRobot episodes. Gap: none. Build first. A live input device (space mouse, leader arms) runs on the operator's own machine; its log comes in through dataset.read, which a cloud render does not replace.
+- [Boat and underwater vehicle](../system/boat-and-underwater-vehicle.md) (`system:boat-and-underwater-vehicle`): fit rare. Route: define task and success predicate > render.sim_env.v1 .json naming the vehicle.run boat adapter (Fossen hull with added mass, quadratic drag, current and wave buoyancy; action [surge, (sway,) yaw moment]) > demo.generate (expert plan: sampling planner on the adapter's reward terms; or expert waypoints: a scripted action table) > keep successes only > render env episodes --to robomimic or lerobot (also d4rl, minari, rlds) > dataset.render (params.env) to check the episodes. Gap: none. Possible by script; low demand.
+- [Cloth, rope and thin shells](../system/cloth-rope-and-thin-shells.md) (`system:cloth-rope-and-thin-shells`): fit rare. Route: define task and success predicate > demo.generate (expert plan: sampling planner on the package's reward terms; or expert waypoints: a scripted action table; for this system: scripted pick-and-place fold sequences on corner keypoints) > keep successes only > env.rollout (record states) runs the expert's policy.py > render env episodes --to robomimic or lerobot (also d4rl, minari, rlds). Gap: none. Possible by script; low demand.
+- [Crowds, traffic and agents](../system/crowds-traffic-and-agents.md) (`system:crowds-traffic-and-agents`): fit works. Route: define task and success predicate > demo.generate (expert plan: sampling planner on the package's reward terms; or expert waypoints: a scripted action table; for this system: crowd.run tracks are demonstrations of collision-free walking) > keep successes only > env.rollout (record states) runs the expert's policy.py > render env episodes --to robomimic or lerobot (also d4rl, minari, rlds). Gap: none. Works once the row's operation exists.
+- [Custom mechanism, actuator and home-built robot](../system/custom-mechanism-actuator-and-home-built-robot.md) (`system:custom-mechanism-actuator-and-home-built-robot`): fit rare. Route: define task and success predicate > demo.generate (expert plan: sampling planner on the package's reward terms; or expert waypoints: a scripted action table; for this system: scripted open-loop cycles as test data) > keep successes only > env.rollout (record states) runs the expert's policy.py > render env episodes --to robomimic or lerobot (also d4rl, minari, rlds). Gap: none. Possible by script; low demand.
+- [Dexterous hand](../system/dexterous-hand.md) (`system:dexterous-hand`): fit works. Route: define task and success predicate > demo.generate (expert plan: sampling planner on the package's reward terms; or expert waypoints: a scripted action table; for this system: roll out an RL-trained expert and keep successes; scripted grasps for simple closes) > keep successes only > env.rollout (record states) runs the expert's policy.py > render env episodes --to robomimic or lerobot (also d4rl, minari, rlds). Gap: none. Works once the row's operation exists.
+- [Drone and aerial vehicle](../system/drone-and-aerial-vehicle.md) (`system:drone-and-aerial-vehicle`): fit works. Route: define task and success predicate > render.sim_env.v1 .json naming the vehicle.run drone adapter (four rotor thrusts with motor lag, yaw torque, drag, gusting wind and ground effect (control.rotor_radius)) > demo.generate (expert plan: sampling planner on the adapter's reward terms; or expert waypoints: a scripted action table) > keep successes only > render env episodes --to robomimic or lerobot (also d4rl, minari, rlds) > dataset.render (params.env) to check the episodes. Gap: none. Works once the row's operation exists.
+- [Factory cell, conveyor and warehouse](../system/factory-cell-conveyor-and-warehouse.md) (`system:factory-cell-conveyor-and-warehouse`): fit works. Route: define task and success predicate > demo.generate (expert plan: sampling planner on the package's reward terms; or expert waypoints: a scripted action table; for this system: scripted pick-and-place expert timed to the belt, checked over seeds) > physics.control (obs.json a step). Gap: none. A scripted expert is cheap here: the task is a timed pick and place.
+- [Fixed-base arm and gripper](../system/fixed-base-arm-and-gripper.md) (`system:fixed-base-arm-and-gripper`): fit core. Route: define task and success predicate > demo.generate (expert plan: sampling planner on the package's reward terms; or expert waypoints: a scripted action table; for this system: phase-waypoint expert on privileged object pose, or IK waypoints, over randomised object poses) > keep successes only > env.rollout (record states) runs the expert's policy.py > render env episodes --to robomimic or lerobot (also d4rl, minari, rlds). Gap: none. Build first.
+- [Fracture and destruction](../system/fracture-and-destruction.md) (`system:fracture-and-destruction`): fit no. Route: none. Gap: not a practice the dig found. No evidence of demand; do not build.
+- [Granular material and powders](../system/granular-material-and-powders.md) (`system:granular-material-and-powders`): fit rare. Route: define task and success predicate > render.sim_env.v1 .json naming the reduced.scoop adapter (soft-sphere grains in a bin and a rigid scoop moved by a velocity) > demo.generate (expert plan: sampling planner on the adapter's reward terms; or expert waypoints: a scripted action table) > keep successes only > render env episodes --to robomimic or lerobot (also d4rl, minari, rlds) > dataset.render (params.env) to check the episodes. Gap: none. Possible by script; low demand.
+- [Heat transfer and thermal management](../system/heat-transfer-and-thermal-management.md) (`system:heat-transfer-and-thermal-management`): fit no. Route: define task and success predicate > render.sim_env.v1 .json naming the reduced.thermal adapter (lumped resistance-capacitance zones, one heater each, outside temperature cycle) > demo.generate (expert plan: sampling planner on the adapter's reward terms; or expert waypoints: a scripted action table) > keep successes only > render env episodes --to robomimic or lerobot (also d4rl, minari, rlds) > dataset.render (params.env) to check the episodes. Gap: none. No evidence of demand; do not build.
+- [Human body and biomechanics](../system/human-body-and-biomechanics.md) (`system:human-body-and-biomechanics`): fit rare. Route: define task and success predicate > demo.generate (expert waypoints: a mocap clip retargeted to the humanoid package's actuators as a scripted action table; or expert plan on its reward terms) > keep successes only > env.rollout (record states) > render env episodes --to robomimic or lerobot (also d4rl, minari, rlds). Gap: none. Possible by script; low demand.
+- [Humanoid](../system/humanoid.md) (`system:humanoid`): fit works. Route: define task and success predicate > demo.generate (expert plan: sampling planner on the package's reward terms; or expert waypoints: a scripted action table; for this system: retargeted motion-capture clips as reference trajectories; RL tracker rollouts as demonstrations) > keep successes only > env.rollout (record states) runs the expert's policy.py > render env episodes --to robomimic or lerobot (also d4rl, minari, rlds). Gap: none. Works once the row's operation exists.
+- [Liquids](../system/liquids.md) (`system:liquids`): fit rare. Route: define task and success predicate > render.sim_env.v1 .json naming the reduced.pour adapter (tilting cylinder, weir outflow, jet reach into the cup or spilled; action the tilt rate) > demo.generate (expert plan: sampling planner on the adapter's reward terms; or expert waypoints: a scripted action table) > keep successes only > render env episodes --to robomimic or lerobot (also d4rl, minari, rlds) > dataset.render (params.env) to check the episodes. Gap: none. Possible by script; low demand.
+- [Molecules and particles](../system/molecules-and-particles.md) (`system:molecules-and-particles`): fit no. Route: none. Gap: not a practice the dig found. No evidence of demand; do not build.
+- [Orbits and many-body gravity](../system/orbits-and-many-body-gravity.md) (`system:orbits-and-many-body-gravity`): fit rare. Route: define task and success predicate > render.sim_env.v1 .json naming the orbit.run adapter (low-thrust spacecraft in the central field; the gap is semi-major axis error plus eccentricity) > demo.generate (expert plan: sampling planner on the adapter's reward terms; or expert waypoints: a scripted action table) > keep successes only > render env episodes --to robomimic or lerobot (also d4rl, minari, rlds) > dataset.render (params.env) to check the episodes. Gap: none. Possible by script; low demand.
+- [Quadruped and legged robot](../system/quadruped-and-legged-robot.md) (`system:quadruped-and-legged-robot`): fit works. Route: define task and success predicate > demo.generate (expert plan: sampling planner on the package's reward terms; or expert waypoints: a scripted action table; for this system: roll out a trained or model-based gait controller under command sweeps) > keep successes only > env.rollout (record states) runs the expert's policy.py > render env episodes --to robomimic or lerobot (also d4rl, minari, rlds). Gap: none. Works once the row's operation exists.
+- [Rigid bodies and contact](../system/rigid-bodies-and-contact.md) (`system:rigid-bodies-and-contact`): fit works. Route: define task and success predicate > demo.generate (expert plan: sampling planner on the package's reward terms; or expert waypoints: a scripted action table; for this system: scripted or planner pushes; trained-policy rollouts) > keep successes only > env.rollout (record states) runs the expert's policy.py > render env episodes --to robomimic or lerobot (also d4rl, minari, rlds). Gap: none. Works once the row's operation exists.
+- [Road vehicle and driving](../system/road-vehicle-and-driving.md) (`system:road-vehicle-and-driving`): fit works. Route: define task and success predicate > demo.generate (expert plan: sampling planner on the package's reward terms; or expert waypoints: a scripted action table; for this system: rule-based driver (IDM and lane-change model) over sampled scenarios) > keep successes only > env.rollout (record states) runs the expert's policy.py > render env episodes --to robomimic or lerobot (also d4rl, minari, rlds). Gap: none. Works once the row's operation exists.
+- [Smoke, gas and aerodynamics](../system/smoke-gas-and-aerodynamics.md) (`system:smoke-gas-and-aerodynamics`): fit no. Route: none. Gap: not a practice the dig found. No evidence of demand; do not build.
+- [Soft bodies, elastic solids and soft robots](../system/soft-bodies-elastic-solids-and-soft-robots.md) (`system:soft-bodies-elastic-solids-and-soft-robots`): fit rare. Route: define task and success predicate > demo.generate (expert plan: sampling planner on the package's reward terms; or expert waypoints: a scripted action table; for this system: scripted indent or squeeze sweeps) > keep successes only > env.rollout (record states) runs the expert's policy.py > render env episodes --to robomimic or lerobot (also d4rl, minari, rlds). Gap: none. Possible by script; low demand.
+- [Structures under load](../system/structures-under-load.md) (`system:structures-under-load`): fit no. Route: none. Gap: not a practice the dig found. No evidence of demand; do not build.
+- [Waves, optics and fields](../system/waves-optics-and-fields.md) (`system:waves-optics-and-fields`): fit no. Route: none. Gap: not a practice the dig found. No evidence of demand; do not build.
+- [Wheeled and tracked robot](../system/wheeled-and-tracked-robot.md) (`system:wheeled-and-tracked-robot`): fit works. Route: define task and success predicate > demo.generate (expert plan: sampling planner on the package's reward terms; or expert waypoints: a scripted action table; for this system: A* or pure-pursuit expert over random start and goal pairs) > keep successes only > env.rollout (record states) runs the expert's policy.py > render env episodes --to robomimic or lerobot (also d4rl, minari, rlds). Gap: none. Works once the row's operation exists.
+
+## Linked from
+
+- [Adroit (hand manipulation suite)](../benchmark/adroit.md) (`benchmark:adroit`) serves this
+- [ALFRED](../benchmark/alfred.md) (`benchmark:alfred`) serves this
+- [ALFWorld](../benchmark/alfworld.md) (`benchmark:alfworld`) serves this
+- [ALOHA sim (ACT) / gym-aloha](../benchmark/aloha-sim-act.md) (`benchmark:aloha-sim-act`) serves this
+- [BARN Challenge / Arena-Rosnav](../benchmark/arena-rosnav.md) (`benchmark:arena-rosnav`) serves this
+- [ARNOLD](../benchmark/arnold.md) (`benchmark:arnold`) serves this
+- [AutoMate](../benchmark/automate.md) (`benchmark:automate`) serves this
+- [BEHAVIOR-1K (OmniGibson, BEHAVIOR Challenge 2025)](../benchmark/behavior-1k.md) (`benchmark:behavior-1k`) serves this
+- [Bench2Drive](../benchmark/bench2drive.md) (`benchmark:bench2drive`) serves this
+- [BiGym](../benchmark/bigym.md) (`benchmark:bigym`) serves this
+- [BOP Challenge (6D pose)](../benchmark/bop.md) (`benchmark:bop`) serves this
+- [CAD-Recode / cadrille](../benchmark/cad-recode.md) (`benchmark:cad-recode`) serves this
+- [CADBench (BlenderLLM)](../benchmark/cadbench.md) (`benchmark:cadbench`) serves this
+- [CALVIN](../benchmark/calvin.md) (`benchmark:calvin`) serves this
+- [THE COLOSSEUM](../benchmark/colosseum.md) (`benchmark:colosseum`) serves this
+- [D4RL locomotion and Minari](../benchmark/d4rl.md) (`benchmark:d4rl`) serves this
+- [D4RL manipulation sets (kitchen, adroit)](../benchmark/d4rl-manip.md) (`benchmark:d4rl-manip`) serves this
+- [DeepMimic](../benchmark/deepmimic.md) (`benchmark:deepmimic`) serves this
+- [Deformable Ravens](../benchmark/deformable-ravens.md) (`benchmark:deformable-ravens`) serves this
+- [DexGarmentLab](../benchmark/dexgarmentlab.md) (`benchmark:dexgarmentlab`) serves this
+- [DexGraspNet / grasp benchmarks](../benchmark/dexgraspnet.md) (`benchmark:dexgraspnet`) serves this
+- [DexMimicGen](../benchmark/dexmimicgen.md) (`benchmark:dexmimicgen`) serves this
+- [dm_control locomotion (CMU humanoid, rodent, ant, soccer, mazes)](../benchmark/dm-control-locomotion.md) (`benchmark:dm-control-locomotion`) serves this
+- [DeepMind Control Suite](../benchmark/dm-control-suite.md) (`benchmark:dm-control-suite`) serves this
+- [Embodied Agent Interface (EAI)](../benchmark/embodied-agent-interface.md) (`benchmark:embodied-agent-interface`) serves this
+- [Embodied First Exam (EFE)](../benchmark/embodied-first-exam.md) (`benchmark:embodied-first-exam`) serves this
+- [Franka Kitchen](../benchmark/franka-kitchen.md) (`benchmark:franka-kitchen`) serves this
+- [Frontier-Eng](../benchmark/frontier-eng.md) (`benchmark:frontier-eng`) serves this
+- [FurnitureBench / FurnitureSim](../benchmark/furniturebench.md) (`benchmark:furniturebench`) serves this
+- [Fusion 360 Gallery (reconstruction, assembly)](../benchmark/fusion360-gallery.md) (`benchmark:fusion360-gallery`) serves this
+- [GarmentLab](../benchmark/garmentlab.md) (`benchmark:garmentlab`) serves this
+- [Genie Sim (AgiBot)](../benchmark/genie-sim.md) (`benchmark:genie-sim`) serves this
+- [GenSim](../benchmark/gensim.md) (`benchmark:gensim`) serves this
+- [GenSim2](../benchmark/gensim2.md) (`benchmark:gensim2`) serves this
+- [GOAT-Bench](../benchmark/goat-bench.md) (`benchmark:goat-bench`) serves this
+- [Gymnasium MuJoCo (Ant, HalfCheetah, Hopper, Walker2d, Humanoid, ...)](../benchmark/gymnasium-mujoco.md) (`benchmark:gymnasium-mujoco`) serves this
+- [Gymnasium-Robotics (Fetch, Shadow Hand, Adroit, Franka Kitchen, Ant and Point Maze, MaMuJoCo)](../benchmark/gymnasium-robotics.md) (`benchmark:gymnasium-robotics`) serves this
+- [Habitat 2.0/3.0 (Home Assistant Benchmark, rearrangement, social navigation)](../benchmark/habitat.md) (`benchmark:habitat`) serves this
+- [Habitat Challenge ObjectNav / HM3D-OVON](../benchmark/habitat-objectnav.md) (`benchmark:habitat-objectnav`) serves this
+- [Habitat ObjectNav / HM3D-OVON](../benchmark/hm3d-ovon.md) (`benchmark:hm3d-ovon`) serves this
+- [ASAP, HumanoidVerse and BeyondMimic (humanoid whole-body tracking for sim-to-real)](../benchmark/humanoid-tracking-sim2real.md) (`benchmark:humanoid-tracking-sim2real`) serves this
+- [iGibson 1.0/2.0 (BEHAVIOR-100)](../benchmark/igibson.md) (`benchmark:igibson`) serves this
+- [InternNav (VLN-PE and related navigation benchmarks)](../benchmark/internnav.md) (`benchmark:internnav`) serves this
+- [Isaac Lab task set](../benchmark/isaac-lab.md) (`benchmark:isaac-lab`) serves this
+- [Language-Table](../benchmark/language-table.md) (`benchmark:language-table`) serves this
+- [LIBERO](../benchmark/libero.md) (`benchmark:libero`) serves this
+- [LIBERO-Plus](../benchmark/libero-plus.md) (`benchmark:libero-plus`) serves this
+- [LocoMuJoCo](../benchmark/loco-mujoco.md) (`benchmark:loco-mujoco`) serves this
+- [ManiSkill 3](../benchmark/maniskill.md) (`benchmark:maniskill`) serves this
+- [ManiSkill-HAB](../benchmark/maniskill-hab.md) (`benchmark:maniskill-hab`) serves this
+- [MetaDrive and ScenarioNet](../benchmark/metadrive.md) (`benchmark:metadrive`) serves this
+- [Meta-World](../benchmark/metaworld.md) (`benchmark:metaworld`) serves this
+- [MimicGen](../benchmark/mimicgen.md) (`benchmark:mimicgen`) serves this
+- [MolmoSpaces (MS-Bench, MolmoBot benchmarks)](../benchmark/molmospaces.md) (`benchmark:molmospaces`) serves this
+- [MyoSuite and MyoChallenge](../benchmark/myosuite.md) (`benchmark:myosuite`) serves this
+- [NAVSIM](../benchmark/navsim.md) (`benchmark:navsim`) serves this
+- [nuPlan](../benchmark/nuplan.md) (`benchmark:nuplan`) serves this
+- [OGBench](../benchmark/ogbench.md) (`benchmark:ogbench`) serves this
+- [OGBench manipulation (cube, scene, puzzle)](../benchmark/ogbench-manip.md) (`benchmark:ogbench-manip`) serves this
+- [ORBIT-Surgical](../benchmark/orbit-surgical.md) (`benchmark:orbit-surgical`) serves this
+- [PARTNR](../benchmark/partnr.md) (`benchmark:partnr`) serves this
+- [PerAct 18-task RLBench protocol](../benchmark/peract-rlbench18.md) (`benchmark:peract-rlbench18`) serves this
+- [PHC and SMPLOlympics](../benchmark/phc-smplolympics.md) (`benchmark:phc-smplolympics`) serves this
+- [PolaRIS](../benchmark/polaris.md) (`benchmark:polaris`) serves this
+- [ProtoMotions](../benchmark/protomotions.md) (`benchmark:protomotions`) serves this
+- [Push-T](../benchmark/pusht.md) (`benchmark:pusht`) serves this
+- [Room-to-Room (R2R) and Matterport3D Simulator](../benchmark/r2r.md) (`benchmark:r2r`) serves this
+- [Ravens / CLIPort tasks](../benchmark/ravens.md) (`benchmark:ravens`) serves this
+- [REVERIE](../benchmark/reverie.md) (`benchmark:reverie`) serves this
+- [RLBench](../benchmark/rlbench.md) (`benchmark:rlbench`) serves this
+- [RLE-Bench](../benchmark/rle-bench.md) (`benchmark:rle-bench`) serves this
+- [RoboArena](../benchmark/roboarena.md) (`benchmark:roboarena`) serves this
+- [RoboCasa / RoboCasa365](../benchmark/robocasa.md) (`benchmark:robocasa`) serves this
+- [RoboChallenge (Table30)](../benchmark/robochallenge.md) (`benchmark:robochallenge`) serves this
+- [RoboCup Soccer Simulation (2D/3D) and RoboCup@Home sim](../benchmark/robocup-sim.md) (`benchmark:robocup-sim`) serves this
+- [RoboGen](../benchmark/robogen.md) (`benchmark:robogen`) serves this
+- [RoboHive](../benchmark/robohive.md) (`benchmark:robohive`) serves this
+- [robomimic](../benchmark/robomimic.md) (`benchmark:robomimic`) serves this
+- [robosuite](../benchmark/robosuite.md) (`benchmark:robosuite`) serves this
+- [RoboTwin 2.0](../benchmark/robotwin.md) (`benchmark:robotwin`) serves this
+- [RoboTwin 2.0 task and code generator](../benchmark/robotwin-generator.md) (`benchmark:robotwin-generator`) serves this
+- [RobotWorld](../benchmark/robotworld.md) (`benchmark:robotworld`) serves this
+- [RoboVerse (MetaSim)](../benchmark/roboverse.md) (`benchmark:roboverse`) serves this
+- [RxR (Room-Across-Room)](../benchmark/rxr.md) (`benchmark:rxr`) serves this
+- [ScenarioNet](../benchmark/scenarionet.md) (`benchmark:scenarionet`) serves this
+- [SimplerEnv (SIMPLER)](../benchmark/simplerenv.md) (`benchmark:simplerenv`) serves this
+- [SPOC / CHORES](../benchmark/spoc-chores.md) (`benchmark:spoc-chores`) serves this
+- [SurRoL](../benchmark/surrol.md) (`benchmark:surrol`) serves this
+- [TD-MPC2 multi-task suite (MT30, MT80)](../benchmark/tdmpc2-suite.md) (`benchmark:tdmpc2-suite`) serves this
+- [TEACh](../benchmark/teach.md) (`benchmark:teach`) serves this
+- [Text2CAD / DeepCAD family](../benchmark/text2cad.md) (`benchmark:text2cad`) serves this
+- [OpenUAV / TravelUAV](../benchmark/travel-uav.md) (`benchmark:travel-uav`) serves this
+- [VABAR](../benchmark/vabar.md) (`benchmark:vabar`) serves this
+- [VIMA-Bench](../benchmark/vima-bench.md) (`benchmark:vima-bench`) serves this
+- [VirtualHome (and Watch-And-Help, C-WAH)](../benchmark/virtualhome.md) (`benchmark:virtualhome`) serves this
+- [VLABench](../benchmark/vlabench.md) (`benchmark:vlabench`) serves this
+- [VLN-CE (R2R-CE, RxR-CE)](../benchmark/vln-ce.md) (`benchmark:vln-ce`) serves this
+- [Waymax and the Waymo Sim Agents challenge](../benchmark/waymax.md) (`benchmark:waymax`) serves this

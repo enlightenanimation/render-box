@@ -1,0 +1,26 @@
+{
+ "kind": "render.predicate.v1",
+ "success": {
+  "atom": "share_in",
+  "a": "set:dough",
+  "region": "target",
+  "gt": 0.9
+ },
+ "reward": [
+  {
+   "atom": "distance",
+   "a": "set:dough",
+   "b": "site:target",
+   "tolerance": {
+    "lo": null,
+    "hi": 0.0,
+    "margin": 0.4
+   },
+   "weight": 1.0
+  }
+ ],
+ "native": {
+  "success": "the dough's particles match the target shape (an IoU over the grid, unverified)",
+  "threshold": "unverified: nine tenths of the particles inside the target box is ours; the material is a set of small free spheres of ours standing in for the solver's particles"
+ }
+}

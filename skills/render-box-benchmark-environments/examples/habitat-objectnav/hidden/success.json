@@ -1,0 +1,20 @@
+{
+ "kind": "render.predicate.v1",
+ "form": "ours: within 1 m of the object in the plane stands for stopping within 0.1 m of one of its viewpoints",
+ "success": {
+  "atom": "distance_xy",
+  "a": "body:base_link",
+  "b": "body:chair",
+  "lt": 1.0
+ },
+ "native": {
+  "success": "the agent calls stop within 0.1 m of a viewpoint of the goal category (unverified)",
+  "metric": "success, SPL and soft SPL",
+  "max_steps": 500
+ },
+ "not_in_the_form": [
+  {
+   "atom": "the agent called stop"
+  }
+ ]
+}

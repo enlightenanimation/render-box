@@ -1,0 +1,21 @@
+sfizz 1.2.3: sfizz_render only
+
+Source: https://github.com/sfztools/sfizz/releases/download/1.2.3/sfizz-1.2.3.tar.gz (19,102,967 bytes, sha256
+a9339eac7620d7f0f6b44bdfe860680fab73e66efad4b5f15b21198dd9436822), the release tarball with its submodules, built in
+the image by render_cpu.sh as a static program at /opt/tools/bin/sfizz_render. JACK, LV2, VST, AU, the Pd external,
+libsndfile, tests, demos and developer tools are off.
+
+Licence: sfizz is BSD-2-Clause. Code it bundles, each under its own declared licence (the texts are in bundled/ beside
+this note, copied from the tarball at build time):
+- abseil-cpp: Apache-2.0
+- atomic_queue, cxxopts, ghc filesystem, simde, pugixml, tunings: MIT
+- fmidi, jsl: BSL-1.0
+- st_audiofile: BSD-2-Clause; with it wavpack (BSD-3-Clause), libaiff (MIT), dr_libs (MIT-0 or public domain),
+  stb_vorbis (MIT or public domain)
+- cephes: BSD, by its author's permission (its LICENSE.txt)
+- cpuid, spline, kiss_fft: BSD-3-Clause
+- hiir: WTFPL
+- threadpool: Zlib
+The wavpack folder also holds an xmms plugin under GPL-2.0. It is not built and is not in the image.
+
+Use: music.render plays MIDI regions on lib: instruments (licenses/vcsl) through sfizz_render, as its own process.

@@ -1,0 +1,16 @@
+deep-filter 0.5.6 (DeepFilterNet), with the DeepFilterNet 3 model inside the executable
+
+Source: https://github.com/Rikorose/DeepFilterNet, tag v0.5.6.
+Executable: the release asset deep-filter-0.5.6-x86_64-unknown-linux-musl (36417296 bytes,
+sha256 70775e251eee44c0f2451a1e833326cf8bcbbe304d3e7cd12851e6fce72ef7da), installed unmodified.
+
+Licence: MIT OR Apache-2.0, at your option. The two texts beside this file are the tag's own LICENSE-MIT
+(Copyright (c) 2021 Hendrik Schröter) and LICENSE-APACHE, copied byte for byte.
+
+The model: the tag's README says all code in the repository is dual-licensed under those two licences. A later
+commit on the repository's main branch (7b14b89, not part of tag v0.5.6) changes that sentence to "All code and
+model weights in this repository are dual-licensed". The model in this executable is covered by that later
+statement only; the tagged tree does not say so.
+
+Not included: the licence texts of the Rust crates statically linked into the executable. The release lists no
+bill of materials; those texts are not shipped with it.

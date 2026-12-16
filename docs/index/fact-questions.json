@@ -1,0 +1,1269 @@
+{
+ "about": "Ready questions for each grid entry, each answered first by a fact of that entry (loop_ask.py). A cell card shows its project's and its style's.",
+ "entries": {
+  "column:articulated-objects-and-furniture": {
+   "page": "",
+   "ready": [
+    "what goes wrong with articulated objects and furniture",
+    "how do I check articulated objects and furniture is right",
+    "what should I do first on articulated objects and furniture"
+   ]
+  },
+  "column:bimanual-and-mobile-manipulator": {
+   "page": "",
+   "ready": [
+    "what goes wrong with bimanual and mobile manipulator",
+    "how do I check bimanual and mobile manipulator is right",
+    "what should I do first on bimanual and mobile manipulator"
+   ]
+  },
+  "column:boat-and-underwater-vehicle": {
+   "page": "",
+   "ready": [
+    "what goes wrong with boat and underwater vehicle",
+    "how do I check boat and underwater vehicle is right",
+    "what should I do first on boat and underwater vehicle"
+   ]
+  },
+  "column:cloth-rope-and-thin-shells": {
+   "page": "",
+   "ready": [
+    "what goes wrong with cloth, rope and thin shells",
+    "how do I check cloth, rope and thin shells is right",
+    "what should I do first on cloth, rope and thin shells"
+   ]
+  },
+  "column:crowds-traffic-and-agents": {
+   "page": "",
+   "ready": [
+    "what goes wrong with crowds, traffic and agents",
+    "how do I check crowds, traffic and agents is right",
+    "what should I do first on crowds, traffic and agents"
+   ]
+  },
+  "column:custom-mechanism-actuator-and-home-built-robot": {
+   "page": "",
+   "ready": [
+    "what goes wrong with custom mechanism, actuator and home-built robot",
+    "how do I check custom mechanism, actuator and home-built robot is right",
+    "what should I do first on custom mechanism, actuator and home-built robot"
+   ]
+  },
+  "column:dexterous-hand": {
+   "page": "",
+   "ready": [
+    "what goes wrong with dexterous hand",
+    "how do I check dexterous hand is right",
+    "what should I do first on dexterous hand"
+   ]
+  },
+  "column:drone-and-aerial-vehicle": {
+   "page": "",
+   "ready": [
+    "what goes wrong with drone and aerial vehicle",
+    "how do I check drone and aerial vehicle is right",
+    "what should I do first on drone and aerial vehicle"
+   ]
+  },
+  "column:factory-cell-conveyor-and-warehouse": {
+   "page": "",
+   "ready": [
+    "what goes wrong with factory cell, conveyor and warehouse",
+    "how do I check factory cell, conveyor and warehouse is right",
+    "what should I do first on factory cell, conveyor and warehouse"
+   ]
+  },
+  "column:fixed-base-arm-and-gripper": {
+   "page": "",
+   "ready": [
+    "what goes wrong with fixed-base arm and gripper",
+    "how do I check fixed-base arm and gripper is right",
+    "what should I do first on fixed-base arm and gripper"
+   ]
+  },
+  "column:fracture-and-destruction": {
+   "page": "",
+   "ready": [
+    "what goes wrong with fracture and destruction",
+    "how do I check fracture and destruction is right",
+    "what should I do first on fracture and destruction"
+   ]
+  },
+  "column:granular-material-and-powders": {
+   "page": "",
+   "ready": [
+    "what goes wrong with granular material and powders",
+    "how do I check granular material and powders is right",
+    "what should I do first on granular material and powders"
+   ]
+  },
+  "column:heat-transfer-and-thermal-management": {
+   "page": "",
+   "ready": [
+    "what goes wrong with heat transfer and thermal management",
+    "how do I check heat transfer and thermal management is right",
+    "what should I do first on heat transfer and thermal management"
+   ]
+  },
+  "column:human-body-and-biomechanics": {
+   "page": "",
+   "ready": [
+    "what goes wrong with human body and biomechanics",
+    "how do I check human body and biomechanics is right",
+    "what should I do first on human body and biomechanics"
+   ]
+  },
+  "column:humanoid": {
+   "page": "",
+   "ready": [
+    "what goes wrong with humanoid",
+    "how do I check humanoid is right",
+    "what should I do first on humanoid"
+   ]
+  },
+  "column:liquids": {
+   "page": "",
+   "ready": [
+    "what goes wrong with liquids",
+    "how do I check liquids is right",
+    "what should I do first on liquids"
+   ]
+  },
+  "column:molecules-and-particles": {
+   "page": "",
+   "ready": [
+    "what goes wrong with molecules and particles",
+    "how do I check molecules and particles is right",
+    "what should I do first on molecules and particles"
+   ]
+  },
+  "column:orbits-and-many-body-gravity": {
+   "page": "",
+   "ready": [
+    "what goes wrong with orbits and many-body gravity",
+    "how do I check orbits and many-body gravity is right",
+    "what should I do first on orbits and many-body gravity"
+   ]
+  },
+  "column:quadruped-and-legged-robot": {
+   "page": "",
+   "ready": [
+    "what goes wrong with quadruped and legged robot",
+    "how do I check quadruped and legged robot is right",
+    "what should I do first on quadruped and legged robot"
+   ]
+  },
+  "column:rigid-bodies-and-contact": {
+   "page": "",
+   "ready": [
+    "what goes wrong with rigid bodies and contact",
+    "how do I check rigid bodies and contact is right",
+    "what should I do first on rigid bodies and contact"
+   ]
+  },
+  "column:road-vehicle-and-driving": {
+   "page": "",
+   "ready": [
+    "what goes wrong with road vehicle and driving",
+    "how do I check road vehicle and driving is right",
+    "what should I do first on road vehicle and driving"
+   ]
+  },
+  "column:smoke-gas-and-aerodynamics": {
+   "page": "",
+   "ready": [
+    "what goes wrong with smoke, gas and aerodynamics",
+    "how do I check smoke, gas and aerodynamics is right",
+    "what should I do first on smoke, gas and aerodynamics"
+   ]
+  },
+  "column:soft-bodies-elastic-solids-and-soft-robots": {
+   "page": "",
+   "ready": [
+    "what goes wrong with soft bodies, elastic solids and soft robots",
+    "how do I check soft bodies, elastic solids and soft robots is right",
+    "what should I do first on soft bodies, elastic solids and soft robots"
+   ]
+  },
+  "column:structures-under-load": {
+   "page": "",
+   "ready": [
+    "what goes wrong with structures under load",
+    "how do I check structures under load is right",
+    "what should I do first on structures under load"
+   ]
+  },
+  "column:waves-optics-and-fields": {
+   "page": "",
+   "ready": [
+    "what goes wrong with waves, optics and fields",
+    "how do I check waves, optics and fields is right",
+    "what should I do first on waves, optics and fields"
+   ]
+  },
+  "column:wheeled-and-tracked-robot": {
+   "page": "",
+   "ready": [
+    "what goes wrong with wheeled and tracked robot",
+    "how do I check wheeled and tracked robot is right",
+    "what should I do first on wheeled and tracked robot"
+   ]
+  },
+  "project:2d-sprite-tileset-and-ui-kit": {
+   "page": "skills/render-box-2d-sprite-tileset-and-ui-kit/SKILL.md",
+   "ready": [
+    "what goes wrong with 2d sprite, tileset and ui kit",
+    "what number passes for 2d sprite, tileset and ui kit",
+    "what should I do first on 2d sprite, tileset and ui kit"
+   ]
+  },
+  "project:3d-game-ready-model-and-prop": {
+   "page": "skills/render-box-3d-game-ready-model-and-prop/SKILL.md",
+   "ready": [
+    "what goes wrong with 3d game-ready model and prop",
+    "what number passes for 3d game-ready model and prop",
+    "what should I do first on 3d game-ready model and prop"
+   ]
+  },
+  "project:3d-print-and-cad-part": {
+   "page": "skills/render-box-3d-print-and-cad-part/SKILL.md",
+   "ready": [
+    "what goes wrong with 3d print and cad part",
+    "what number passes for 3d print and cad part",
+    "what should I do first on 3d print and cad part"
+   ]
+  },
+  "project:app-and-website-demo": {
+   "page": "skills/render-box-app-and-website-demo/SKILL.md",
+   "ready": [
+    "what goes wrong with app and website demo",
+    "what number passes for app and website demo",
+    "what should I do first on app and website demo"
+   ]
+  },
+  "project:architecture-and-interior-walkthrough": {
+   "page": "skills/render-box-architecture-and-interior-walkthrough/SKILL.md",
+   "ready": [
+    "what goes wrong with architecture and interior walkthrough",
+    "what number passes for architecture and interior walkthrough",
+    "what should I do first on architecture and interior walkthrough"
+   ]
+  },
+  "project:assembly-and-instruction-guide": {
+   "page": "skills/render-box-assembly-and-instruction-guide/SKILL.md",
+   "ready": [
+    "what goes wrong with assembly and instruction guide",
+    "what number passes for assembly and instruction guide",
+    "what should I do first on assembly and instruction guide"
+   ]
+  },
+  "project:audio-visualizer-and-lyric-video": {
+   "page": "skills/render-box-audio-visualizer-and-lyric-video/SKILL.md",
+   "ready": [
+    "what goes wrong with audio visualizer and lyric video",
+    "what number passes for audio visualizer and lyric video",
+    "what should I do first on audio visualizer and lyric video"
+   ]
+  },
+  "project:benchmark-task-with-verifier": {
+   "page": "skills/render-box-benchmark-task-with-verifier/SKILL.md",
+   "ready": [
+    "what goes wrong with benchmark task with verifier",
+    "what number passes for benchmark task with verifier",
+    "what should I do first on benchmark task with verifier"
+   ]
+  },
+  "project:brand-identity-and-style-guide": {
+   "page": "skills/render-box-brand-identity-and-style-guide/SKILL.md",
+   "ready": [
+    "what goes wrong with brand identity and style guide",
+    "what number passes for brand identity and style guide",
+    "what should I do first on brand identity and style guide"
+   ]
+  },
+  "project:card-game-deck": {
+   "page": "skills/render-box-card-game-deck/SKILL.md",
+   "ready": [
+    "what goes wrong with card game deck",
+    "what number passes for card game deck",
+    "what should I do first on card game deck"
+   ]
+  },
+  "project:channel-and-broadcast-package": {
+   "page": "skills/render-box-channel-and-broadcast-package/SKILL.md",
+   "ready": [
+    "what goes wrong with channel and broadcast package",
+    "what number passes for channel and broadcast package",
+    "what should I do first on channel and broadcast package"
+   ]
+  },
+  "project:character-showcase-and-turnaround": {
+   "page": "skills/render-box-character-showcase-and-turnaround/SKILL.md",
+   "ready": [
+    "what goes wrong with character showcase and turnaround",
+    "what number passes for character showcase and turnaround",
+    "what should I do first on character showcase and turnaround"
+   ]
+  },
+  "project:comic-page-and-webtoon-strip": {
+   "page": "skills/render-box-comic-page-and-webtoon-strip/SKILL.md",
+   "ready": [
+    "what goes wrong with comic page and webtoon strip",
+    "what number passes for comic page and webtoon strip",
+    "what should I do first on comic page and webtoon strip"
+   ]
+  },
+  "project:course-lab-and-tutorial": {
+   "page": "skills/render-box-course-lab-and-tutorial/SKILL.md",
+   "ready": [
+    "what goes wrong with course lab and tutorial",
+    "what number passes for course lab and tutorial",
+    "what should I do first on course lab and tutorial"
+   ]
+  },
+  "project:data-and-documentary-story": {
+   "page": "skills/render-box-data-and-documentary-story/SKILL.md",
+   "ready": [
+    "what goes wrong with data and documentary story",
+    "what number passes for data and documentary story",
+    "what should I do first on data and documentary story"
+   ]
+  },
+  "project:digital-twin": {
+   "page": "skills/render-box-digital-twin/SKILL.md",
+   "ready": [
+    "what goes wrong with digital twin",
+    "what number passes for digital twin",
+    "what should I do first on digital twin"
+   ]
+  },
+  "project:engineering-report-with-plots": {
+   "page": "skills/render-box-engineering-report-with-plots/SKILL.md",
+   "ready": [
+    "what goes wrong with engineering report with plots",
+    "what number passes for engineering report with plots",
+    "what should I do first on engineering report with plots"
+   ]
+  },
+  "project:environment-and-diorama": {
+   "page": "skills/render-box-environment-and-diorama/SKILL.md",
+   "ready": [
+    "what goes wrong with environment and diorama",
+    "what number passes for environment and diorama",
+    "what should I do first on environment and diorama"
+   ]
+  },
+  "project:explainer": {
+   "page": "skills/render-box-explainer/SKILL.md",
+   "ready": [
+    "what goes wrong with explainer",
+    "what number passes for explainer",
+    "what should I do first on explainer"
+   ]
+  },
+  "project:explainer-film-of-a-simulation": {
+   "page": "skills/render-box-explainer-film-of-a-simulation/SKILL.md",
+   "ready": [
+    "what goes wrong with explainer film of a simulation",
+    "what number passes for explainer film of a simulation",
+    "what should I do first on explainer film of a simulation"
+   ]
+  },
+  "project:exploded-view-assembly-film": {
+   "page": "skills/render-box-exploded-view-assembly-film/SKILL.md",
+   "ready": [
+    "what goes wrong with exploded-view assembly film",
+    "what number passes for exploded-view assembly film",
+    "what should I do first on exploded-view assembly film"
+   ]
+  },
+  "project:game-or-toy-physics-prototype": {
+   "page": "skills/render-box-game-or-toy-physics-prototype/SKILL.md",
+   "ready": [
+    "what goes wrong with game or toy physics prototype",
+    "what number passes for game or toy physics prototype",
+    "what should I do first on game or toy physics prototype"
+   ]
+  },
+  "project:game-trailer-and-store-capsule": {
+   "page": "skills/render-box-game-trailer-and-store-capsule/SKILL.md",
+   "ready": [
+    "what goes wrong with game trailer and store capsule",
+    "what number passes for game trailer and store capsule",
+    "what should I do first on game trailer and store capsule"
+   ]
+  },
+  "project:game-vfx-and-particle-effect": {
+   "page": "skills/render-box-game-vfx-and-particle-effect/SKILL.md",
+   "ready": [
+    "what goes wrong with game vfx and particle effect",
+    "what number passes for game vfx and particle effect",
+    "what should I do first on game vfx and particle effect"
+   ]
+  },
+  "project:geometry-clean-up-meshing-and-case-setup": {
+   "page": "skills/render-box-geometry-clean-up-meshing-and-case-setup/SKILL.md",
+   "ready": [
+    "what goes wrong with geometry clean-up, meshing and case setup",
+    "what number passes for geometry clean-up, meshing and case setup",
+    "what should I do first on geometry clean-up, meshing and case setup"
+   ]
+  },
+  "project:hardware-design-check": {
+   "page": "skills/render-box-hardware-design-check/SKILL.md",
+   "ready": [
+    "what goes wrong with hardware design check",
+    "what number passes for hardware design check",
+    "what should I do first on hardware design check"
+   ]
+  },
+  "project:imitation-learning-and-small-vision-language-action-policies": {
+   "page": "skills/render-box-imitation-learning-and-small-vision-language-action-policies/SKILL.md",
+   "ready": [
+    "what goes wrong with imitation learning and small vision-language-action policies",
+    "what number passes for imitation learning and small vision-language-action policies",
+    "what should I do first on imitation learning and small vision-language-action policies"
+   ]
+  },
+  "project:infographic-and-diagram": {
+   "page": "skills/render-box-infographic-and-diagram/SKILL.md",
+   "ready": [
+    "what goes wrong with infographic and diagram",
+    "what number passes for infographic and diagram",
+    "what should I do first on infographic and diagram"
+   ]
+  },
+  "project:interactive-piece": {
+   "page": "skills/render-box-interactive-piece/SKILL.md",
+   "ready": [
+    "what goes wrong with interactive piece",
+    "what number passes for interactive piece",
+    "what should I do first on interactive piece"
+   ]
+  },
+  "project:interactive-simulation-demo": {
+   "page": "skills/render-box-interactive-simulation-demo/SKILL.md",
+   "ready": [
+    "what goes wrong with interactive simulation demo",
+    "what number passes for interactive simulation demo",
+    "what should I do first on interactive simulation demo"
+   ]
+  },
+  "project:investor-pitch-film": {
+   "page": "skills/render-box-investor-pitch-film/SKILL.md",
+   "ready": [
+    "what goes wrong with investor pitch film",
+    "what number passes for investor pitch film",
+    "what should I do first on investor pitch film"
+   ]
+  },
+  "project:key-art-poster-and-cover-still": {
+   "page": "skills/render-box-key-art-poster-and-cover-still/SKILL.md",
+   "ready": [
+    "what goes wrong with key art, poster and cover still",
+    "what number passes for key art, poster and cover still",
+    "what should I do first on key art, poster and cover still"
+   ]
+  },
+  "project:map-story-and-terrain-flythrough": {
+   "page": "skills/render-box-map-story-and-terrain-flythrough/SKILL.md",
+   "ready": [
+    "what goes wrong with map story and terrain flythrough",
+    "what number passes for map story and terrain flythrough",
+    "what should I do first on map story and terrain flythrough"
+   ]
+  },
+  "project:mapping-localisation-and-navigation": {
+   "page": "skills/render-box-mapping-localisation-and-navigation/SKILL.md",
+   "ready": [
+    "what goes wrong with mapping, localisation and navigation",
+    "what number passes for mapping, localisation and navigation",
+    "what should I do first on mapping, localisation and navigation"
+   ]
+  },
+  "project:molecular-and-cellular-animation": {
+   "page": "skills/render-box-molecular-and-cellular-animation/SKILL.md",
+   "ready": [
+    "what goes wrong with molecular and cellular animation",
+    "what number passes for molecular and cellular animation",
+    "what should I do first on molecular and cellular animation"
+   ]
+  },
+  "project:motion-comic": {
+   "page": "skills/render-box-motion-comic/SKILL.md",
+   "ready": [
+    "what goes wrong with motion comic",
+    "what number passes for motion comic",
+    "what should I do first on motion comic"
+   ]
+  },
+  "project:motion-planning-and-inverse-kinematics": {
+   "page": "skills/render-box-motion-planning-and-inverse-kinematics/SKILL.md",
+   "ready": [
+    "what goes wrong with motion planning and inverse kinematics",
+    "what number passes for motion planning and inverse kinematics",
+    "what should I do first on motion planning and inverse kinematics"
+   ]
+  },
+  "project:museum-object-study": {
+   "page": "skills/render-box-museum-object-study/SKILL.md",
+   "ready": [
+    "what goes wrong with museum object study",
+    "what number passes for museum object study",
+    "what should I do first on museum object study"
+   ]
+  },
+  "project:music-video": {
+   "page": "skills/render-box-music-video/SKILL.md",
+   "ready": [
+    "what goes wrong with music video",
+    "what number passes for music video",
+    "what should I do first on music video"
+   ]
+  },
+  "project:packaging-and-label-design": {
+   "page": "skills/render-box-packaging-and-label-design/SKILL.md",
+   "ready": [
+    "what goes wrong with packaging and label design",
+    "what number passes for packaging and label design",
+    "what should I do first on packaging and label design"
+   ]
+  },
+  "project:parameter-sweep-robustness-and-design-optimisation": {
+   "page": "skills/render-box-parameter-sweep-robustness-and-design-optimisation/SKILL.md",
+   "ready": [
+    "what goes wrong with parameter sweep, robustness and design optimisation",
+    "what number passes for parameter sweep, robustness and design optimisation",
+    "what should I do first on parameter sweep, robustness and design optimisation"
+   ]
+  },
+  "project:physics-experiment-explainer": {
+   "page": "skills/render-box-physics-experiment-explainer/SKILL.md",
+   "ready": [
+    "what goes wrong with physics experiment explainer",
+    "what number passes for physics experiment explainer",
+    "what should I do first on physics experiment explainer"
+   ]
+  },
+  "project:playable-game-prototype": {
+   "page": "skills/render-box-playable-game-prototype/SKILL.md",
+   "ready": [
+    "what goes wrong with playable game prototype",
+    "what number passes for playable game prototype",
+    "what should I do first on playable game prototype"
+   ]
+  },
+  "project:policy-or-controller-evaluation": {
+   "page": "skills/render-box-policy-or-controller-evaluation/SKILL.md",
+   "ready": [
+    "what goes wrong with policy or controller evaluation",
+    "what number passes for policy or controller evaluation",
+    "what should I do first on policy or controller evaluation"
+   ]
+  },
+  "project:product-ad": {
+   "page": "skills/render-box-product-ad/SKILL.md",
+   "ready": [
+    "what goes wrong with product ad",
+    "what number passes for product ad",
+    "what should I do first on product ad"
+   ]
+  },
+  "project:real-to-sim-reconstruction-and-scene-capture": {
+   "page": "skills/render-box-real-to-sim-reconstruction-and-scene-capture/SKILL.md",
+   "ready": [
+    "what goes wrong with real-to-sim reconstruction and scene capture",
+    "what number passes for real-to-sim reconstruction and scene capture",
+    "what should I do first on real-to-sim reconstruction and scene capture"
+   ]
+  },
+  "project:reinforcement-learning-policy": {
+   "page": "skills/render-box-reinforcement-learning-policy/SKILL.md",
+   "ready": [
+    "what goes wrong with reinforcement learning policy",
+    "what number passes for reinforcement learning policy",
+    "what should I do first on reinforcement learning policy"
+   ]
+  },
+  "project:rigged-character-and-motion-cycle": {
+   "page": "skills/render-box-rigged-character-and-motion-cycle/SKILL.md",
+   "ready": [
+    "what goes wrong with rigged character and motion cycle",
+    "what number passes for rigged character and motion cycle",
+    "what should I do first on rigged character and motion cycle"
+   ]
+  },
+  "project:robot-or-mechanism-model": {
+   "page": "skills/render-box-robot-or-mechanism-model/SKILL.md",
+   "ready": [
+    "what goes wrong with robot or mechanism model",
+    "what number passes for robot or mechanism model",
+    "what should I do first on robot or mechanism model"
+   ]
+  },
+  "project:ros-2-and-robot-software-integration": {
+   "page": "skills/render-box-ros-2-and-robot-software-integration/SKILL.md",
+   "ready": [
+    "what goes wrong with ros 2 and robot software integration",
+    "what number passes for ros 2 and robot software integration",
+    "what should I do first on ros 2 and robot software integration"
+   ]
+  },
+  "project:route-and-journey-map": {
+   "page": "skills/render-box-route-and-journey-map/SKILL.md",
+   "ready": [
+    "what goes wrong with route and journey map",
+    "what number passes for route and journey map",
+    "what should I do first on route and journey map"
+   ]
+  },
+  "project:scene-and-task-environment": {
+   "page": "skills/render-box-scene-and-task-environment/SKILL.md",
+   "ready": [
+    "what goes wrong with scene and task environment",
+    "what number passes for scene and task environment",
+    "what should I do first on scene and task environment"
+   ]
+  },
+  "project:scene-with-people": {
+   "page": "skills/render-box-scene-with-people/SKILL.md",
+   "ready": [
+    "what goes wrong with scene with people",
+    "what number passes for scene with people",
+    "what should I do first on scene with people"
+   ]
+  },
+  "project:scientific-dataset-visualization": {
+   "page": "skills/render-box-scientific-dataset-visualization/SKILL.md",
+   "ready": [
+    "what goes wrong with scientific dataset visualization",
+    "what number passes for scientific dataset visualization",
+    "what should I do first on scientific dataset visualization"
+   ]
+  },
+  "project:screen-or-sign-replacement": {
+   "page": "skills/render-box-screen-or-sign-replacement/SKILL.md",
+   "ready": [
+    "what goes wrong with screen or sign replacement",
+    "what number passes for screen or sign replacement",
+    "what should I do first on screen or sign replacement"
+   ]
+  },
+  "project:screen-tutorial": {
+   "page": "skills/render-box-screen-tutorial/SKILL.md",
+   "ready": [
+    "what goes wrong with screen tutorial",
+    "what number passes for screen tutorial",
+    "what should I do first on screen tutorial"
+   ]
+  },
+  "project:scripted-controller-and-trajectory": {
+   "page": "skills/render-box-scripted-controller-and-trajectory/SKILL.md",
+   "ready": [
+    "what goes wrong with scripted controller and trajectory",
+    "what number passes for scripted controller and trajectory",
+    "what should I do first on scripted controller and trajectory"
+   ]
+  },
+  "project:seamless-loop-and-generative-artwork": {
+   "page": "skills/render-box-seamless-loop-and-generative-artwork/SKILL.md",
+   "ready": [
+    "what goes wrong with seamless loop and generative artwork",
+    "what number passes for seamless loop and generative artwork",
+    "what should I do first on seamless loop and generative artwork"
+   ]
+  },
+  "project:sensor-simulation": {
+   "page": "skills/render-box-sensor-simulation/SKILL.md",
+   "ready": [
+    "what goes wrong with sensor simulation",
+    "what number passes for sensor simulation",
+    "what should I do first on sensor simulation"
+   ]
+  },
+  "project:short-film": {
+   "page": "skills/render-box-short-film/SKILL.md",
+   "ready": [
+    "what goes wrong with short film",
+    "what number passes for short film",
+    "what should I do first on short film"
+   ]
+  },
+  "project:showreel-breakdown-and-tool-demo": {
+   "page": "skills/render-box-showreel-breakdown-and-tool-demo/SKILL.md",
+   "ready": [
+    "what goes wrong with showreel, breakdown and tool demo",
+    "what number passes for showreel, breakdown and tool demo",
+    "what should I do first on showreel, breakdown and tool demo"
+   ]
+  },
+  "project:sim-ready-asset-preparation": {
+   "page": "skills/render-box-sim-ready-asset-preparation/SKILL.md",
+   "ready": [
+    "what goes wrong with sim-ready asset preparation",
+    "what number passes for sim-ready asset preparation",
+    "what should I do first on sim-ready asset preparation"
+   ]
+  },
+  "project:sim-to-real-preparation": {
+   "page": "skills/render-box-sim-to-real-preparation/SKILL.md",
+   "ready": [
+    "what goes wrong with sim-to-real preparation",
+    "what number passes for sim-to-real preparation",
+    "what should I do first on sim-to-real preparation"
+   ]
+  },
+  "project:simulation-study": {
+   "page": "skills/render-box-simulation-study/SKILL.md",
+   "ready": [
+    "what goes wrong with simulation study",
+    "what number passes for simulation study",
+    "what should I do first on simulation study"
+   ]
+  },
+  "project:single-simulation-study": {
+   "page": "skills/render-box-single-simulation-study/SKILL.md",
+   "ready": [
+    "what goes wrong with single simulation study",
+    "what number passes for single simulation study",
+    "what should I do first on single simulation study"
+   ]
+  },
+  "project:slide-deck-and-presentation": {
+   "page": "skills/render-box-slide-deck-and-presentation/SKILL.md",
+   "ready": [
+    "what goes wrong with slide deck and presentation",
+    "what number passes for slide deck and presentation",
+    "what should I do first on slide deck and presentation"
+   ]
+  },
+  "project:social-short-with-captions": {
+   "page": "skills/render-box-social-short-with-captions/SKILL.md",
+   "ready": [
+    "what goes wrong with social short with captions",
+    "what number passes for social short with captions",
+    "what should I do first on social short with captions"
+   ]
+  },
+  "project:solver-or-simulator-written-from-scratch": {
+   "page": "skills/render-box-solver-or-simulator-written-from-scratch/SKILL.md",
+   "ready": [
+    "what goes wrong with solver or simulator written from scratch",
+    "what number passes for solver or simulator written from scratch",
+    "what should I do first on solver or simulator written from scratch"
+   ]
+  },
+  "project:sticker-and-emoji-pack": {
+   "page": "skills/render-box-sticker-and-emoji-pack/SKILL.md",
+   "ready": [
+    "what goes wrong with sticker and emoji pack",
+    "what number passes for sticker and emoji pack",
+    "what should I do first on sticker and emoji pack"
+   ]
+  },
+  "project:synthetic-dataset-with-labels": {
+   "page": "skills/render-box-synthetic-dataset-with-labels/SKILL.md",
+   "ready": [
+    "what goes wrong with synthetic dataset with labels",
+    "what number passes for synthetic dataset with labels",
+    "what should I do first on synthetic dataset with labels"
+   ]
+  },
+  "project:system-identification-and-parameter-fitting": {
+   "page": "skills/render-box-system-identification-and-parameter-fitting/SKILL.md",
+   "ready": [
+    "what goes wrong with system identification and parameter fitting",
+    "what number passes for system identification and parameter fitting",
+    "what should I do first on system identification and parameter fitting"
+   ]
+  },
+  "project:talking-presenter": {
+   "page": "skills/render-box-talking-presenter/SKILL.md",
+   "ready": [
+    "what goes wrong with talking presenter",
+    "what number passes for talking presenter",
+    "what should I do first on talking presenter"
+   ]
+  },
+  "project:teleoperation-and-demonstration-data": {
+   "page": "skills/render-box-teleoperation-and-demonstration-data/SKILL.md",
+   "ready": [
+    "what goes wrong with teleoperation and demonstration data",
+    "what number passes for teleoperation and demonstration data",
+    "what should I do first on teleoperation and demonstration data"
+   ]
+  },
+  "project:templated-batch-video": {
+   "page": "skills/render-box-templated-batch-video/SKILL.md",
+   "ready": [
+    "what goes wrong with templated batch video",
+    "what number passes for templated batch video",
+    "what should I do first on templated batch video"
+   ]
+  },
+  "project:title-and-logo-sting": {
+   "page": "skills/render-box-title-and-logo-sting/SKILL.md",
+   "ready": [
+    "what goes wrong with title and logo sting",
+    "what number passes for title and logo sting",
+    "what should I do first on title and logo sting"
+   ]
+  },
+  "project:title-sequence-and-credits": {
+   "page": "skills/render-box-title-sequence-and-credits/SKILL.md",
+   "ready": [
+    "what goes wrong with title sequence and credits",
+    "what number passes for title sequence and credits",
+    "what should I do first on title sequence and credits"
+   ]
+  },
+  "project:ui-screen-and-design-system": {
+   "page": "skills/render-box-ui-screen-and-design-system/SKILL.md",
+   "ready": [
+    "what goes wrong with ui screen and design system",
+    "what number passes for ui screen and design system",
+    "what should I do first on ui screen and design system"
+   ]
+  },
+  "project:validation-against-experiment-or-theory": {
+   "page": "skills/render-box-validation-against-experiment-or-theory/SKILL.md",
+   "ready": [
+    "what goes wrong with validation against experiment or theory",
+    "what number passes for validation against experiment or theory",
+    "what should I do first on validation against experiment or theory"
+   ]
+  },
+  "project:vfx-shot-on-footage": {
+   "page": "skills/render-box-vfx-shot-on-footage/SKILL.md",
+   "ready": [
+    "what goes wrong with vfx shot on footage",
+    "what number passes for vfx shot on footage",
+    "what should I do first on vfx shot on footage"
+   ]
+  },
+  "project:vj-loop-set": {
+   "page": "skills/render-box-vj-loop-set/SKILL.md",
+   "ready": [
+    "what goes wrong with vj loop set",
+    "what number passes for vj loop set",
+    "what should I do first on vj loop set"
+   ]
+  },
+  "style:2d-cut-out-and-rigged-puppet": {
+   "page": "docs/styles/2d-cut-out-and-rigged-puppet.md",
+   "ready": [
+    "what makes 2d cut-out and rigged puppet look right",
+    "what goes wrong with 2d cut-out and rigged puppet",
+    "how do I check 2d cut-out and rigged puppet is right"
+   ]
+  },
+  "style:abstract-3d-motion-design": {
+   "page": "docs/styles/abstract-3d-motion-design.md",
+   "ready": [
+    "what makes abstract 3d motion design look right",
+    "what goes wrong with abstract 3d motion design",
+    "how do I check abstract 3d motion design is right"
+   ]
+  },
+  "style:analog-film-and-archive": {
+   "page": "docs/styles/analog-film-and-archive.md",
+   "ready": [
+    "what makes analog film and archive look right",
+    "what goes wrong with analog film and archive",
+    "how do I check analog film and archive is right"
+   ]
+  },
+  "style:anamorphic-widescreen-cinema": {
+   "page": "docs/styles/anamorphic-widescreen-cinema.md",
+   "ready": [
+    "what makes anamorphic widescreen cinema look right",
+    "what goes wrong with anamorphic widescreen cinema",
+    "how do I check anamorphic widescreen cinema is right"
+   ]
+  },
+  "style:anime": {
+   "page": "docs/styles/anime.md",
+   "ready": [
+    "what makes anime look right",
+    "what goes wrong with anime",
+    "how do I check anime is right"
+   ]
+  },
+  "style:art-deco": {
+   "page": "docs/styles/art-deco.md",
+   "ready": [
+    "what makes art deco look right",
+    "what goes wrong with art deco",
+    "how do I check art deco is right"
+   ]
+  },
+  "style:art-nouveau-and-deco-poster": {
+   "page": "docs/styles/art-nouveau-and-deco-poster.md",
+   "ready": [
+    "what makes art nouveau and deco poster look right",
+    "what goes wrong with art nouveau and deco poster",
+    "how do I check art nouveau and deco poster is right"
+   ]
+  },
+  "style:bauhaus-geometric": {
+   "page": "docs/styles/bauhaus-geometric.md",
+   "ready": [
+    "what makes bauhaus geometric look right",
+    "what goes wrong with bauhaus geometric",
+    "how do I check bauhaus geometric is right"
+   ]
+  },
+  "style:brutalist-web": {
+   "page": "docs/styles/brutalist-web.md",
+   "ready": [
+    "what makes brutalist web look right",
+    "what goes wrong with brutalist web",
+    "how do I check brutalist web is right"
+   ]
+  },
+  "style:comic-book-and-ben-day": {
+   "page": "docs/styles/comic-book-and-ben-day.md",
+   "ready": [
+    "what makes comic book and ben-day look right",
+    "what goes wrong with comic book and ben-day",
+    "how do I check comic book and ben-day is right"
+   ]
+  },
+  "style:constructivist-poster": {
+   "page": "docs/styles/constructivist-poster.md",
+   "ready": [
+    "what makes constructivist poster look right",
+    "what goes wrong with constructivist poster",
+    "how do I check constructivist poster is right"
+   ]
+  },
+  "style:crayon-and-oil-pastel": {
+   "page": "docs/styles/crayon-and-oil-pastel.md",
+   "ready": [
+    "what makes crayon and oil pastel look right",
+    "what goes wrong with crayon and oil pastel",
+    "how do I check crayon and oil pastel is right"
+   ]
+  },
+  "style:dither-halftone-ascii-and-1-bit": {
+   "page": "docs/styles/dither-halftone-ascii-and-1-bit.md",
+   "ready": [
+    "what makes dither, halftone, ascii and 1-bit look right",
+    "what goes wrong with dither, halftone, ascii and 1-bit",
+    "how do I check dither, halftone, ascii and 1-bit is right"
+   ]
+  },
+  "style:flat-vector": {
+   "page": "docs/styles/flat-vector.md",
+   "ready": [
+    "what makes flat vector look right",
+    "what goes wrong with flat vector",
+    "how do I check flat vector is right"
+   ]
+  },
+  "style:footage-with-vfx": {
+   "page": "docs/styles/footage-with-vfx.md",
+   "ready": [
+    "what makes footage with vfx look right",
+    "what goes wrong with footage with vfx",
+    "how do I check footage with vfx is right"
+   ]
+  },
+  "style:glass-and-liquid-gloss": {
+   "page": "docs/styles/glass-and-liquid-gloss.md",
+   "ready": [
+    "what makes glass and liquid gloss look right",
+    "what goes wrong with glass and liquid gloss",
+    "how do I check glass and liquid gloss is right"
+   ]
+  },
+  "style:glitch-crt-and-y2k-screen": {
+   "page": "docs/styles/glitch-crt-and-y2k-screen.md",
+   "ready": [
+    "what makes glitch, crt and y2k screen look right",
+    "what goes wrong with glitch, crt and y2k screen",
+    "how do I check glitch, crt and y2k screen is right"
+   ]
+  },
+  "style:hand-drawn-sketch-and-doodle": {
+   "page": "docs/styles/hand-drawn-sketch-and-doodle.md",
+   "ready": [
+    "what makes hand-drawn sketch and doodle look right",
+    "what goes wrong with hand-drawn sketch and doodle",
+    "how do I check hand-drawn sketch and doodle is right"
+   ]
+  },
+  "style:hand-painted-3d": {
+   "page": "docs/styles/hand-painted-3d.md",
+   "ready": [
+    "what makes hand-painted 3d look right",
+    "what goes wrong with hand-painted 3d",
+    "how do I check hand-painted 3d is right"
+   ]
+  },
+  "style:high-key-studio-white": {
+   "page": "docs/styles/high-key-studio-white.md",
+   "ready": [
+    "what makes high-key studio white look right",
+    "what goes wrong with high-key studio white",
+    "how do I check high-key studio white is right"
+   ]
+  },
+  "style:illuminated-manuscript-and-gold-leaf": {
+   "page": "docs/styles/illuminated-manuscript-and-gold-leaf.md",
+   "ready": [
+    "what makes illuminated manuscript and gold leaf look right",
+    "what goes wrong with illuminated manuscript and gold leaf",
+    "how do I check illuminated manuscript and gold leaf is right"
+   ]
+  },
+  "style:infrared-false-colour-photo": {
+   "page": "docs/styles/infrared-false-colour-photo.md",
+   "ready": [
+    "what makes infrared false-colour photo look right",
+    "what goes wrong with infrared false-colour photo",
+    "how do I check infrared false-colour photo is right"
+   ]
+  },
+  "style:isometric-and-miniature": {
+   "page": "docs/styles/isometric-and-miniature.md",
+   "ready": [
+    "what makes isometric and miniature look right",
+    "what goes wrong with isometric and miniature",
+    "how do I check isometric and miniature is right"
+   ]
+  },
+  "style:kinetic-typography": {
+   "page": "docs/styles/kinetic-typography.md",
+   "ready": [
+    "what makes kinetic typography look right",
+    "what goes wrong with kinetic typography",
+    "how do I check kinetic typography is right"
+   ]
+  },
+  "style:limited-palette-and-noir": {
+   "page": "docs/styles/limited-palette-and-noir.md",
+   "ready": [
+    "what makes limited palette and noir look right",
+    "what goes wrong with limited palette and noir",
+    "how do I check limited palette and noir is right"
+   ]
+  },
+  "style:low-poly-voxel-and-ps1-retro": {
+   "page": "docs/styles/low-poly-voxel-and-ps1-retro.md",
+   "ready": [
+    "what makes low poly, voxel and ps1 retro look right",
+    "what goes wrong with low poly, voxel and ps1 retro",
+    "how do I check low poly, voxel and ps1 retro is right"
+   ]
+  },
+  "style:memphis-design": {
+   "page": "docs/styles/memphis-design.md",
+   "ready": [
+    "what makes memphis design look right",
+    "what goes wrong with memphis design",
+    "how do I check memphis design is right"
+   ]
+  },
+  "style:mid-century-modern": {
+   "page": "docs/styles/mid-century-modern.md",
+   "ready": [
+    "what makes mid-century modern look right",
+    "what goes wrong with mid-century modern",
+    "how do I check mid-century modern is right"
+   ]
+  },
+  "style:mid-century-modern-cartoon": {
+   "page": "docs/styles/mid-century-modern-cartoon.md",
+   "ready": [
+    "what makes mid-century modern cartoon look right",
+    "what goes wrong with mid-century modern cartoon",
+    "how do I check mid-century modern cartoon is right"
+   ]
+  },
+  "style:motion-graphics": {
+   "page": "docs/styles/motion-graphics.md",
+   "ready": [
+    "what makes motion graphics look right",
+    "what goes wrong with motion graphics",
+    "how do I check motion graphics is right"
+   ]
+  },
+  "style:neon-night-and-light-trails": {
+   "page": "docs/styles/neon-night-and-light-trails.md",
+   "ready": [
+    "what makes neon night and light trails look right",
+    "what goes wrong with neon night and light trails",
+    "how do I check neon night and light trails is right"
+   ]
+  },
+  "style:op-art-optical": {
+   "page": "docs/styles/op-art-optical.md",
+   "ready": [
+    "what makes op art optical look right",
+    "what goes wrong with op art optical",
+    "how do I check op art optical is right"
+   ]
+  },
+  "style:painted-watercolour-and-matte": {
+   "page": "docs/styles/painted-watercolour-and-matte.md",
+   "ready": [
+    "what makes painted, watercolour and matte look right",
+    "what goes wrong with painted, watercolour and matte",
+    "how do I check painted, watercolour and matte is right"
+   ]
+  },
+  "style:paper-collage-clay-and-stop-motion": {
+   "page": "docs/styles/paper-collage-clay-and-stop-motion.md",
+   "ready": [
+    "what makes paper, collage, clay and stop-motion look right",
+    "what goes wrong with paper, collage, clay and stop-motion",
+    "how do I check paper, collage, clay and stop-motion is right"
+   ]
+  },
+  "style:pen-and-ink-and-engraving": {
+   "page": "docs/styles/pen-and-ink-and-engraving.md",
+   "ready": [
+    "what makes pen-and-ink and engraving look right",
+    "what goes wrong with pen-and-ink and engraving",
+    "how do I check pen-and-ink and engraving is right"
+   ]
+  },
+  "style:photoreal-3d": {
+   "page": "docs/styles/photoreal-3d.md",
+   "ready": [
+    "what makes photoreal 3d look right",
+    "what goes wrong with photoreal 3d",
+    "why does it not read as photoreal 3d"
+   ]
+  },
+  "style:pixel-art": {
+   "page": "docs/styles/pixel-art.md",
+   "ready": [
+    "what makes pixel art look right",
+    "what goes wrong with pixel art",
+    "how do I check pixel art is right"
+   ]
+  },
+  "style:plotter-and-geometric-line-art": {
+   "page": "docs/styles/plotter-and-geometric-line-art.md",
+   "ready": [
+    "what makes plotter and geometric line art look right",
+    "what goes wrong with plotter and geometric line art",
+    "how do I check plotter and geometric line art is right"
+   ]
+  },
+  "style:retro-80s-and-90s-broadcast": {
+   "page": "docs/styles/retro-80s-and-90s-broadcast.md",
+   "ready": [
+    "what makes retro 80s and 90s broadcast look right",
+    "what goes wrong with retro 80s and 90s broadcast",
+    "how do I check retro 80s and 90s broadcast is right"
+   ]
+  },
+  "style:sci-fi-and-hard-surface": {
+   "page": "docs/styles/sci-fi-and-hard-surface.md",
+   "ready": [
+    "what makes sci-fi and hard surface look right",
+    "what goes wrong with sci-fi and hard surface",
+    "how do I check sci-fi and hard surface is right"
+   ]
+  },
+  "style:security-camera-footage": {
+   "page": "docs/styles/security-camera-footage.md",
+   "ready": [
+    "what makes security camera footage look right",
+    "what goes wrong with security camera footage",
+    "how do I check security camera footage is right"
+   ]
+  },
+  "style:shader-and-generative": {
+   "page": "docs/styles/shader-and-generative.md",
+   "ready": [
+    "what makes shader and generative look right",
+    "what goes wrong with shader and generative",
+    "how do I check shader and generative is right"
+   ]
+  },
+  "style:splat-and-scanned-reality": {
+   "page": "docs/styles/splat-and-scanned-reality.md",
+   "ready": [
+    "what makes splat and scanned reality look right",
+    "what goes wrong with splat and scanned reality",
+    "how do I check splat and scanned reality is right"
+   ]
+  },
+  "style:stained-glass-and-mosaic": {
+   "page": "docs/styles/stained-glass-and-mosaic.md",
+   "ready": [
+    "what makes stained glass and mosaic look right",
+    "what goes wrong with stained glass and mosaic",
+    "how do I check stained glass and mosaic is right"
+   ]
+  },
+  "style:stencil-and-spray-paint": {
+   "page": "docs/styles/stencil-and-spray-paint.md",
+   "ready": [
+    "what makes stencil and spray paint look right",
+    "what goes wrong with stencil and spray paint",
+    "how do I check stencil and spray paint is right"
+   ]
+  },
+  "style:stereo-anaglyph-3d": {
+   "page": "docs/styles/stereo-anaglyph-3d.md",
+   "ready": [
+    "what makes stereo anaglyph 3d look right",
+    "what goes wrong with stereo anaglyph 3d",
+    "how do I check stereo anaglyph 3d is right"
+   ]
+  },
+  "style:stylized-3d": {
+   "page": "docs/styles/stylized-3d.md",
+   "ready": [
+    "what makes stylized 3d look right",
+    "what goes wrong with stylized 3d",
+    "how do I check stylized 3d is right"
+   ]
+  },
+  "style:swiss-international-grid": {
+   "page": "docs/styles/swiss-international-grid.md",
+   "ready": [
+    "what makes swiss grid typography look right",
+    "what goes wrong with swiss grid typography",
+    "how do I check swiss grid typography is right"
+   ]
+  },
+  "style:thermal-and-x-ray-imaging": {
+   "page": "docs/styles/thermal-and-x-ray-imaging.md",
+   "ready": [
+    "what makes thermal and x-ray imaging look right",
+    "what goes wrong with thermal and x-ray imaging",
+    "how do I check thermal and x-ray imaging is right"
+   ]
+  },
+  "style:toon-and-cel": {
+   "page": "docs/styles/toon-and-cel.md",
+   "ready": [
+    "what makes toon and cel look right",
+    "what goes wrong with toon and cel",
+    "how do I check toon and cel is right"
+   ]
+  },
+  "style:ukiyo-e-and-japanese-woodblock": {
+   "page": "docs/styles/ukiyo-e-and-japanese-woodblock.md",
+   "ready": [
+    "what makes ukiyo-e and japanese woodblock look right",
+    "what goes wrong with ukiyo-e and japanese woodblock",
+    "how do I check ukiyo-e and japanese woodblock is right"
+   ]
+  },
+  "style:vector-display-wireframe": {
+   "page": "docs/styles/vector-display-wireframe.md",
+   "ready": [
+    "what makes vector display wireframe look right",
+    "what goes wrong with vector display wireframe",
+    "how do I check vector display wireframe is right"
+   ]
+  }
+ }
+}

@@ -1,0 +1,89 @@
+{
+ "keys": [
+  {
+   "name": "hand_qpos",
+   "joints": [
+    "ARTx",
+    "ARRx",
+    "ARRy",
+    "ARRz",
+    "WRJ1",
+    "WRJ0",
+    "FFJ3",
+    "FFJ2",
+    "FFJ1",
+    "FFJ0",
+    "MFJ3",
+    "MFJ2",
+    "MFJ1",
+    "MFJ0",
+    "RFJ3",
+    "RFJ2",
+    "RFJ1",
+    "RFJ0",
+    "LFJ4",
+    "LFJ3",
+    "LFJ2",
+    "LFJ1",
+    "LFJ0",
+    "THJ4",
+    "THJ3",
+    "THJ2",
+    "THJ1",
+    "THJ0"
+   ],
+   "read": "qpos",
+   "dim": 28
+  },
+  {
+   "name": "latch",
+   "read": "joint:latch/qpos",
+   "dim": 1
+  },
+  {
+   "name": "door_hinge",
+   "read": "joint:door_hinge/qpos",
+   "dim": 1
+  },
+  {
+   "name": "handle_pos",
+   "read": "site:S_handle/pos",
+   "dim": 3
+  }
+ ],
+ "not_in_the_form": [
+  {
+   "key": {
+    "name": "palm_pos",
+    "read": "site:S_grasp/pos",
+    "dim": 3
+   }
+  },
+  {
+   "key": {
+    "name": "palm_to_handle",
+    "read": "difference",
+    "dim": 3
+   }
+  },
+  {
+   "key": {
+    "name": "door_open",
+    "read": "flag",
+    "dim": 1
+   }
+  },
+  {
+   "cameras": [
+    {
+     "name": "fixed",
+     "width": 480,
+     "height": 480,
+     "modalities": [
+      "rgb"
+     ]
+    }
+   ]
+  }
+ ]
+}

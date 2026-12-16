@@ -1,0 +1,12 @@
+{
+ "kind": "render.reset.v1",
+ "fixed": {
+  "route": "route.xml",
+  "start": "the route's first waypoint"
+ },
+ "variables": [],
+ "frozen": {
+  "count": 1,
+  "seed": 0
+ }
+}

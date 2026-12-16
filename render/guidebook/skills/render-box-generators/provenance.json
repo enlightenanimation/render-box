@@ -1,0 +1,24 @@
+{
+  "output": {"path": "shots/S07/c2.mp4", "sha256": "<sha256 of the downloaded bytes>", "bytes": 4183302},
+  "provider": "google",
+  "model": "gemini-omni-1.2-flash",
+  "mode": "first_last_frame",
+  "route": "C",
+  "shot": "S07",
+  "candidate": 2,
+  "tier": "draft",
+  "prompt": {"path": "shots/S07/c2.prompt.txt", "sha256": "<sha256>"},
+  "inputs": [
+    {"role": "first_frame", "path": "anchors/S07_first.png", "sha256": "<sha256>"},
+    {"role": "last_frame", "path": "anchors/S07_last.png", "sha256": "<sha256>"}
+  ],
+  "request": {"duration_s": 7, "resolution": "360p", "aspect_ratio": "16:9", "store": true, "credentials": "removed"},
+  "provider_job_id": "<task or interaction id>",
+  "submitted_at": "2026-11-27T10:02:11Z",
+  "downloaded_at": "2026-11-27T10:04:40Z",
+  "cost_usd": {"quoted": 0.161, "charged": 0.161, "rate": "0.023 per output second, 360p"},
+  "approval": {"set": "S07 drafts and final", "total_usd": 0.97, "approved_by": "<the person you work for>", "at": "2026-11-27T09:58:00Z"},
+  "watermark": "SynthID",
+  "audio": "stripped before use",
+  "terms_checked": "<date the provider's output-use terms were read>"
+}

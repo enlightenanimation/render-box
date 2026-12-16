@@ -1,0 +1,56 @@
+{
+ "keys": [
+  {
+   "name": "robot_joint_pos",
+   "read": "qpos",
+   "joints": [
+    "r_joint1",
+    "r_joint2",
+    "r_joint3",
+    "r_joint4",
+    "r_joint5",
+    "r_joint6",
+    "r_joint7"
+   ],
+   "dim": 7
+  },
+  {
+   "name": "second_joint_pos",
+   "read": "qpos",
+   "joints": [
+    "shoulder_pan_joint",
+    "shoulder_lift_joint",
+    "elbow_joint",
+    "wrist_1_joint",
+    "wrist_2_joint",
+    "wrist_3_joint"
+   ],
+   "dim": 6
+  },
+  {
+   "name": "eef_pos",
+   "read": "body:r_hand/pos",
+   "dim": 3
+  },
+  {
+   "name": "apple_pos",
+   "read": "body:apple/pos",
+   "dim": 3
+  },
+  {
+   "name": "milk_pos",
+   "read": "body:milk/pos",
+   "dim": 3
+  },
+  {
+   "name": "cereal_pos",
+   "read": "body:cereal/pos",
+   "dim": 3
+  }
+ ],
+ "not_in_the_form": [
+  {
+   "cameras": "the benchmark's RGB (and depth) cameras; the form holds no camera read"
+  }
+ ]
+}

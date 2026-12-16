@@ -1,0 +1,36 @@
+{
+ "kind": "render.predicate.v1",
+ "form": "ours: within 1 m of the spot's centre stands for the original's weighted norm over position, velocity and heading being under 0.12",
+ "success": {
+  "atom": "distance_xy",
+  "a": "body:car",
+  "b": "site:goal",
+  "lt": 1.0
+ },
+ "reward": [
+  {
+   "atom": "distance_xy",
+   "a": "body:car",
+   "b": "site:goal",
+   "tolerance": {
+    "lo": null,
+    "hi": 0.0,
+    "margin": 25.0
+   },
+   "weight": 1.0
+  }
+ ],
+ "native": {
+  "reward": "minus the weighted p-norm of (achieved - desired), weights [1, 0.3, 0, 0, 0.02, 0.02] over x, y, vx, vy, cos h, sin h; collision_reward -5",
+  "success": "that reward is above -success_goal_reward (0.12)",
+  "policy_frequency": 5,
+  "simulation_frequency": 15,
+  "duration": 100,
+  "read": "highway_env/envs/parking_env.py:100-106"
+ },
+ "not_in_the_form": [
+  {
+   "atom": "heading and speed at the goal"
+  }
+ ]
+}

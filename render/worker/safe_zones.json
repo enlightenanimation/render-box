@@ -1,0 +1,27 @@
+{
+ "schema": "render.safe_zones.v1",
+ "read": "Fractions of a vertical 9:16 frame that a platform's own buttons, caption and profile overlay cover: top, bottom, left, right. Keep text, faces and logos inside the rest. measure.layout (safe_zone) and video.reframe (safe_zone) read this table; a captions composition reads it too, so the words are placed where the check will look.",
+ "zones": {
+  "reels": {"top": 0.14, "bottom": 0.35, "left": 0.06, "right": 0.06,
+            "source": "https://www.facebook.com/business/ads-guide/update/video/instagram-reels",
+            "read_on": "2026-12-13, again 2026-12-14 on the image page of the same guide",
+            "how": "the guide's own numbers: about 14% top, 35% bottom and 6% each side free of text and logos"},
+  "shorts": {"top": 0.15, "bottom": 0.35, "left": 0.044, "right": 0.178,
+             "source": "https://support.google.com/google-ads/answer/13547298",
+             "read_on": "2026-12-13",
+             "how": "the numbers printed on Google's 1080 x 1920 vertical video ad drawing: 288, 672, 48 and 192 px; which side each belongs to follows the Shorts interface, not the drawing's geometry. https://support.google.com/google-ads/answer/9128498 (read 2026-12-14) shows the safe area as a red box without numbers"},
+  "tiktok": {"top": 0.14, "bottom": 0.35, "left": 0.06, "right": 0.06,
+             "source": "https://ads.tiktok.com/help/article/tiktok-auction-in-feed-ads",
+             "read_on": "2026-12-14",
+             "how": "TikTok publishes its safe zone only as downloadable overlay files that depend on the caption's length and add-ons; until one is measured these are Meta's Reels numbers, the stricter published set"},
+  "pinterest": {"top": 0.1406, "bottom": 0.4115, "left": 0.0602, "right": 0.1806,
+                "source": "https://help.pinterest.com/en/article/review-pin-specs",
+                "read_on": "2026-12-14",
+                "how": "the page's own pixels for a 1080 x 1920 pin: 270 top, 790 bottom, 65 left and 195 right"},
+  "generic_9x16": {"top": 0.15, "bottom": 0.4115, "left": 0.0602, "right": 0.1806,
+                   "source": "the larger of reels, shorts, tiktok and pinterest on every side",
+                   "read_on": "2026-12-14",
+                   "how": "use it when one cut goes to several of them"}
+ },
+ "not_listed": "Snapchat: its safe-zone page did not load on 2026-12-14 and its numbers were not read from it; YouTube long-form and X put no overlay on a vertical post's picture in the same way and are not listed"
+}

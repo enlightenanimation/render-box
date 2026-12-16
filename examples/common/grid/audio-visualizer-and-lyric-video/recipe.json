@@ -1,0 +1,76 @@
+{
+ "what": "Smallest useful visualizer: analyse once, draw bars from the file, join the untouched track, check the picture follows.",
+ "world_source": [
+  "track.wav",
+  "analyse.sh",
+  "features.py",
+  "index.html",
+  "follow_check.py"
+ ],
+ "calls": [
+  {
+   "step": 1,
+   "op": "sandbox.run",
+   "params": {
+    "runtime": "bash",
+    "entry": "analyse.sh"
+   },
+   "outputs": [
+    "out/page/features.js",
+    "out/page/features.json"
+   ]
+  },
+  {
+   "step": 2,
+   "op": "web.capture",
+   "params": {
+    "fps": 30
+   },
+   "inputs": [
+    "index.html",
+    "features.js"
+   ],
+   "outputs": [
+    "out/capture.mp4"
+   ],
+   "note": "set data-duration in index.html to duration_s first; leave params.seconds out for a page under a few minutes"
+  },
+  {
+   "step": 3,
+   "op": "ffmpeg.run",
+   "why": "the capture's picture with the untouched track",
+   "params": {
+    "args": [
+     "-i",
+     "capture.mp4",
+     "-i",
+     "track.wav",
+     "-map",
+     "0:v",
+     "-map",
+     "1:a",
+     "-c:v",
+     "copy",
+     "-c:a",
+     "aac",
+     "-shortest",
+     "out/visualizer.mp4"
+    ]
+   },
+   "note": "media.join only joins parts end to end (read in render_ops), so the mux is an ffmpeg.run call"
+  },
+  {
+   "step": 4,
+   "op": "sandbox.run",
+   "params": {
+    "runtime": "bash",
+    "entry": "check.sh"
+   },
+   "why": "a two-line bash entry that runs follow_check.py with /opt/tools/venv/bin/python"
+  },
+  {
+   "step": 5,
+   "op": "media.verify"
+  }
+ ]
+}

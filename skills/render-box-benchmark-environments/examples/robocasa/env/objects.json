@@ -1,0 +1,26 @@
+{
+ "objects": [
+  {
+   "name": "cab",
+   "category": "cabinet",
+   "role": "fixture",
+   "made_by": "carried",
+   "regions": [
+    "cab_interior"
+   ],
+   "licence": "ours",
+   "body": "cab",
+   "native_made_by": "cad.build (boxes here)"
+  },
+  {
+   "name": "obj",
+   "category": "can",
+   "role": "object",
+   "made_by": "carried",
+   "mass": 0.15,
+   "licence": "ours",
+   "body": "obj",
+   "native_made_by": "primitive (the original samples a category)"
+  }
+ ]
+}

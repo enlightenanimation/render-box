@@ -1,0 +1,203 @@
+# Photoreal 3D
+
+Style · `style:photoreal-3d`
+
+A rendered picture a viewer takes for a photograph or a filmed shot: light, material and lens all behave as a camera would have recorded them.
+
+- Source: docs/styles/photoreal-3d.md
+- Also called: archviz render, cinematic realism, cinematic render, cycles realism, cycles render, depth of field, hdri, hyper realistic, hyper-realistic, hyperreal, hyperrealistic 3d, lifelike, lifelike render, like a photo, looks like a photo, looks real render, natural light, path traced, photo real, photoreal, photoreal cgi, photorealistic, photorealistic render, physically based render, product photography look, product render, ray traced, raytraced, real camera look, real materials, realistic, realistic 3d, realistic materials, studio lighting, true to life, unreal engine look
+- 'cycles render' also names, in rank order: `op:blender.render`
+- 'depth of field' also names, in rank order: `method:control-camera-lenses`
+- 'product render' also names, in rank order: `skill:render-box-product-ad`, `pipeline:product-viz`, `style:photoreal-3d/studio-product-shot`
+- 'studio lighting' also names, in rank order: `style:photoreal-3d/studio-product-shot`
+
+## Links
+
+- uses [blender.check](../op/blender.check.md) (`op:blender.check`): docs/styles/photoreal-3d.md:99 names blender.check
+- uses [blender.preview](../op/blender.preview.md) (`op:blender.preview`): docs/styles/photoreal-3d.md:56 names blender.preview
+- uses [blender.render](../op/blender.render.md) (`op:blender.render`): docs/styles/photoreal-3d.md:17 names blender.render
+- uses [cad.build](../op/cad.build.md) (`op:cad.build`): docs/styles/photoreal-3d.md:99 names cad.build
+- uses [ffmpeg.run](../op/ffmpeg.run.md) (`op:ffmpeg.run`): docs/styles/photoreal-3d.md:22 names ffmpeg.run
+- uses [foley.events](../op/foley.events.md) (`op:foley.events`): docs/styles/photoreal-3d.md:95 names foley.events
+- uses [material.synth](../op/material.synth.md) (`op:material.synth`): docs/styles/photoreal-3d.md:51 names material.synth
+- uses [matte.render](../op/matte.render.md) (`op:matte.render`): docs/styles/photoreal-3d.md:76 names matte.render
+- uses [measure.grade](../op/measure.grade.md) (`op:measure.grade`): docs/styles/photoreal-3d.md:150 names measure.grade
+- uses [measure.layout](../op/measure.layout.md) (`op:measure.layout`): docs/styles/photoreal-3d.md:146 names measure.layout
+- uses [measure.visual](../op/measure.visual.md) (`op:measure.visual`): docs/styles/photoreal-3d.md:133 names measure.visual
+- uses [media.verify](../op/media.verify.md) (`op:media.verify`): docs/styles/photoreal-3d.md:153 names media.verify
+- uses [mix.build](../op/mix.build.md) (`op:mix.build`): docs/styles/photoreal-3d.md:95 names mix.build
+- uses [music.beats](../op/music.beats.md) (`op:music.beats`): docs/styles/photoreal-3d.md:152 names music.beats
+- uses [music.midi](../op/music.midi.md) (`op:music.midi`): docs/styles/photoreal-3d.md:95 names music.midi
+- uses [music.render](../op/music.render.md) (`op:music.render`): docs/styles/photoreal-3d.md:95 names music.render
+- uses [real2sim.fit_light](../op/real2sim.fit_light.md) (`op:real2sim.fit_light`): docs/styles/photoreal-3d.md:68 names real2sim.fit_light
+- uses [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`): docs/styles/photoreal-3d.md:88 names sandbox.run
+- uses [score.from_cuts](../op/score.from_cuts.md) (`op:score.from_cuts`): docs/styles/photoreal-3d.md:95 names score.from_cuts
+- uses [sound.cues](../op/sound.cues.md) (`op:sound.cues`): docs/styles/photoreal-3d.md:95 names sound.cues
+- uses [sound.design](../op/sound.design.md) (`op:sound.design`): docs/styles/photoreal-3d.md:95 names sound.design
+- uses [sound.spatial](../op/sound.spatial.md) (`op:sound.spatial`): docs/styles/photoreal-3d.md:95 names sound.spatial
+- uses [video.camera_solve](../op/video.camera_solve.md) (`op:video.camera_solve`): docs/styles/photoreal-3d.md:68 names video.camera_solve
+- uses [video.frames](../op/video.frames.md) (`op:video.frames`): docs/styles/photoreal-3d.md:88 names video.frames
+- uses [video.grade_match](../op/video.grade_match.md) (`op:video.grade_match`): docs/styles/photoreal-3d.md:88 names video.grade_match
+- uses [video.relight](../op/video.relight.md) (`op:video.relight`): docs/styles/photoreal-3d.md:99 names video.relight
+- uses [web.capture](../op/web.capture.md) (`op:web.capture`): docs/styles/photoreal-3d.md:64 names web.capture
+
+## Linked from
+
+- [3D animated film pipeline](../pipeline/animated-3d-film.md) (`pipeline:animated-3d-film`) serves this
+- [MaterialX (Python)](../repo/academysoftwarefoundation--materialx.md) (`repo:academysoftwarefoundation/materialx`) serves this
+- [OpenColorIO configs](../repo/academysoftwarefoundation--opencolorio-config-aces.md) (`repo:academysoftwarefoundation/opencolorio-config-aces`) serves this
+- [AcademySoftwareFoundation/OpenImageIO](../repo/academysoftwarefoundation--openimageio.md) (`repo:academysoftwarefoundation/openimageio`) serves this
+- [OpenVDB](../repo/academysoftwarefoundation--openvdb.md) (`repo:academysoftwarefoundation/openvdb`) serves this
+- [ditto-talkinghead](../repo/antgroup--ditto-talkinghead.md) (`repo:antgroup/ditto-talkinghead`) serves this
+- [blender-skills (arjun988)](../repo/arjun988--blender-skills.md) (`repo:arjun988/blender-skills`) serves this
+- [Pytorch_Retinaface](../repo/biubug6--pytorch_retinaface.md) (`repo:biubug6/pytorch_retinaface`) serves this
+- [spume](../repo/codepawl--spume.md) (`repo:codepawl/spume`) serves this
+- [vcr](../repo/conorluddy--vcr.md) (`repo:conorluddy/vcr`) serves this
+- [media-os](../repo/damionrashford--media-os.md) (`repo:damionrashford/media-os`) serves this
+- [blender-sprite-render](../repo/dbarton-uk--blender-sprite-render.md) (`repo:dbarton-uk/blender-sprite-render`) serves this
+- [3d-resources](../repo/devanshutak25--3d-resources.md) (`repo:devanshutak25/3d-resources`) serves this
+- [claude-code-video-toolkit](../repo/digitalsamba--claude-code-video-toolkit.md) (`repo:digitalsamba/claude-code-video-toolkit`) serves this
+- [claude-skills](../repo/dima-rdnv--claude-skills.md) (`repo:dima-rdnv/claude-skills`) serves this
+- [BlenderProc](../repo/dlr-rm--blenderproc.md) (`repo:dlr-rm/blenderproc`) serves this
+- [procedural-art](../repo/dogum--procedural-art.md) (`repo:dogum/procedural-art`) serves this
+- [ContourCraft](../repo/dolorousrtur--contourcraft.md) (`repo:dolorousrtur/contourcraft`) serves this
+- [text-to-cad](../repo/earthtojake--text-to-cad.md) (`repo:earthtojake/text-to-cad`) serves this
+- [blender-skills (EL4CTEO)](../repo/el4cteo--blender-skills.md) (`repo:el4cteo/blender-skills`) serves this
+- [Dem Bones](../repo/electronicarts--dem-bones.md) (`repo:electronicarts/dem-bones`) serves this
+- [elevenlabs-mcp](../repo/elevenlabs--elevenlabs-mcp.md) (`repo:elevenlabs/elevenlabs-mcp`) serves this
+- [elevenlabs/skills](../repo/elevenlabs--skills.md) (`repo:elevenlabs/skills`) serves this
+- [st-flip-blender](../repo/eric-rolph--st-flip-blender.md) (`repo:eric-rolph/st-flip-blender`) serves this
+- [open-robotics-plugin](../repo/eust-w--open-robotics-plugin.md) (`repo:eust-w/open-robotics-plugin`) serves this
+- [Tissu](../repo/evanrock520-ciencias--tissu.md) (`repo:evanrock520-ciencias/tissu`) serves this
+- [H-Style RBD Nodes](../repo/excifroge--h-style-rbd-nodes.md) (`repo:excifroge/h-style-rbd-nodes`) serves this
+- [comfyui_controlnet_aux](../repo/fannovel16--comfyui_controlnet_aux.md) (`repo:fannovel16/comfyui_controlnet_aux`) serves this
+- [CosyVoice](../repo/funaudiollm--cosyvoice.md) (`repo:funaudiollm/cosyvoice`) serves this
+- [hamer](../repo/geopavlakos--hamer.md) (`repo:geopavlakos/hamer`) serves this
+- [MediaPipe](../repo/google-ai-edge--mediapipe.md) (`repo:google-ai-edge/mediapipe`) serves this
+- [robotics-antigravity-plugin](../repo/google-deepmind--robotics-antigravity-plugin.md) (`repo:google-deepmind/robotics-antigravity-plugin`) serves this
+- [fxhoudinimcp](../repo/healkeiser--fxhoudinimcp.md) (`repo:healkeiser/fxhoudinimcp`) serves this
+- [Kokoro](../repo/hexgrad--kokoro.md) (`repo:hexgrad/kokoro`) serves this
+- [heygen-com/skills](../repo/heygen-com--skills.md) (`repo:heygen-com/skills`) serves this
+- [awesome-simulation](../repo/housz--awesome-simulation.md) (`repo:housz/awesome-simulation`) serves this
+- [datasets](../repo/huggingface.co--datasets.md) (`repo:huggingface.co/datasets`) serves this
+- [vie-agentic-skills](../repo/huytran1120--vie-agentic-skills.md) (`repo:huytran1120/vie-agentic-skills`) serves this
+- [vietnam-agentic-skills](../repo/huytran1120--vietnam-agentic-skills.md) (`repo:huytran1120/vietnam-agentic-skills`) serves this
+- [DWPose](../repo/idea-research--dwpose.md) (`repo:idea-research/dwpose`) serves this
+- [Blender Sequence Loader](../repo/interactivecomputergraphics--blender-sequence-loader.md) (`repo:interactivecomputergraphics/blender-sequence-loader`) serves this
+- [splashsurf (pysplashsurf)](../repo/interactivecomputergraphics--splashsurf.md) (`repo:interactivecomputergraphics/splashsurf`) serves this
+- [Trees-With-Geometry-Nodes-Blender](../repo/ircss--trees-with-geometry-nodes-blender.md) (`repo:ircss/trees-with-geometry-nodes-blender`) serves this
+- [creative-skills](../repo/ishaankalra2103--creative-skills.md) (`repo:ishaankalra2103/creative-skills`) serves this
+- [Spectral Film LUT](../repo/janlohse--spectral_film_lut.md) (`repo:janlohse/spectral_film_lut`) serves this
+- [Synapse](../repo/josephoibrahim--synapse.md) (`repo:josephoibrahim/synapse`) serves this
+- [Houdini-Agent](../repo/kazama-suichiku--houdini-agent.md) (`repo:kazama-suichiku/houdini-agent`) serves this
+- [Awesome-Talking-Head-Synthesis](../repo/kedreamix--awesome-talking-head-synthesis.md) (`repo:kedreamix/awesome-talking-head-synthesis`) serves this
+- [filmgrainer](../repo/larspontoppidan--filmgrainer.md) (`repo:larspontoppidan/filmgrainer`) serves this
+- [agent-master-skills](../repo/leoyeai--agent-master-skills.md) (`repo:leoyeai/agent-master-skills`) serves this
+- [ProceduralBuildingGenerator](../repo/lsimic--proceduralbuildinggenerator.md) (`repo:lsimic/proceduralbuildinggenerator`) serves this
+- [blender-film-making](../repo/manfye--blender-film-making.md) (`repo:manfye/blender-film-making`) serves this
+- [GarmentCode](../repo/maria-korosteleva--garmentcode.md) (`repo:maria-korosteleva/garmentcode`) serves this
+- [MengTo Skills](../repo/mengto--skills.md) (`repo:mengto/skills`) serves this
+- [Silent-Face-Anti-Spoofing](../repo/minivision-ai--silent-face-anti-spoofing.md) (`repo:minivision-ai/silent-face-anti-spoofing`) serves this
+- [xxg-portrait-rebuild-light](../repo/moskoo--xxg-portrait-rebuild-light.md) (`repo:moskoo/xxg-portrait-rebuild-light`) serves this
+- [claude-blender-skills](../repo/mromidev--claude-blender-skills.md) (`repo:mromidev/claude-blender-skills`) serves this
+- [qwen3-tts-skill](../repo/mu-zi-lee--qwen3-tts-skill.md) (`repo:mu-zi-lee/qwen3-tts-skill`) serves this
+- [OpenVoice](../repo/myshell-ai--openvoice.md) (`repo:myshell-ai/openvoice`) serves this
+- [dia](../repo/nari-labs--dia.md) (`repo:nari-labs/dia`) serves this
+- [NVIDIA/warp](../repo/nvidia--warp.md) (`repo:nvidia/warp`) serves this
+- [mmpose](../repo/open-mmlab--mmpose.md) (`repo:open-mmlab/mmpose`) serves this
+- [blastfx](../repo/opensimfx--blastfx.md) (`repo:opensimfx/blastfx`) serves this
+- [runcomfy-agent-skills](../repo/prime-skills--runcomfy-agent-skills.md) (`repo:prime-skills/runcomfy-agent-skills`) serves this
+- [Infinigen](../repo/princeton-vl--infinigen.md) (`repo:princeton-vl/infinigen`) serves this
+- [pyannote-audio](../repo/pyannote--pyannote-audio.md) (`repo:pyannote/pyannote-audio`) serves this
+- [awesome-ai-archviz](../repo/quantgeekdev--awesome-ai-archviz.md) (`repo:quantgeekdev/awesome-ai-archviz`) serves this
+- [blender-claude-plugin](../repo/ra100--blender-claude-plugin.md) (`repo:ra100/blender-claude-plugin`) serves this
+- [Perth](../repo/resemble-ai--perth.md) (`repo:resemble-ai/perth`) serves this
+- [Resemblyzer](../repo/resemble-ai--resemblyzer.md) (`repo:resemble-ai/resemblyzer`) serves this
+- [Blender-FLIP-Fluids](../repo/rlguy--blender-flip-fluids.md) (`repo:rlguy/blender-flip-fluids`) serves this
+- [cc-blender-skill](../repo/roble3--cc-blender-skill.md) (`repo:roble3/cc-blender-skill`) serves this
+- [Construct](../repo/rtmandreyev--construct.md) (`repo:rtmandreyev/construct`) serves this
+- [Retrieval-based-Voice-Conversion-WebUI](../repo/rvc-project--retrieval-based-voice-conversion-webui.md) (`repo:rvc-project/retrieval-based-voice-conversion-webui`) serves this
+- [ComfyUI-Breeze-TTS-2](../repo/saganaki22--comfyui-breeze-tts-2.md) (`repo:saganaki22/comfyui-breeze-tts-2`) serves this
+- [ProcThreeTree](../repo/samg-coder--procthreetree.md) (`repo:samg-coder/procthreetree`) serves this
+- [Scenario GameDev OS skills](../repo/scenario-labs--skills.md) (`repo:scenario-labs/skills`) serves this
+- [CodeFormer](../repo/sczhou--codeformer.md) (`repo:sczhou/codeformer`) serves this
+- [deepface](../repo/serengil--deepface.md) (`repo:serengil/deepface`) serves this
+- [raea](../repo/shinyobjectz--raea.md) (`repo:shinyobjectz/raea`) serves this
+- [agentic-awesome-skills](../repo/sickn33--agentic-awesome-skills.md) (`repo:sickn33/agentic-awesome-skills`) serves this
+- [vfx-agent-toolkit](../repo/sideshowroberto--vfx-agent-toolkit.md) (`repo:sideshowroberto/vfx-agent-toolkit`) serves this
+- [snakers4/silero-vad](../repo/snakers4--silero-vad.md) (`repo:snakers4/silero-vad`) serves this
+- [speechbrain/speechbrain](../repo/speechbrain--speechbrain.md) (`repo:speechbrain/speechbrain`) serves this
+- [ppf-contact-solver](../repo/st-tech--ppf-contact-solver.md) (`repo:st-tech/ppf-contact-solver`) serves this
+- [F5-TTS](../repo/swivid--f5-tts.md) (`repo:swivid/f5-tts`) serves this
+- [taichi_elements](../repo/taichi-dev--taichi_elements.md) (`repo:taichi-dev/taichi_elements`) serves this
+- [MuseTalk](../repo/tmelyralab--musetalk.md) (`repo:tmelyralab/musetalk`) serves this
+- [PuLID](../repo/tothebeginning--pulid.md) (`repo:tothebeginning/pulid`) serves this
+- [LayoutGPT](../repo/ucsb-ai--layoutgpt.md) (`repo:ucsb-ai/layoutgpt`) serves this
+- [cine3](../repo/usehoplite--cine3.md) (`repo:usehoplite/cine3`) serves this
+- [HandRefiner method](../repo/wenquanlu--handrefiner.md) (`repo:wenquanlu/handrefiner`) serves this
+- [facexlib](../repo/xinntao--facexlib.md) (`repo:xinntao/facexlib`) serves this
+- [OpenHouse 3D](../repo/yunfanye--openhouse-3d.md) (`repo:yunfanye/openhouse-3d`) serves this
+- [face-parsing.PyTorch](../repo/zllrunning--face-parsing.pytorch.md) (`repo:zllrunning/face-parsing.pytorch`) serves this
+- [Archviz interior](photoreal-3d--archviz-interior.md) (`style:photoreal-3d/archviz-interior`) part of this
+- [Automotive studio](photoreal-3d--automotive-studio.md) (`style:photoreal-3d/automotive-studio`) part of this
+- [Clay and white-model render](photoreal-3d--clay-and-white-model-render.md) (`style:photoreal-3d/clay-and-white-model-render`) part of this
+- [Macro and food close-up](photoreal-3d--macro-and-food-close-up.md) (`style:photoreal-3d/macro-and-food-close-up`) part of this
+- [Natural environment](photoreal-3d--natural-environment.md) (`style:photoreal-3d/natural-environment`) part of this
+- [Night city and neon](photoreal-3d--night-city-and-neon.md) (`style:photoreal-3d/night-city-and-neon`) part of this
+- [Studio product shot](photoreal-3d--studio-product-shot.md) (`style:photoreal-3d/studio-product-shot`) part of this
+- [Blender Mantaflow (smoke, fire, liquid) through bpy](../tool/blender-mantaflow-smoke-fire-liquid-through-bpy.md) (`tool:blender-mantaflow-smoke-fire-liquid-through-bpy`) serves this
+- [Blender rigid body world (Bullet) through bpy](../tool/blender-rigid-body-world-bullet-through-bpy.md) (`tool:blender-rigid-body-world-bullet-through-bpy`) serves this
+
+## In each project type
+
+- [render-box-2d-sprite-tileset-and-ui-kit](../skill/render-box-2d-sprite-tileset-and-ui-kit.md) (`skill:render-box-2d-sprite-tileset-and-ui-kit`): fit rare. Route: blender.render (orthographic turnaround) > image.sheet > sprite.pack. Gap: none. Pre-rendered realistic sprites for strategy games; uncommon now.
+- [render-box-3d-game-ready-model-and-prop](../skill/render-box-3d-game-ready-model-and-prop.md) (`skill:render-box-3d-game-ready-model-and-prop`): fit core. Route: build.py high and low > unwrap > Cycles bake (normal, colour, roughness, metallic, occlusion) > GLB > re-import check > model.preview > model.bake (QuadriFlow low model, normal and AO maps, checked). Gap: none. Baked detail from a high version into 2048 px maps; judged on normal-map seams, texel density and silhouette.
+- [render-box-3d-print-and-cad-part](../skill/render-box-3d-print-and-cad-part.md) (`skill:render-box-3d-print-and-cad-part`): fit core. Route: build123d script > cad.build > model.preview > measure.printability > cad.drawing > measure.mesh_match > blender.render (beauty render of the STL). Gap: none. A beauty render of the part in its material, from the STL.
+- [render-box-app-and-website-demo](../skill/render-box-app-and-website-demo.md) (`skill:render-box-app-and-website-demo`): fit rare. Route: web.snapshot (rebuilt screens) > blender.preview > blender.render > ffmpeg.run (frames to video) > audio.speak > audio.transcribe > web.capture (captions) > media.concat. Gap: none. A brand-led exception; the interface itself stays crisp.
+- [render-box-architecture-and-interior-walkthrough](../skill/render-box-architecture-and-interior-walkthrough.md) (`skill:render-box-architecture-and-interior-walkthrough`): fit core. Route: procgen.room (walls, door and window openings, cabinets) > svg.render (plan check) > blender.check > blender.preview > blender.render > ffmpeg.run > media.verify. Gap: none. The default: real scale, daylight through windows, level camera at eye height, AgX.
+- [render-box-assembly-and-instruction-guide](../skill/render-box-assembly-and-instruction-guide.md) (`skill:render-box-assembly-and-instruction-guide`): fit core. Route: src/assembly.json and assets/product.step > cad.build > mesh.explode (assembly order) > blender.lineart_svg (step views) > blender.render (lit studio scene) > measure.layout > typst.compile (manual PDF) > blender.render (assembly animation) > media.verify. Gap: none. A main route: the real geometry drawn clearly, step by step.
+- [render-box-audio-visualizer-and-lyric-video](../skill/render-box-audio-visualizer-and-lyric-video.md) (`skill:render-box-audio-visualizer-and-lyric-video`): fit works. Route: music.beats > audio.separate (vocals) > audio.align (lyric word times) > sandbox.run (band levels per frame) > blender.preview > blender.render > ffmpeg.run (mux master) > media.verify. Gap: none. A looping scene whose emission and scale follow baked band curves; render one loop and repeat it.
+- [render-box-brand-identity-and-style-guide](../skill/render-box-brand-identity-and-style-guide.md) (`skill:render-box-brand-identity-and-style-guide`): fit rare. Route: src/brand.json > svg.render (logo lockups at test sizes) > blender.render (lit studio scene) > measure.layout (pages and contrast pairs) > typst.compile (guidelines PDF) > image.print_export > image.sheet. Gap: none. Rare for this project type; no worked example was found.
+- [render-box-card-game-deck](../skill/render-box-card-game-deck.md) (`skill:render-box-card-game-deck`): fit works. Route: cards.csv > art per card (blender.render (Cycles)) > template SVG filled in sandbox.run > measure.layout (longest name and rules) > svg.render > image.print_sheet (3 mm bleed, crop marks, sheets.pdf for print and play) > image.print_export (CMYK, 300 dpi, each sheet). Gap: none. Works well; the look carries the card game deck without changing its checks.
+- [render-box-channel-and-broadcast-package](../skill/render-box-channel-and-broadcast-package.md) (`skill:render-box-channel-and-broadcast-package`): fit rare. Route: blender.preview > blender.render > ffmpeg.run (frames to video) > media.transcode (alpha: ProRes 4444 or VP9) > image.sheet (contact sheet of the kit). Gap: none. A niche theme; the kit still needs clean alpha and text room.
+- [render-box-character-showcase-and-turnaround](../skill/render-box-character-showcase-and-turnaround.md) (`skill:render-box-character-showcase-and-turnaround`): fit core. Route: human.build or import > blender.check > blender.preview > image.sheet > blender.render > ffmpeg.run. Gap: open (model too big): hair grooming and skin detail at film quality need a learned model too big for the image (rig.auto poses the sculpt). Skin, eyes and hair carry it: three-point light, 85 mm, subsurface skin, clay and wireframe passes beside the beauty.
+- [render-box-comic-page-and-webtoon-strip](../skill/render-box-comic-page-and-webtoon-strip.md) (`skill:render-box-comic-page-and-webtoon-strip`): fit rare. Route: script > layout.json thumbnails > panels (blender.render (Cycles)) > comic.balloons (tails to speakers, reading order checked) > page SVG with live lettering in sandbox.run > measure.layout > svg.render > image.print_export or web.pdf (print) or scroll slices. Gap: none. Rare for this project type; no worked example was found.
+- [render-box-data-and-documentary-story](../skill/render-box-data-and-documentary-story.md) (`skill:render-box-data-and-documentary-story`): fit works. Route: sandbox.run (clean and shape the data) > blender.preview > blender.render > ffmpeg.run (frames to video) > audio.speak > mix.build > measure.layout. Gap: none. Works if axes, units and sources stay legible in the look.
+- [render-box-environment-and-diorama](../skill/render-box-environment-and-diorama.md) (`skill:render-box-environment-and-diorama`): fit core. Route: procgen.terrain (eroded ground, scattered trees and rocks) > blender.preview > blender.render > ffmpeg.run > media.verify. Gap: none. Terrain, scatter and atmosphere carry it; variation and scale decide realism.
+- [render-box-explainer](../skill/render-box-explainer.md) (`skill:render-box-explainer`): fit rare. Route: audio.speak > audio.transcribe > blender.preview > blender.render > mix.build > ffmpeg.run. Gap: none. Used for medical and engineering explainers where the real object must be shown; costly per scene, so storyboard in clay first.
+- [render-box-exploded-view-assembly-film](../skill/render-box-exploded-view-assembly-film.md) (`skill:render-box-exploded-view-assembly-film`): fit core. Route: cad.build or the supplied mesh > mesh.explode (mating touching or a mates file: each part moves along its mate's line, mating faces aligned at every frame; order, stagger) > blender.render (Cycles, AgX, measured light) > measure.clearance (no part passes through another) > ffmpeg.run > media.verify. Gap: none. True materials and light, as if photographed; each part at its true shape, moving on its assembly axis.
+- [render-box-game-trailer-and-store-capsule](../skill/render-box-game-trailer-and-store-capsule.md) (`skill:render-box-game-trailer-and-store-capsule`): fit works. Route: media.evidence (gameplay captures) > media.concat > blender.preview > blender.render > ffmpeg.run (frames to video) > score.from_cuts > mix.build > measure.cuts. Gap: none. Works when it is the game's own look; cards and capsule follow it.
+- [render-box-game-vfx-and-particle-effect](../skill/render-box-game-vfx-and-particle-effect.md) (`skill:render-box-game-vfx-and-particle-effect`): fit works. Route: Blender smoke, fire or particle script > blender.preview > blender.render > video.frames > sprite.flipbook (cell bleed, loop seam; grid facts for the engine). Gap: none. Volumetric smoke and fire from Blender; slow, so render small.
+- [render-box-infographic-and-diagram](../skill/render-box-infographic-and-diagram.md) (`skill:render-box-infographic-and-diagram`): fit works. Route: blender.render (the 3D or isometric figure) > page with SVG labels > web.snapshot > measure.chart_truth (bar charts against their data) > measure.layout > web.pdf. Gap: none. Product cutaways and exploded views with callouts.
+- [render-box-interactive-piece](../skill/render-box-interactive-piece.md) (`skill:render-box-interactive-piece`): fit rare. Route: three.js build > interactive.play > web.capture.gpu (Chrome on an L4, renderer proved hardware first). Gap: none. Product configurators; real-time photoreal is heavy for a page.
+- [render-box-investor-pitch-film](../skill/render-box-investor-pitch-film.md) (`skill:render-box-investor-pitch-film`): fit core. Route: src/script.md and src/data.json > audio.speak > web.snapshot (beat cards and charts) > blender.render (lit studio scene) > measure.chart_truth > web.capture (beats on word times) > mix.build > media.concat > media.verify. Gap: none. A main route: clear charts and cards carry the numbers.
+- [render-box-key-art-poster-and-cover-still](../skill/render-box-key-art-poster-and-cover-still.md) (`skill:render-box-key-art-poster-and-cover-still`): fit core. Route: blender.preview > blender.render (one frame) > sandbox.run (grade) > web.snapshot (title layer) > image.edit (composite, crops) > measure.text_match > image.film_look > image.print_export. Gap: none. The hero render: one subject, studio or HDRI light, 256+ samples at print size.
+- [render-box-map-story-and-terrain-flythrough](../skill/render-box-map-story-and-terrain-flythrough.md) (`skill:render-box-map-story-and-terrain-flythrough`): fit core. Route: procgen.terrain (dem: the supplied GeoTIFF or elevation tiles, imagery draped, points: the route and pins set on the ground) > terrain.track (route on the ground) > blender.render (Cycles, AgX, measured light) > ffmpeg.run > measure.visual (route and pins land where planned) > media.verify. Gap: none. True materials and light, as if photographed; the route and places at true positions on a stated projection.
+- [render-box-molecular-and-cellular-animation](../skill/render-box-molecular-and-cellular-animation.md) (`skill:render-box-molecular-and-cellular-animation`): fit core. Route: chem.run (structure or trajectory) > chem.measure (bonds and scale) > blender.render (Cycles, AgX, measured light) > ffmpeg.run > media.verify. Gap: none. True materials and light, as if photographed; atoms and bonds at real coordinates with scale and time stated.
+- [render-box-motion-comic](../skill/render-box-motion-comic.md) (`skill:render-box-motion-comic`): fit rare. Route: script > panels as layers (blender.render (Cycles)) > image.depth_layers (layer split) > web.capture (parallax camera, live balloons) > measure.layout > sound.design + mix.build > ffmpeg.run > media.verify. Gap: none. Rare for this project type; no worked example was found.
+- [render-box-museum-object-study](../skill/render-box-museum-object-study.md) (`skill:render-box-museum-object-study`): fit core. Route: real2sim.reconstruct or image.lift_to_splat or the supplied model > blender.render (Cycles, AgX, measured light) > typst.compile (caption card) > ffmpeg.run > media.verify. Gap: none. True materials and light, as if photographed; the object at true scale and colour under stated light.
+- [render-box-music-video](../skill/render-box-music-video.md) (`skill:render-box-music-video`): fit works. Route: music.beats > music.sections > blender.preview > blender.render > media.concat > ffmpeg.run (mux master) > measure.cuts > media.verify. Gap: none. Costly per frame, so plan long takes and let lights and camera hit beats rather than cuts.
+- [render-box-packaging-and-label-design](../skill/render-box-packaging-and-label-design.md) (`skill:render-box-packaging-and-label-design`): fit core. Route: src/copy.json > src/flat.svg (dieline, bleed, safe zones) > blender.render (lit studio scene) > svg.render > measure.layout > image.print_export (bleed kept) > blender.render (mockups from the flat) > image.sheet. Gap: none. A main route: printed artwork with exact copy, mocked up from the flat.
+- [render-box-physics-experiment-explainer](../skill/render-box-physics-experiment-explainer.md) (`skill:render-box-physics-experiment-explainer`): fit core. Route: physics.run or orbit.run or waves.solve (the experiment) > measure.dynamics (against theory) > blender.render (Cycles, AgX, measured light) > audio.speak (narration) > ffmpeg.run > media.verify. Gap: none. True materials and light, as if photographed; the measured motion as the simulation computed it, within the stated tolerance of theory.
+- [render-box-playable-game-prototype](../skill/render-box-playable-game-prototype.md) (`skill:render-box-playable-game-prototype`): fit rare. Route: three.js build > interactive.play (win, lose, seed; your winning script) > interactive.bots > interactive.play (each bot) > measure.playtest > web.capture > media.verify. Gap: none. Rare for this project type; no worked example was found.
+- [render-box-product-ad](../skill/render-box-product-ad.md) (`skill:render-box-product-ad`): fit core. Route: cad.build or model import > blender.check > blender.preview > blender.render > ffmpeg.run (frames to video) > web.capture (type and logo overlay) > media.concat > mix.build. Gap: none. Label art, colour and proportions must match the real product; text stays a crisp overlay, never 3D.
+- [render-box-rigged-character-and-motion-cycle](../skill/render-box-rigged-character-and-motion-cycle.md) (`skill:render-box-rigged-character-and-motion-cycle`): fit works. Route: captured or library cycle on the rig > cloth.drape loop (garment, or preset hair on hair cards pinned at the roots) > blender.render. Gap: none. Captured motion on ones; realism fails on foot contact and stiff spine, so measure skate and keep small hip sway.
+- [render-box-route-and-journey-map](../skill/render-box-route-and-journey-map.md) (`skill:render-box-route-and-journey-map`): fit works. Route: src/route.geojson > sandbox.run (projection, leg distances) > svg.render (open-data basemap) > blender.render (lit studio scene) > web.capture (line draws on, camera follows) > measure.layout > media.concat > media.verify. Gap: none. Works when the route stays the one accent and labels stay solid.
+- [render-box-scene-with-people](../skill/render-box-scene-with-people.md) (`skill:render-box-scene-with-people`): fit works. Route: human.build > audio.direct > face.from_audio > motion.match > motion.retarget > previs.render > blender.render > face.readback > mix.build. Gap: open (model too big): film-quality skin and hair need a learned model too big for the image (MakeHuman figures hold medium shots). Keep shots medium or wide; hands need a look on every key frame.
+- [render-box-scientific-dataset-visualization](../skill/render-box-scientific-dataset-visualization.md) (`skill:render-box-scientific-dataset-visualization`): fit core. Route: data.read (NetCDF, HDF5, DICOM or GeoTIFF to arrays, units, dimensions and spacing kept) > sandbox.run (clean and resample the arrays; fix the colour scale) > blender.render (Cycles, AgX, measured light) > ffmpeg.run > measure.visual (value readback) > media.verify. Gap: none. True materials and light, as if photographed; the data on one fixed colour scale with units.
+- [render-box-screen-or-sign-replacement](../skill/render-box-screen-or-sign-replacement.md) (`skill:render-box-screen-or-sign-replacement`): fit works. Route: video.planar_track (drift check) -> video.corner_pin -> insert is a blender.render of a 3D scene matched to the screen's viewpoint -> warp and finish. Gap: none. A photoreal render shown on the filmed screen; match its black level.
+- [render-box-screen-tutorial](../skill/render-box-screen-tutorial.md) (`skill:render-box-screen-tutorial`): fit rare. Route: src/steps.json > web.snapshot (each screen rebuilt as HTML) > blender.render (lit studio scene) > audio.speak > audio.align > web.capture (cursor, zoom, step captions) > measure.layout > media.concat > media.verify. Gap: none. Rare for this project type; no worked example was found.
+- [render-box-seamless-loop-and-generative-artwork](../skill/render-box-seamless-loop-and-generative-artwork.md) (`skill:render-box-seamless-loop-and-generative-artwork`): fit works. Route: blender.preview > blender.render > ffmpeg.run (frames to video) > measure.visual (last frame against first) > media.transcode (GIF and WebM). Gap: none. Works if every animated value returns to its start by the last frame.
+- [render-box-short-film](../skill/render-box-short-film.md) (`skill:render-box-short-film`): fit core. Route: story.compile > previs.render > board.from_previs > blender.preview > blender.render > ffmpeg.run (frames to video) > media.concat > sound.cues > mix.build > measure.cuts. Gap: none. Scope is the risk: one set, two characters, under 90 seconds; lock the animatic before final frames.
+- [render-box-showreel-breakdown-and-tool-demo](../skill/render-box-showreel-breakdown-and-tool-demo.md) (`skill:render-box-showreel-breakdown-and-tool-demo`): fit works. Route: media.evidence (each clip) > media.concat > blender.preview > blender.render > ffmpeg.run (frames to video) > score.from_cuts > measure.cuts. Gap: none. Works as the look of the clips; the reel adds only slates and labels in a neutral style.
+- [render-box-simulation-study](../skill/render-box-simulation-study.md) (`skill:render-box-simulation-study`): fit core. Route: physics.batch or particles.batch (many rows) -> choose take -> surface or key onto objects -> blender.preview -> blender.render -> ffmpeg.run Light with a CC0 HDRI from the library. > liquid.surface (marching cubes) > blender.render. Gap: none. The home cell: slow-motion splashes, smoke and breaks lit like a product shot.
+- [render-box-slide-deck-and-presentation](../skill/render-box-slide-deck-and-presentation.md) (`skill:render-box-slide-deck-and-presentation`): fit works. Route: blender.render (hero pictures and 3D figures) > slide pages from one theme > web.snapshot > measure.layout > web.pdf > slides.write > measure.slides. Gap: none. Product renders as full-bleed slides.
+- [render-box-social-short-with-captions](../skill/render-box-social-short-with-captions.md) (`skill:render-box-social-short-with-captions`): fit works. Route: audio.transcribe > media.concat > ffmpeg.run (reframe) > web.capture (captions, hook, 3D inserts) > score.from_cuts > mix.build > sound.measure. Gap: none. Product renders as inserts between captioned beats.
+- [render-box-sticker-and-emoji-pack](../skill/render-box-sticker-and-emoji-pack.md) (`skill:render-box-sticker-and-emoji-pack`): fit rare. Route: character sheet > stickers drawn (blender.render (Cycles)) > image.die_cut (rim, cut line, platform size and byte check) > sprite.flipbook (bleed, seam) > image.palette_lock > image.sheet (smallest size) > media.transcode > sprite.pack. Gap: none. Rare for this project type; no worked example was found.
+- [render-box-talking-presenter](../skill/render-box-talking-presenter.md) (`skill:render-box-talking-presenter`): fit rare. Route: audio.speak > audio.line_check > human.build > face.from_audio > blender.render > face.readback > web.capture > mix.build. Gap: open (model too big): film-quality skin and hair need a learned model too big for the image (MakeHuman figures hold medium shots). A host in close-up shows every weakness; use footage instead.
+- [render-box-templated-batch-video](../skill/render-box-templated-batch-video.md) (`skill:render-box-templated-batch-video`): fit rare. Route: sandbox.run (validate records, flag long text and missing fields) > blender.preview > blender.render > ffmpeg.run (frames to video) > media.verify (each output) > image.sheet (sample from the extremes). Gap: none. Costly per render; pre-render the 3D once and vary only overlays.
+- [render-box-title-and-logo-sting](../skill/render-box-title-and-logo-sting.md) (`skill:render-box-title-and-logo-sting`): fit works. Route: svg import > blender.preview > blender.render > mix.build. Gap: none. The mark as a real object in metal, glass or stone with a light sweep.
+- [render-box-title-sequence-and-credits](../skill/render-box-title-sequence-and-credits.md) (`skill:render-box-title-sequence-and-credits`): fit works. Route: credits.json > card timing on music.beats > cards (blender.render (Cycles)) > web.capture > measure.layout per card (size, contrast, title safe) > measure.layout on the whole render (names read back from frames against credits.json) > ffmpeg.run (plates) > mix.build > media.verify. Gap: none. Works well; the look carries the title sequence and credits without changing its checks.
+- [render-box-ui-screen-and-design-system](../skill/render-box-ui-screen-and-design-system.md) (`skill:render-box-ui-screen-and-design-system`): fit rare. Route: blender.render (3D interface elements or icons as images) > token file > component pages > web.snapshot > measure.tokens > measure.layout. Gap: none. Rare for this project type; no worked example was found.
+- [render-box-vfx-shot-on-footage](../skill/render-box-vfx-shot-on-footage.md) (`skill:render-box-vfx-shot-on-footage`): fit rare. Route: full-CG shot finished to cut with footage: blender.render -> lens and grain layer. Gap: none. Only when a rendered shot must intercut with filmed ones; the plate is absent.
+- [render-box-vj-loop-set](../skill/render-box-vj-loop-set.md) (`skill:render-box-vj-loop-set`): fit rare. Route: bpm and bars > loop frames (blender.render (Cycles)) with length a whole number of bars > measure.visual (after the last equals the first) > image.sheet (family) > media.transcode (mov: hap, hap_alpha, hap_q or dxv) > media.verify (video_codec hap or dxv). Gap: none. Rare for this project type; no worked example was found.

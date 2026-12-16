@@ -1,0 +1,11 @@
+@resvg/resvg-js 2.6.2, in /opt/tools/vex and /opt/tools/chirp (wave two, web_libs) and /opt/tools/kiln (wave two, threed)
+
+Source: npm, @resvg/resvg-js@2.6.2 with its prebuilt native module from @resvg/resvg-js-linux-x64-gnu or
+@resvg/resvg-js-linux-arm64-gnu 2.6.2, installed by npm into each tool's folder from its lockfile (Vex draws its PNGs
+with it; Chirp draws spectrogram previews with it; Kiln draws its preview PNGs with it).
+
+Licence: MPL-2.0, a weak copyleft licence that covers these files only. They ship unmodified; the full licence text is
+node_modules/@resvg/resvg-js/LICENSE in each folder, and the source of this version is at
+https://github.com/yisibl/resvg-js/tree/v2.6.2 (the repository its package.json names) and in the npm package itself.
+
+No engine operation uses it.

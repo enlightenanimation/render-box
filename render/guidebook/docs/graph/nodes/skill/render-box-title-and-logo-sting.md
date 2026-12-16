@@ -1,0 +1,187 @@
+# render-box-title-and-logo-sting
+
+Render Box skill · `skill:render-box-title-and-logo-sting`
+
+Animate a supplied logo or a film title into a 3 to 8 second sting - anticipation, one idea move, landing, clean hold - with a sound hit on the landing frame, a transparent version and the final frame as a still. Use it for "animate our logo for the start of our videos", "a 5 second intro with the channel name", "a title card for the film", "a logo reveal with a glitch", "the logo animation with a transparent background". Not for a full kit of intro, outro and transitions, a trailer, or words set to a whole song.
+
+- Source: skills/render-box-title-and-logo-sting/SKILL.md
+- Also called: Title and logo sting, animate logo, animate my logo, animate our logo, animated logo, brand sting, credits sequence, end card logo, end credits, film titles, ident, intro, logo animation, logo anmation, logo bumper, logo intro, logo intro video, logo outro, logo resolve, logo reveal, logo sting, main title, mnemonic, opener for my channel, opening titles, outro logo, title animation, title card, title sequence, youtube intro
+- 'credits sequence' also names, in rank order: `skill:render-box-title-sequence-and-credits`
+- 'end credits' also names, in rank order: `skill:render-box-title-sequence-and-credits`
+- 'ident' also names, in rank order: `skill:render-box-channel-and-broadcast-package`
+- 'logo animation' also names, in rank order: `method:vectorize-a-logo-for-motion-before-animating`, `method:vectorize-a-raster-logo-by-complexity-ladder-then-animate-to-its-final-frame`
+- 'logo reveal' also names, in rank order: `method:vectorize-a-raster-logo-by-complexity-ladder-then-animate-to-its-final-frame`
+- 'opening titles' also names, in rank order: `skill:render-box-title-sequence-and-credits`, `style:kinetic-typography/title-sequence-type`
+- 'title card' also names, in rank order: `method:add-lower-thirds-on-first-appearance-without-inventing-names`
+- 'title sequence' also names, in rank order: `skill:render-box-title-sequence-and-credits`
+
+## Links
+
+- uses [audio.measure](../op/audio.measure.md) (`op:audio.measure`): skills/render-box-title-and-logo-sting/SKILL.md:116 names audio.measure
+- uses [blender.render](../op/blender.render.md) (`op:blender.render`): skills/render-box-title-and-logo-sting/SKILL.md:68 names blender.render
+- uses [ffmpeg.run](../op/ffmpeg.run.md) (`op:ffmpeg.run`): skills/render-box-title-and-logo-sting/SKILL.md:44 names ffmpeg.run
+- uses [font.msdf](../op/font.msdf.md) (`op:font.msdf`): skills/render-box-title-and-logo-sting/SKILL.md:46 names font.msdf
+- uses [glsl.render](../op/glsl.render.md) (`op:glsl.render`): skills/render-box-title-and-logo-sting/SKILL.md:66 names glsl.render
+- uses [image.sheet](../op/image.sheet.md) (`op:image.sheet`): skills/render-box-title-and-logo-sting/SKILL.md:39 names image.sheet
+- uses [material.synth](../op/material.synth.md) (`op:material.synth`): skills/render-box-title-and-logo-sting/SKILL.md:69 names material.synth
+- uses [measure.visual](../op/measure.visual.md) (`op:measure.visual`): skills/render-box-title-and-logo-sting/SKILL.md:29 names measure.visual
+- uses [media.transcode](../op/media.transcode.md) (`op:media.transcode`): skills/render-box-title-and-logo-sting/SKILL.md:123 names media.transcode
+- uses [media.verify](../op/media.verify.md) (`op:media.verify`): skills/render-box-title-and-logo-sting/SKILL.md:45 names media.verify
+- uses [mix.build](../op/mix.build.md) (`op:mix.build`): skills/render-box-title-and-logo-sting/SKILL.md:44 names mix.build
+- uses [music.render](../op/music.render.md) (`op:music.render`): skills/render-box-title-and-logo-sting/SKILL.md:44 names music.render
+- uses [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`): skills/render-box-title-and-logo-sting/SKILL.md:42 names sandbox.run
+- uses [sound.cues](../op/sound.cues.md) (`op:sound.cues`): skills/render-box-title-and-logo-sting/SKILL.md:44 names sound.cues
+- uses [sound.design](../op/sound.design.md) (`op:sound.design`): skills/render-box-title-and-logo-sting/SKILL.md:44 names sound.design
+- uses [sound.measure](../op/sound.measure.md) (`op:sound.measure`): skills/render-box-title-and-logo-sting/SKILL.md:117 names sound.measure
+- uses [sound.resample](../op/sound.resample.md) (`op:sound.resample`): skills/render-box-title-and-logo-sting/SKILL.md:126 names sound.resample
+- uses [svg.morph](../op/svg.morph.md) (`op:svg.morph`): skills/render-box-title-and-logo-sting/SKILL.md:128 names svg.morph
+- uses [svg.render](../op/svg.render.md) (`op:svg.render`): skills/render-box-title-and-logo-sting/SKILL.md:38 names svg.render
+- uses [svg.trace](../op/svg.trace.md) (`op:svg.trace`): skills/render-box-title-and-logo-sting/SKILL.md:19 names svg.trace
+- uses [web.capture](../op/web.capture.md) (`op:web.capture`): skills/render-box-title-and-logo-sting/SKILL.md:30 names web.capture
+- uses [web.snapshot](../op/web.snapshot.md) (`op:web.snapshot`): skills/render-box-title-and-logo-sting/SKILL.md:39 names web.snapshot
+- uses [blender](../tool/blender.md) (`tool:blender`): skills/render-box-title-and-logo-sting/SKILL.md:59 names Blender
+- uses [chrome-headless-shell](../tool/chrome-headless-shell.md) (`tool:chrome-headless-shell`): skills/render-box-title-and-logo-sting/lessons.md:40 names Chromium
+- uses [msdfgen](../tool/msdfgen.md) (`tool:msdfgen`): skills/render-box-title-and-logo-sting/lessons.md:44 names msdfgen
+- uses [opentype.js](../tool/opentype-js.md) (`tool:opentype-js`): skills/render-box-title-and-logo-sting/lessons.md:42 names opentype.js
+- uses [picosvg](../tool/picosvg.md) (`tool:picosvg`): skills/render-box-title-and-logo-sting/lessons.md:11 names picosvg
+- uses [vpype](../tool/vpype.md) (`tool:vpype`): skills/render-box-title-and-logo-sting/SKILL.md:42 names vpype
+
+## In each style
+
+- [2D cut-out and rigged puppet](../style/2d-cut-out-and-rigged-puppet.md) (`style:2d-cut-out-and-rigged-puppet`): fit rare. Route: puppet.render > web.capture > ffmpeg.run. Gap: none. A mascot walks in and presents the logo.
+- [Abstract 3D motion design](../style/abstract-3d-motion-design.md) (`style:abstract-3d-motion-design`): fit works. Route: blender.render > ffmpeg.run. Gap: none. Soft bodies or particles forming the mark.
+- [Analog film and archive](../style/analog-film-and-archive.md) (`style:analog-film-and-archive`): fit works. Route: web.capture > ffmpeg.run (grain, weave, flicker) > mix.build. Gap: none. Film-leader and old-studio idents; store category grunge.
+- [Anamorphic widescreen cinema](../style/anamorphic-widescreen-cinema.md) (`style:anamorphic-widescreen-cinema`): fit core. Route: svg import > blender.preview > blender.render > sandbox.run (2.39:1 crop, teal and warm split tone, horizontal flare streak, grain 2 %) > measure.grade > mix.build. Gap: none. The cinema frame and grade laid over the project's own render. For title and logo sting: a natural home for this look.
+- [Anime](../style/anime.md) (`style:anime`): fit rare. Route: web.capture or blender.render > ffmpeg.run. Gap: none. Impact frames and speed lines around a title card.
+- [Art deco](../style/art-deco.md) (`style:art-deco`): fit core. Route: svg.render (reference) > web.snapshot > web.capture > measure.visual > mix.build > svg.morph (flat_from.svg flattens) > measure.grade (the page's readings). Gap: none. The real logo paths assemble or draw on, then hold clean. Keep: mirror symmetry, gold line bundles and sunbursts on black, spaced capitals centred.
+- [Art Nouveau and Deco poster](../style/art-nouveau-and-deco-poster.md) (`style:art-nouveau-and-deco-poster`): fit core. Route: svg.render (reference) > web.snapshot > web.capture > measure.visual > mix.build > svg.morph (flat_from.svg flattens); finish: image.palette_lut (litho inks). Gap: none. A main route for this look: ornamental frames, muted litho inks, brown keylines and display lettering.
+- [Bauhaus geometric](../style/bauhaus-geometric.md) (`style:bauhaus-geometric`): fit core. Route: svg.render (reference) > web.snapshot > web.capture > measure.visual > mix.build > svg.morph (flat_from.svg flattens) > measure.grade (the page's readings). Gap: none. The real logo paths assemble or draw on, then hold clean. Keep: circles, squares, triangles and bars only, the three primaries each 5% or more, moves in 90 degree steps.
+- [Brutalist web](../style/brutalist-web.md) (`style:brutalist-web`): fit works. Route: svg.render (reference) > web.snapshot > web.capture > measure.visual > mix.build > svg.morph (flat_from.svg flattens) > measure.grade (the page's readings). Gap: none. The real logo paths assemble or draw on, then hold clean. Keep: system type, 2 to 4 px black borders, radius 0, hard offset shadows, instant state changes.
+- [Comic book and Ben-Day](../style/comic-book-and-ben-day.md) (`style:comic-book-and-ben-day`): fit works. Route: blender.render (toon material) > mix.build; finish: image.dither (Ben-Day screen of the six inks). Gap: none. Works well in this look: keylines, six process inks and dot tints; panels and balloons carry the words.
+- [Constructivist poster](../style/constructivist-poster.md) (`style:constructivist-poster`): fit core. Route: svg.render (reference) > web.snapshot > web.capture > measure.visual > mix.build > svg.morph (flat_from.svg flattens) > measure.grade (the page's readings). Gap: none. The real logo paths assemble or draw on, then hold clean. Keep: red and black on cream along a 30 to 45 degree diagonal, red at least 20%, hard-stop thrusts.
+- [Crayon and oil pastel](../style/crayon-and-oil-pastel.md) (`style:crayon-and-oil-pastel`): fit works. Route: svg.render > web.capture (stroke draw-on, boil) > mix.build; finish: image.boil (crayon redraw on threes). Gap: none. Works well in this look: waxy broken strokes, paper showing through and a crayon-box palette.
+- [Dither, halftone, ASCII and 1-bit](../style/dither-halftone-ascii-and-1-bit.md) (`style:dither-halftone-ascii-and-1-bit`): fit works. Route: web.capture or glsl.render > sandbox.run (dither) > ffmpeg.run. Gap: none. The mark resolving out of a dither or glyph field.
+- [Flat vector](../style/flat-vector.md) (`style:flat-vector`): fit core. Route: svg.render (reference) > web.snapshot > web.capture > measure.visual > mix.build > svg.morph (flat_from.svg flattens). Gap: none. The default: the real vector paths draw on, assemble or morph, then hold clean.
+- [Footage with VFX](../style/footage-with-vfx.md) (`style:footage-with-vfx`): fit works. Route: ffmpeg.run (footage) + web.capture (title with alpha) > ffmpeg.run overlay. Gap: none. A title set into or over a filmed plate.
+- [Glass and liquid gloss](../style/glass-and-liquid-gloss.md) (`style:glass-and-liquid-gloss`): fit works. Route: blender.render > ffmpeg.run. Gap: none. A glass mark with caustics; current trend for tech brands.
+- [Glitch, CRT and Y2K screen](../style/glitch-crt-and-y2k-screen.md) (`style:glitch-crt-and-y2k-screen`): fit core. Route: web.capture > glsl or ffmpeg post (slice offset, channel split) > mix.build > ffmpeg.run (rgbashift, noise and scanline filters over the clip). Gap: none. Store category glitch: six to ten frames of break-up, then clean.
+- [Hand-drawn sketch and doodle](../style/hand-drawn-sketch-and-doodle.md) (`style:hand-drawn-sketch-and-doodle`): fit works. Route: svg.render > web.capture (stroke draw-on, boil) > mix.build. Gap: none. Scribble draw-on that resolves into the clean mark.
+- [Hand-painted 3D](../style/hand-painted-3d.md) (`style:hand-painted-3d`): fit rare. Route: blender.render > ffmpeg.run. Gap: none. Rare outside film titles.
+- [High-key studio white](../style/high-key-studio-white.md) (`style:high-key-studio-white`): fit works. Route: svg import > blender.preview > blender.render > sandbox.run (white sweep clipped above luma 0.92, soft contact shadow 28 %, saturation under 10 %) > measure.grade > mix.build. Gap: none. The project's subject isolated on clipped white. For title and logo sting: works when the brief asks for it.
+- [Illuminated manuscript and gold leaf](../style/illuminated-manuscript-and-gold-leaf.md) (`style:illuminated-manuscript-and-gold-leaf`): fit rare. Route: web.capture > ffmpeg.run; finish: image.palette_lut (manuscript pigments and gold). Gap: none. Possible but unusual in this look: vellum, blackletter, an illuminated capital and glinting gold.
+- [Infrared false-colour photo](../style/infrared-false-colour-photo.md) (`style:infrared-false-colour-photo`): fit rare. Route: svg import > blender.preview > blender.render > image.segment (vegetation) > sandbox.run (foliage to magenta, sky to deep blue, halation, grain 3 %) > measure.grade > mix.build. Gap: none. The channel map applied to the project's own pictures, with vegetation in frame. For title and logo sting: an unusual choice; use when the request names it.
+- [Isometric and miniature](../style/isometric-and-miniature.md) (`style:isometric-and-miniature`): fit rare. Route: blender.render (orthographic) > ffmpeg.run. Gap: none. The mark as a small building or diorama.
+- [Kinetic typography](../style/kinetic-typography.md) (`style:kinetic-typography`): fit core. Route: web.capture (per-letter stagger, variable axes) > mix.build. Gap: none. Wordmarks and film titles: letters resolve into the final setting.
+- [Limited palette and noir](../style/limited-palette-and-noir.md) (`style:limited-palette-and-noir`): fit rare. Route: web.capture > ffmpeg.run. Gap: none. Film title cards in two tones.
+- [Low poly, voxel and PS1 retro](../style/low-poly-voxel-and-ps1-retro.md) (`style:low-poly-voxel-and-ps1-retro`): fit works. Route: blender.render > ffmpeg.run. Gap: none. Game studio idents: the mark built from voxels or with PS1 wobble.
+- [Memphis design](../style/memphis-design.md) (`style:memphis-design`): fit core. Route: svg.render (reference) > web.snapshot > web.capture > measure.visual > mix.build > svg.morph (flat_from.svg flattens) > measure.grade (the page's readings). Gap: none. The real logo paths assemble or draw on, then hold clean. Keep: black-outlined pastel and primary shapes, pattern fills and confetti on white, bouncy pops.
+- [Mid-century modern](../style/mid-century-modern.md) (`style:mid-century-modern`): fit core. Route: svg.render (reference) > web.snapshot > web.capture > measure.visual > mix.build > svg.morph (flat_from.svg flattens) > measure.grade (the page's readings). Gap: none. The real logo paths assemble or draw on, then hold clean. Keep: warm faded palette on cream, offset fills, grain 2 to 4, drawings on twos.
+- [Mid-century modern cartoon](../style/mid-century-modern-cartoon.md) (`style:mid-century-modern-cartoon`): fit core. Route: svg.render (reference) > web.snapshot > web.capture > measure.visual > mix.build > svg.morph (flat_from.svg flattens); finish: image.palette_lut (mid-century inks). Gap: none. A main route for this look: off-register flat colour with dry brush, angular figures and limited animation.
+- [Motion graphics](../style/motion-graphics.md) (`style:motion-graphics`): fit core. Route: web.capture (shape burst, carried transition into the mark) > mix.build > video.transition. Gap: none. Store categories corporate and abstract: shapes gather into the mark with a hit.
+- [Neon night and light trails](../style/neon-night-and-light-trails.md) (`style:neon-night-and-light-trails`): fit core. Route: svg import > blender.preview > blender.render > sandbox.run (lights accumulated over the exposure window by lighten blend, bloom 3 px, wet reflection) > measure.grade > mix.build. Gap: none. The project's subject in a dark frame drawn by moving light. For title and logo sting: a natural home for this look.
+- [Op art optical](../style/op-art-optical.md) (`style:op-art-optical`): fit core. Route: svg.render (reference) > web.snapshot > web.capture > measure.visual > mix.build > svg.morph (flat_from.svg flattens) > measure.grade (the page's readings). Gap: none. The real logo paths assemble or draw on, then hold clean. Keep: regular black and white stripes or rings bent by one distortion field, words on a plate or knocked out.
+- [Painted, watercolour and matte](../style/painted-watercolour-and-matte.md) (`style:painted-watercolour-and-matte`): fit works. Route: image.watercolour (bleed on a white shape as the matte) > web.capture (ink-bleed mask reveal) > mix.build. Gap: none. Ink or watercolour spreading to reveal the mark is a common template look.
+- [Paper, collage, clay and stop-motion](../style/paper-collage-clay-and-stop-motion.md) (`style:paper-collage-clay-and-stop-motion`): fit works. Route: web.capture (stepped at 12 fps, paper layers) > mix.build. Gap: none. Cut-paper letters assembling on twos.
+- [Pen-and-ink and engraving](../style/pen-and-ink-and-engraving.md) (`style:pen-and-ink-and-engraving`): fit rare. Route: web.capture > ffmpeg.run. Gap: none. Heritage brands.
+- [Photoreal 3D](../style/photoreal-3d.md) (`style:photoreal-3d`): fit works. Route: svg import > blender.preview > blender.render > mix.build. Gap: none. The mark as a real object in metal, glass or stone with a light sweep.
+- [Pixel art](../style/pixel-art.md) (`style:pixel-art`): fit works. Route: sandbox.run (Pillow frames) > image.edit > media.transcode. Gap: none. Game idents: the mark drawn on a small grid, appearing pixel by pixel.
+- [Plotter and geometric line art](../style/plotter-and-geometric-line-art.md) (`style:plotter-and-geometric-line-art`): fit works. Route: web.capture (constant-speed draw-on) or manim.render > mix.build. Gap: none. Construction lines draw, then the mark is left.
+- [Retro 80s and 90s broadcast](../style/retro-80s-and-90s-broadcast.md) (`style:retro-80s-and-90s-broadcast`): fit core. Route: blender.preview > blender.render (chrome logo, glint) + compositor Glare > sandbox.run (tape layer). Gap: none. Network ident sub-look, 3 to 5 seconds.
+- [Sci-fi and hard surface](../style/sci-fi-and-hard-surface.md) (`style:sci-fi-and-hard-surface`): fit core. Route: blender.preview > blender.render (logo as machined part, panels closing) + compositor Glare. Gap: none. 3 to 5 seconds; accent lights on the last beat.
+- [Security camera footage](../style/security-camera-footage.md) (`style:security-camera-footage`): fit rare. Route: svg import > blender.preview > blender.render > sandbox.run (grey night mode, a third of the size, barrel 0.18, timestamp overlay, 12 fps hold, JPEG quality 22) > measure.grade > mix.build. Gap: none. The project's scene as a fixed surveillance camera records it. For title and logo sting: an unusual choice; use when the request names it.
+- [Shader and generative](../style/shader-and-generative.md) (`style:shader-and-generative`): fit works. Route: glsl.render (channel0 the mark, read as a matte or field) > video.alpha > mix.build. Gap: none. Noise or distance-field reveals; the mark should be a distance field inside the shader.
+- [Splat and scanned reality](../style/splat-and-scanned-reality.md) (`style:splat-and-scanned-reality`): fit rare. Route: splat.train > blender.render > ffmpeg.run. Gap: none. Uncommon.
+- [Stained glass and mosaic](../style/stained-glass-and-mosaic.md) (`style:stained-glass-and-mosaic`): fit core. Route: svg.render (reference) > web.snapshot > web.capture > measure.visual > mix.build > svg.morph (flat_from.svg flattens); finish: image.palette_lut (jewel colours and lead). Gap: none. A main route for this look: jewel cells, thick black leads and a back-lit glow.
+- [Stencil and spray paint](../style/stencil-and-spray-paint.md) (`style:stencil-and-spray-paint`): fit rare. Route: web.capture > ffmpeg.run; finish: image.palette_lut (spray colours over the wall). Gap: none. Possible but unusual in this look: cut stencil layers with overspray and drips on a textured wall.
+- [Stereo anaglyph 3D](../style/stereo-anaglyph-3d.md) (`style:stereo-anaglyph-3d`): fit core. Route: svg import > blender.preview > blender.render > sandbox.run (left eye to red, right eye to green and blue, parallax 6 to 24 px, luma contrast raised first) > measure.grade > mix.build. Gap: none. The project's subject as a red-cyan stereo pair. For title and logo sting: a natural home for this look.
+- [Stylized 3D](../style/stylized-3d.md) (`style:stylized-3d`): fit core. Route: svg import as curves > extrude and bevel > blender.render > mix.build. Gap: none. The store category 3D object: extruded mark, soft light, a bounce or turn into place.
+- [Swiss grid typography](../style/swiss-international-grid.md) (`style:swiss-international-grid`): fit core. Route: svg.render (reference) > web.snapshot > web.capture > measure.visual > mix.build > svg.morph (flat_from.svg flattens) > measure.grade (the page's readings). Gap: none. The real logo paths assemble or draw on, then hold clean. Keep: text left edges on the column grid, baselines on 8 px, black, white and one red.
+- [Thermal and X-ray imaging](../style/thermal-and-x-ray-imaging.md) (`style:thermal-and-x-ray-imaging`): fit works. Route: svg import > blender.preview > blender.render > sandbox.run (heat or density field to a seven-stop ironbow ramp, 9 Hz sensor hold, scale bar and readout) > measure.grade > mix.build. Gap: none. The project's own scene rendered as an instrument would see it. For title and logo sting: works when the brief asks for it.
+- [Toon and cel](../style/toon-and-cel.md) (`style:toon-and-cel`): fit works. Route: blender.render (toon material) > mix.build. Gap: none. Cartoon channel idents with squash and stretch.
+- [Ukiyo-e and Japanese woodblock](../style/ukiyo-e-and-japanese-woodblock.md) (`style:ukiyo-e-and-japanese-woodblock`): fit works. Route: image.palette_lut (bleed on a white shape as the matte) > web.capture (ink-bleed mask reveal) > mix.build. Gap: none. Works well in this look: keyblock outline, flat inks, one bokashi and wood grain.
+- [Vector display wireframe](../style/vector-display-wireframe.md) (`style:vector-display-wireframe`): fit core. Route: web.capture (constant-speed draw-on) or manim.render > glsl.render or sandbox.run (one phosphor colour on black, 1 px lines, 2 px halo, afterglow 0.6) > measure.grade > mix.build. Gap: none. The project's shapes drawn as glowing lines on black. For title and logo sting: a natural home for this look.
+
+## Linked from
+
+- [Motion graphics studio pipeline](../pipeline/motion-graphics.md) (`pipeline:motion-graphics`) serves this
+- [Motion graphics studio pipeline](../pipeline/motion-graphics.md) (`pipeline:motion-graphics`) uses this
+- [ascii-art](../repo/0xsero--ascii-art.md) (`repo:0xsero/ascii-art`) serves this
+- [vpype](../repo/abey79--vpype.md) (`repo:abey79/vpype`) serves this
+- [vsketch](../repo/abey79--vsketch.md) (`repo:abey79/vsketch`) serves this
+- [product-launch-motion](../repo/abubakrchan--product-launch-motion.md) (`repo:abubakrchan/product-launch-motion`) serves this
+- [manim_skill](../repo/adithya-s-k--manim_skill.md) (`repo:adithya-s-k/manim_skill`) serves this
+- [anidoodle](../repo/alexgreensh--anidoodle.md) (`repo:alexgreensh/anidoodle`) serves this
+- [blender-skills (arjun988)](../repo/arjun988--blender-skills.md) (`repo:arjun988/blender-skills`) serves this
+- [design.how](../repo/arla6ka--design.how.md) (`repo:arla6ka/design.how`) serves this
+- [robotics-agent-skills](../repo/arpitg1304--robotics-agent-skills.md) (`repo:arpitg1304/robotics-agent-skills`) serves this
+- [webgl-noise (with psrdnoise)](../repo/ashima--webgl-noise.md) (`repo:ashima/webgl-noise`) serves this
+- [Bang Motion](../repo/bangtutorial--bang-motion.md) (`repo:bangtutorial/bang-motion`) serves this
+- [motion-graphics](../repo/barty-bart--motion-graphics.md) (`repo:barty-bart/motion-graphics`) serves this
+- [awesome-plotters](../repo/beardicus--awesome-plotters.md) (`repo:beardicus/awesome-plotters`) serves this
+- [awesome-msdf](../repo/blatko1--awesome-msdf.md) (`repo:blatko1/awesome-msdf`) serves this
+- [cesartevisual/threejs-skills](../repo/cesartevisual--threejs-skills.md) (`repo:cesartevisual/threejs-skills`) serves this
+- [motion-graphics-skills](../repo/charlie947--motion-graphics-skills.md) (`repo:charlie947/motion-graphics-skills`) serves this
+- [msdfgen](../repo/chlumsky--msdfgen.md) (`repo:chlumsky/msdfgen`) serves this
+- [Coldtype](../repo/coldtype--coldtype.md) (`repo:coldtype/coldtype`) serves this
+- [vhs-productions](../repo/dmitrykurash--vhs-productions.md) (`repo:dmitrykurash/vhs-productions`) serves this
+- [open-robotics-plugin](../repo/eust-w--open-robotics-plugin.md) (`repo:eust-w/open-robotics-plugin`) serves this
+- [vfx-js](../repo/fand--vfx-js.md) (`repo:fand/vfx-js`) serves this
+- [Sakuga VFX](../repo/finktheartist--sakuga-vfx.md) (`repo:finktheartist/sakuga-vfx`) serves this
+- [sdf (Python)](../repo/fogleman--sdf.md) (`repo:fogleman/sdf`) serves this
+- [skia-pathops](../repo/fonttools--skia-pathops.md) (`repo:fonttools/skia-pathops`) serves this
+- [awesome-motion-design-agent-skills](../repo/frankxai--awesome-motion-design-agent-skills.md) (`repo:frankxai/awesome-motion-design-agent-skills`) serves this
+- [OSMnx](../repo/gboeing--osmnx.md) (`repo:gboeing/osmnx`) serves this
+- [GL Transitions](../repo/gl-transitions--gl-transitions.md) (`repo:gl-transitions/gl-transitions`) serves this
+- [glsl-studies](../repo/gokayfem--glsl-studies.md) (`repo:gokayfem/glsl-studies`) serves this
+- [Shader Skills](../repo/gokayfem--shader-skills.md) (`repo:gokayfem/shader-skills`) serves this
+- [robotics-antigravity-plugin](../repo/google-deepmind--robotics-antigravity-plugin.md) (`repo:google-deepmind/robotics-antigravity-plugin`) serves this
+- [picosvg](../repo/googlefonts--picosvg.md) (`repo:googlefonts/picosvg`) serves this
+- [gsap-skills](../repo/greensock--gsap-skills.md) (`repo:greensock/gsap-skills`) serves this
+- [awesome-ai-motion](../repo/guanmo-ai--awesome-ai-motion.md) (`repo:guanmo-ai/awesome-ai-motion`) serves this
+- [HyperFrames](../repo/heygen-com--hyperframes.md) (`repo:heygen-com/hyperframes`) serves this
+- [datasets](../repo/huggingface.co--datasets.md) (`repo:huggingface.co/datasets`) serves this
+- [motion-skills (and kinetic-typography-skills)](../repo/iart-ai--motion-skills.md) (`repo:iart-ai/motion-skills`) serves this
+- [web-animation-skills](../repo/iart-ai--web-animation-skills.md) (`repo:iart-ai/web-animation-skills`) serves this
+- [claude-video-2](../repo/itsssssjack--claude-video-2.md) (`repo:itsssssjack/claude-video-2`) serves this
+- [MoVer](../repo/jama1017--mover.md) (`repo:jama1017/mover`) serves this
+- [star-vector](../repo/joanrod--star-vector.md) (`repo:joanrod/star-vector`) serves this
+- [drawbot-skia](../repo/justvanrossum--drawbot-skia.md) (`repo:justvanrossum/drawbot-skia`) serves this
+- [every-frame-is-code](../repo/kiselas--every-frame-is-code.md) (`repo:kiselas/every-frame-is-code`) serves this
+- [dotlottie-web](../repo/lottiefiles--dotlottie-web.md) (`repo:lottiefiles/dotlottie-web`) serves this
+- [didder](../repo/makew0rld--didder.md) (`repo:makew0rld/didder`) serves this
+- [codrops-kinetic-typo](../repo/marioecg--codrops-kinetic-typo.md) (`repo:marioecg/codrops-kinetic-typo`) serves this
+- [svgpathtools](../repo/mathandy--svgpathtools.md) (`repo:mathandy/svgpathtools`) serves this
+- [canvas-sketch](../repo/mattdesl--canvas-sketch.md) (`repo:mattdesl/canvas-sketch`) serves this
+- [Vivus](../repo/maxwellito--vivus.md) (`repo:maxwellito/vivus`) serves this
+- [Revideo](../repo/midrender--revideo.md) (`repo:midrender/revideo`) serves this
+- [Open 3D Skills](../repo/moh4696--open-3d-skills.md) (`repo:moh4696/open-3d-skills`) serves this
+- [mo.js](../repo/mojs--mojs.md) (`repo:mojs/mojs`) serves this
+- [claude-blender-skills](../repo/mromidev--claude-blender-skills.md) (`repo:mromidev/claude-blender-skills`) serves this
+- [Open Design](../repo/nexu-io--open-design.md) (`repo:nexu-io/open-design`) serves this
+- [Pixel2Motion](../repo/nolangz--pixel2motion.md) (`repo:nolangz/pixel2motion`) serves this
+- [lottie-animator-skill](../repo/obeskay--lottie-animator-skill.md) (`repo:obeskay/lottie-animator-skill`) serves this
+- [SenseNova-Skills](../repo/opensensenova--sensenova-skills.md) (`repo:opensensenova/sensenova-skills`) serves this
+- [opentype.js](../repo/opentypejs--opentype.js.md) (`repo:opentypejs/opentype.js`) serves this
+- [OmniLottie](../repo/openvglab--omnilottie.md) (`repo:openvglab/omnilottie`) serves this
+- [Paper.js](../repo/paperjs--paper.js.md) (`repo:paperjs/paper.js`) serves this
+- [WebGL-Fluid-Simulation](../repo/paveldogreat--webgl-fluid-simulation.md) (`repo:paveldogreat/webgl-fluid-simulation`) serves this
+- [wgpu-shadertoy](../repo/pygfx--shadertoy.md) (`repo:pygfx/shadertoy`) serves this
+- [Remotion agent skills](../repo/remotion-dev--skills.md) (`repo:remotion-dev/skills`) serves this
+- [Scenario GameDev OS skills](../repo/scenario-labs--skills.md) (`repo:scenario-labs/skills`) serves this
+- [Shader Park](../repo/shader-park--shader-park-core.md) (`repo:shader-park/shader-park-core`) serves this
+- [raea](../repo/shinyobjectz--raea.md) (`repo:shinyobjectz/raea`) serves this
+- [Splitting.js (and SplitType)](../repo/shshaw--splitting.md) (`repo:shshaw/splitting`) serves this
+- [Pedalboard](../repo/spotify--pedalboard.md) (`repo:spotify/pedalboard`) serves this
+- [old-cathode](../repo/stoatworks-labs--old-cathode.md) (`repo:stoatworks-labs/old-cathode`) serves this
+- [SuperCollider scsynth non-realtime + Supriya](../repo/supercollider--supercollider.md) (`repo:supercollider/supercollider`) serves this
+- [theatre](../repo/theatre-js--theatre.md) (`repo:theatre-js/theatre`) serves this
+- [Game-Dev-Agentic-Skills](../repo/thedivergentai--game-dev-agentic-skills.md) (`repo:thedivergentai/game-dev-agentic-skills`) serves this
+- [thi.ng/umbrella](../repo/thi-ng--umbrella.md) (`repo:thi-ng/umbrella`) serves this
+- [thorvg](../repo/thorvg--thorvg.md) (`repo:thorvg/thorvg`) serves this
+- [flubber](../repo/veltman--flubber.md) (`repo:veltman/flubber`) serves this
+- [Vibe Motion Skills](../repo/vibe-motion--skills.md) (`repo:vibe-motion/skills`) serves this
+- [datamosh-gui](../repo/willbearfruits--datamosh-gui.md) (`repo:willbearfruits/datamosh-gui`) serves this
+- [living-ascii](../repo/yusen-dev--living-ascii.md) (`repo:yusen-dev/living-ascii`) serves this
+- [design-dna](../repo/zanwei--design-dna.md) (`repo:zanwei/design-dna`) serves this
+- [glass-ripple](../repo/zenalexa--glass-ripple.md) (`repo:zenalexa/glass-ripple`) serves this
+- [SVGenius](../repo/zju-real--svgenius.md) (`repo:zju-real/svgenius`) serves this

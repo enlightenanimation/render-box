@@ -1,0 +1,24 @@
+{
+ "name": "handrefiner-depth-control",
+ "publisher": "hr16 (pruned from HandRefiner, Wenquan Lu)",
+ "licence": "Apache-2.0",
+ "licence_url": "https://huggingface.co/hr16/ControlNet-HandRefiner-pruned/blob/f0917f0595ecb7f6435f49e4b2b28f8dd68ab0cb/README.md",
+ "operations": [
+  "video.hand_repair"
+ ],
+ "total_bytes": 722601104,
+ "files": [
+  {
+   "path": "control_sd15_inpaint_depth_hand_fp16.safetensors",
+   "url": "https://huggingface.co/hr16/ControlNet-HandRefiner-pruned/resolve/f0917f0595ecb7f6435f49e4b2b28f8dd68ab0cb/control_sd15_inpaint_depth_hand_fp16.safetensors",
+   "sha256": "944b74b8ed3701117ffe5550026bbff2c8616f1c92b1bb2fee00e5349ff46256",
+   "bytes": 722601104
+  }
+ ],
+ "published": {
+  "first_published": "2023-12-30",
+  "precision": "day",
+  "basis": "first commit of the model repository",
+  "source": "https://huggingface.co/hr16/ControlNet-HandRefiner-pruned/commits/main"
+ }
+}

@@ -1,0 +1,279 @@
+# blender.render
+
+Render Box operation · `op:blender.render`
+
+Final Blender frames, on a GPU where the machine has one (the hosted engine asks for an NVIDIA L4, and falls back to 16 vCPU when none is free within three minutes; the log's BLENDER_DEVICE line says which): Cycles at the samples you...
+
+- Source: ops.py (OPS['blender.render'])
+- Status: offered
+- State: world_derived
+- Operation version 3
+- Eligible workers in preference order · g4, l4, cpu
+- Also called: Cycles render, FLIP liquid simulation, FLIP 流体模拟, blender.render, render a blend file, 三维场景渲染
+- 'cycles render' also names, in rank order: `style:photoreal-3d`
+
+## Guidance
+
+Final Blender frames, on a GPU where the machine has one (the hosted engine asks for an NVIDIA L4, and falls back to 16 vCPU when none is free within three minutes; the log's BLENDER_DEVICE line says which): Cycles at the samples you set (1 to 4096; adaptive sampling stops early where the image is clean), with denoise (OpenImageDenoise) on request, at resolution_x by resolution_y and resolution_percentage when set (the file's own otherwise), one out/frame_NNNN.png a frame, or .exr with format OPEN_EXR. The scene is a .blend input, a Python script on Blender's empty startup scene, or both, as for blender.preview: preview first at a few samples, then render the same inputs here. Send the whole range as one call, never frame by frame: a range longer than 24 frames splits into items of 24, each rendered on its own machine at once (at most 64 items a call); each item must finish within its wall (below), so at high samples or 4K send items of fewer frames (a 1080p frame at 256 samples took 39 s on an L4 and 295 s on 16 vCPU). engine chooses the renderer: CYCLES (the default) or BLENDER_EEVEE, Blender 5.3's EEVEE, where samples is its render samples. EEVEE draws on a GPU machine only: the call waits for one and never runs on a CPU machine, an engine that offers no GPU machine refuses it before any machine starts (BLENDER_ENGINE_NEEDS_GPU), and a GPU machine whose EEVEE cannot start fails EEVEE_UNAVAILABLE, never a Cycles frame in its place. The result's run record keeps the engine with the call's params. Workbench is not offered. An EEVEE call takes no denoise, passes or splats (each is Cycles' own) and renders one-shot, never on a warm scene. A session call may name engine BLENDER_EEVEE when the session's machine has an NVIDIA GPU; on a CPU machine it is refused by name, and a session of a file saved with Workbench, or with EEVEE on a CPU machine, needs engine CYCLES in each call. extensions: a list of at most 8 Blender extension ids the image carries, enabled before your script so it can call their operators through bpy.ops: antlandscape (noise terrain with presets, erosion and a slope map); archimesh (rooms, doors, windows, stairs, roofs and shelves by parameters); blender_magicavoxel (MagicaVoxel .vox files as meshes); crosshatch (hatched and engraved images from render passes); curiomesh (all-quad retopology of a dense mesh, with metrics); cycles_tooner (Toon BSDF materials for Cycles and a hull outline); easy_clouds (cloud volumes); freestyle_svg_exporter (Freestyle lines written as SVG beside each frame); h_style_rbd_nodes (rigid-body destruction: Voronoi fracture, glue, a Bullet bake, and Alembic, FBX or vertex-animation-texture export); mat_baker (a Principled material baked to a PBR texture pack); stepped_animation (holds on twos, threes or fours from smooth keys); stop_motion_style_animator (stepped and noise curve modifiers for a stop-motion feel); smear (smear frames: elongated and multiple in-betweens, motion lines); vecbake (a 3D view baked to SVG, animated SVG or Lottie); vrm (VRM avatar import and export, humanoid bones and expressions kept); sequence_loader (a mesh or particle file sequence, one .obj, .ply, .vtk, .vtu or .bgeo file a frame, swapped in frame by frame: best for rendering a simulation another program wrote; not for a simulation Blender bakes itself: use liquid); flip_fluids_addon (FLIP liquid simulation baked to a mesh cache: liquid with splash and spread that a liquid: true domain cannot pour, built from source into the GPU-tools image on amd64 only; mark objects with bpy.ops.flip_fluid_operators.flip_fluid_add() then obj.flip_fluid.object_type TYPE_DOMAIN, TYPE_FLUID, TYPE_INFLOW or TYPE_OBSTACLE, set scene.flip_fluid.get_domain_properties().cache.cache_directory to an absolute folder, save the .blend, then bpy.ops.flip_fluid_operators.bake_fluid_simulation_cmd(); best for pours, splashes and fills; not for smoke or fire, and a bake at resolution above 200 outlasts a call). An id outside this list is refused before any machine starts; an image that does not carry the set yet, or an extension that does not register, fails the call with BLENDER_EXTENSION_UNAVAILABLE. A script cannot install an extension itself. None has been run on a hosted machine yet. A call with extensions renders one-shot, never on a warm scene. To compare looks (samples, cameras, lights), send them as one call with items or as calls started together, not one after another. To make a video, encode the frames with ffmpeg.run (the frames as inputs, an image sequence pattern such as frame_%04d.png). trace: true also writes out/trace.json, the object log (render.trace.v1) of what each frame draws: every rendering object's on-screen box through the scene camera (culled when behind it or out of view), type, base colour, text and world position, and the camera's position; it takes one output slot of its own and runs the render one-shot, never on a warm scene. measure.trace scores it against a golden scene's log. passes: true also writes, beside each frame, out/depth_NNNN.exr (one float32 channel V: Cycles' Z pass, the distance along the camera's view axis in metres, OpenCV's z, not along the ray; 1e10 where nothing is hit, so read any value at or above 1e9 as no depth) and out/object_id_NNNN.png (16-bit grey: the frontmost object's index, 0 for none; the objects that render are numbered 1..N in the order of their names, replacing the file's own pass indices), and once out/passes.json (render.passes.v1): the objects' indices and names and, a frame, its three file names, intrinsics fx, fy, cx, cy in pixels (the top-left pixel's centre is (0, 0)), w2c (OpenCV's 3x4 world-to-camera: x right, y down, z forward, as video.camera_solve writes) and Blender's matrix_world. Neither pass is blended: an edge pixel holds one object's id and that object's depth. The colour frames stay as they were (a scene's own compositor is kept). It needs a perspective camera, takes three output slots a frame and one more, so an item holds at most 15 frames (send items of up to 15), and runs one-shot, never on a warm scene. splats: a list of up to 16 of the call's inputs, each a Gaussian splat file (.ply in the 3D Gaussian splatting layout, as image.lift_to_splat writes, or .spz): each is imported as one point cloud named by its file name, in a Splats collection, before your script runs, so the script can place it beside meshes. Cycles draws splats with their own baked colour, so scene lights do not change them; a mesh in front hides them, they hide a mesh behind them, and the depth pass carries their depth (live 12-09 on an L4: 786,769 splats at 1080p and 64 samples, 1.0 s a frame). A call with splats renders one-shot, never on a warm scene. molecules: a list of up to 16 of the call's inputs, each a protein or nucleic-acid structure (.pdb, .cif or .mmcif, the first model), imported with Molecular Nodes 520.3.0 in its spheres style before your script runs; each object takes the file's name (4HHB.cif) at 0.1 Blender units an Angstrom, and your script restyles it with import molecularnodes as mn; mn.session.get_session().match(bpy.data.objects["4HHB.cif"]).add_style("cartoon") (styles: spheres, cartoon, ribbon, surface, ball_and_stick, sticks). Before any frame renders each file is read on its own and checked against the scene: the same atoms, elements and positions, every covalent bond the file declares (CONECT, an mmCIF's disulfides, which the import misses and the check adds), an unbroken backbone and no over-bonded atom; a failure stops the call (MOLECULE_MISMATCH) and out/molecules.json, one output slot, records each file's hash and checks. Keep it small: a protein of a few thousand atoms loads in about 0.3 s, and 4HHB in cartoon with crambin at 1280x720 and 32 samples took 11 s a frame on 16 vCPU (live 12-10); a surface style on a large complex costs far more. A trajectory (.extxyz or .xyz, chem.run's traj.extxyz or any MD frames) needs no Molecular Nodes: every frame is unwrapped across the periodic box (nearest image through each frame's Lattice, so an atom crossing the box keeps moving) and becomes one point mesh named after the file with an atomic_number attribute and a shape key a frame, played on scene frames 1, 2, 3 ...; your script draws it (Geometry Nodes instances on its points), and each key is read back against the file before anything renders. A call with molecules renders one-shot, never on a warm scene. liquid: true bakes every Mantaflow liquid domain your .blend or script sets up (Blender's Fluid modifier: a DOMAIN of type LIQUID, FLOW objects of type LIQUID with behaviour GEOMETRY, obstacles as EFFECTOR) from its cache_frame_start to frame_end before any frame renders, with your resolution, solver and surface tension (the domain's Diffusion setting, which small-scale liquid in a miniature needs), particle radius 0.65 and Blender's default timesteps (CFL 2, 1 to 4 steps a frame): Blender's default radius 1.0 doubles the liquid in 120 frames, 0.65 held it within 1 %, and smaller steps tip it again. Then it checks it: the volume inside the liquid's surface stays within 10 % of the first frame's on every frame, and no particle or surface vertex leaves the domain; a failure stops the call (LIQUID_VOLUME_DRIFT, LIQUID_ESCAPED) and out/liquid.json, one output slot, records each frame's volume and particle hash. An INFLOW or OUTFLOW liquid flow is refused (LIQUID_FLOW_UNCHECKED). The bake runs from the cache's start for every call, so a split frame range bakes again per item (it is deterministic). Budget the bake on top of the render: about 1 s a frame at resolution 64, 2.6 s at 96 and 7 s at 128 on 16 vCPU (live 12-10: a 120-frame dam break at 64 baked in 119 s). Keep the settled liquid several cells deep: a sheet 2 to 4 cells thick gains about 30 % and stops the call. A call with liquid renders one-shot, never on a warm scene. smoke: true does the same for gas: every Mantaflow domain of type GAS (FLOW objects of type SMOKE, FIRE or BOTH, any behaviour) bakes from its cache_frame_start to frame_end before any frame renders, with your resolution, noise, buoyancy and flame settings, and is checked from its cache: smoke in every frame after the first (SMOKE_EMPTY) and, when a flow burns, no flame on the domain's wall (FIRE_AT_WALL: make the domain taller or turn adaptive domain on); a failure stops the call, and out/smoke.json, one output slot, records each frame's smoke cells, mass, height and flame, with a warning when the smoke does not rise. Render it with a Principled Volume on the domain (density, flame and temperature attributes). Best for smoke, fire and explosions in a Blender shot. Not for a stylised game burst: use glsl.render or a three.quarks page. Unrun on a hosted machine: the cache file names were read from Mantaflow's, not yet baked here. A call with smoke renders one-shot, never on a warm scene. The loaded scene, or the loaded models, stay warm on their machine after a call: the next call of the same scene or models from the same workspace starts there, skipping the load, and a call's items (a long frame range is split into items) go through it one after another, so each machine the call uses loads it once. It stays warm 60 seconds after a call; where the call's limits take keep_warm_s it sets that time, 0 to 900, 0 for none (each call then loads it again), and the latest any call asked for wins. A warm one is released first when every machine is taken and a job waits for one. The result's warm field says what was loaded, reused and kept until when. State: world derived. Rebuild after a source change. Keep results outside source-only projects. Never merge or hand-edit a derived result. Best for final Blender frames at full samples. Not for quick look-checks: use blender.preview.
+
+## Choice
+
+- Best for: final Blender frames at full samples
+- Not for: quick look-checks
+- Instead: `blender.preview`
+- Costs: cpu on g4, l4, cpu, start 45.0 s, 60 s per frame (estimate), 8 GiB VRAM
+- Limits: Cycles at the samples you set (1 to 4096; a range longer than 24 frames splits into items of 24, each rendered on its own machine at once (at most 64 items a call); the call waits for one and never runs on a CPU machine, an engine that offers no GPU machine refuses it before any machine starts (BLENDER_E; wall 3600 s
+- Evidence (best_for, row): ops.py OPS['blender.render'] guidance
+- Evidence (costs, estimate): live 12-01, one photoreal 1080p frame at 256 samples with OpenImageDenoise: 39 s on an L4, 295 s on 16 vCPU; 60 s is an upper estimate at 128 samples on an L4 a
+- Evidence (limits, row): ops.py OPS['blender.render'] params and guidance
+- Evidence (instead, row): ops.py OPS['blender.preview'] guidance
+- Empty for want of evidence: model, costs_measured, practitioner_link
+
+## Links
+
+- uses [blender](../tool/blender.md) (`tool:blender`): ops.py row blender.render: its guidance names Blender
+- uses [lottie-web](../tool/lottie-web.md) (`tool:lottie-web`): ops.py row blender.render: its guidance names Lottie
+- uses [opencv-contrib-python](../tool/opencv-contrib-python.md) (`tool:opencv-contrib-python`): ops.py row blender.render: its guidance names OpenCV
+- uses [three.quarks](../tool/three-quarks.md) (`tool:three-quarks`): ops.py row blender.render: its guidance names three.quarks
+
+## Linked from
+
+- [Approximate PS1-era rendering in Blender](../method/approximate-ps1-era-rendering-in-blender.md) (`method:approximate-ps1-era-rendering-in-blender`) uses this
+- [Build bpy scenes headless and export glTF before rendering](../method/build-bpy-scenes-headless-and-export-gltf-before-rendering.md) (`method:build-bpy-scenes-headless-and-export-gltf-before-rendering`) uses this
+- [Produce a Blender story video in cost-increasing stages with verified delivery](../method/staged-blender-story-video-with-verified-delivery.md) (`method:staged-blender-story-video-with-verified-delivery`) uses this
+- [patch cloud Blender](../project/patch-cloud-blender.md) (`project:patch-cloud-blender`) alternative to this
+- [COA Tools 2](../repo/aodaruma--coa_tools2.md) (`repo:aodaruma/coa_tools2`) uses this
+- [render-box-2d-sprite-tileset-and-ui-kit](../skill/render-box-2d-sprite-tileset-and-ui-kit.md) (`skill:render-box-2d-sprite-tileset-and-ui-kit`) uses this
+- [render-box-3d-assets](../skill/render-box-3d-assets.md) (`skill:render-box-3d-assets`) uses this
+- [render-box-architecture-and-interior-walkthrough](../skill/render-box-architecture-and-interior-walkthrough.md) (`skill:render-box-architecture-and-interior-walkthrough`) uses this
+- [render-box-assembly-and-instruction-guide](../skill/render-box-assembly-and-instruction-guide.md) (`skill:render-box-assembly-and-instruction-guide`) uses this
+- [render-box-audio-visualizer-and-lyric-video](../skill/render-box-audio-visualizer-and-lyric-video.md) (`skill:render-box-audio-visualizer-and-lyric-video`) uses this
+- [render-box-benchmark-environments](../skill/render-box-benchmark-environments.md) (`skill:render-box-benchmark-environments`) uses this
+- [render-box-blender](../skill/render-box-blender.md) (`skill:render-box-blender`) uses this
+- [render-box-brand-identity-and-style-guide](../skill/render-box-brand-identity-and-style-guide.md) (`skill:render-box-brand-identity-and-style-guide`) uses this
+- [render-box-card-game-deck](../skill/render-box-card-game-deck.md) (`skill:render-box-card-game-deck`) uses this
+- [render-box-channel-and-broadcast-package](../skill/render-box-channel-and-broadcast-package.md) (`skill:render-box-channel-and-broadcast-package`) uses this
+- [render-box-character-showcase-and-turnaround](../skill/render-box-character-showcase-and-turnaround.md) (`skill:render-box-character-showcase-and-turnaround`) uses this
+- [render-box-chemistry](../skill/render-box-chemistry.md) (`skill:render-box-chemistry`) uses this
+- [render-box-comic-page-and-webtoon-strip](../skill/render-box-comic-page-and-webtoon-strip.md) (`skill:render-box-comic-page-and-webtoon-strip`) uses this
+- [render-box-cutout-inpaint](../skill/render-box-cutout-inpaint.md) (`skill:render-box-cutout-inpaint`) uses this
+- [render-box-environment-and-diorama](../skill/render-box-environment-and-diorama.md) (`skill:render-box-environment-and-diorama`) uses this
+- [render-box-explainer](../skill/render-box-explainer.md) (`skill:render-box-explainer`) uses this
+- [render-box-explainer-film-of-a-simulation](../skill/render-box-explainer-film-of-a-simulation.md) (`skill:render-box-explainer-film-of-a-simulation`) uses this
+- [render-box-exploded-view-assembly-film](../skill/render-box-exploded-view-assembly-film.md) (`skill:render-box-exploded-view-assembly-film`) uses this
+- [render-box-game-engines-physics](../skill/render-box-game-engines-physics.md) (`skill:render-box-game-engines-physics`) uses this
+- [render-box-game-trailer-and-store-capsule](../skill/render-box-game-trailer-and-store-capsule.md) (`skill:render-box-game-trailer-and-store-capsule`) uses this
+- [render-box-game-vfx-and-particle-effect](../skill/render-box-game-vfx-and-particle-effect.md) (`skill:render-box-game-vfx-and-particle-effect`) uses this
+- [render-box-investor-pitch-film](../skill/render-box-investor-pitch-film.md) (`skill:render-box-investor-pitch-film`) uses this
+- [render-box-key-art-poster-and-cover-still](../skill/render-box-key-art-poster-and-cover-still.md) (`skill:render-box-key-art-poster-and-cover-still`) uses this
+- [render-box-manim](../skill/render-box-manim.md) (`skill:render-box-manim`) uses this
+- [render-box-map-story-and-terrain-flythrough](../skill/render-box-map-story-and-terrain-flythrough.md) (`skill:render-box-map-story-and-terrain-flythrough`) uses this
+- [render-box-materials](../skill/render-box-materials.md) (`skill:render-box-materials`) uses this
+- [render-box-molecular-and-cellular-animation](../skill/render-box-molecular-and-cellular-animation.md) (`skill:render-box-molecular-and-cellular-animation`) uses this
+- [render-box-motion-comic](../skill/render-box-motion-comic.md) (`skill:render-box-motion-comic`) uses this
+- [render-box-museum-object-study](../skill/render-box-museum-object-study.md) (`skill:render-box-museum-object-study`) uses this
+- [render-box-music-video](../skill/render-box-music-video.md) (`skill:render-box-music-video`) uses this
+- [render-box-packaging-and-label-design](../skill/render-box-packaging-and-label-design.md) (`skill:render-box-packaging-and-label-design`) uses this
+- [render-box-procedural](../skill/render-box-procedural.md) (`skill:render-box-procedural`) uses this
+- [render-box-product-ad](../skill/render-box-product-ad.md) (`skill:render-box-product-ad`) uses this
+- [render-box-real-to-sim-reconstruction](../skill/render-box-real-to-sim-reconstruction.md) (`skill:render-box-real-to-sim-reconstruction`) uses this
+- [render-box-real-to-sim-reconstruction-and-scene-capture](../skill/render-box-real-to-sim-reconstruction-and-scene-capture.md) (`skill:render-box-real-to-sim-reconstruction-and-scene-capture`) uses this
+- [render-box-real2sim](../skill/render-box-real2sim.md) (`skill:render-box-real2sim`) uses this
+- [render-box-route-and-journey-map](../skill/render-box-route-and-journey-map.md) (`skill:render-box-route-and-journey-map`) uses this
+- [render-box-scene-with-people](../skill/render-box-scene-with-people.md) (`skill:render-box-scene-with-people`) uses this
+- [render-box-scientific-dataset-visualization](../skill/render-box-scientific-dataset-visualization.md) (`skill:render-box-scientific-dataset-visualization`) uses this
+- [render-box-screen-or-sign-replacement](../skill/render-box-screen-or-sign-replacement.md) (`skill:render-box-screen-or-sign-replacement`) uses this
+- [render-box-screen-tutorial](../skill/render-box-screen-tutorial.md) (`skill:render-box-screen-tutorial`) uses this
+- [render-box-seamless-loop-and-generative-artwork](../skill/render-box-seamless-loop-and-generative-artwork.md) (`skill:render-box-seamless-loop-and-generative-artwork`) uses this
+- [render-box-short-film](../skill/render-box-short-film.md) (`skill:render-box-short-film`) uses this
+- [render-box-showreel-breakdown-and-tool-demo](../skill/render-box-showreel-breakdown-and-tool-demo.md) (`skill:render-box-showreel-breakdown-and-tool-demo`) uses this
+- [render-box-simulation-study](../skill/render-box-simulation-study.md) (`skill:render-box-simulation-study`) uses this
+- [render-box-single-simulation-study](../skill/render-box-single-simulation-study.md) (`skill:render-box-single-simulation-study`) uses this
+- [render-box-solver-or-simulator-written-from-scratch](../skill/render-box-solver-or-simulator-written-from-scratch.md) (`skill:render-box-solver-or-simulator-written-from-scratch`) uses this
+- [render-box-speech](../skill/render-box-speech.md) (`skill:render-box-speech`) uses this
+- [render-box-sticker-and-emoji-pack](../skill/render-box-sticker-and-emoji-pack.md) (`skill:render-box-sticker-and-emoji-pack`) uses this
+- [render-box-synthetic-dataset-with-labels](../skill/render-box-synthetic-dataset-with-labels.md) (`skill:render-box-synthetic-dataset-with-labels`) uses this
+- [render-box-talking-presenter](../skill/render-box-talking-presenter.md) (`skill:render-box-talking-presenter`) uses this
+- [render-box-threejs](../skill/render-box-threejs.md) (`skill:render-box-threejs`) uses this
+- [render-box-title-and-logo-sting](../skill/render-box-title-and-logo-sting.md) (`skill:render-box-title-and-logo-sting`) uses this
+- [render-box-title-sequence-and-credits](../skill/render-box-title-sequence-and-credits.md) (`skill:render-box-title-sequence-and-credits`) uses this
+- [render-box-vfx-shot-on-footage](../skill/render-box-vfx-shot-on-footage.md) (`skill:render-box-vfx-shot-on-footage`) uses this
+- [render-box-vision-measure](../skill/render-box-vision-measure.md) (`skill:render-box-vision-measure`) uses this
+- [render-box-vj-loop-set](../skill/render-box-vj-loop-set.md) (`skill:render-box-vj-loop-set`) uses this
+- [render-box-worlds](../skill/render-box-worlds.md) (`skill:render-box-worlds`) uses this
+- [render-pipeline-archviz](../skill/render-pipeline-archviz.md) (`skill:render-pipeline-archviz`) uses this
+- [render-pipeline-commercial](../skill/render-pipeline-commercial.md) (`skill:render-pipeline-commercial`) uses this
+- [render-pipeline-documentary-explainer](../skill/render-pipeline-documentary-explainer.md) (`skill:render-pipeline-documentary-explainer`) uses this
+- [render-pipeline-game-cinematics](../skill/render-pipeline-game-cinematics.md) (`skill:render-pipeline-game-cinematics`) uses this
+- [render-pipeline-led-wall-virtual-production](../skill/render-pipeline-led-wall-virtual-production.md) (`skill:render-pipeline-led-wall-virtual-production`) uses this
+- [render-pipeline-motion-graphics](../skill/render-pipeline-motion-graphics.md) (`skill:render-pipeline-motion-graphics`) uses this
+- [render-pipeline-music-video](../skill/render-pipeline-music-video.md) (`skill:render-pipeline-music-video`) uses this
+- [render-pipeline-product-viz](../skill/render-pipeline-product-viz.md) (`skill:render-pipeline-product-viz`) uses this
+- [render-pipeline-stop-motion](../skill/render-pipeline-stop-motion.md) (`skill:render-pipeline-stop-motion`) uses this
+- [render-studio](../skill/render-studio.md) (`skill:render-studio`) uses this
+- [render-studio-animation](../skill/render-studio-animation.md) (`skill:render-studio-animation`) uses this
+- [render-studio-assets-matte](../skill/render-studio-assets-matte.md) (`skill:render-studio-assets-matte`) uses this
+- [render-studio-grade-deliver](../skill/render-studio-grade-deliver.md) (`skill:render-studio-grade-deliver`) uses this
+- [render-studio-lighting](../skill/render-studio-lighting.md) (`skill:render-studio-lighting`) uses this
+- [render-studio-look-dev](../skill/render-studio-look-dev.md) (`skill:render-studio-look-dev`) uses this
+- [render-studio-shot-cards](../skill/render-studio-shot-cards.md) (`skill:render-studio-shot-cards`) uses this
+- [render-studio-shots](../skill/render-studio-shots.md) (`skill:render-studio-shots`) uses this
+- [render-studio-virtual-production](../skill/render-studio-virtual-production.md) (`skill:render-studio-virtual-production`) uses this
+- [Abstract 3D motion design](../style/abstract-3d-motion-design.md) (`style:abstract-3d-motion-design`) uses this
+- [Abstract ring and spline loops](../style/abstract-3d-motion-design--abstract-ring-and-spline-loops.md) (`style:abstract-3d-motion-design/abstract-ring-and-spline-loops`) uses this
+- [Cloth drape and reveal](../style/abstract-3d-motion-design--cloth-drape-and-reveal.md) (`style:abstract-3d-motion-design/cloth-drape-and-reveal`) uses this
+- [Fur and fibre objects](../style/abstract-3d-motion-design--fur-and-fibre-objects.md) (`style:abstract-3d-motion-design/fur-and-fibre-objects`) uses this
+- [Geometry-node pop and grow](../style/abstract-3d-motion-design--geometry-node-pop-and-grow.md) (`style:abstract-3d-motion-design/geometry-node-pop-and-grow`) uses this
+- [Inflated type and logos](../style/abstract-3d-motion-design--inflated-type-and-logos.md) (`style:abstract-3d-motion-design/inflated-type-and-logos`) uses this
+- [Marble run and ball course](../style/abstract-3d-motion-design--marble-run-and-ball-course.md) (`style:abstract-3d-motion-design/marble-run-and-ball-course`) uses this
+- [Soft body squeeze](../style/abstract-3d-motion-design--soft-body-squeeze.md) (`style:abstract-3d-motion-design/soft-body-squeeze`) uses this
+- [Analog film and archive](../style/analog-film-and-archive.md) (`style:analog-film-and-archive`) uses this
+- [35mm cinema emulation](../style/analog-film-and-archive--35mm-cinema-emulation.md) (`style:analog-film-and-archive/35mm-cinema-emulation`) uses this
+- [Anamorphic widescreen cinema](../style/anamorphic-widescreen-cinema.md) (`style:anamorphic-widescreen-cinema`) uses this
+- [Desert epic](../style/anamorphic-widescreen-cinema--desert-epic.md) (`style:anamorphic-widescreen-cinema/desert-epic`) uses this
+- [Modern blockbuster](../style/anamorphic-widescreen-cinema--modern-blockbuster.md) (`style:anamorphic-widescreen-cinema/modern-blockbuster`) uses this
+- [Night neon scope](../style/anamorphic-widescreen-cinema--night-neon-scope.md) (`style:anamorphic-widescreen-cinema/night-neon-scope`) uses this
+- [Anime](../style/anime.md) (`style:anime`) uses this
+- [Chibi and super-deformed](../style/anime--chibi-and-super-deformed.md) (`style:anime/chibi-and-super-deformed`) uses this
+- [Fighting-game 2D-look 3D](../style/anime--fighting-game-2d-look-3d.md) (`style:anime/fighting-game-2d-look-3d`) uses this
+- [Game-anime toon](../style/anime--game-anime-toon.md) (`style:anime/game-anime-toon`) uses this
+- [Luminous painted-sky anime](../style/anime--luminous-painted-sky-anime.md) (`style:anime/luminous-painted-sky-anime`) uses this
+- [Model sheet and line art](../style/anime--model-sheet-and-line-art.md) (`style:anime/model-sheet-and-line-art`) uses this
+- [Nineties retro cel](../style/anime--nineties-retro-cel.md) (`style:anime/nineties-retro-cel`) uses this
+- [Painterly pastoral anime](../style/anime--painterly-pastoral-anime.md) (`style:anime/painterly-pastoral-anime`) uses this
+- [VTuber avatar look](../style/anime--vtuber-avatar-look.md) (`style:anime/vtuber-avatar-look`) uses this
+- [Comic book and Ben-Day](../style/comic-book-and-ben-day.md) (`style:comic-book-and-ben-day`) uses this
+- [Flat vector](../style/flat-vector.md) (`style:flat-vector`) uses this
+- [Footage with VFX](../style/footage-with-vfx.md) (`style:footage-with-vfx`) uses this
+- [CG object in a tracked shot](../style/footage-with-vfx--cg-object-in-a-tracked-shot.md) (`style:footage-with-vfx/cg-object-in-a-tracked-shot`) uses this
+- [Green screen into a 3D set](../style/footage-with-vfx--green-screen-into-a-3d-set.md) (`style:footage-with-vfx/green-screen-into-a-3d-set`) uses this
+- [Oversized CG advert](../style/footage-with-vfx--oversized-cg-advert.md) (`style:footage-with-vfx/oversized-cg-advert`) uses this
+- [Set extension](../style/footage-with-vfx--set-extension.md) (`style:footage-with-vfx/set-extension`) uses this
+- [Glass and liquid gloss](../style/glass-and-liquid-gloss.md) (`style:glass-and-liquid-gloss`) uses this
+- [Dispersion glass object](../style/glass-and-liquid-gloss--dispersion-glass-object.md) (`style:glass-and-liquid-gloss/dispersion-glass-object`) uses this
+- [Gel and jelly](../style/glass-and-liquid-gloss--gel-and-jelly.md) (`style:glass-and-liquid-gloss/gel-and-jelly`) uses this
+- [Iridescent and holographic film](../style/glass-and-liquid-gloss--iridescent-and-holographic-film.md) (`style:glass-and-liquid-gloss/iridescent-and-holographic-film`) uses this
+- [Liquid chrome](../style/glass-and-liquid-gloss--liquid-chrome.md) (`style:glass-and-liquid-gloss/liquid-chrome`) uses this
+- [Product splash](../style/glass-and-liquid-gloss--product-splash.md) (`style:glass-and-liquid-gloss/product-splash`) uses this
+- [Glitch, CRT and Y2K screen](../style/glitch-crt-and-y2k-screen.md) (`style:glitch-crt-and-y2k-screen`) uses this
+- [Hand-drawn sketch and doodle](../style/hand-drawn-sketch-and-doodle.md) (`style:hand-drawn-sketch-and-doodle`) uses this
+- [Pencil test and rough animation](../style/hand-drawn-sketch-and-doodle--pencil-test-and-rough-animation.md) (`style:hand-drawn-sketch-and-doodle/pencil-test-and-rough-animation`) uses this
+- [Hand-painted 3D](../style/hand-painted-3d.md) (`style:hand-painted-3d`) uses this
+- [Comic-print 3D (Spider-Verse look)](../style/hand-painted-3d--comic-print-3d-spider-verse-look.md) (`style:hand-painted-3d/comic-print-3d-spider-verse-look`) uses this
+- [Hand-painted game texture](../style/hand-painted-3d--hand-painted-game-texture.md) (`style:hand-painted-3d/hand-painted-game-texture`) uses this
+- [Oil paint filter still](../style/hand-painted-3d--oil-paint-filter-still.md) (`style:hand-painted-3d/oil-paint-filter-still`) uses this
+- [Painterly animation (stroke-shaded 3D)](../style/hand-painted-3d--painterly-animation-stroke-shaded-3d.md) (`style:hand-painted-3d/painterly-animation-stroke-shaded-3d`) uses this
+- [Stroke geometry (brush cards on surfaces)](../style/hand-painted-3d--stroke-geometry-brush-cards-on-surfaces.md) (`style:hand-painted-3d/stroke-geometry-brush-cards-on-surfaces`) uses this
+- [Stylised PBR with painted detail](../style/hand-painted-3d--stylised-pbr-with-painted-detail.md) (`style:hand-painted-3d/stylised-pbr-with-painted-detail`) uses this
+- [Watercolour 3D with line](../style/hand-painted-3d--watercolour-3d-with-line.md) (`style:hand-painted-3d/watercolour-3d-with-line`) uses this
+- [High-key studio white](../style/high-key-studio-white.md) (`style:high-key-studio-white`) uses this
+- [E-commerce packshot](../style/high-key-studio-white--e-commerce-packshot.md) (`style:high-key-studio-white/e-commerce-packshot`) uses this
+- [Flat lay on white](../style/high-key-studio-white--flat-lay-on-white.md) (`style:high-key-studio-white/flat-lay-on-white`) uses this
+- [Floating product](../style/high-key-studio-white--floating-product.md) (`style:high-key-studio-white/floating-product`) uses this
+- [Minimal tech keynote](../style/high-key-studio-white--minimal-tech-keynote.md) (`style:high-key-studio-white/minimal-tech-keynote`) uses this
+- [Illuminated manuscript and gold leaf](../style/illuminated-manuscript-and-gold-leaf.md) (`style:illuminated-manuscript-and-gold-leaf`) uses this
+- [Infrared false-colour photo](../style/infrared-false-colour-photo.md) (`style:infrared-false-colour-photo`) uses this
+- [Isometric and miniature](../style/isometric-and-miniature.md) (`style:isometric-and-miniature`) uses this
+- [Exploded and cutaway view](../style/isometric-and-miniature--exploded-and-cutaway-view.md) (`style:isometric-and-miniature/exploded-and-cutaway-view`) uses this
+- [Floating island diorama](../style/isometric-and-miniature--floating-island-diorama.md) (`style:isometric-and-miniature/floating-island-diorama`) uses this
+- [Isometric game tiles](../style/isometric-and-miniature--isometric-game-tiles.md) (`style:isometric-and-miniature/isometric-game-tiles`) uses this
+- [Isometric room](../style/isometric-and-miniature--isometric-room.md) (`style:isometric-and-miniature/isometric-room`) uses this
+- [Isometric tech illustration](../style/isometric-and-miniature--isometric-tech-illustration.md) (`style:isometric-and-miniature/isometric-tech-illustration`) uses this
+- [Tilt-shift miniature](../style/isometric-and-miniature--tilt-shift-miniature.md) (`style:isometric-and-miniature/tilt-shift-miniature`) uses this
+- [Kinetic typography](../style/kinetic-typography.md) (`style:kinetic-typography`) uses this
+- [Limited palette and noir](../style/limited-palette-and-noir.md) (`style:limited-palette-and-noir`) uses this
+- [Film noir](../style/limited-palette-and-noir--film-noir.md) (`style:limited-palette-and-noir/film-noir`) uses this
+- [Silhouette and backlight](../style/limited-palette-and-noir--silhouette-and-backlight.md) (`style:limited-palette-and-noir/silhouette-and-backlight`) uses this
+- [Low poly, voxel and PS1 retro](../style/low-poly-voxel-and-ps1-retro.md) (`style:low-poly-voxel-and-ps1-retro`) uses this
+- [Clean flat-shaded low poly](../style/low-poly-voxel-and-ps1-retro--clean-flat-shaded-low-poly.md) (`style:low-poly-voxel-and-ps1-retro/clean-flat-shaded-low-poly`) uses this
+- [Low poly with pixel textures](../style/low-poly-voxel-and-ps1-retro--low-poly-with-pixel-textures.md) (`style:low-poly-voxel-and-ps1-retro/low-poly-with-pixel-textures`) uses this
+- [N64-style soft low poly](../style/low-poly-voxel-and-ps1-retro--n64-style-soft-low-poly.md) (`style:low-poly-voxel-and-ps1-retro/n64-style-soft-low-poly`) uses this
+- [PS1 retro](../style/low-poly-voxel-and-ps1-retro--ps1-retro.md) (`style:low-poly-voxel-and-ps1-retro/ps1-retro`) uses this
+- [Sprite stacking](../style/low-poly-voxel-and-ps1-retro--sprite-stacking.md) (`style:low-poly-voxel-and-ps1-retro/sprite-stacking`) uses this
+- [Voxel art](../style/low-poly-voxel-and-ps1-retro--voxel-art.md) (`style:low-poly-voxel-and-ps1-retro/voxel-art`) uses this
+- [Motion graphics](../style/motion-graphics.md) (`style:motion-graphics`) uses this
+- [Neon night and light trails](../style/neon-night-and-light-trails.md) (`style:neon-night-and-light-trails`) uses this
+- [Neon reflections in rain](../style/neon-night-and-light-trails--neon-reflections-in-rain.md) (`style:neon-night-and-light-trails/neon-reflections-in-rain`) uses this
+- [Traffic trails](../style/neon-night-and-light-trails--traffic-trails.md) (`style:neon-night-and-light-trails/traffic-trails`) uses this
+- [Painted, watercolour and matte](../style/painted-watercolour-and-matte.md) (`style:painted-watercolour-and-matte`) uses this
+- [Film matte painting with projection](../style/painted-watercolour-and-matte--film-matte-painting-with-projection.md) (`style:painted-watercolour-and-matte/film-matte-painting-with-projection`) uses this
+- [Paper, collage, clay and stop-motion](../style/paper-collage-clay-and-stop-motion.md) (`style:paper-collage-clay-and-stop-motion`) uses this
+- [Cardboard craft](../style/paper-collage-clay-and-stop-motion--cardboard-craft.md) (`style:paper-collage-clay-and-stop-motion/cardboard-craft`) uses this
+- [Claymation](../style/paper-collage-clay-and-stop-motion--claymation.md) (`style:paper-collage-clay-and-stop-motion/claymation`) uses this
+- [Felt and wool](../style/paper-collage-clay-and-stop-motion--felt-and-wool.md) (`style:paper-collage-clay-and-stop-motion/felt-and-wool`) uses this
+- [Layered paper cut](../style/paper-collage-clay-and-stop-motion--layered-paper-cut.md) (`style:paper-collage-clay-and-stop-motion/layered-paper-cut`) uses this
+- [Mixed-media collage](../style/paper-collage-clay-and-stop-motion--mixed-media-collage.md) (`style:paper-collage-clay-and-stop-motion/mixed-media-collage`) uses this
+- [Pop-up book](../style/paper-collage-clay-and-stop-motion--pop-up-book.md) (`style:paper-collage-clay-and-stop-motion/pop-up-book`) uses this
+- [Pen-and-ink and engraving](../style/pen-and-ink-and-engraving.md) (`style:pen-and-ink-and-engraving`) uses this
+- [Blueprint and technical line](../style/pen-and-ink-and-engraving--blueprint-and-technical-line.md) (`style:pen-and-ink-and-engraving/blueprint-and-technical-line`) uses this
+- [Clear-line comic](../style/pen-and-ink-and-engraving--clear-line-comic.md) (`style:pen-and-ink-and-engraving/clear-line-comic`) uses this
+- [Cross-hatching](../style/pen-and-ink-and-engraving--cross-hatching.md) (`style:pen-and-ink-and-engraving/cross-hatching`) uses this
+- [Woodcut and linocut](../style/pen-and-ink-and-engraving--woodcut-and-linocut.md) (`style:pen-and-ink-and-engraving/woodcut-and-linocut`) uses this
+- [Photoreal 3D](../style/photoreal-3d.md) (`style:photoreal-3d`) uses this
+- [Archviz interior](../style/photoreal-3d--archviz-interior.md) (`style:photoreal-3d/archviz-interior`) uses this
+- [Automotive studio](../style/photoreal-3d--automotive-studio.md) (`style:photoreal-3d/automotive-studio`) uses this
+- [Clay and white-model render](../style/photoreal-3d--clay-and-white-model-render.md) (`style:photoreal-3d/clay-and-white-model-render`) uses this
+- [Macro and food close-up](../style/photoreal-3d--macro-and-food-close-up.md) (`style:photoreal-3d/macro-and-food-close-up`) uses this
+- [Natural environment](../style/photoreal-3d--natural-environment.md) (`style:photoreal-3d/natural-environment`) uses this
+- [Night city and neon](../style/photoreal-3d--night-city-and-neon.md) (`style:photoreal-3d/night-city-and-neon`) uses this
+- [Studio product shot](../style/photoreal-3d--studio-product-shot.md) (`style:photoreal-3d/studio-product-shot`) uses this
+- [Pixel art](../style/pixel-art.md) (`style:pixel-art`) uses this
+- [16-bit detailed](../style/pixel-art--16-bit-detailed.md) (`style:pixel-art/16-bit-detailed`) uses this
+- [3D rendered to pixels](../style/pixel-art--3d-rendered-to-pixels.md) (`style:pixel-art/3d-rendered-to-pixels`) uses this
+- [Isometric pixel](../style/pixel-art--isometric-pixel.md) (`style:pixel-art/isometric-pixel`) uses this
+- [Plotter and geometric line art](../style/plotter-and-geometric-line-art.md) (`style:plotter-and-geometric-line-art`) uses this
+- [Hidden-line 3D](../style/plotter-and-geometric-line-art--hidden-line-3d.md) (`style:plotter-and-geometric-line-art/hidden-line-3d`) uses this
+- [Retro 80s and 90s broadcast](../style/retro-80s-and-90s-broadcast.md) (`style:retro-80s-and-90s-broadcast`) uses this
+- [Early computer graphics showcase](../style/retro-80s-and-90s-broadcast--early-computer-graphics-showcase.md) (`style:retro-80s-and-90s-broadcast/early-computer-graphics-showcase`) uses this
+- [Network ident with chrome type](../style/retro-80s-and-90s-broadcast--network-ident-with-chrome-type.md) (`style:retro-80s-and-90s-broadcast/network-ident-with-chrome-type`) uses this
+- [Sci-fi and hard surface](../style/sci-fi-and-hard-surface.md) (`style:sci-fi-and-hard-surface`) uses this
+- [Cassette futurism](../style/sci-fi-and-hard-surface--cassette-futurism.md) (`style:sci-fi-and-hard-surface/cassette-futurism`) uses this
+- [Clean spacecraft and near-future hardware](../style/sci-fi-and-hard-surface--clean-spacecraft-and-near-future-hardware.md) (`style:sci-fi-and-hard-surface/clean-spacecraft-and-near-future-hardware`) uses this
+- [Cyberpunk prop and street tech](../style/sci-fi-and-hard-surface--cyberpunk-prop-and-street-tech.md) (`style:sci-fi-and-hard-surface/cyberpunk-prop-and-street-tech`) uses this
+- [Industrial robot and product-grade machine](../style/sci-fi-and-hard-surface--industrial-robot-and-product-grade-machine.md) (`style:sci-fi-and-hard-surface/industrial-robot-and-product-grade-machine`) uses this
+- [Megastructure and greeble field](../style/sci-fi-and-hard-surface--megastructure-and-greeble-field.md) (`style:sci-fi-and-hard-surface/megastructure-and-greeble-field`) uses this
+- [Worn military mech and armour](../style/sci-fi-and-hard-surface--worn-military-mech-and-armour.md) (`style:sci-fi-and-hard-surface/worn-military-mech-and-armour`) uses this
+- [Security camera footage](../style/security-camera-footage.md) (`style:security-camera-footage`) uses this
+- [Splat and scanned reality](../style/splat-and-scanned-reality.md) (`style:splat-and-scanned-reality`) uses this
+- [Free-camera fly-through](../style/splat-and-scanned-reality--free-camera-fly-through.md) (`style:splat-and-scanned-reality/free-camera-fly-through`) uses this
+- [Photoscanned object](../style/splat-and-scanned-reality--photoscanned-object.md) (`style:splat-and-scanned-reality/photoscanned-object`) uses this
+- [Point cloud look](../style/splat-and-scanned-reality--point-cloud-look.md) (`style:splat-and-scanned-reality/point-cloud-look`) uses this
+- [Scan with CG added](../style/splat-and-scanned-reality--scan-with-cg-added.md) (`style:splat-and-scanned-reality/scan-with-cg-added`) uses this
+- [Splat dissolve and transition](../style/splat-and-scanned-reality--splat-dissolve-and-transition.md) (`style:splat-and-scanned-reality/splat-dissolve-and-transition`) uses this
+- [Stereo anaglyph 3D](../style/stereo-anaglyph-3d.md) (`style:stereo-anaglyph-3d`) uses this
+- [Side-by-side stereo pair](../style/stereo-anaglyph-3d--side-by-side-stereo-pair.md) (`style:stereo-anaglyph-3d/side-by-side-stereo-pair`) uses this
+- [Stylized 3D](../style/stylized-3d.md) (`style:stylized-3d`) uses this
+- [2D and 3D mixed illustration](../style/stylized-3d--2d-and-3d-mixed-illustration.md) (`style:stylized-3d/2d-and-3d-mixed-illustration`) uses this
+- [Cozy room and soft pastel](../style/stylized-3d--cozy-room-and-soft-pastel.md) (`style:stylized-3d/cozy-room-and-soft-pastel`) uses this
+- [Feature-animation character look](../style/stylized-3d--feature-animation-character-look.md) (`style:stylized-3d/feature-animation-character-look`) uses this
+- [Ghibli-style foliage and backgrounds](../style/stylized-3d--ghibli-style-foliage-and-backgrounds.md) (`style:stylized-3d/ghibli-style-foliage-and-backgrounds`) uses this
+- [Painterly 3D](../style/stylized-3d--painterly-3d.md) (`style:stylized-3d/painterly-3d`) uses this
+- [Vinyl toy and plastic figure](../style/stylized-3d--vinyl-toy-and-plastic-figure.md) (`style:stylized-3d/vinyl-toy-and-plastic-figure`) uses this
+- [Thermal and X-ray imaging](../style/thermal-and-x-ray-imaging.md) (`style:thermal-and-x-ray-imaging`) uses this
+- [Toon and cel](../style/toon-and-cel.md) (`style:toon-and-cel`) uses this
+- [Comic-print animation](../style/toon-and-cel--comic-print-animation.md) (`style:toon-and-cel/comic-print-animation`) uses this
+- [Fighting-game 2D illusion](../style/toon-and-cel--fighting-game-2d-illusion.md) (`style:toon-and-cel/fighting-game-2d-illusion`) uses this
+- [Game anime character shader](../style/toon-and-cel--game-anime-character-shader.md) (`style:toon-and-cel/game-anime-character-shader`) uses this
+- [Manga screentone](../style/toon-and-cel--manga-screentone.md) (`style:toon-and-cel/manga-screentone`) uses this
+- [Thick-ink comic](../style/toon-and-cel--thick-ink-comic.md) (`style:toon-and-cel/thick-ink-comic`) uses this
+- [Two-tone cel](../style/toon-and-cel--two-tone-cel.md) (`style:toon-and-cel/two-tone-cel`) uses this
+- [Variable-weight line art](../style/toon-and-cel--variable-weight-line-art.md) (`style:toon-and-cel/variable-weight-line-art`) uses this
+- [Cloth, rope and thin shells](../system/cloth-rope-and-thin-shells.md) (`system:cloth-rope-and-thin-shells`) uses this
+- [Crowds, traffic and agents](../system/crowds-traffic-and-agents.md) (`system:crowds-traffic-and-agents`) uses this
+- [Fracture and destruction](../system/fracture-and-destruction.md) (`system:fracture-and-destruction`) uses this
+- [Liquids](../system/liquids.md) (`system:liquids`) uses this
+- [Molecules and particles](../system/molecules-and-particles.md) (`system:molecules-and-particles`) uses this
+- [Smoke, gas and aerodynamics](../system/smoke-gas-and-aerodynamics.md) (`system:smoke-gas-and-aerodynamics`) uses this
+- [Soft bodies, elastic solids and soft robots](../system/soft-bodies-elastic-solids-and-soft-robots.md) (`system:soft-bodies-elastic-solids-and-soft-robots`) uses this
+- [EEVEE in blender.render](../tool/eevee-in-blender-render.md) (`tool:eevee-in-blender-render`) uses this
+- [openexr](../tool/openexr.md) (`tool:openexr`) uses this
+- [BVB video-to-Blender benchmark](../verifier/bvb-video-to-blender-benchmark.md) (`verifier:bvb-video-to-blender-benchmark`) verifies this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [Intel Open Image Denoise guide](https://www.openimagedenoise.org/documentation.html) · Reviewed 2026-12-12 · For blender.render, compare the denoise setting on and off with the same camera and a converged reference. For a separate Open Image Denoise test, record linear color, albedo and normal passes.
+  **Limit** · The operation exposes a denoise switch. Auxiliary denoiser inputs belong to the independent test. Inspect thin and refractive detail separately.
+- [Blender Cycles sampling and final-frame denoising](https://github.com/blender/blender/blob/main/intern/cycles/blender/addon/properties.py) · Reviewed 2026-12-12 · blender.render exposes samples, denoise, resolution_percentage and format. Compare like-sized final frames with the same camera and explicit denoise setting.
+  **Limit** · Automatic denoising can alter detail. Render Box applies its own allowed settings and limits, irrespective of the full Blender property list.

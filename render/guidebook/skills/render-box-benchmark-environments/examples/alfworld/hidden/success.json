@@ -1,0 +1,13 @@
+{
+ "kind": "render.predicate.v1",
+ "success": {
+  "atom": "edge",
+  "a": 20,
+  "relation": "ON",
+  "b": 10
+ },
+ "native": {
+  "goal": "(exists (?o - mug ?r - desk) (inReceptacle ?o ?r))",
+  "horizon": "50 text steps in the original's evaluation (unverified)"
+ }
+}

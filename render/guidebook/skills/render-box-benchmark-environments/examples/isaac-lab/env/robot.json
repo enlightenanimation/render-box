@@ -1,0 +1,38 @@
+{
+ "robot": "cart and pole",
+ "notes": "the original does not clip the action; the verifier does",
+ "actuators": [
+  "slider_to_cart"
+ ],
+ "controller": {
+  "type": "torque",
+  "actuators": [
+   "slider_to_cart"
+  ],
+  "scale": 100.0,
+  "effort_limit": 400.0,
+  "damping": {
+   "slider_to_cart": 10.0,
+   "cart_to_pole": 0.0
+  }
+ },
+ "action": {
+  "low": [
+   -400.0
+  ],
+  "high": [
+   400.0
+  ]
+ },
+ "base": "cart",
+ "native": {
+  "action": {
+   "low": [
+    -1
+   ],
+   "high": [
+    1
+   ]
+  }
+ }
+}

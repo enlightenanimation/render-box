@@ -1,0 +1,27 @@
+{
+ "kind": "render.predicate.v1",
+ "success": {
+  "and": [
+   {
+    "atom": "in",
+    "a": "body:apple",
+    "region": "bin_inside"
+   },
+   {
+    "atom": "in",
+    "a": "body:milk",
+    "region": "bin_inside"
+   },
+   {
+    "atom": "in",
+    "a": "body:cereal",
+    "region": "bin_inside"
+   }
+  ]
+ },
+ "native": {
+  "robots": "UR5E_ROBOTIQ_CONSTANTS and PANDA_CONSTANTS",
+  "read": "rocobench/envs/task_pack.py:14, :68, :86",
+  "success": "unverified: every item is in the bin"
+ }
+}

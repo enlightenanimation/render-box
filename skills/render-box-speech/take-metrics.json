@@ -1,0 +1,14 @@
+{
+  "line": "d03",
+  "take": 4,
+  "file": {"path": "voice/d03/take_4.wav", "sha256": "<sha256 of the 48 kHz take>"},
+  "source": {"provider": "gemini", "model": "<model id>", "style": "<style text sent>", "seed": null, "provenance": "voice/d03/take_4.provenance.json"},
+  "words": {"exact": true, "wer": 0.0, "ref_words": 3, "hyp_words": 3, "wps": 2.11, "max_undirected_gap_s": 0.12},
+  "pauses": [{"after": "time", "target_s": 0.25, "measured_s": 0.21, "ok": true}],
+  "pitch": {"f0_median_hz": 212.0, "range_semitones": 6.8, "final_300ms_slope_semitones": 3.4, "contour_ok": true},
+  "voice_match": {"spec_take": "voice/spec/mara_neutral.wav", "f0_delta_semitones": 0.7, "rolloff99_delta_hz": 1300, "ok": true},
+  "level": {"peak_dbfs": -4.2, "clipped_fraction": 0.0, "floor_dbfs_p10": -63.5, "cleaned": false},
+  "hard_reject": null,
+  "rank": 1,
+  "votes": [{"voter": "v1", "score": 4, "cite": "00:00.9"}, {"voter": "v2", "score": 5, "cite": "00:01.2"}, {"voter": "v3", "score": 4, "cite": "00:01.3"}]
+}

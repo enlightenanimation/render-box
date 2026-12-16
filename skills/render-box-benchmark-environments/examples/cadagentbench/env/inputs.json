@@ -1,0 +1,19 @@
+{
+ "inputs": {
+  "drawing": {
+   "base": [
+    100,
+    40,
+    10
+   ],
+   "units": "mm",
+   "upright": [
+    10,
+    40,
+    60
+   ],
+   "upright_at": "left end, on top of the base"
+  }
+ },
+ "refs": []
+}

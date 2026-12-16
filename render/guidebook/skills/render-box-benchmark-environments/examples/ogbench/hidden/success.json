@@ -1,0 +1,26 @@
+{
+ "kind": "render.predicate.v1",
+ "form": "ours: within 0.5 m of the goal in the plane; the reward falls off over 4 m",
+ "success": {
+  "atom": "distance_xy",
+  "a": "body:torso",
+  "b": "site:goal",
+  "lt": 0.5
+ },
+ "reward": [
+  {
+   "atom": "distance_xy",
+   "a": "body:torso",
+   "b": "site:goal",
+   "tolerance": {
+    "lo": null,
+    "hi": 0.5,
+    "margin": 4.0
+   }
+  }
+ ],
+ "native": {
+  "reward": "goal-conditioned: 0 at the goal, -1 elsewhere (unverified)",
+  "success": "the agent is within a small distance of the goal (bar unverified)"
+ }
+}

@@ -1,0 +1,26 @@
+OpenCV Zoo YuNet face detector and SFace face recognizer (ONNX)
+
+Files, unmodified:
+- /opt/tools/models/opencv-zoo/face_detection_yunet/face_detection_yunet_2023mar.onnx, 232589 bytes, sha256
+  8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4, from https://huggingface.co/opencv/face_detection_yunet
+  at revision 3cc26e7f1014a5ee5d74a42acee58bafc9d0a310
+- /opt/tools/models/opencv-zoo/face_recognition_sface/face_recognition_sface_2021dec.onnx, 38696353 bytes, sha256
+  0ba9fbfa01b5270c96627c4ef784da859931e02f04419c829e83484087c34e79, from https://huggingface.co/opencv/face_recognition_sface
+  at revision 3d7082438a6e4551e840c9b2bb60b71e8da4b524
+Both are the same bytes as the Git LFS objects of https://github.com/opencv/opencv_zoo at commit
+48b10fa505aeb51fbd127fc60a5c660040e823b7 (models/face_detection_yunet/ and models/face_recognition_sface/).
+
+Licences, from each model's own folder in opencv_zoo, whose README says "All files in this directory are licensed under"
+that licence:
+- YuNet: MIT (Copyright (c) 2020 Shiqi Yu).
+- SFace: Apache-2.0.
+The model cards on Hugging Face state no licence in their metadata. Each Hugging Face repository holds the same LICENSE
+file as the opencv_zoo folder (YuNet 1085 bytes, sha256 c83b8120c50ccbd4c4f96edf53141bdd566ebb8f8e9227e415326aa1b1aba958;
+SFace 11358 bytes, sha256 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30). The build fetches that file
+at the same pinned revision as the weight, checks its size and sha256, and installs it as LICENSE beside the weight.
+It is not copied into this repository because the YuNet text carries its author's contact address.
+
+Open: neither model card states terms for the training data.
+
+No engine operation uses them. They are available to scripts run by sandbox.run, through cv2.FaceDetectorYN and
+cv2.FaceRecognizerSF of the tool venv's opencv-contrib-python 5.0.0.93.

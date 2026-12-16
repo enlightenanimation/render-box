@@ -1,0 +1,19 @@
+{
+ "what": "One voice lane cleaned and shaped with filters ffmpeg.run admits today, before mix.build. One ffmpeg.run call.",
+ "op": "ffmpeg.run",
+ "params": {"args": [
+  "-i", "voice_raw.wav",
+  "-af", "highpass=f=80,adeclick,agate=threshold=0.01:ratio=2:attack=5:release=120,equalizer=f=250:t=q:w=1.2:g=-3,equalizer=f=3500:t=q:w=1.0:g=2.5,acompressor=threshold=0.1:ratio=3:attack=10:release=150:makeup=2,alimiter=limit=0.89",
+  "-ar", "48000", "-c:a", "pcm_s24le", "out/voice.wav"
+ ]},
+ "chain_in_order": [
+  "highpass 80 Hz: rumble and plosive energy",
+  "adeclick: mouth clicks",
+  "agate: threshold 0.01 (about -40 dBFS), gentle 2:1, so room tone drops between phrases without chopping breaths",
+  "equalizer -3 dB at 250 Hz: boxiness; +2.5 dB at 3.5 kHz: presence",
+  "acompressor 3:1 at 0.1 (-20 dBFS), 10 ms attack, 150 ms release, +2 dB makeup",
+  "alimiter at 0.89 (-1 dBFS): catches peaks before the mix"
+ ],
+ "no_de_esser": "ffmpeg.run refuses deesser. Until mix.build gains per-lane effects, tame sibilance with a second equalizer (f=7000, w=2, g=-3) only on harsh voices.",
+ "unverified": ["pcm_s24le and -ar against the option and codec allowlist", "option spellings were not run; names are from ffmpeg-filters.html"]
+}

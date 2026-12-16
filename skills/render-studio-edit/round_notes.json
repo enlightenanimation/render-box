@@ -1,0 +1,13 @@
+{
+  "round": 3,
+  "against": "edit/r2.otio",
+  "notes": [
+    {
+      "where": "s09 to s10, cut at frame 1104 (00:00:46:00)",
+      "problem": "Eye position jumps from the left third to the right edge; cut strip tile 3 against tile 4.",
+      "change": "Move the cut 5 frames later, to mid-turn of her head (frame 1109).",
+      "keep": "s09 head and s10 tail, the dialogue track, the music cue M3 timing, every other cut."
+    }
+  ],
+  "preserve": ["every cut not named above", "all audio tracks", "shot order", "total runtime within 2 frames"]
+}

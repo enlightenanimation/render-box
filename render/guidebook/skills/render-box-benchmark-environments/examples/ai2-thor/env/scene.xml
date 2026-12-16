@@ -1,0 +1,24 @@
+<!-- The same kitchen as house.json, as MuJoCo (z-up: THOR (x, y, z) -> (x, z, y)). The fridge door is a hinge; isOpen is its angle. -->
+<mujoco model="procthor_kitchen">
+  <compiler angle="radian"/>
+  <option timestep="0.002"/>
+  <default><geom friction="0.9 0.005 0.0001"/><default class="wall"><geom type="box" rgba=".85 .85 .8 1"/></default></default>
+  <include file="robot_stretch.xml"/>
+  <worldbody>
+    <light pos="0 0 2.6" dir="0 0 -1"/>
+    <camera name="overview" pos="0 -3.6 3.2" xyaxes="1 0 0 0 0.66 0.75"/>
+    <geom name="floor" type="plane" size="4 4 .1" rgba=".7 .65 .6 1"/>
+    <geom class="wall" pos="2 4.05 1.25" size="2 .05 1.25"/><geom class="wall" pos="2 -.05 1.25" size="2 .05 1.25" rgba=".85 .85 .8 .2"/>
+    <geom class="wall" pos="-.05 2 1.25" size=".05 2 1.25"/><geom class="wall" pos="4.05 2 1.25" size=".05 2 1.25"/>
+    <body name="fridge" pos="0.45 3.6 0">
+      <geom type="box" pos="0 .32 .9" size=".35 .02 .9" rgba=".9 .9 .92 1"/><geom type="box" pos="-.33 0 .9" size=".02 .3 .9" rgba=".9 .9 .92 1"/><geom type="box" pos=".33 0 .9" size=".02 .3 .9" rgba=".9 .9 .92 1"/>
+      <geom type="box" pos="0 0 1.78" size=".35 .3 .02" rgba=".9 .9 .92 1"/><geom type="box" pos="0 0 .02" size=".35 .3 .02" rgba=".9 .9 .92 1"/><geom name="fridge_shelf" type="box" pos="0 0 .9" size=".31 .28 .01" rgba=".8 .8 .8 1"/>
+      <site name="fridge_inside" type="box" pos="0 0 .9" size=".31 .28 .86" rgba="0 1 0 .05"/>
+      <body name="fridge_door" pos="-.35 -.32 .9"><joint name="fridge_door_hinge" type="hinge" axis="0 0 1" range="-1.75 0" damping="2" frictionloss=".5"/>
+        <geom type="box" pos=".35 0 0" size=".35 .02 .88" rgba=".85 .85 .9 1" mass="6"/><geom name="fridge_handle" type="capsule" fromto=".62 -.06 -.25 .62 -.06 .25" size=".012" rgba=".3 .3 .3 1" mass=".2"/></body>
+    </body>
+    <body name="countertop" pos="2.5 3.6 0"><geom type="box" pos="0 0 .45" size="1.0 .35 .45" rgba=".55 .5 .45 1"/><site name="countertop_top" type="box" pos="0 0 1.0" size="1.0 .35 .1" rgba="0 0 1 .05"/></body>
+    <body name="apple" pos="2.4 3.55 0.95"><freejoint/><geom name="apple_g" type="sphere" size=".04" rgba=".8 .1 .1 1" mass="0.18"/></body>
+  <!-- unverified: MuJoCo Menagerie hello_robot_stretch_3 merged to one file in sandbox.run; not in the image today -->
+  </worldbody>
+</mujoco>

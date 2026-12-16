@@ -1,0 +1,26 @@
+{
+ "robot": "one holonomic disc player (the scene carries it)",
+ "notes": "the action is a 2-D force; rcssserver's dash, turn and kick commands and its stamina are not modelled",
+ "actuators": [
+  "player_x_act",
+  "player_y_act"
+ ],
+ "controller": {
+  "type": "torque"
+ },
+ "action": {
+  "low": [
+   -1.0,
+   -1.0
+  ],
+  "high": [
+   1.0,
+   1.0
+  ]
+ },
+ "base": "player",
+ "native": {
+  "action": "dash, turn and kick commands of a server-side player",
+  "ours": "a 2-D force"
+ }
+}

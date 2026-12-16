@@ -1,0 +1,51 @@
+{
+ "kind": "render.predicate.v1",
+ "form": "the humanoidbench example's terms stand for this suite's: weighted mean of bounded terms (ours): the original's terms are kept as prose under native; the original multiplies its terms",
+ "reward": [
+  {
+   "atom": "height",
+   "a": "body:head",
+   "tolerance": {
+    "lo": 1.65,
+    "hi": null,
+    "margin": 0.4125
+   }
+  },
+  {
+   "atom": "up",
+   "a": "body:torso_link",
+   "tolerance": {
+    "lo": 0.9,
+    "hi": null,
+    "margin": 1.9
+   }
+  },
+  {
+   "atom": "velocity",
+   "a": "body:pelvis",
+   "axis": "x",
+   "tolerance": {
+    "lo": 1.0,
+    "hi": null,
+    "margin": 1.0
+   }
+  },
+  {
+   "atom": "control",
+   "tolerance": {
+    "lo": null,
+    "hi": 0.0,
+    "margin": 1.0
+   },
+   "weight": 0.2
+  }
+ ],
+ "terminate": {
+  "atom": "height",
+  "a": "body:pelvis",
+  "lt": 0.2
+ },
+ "native": {
+  "reward": "velocity tracking with gait-phase and regularisation terms (unverified)"
+ }
+}

@@ -1,0 +1,14 @@
+SADIE II Database: the KEMAR (D2) head-related impulse responses at 48 kHz
+
+Source: Zenodo record 12092466 (SADIE II Database, University of York), file D2_HRIR_SOFA.zip
+(https://zenodo.org/records/12092466/files/D2_HRIR_SOFA.zip, 38,042,020 bytes, sha256
+2561af2c09688c95f3909303cd2ac51cb8c15abb574903f17f635e1376cbce94). Its member
+D2_HRIR_SOFA/D2_48K_24bit_256tap_FIR_SOFA.sofa (36,310,650 bytes, sha256
+bb4f3d4126e686f438c4dcd8c11541e62393c0d90db1da6f17d1dd13d01c8ef7) is carried unchanged as
+/opt/tools/hrtf/sadie_d2_48k.sofa: 8,802 measured directions, 256 taps per ear.
+
+Use: sound.spatial's hrtf sadie_kemar (the nearest measured pair a block, crossfaded), read with h5py.
+
+Licence: Apache-2.0, as the record and the project's database page declare (LICENSE-APACHE beside this note).
+Credit: the SADIE II Database, Audio Lab, University of York (Armstrong, Thresh, Murphy and Kearney, "A Perceptual
+Evaluation of Individual and Non-Individual HRTFs: A Case Study of the SADIE II Database", Applied Sciences 8(11), 2018).

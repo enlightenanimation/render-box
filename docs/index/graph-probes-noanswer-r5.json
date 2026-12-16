@@ -1,0 +1,122 @@
+[
+ {
+  "name": "no_answer-hdr-dolby-vision-master",
+  "stratum": "no_answer",
+  "brief": "Grade my short for HDR delivery in PQ with Dolby Vision dynamic metadata and give me an HDR10 master alongside.",
+  "expected": []
+ },
+ {
+  "name": "no_answer-imf-package",
+  "stratum": "no_answer",
+  "brief": "Package the finished film as an IMF for a streaming platform, with the composition playlist and the audio as a separate track file.",
+  "expected": []
+ },
+ {
+  "name": "no_answer-cinema-dcp",
+  "stratum": "no_answer",
+  "brief": "Make a DCP of my short so it can play on a cinema projector at a festival, with encrypted reels.",
+  "expected": []
+ },
+ {
+  "name": "no_answer-ct-scan-volume",
+  "stratum": "no_answer",
+  "brief": "Turn this folder of CT scan slices into a rotating volume rendering of the skull for a medical explainer.",
+  "expected": []
+ },
+ {
+  "name": "no_answer-pdf-a3-einvoice",
+  "stratum": "no_answer",
+  "brief": "Produce a PDF/A-3 invoice with the structured e-invoice XML embedded so accounting software can read it.",
+  "expected": []
+ },
+ {
+  "name": "no_answer-qr-barcode-labels",
+  "stratum": "no_answer",
+  "brief": "Generate a QR code and a barcode for each product and lay them onto printable shelf labels.",
+  "expected": []
+ },
+ {
+  "name": "no_answer-braille-embossing",
+  "stratum": "no_answer",
+  "brief": "Convert our safety manual into a braille embossing file for a refreshable display or embosser.",
+  "expected": []
+ },
+ {
+  "name": "no_answer-deinterlace-pulldown",
+  "stratum": "no_answer",
+  "brief": "Deinterlace this 1080i broadcast tape transfer and remove the 3:2 pulldown before I edit it.",
+  "expected": []
+ },
+ {
+  "name": "no_answer-stereo-anaglyph",
+  "stratum": "no_answer",
+  "brief": "Render the Blender scene as a side-by-side stereoscopic pair, plus a red-cyan anaglyph preview, for a 3D projector.",
+  "expected": []
+ },
+ {
+  "name": "no_answer-projection-mapping-facade",
+  "stratum": "no_answer",
+  "brief": "Warp and blend my animation onto the facade of a building for a projection mapping show using three overlapping projectors.",
+  "expected": []
+ },
+ {
+  "name": "no_answer-dmx-light-cues",
+  "stratum": "no_answer",
+  "brief": "Export DMX lighting cues for a live stage show, synced to the music track's beats.",
+  "expected": []
+ },
+ {
+  "name": "no_answer-audio-description-track",
+  "stratum": "no_answer",
+  "brief": "Write and voice an audio description track for blind viewers that fits in the gaps between dialogue.",
+  "expected": []
+ },
+ {
+  "name": "no_answer-print-imposition-booklet",
+  "stratum": "no_answer",
+  "brief": "Fold my 2D artwork into a booklet imposition with saddle-stitch signatures, crop marks and spot colour plates for the printer.",
+  "expected": []
+ },
+ {
+  "name": "no_answer-pantone-screen-print-separation",
+  "stratum": "no_answer",
+  "brief": "Separate this illustration into Pantone spot colour layers for screen printing T-shirts.",
+  "expected": []
+ },
+ {
+  "name": "no_answer-font-subset-woff2",
+  "stratum": "no_answer",
+  "brief": "Subset our brand font to only the glyphs the site uses and convert it to WOFF2.",
+  "expected": []
+ },
+ {
+  "name": "no_answer-mbtiles-vector-tiles",
+  "stratum": "no_answer",
+  "brief": "Build vector map tiles in an MBTiles file for our city so the app can show it offline.",
+  "expected": []
+ },
+ {
+  "name": "no_answer-kml-flight-tour",
+  "stratum": "no_answer",
+  "brief": "Write a KML flight path for a Google Earth tour that circles three landmarks with smooth camera moves.",
+  "expected": []
+ },
+ {
+  "name": "no_answer-fulldome-fisheye-master",
+  "stratum": "no_answer",
+  "brief": "Render a fulldome master in the 4K fisheye format for a planetarium show.",
+  "expected": []
+ },
+ {
+  "name": "no_answer-looking-glass-quilt",
+  "stratum": "no_answer",
+  "brief": "Make a quilt image of my 3D model for a Looking Glass holographic display.",
+  "expected": []
+ },
+ {
+  "name": "no_answer-knitting-chart",
+  "stratum": "no_answer",
+  "brief": "Turn a photo into a knitting chart with stitch counts and colour yarn changes.",
+  "expected": []
+ }
+]

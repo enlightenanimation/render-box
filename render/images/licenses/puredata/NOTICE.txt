@@ -1,0 +1,10 @@
+Pure Data (vanilla), the program alone
+
+Source: Ubuntu's package puredata-core, installed with --no-install-recommends (never the puredata metapackage, which
+brings the GUI, Tcl/Tk and extras). The version is the one /opt/render/apt-packages.txt lists; the package's copyright
+file is /usr/share/doc/puredata-core/copyright.
+
+Licence: BSD-3-Clause (Miller Puckette and others); the portaudio and portmidi code it carries is MIT (Expat).
+
+Use: sound.patch runs a caller's patch with /usr/bin/puredata (the launcher of /usr/lib/puredata/bin/pd) as its own
+process, without a GUI, and reads the WAV the patch writes.

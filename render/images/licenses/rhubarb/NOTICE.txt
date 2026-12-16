@@ -1,0 +1,18 @@
+Rhubarb Lip Sync 1.14.0 (linux/amd64 image only)
+
+Source: the release asset Rhubarb-Lip-Sync-1.14.0-Linux.zip (87225003 bytes, sha256
+a9a9074862cff47b2d59b8bf399a678a3b0b74f9452ad6ad94cb292913dd8667) from
+https://github.com/DanielSWolf/rhubarb-lip-sync/releases/tag/v1.14.0, unpacked unmodified into /opt/tools/rhubarb.
+/opt/tools/bin/rhubarb starts it.
+
+Licence: MIT. The release's own LICENSE.md, installed at /opt/tools/rhubarb/LICENSE.md, holds the licence texts of
+Rhubarb and of every bundled dependency: Boost and UTF8-CPP (Boost Software License 1.0), the CMU Sphinx US English
+acoustic model, PocketSphinx and sphinxbase (variations of the 2-clause BSD licence), C++ Format (2-clause BSD), CMU
+Flite (a BSD-like licence), the Guidelines Support Library, the Sound Change Applier and TCLAP (MIT), libogg,
+libvorbis and WebRTC (3-clause BSD), utf8proc (MIT, with the Unicode data licence for its data) and "Where Am I?"
+(WTFPL version 2). None of them is GPL, AGPL or non-commercial. The speech recognition models used for the phonetic
+analysis are the bundled CMU Sphinx models under res/sphinx/.
+
+Not carried on linux/arm64: the 1.14.0 release has no Linux arm64 asset.
+
+No engine operation uses it. It is available to scripts run by sandbox.run.

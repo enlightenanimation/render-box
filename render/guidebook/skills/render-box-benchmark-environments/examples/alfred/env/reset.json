@@ -1,0 +1,44 @@
+{
+ "kind": "render.reset.v1",
+ "fixed": {},
+ "variables": [
+  {
+   "target": "body:potato/pos.xy",
+   "uniform": {
+    "lo": [
+     -0.8,
+     -0.35
+    ],
+    "hi": [
+     0.8,
+     0.35
+    ]
+   },
+   "on": "countertop",
+   "yaw": [
+    -3.14,
+    3.14
+   ]
+  }
+ ],
+ "reject": [],
+ "settle_steps": 300,
+ "not_in_the_form": [
+  {
+   "variable": {
+    "target": "robot/base",
+    "dist": "uniform",
+    "lo": [
+     -1.5,
+     -1.2,
+     -3.14
+    ],
+    "hi": [
+     1.5,
+     0.6,
+     3.14
+    ]
+   }
+  }
+ ]
+}

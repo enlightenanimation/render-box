@@ -1,0 +1,72 @@
+{
+ "nodes": [
+  {
+   "id": 1,
+   "class_name": "livingroom",
+   "category": "Rooms",
+   "states": [],
+   "properties": []
+  },
+  {
+   "id": 10,
+   "class_name": "sofa",
+   "category": "Furniture",
+   "states": [],
+   "properties": [
+    "SURFACES",
+    "SITTABLE"
+   ]
+  },
+  {
+   "id": 11,
+   "class_name": "light",
+   "category": "Electronics",
+   "states": [
+    "OFF"
+   ],
+   "properties": [
+    "HAS_SWITCH"
+   ]
+  },
+  {
+   "id": 12,
+   "class_name": "bookshelf",
+   "category": "Furniture",
+   "states": [],
+   "properties": [
+    "SURFACES"
+   ]
+  },
+  {
+   "id": 20,
+   "class_name": "book",
+   "category": "Props",
+   "states": [],
+   "properties": [
+    "GRABBABLE"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from_id": 10,
+   "relation_type": "INSIDE",
+   "to_id": 1
+  },
+  {
+   "from_id": 11,
+   "relation_type": "INSIDE",
+   "to_id": 1
+  },
+  {
+   "from_id": 12,
+   "relation_type": "INSIDE",
+   "to_id": 1
+  },
+  {
+   "from_id": 20,
+   "relation_type": "ON",
+   "to_id": 12
+  }
+ ]
+}

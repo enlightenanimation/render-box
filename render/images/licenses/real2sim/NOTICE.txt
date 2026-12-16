@@ -1,0 +1,19 @@
+The light set's Real2Sim rows: Open3D, scikit-image and the OpenEXR binding in /opt/tools/venv
+
+Source: PyPI, each wheel by version, installed with --no-deps by images/render_cpu.sh's light set at uv's cutoff
+2026-12-10T12:00:00Z (measured on render-gce-20261210-085736, 10 Dec 2026):
+- Open3D 0.20.0 (MIT): open3d-cpu on linux/amd64 (the release without CUDA), open3d on linux/arm64 (CPU-only there).
+  Its wheel bundles third-party libraries whose notices it carries in open3d/ and its dist-info's licence files.
+- scikit-image 0.26.0 (BSD-3-Clause), with networkx 3.6 (BSD-3-Clause), imageio 2.38.2 (BSD-2-Clause), tifffile
+  2025.12.12 (BSD-3-Clause) and lazy-loader 0.4 (BSD-3-Clause).
+- OpenEXR 3.5.5 (BSD-3-Clause), the Academy Software Foundation's Python binding with its library compiled in.
+- Plotly 7.2.0 and Dash 4.5.2 (MIT), imported by Open3D's package import only, with Dash's own requirements: Flask
+  3.1.3, Werkzeug 3.1.9, Jinja2 3.1.6, MarkupSafe 3.0.4, itsdangerous 2.2.0 (BSD-3-Clause), blinker 1.9.0, narwhals
+  2.31.0, pydantic 2.14.4, pydantic-core 2.50.5, annotated-types 0.8.0, typing-inspection 0.4.5, zipp 4.1.2 (MIT),
+  importlib-metadata 10.2.0, retrying 1.4.2, janus 2.1.1 (Apache-2.0), nest-asyncio 1.6.0 (BSD-2-Clause), comm 0.2.3
+  (BSD-3-Clause), typing-extensions 4.16.0 (PSF-2.0), setuptools 84.2.1 (MIT) and lazy-importer 0.1.0 (MIT).
+Each wheel's own licence text is in its dist-info folder in /opt/tools/venv/lib/python3.12/site-packages.
+
+Used by real2sim.reconstruct, measure.xray, real2sim.fit_pose and real2sim.fit_light (worker/real2sim.py). Their
+X-ray overlay, 3D error priority queue, frame proposer and pose and light solvers are adapted from AHa-3D
+(https://github.com/KevinXu02/aha-3d, Apache-2.0, Copyright 2026 Congrong Xu); no code of it is copied.

@@ -1,0 +1,12 @@
+{
+ "kind": "render.predicate.v1",
+ "success": {
+  "atom": "distance",
+  "a": "body:cloth_0",
+  "b": "body:cloth_24",
+  "lt": 0.04
+ },
+ "native": {
+  "success": "unverified: from the catalogue row, not read in the source"
+ }
+}

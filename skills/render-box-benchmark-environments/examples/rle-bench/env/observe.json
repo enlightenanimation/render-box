@@ -1,0 +1,19 @@
+{
+ "keys": [
+  {
+   "name": "qpos",
+   "read": "qpos",
+   "dim": 26
+  },
+  {
+   "name": "qvel",
+   "read": "qvel",
+   "dim": 25
+  },
+  {
+   "name": "target",
+   "read": "site:target/pos",
+   "dim": 3
+  }
+ ]
+}

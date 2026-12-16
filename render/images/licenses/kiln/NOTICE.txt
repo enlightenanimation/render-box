@@ -1,0 +1,18 @@
+Kiln (kiln-3d-assets 0.1.0): low-poly and voxel 3D assets as code, GLB export and preview PNGs
+
+Source: https://github.com/uilianks/kiln at commit 48a65ab0b4bbfb956efb916e955be9d79c63b8a9 (2026-11-11; the package
+is not published to npm and has no tags, so the commit is the pin and git checks every object against it). The CLI,
+its TypeScript sources (run by the image's Node.js, which strips the types), examples, SKILL.md, reference.md and
+the licence files are in /opt/tools/kiln, started as /opt/tools/bin/kiln. `kiln build` needs no Blender; `kiln
+render` drives Blender, which the open image installs at first use, never at build time.
+
+Its one dependency comes from its own package-lock.json through `npm ci` (sha512 integrity checked by npm and again
+by the build against images/open/wave2/threed-npm-tree.txt): @resvg/resvg-js 2.6.2 and its prebuilt native addon for
+the architecture, @resvg/resvg-js-linux-x64-gnu or -linux-arm64-gnu 2.6.2, unmodified.
+
+Licences:
+- Kiln: MIT (LICENSE and NOTICE in /opt/tools/kiln, from the commit); portions adapted from claude-pxl, also MIT.
+- @resvg/resvg-js and its native addon: MPL-2.0 (MPL-2.0.txt beside this file is resvg-js's LICENSE at tag v2.6.2).
+  Their source code is https://github.com/yisibl/resvg-js at tag v2.6.2.
+
+No engine operation uses it. It is available to scripts run by sandbox.run.

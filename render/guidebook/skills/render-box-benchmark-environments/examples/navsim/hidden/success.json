@@ -1,0 +1,43 @@
+{
+ "kind": "render.predicate.v1",
+ "success": {
+  "and": [
+   {
+    "atom": "in",
+    "a": "body:car",
+    "region": "goal"
+   }
+  ]
+ },
+ "reward": [
+  {
+   "atom": "distance_xy",
+   "a": "body:car",
+   "b": "site:goal",
+   "tolerance": {
+    "lo": null,
+    "hi": 0.0,
+    "margin": 40.0
+   },
+   "weight": 1.0
+  }
+ ],
+ "terminate": {
+  "or": [
+   {
+    "atom": "contact",
+    "a": "body:car",
+    "b": "body:agent_1"
+   },
+   {
+    "atom": "contact",
+    "a": "body:car",
+    "b": "body:agent_2"
+   }
+  ]
+ },
+ "native": {
+  "success": "PDM score: no collision, drivable area, progress, time to collision and comfort (unverified)",
+  "threshold": "unverified: reaching the goal box in 4 s without touching a vehicle is ours"
+ }
+}

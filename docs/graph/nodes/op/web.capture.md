@@ -1,0 +1,300 @@
+# web.capture
+
+Render Box operation · `op:web.capture`
+
+Renders a HyperFrames page (index.html with its compositions; Three.js, Babylon.js, p5.js, D3 or any canvas or WebGL drawn from the hf-seek time) to out/capture.mp4 in Chrome on CPU (SwiftShader), with half the machine's 16 vCPUs as...
+
+- Source: ops.py (OPS['web.capture'])
+- Status: offered
+- State: world_derived
+- Operation version 3
+- Eligible workers in preference order · cpu
+- Also called: record a website, screen recording, web.capture, 网页录屏
+- 'screen recording' also names, in rank order: `skill:render-box-app-and-website-demo`, `method:browser-video-recording`
+
+## Guidance
+
+Renders a HyperFrames page (index.html with its compositions; Three.js, Babylon.js, p5.js, D3 or any canvas or WebGL drawn from the hf-seek time) to out/capture.mp4 in Chrome on CPU (SwiftShader), with half the machine's 16 vCPUs as capture workers. The page reads its libraries from vendor/ (gsap, three, babylon, p5, p5.brush, d3, lottie, opentype, rough, JsBarcode, tactile, svg2roughjs, turf, model-viewer, vizzu, maplibre, kaplay), never a CDN: the worker has no internet. vendor/d3.min.js (D3 7.9.2) includes d3-delaunay: d3.Delaunay.from(points).voronoi([0, 0, width, height]) gives one closed cell per point, clipped to the frame, for stained-glass lead lines, mosaic tiles and op-art cells; seed the points (no Math.random) so a seek redraws the same cells. vendor/p5.brush.js (p5.brush 3.0.0 by Alejandro Campos Uribe, MIT) adds natural media to a p5 WEBGL sketch: pencils (2B, HB, 2H, cpencil), pen, rotring, marker, charcoal and spray strokes, hatches, and watercolour fills that bleed (brush.fill, brush.fillBleed, brush.fillTexture). Call brush.instance(p) in instance mode, start the sketch in WEBGL mode, and seed with randomSeed and noiseSeed (they seed the brushes too) inside draw, so a seek renders the same marks. Best for pencil, crayon, charcoal, spray and watercolour looks drawn from code. Not for painting over a photograph or a rendered frame: use image.paint or image.watercolour. vendor/meshline/THREE.MeshLine.js (three.meshline 2.0.0 by Jaume Sanchez, MIT) draws lines WebGL cannot: any width, dashes and tapers, for wireframes, light trails and drawn-on paths. It is an ES module: map {"imports": {"three": "./vendor/spark/three.module.min.js"}} and import {MeshLine, MeshLineMaterial} from ./vendor/meshline/THREE.MeshLine.js; give the material resolution (the drawing buffer size in pixels) and sizeAttenuation 0 so lineWidth is in pixels, or 1 for scene units; dashArray, dashRatio and dashOffset (moved by t) draw a trail on. Best for wide or dashed strokes and light trails in a three scene. Not for flat 2D vector art: draw SVG and render it with svg.render. vendor/tactile.js (Tactile-JS 1.0.0 by Craig S. Kaplan, BSD-3-Clause) is an ES module of the 81 isohedral tiling types: import { IsohedralTiling, tilingTypes } from './vendor/tactile.js' in a type=module script, shape the tile with setParameters and its edge shapes, and repeat the tile with fillRegionBounds over the frame; the tiles are exact, so they cover the plane with no gap or overlap. Best for exact periodic tilings in art-deco, Bauhaus, op-art and mosaic looks. Not for aperiodic or Voronoi patterns: draw those in glsl.render with cellular noise. vendor/svg2roughjs.umd.min.js (svg2roughjs 3.2.3, MIT, Rough.js inside; the global svg2roughjs) redraws a clean SVG as hand-drawn strokes: new svg2roughjs.Svg2Roughjs(target, svg2roughjs.OutputType.SVG), set its svg to the source SVG element, its seed to a fixed number and its roughConfig ({roughness, bowing, fillStyle}), then await sketch(); the fixed seed gives the same wobble on every seek. Best for doodle and hand-drawn diagrams from clean vector art. Not for strokes drawn over a still or a photograph: use svg.strokes. vendor/turf.min.js (Turf 7.4.0, MIT; the global turf) measures and walks geographic lines: turf.length, turf.along at equal distances for a marker or camera path, turf.bearing for the heading, turf.bezierSpline to smooth a route. Best for route lengths, resampled journey paths and 2D camera paths over a map. Not for a flight over terrain heights: build that in blender.render with procgen.terrain. vendor/model-viewer.min.js (model-viewer 4.4.0 by Google, Apache-2.0, Three.js inside) is a <model-viewer> element for one GLB: load it as a type=module script, set src to the GLB input, interaction-prompt="none" and no auto-rotate, set camera-orbit from the seek time (for example `${360*t/duration}deg 75deg auto`) and wait for its load event before the first frame, so every seek shows the same angle. Best for a museum-style turntable of one model. Not for a lit, ray-traced turntable or a scene of many objects: use blender.render. vendor/vizzu/vizzu.min.js (Vizzu 0.18.0, Apache-2.0) is an ES module that loads cvizzu.wasm beside it and morphs one chart between chart types, orderings and filters (bars to a pie, a stacked area splitting into lines): import it as a module, await chart.initializing, play the chain of chart.animate steps once, pause its animation control and, on each seek, call control.seek(percent) and chart.feature.rendering.update(), so a frame is a pure function of time. Best for data stories that move between chart types. Not for one static figure: draw it with D3 or SVG and check it with measure.chart_truth. vendor/maplibre/ (MapLibre GL JS 6.18.0 and the pmtiles reader 4.5.0, both BSD-3-Clause) draws vector or raster basemaps, terrain and GeoJSON routes in WebGL from a .pmtiles archive sent as an input (fetch it to a Blob and read it with pmtiles.FileSource; no tile server is reached): set preserveDrawingBuffer true in the map's WebGL context attributes, register the timeline only after the map's first idle event, and on each seek jumpTo the camera and call map.redraw(), keeping the camera inside tiles already loaded. Best for route and journey maps and map stories from offline tiles. Not for a 3D terrain fly-through with real elevation: use procgen.terrain and blender.render. vendor/kaplay.js (KAPLAY 3001.0.19, MIT; a classic script defining window.kaplay) is a small game library (sprites, physics bodies, collisions, keyboard input); a KAPLAY game is played and checked by interactive.play with the page drive. The page's own data-duration sets the length. Leave params.seconds out and the whole page is captured on one machine: a 60 s 1080x1920 30 fps page of moving shapes took 31 s on its worker and 60 s end to end (measured 11-13). Name params.seconds only when one machine would take many minutes (a page of several minutes, or heavy WebGL): a page over 900 frames (30 s at 30 fps) at 24, 25, 30 or 60 fps is then split into parts of about 300 frames, each captured on its own machine by HyperFrames' distributed renderer, and joined into the one out/capture.mp4 (same fps and codec, a keyframe where each part begins); the call's items list the parts. Each part boots Chrome and files its own outputs, so the same 60 s page split into 6 parts took 3 min 30 s end to end and 3.4 times the USD (measured 11-13). The op takes no start time: to compare versions of a page, capture each whole as separate calls started together in one message, each on its own machine at once, never one after another. This image's default video is H.264 (x264) with AAC in MP4. This image carries GSAP (vendor/gsap.min.js), and the engine's own pages run on a paused GSAP timeline. State: world derived. Rebuild after a source change. Keep results outside source-only projects. Never merge or hand-edit a derived result. Best for HyperFrames pages to video. Not for one still: use web.snapshot.
+
+## Choice
+
+- Best for: HyperFrames pages to video
+- Not for: one still
+- Instead: `web.snapshot`
+- Costs: cpu on cpu, start 45.0 s, 1.2 s per output_second (measured)
+- Limits: wall 1800 s
+- Evidence (best_for, row): ops.py OPS['web.capture'] guidance
+- Evidence (costs, farm): bench 11-12: a 20 s 1080x1920 page (a background video and four GSAP scenes) on one 3XL at 8 capture workers, 1.08 to 1.18 s an output second (medians of 4 to 5
+- Evidence (limits, row): ops.py OPS['web.capture'] params and guidance
+- Evidence (instead, row): ops.py OPS['web.snapshot'] guidance
+- Empty for want of evidence: model, practitioner_link
+
+## Links
+
+- uses [babylonjs](../tool/babylonjs.md) (`tool:babylonjs`): ops.py row web.capture: its guidance names Babylon.js
+- uses [chrome-headless-shell](../tool/chrome-headless-shell.md) (`tool:chrome-headless-shell`): ops.py row web.capture: its guidance names Chrome
+- uses [d3](../tool/d3.md) (`tool:d3`): ops.py row web.capture: its guidance names d3
+- uses [hyperframes](../tool/hyperframes.md) (`tool:hyperframes`): ops.py row web.capture: its guidance names HyperFrames
+- uses [jsbarcode](../tool/jsbarcode.md) (`tool:jsbarcode`): ops.py row web.capture: its guidance names jsbarcode
+- uses [kaplay](../tool/kaplay.md) (`tool:kaplay`): ops.py row web.capture: its guidance names kaplay
+- uses [model-viewer](../tool/model-viewer.md) (`tool:model-viewer`): ops.py row web.capture: its guidance names model-viewer
+- uses [p5](../tool/p5.md) (`tool:p5`): ops.py row web.capture: its guidance names p5.js
+- uses [p5.brush](../tool/p5-brush.md) (`tool:p5-brush`): ops.py row web.capture: its guidance names p5.brush
+- uses [pmtiles](../tool/pmtiles.md) (`tool:pmtiles`): ops.py row web.capture: its guidance names pmtiles
+- uses [spark](../tool/spark.md) (`tool:spark`): ops.py row web.capture: its guidance names spark
+- uses [svg2roughjs](../tool/svg2roughjs.md) (`tool:svg2roughjs`): ops.py row web.capture: its guidance names svg2roughjs
+- uses [tactile-js](../tool/tactile-js.md) (`tool:tactile-js`): ops.py row web.capture: its guidance names tactile-js
+- uses [three](../tool/three.md) (`tool:three`): ops.py row web.capture: its guidance names three.js
+- uses [three.meshline](../tool/three-meshline.md) (`tool:three-meshline`): ops.py row web.capture: its guidance names three.meshline
+- uses [turf](../tool/turf.md) (`tool:turf`): ops.py row web.capture: its guidance names turf
+- uses [vizzu](../tool/vizzu.md) (`tool:vizzu`): ops.py row web.capture: its guidance names vizzu
+
+## Linked from
+
+- [Build a code-only three.js world to match reference images with a still-approval gate](../method/build-a-code-only-threejs-world-to-match-reference-images-with-still-approval.md) (`method:build-a-code-only-threejs-world-to-match-reference-images-with-still-approval`) uses this
+- [Make a one-minute HTML explainer video clocked by the voice](../method/html-explainer-video.md) (`method:html-explainer-video`) uses this
+- [Build a pop-up papercraft world in the browser](../method/papercraft-pop-up-diorama-style.md) (`method:papercraft-pop-up-diorama-style`) uses this
+- [Re-brand a finished motion template without retiming it](../method/rebrand-a-finished-motion-template.md) (`method:rebrand-a-finished-motion-template`) uses this
+- [Record a web page on a virtual clock and stack two recordings](../method/record-a-web-page-on-a-virtual-clock-for-side-by-side-comparison.md) (`method:record-a-web-page-on-a-virtual-clock-for-side-by-side-comparison`) alternative to this
+- [Render a film as a deterministic page function of time](../method/render-a-film-as-a-deterministic-page-function-of-time.md) (`method:render-a-film-as-a-deterministic-page-function-of-time`) uses this
+- [Build a landing page whose 3D scene carries the whole page](../method/scroll-driven-3d-brand-world-page.md) (`method:scroll-driven-3d-brand-world-page`) uses this
+- [Turn a website capture into a video in seven gated steps](../method/turn-a-website-capture-into-a-video-in-seven-gated-steps.md) (`method:turn-a-website-capture-into-a-video-in-seven-gated-steps`) uses this
+- [Write a simulation video as a pure function of time and capture frames](../method/write-a-simulation-video-as-a-pure-function-of-time-and-capture-frames.md) (`method:write-a-simulation-video-as-a-pure-function-of-time-and-capture-frames`) uses this
+- [Visualize](../repo/aaryan1524--visualize.md) (`repo:aaryan1524/visualize`) uses this
+- [anidoodle](../repo/alexgreensh--anidoodle.md) (`repo:alexgreensh/anidoodle`) uses this
+- [NeuralSpecOcean](../repo/bgbg108555--neuralspecocean.md) (`repo:bgbg108555/neuralspecocean`) uses this
+- [Coldtype](../repo/coldtype--coldtype.md) (`repo:coldtype/coldtype`) uses this
+- [DragonBones runtime](../repo/dragonbones--dragonbonesjs.md) (`repo:dragonbones/dragonbonesjs`) uses this
+- [Sakuga VFX](../repo/finktheartist--sakuga-vfx.md) (`repo:finktheartist/sakuga-vfx`) uses this
+- [svg2roughjs](../repo/fskpf--svg2roughjs.md) (`repo:fskpf/svg2roughjs`) uses this
+- [RacingBars](../repo/hatemhosny--racing-bars.md) (`repo:hatemhosny/racing-bars`) uses this
+- [motion-skills (and kinetic-typography-skills)](../repo/iart-ai--motion-skills.md) (`repo:iart-ai/motion-skills`) uses this
+- [roughViz](../repo/jwilber--roughviz.md) (`repo:jwilber/roughviz`) uses this
+- [canvas-sketch](../repo/mattdesl--canvas-sketch.md) (`repo:mattdesl/canvas-sketch`) uses this
+- [Vivus](../repo/maxwellito--vivus.md) (`repo:maxwellito/vivus`) uses this
+- [TalkingHead](../repo/met4citizen--talkinghead.md) (`repo:met4citizen/talkinghead`) uses this
+- [Inkworks](../repo/moh4696--inkworks-skill.md) (`repo:moh4696/inkworks-skill`) uses this
+- [mo.js](../repo/mojs--mojs.md) (`repo:mojs/mojs`) uses this
+- [opentype.js](../repo/opentypejs--opentype.js.md) (`repo:opentypejs/opentype.js`) uses this
+- [Paper.js](../repo/paperjs--paper.js.md) (`repo:paperjs/paper.js`) uses this
+- [PixiJS](../repo/pixijs--pixijs.md) (`repo:pixijs/pixijs`) uses this
+- [Shader Park](../repo/shader-park--shader-park-core.md) (`repo:shader-park/shader-park-core`) uses this
+- [Splitting.js (and SplitType)](../repo/shshaw--splitting.md) (`repo:shshaw/splitting`) uses this
+- [perfect-freehand](../repo/steveruizok--perfect-freehand.md) (`repo:steveruizok/perfect-freehand`) uses this
+- [thi.ng/umbrella](../repo/thi-ng--umbrella.md) (`repo:thi-ng/umbrella`) uses this
+- [flubber](../repo/veltman--flubber.md) (`repo:veltman/flubber`) uses this
+- [Vizzu](../repo/vizzuhq--vizzu-lib.md) (`repo:vizzuhq/vizzu-lib`) uses this
+- [papercraft](../repo/xikhar--papercraft.md) (`repo:xikhar/papercraft`) uses this
+- [living-ascii](../repo/yusen-dev--living-ascii.md) (`repo:yusen-dev/living-ascii`) uses this
+- [render-box-3d-assets](../skill/render-box-3d-assets.md) (`skill:render-box-3d-assets`) uses this
+- [render-box-app-and-website-demo](../skill/render-box-app-and-website-demo.md) (`skill:render-box-app-and-website-demo`) uses this
+- [render-box-assembly-and-instruction-guide](../skill/render-box-assembly-and-instruction-guide.md) (`skill:render-box-assembly-and-instruction-guide`) uses this
+- [render-box-audio-visualizer-and-lyric-video](../skill/render-box-audio-visualizer-and-lyric-video.md) (`skill:render-box-audio-visualizer-and-lyric-video`) uses this
+- [render-box-brand-identity-and-style-guide](../skill/render-box-brand-identity-and-style-guide.md) (`skill:render-box-brand-identity-and-style-guide`) uses this
+- [render-box-card-game-deck](../skill/render-box-card-game-deck.md) (`skill:render-box-card-game-deck`) uses this
+- [render-box-channel-and-broadcast-package](../skill/render-box-channel-and-broadcast-package.md) (`skill:render-box-channel-and-broadcast-package`) uses this
+- [render-box-chemistry](../skill/render-box-chemistry.md) (`skill:render-box-chemistry`) uses this
+- [render-box-comic-page-and-webtoon-strip](../skill/render-box-comic-page-and-webtoon-strip.md) (`skill:render-box-comic-page-and-webtoon-strip`) uses this
+- [render-box-cutout-inpaint](../skill/render-box-cutout-inpaint.md) (`skill:render-box-cutout-inpaint`) uses this
+- [render-box-data-and-documentary-story](../skill/render-box-data-and-documentary-story.md) (`skill:render-box-data-and-documentary-story`) uses this
+- [render-box-environment-and-diorama](../skill/render-box-environment-and-diorama.md) (`skill:render-box-environment-and-diorama`) uses this
+- [render-box-explainer](../skill/render-box-explainer.md) (`skill:render-box-explainer`) uses this
+- [render-box-explainer-film-of-a-simulation](../skill/render-box-explainer-film-of-a-simulation.md) (`skill:render-box-explainer-film-of-a-simulation`) uses this
+- [render-box-game-engines-physics](../skill/render-box-game-engines-physics.md) (`skill:render-box-game-engines-physics`) uses this
+- [render-box-game-or-toy-physics-prototype](../skill/render-box-game-or-toy-physics-prototype.md) (`skill:render-box-game-or-toy-physics-prototype`) uses this
+- [render-box-game-trailer-and-store-capsule](../skill/render-box-game-trailer-and-store-capsule.md) (`skill:render-box-game-trailer-and-store-capsule`) uses this
+- [render-box-game-vfx-and-particle-effect](../skill/render-box-game-vfx-and-particle-effect.md) (`skill:render-box-game-vfx-and-particle-effect`) uses this
+- [render-box-glsl](../skill/render-box-glsl.md) (`skill:render-box-glsl`) uses this
+- [render-box-infographic-and-diagram](../skill/render-box-infographic-and-diagram.md) (`skill:render-box-infographic-and-diagram`) uses this
+- [render-box-interactive-piece](../skill/render-box-interactive-piece.md) (`skill:render-box-interactive-piece`) uses this
+- [render-box-interactive-simulation-demo](../skill/render-box-interactive-simulation-demo.md) (`skill:render-box-interactive-simulation-demo`) uses this
+- [render-box-investor-pitch-film](../skill/render-box-investor-pitch-film.md) (`skill:render-box-investor-pitch-film`) uses this
+- [render-box-key-art-poster-and-cover-still](../skill/render-box-key-art-poster-and-cover-still.md) (`skill:render-box-key-art-poster-and-cover-still`) uses this
+- [render-box-lottie-thorvg](../skill/render-box-lottie-thorvg.md) (`skill:render-box-lottie-thorvg`) uses this
+- [render-box-map-story-and-terrain-flythrough](../skill/render-box-map-story-and-terrain-flythrough.md) (`skill:render-box-map-story-and-terrain-flythrough`) uses this
+- [render-box-motion-comic](../skill/render-box-motion-comic.md) (`skill:render-box-motion-comic`) uses this
+- [render-box-museum-object-study](../skill/render-box-museum-object-study.md) (`skill:render-box-museum-object-study`) uses this
+- [render-box-music-video](../skill/render-box-music-video.md) (`skill:render-box-music-video`) uses this
+- [render-box-packaging-and-label-design](../skill/render-box-packaging-and-label-design.md) (`skill:render-box-packaging-and-label-design`) uses this
+- [render-box-pages](../skill/render-box-pages.md) (`skill:render-box-pages`) uses this
+- [render-box-playable-game-prototype](../skill/render-box-playable-game-prototype.md) (`skill:render-box-playable-game-prototype`) uses this
+- [render-box-procedural](../skill/render-box-procedural.md) (`skill:render-box-procedural`) uses this
+- [render-box-product-ad](../skill/render-box-product-ad.md) (`skill:render-box-product-ad`) uses this
+- [render-box-rigged-character-and-motion-cycle](../skill/render-box-rigged-character-and-motion-cycle.md) (`skill:render-box-rigged-character-and-motion-cycle`) uses this
+- [render-box-route-and-journey-map](../skill/render-box-route-and-journey-map.md) (`skill:render-box-route-and-journey-map`) uses this
+- [render-box-screen-or-sign-replacement](../skill/render-box-screen-or-sign-replacement.md) (`skill:render-box-screen-or-sign-replacement`) uses this
+- [render-box-screen-tutorial](../skill/render-box-screen-tutorial.md) (`skill:render-box-screen-tutorial`) uses this
+- [render-box-short-film](../skill/render-box-short-film.md) (`skill:render-box-short-film`) uses this
+- [render-box-showreel-breakdown-and-tool-demo](../skill/render-box-showreel-breakdown-and-tool-demo.md) (`skill:render-box-showreel-breakdown-and-tool-demo`) uses this
+- [render-box-simulation-study](../skill/render-box-simulation-study.md) (`skill:render-box-simulation-study`) uses this
+- [render-box-social-short-with-captions](../skill/render-box-social-short-with-captions.md) (`skill:render-box-social-short-with-captions`) uses this
+- [render-box-speech](../skill/render-box-speech.md) (`skill:render-box-speech`) uses this
+- [render-box-sticker-and-emoji-pack](../skill/render-box-sticker-and-emoji-pack.md) (`skill:render-box-sticker-and-emoji-pack`) uses this
+- [render-box-talking-presenter](../skill/render-box-talking-presenter.md) (`skill:render-box-talking-presenter`) uses this
+- [render-box-templated-batch-video](../skill/render-box-templated-batch-video.md) (`skill:render-box-templated-batch-video`) uses this
+- [render-box-threejs](../skill/render-box-threejs.md) (`skill:render-box-threejs`) uses this
+- [render-box-timefunc](../skill/render-box-timefunc.md) (`skill:render-box-timefunc`) uses this
+- [render-box-title-and-logo-sting](../skill/render-box-title-and-logo-sting.md) (`skill:render-box-title-and-logo-sting`) uses this
+- [render-box-title-sequence-and-credits](../skill/render-box-title-sequence-and-credits.md) (`skill:render-box-title-sequence-and-credits`) uses this
+- [render-box-vfx-shot-on-footage](../skill/render-box-vfx-shot-on-footage.md) (`skill:render-box-vfx-shot-on-footage`) uses this
+- [render-box-vision-measure](../skill/render-box-vision-measure.md) (`skill:render-box-vision-measure`) uses this
+- [render-box-vj-loop-set](../skill/render-box-vj-loop-set.md) (`skill:render-box-vj-loop-set`) uses this
+- [render-box-web-motion-libraries](../skill/render-box-web-motion-libraries.md) (`skill:render-box-web-motion-libraries`) uses this
+- [render-pipeline-commercial](../skill/render-pipeline-commercial.md) (`skill:render-pipeline-commercial`) uses this
+- [render-pipeline-data-infographic](../skill/render-pipeline-data-infographic.md) (`skill:render-pipeline-data-infographic`) uses this
+- [render-pipeline-documentary-explainer](../skill/render-pipeline-documentary-explainer.md) (`skill:render-pipeline-documentary-explainer`) uses this
+- [render-pipeline-game-cinematics](../skill/render-pipeline-game-cinematics.md) (`skill:render-pipeline-game-cinematics`) uses this
+- [render-pipeline-motion-graphics](../skill/render-pipeline-motion-graphics.md) (`skill:render-pipeline-motion-graphics`) uses this
+- [render-pipeline-music-video](../skill/render-pipeline-music-video.md) (`skill:render-pipeline-music-video`) uses this
+- [render-studio](../skill/render-studio.md) (`skill:render-studio`) uses this
+- [render-studio-animation](../skill/render-studio-animation.md) (`skill:render-studio-animation`) uses this
+- [render-studio-assets-matte](../skill/render-studio-assets-matte.md) (`skill:render-studio-assets-matte`) uses this
+- [render-studio-brief](../skill/render-studio-brief.md) (`skill:render-studio-brief`) uses this
+- [render-studio-lighting](../skill/render-studio-lighting.md) (`skill:render-studio-lighting`) uses this
+- [render-studio-shots](../skill/render-studio-shots.md) (`skill:render-studio-shots`) uses this
+- [2D cut-out and rigged puppet](../style/2d-cut-out-and-rigged-puppet.md) (`style:2d-cut-out-and-rigged-puppet`) uses this
+- [Layered mesh-deformed avatar](../style/2d-cut-out-and-rigged-puppet--layered-mesh-deformed-avatar.md) (`style:2d-cut-out-and-rigged-puppet/layered-mesh-deformed-avatar`) uses this
+- [Abstract 3D motion design](../style/abstract-3d-motion-design.md) (`style:abstract-3d-motion-design`) uses this
+- [Analog film and archive](../style/analog-film-and-archive.md) (`style:analog-film-and-archive`) uses this
+- [Film damage and leader](../style/analog-film-and-archive--film-damage-and-leader.md) (`style:analog-film-and-archive/film-damage-and-leader`) uses this
+- [Anamorphic widescreen cinema](../style/anamorphic-widescreen-cinema.md) (`style:anamorphic-widescreen-cinema`) uses this
+- [Trailer title card](../style/anamorphic-widescreen-cinema--trailer-title-card.md) (`style:anamorphic-widescreen-cinema/trailer-title-card`) uses this
+- [Anime](../style/anime.md) (`style:anime`) uses this
+- [Impact frames and effects animation](../style/anime--impact-frames-and-effects-animation.md) (`style:anime/impact-frames-and-effects-animation`) uses this
+- [Art deco](../style/art-deco.md) (`style:art-deco`) uses this
+- [Gold on black title](../style/art-deco--gold-on-black-title.md) (`style:art-deco/gold-on-black-title`) uses this
+- [Streamline moderne](../style/art-deco--streamline-moderne.md) (`style:art-deco/streamline-moderne`) uses this
+- [Art Nouveau and Deco poster](../style/art-nouveau-and-deco-poster.md) (`style:art-nouveau-and-deco-poster`) uses this
+- [Art Deco travel poster](../style/art-nouveau-and-deco-poster--art-deco-travel-poster.md) (`style:art-nouveau-and-deco-poster/art-deco-travel-poster`) uses this
+- [Art Nouveau panel](../style/art-nouveau-and-deco-poster--art-nouveau-panel.md) (`style:art-nouveau-and-deco-poster/art-nouveau-panel`) uses this
+- [Psychedelic concert poster](../style/art-nouveau-and-deco-poster--psychedelic-concert-poster.md) (`style:art-nouveau-and-deco-poster/psychedelic-concert-poster`) uses this
+- [Bauhaus geometric](../style/bauhaus-geometric.md) (`style:bauhaus-geometric`) uses this
+- [Primitive-built mascot](../style/bauhaus-geometric--primitive-mascot.md) (`style:bauhaus-geometric/primitive-mascot`) uses this
+- [Shape assembly loop](../style/bauhaus-geometric--shape-assembly-loop.md) (`style:bauhaus-geometric/shape-assembly-loop`) uses this
+- [Brutalist web](../style/brutalist-web.md) (`style:brutalist-web`) uses this
+- [Marquee and ticker](../style/brutalist-web--marquee-ticker.md) (`style:brutalist-web/marquee-ticker`) uses this
+- [Neo-brutalist SaaS](../style/brutalist-web--neo-brutalist-saas.md) (`style:brutalist-web/neo-brutalist-saas`) uses this
+- [Terminal index page](../style/brutalist-web--terminal-index.md) (`style:brutalist-web/terminal-index`) uses this
+- [Comic book and Ben-Day](../style/comic-book-and-ben-day.md) (`style:comic-book-and-ben-day`) uses this
+- [Splash page](../style/comic-book-and-ben-day--splash-page.md) (`style:comic-book-and-ben-day/splash-page`) uses this
+- [Three-panel strip](../style/comic-book-and-ben-day--three-panel-strip.md) (`style:comic-book-and-ben-day/three-panel-strip`) uses this
+- [Constructivist poster](../style/constructivist-poster.md) (`style:constructivist-poster`) uses this
+- [Wedge title sequence](../style/constructivist-poster--wedge-title-sequence.md) (`style:constructivist-poster/wedge-title-sequence`) uses this
+- [Crayon and oil pastel](../style/crayon-and-oil-pastel.md) (`style:crayon-and-oil-pastel`) uses this
+- [Dither, halftone, ASCII and 1-bit](../style/dither-halftone-ascii-and-1-bit.md) (`style:dither-halftone-ascii-and-1-bit`) uses this
+- [ASCII and glyph cells](../style/dither-halftone-ascii-and-1-bit--ascii-and-glyph-cells.md) (`style:dither-halftone-ascii-and-1-bit/ascii-and-glyph-cells`) uses this
+- [Flat vector](../style/flat-vector.md) (`style:flat-vector`) uses this
+- [Corporate flat (big-limbed people)](../style/flat-vector--corporate-flat-big-limbed-people.md) (`style:flat-vector/corporate-flat-big-limbed-people`) uses this
+- [Flat character animation](../style/flat-vector--flat-character-animation.md) (`style:flat-vector/flat-character-animation`) uses this
+- [Geometric abstract flat](../style/flat-vector--geometric-abstract-flat.md) (`style:flat-vector/geometric-abstract-flat`) uses this
+- [Gradient flat](../style/flat-vector--gradient-flat.md) (`style:flat-vector/gradient-flat`) uses this
+- [Icon and UI motion](../style/flat-vector--icon-and-ui-motion.md) (`style:flat-vector/icon-and-ui-motion`) uses this
+- [Infographic flat](../style/flat-vector--infographic-flat.md) (`style:flat-vector/infographic-flat`) uses this
+- [Long-shadow and material flat](../style/flat-vector--long-shadow-and-material-flat.md) (`style:flat-vector/long-shadow-and-material-flat`) uses this
+- [Footage with VFX](../style/footage-with-vfx.md) (`style:footage-with-vfx`) uses this
+- [Drawn effects on footage](../style/footage-with-vfx--drawn-effects-on-footage.md) (`style:footage-with-vfx/drawn-effects-on-footage`) uses this
+- [Glass and liquid gloss](../style/glass-and-liquid-gloss.md) (`style:glass-and-liquid-gloss`) uses this
+- [Glassmorphism](../style/glass-and-liquid-gloss--glassmorphism.md) (`style:glass-and-liquid-gloss/glassmorphism`) uses this
+- [Liquid glass interface](../style/glass-and-liquid-gloss--liquid-glass-interface.md) (`style:glass-and-liquid-gloss/liquid-glass-interface`) uses this
+- [Glitch, CRT and Y2K screen](../style/glitch-crt-and-y2k-screen.md) (`style:glitch-crt-and-y2k-screen`) uses this
+- [Analog horror broadcast](../style/glitch-crt-and-y2k-screen--analog-horror-broadcast.md) (`style:glitch-crt-and-y2k-screen/analog-horror-broadcast`) uses this
+- [Digital glitch burst](../style/glitch-crt-and-y2k-screen--digital-glitch-burst.md) (`style:glitch-crt-and-y2k-screen/digital-glitch-burst`) uses this
+- [Y2K and early-web graphics](../style/glitch-crt-and-y2k-screen--y2k-and-early-web-graphics.md) (`style:glitch-crt-and-y2k-screen/y2k-and-early-web-graphics`) uses this
+- [Hand-drawn sketch and doodle](../style/hand-drawn-sketch-and-doodle.md) (`style:hand-drawn-sketch-and-doodle`) uses this
+- [Boiling line animation](../style/hand-drawn-sketch-and-doodle--boiling-line-animation.md) (`style:hand-drawn-sketch-and-doodle/boiling-line-animation`) uses this
+- [Chalkboard](../style/hand-drawn-sketch-and-doodle--chalkboard.md) (`style:hand-drawn-sketch-and-doodle/chalkboard`) uses this
+- [Notebook and sticky-note doodle](../style/hand-drawn-sketch-and-doodle--notebook-and-sticky-note-doodle.md) (`style:hand-drawn-sketch-and-doodle/notebook-and-sticky-note-doodle`) uses this
+- [Pencil test and rough animation](../style/hand-drawn-sketch-and-doodle--pencil-test-and-rough-animation.md) (`style:hand-drawn-sketch-and-doodle/pencil-test-and-rough-animation`) uses this
+- [Scribble fill and marker doodle](../style/hand-drawn-sketch-and-doodle--scribble-fill-and-marker-doodle.md) (`style:hand-drawn-sketch-and-doodle/scribble-fill-and-marker-doodle`) uses this
+- [Storyboard and animatic sketch](../style/hand-drawn-sketch-and-doodle--storyboard-and-animatic-sketch.md) (`style:hand-drawn-sketch-and-doodle/storyboard-and-animatic-sketch`) uses this
+- [Whiteboard explainer](../style/hand-drawn-sketch-and-doodle--whiteboard-explainer.md) (`style:hand-drawn-sketch-and-doodle/whiteboard-explainer`) uses this
+- [Hand-painted 3D](../style/hand-painted-3d.md) (`style:hand-painted-3d`) uses this
+- [High-key studio white](../style/high-key-studio-white.md) (`style:high-key-studio-white`) uses this
+- [Minimal tech keynote](../style/high-key-studio-white--minimal-tech-keynote.md) (`style:high-key-studio-white/minimal-tech-keynote`) uses this
+- [Illuminated manuscript and gold leaf](../style/illuminated-manuscript-and-gold-leaf.md) (`style:illuminated-manuscript-and-gold-leaf`) uses this
+- [Gothic book of hours](../style/illuminated-manuscript-and-gold-leaf--gothic-book-of-hours.md) (`style:illuminated-manuscript-and-gold-leaf/gothic-book-of-hours`) uses this
+- [Marginalia creatures](../style/illuminated-manuscript-and-gold-leaf--marginalia-creatures.md) (`style:illuminated-manuscript-and-gold-leaf/marginalia-creatures`) uses this
+- [Persian miniature](../style/illuminated-manuscript-and-gold-leaf--persian-miniature.md) (`style:illuminated-manuscript-and-gold-leaf/persian-miniature`) uses this
+- [Isometric and miniature](../style/isometric-and-miniature.md) (`style:isometric-and-miniature`) uses this
+- [Kinetic typography](../style/kinetic-typography.md) (`style:kinetic-typography`) uses this
+- [Big captions](../style/kinetic-typography--big-captions.md) (`style:kinetic-typography/big-captions`) uses this
+- [Lyric typography edit](../style/kinetic-typography--lyric-typography-edit.md) (`style:kinetic-typography/lyric-typography-edit`) uses this
+- [Speech typography](../style/kinetic-typography--speech-typography.md) (`style:kinetic-typography/speech-typography`) uses this
+- [Text reveal and mask](../style/kinetic-typography--text-reveal-and-mask.md) (`style:kinetic-typography/text-reveal-and-mask`) uses this
+- [Title sequence type](../style/kinetic-typography--title-sequence-type.md) (`style:kinetic-typography/title-sequence-type`) uses this
+- [Type as texture](../style/kinetic-typography--type-as-texture.md) (`style:kinetic-typography/type-as-texture`) uses this
+- [Variable-font animation](../style/kinetic-typography--variable-font-animation.md) (`style:kinetic-typography/variable-font-animation`) uses this
+- [Limited palette and noir](../style/limited-palette-and-noir.md) (`style:limited-palette-and-noir`) uses this
+- [Silhouette and backlight](../style/limited-palette-and-noir--silhouette-and-backlight.md) (`style:limited-palette-and-noir/silhouette-and-backlight`) uses this
+- [Low poly, voxel and PS1 retro](../style/low-poly-voxel-and-ps1-retro.md) (`style:low-poly-voxel-and-ps1-retro`) uses this
+- [Memphis design](../style/memphis-design.md) (`style:memphis-design`) uses this
+- [Kids TV bumper](../style/memphis-design--kids-tv-bumper.md) (`style:memphis-design/kids-tv-bumper`) uses this
+- [Mid-century modern](../style/mid-century-modern.md) (`style:mid-century-modern`) uses this
+- [Mid-century modern cartoon](../style/mid-century-modern-cartoon.md) (`style:mid-century-modern-cartoon`) uses this
+- [Atomic-age advertising](../style/mid-century-modern-cartoon--atomic-age-advertising.md) (`style:mid-century-modern-cartoon/atomic-age-advertising`) uses this
+- [Jazz title sequence](../style/mid-century-modern-cartoon--jazz-title-sequence.md) (`style:mid-century-modern-cartoon/jazz-title-sequence`) uses this
+- [Limited animation short](../style/mid-century-modern-cartoon--limited-animation-short.md) (`style:mid-century-modern-cartoon/limited-animation-short`) uses this
+- [Textile pattern print](../style/mid-century-modern-cartoon--textile-pattern-print.md) (`style:mid-century-modern-cartoon/textile-pattern-print`) uses this
+- [Cut-out title sequence](../style/mid-century-modern--cutout-title-sequence.md) (`style:mid-century-modern/cutout-title-sequence`) uses this
+- [Limited-animation cartoon](../style/mid-century-modern--limited-animation-cartoon.md) (`style:mid-century-modern/limited-animation-cartoon`) uses this
+- [Motion graphics](../style/motion-graphics.md) (`style:motion-graphics`) uses this
+- [Apple-style product motion](../style/motion-graphics--apple-style-product-motion.md) (`style:motion-graphics/apple-style-product-motion`) uses this
+- [Broadcast package](../style/motion-graphics--broadcast-package.md) (`style:motion-graphics/broadcast-package`) uses this
+- [Liquid motion](../style/motion-graphics--liquid-motion.md) (`style:motion-graphics/liquid-motion`) uses this
+- [Narrow sense: abstract shape animation](../style/motion-graphics--narrow-sense-abstract-shape-animation.md) (`style:motion-graphics/narrow-sense-abstract-shape-animation`) uses this
+- [Shape burst and accent pack](../style/motion-graphics--shape-burst-and-accent-pack.md) (`style:motion-graphics/shape-burst-and-accent-pack`) uses this
+- [Shape morph](../style/motion-graphics--shape-morph.md) (`style:motion-graphics/shape-morph`) uses this
+- [Transition pack](../style/motion-graphics--transition-pack.md) (`style:motion-graphics/transition-pack`) uses this
+- [Op art optical](../style/op-art-optical.md) (`style:op-art-optical`) uses this
+- [Painted, watercolour and matte](../style/painted-watercolour-and-matte.md) (`style:painted-watercolour-and-matte`) uses this
+- [Anime background painting (gouache)](../style/painted-watercolour-and-matte--anime-background-painting-gouache.md) (`style:painted-watercolour-and-matte/anime-background-painting-gouache`) uses this
+- [Ink wash landscape](../style/painted-watercolour-and-matte--ink-wash-landscape.md) (`style:painted-watercolour-and-matte/ink-wash-landscape`) uses this
+- [Storybook illustration](../style/painted-watercolour-and-matte--storybook-illustration.md) (`style:painted-watercolour-and-matte/storybook-illustration`) uses this
+- [Watercolour wash and ink bleed](../style/painted-watercolour-and-matte--watercolour-wash-and-ink-bleed.md) (`style:painted-watercolour-and-matte/watercolour-wash-and-ink-bleed`) uses this
+- [Paper, collage, clay and stop-motion](../style/paper-collage-clay-and-stop-motion.md) (`style:paper-collage-clay-and-stop-motion`) uses this
+- [Mixed-media collage](../style/paper-collage-clay-and-stop-motion--mixed-media-collage.md) (`style:paper-collage-clay-and-stop-motion/mixed-media-collage`) uses this
+- [Pen-and-ink and engraving](../style/pen-and-ink-and-engraving.md) (`style:pen-and-ink-and-engraving`) uses this
+- [Photoreal 3D](../style/photoreal-3d.md) (`style:photoreal-3d`) uses this
+- [Pixel art](../style/pixel-art.md) (`style:pixel-art`) uses this
+- [Pixel scenery loop](../style/pixel-art--pixel-scenery-loop.md) (`style:pixel-art/pixel-scenery-loop`) uses this
+- [Plotter and geometric line art](../style/plotter-and-geometric-line-art.md) (`style:plotter-and-geometric-line-art`) uses this
+- [Geometric construction](../style/plotter-and-geometric-line-art--geometric-construction.md) (`style:plotter-and-geometric-line-art/geometric-construction`) uses this
+- [One-line drawing](../style/plotter-and-geometric-line-art--one-line-drawing.md) (`style:plotter-and-geometric-line-art/one-line-drawing`) uses this
+- [Retro 80s and 90s broadcast](../style/retro-80s-and-90s-broadcast.md) (`style:retro-80s-and-90s-broadcast`) uses this
+- [16-bit console title and attract screen](../style/retro-80s-and-90s-broadcast--16-bit-console-title-and-attract-screen.md) (`style:retro-80s-and-90s-broadcast/16-bit-console-title-and-attract-screen`) uses this
+- [Cable news and information channel](../style/retro-80s-and-90s-broadcast--cable-news-and-information-channel.md) (`style:retro-80s-and-90s-broadcast/cable-news-and-information-channel`) uses this
+- [Home-video and local-ad title card](../style/retro-80s-and-90s-broadcast--home-video-and-local-ad-title-card.md) (`style:retro-80s-and-90s-broadcast/home-video-and-local-ad-title-card`) uses this
+- [Memphis pattern and teen-show opener](../style/retro-80s-and-90s-broadcast--memphis-pattern-and-teen-show-opener.md) (`style:retro-80s-and-90s-broadcast/memphis-pattern-and-teen-show-opener`) uses this
+- [Synthwave sunset and grid](../style/retro-80s-and-90s-broadcast--synthwave-sunset-and-grid.md) (`style:retro-80s-and-90s-broadcast/synthwave-sunset-and-grid`) uses this
+- [Sci-fi and hard surface](../style/sci-fi-and-hard-surface.md) (`style:sci-fi-and-hard-surface`) uses this
+- [Hologram and interface read-out](../style/sci-fi-and-hard-surface--hologram-and-interface-read-out.md) (`style:sci-fi-and-hard-surface/hologram-and-interface-read-out`) uses this
+- [Shader and generative](../style/shader-and-generative.md) (`style:shader-and-generative`) uses this
+- [Flow fields](../style/shader-and-generative--flow-fields.md) (`style:shader-and-generative/flow-fields`) uses this
+- [Generative geometry (code art prints)](../style/shader-and-generative--generative-geometry-code-art-prints.md) (`style:shader-and-generative/generative-geometry-code-art-prints`) uses this
+- [Splat and scanned reality](../style/splat-and-scanned-reality.md) (`style:splat-and-scanned-reality`) uses this
+- [Stained glass and mosaic](../style/stained-glass-and-mosaic.md) (`style:stained-glass-and-mosaic`) uses this
+- [Byzantine gold mosaic](../style/stained-glass-and-mosaic--byzantine-gold-mosaic.md) (`style:stained-glass-and-mosaic/byzantine-gold-mosaic`) uses this
+- [Gothic rose window](../style/stained-glass-and-mosaic--gothic-rose-window.md) (`style:stained-glass-and-mosaic/gothic-rose-window`) uses this
+- [Modern geometric glass](../style/stained-glass-and-mosaic--modern-geometric-glass.md) (`style:stained-glass-and-mosaic/modern-geometric-glass`) uses this
+- [Stencil and spray paint](../style/stencil-and-spray-paint.md) (`style:stencil-and-spray-paint`) uses this
+- [Roller mural](../style/stencil-and-spray-paint--roller-mural.md) (`style:stencil-and-spray-paint/roller-mural`) uses this
+- [Stylized 3D](../style/stylized-3d.md) (`style:stylized-3d`) uses this
+- [Swiss grid typography](../style/swiss-international-grid.md) (`style:swiss-international-grid`) uses this
+- [Grid build motion](../style/swiss-international-grid--grid-build-motion.md) (`style:swiss-international-grid/grid-build-motion`) uses this
+- [Toon and cel](../style/toon-and-cel.md) (`style:toon-and-cel`) uses this
+- [Ukiyo-e and Japanese woodblock](../style/ukiyo-e-and-japanese-woodblock.md) (`style:ukiyo-e-and-japanese-woodblock`) uses this
+- [Actor and beauty bust](../style/ukiyo-e-and-japanese-woodblock--actor-and-beauty-bust.md) (`style:ukiyo-e-and-japanese-woodblock/actor-and-beauty-bust`) uses this
+- [Great wave and weather](../style/ukiyo-e-and-japanese-woodblock--great-wave-and-weather.md) (`style:ukiyo-e-and-japanese-woodblock/great-wave-and-weather`) uses this
+- [Vector display wireframe](../style/vector-display-wireframe.md) (`style:vector-display-wireframe`) uses this
+- [Rigid bodies and contact](../system/rigid-bodies-and-contact.md) (`system:rigid-bodies-and-contact`) uses this
+- [tactile-js](../tool/tactile-js.md) (`tool:tactile-js`) uses this
+- [Pa11y accessibility check](../verifier/pa11y.md) (`verifier:pa11y`) uses this
+
+## Primary sources and limits
+
+These references explain methods and tools. Check the installed version and test your own output.
+
+- [W3C Web Animations timing model](https://www.w3.org/TR/web-animations-1/) · Reviewed 2026-12-12 · For web.capture, compare requested timeline times against a counter and the independent expected position of an animated marker.
+  **Limit** · Advancing an animation clock alone does not demonstrate a painted frame. Check decoded output for repetition and stale content.
+- [HyperFrames rendering guide](https://github.com/heygen-com/hyperframes/blob/main/docs/guides/rendering.mdx) · Reviewed 2026-12-12 · web.capture renders a supplied index.html composition through HyperFrames at the requested fps with browser GPU acceleration disabled. The page sets duration via data-duration.
+  **Limit** · seconds informs distributed scheduling. It cannot trim the page or select a start time. Author scripts must support seeking.

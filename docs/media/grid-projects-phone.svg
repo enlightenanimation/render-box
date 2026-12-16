@@ -1,0 +1,322 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 1954" width="390" height="1954" role="img" aria-labelledby="t" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
+<title id="t">Coverage check: 51 project types in 52 styles</title>
+<style>.s{fill:#ffffff}.p{fill:#191919}.q{fill:#666666}.g{stroke:#e6e6e6;fill:none}.core{fill:#257de0}.works{fill:#257de0;fill-opacity:.5}.rare{fill:#257de0;fill-opacity:.18}.no{fill:none;stroke:#d0d0d0}</style>
+<rect class="s" width="390" height="1954"/>
+<text class="p" x="12" y="22" font-size="14" font-weight="600">Coverage check:</text>
+<text class="p" x="12" y="40" font-size="14" font-weight="600">51 project types in 52 styles</text>
+<rect class="core" x="12" y="54" width="12" height="12" rx="2"/>
+<text class="q" x="29" y="64" font-size="12">Main route</text>
+<rect class="works" x="103" y="54" width="12" height="12" rx="2"/>
+<text class="q" x="120" y="64" font-size="12">Works</text>
+<rect class="rare" x="162" y="54" width="12" height="12" rx="2"/>
+<text class="q" x="179" y="64" font-size="12">Unusual</text>
+<rect class="no" x="233" y="54" width="12" height="12" rx="2"/>
+<text class="q" x="250" y="64" font-size="12">No route</text>
+<text class="p" x="12" y="96" font-size="13">Short film</text>
+<rect class="core" x="12.0" y="102" width="59.1" height="10"/>
+<rect class="works" x="71.1" y="102" width="108.3" height="10"/>
+<rect class="rare" x="179.4" y="102" width="78.8" height="10"/>
+<rect class="g" x="12" y="102" width="256" height="10"/>
+<text class="q" x="378" y="111" font-size="12" text-anchor="end">50/52</text>
+<text class="p" x="12" y="132" font-size="13">Scene with people</text>
+<rect class="core" x="12.0" y="138" width="39.4" height="10"/>
+<rect class="works" x="51.4" y="138" width="123.1" height="10"/>
+<rect class="rare" x="174.5" y="138" width="73.8" height="10"/>
+<rect class="g" x="12" y="138" width="256" height="10"/>
+<text class="q" x="378" y="147" font-size="12" text-anchor="end">48/52</text>
+<text class="p" x="12" y="168" font-size="13">Talking presenter</text>
+<rect class="core" x="12.0" y="174" width="34.5" height="10"/>
+<rect class="works" x="46.5" y="174" width="78.8" height="10"/>
+<rect class="rare" x="125.2" y="174" width="103.4" height="10"/>
+<rect class="g" x="12" y="174" width="256" height="10"/>
+<text class="q" x="378" y="183" font-size="12" text-anchor="end">44/52</text>
+<text class="p" x="12" y="204" font-size="13">Social short with captions</text>
+<rect class="core" x="12.0" y="210" width="59.1" height="10"/>
+<rect class="works" x="71.1" y="210" width="103.4" height="10"/>
+<rect class="rare" x="174.5" y="210" width="83.7" height="10"/>
+<rect class="g" x="12" y="210" width="256" height="10"/>
+<text class="q" x="378" y="219" font-size="12" text-anchor="end">50/52</text>
+<text class="p" x="12" y="240" font-size="13">Music video</text>
+<rect class="core" x="12.0" y="246" width="118.2" height="10"/>
+<rect class="works" x="130.2" y="246" width="88.6" height="10"/>
+<rect class="rare" x="218.8" y="246" width="49.2" height="10"/>
+<rect class="g" x="12" y="246" width="256" height="10"/>
+<text class="q" x="378" y="255" font-size="12" text-anchor="end">52/52</text>
+<text class="p" x="12" y="276" font-size="13">Audio visualizer and lyric video</text>
+<rect class="core" x="12.0" y="282" width="64.0" height="10"/>
+<rect class="works" x="76.0" y="282" width="147.7" height="10"/>
+<rect class="rare" x="223.7" y="282" width="44.3" height="10"/>
+<rect class="g" x="12" y="282" width="256" height="10"/>
+<text class="q" x="378" y="291" font-size="12" text-anchor="end">52/52</text>
+<text class="p" x="12" y="312" font-size="13">Product ad</text>
+<rect class="core" x="12.0" y="318" width="59.1" height="10"/>
+<rect class="works" x="71.1" y="318" width="113.2" height="10"/>
+<rect class="rare" x="184.3" y="318" width="83.7" height="10"/>
+<rect class="g" x="12" y="318" width="256" height="10"/>
+<text class="q" x="378" y="327" font-size="12" text-anchor="end">52/52</text>
+<text class="p" x="12" y="348" font-size="13">App and website demo</text>
+<rect class="core" x="12.0" y="354" width="39.4" height="10"/>
+<rect class="works" x="51.4" y="354" width="83.7" height="10"/>
+<rect class="rare" x="135.1" y="354" width="88.6" height="10"/>
+<rect class="g" x="12" y="354" width="256" height="10"/>
+<text class="q" x="378" y="363" font-size="12" text-anchor="end">43/52</text>
+<text class="p" x="12" y="384" font-size="13">Explainer</text>
+<rect class="core" x="12.0" y="390" width="44.3" height="10"/>
+<rect class="works" x="56.3" y="390" width="93.5" height="10"/>
+<rect class="rare" x="149.8" y="390" width="118.2" height="10"/>
+<rect class="g" x="12" y="390" width="256" height="10"/>
+<text class="q" x="378" y="399" font-size="12" text-anchor="end">52/52</text>
+<text class="p" x="12" y="420" font-size="13">Data and documentary story</text>
+<rect class="core" x="12.0" y="426" width="54.2" height="10"/>
+<rect class="works" x="66.2" y="426" width="137.8" height="10"/>
+<rect class="rare" x="204.0" y="426" width="54.2" height="10"/>
+<rect class="g" x="12" y="426" width="256" height="10"/>
+<text class="q" x="378" y="435" font-size="12" text-anchor="end">50/52</text>
+<text class="p" x="12" y="456" font-size="13">Channel and broadcast package</text>
+<rect class="core" x="12.0" y="462" width="68.9" height="10"/>
+<rect class="works" x="80.9" y="462" width="98.5" height="10"/>
+<rect class="rare" x="179.4" y="462" width="78.8" height="10"/>
+<rect class="g" x="12" y="462" width="256" height="10"/>
+<text class="q" x="378" y="471" font-size="12" text-anchor="end">50/52</text>
+<text class="p" x="12" y="492" font-size="13">Title and logo sting</text>
+<rect class="core" x="12.0" y="498" width="103.4" height="10"/>
+<rect class="works" x="115.4" y="498" width="98.5" height="10"/>
+<rect class="rare" x="213.8" y="498" width="54.2" height="10"/>
+<rect class="g" x="12" y="498" width="256" height="10"/>
+<text class="q" x="378" y="507" font-size="12" text-anchor="end">52/52</text>
+<text class="p" x="12" y="528" font-size="13">Templated batch video</text>
+<rect class="core" x="12.0" y="534" width="54.2" height="10"/>
+<rect class="works" x="66.2" y="534" width="93.5" height="10"/>
+<rect class="rare" x="159.7" y="534" width="78.8" height="10"/>
+<rect class="g" x="12" y="534" width="256" height="10"/>
+<text class="q" x="378" y="543" font-size="12" text-anchor="end">46/52</text>
+<text class="p" x="12" y="564" font-size="13">Game trailer and store capsule</text>
+<rect class="core" x="12.0" y="570" width="54.2" height="10"/>
+<rect class="works" x="66.2" y="570" width="118.2" height="10"/>
+<rect class="rare" x="184.3" y="570" width="78.8" height="10"/>
+<rect class="g" x="12" y="570" width="256" height="10"/>
+<text class="q" x="378" y="579" font-size="12" text-anchor="end">51/52</text>
+<text class="p" x="12" y="600" font-size="13">Architecture and interior walkthrough</text>
+<rect class="core" x="12.0" y="606" width="9.8" height="10"/>
+<rect class="works" x="21.8" y="606" width="152.6" height="10"/>
+<rect class="rare" x="174.5" y="606" width="78.8" height="10"/>
+<rect class="g" x="12" y="606" width="256" height="10"/>
+<text class="q" x="378" y="615" font-size="12" text-anchor="end">49/52</text>
+<text class="p" x="12" y="636" font-size="13">Key art, poster and cover still</text>
+<rect class="core" x="12.0" y="642" width="147.7" height="10"/>
+<rect class="works" x="159.7" y="642" width="98.5" height="10"/>
+<rect class="rare" x="258.2" y="642" width="4.9" height="10"/>
+<rect class="g" x="12" y="642" width="256" height="10"/>
+<text class="q" x="378" y="651" font-size="12" text-anchor="end">51/52</text>
+<text class="p" x="12" y="672" font-size="13">Seamless loop and generative artwork</text>
+<rect class="core" x="12.0" y="678" width="68.9" height="10"/>
+<rect class="works" x="80.9" y="678" width="152.6" height="10"/>
+<rect class="rare" x="233.5" y="678" width="34.5" height="10"/>
+<rect class="g" x="12" y="678" width="256" height="10"/>
+<text class="q" x="378" y="687" font-size="12" text-anchor="end">52/52</text>
+<text class="p" x="12" y="708" font-size="13">Interactive piece</text>
+<rect class="core" x="12.0" y="714" width="29.5" height="10"/>
+<rect class="works" x="41.5" y="714" width="118.2" height="10"/>
+<rect class="rare" x="159.7" y="714" width="108.3" height="10"/>
+<rect class="g" x="12" y="714" width="256" height="10"/>
+<text class="q" x="378" y="723" font-size="12" text-anchor="end">52/52</text>
+<text class="p" x="12" y="744" font-size="13">Character showcase and turnaround</text>
+<rect class="core" x="12.0" y="750" width="54.2" height="10"/>
+<rect class="works" x="66.2" y="750" width="108.3" height="10"/>
+<rect class="rare" x="174.5" y="750" width="83.7" height="10"/>
+<rect class="g" x="12" y="750" width="256" height="10"/>
+<text class="q" x="378" y="759" font-size="12" text-anchor="end">50/52</text>
+<text class="p" x="12" y="780" font-size="13">Rigged character and motion cycle</text>
+<rect class="core" x="12.0" y="786" width="34.5" height="10"/>
+<rect class="works" x="46.5" y="786" width="93.5" height="10"/>
+<rect class="rare" x="140.0" y="786" width="123.1" height="10"/>
+<rect class="g" x="12" y="786" width="256" height="10"/>
+<text class="q" x="378" y="795" font-size="12" text-anchor="end">51/52</text>
+<text class="p" x="12" y="816" font-size="13">Environment and diorama</text>
+<rect class="core" x="12.0" y="822" width="39.4" height="10"/>
+<rect class="works" x="51.4" y="822" width="152.6" height="10"/>
+<rect class="rare" x="204.0" y="822" width="54.2" height="10"/>
+<rect class="g" x="12" y="822" width="256" height="10"/>
+<text class="q" x="378" y="831" font-size="12" text-anchor="end">50/52</text>
+<text class="p" x="12" y="852" font-size="13">3D game-ready model and prop</text>
+<rect class="core" x="12.0" y="858" width="44.3" height="10"/>
+<rect class="works" x="56.3" y="858" width="34.5" height="10"/>
+<rect class="rare" x="90.8" y="858" width="98.5" height="10"/>
+<rect class="g" x="12" y="858" width="256" height="10"/>
+<text class="q" x="378" y="867" font-size="12" text-anchor="end">36/52</text>
+<text class="p" x="12" y="888" font-size="13">2D sprite, tileset and UI kit</text>
+<rect class="core" x="12.0" y="894" width="29.5" height="10"/>
+<rect class="works" x="41.5" y="894" width="103.4" height="10"/>
+<rect class="rare" x="144.9" y="894" width="83.7" height="10"/>
+<rect class="g" x="12" y="894" width="256" height="10"/>
+<text class="q" x="378" y="903" font-size="12" text-anchor="end">44/52</text>
+<text class="p" x="12" y="924" font-size="13">Simulation study</text>
+<rect class="core" x="12.0" y="930" width="39.4" height="10"/>
+<rect class="works" x="51.4" y="930" width="113.2" height="10"/>
+<rect class="rare" x="164.6" y="930" width="103.4" height="10"/>
+<rect class="g" x="12" y="930" width="256" height="10"/>
+<text class="q" x="378" y="939" font-size="12" text-anchor="end">52/52</text>
+<text class="p" x="12" y="960" font-size="13">VFX shot on footage</text>
+<rect class="core" x="12.0" y="966" width="39.4" height="10"/>
+<rect class="works" x="51.4" y="966" width="78.8" height="10"/>
+<rect class="rare" x="130.2" y="966" width="128.0" height="10"/>
+<rect class="g" x="12" y="966" width="256" height="10"/>
+<text class="q" x="378" y="975" font-size="12" text-anchor="end">50/52</text>
+<text class="p" x="12" y="996" font-size="13">Screen or sign replacement</text>
+<rect class="core" x="12.0" y="1002" width="19.7" height="10"/>
+<rect class="works" x="31.7" y="1002" width="108.3" height="10"/>
+<rect class="rare" x="140.0" y="1002" width="118.2" height="10"/>
+<rect class="g" x="12" y="1002" width="256" height="10"/>
+<text class="q" x="378" y="1011" font-size="12" text-anchor="end">50/52</text>
+<text class="p" x="12" y="1032" font-size="13">Showreel, breakdown and tool demo</text>
+<rect class="core" x="12.0" y="1038" width="64.0" height="10"/>
+<rect class="works" x="76.0" y="1038" width="137.8" height="10"/>
+<rect class="rare" x="213.8" y="1038" width="54.2" height="10"/>
+<rect class="g" x="12" y="1038" width="256" height="10"/>
+<text class="q" x="378" y="1047" font-size="12" text-anchor="end">52/52</text>
+<text class="p" x="12" y="1068" font-size="13">Game VFX and particle effect</text>
+<rect class="core" x="12.0" y="1074" width="39.4" height="10"/>
+<rect class="works" x="51.4" y="1074" width="128.0" height="10"/>
+<rect class="rare" x="179.4" y="1074" width="83.7" height="10"/>
+<rect class="g" x="12" y="1074" width="256" height="10"/>
+<text class="q" x="378" y="1083" font-size="12" text-anchor="end">51/52</text>
+<text class="p" x="12" y="1104" font-size="13">Infographic and diagram</text>
+<rect class="core" x="12.0" y="1110" width="64.0" height="10"/>
+<rect class="works" x="76.0" y="1110" width="103.4" height="10"/>
+<rect class="rare" x="179.4" y="1110" width="64.0" height="10"/>
+<rect class="g" x="12" y="1110" width="256" height="10"/>
+<text class="q" x="378" y="1119" font-size="12" text-anchor="end">47/52</text>
+<text class="p" x="12" y="1140" font-size="13">3D print and CAD part</text>
+<rect class="core" x="12.0" y="1146" width="19.7" height="10"/>
+<rect class="works" x="31.7" y="1146" width="59.1" height="10"/>
+<rect class="rare" x="90.8" y="1146" width="152.6" height="10"/>
+<rect class="g" x="12" y="1146" width="256" height="10"/>
+<text class="q" x="378" y="1155" font-size="12" text-anchor="end">47/52</text>
+<text class="p" x="12" y="1176" font-size="13">Playable game prototype</text>
+<rect class="core" x="12.0" y="1182" width="39.4" height="10"/>
+<rect class="works" x="51.4" y="1182" width="103.4" height="10"/>
+<rect class="rare" x="154.8" y="1182" width="113.2" height="10"/>
+<rect class="g" x="12" y="1182" width="256" height="10"/>
+<text class="q" x="378" y="1191" font-size="12" text-anchor="end">52/52</text>
+<text class="p" x="12" y="1212" font-size="13">UI screen and design system</text>
+<rect class="core" x="12.0" y="1218" width="49.2" height="10"/>
+<rect class="works" x="61.2" y="1218" width="83.7" height="10"/>
+<rect class="rare" x="144.9" y="1218" width="93.5" height="10"/>
+<rect class="g" x="12" y="1218" width="256" height="10"/>
+<text class="q" x="378" y="1227" font-size="12" text-anchor="end">46/52</text>
+<text class="p" x="12" y="1248" font-size="13">Slide deck and presentation</text>
+<rect class="core" x="12.0" y="1254" width="44.3" height="10"/>
+<rect class="works" x="56.3" y="1254" width="118.2" height="10"/>
+<rect class="rare" x="174.5" y="1254" width="64.0" height="10"/>
+<rect class="g" x="12" y="1254" width="256" height="10"/>
+<text class="q" x="378" y="1263" font-size="12" text-anchor="end">46/52</text>
+<text class="p" x="12" y="1284" font-size="13">Investor pitch film</text>
+<rect class="core" x="12.0" y="1290" width="54.2" height="10"/>
+<rect class="works" x="66.2" y="1290" width="128.0" height="10"/>
+<rect class="rare" x="194.2" y="1290" width="73.8" height="10"/>
+<rect class="g" x="12" y="1290" width="256" height="10"/>
+<text class="q" x="378" y="1299" font-size="12" text-anchor="end">52/52</text>
+<text class="p" x="12" y="1320" font-size="13">Screen tutorial</text>
+<rect class="core" x="12.0" y="1326" width="19.7" height="10"/>
+<rect class="works" x="31.7" y="1326" width="88.6" height="10"/>
+<rect class="rare" x="120.3" y="1326" width="142.8" height="10"/>
+<rect class="g" x="12" y="1326" width="256" height="10"/>
+<text class="q" x="378" y="1335" font-size="12" text-anchor="end">51/52</text>
+<text class="p" x="12" y="1356" font-size="13">Assembly and instruction guide</text>
+<rect class="core" x="12.0" y="1362" width="73.8" height="10"/>
+<rect class="works" x="85.8" y="1362" width="108.3" height="10"/>
+<rect class="rare" x="194.2" y="1362" width="68.9" height="10"/>
+<rect class="g" x="12" y="1362" width="256" height="10"/>
+<text class="q" x="378" y="1371" font-size="12" text-anchor="end">51/52</text>
+<text class="p" x="12" y="1392" font-size="13">Route and journey map</text>
+<rect class="core" x="12.0" y="1398" width="83.7" height="10"/>
+<rect class="works" x="95.7" y="1398" width="118.2" height="10"/>
+<rect class="rare" x="213.8" y="1398" width="54.2" height="10"/>
+<rect class="g" x="12" y="1398" width="256" height="10"/>
+<text class="q" x="378" y="1407" font-size="12" text-anchor="end">52/52</text>
+<text class="p" x="12" y="1428" font-size="13">Packaging and label design</text>
+<rect class="core" x="12.0" y="1434" width="103.4" height="10"/>
+<rect class="works" x="115.4" y="1434" width="103.4" height="10"/>
+<rect class="rare" x="218.8" y="1434" width="49.2" height="10"/>
+<rect class="g" x="12" y="1434" width="256" height="10"/>
+<text class="q" x="378" y="1443" font-size="12" text-anchor="end">52/52</text>
+<text class="p" x="12" y="1464" font-size="13">Brand identity and style guide</text>
+<rect class="core" x="12.0" y="1470" width="88.6" height="10"/>
+<rect class="works" x="100.6" y="1470" width="93.5" height="10"/>
+<rect class="rare" x="194.2" y="1470" width="54.2" height="10"/>
+<rect class="g" x="12" y="1470" width="256" height="10"/>
+<text class="q" x="378" y="1479" font-size="12" text-anchor="end">48/52</text>
+<text class="p" x="12" y="1500" font-size="13">Motion comic</text>
+<rect class="core" x="12.0" y="1506" width="59.1" height="10"/>
+<rect class="works" x="71.1" y="1506" width="83.7" height="10"/>
+<rect class="rare" x="154.8" y="1506" width="103.4" height="10"/>
+<rect class="g" x="12" y="1506" width="256" height="10"/>
+<text class="q" x="378" y="1515" font-size="12" text-anchor="end">50/52</text>
+<text class="p" x="12" y="1536" font-size="13">Sticker and emoji pack</text>
+<rect class="core" x="12.0" y="1542" width="49.2" height="10"/>
+<rect class="works" x="61.2" y="1542" width="93.5" height="10"/>
+<rect class="rare" x="154.8" y="1542" width="83.7" height="10"/>
+<rect class="g" x="12" y="1542" width="256" height="10"/>
+<text class="q" x="378" y="1551" font-size="12" text-anchor="end">46/52</text>
+<text class="p" x="12" y="1572" font-size="13">Comic page and webtoon strip</text>
+<rect class="core" x="12.0" y="1578" width="108.3" height="10"/>
+<rect class="works" x="120.3" y="1578" width="54.2" height="10"/>
+<rect class="rare" x="174.5" y="1578" width="49.2" height="10"/>
+<rect class="g" x="12" y="1578" width="256" height="10"/>
+<text class="q" x="378" y="1587" font-size="12" text-anchor="end">43/52</text>
+<text class="p" x="12" y="1608" font-size="13">Card game deck</text>
+<rect class="core" x="12.0" y="1614" width="88.6" height="10"/>
+<rect class="works" x="100.6" y="1614" width="83.7" height="10"/>
+<rect class="rare" x="184.3" y="1614" width="44.3" height="10"/>
+<rect class="g" x="12" y="1614" width="256" height="10"/>
+<text class="q" x="378" y="1623" font-size="12" text-anchor="end">44/52</text>
+<text class="p" x="12" y="1644" font-size="13">VJ loop set</text>
+<rect class="core" x="12.0" y="1650" width="49.2" height="10"/>
+<rect class="works" x="61.2" y="1650" width="88.6" height="10"/>
+<rect class="rare" x="149.8" y="1650" width="118.2" height="10"/>
+<rect class="g" x="12" y="1650" width="256" height="10"/>
+<text class="q" x="378" y="1659" font-size="12" text-anchor="end">52/52</text>
+<text class="p" x="12" y="1680" font-size="13">Title sequence and credits</text>
+<rect class="core" x="12.0" y="1686" width="88.6" height="10"/>
+<rect class="works" x="100.6" y="1686" width="118.2" height="10"/>
+<rect class="rare" x="218.8" y="1686" width="49.2" height="10"/>
+<rect class="g" x="12" y="1686" width="256" height="10"/>
+<text class="q" x="378" y="1695" font-size="12" text-anchor="end">52/52</text>
+<text class="p" x="12" y="1716" font-size="13">Scientific dataset visualization</text>
+<rect class="core" x="12.0" y="1722" width="54.2" height="10"/>
+<rect class="works" x="66.2" y="1722" width="108.3" height="10"/>
+<rect class="rare" x="174.5" y="1722" width="78.8" height="10"/>
+<rect class="g" x="12" y="1722" width="256" height="10"/>
+<text class="q" x="378" y="1731" font-size="12" text-anchor="end">49/52</text>
+<text class="p" x="12" y="1752" font-size="13">Exploded-view assembly film</text>
+<rect class="core" x="12.0" y="1758" width="73.8" height="10"/>
+<rect class="works" x="85.8" y="1758" width="108.3" height="10"/>
+<rect class="rare" x="194.2" y="1758" width="64.0" height="10"/>
+<rect class="g" x="12" y="1758" width="256" height="10"/>
+<text class="q" x="378" y="1767" font-size="12" text-anchor="end">50/52</text>
+<text class="p" x="12" y="1788" font-size="13">Physics experiment explainer</text>
+<rect class="core" x="12.0" y="1794" width="34.5" height="10"/>
+<rect class="works" x="46.5" y="1794" width="132.9" height="10"/>
+<rect class="rare" x="179.4" y="1794" width="83.7" height="10"/>
+<rect class="g" x="12" y="1794" width="256" height="10"/>
+<text class="q" x="378" y="1803" font-size="12" text-anchor="end">51/52</text>
+<text class="p" x="12" y="1824" font-size="13">Map story and terrain flythrough</text>
+<rect class="core" x="12.0" y="1830" width="59.1" height="10"/>
+<rect class="works" x="71.1" y="1830" width="147.7" height="10"/>
+<rect class="rare" x="218.8" y="1830" width="39.4" height="10"/>
+<rect class="g" x="12" y="1830" width="256" height="10"/>
+<text class="q" x="378" y="1839" font-size="12" text-anchor="end">50/52</text>
+<text class="p" x="12" y="1860" font-size="13">Museum object study</text>
+<rect class="core" x="12.0" y="1866" width="39.4" height="10"/>
+<rect class="works" x="51.4" y="1866" width="123.1" height="10"/>
+<rect class="rare" x="174.5" y="1866" width="78.8" height="10"/>
+<rect class="g" x="12" y="1866" width="256" height="10"/>
+<text class="q" x="378" y="1875" font-size="12" text-anchor="end">49/52</text>
+<text class="p" x="12" y="1896" font-size="13">Molecular and cellular animation</text>
+<rect class="core" x="12.0" y="1902" width="39.4" height="10"/>
+<rect class="works" x="51.4" y="1902" width="137.8" height="10"/>
+<rect class="rare" x="189.2" y="1902" width="64.0" height="10"/>
+<rect class="g" x="12" y="1902" width="256" height="10"/>
+<text class="q" x="378" y="1911" font-size="12" text-anchor="end">49/52</text>
+<text class="q" x="12" y="1942" font-size="12">Each bar: the styles with a written route; darker = more common.</text>
+</svg>

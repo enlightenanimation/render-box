@@ -1,0 +1,19 @@
+{
+ "op": "ffmpeg.run",
+ "opVersion": 2,
+ "params": {
+  "args": [
+   "-i",
+   "in/take03.wav",
+   "-af",
+   "adelay=600:all=1,apad=whole_dur=12",
+   "-ar",
+   "48000",
+   "-ac",
+   "1",
+   "-c:a",
+   "pcm_s24le",
+   "out/line_padded.wav"
+  ]
+ }
+}

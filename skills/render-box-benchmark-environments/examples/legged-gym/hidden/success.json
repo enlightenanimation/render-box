@@ -1,0 +1,100 @@
+{
+ "kind": "render.predicate.v1",
+ "form": "weighted mean of bounded terms (ours): the original's terms are kept as prose under native; the velocity command is fixed at 0.5 m/s forward",
+ "reward": [
+  {
+   "atom": "velocity",
+   "a": "body:trunk",
+   "axis": "x",
+   "tolerance": {
+    "lo": 0.5,
+    "hi": 0.5,
+    "margin": 0.5
+   },
+   "weight": 1.0
+  },
+  {
+   "atom": "spin",
+   "a": "body:trunk",
+   "tolerance": {
+    "lo": null,
+    "hi": 0.0,
+    "margin": 2.0
+   },
+   "weight": 0.5
+  },
+  {
+   "atom": "up",
+   "a": "body:trunk",
+   "tolerance": {
+    "lo": 0.9,
+    "hi": null,
+    "margin": 0.9
+   },
+   "weight": 0.5
+  },
+  {
+   "atom": "control",
+   "tolerance": {
+    "lo": null,
+    "hi": 0.0,
+    "margin": 1.0
+   },
+   "weight": 0.01
+  }
+ ],
+ "terminate": {
+  "atom": "up",
+  "a": "body:trunk",
+  "lt": 0.0
+ },
+ "native": {
+  "metric": "mean_return",
+  "reward": {
+   "sum": [
+    {
+     "term": "tracking_lin_vel",
+     "weight": 1.0
+    },
+    {
+     "term": "tracking_ang_vel",
+     "weight": 0.5
+    },
+    {
+     "term": "lin_vel_z",
+     "weight": -2.0
+    },
+    {
+     "term": "ang_vel_xy",
+     "weight": -0.05
+    },
+    {
+     "term": "torques",
+     "weight": -0.0002
+    },
+    {
+     "term": "action_rate",
+     "weight": -0.01
+    },
+    {
+     "term": "feet_air_time",
+     "weight": 1.0
+    },
+    {
+     "term": "collision",
+     "weight": -1.0
+    }
+   ],
+   "tracking_sigma": 0.25,
+   "times_dt": true
+  },
+  "terminate": {
+   "or": [
+    "a body other than a foot touches the ground",
+    "base upside down"
+   ]
+  },
+  "score": "mean over episodes of (not fallen) x (1 - tracking error), as verify.py computes",
+  "read": "legged_gym/envs/base/legged_robot_config.py:133-145: tracking_lin_vel 1.0, tracking_ang_vel 0.5, lin_vel_z -2.0, ang_vel_xy -0.05, feet_air_time 1.0, collision -1.0, action_rate -0.01, and also dof_acc -2.5e-7; the base torques weight is -0.00001, so -0.0002 above is a robot config's override (unverified which); decimation 4 (:97), dt 0.005 (:184), episode_length_s 20 (:41) (read 13 Dec 2026)"
+ }
+}

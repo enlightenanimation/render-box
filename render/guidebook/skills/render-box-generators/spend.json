@@ -1,0 +1,11 @@
+{
+  "cost_cap_usd": 120.0,
+  "currency": "USD",
+  "spent_usd": 32.37,
+  "pending_usd": 0.0,
+  "lines": [
+    {"at": "2026-11-27T10:04:40Z", "shot": "S07", "item": "c1-c3 drafts, Omni 360p, 3 x 7 s", "estimate_usd": 0.48, "charged_usd": 0.48, "status": "charged", "approval": "S07 set"},
+    {"at": "2026-11-27T10:31:05Z", "shot": "S07", "item": "c2 final, Omni 720p, 7 s", "estimate_usd": 0.49, "charged_usd": 0.49, "status": "charged", "approval": "S07 set"}
+  ],
+  "rule": "Before a call: if spent_usd + pending_usd + estimate > cost_cap_usd, stop and ask. Move each line from pending to charged with the provider's figure."
+}

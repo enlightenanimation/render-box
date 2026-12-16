@@ -1,0 +1,28 @@
+The light set's robotics tools: the physics ops' companion tools
+
+Installed unmodified from PyPI into /opt/tools/gfx (the venv of the image's one MuJoCo, 4.1.0) with --no-deps, each
+at the version images/render_cpu.sh pins. Each wheel's own licence text is in its .dist-info folder, where
+the wheel carries one; the declared licence of each is below (read from the package's metadata and repository).
+
+- pin 4.1.0 and libpinocchio 4.1.0 (Pinocchio, https://github.com/stack-of-tasks/pinocchio): BSD-3-Clause
+- coal 3.0.3 and libcoal 3.0.3 (https://github.com/coal-library/coal): BSD-3-Clause
+- eigenpy 3.13.0 and cmeel 0.62.0: BSD-2-Clause
+- the C++ libraries Pinocchio's cmeel wheels carry: cmeel-boost 1.90.0 (Boost, BSL-1.0), cmeel-urdfdom 6.0.0
+  (BSD-3-Clause), cmeel-console-bridge 1.0.2.3 (Zlib), cmeel-tinyxml2 11.0.0 (Zlib), cmeel-assimp 6.0.5 (BSD-3-Clause),
+  cmeel-octomap 1.10.0 (BSD-3-Clause), cmeel-qhull 8.0.2.1 (Qhull), cmeel-zlib 1.3.2 (Zlib)
+- mink 1.4.0 (https://github.com/kevinzakka/mink): Apache-2.0
+- qpsolvers 4.13.0: LGPL-3.0-or-later, used unmodified as a separate Python package; daqp 0.12.0: MIT
+- gymnasium 1.4.0 and farama-notifications 0.0.6 (Farama Foundation): MIT
+- cloudpickle 3.1.3: BSD-3-Clause; six 1.17.0: MIT; lxml 6.2.1: BSD-3-Clause
+- yourdfpy 0.0.60: MIT
+- robosuite 1.5.2 (https://github.com/ARISE-Initiative/robosuite): MIT. It is carried for its MJCF robot and object
+  assets and is never imported: its simulation dependencies (numba, OpenCV, input devices) are not installed.
+
+SciPy, typing-extensions and PyYAML, which they use, are mesh.collision's rows in the same venv and are not
+reinstalled here.
+
+And from Ubuntu 24.04's archive: mesa-vulkan-drivers (Mesa's lavapipe, the CPU Vulkan driver MuJoCo's Filament
+renderer runs on): MIT, its copyright file at /usr/share/doc/mesa-vulkan-drivers/copyright.
+
+No research-only, non-commercial or AGPL licence is among them. The physics ops' verification frames use MuJoCo's
+own EGL renderer (Apache-2.0); the rest is available to scripts run by sandbox.run, in the gfx venv.

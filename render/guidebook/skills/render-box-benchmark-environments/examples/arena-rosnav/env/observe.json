@@ -1,0 +1,38 @@
+{
+ "keys": [
+  {
+   "name": "jackal_pos",
+   "read": "body:jackal/pos.xy",
+   "dim": 2
+  },
+  {
+   "name": "yaw",
+   "read": "joint:jackal_yaw/qpos",
+   "dim": 1
+  },
+  {
+   "name": "goal",
+   "read": "site:goal/pos.xy",
+   "dim": 2
+  },
+  {
+   "name": "scan",
+   "lidar": {
+    "from": "body:jackal",
+    "to": [
+     "body:obstacle_0",
+     "body:obstacle_1",
+     "body:obstacle_2",
+     "body:obstacle_3",
+     "body:obstacle_4",
+     "body:obstacle_5",
+     "body:obstacle_6",
+     "body:obstacle_7"
+    ],
+    "bins": 36,
+    "max": 5.0
+   },
+   "dim": 36
+  }
+ ]
+}

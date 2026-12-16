@@ -1,0 +1,16 @@
+<template>
+<style>#root{position:absolute;inset:0;overflow:hidden}canvas{display:block}</style>
+<div id="root" data-composition-id="scene0" data-width="1920" data-height="1080" data-duration="8">
+  <canvas id="cv" width="1920" height="1080"></canvas>
+</div>
+<script>(() => {
+  const canvas = document.getElementById('cv');   // renderAt takes its own 2D or WebGL context from it
+  const seconds = 8;                       // the same number as data-duration
+  let now = 0;
+  const draw = (t) => { now = t; window.renderAt(canvas, t + window.SHOT.start); };
+  const tl = window.__hfPlain(seconds, draw);
+  window.addEventListener('hf-seek', () => draw(now));
+  draw(0);
+  window.__timelines['scene0'] = tl;
+})();</script>
+</template>

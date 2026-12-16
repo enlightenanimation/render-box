@@ -1,0 +1,83 @@
+{
+ "robot": "sawyer (hand only)",
+ "notes": "action_scale 1/100 and the mocap bounds are the original's; the gripper sign map is unverified",
+ "actuators": [
+  "act_r_close",
+  "act_l_close"
+ ],
+ "controller": {
+  "type": "mocap_weld",
+  "mocap_body": "mocap",
+  "action": "delta_xyz",
+  "action_scale": 0.01,
+  "clip_low": [
+   -0.2,
+   0.5,
+   0.06
+  ],
+  "clip_high": [
+   0.2,
+   0.7,
+   0.6
+  ],
+  "mocap": "mocap"
+ },
+ "action": {
+  "low": [
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0
+  ],
+  "high": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "base": "hand",
+ "end_effector": "tcp",
+ "native": {
+  "controller": {
+   "type": "mocap_weld",
+   "mocap_body": "mocap",
+   "action": "delta_xyz",
+   "action_scale": 0.01,
+   "clip_low": [
+    -0.2,
+    0.5,
+    0.06
+   ],
+   "clip_high": [
+    0.2,
+    0.7,
+    0.6
+   ]
+  },
+  "action": {
+   "low": [
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "high": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "gripper": {
+   "actuators": [
+    0,
+    1
+   ],
+   "map": "a[3] to ctrl[0], -a[3] to ctrl[1]"
+  },
+  "end_effector_site": "tcp"
+ }
+}

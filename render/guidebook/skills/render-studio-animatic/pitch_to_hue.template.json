@@ -1,0 +1,12 @@
+{
+  "schema": "studio.curve.v1",
+  "name": "pitch_to_hue",
+  "drives": "the lamp's light colour in every route A and E shot that shows it",
+  "from": {"midi_track": "motif", "unit": "midi_pitch"},
+  "to": {"unit": "hue_deg"},
+  "interpolation": "linear",
+  "points": [[55, 20], [60, 30], [67, 38], [72, 45]],
+  "outside": "clamp",
+  "smoothing_frames": 6,
+  "checked_later_by": "picture hue_follow: per-frame measured hue against the hue this curve gives for the locked MIDI"
+}

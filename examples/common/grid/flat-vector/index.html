@@ -1,0 +1,48 @@
+<!doctype html>
+<!-- Flat vector first test: one square slides in and settles with overshoot. 512 x 512, 2 s. -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #F4EFE6; }
+  svg { display: block; }
+  /* Scale and rotate about each part's own centre, not the SVG origin. */
+  #card, #dot { transform-box: fill-box; transform-origin: center; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="main" data-width="512" data-height="512" data-duration="2">
+  <svg width="512" height="512" viewBox="0 0 512 512">
+    <rect id="card" x="176" y="176" width="160" height="160" rx="24" fill="#2B59C3"/>
+    <circle id="dot" cx="256" cy="256" r="18" fill="#F2B134"/>
+  </svg>
+</div>
+<script>
+  // Every value comes from the seek time; nothing autoplays and nothing reads the clock.
+  const card = document.getElementById('card');
+  const dot = document.getElementById('dot');
+  const ease = 'cubic-bezier(0.2, 0.9, 0.2, 1.15)';            // fast in, long settle, small overshoot
+  const anims = [
+    card.animate(
+      [{ transform: 'translateX(-360px) scale(0.6)' }, { transform: 'translateX(0px) scale(1)' }],
+      { duration: 900, easing: ease, fill: 'both' }),
+    dot.animate(
+      [{ transform: 'scale(0)' }, { transform: 'scale(1)' }],
+      { duration: 400, delay: 700, easing: ease, fill: 'both' })  // staggered 60 to 80 ms after the card lands
+  ];
+  anims.forEach(a => a.pause());
+  function seek(t) { anims.forEach(a => { a.currentTime = t * 1000; }); }
+  // Same shape as the other page examples in this folder (seek, time, duration, pause, play, paused).
+  // unverified: which of these methods the capture actually calls
+  let now = 0;
+  const tl = {
+    seek(v) { now = Math.max(0, Math.min(Number(v) || 0, 2)); seek(now); return tl; },
+    time(v) { return v === undefined ? now : tl.seek(v); },
+    duration() { return 2; }, pause() { return tl; }, play() { return tl; }, paused() { return true; }
+  };
+  window.__timelines = window.__timelines || {};
+  window.__timelines['main'] = tl;
+  seek(0);
+</script>
+</body>
+</html>

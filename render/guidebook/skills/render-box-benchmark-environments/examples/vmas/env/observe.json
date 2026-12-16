@@ -1,0 +1,36 @@
+{
+ "keys": [
+  {
+   "name": "agent_0_pos",
+   "read": "body:agent_0/pos.xy",
+   "dim": 2
+  },
+  {
+   "name": "agent_1_pos",
+   "read": "body:agent_1/pos.xy",
+   "dim": 2
+  },
+  {
+   "name": "goal_0",
+   "read": "site:goal_0/pos.xy",
+   "dim": 2
+  },
+  {
+   "name": "goal_1",
+   "read": "site:goal_1/pos.xy",
+   "dim": 2
+  },
+  {
+   "name": "lidar_0",
+   "lidar": {
+    "from": "body:agent_0",
+    "to": [
+     "body:agent_1"
+    ],
+    "bins": 12,
+    "max": 0.35
+   },
+   "dim": 12
+  }
+ ]
+}

@@ -1,0 +1,237 @@
+# render-box-policy-or-controller-evaluation
+
+Render Box skill · `skill:render-box-policy-or-controller-evaluation`
+
+Measure how good a controller is: success rate with an interval over seeded episodes, supporting metrics and the failures shown, for a policy file, a scripted controller or an MPC. Use it for "how good is this policy", "does A beat B", "did this change break it". Not for building the judge for other people's work, stress-testing a mechanism with no controller, or checking a simulation against theory.
+
+- Source: skills/render-box-policy-or-controller-evaluation/SKILL.md
+- Also called: Policy or controller evaluation, evaluate controller, evaluate my controller, evaluate my policy, policy evaluation, success rate
+
+## Links
+
+- uses [env.rollout](../op/env.rollout.md) (`op:env.rollout`): skills/render-box-policy-or-controller-evaluation/SKILL.md:40 names env.rollout
+- uses [image.sheet](../op/image.sheet.md) (`op:image.sheet`): skills/render-box-policy-or-controller-evaluation/SKILL.md:57 names image.sheet
+- uses [measure.trajectory](../op/measure.trajectory.md) (`op:measure.trajectory`): skills/render-box-policy-or-controller-evaluation/SKILL.md:39 names measure.trajectory
+- uses [physics.batch](../op/physics.batch.md) (`op:physics.batch`): skills/render-box-policy-or-controller-evaluation/SKILL.md:36 names physics.batch
+- uses [physics.control](../op/physics.control.md) (`op:physics.control`): skills/render-box-policy-or-controller-evaluation/SKILL.md:38 names physics.control
+- uses [physics.measure](../op/physics.measure.md) (`op:physics.measure`): skills/render-box-policy-or-controller-evaluation/SKILL.md:31 names physics.measure
+- uses [physics.run](../op/physics.run.md) (`op:physics.run`): skills/render-box-policy-or-controller-evaluation/SKILL.md:36 names physics.run
+- uses [sandbox.run](../op/sandbox.run.md) (`op:sandbox.run`): skills/render-box-policy-or-controller-evaluation/SKILL.md:51 names sandbox.run
+- uses [gymnasium](../tool/gymnasium.md) (`tool:gymnasium`): skills/render-box-policy-or-controller-evaluation/SKILL.md:122 names gymnasium
+- uses [mujoco](../tool/mujoco.md) (`tool:mujoco`): skills/render-box-policy-or-controller-evaluation/SKILL.md:114 names mujoco
+- uses [onnxruntime](../tool/onnxruntime.md) (`tool:onnxruntime`): skills/render-box-policy-or-controller-evaluation/SKILL.md:122 names ONNX Runtime
+
+## In each style
+
+- [Articulated objects and furniture](../system/articulated-objects-and-furniture.md) (`system:articulated-objects-and-furniture`): fit works. Route: robot environment package with its success predicate and frozen episodes (render env lint) > env.rollout (success by joint angle on seen and unseen instances) > metrics.json (success_rate, success_interval_95, no_divergence, success_pass). Gap: none. env.rollout runs it.
+- [Bimanual and mobile manipulator](../system/bimanual-and-mobile-manipulator.md) (`system:bimanual-and-mobile-manipulator`): fit core. Route: robot environment package with its success predicate and frozen episodes (render env lint) > env.rollout (gym-aloha tasks and LIBERO long suite; staged reward shows partial progress) > metrics.json (success_rate, success_interval_95, no_divergence, success_pass). Gap: none. env.rollout runs it.
+- [Boat and underwater vehicle](../system/boat-and-underwater-vehicle.md) (`system:boat-and-underwater-vehicle`): fit works. Route: vehicle.run (system boat) (the controller and gains under test; count over seeds) > measure success share with its interval. Gap: none. Works once the row's operation exists. A learned policy runs in env.rollout on a MuJoCo package.
+- [Cloth, rope and thin shells](../system/cloth-rope-and-thin-shells.md) (`system:cloth-rope-and-thin-shells`): fit rare. Route: robot environment package with its success predicate and frozen episodes (render env lint) > env.rollout (shape IoU and wrinkle or strain statistics) > metrics.json (success_rate, success_interval_95, no_divergence, success_pass). Gap: none. env.rollout runs it.
+- [Crowds, traffic and agents](../system/crowds-traffic-and-agents.md) (`system:crowds-traffic-and-agents`): fit works. Route: robot environment package with its success predicate and frozen episodes (render env lint) > env.rollout (delay, throughput, collisions over demand seeds) > metrics.json (success_rate, success_interval_95, no_divergence, success_pass). Gap: none. env.rollout runs it.
+- [Custom mechanism, actuator and home-built robot](../system/custom-mechanism-actuator-and-home-built-robot.md) (`system:custom-mechanism-actuator-and-home-built-robot`): fit works. Route: robot environment package with its success predicate and frozen episodes (render env lint) > env.rollout (does the design do its job under a fixed controller: success, peak torque, peak contact force) > metrics.json (success_rate, success_interval_95, no_divergence, success_pass). Gap: none. env.rollout runs it.
+- [Dexterous hand](../system/dexterous-hand.md) (`system:dexterous-hand`): fit core. Route: robot environment package with its success predicate and frozen episodes (render env lint) > env.rollout (consecutive-success count, drop rate, time to target over 100 episodes) > metrics.json (success_rate, success_interval_95, no_divergence, success_pass). Gap: none. env.rollout runs it.
+- [Drone and aerial vehicle](../system/drone-and-aerial-vehicle.md) (`system:drone-and-aerial-vehicle`): fit core. Route: vehicle.run (system drone) (the controller and gains under test; count over seeds) > measure success share with its interval. Gap: none. Build first. A learned policy runs in env.rollout on a MuJoCo package.
+- [Factory cell, conveyor and warehouse](../system/factory-cell-conveyor-and-warehouse.md) (`system:factory-cell-conveyor-and-warehouse`): fit works. Route: robot environment package with its success predicate and frozen episodes (render env lint) > env.rollout (picks an hour and miss rate over seeded arrivals) > metrics.json (success_rate, success_interval_95, no_divergence, success_pass). Gap: none. env.rollout runs it.
+- [Fixed-base arm and gripper](../system/fixed-base-arm-and-gripper.md) (`system:fixed-base-arm-and-gripper`): fit core. Route: robot environment package with its success predicate and frozen episodes (render env lint) > env.rollout (LIBERO-style: fixed initial states, success predicate, 50 episodes a task) > metrics.json (success_rate, success_interval_95, no_divergence, success_pass). Gap: none. env.rollout runs it.
+- [Fracture and destruction](../system/fracture-and-destruction.md) (`system:fracture-and-destruction`): fit no. Route: none. Gap: not a practice the dig found. No evidence of demand; do not build.
+- [Granular material and powders](../system/granular-material-and-powders.md) (`system:granular-material-and-powders`): fit rare. Route: robot environment package with its success predicate and frozen episodes (render env lint) > env.rollout (transferred mass and spill) > metrics.json (success_rate, success_interval_95, no_divergence, success_pass). Gap: none. env.rollout runs it.
+- [Heat transfer and thermal management](../system/heat-transfer-and-thermal-management.md) (`system:heat-transfer-and-thermal-management`): fit rare. Route: robot environment package with its success predicate and frozen episodes (render env lint) > env.rollout (controller energy and band violations over weather seeds) > metrics.json (success_rate, success_interval_95, no_divergence, success_pass). Gap: none. env.rollout runs it.
+- [Human body and biomechanics](../system/human-body-and-biomechanics.md) (`system:human-body-and-biomechanics`): fit works. Route: robot environment package with its success predicate and frozen episodes (render env lint) > env.rollout (task success plus effort and metabolic proxies) > metrics.json (success_rate, success_interval_95, no_divergence, success_pass). Gap: none. env.rollout runs it.
+- [Humanoid](../system/humanoid.md) (`system:humanoid`): fit core. Route: robot environment package with its success predicate and frozen episodes (render env lint) > env.rollout (fall rate, velocity-tracking error, energy per metre, push recovery over 100 seeds) > metrics.json (success_rate, success_interval_95, no_divergence, success_pass). Gap: none. env.rollout runs it.
+- [Liquids](../system/liquids.md) (`system:liquids`): fit rare. Route: robot environment package with its success predicate and frozen episodes (render env lint) > env.rollout (spill fraction and level error) > metrics.json (success_rate, success_interval_95, no_divergence, success_pass). Gap: none. env.rollout runs it.
+- [Molecules and particles](../system/molecules-and-particles.md) (`system:molecules-and-particles`): fit no. Route: none. Gap: not a practice the dig found. No evidence of demand; do not build.
+- [Orbits and many-body gravity](../system/orbits-and-many-body-gravity.md) (`system:orbits-and-many-body-gravity`): fit rare. Route: robot environment package with its success predicate and frozen episodes (render env lint) > env.rollout (delta-v and miss distance over seeded starts) > metrics.json (success_rate, success_interval_95, no_divergence, success_pass). Gap: none. env.rollout runs it.
+- [Quadruped and legged robot](../system/quadruped-and-legged-robot.md) (`system:quadruped-and-legged-robot`): fit core. Route: robot environment package with its success predicate and frozen episodes (render env lint) > env.rollout (fall rate, tracking error, cost of transport, terrain levels cleared) > metrics.json (success_rate, success_interval_95, no_divergence, success_pass). Gap: none. env.rollout runs it.
+- [Rigid bodies and contact](../system/rigid-bodies-and-contact.md) (`system:rigid-bodies-and-contact`): fit works. Route: robot environment package with its success predicate and frozen episodes (render env lint) > env.rollout (return and success over seeds on a fixed suite) > metrics.json (success_rate, success_interval_95, no_divergence, success_pass). Gap: none. env.rollout runs it.
+- [Road vehicle and driving](../system/road-vehicle-and-driving.md) (`system:road-vehicle-and-driving`): fit core. Route: robot environment package with its success predicate and frozen episodes (render env lint) > env.rollout (route completion, collisions, infractions over 100 scenarios) > metrics.json (success_rate, success_interval_95, no_divergence, success_pass). Gap: none. env.rollout runs it.
+- [Smoke, gas and aerodynamics](../system/smoke-gas-and-aerodynamics.md) (`system:smoke-gas-and-aerodynamics`): fit rare. Route: flow.lbm (domain jets with control "policy": your policy.py's act(obs) on drag and lift coefficients every act_every steps; or the built-in proportional and integral law) > forces.json (coefficients against target, jet scales) > world_branch (Reynolds numbers, inflow schedules, seeds) > world_compare. Gap: none. Possible by script; low demand.
+- [Soft bodies, elastic solids and soft robots](../system/soft-bodies-elastic-solids-and-soft-robots.md) (`system:soft-bodies-elastic-solids-and-soft-robots`): fit rare. Route: robot environment package with its success predicate and frozen episodes (render env lint) > env.rollout (shape error and peak force) > metrics.json (success_rate, success_interval_95, no_divergence, success_pass). Gap: none. env.rollout runs it.
+- [Structures under load](../system/structures-under-load.md) (`system:structures-under-load`): fit no. Route: none. Gap: not a practice the dig found. No evidence of demand; do not build.
+- [Waves, optics and fields](../system/waves-optics-and-fields.md) (`system:waves-optics-and-fields`): fit no. Route: render.sim_env.v1 naming reduced.field (wave membrane under point actuators against a tonal disturbance) > env.rollout or a policy file through demo.generate > metrics (region rms against the uncontrolled run). Gap: none. No evidence of demand; do not build.
+- [Wheeled and tracked robot](../system/wheeled-and-tracked-robot.md) (`system:wheeled-and-tracked-robot`): fit core. Route: robot environment package with its success predicate and frozen episodes (render env lint) > env.rollout (success, SPL, collisions, tracking error over 100 start and goal pairs) > metrics.json (success_rate, success_interval_95, no_divergence, success_pass). Gap: none. env.rollout runs it.
+
+## Linked from
+
+- [Adroit (hand manipulation suite)](../benchmark/adroit.md) (`benchmark:adroit`) serves this
+- [Aerial Gym Simulator](../benchmark/aerial-gym.md) (`benchmark:aerial-gym`) serves this
+- [AI2-THOR (iTHOR, RoboTHOR, ManipulaTHOR, ArchitecTHOR)](../benchmark/ai2-thor.md) (`benchmark:ai2-thor`) serves this
+- [AI2-THOR Rearrangement Challenge (RoomR)](../benchmark/ai2thor-rearrangement.md) (`benchmark:ai2thor-rearrangement`) serves this
+- [AirSim (and Colosseum, Project AirSim successors)](../benchmark/airsim.md) (`benchmark:airsim`) serves this
+- [Agents' Last Exam (ALE)](../benchmark/ale.md) (`benchmark:ale`) serves this
+- [ALFRED](../benchmark/alfred.md) (`benchmark:alfred`) serves this
+- [ALFWorld](../benchmark/alfworld.md) (`benchmark:alfworld`) serves this
+- [ALOHA sim (ACT) / gym-aloha](../benchmark/aloha-sim-act.md) (`benchmark:aloha-sim-act`) serves this
+- [AlpaSim](../benchmark/alpasim.md) (`benchmark:alpasim`) serves this
+- [BARN Challenge / Arena-Rosnav](../benchmark/arena-rosnav.md) (`benchmark:arena-rosnav`) serves this
+- [ARNOLD](../benchmark/arnold.md) (`benchmark:arnold`) serves this
+- [Articulate-Anything](../benchmark/articulate-anything.md) (`benchmark:articulate-anything`) serves this
+- [AutoMate](../benchmark/automate.md) (`benchmark:automate`) serves this
+- [BEHAVIOR-1K (OmniGibson, BEHAVIOR Challenge 2025)](../benchmark/behavior-1k.md) (`benchmark:behavior-1k`) serves this
+- [Bench2Drive](../benchmark/bench2drive.md) (`benchmark:bench2drive`) serves this
+- [Bi-DexHands](../benchmark/bi-dexhands.md) (`benchmark:bi-dexhands`) serves this
+- [BiGym](../benchmark/bigym.md) (`benchmark:bigym`) serves this
+- [BlenderGym](../benchmark/blendergym.md) (`benchmark:blendergym`) serves this
+- [BOP Challenge (6D pose)](../benchmark/bop.md) (`benchmark:bop`) serves this
+- [Brax environments](../benchmark/brax.md) (`benchmark:brax`) serves this
+- [BuildArena](../benchmark/buildarena.md) (`benchmark:buildarena`) serves this
+- [CAD-Recode / cadrille](../benchmark/cad-recode.md) (`benchmark:cad-recode`) serves this
+- [CADAgentBench](../benchmark/cadagentbench.md) (`benchmark:cadagentbench`) serves this
+- [CADBench (BlenderLLM)](../benchmark/cadbench.md) (`benchmark:cadbench`) serves this
+- [CALVIN](../benchmark/calvin.md) (`benchmark:calvin`) serves this
+- [CaP-X (CaP-Gym, CaP-Bench)](../benchmark/cap-x.md) (`benchmark:cap-x`) serves this
+- [CARLA Autonomous Driving Leaderboard](../benchmark/carla-leaderboard.md) (`benchmark:carla-leaderboard`) serves this
+- [Code as Policies (RoboCodeGen)](../benchmark/code-as-policies.md) (`benchmark:code-as-policies`) serves this
+- [CodeActionBench](../benchmark/codeactionbench.md) (`benchmark:codeactionbench`) serves this
+- [C-WAH / TDW-MAT (CoELA cooperative agents)](../benchmark/coela.md) (`benchmark:coela`) serves this
+- [THE COLOSSEUM](../benchmark/colosseum.md) (`benchmark:colosseum`) serves this
+- [CommonRoad](../benchmark/commonroad.md) (`benchmark:commonroad`) serves this
+- [ControlHarbor](../benchmark/controlharbor.md) (`benchmark:controlharbor`) serves this
+- [D4RL locomotion and Minari](../benchmark/d4rl.md) (`benchmark:d4rl`) serves this
+- [D4RL manipulation sets (kitchen, adroit)](../benchmark/d4rl-manip.md) (`benchmark:d4rl-manip`) serves this
+- [DaXBench](../benchmark/daxbench.md) (`benchmark:daxbench`) serves this
+- [DEDO](../benchmark/dedo.md) (`benchmark:dedo`) serves this
+- [DeepMimic](../benchmark/deepmimic.md) (`benchmark:deepmimic`) serves this
+- [Deformable Ravens](../benchmark/deformable-ravens.md) (`benchmark:deformable-ravens`) serves this
+- [DexGarmentLab](../benchmark/dexgarmentlab.md) (`benchmark:dexgarmentlab`) serves this
+- [DexGraspNet / grasp benchmarks](../benchmark/dexgraspnet.md) (`benchmark:dexgraspnet`) serves this
+- [DexMimicGen](../benchmark/dexmimicgen.md) (`benchmark:dexmimicgen`) serves this
+- [dm_control locomotion (CMU humanoid, rodent, ant, soccer, mazes)](../benchmark/dm-control-locomotion.md) (`benchmark:dm-control-locomotion`) serves this
+- [DeepMind Control Suite](../benchmark/dm-control-suite.md) (`benchmark:dm-control-suite`) serves this
+- [DrEureka](../benchmark/dreureka.md) (`benchmark:dreureka`) serves this
+- [Embodied Agent Interface (EAI)](../benchmark/embodied-agent-interface.md) (`benchmark:embodied-agent-interface`) serves this
+- [Embodied First Exam (EFE)](../benchmark/embodied-first-exam.md) (`benchmark:embodied-first-exam`) serves this
+- [Embodied Playground](../benchmark/embodied-playground.md) (`benchmark:embodied-playground`) serves this
+- [EmbodiedBench](../benchmark/embodiedbench.md) (`benchmark:embodiedbench`) serves this
+- [Eureka](../benchmark/eureka.md) (`benchmark:eureka`) serves this
+- [Eurekaverse](../benchmark/eurekaverse.md) (`benchmark:eurekaverse`) serves this
+- [Flightmare and the DodgeDrone challenge](../benchmark/flightmare.md) (`benchmark:flightmare`) serves this
+- [FluidLab](../benchmark/fluidlab.md) (`benchmark:fluidlab`) serves this
+- [Franka Kitchen](../benchmark/franka-kitchen.md) (`benchmark:franka-kitchen`) serves this
+- [Frontier-Eng](../benchmark/frontier-eng.md) (`benchmark:frontier-eng`) serves this
+- [FurnitureBench / FurnitureSim](../benchmark/furniturebench.md) (`benchmark:furniturebench`) serves this
+- [Fusion 360 Gallery (reconstruction, assembly)](../benchmark/fusion360-gallery.md) (`benchmark:fusion360-gallery`) serves this
+- [GarmentLab](../benchmark/garmentlab.md) (`benchmark:garmentlab`) serves this
+- [Gen2Sim](../benchmark/gen2sim.md) (`benchmark:gen2sim`) serves this
+- [Genesis locomotion and manipulation examples](../benchmark/genesis.md) (`benchmark:genesis`) serves this
+- [Genie Sim (AgiBot)](../benchmark/genie-sim.md) (`benchmark:genie-sim`) serves this
+- [GenSim](../benchmark/gensim.md) (`benchmark:gensim`) serves this
+- [GenSim2](../benchmark/gensim2.md) (`benchmark:gensim2`) serves this
+- [GOAT-Bench](../benchmark/goat-bench.md) (`benchmark:goat-bench`) serves this
+- [Gym-Anything for Robotics (RoboWorld)](../benchmark/gym-anything-robotics.md) (`benchmark:gym-anything-robotics`) serves this
+- [gym-pybullet-drones](../benchmark/gym-pybullet-drones.md) (`benchmark:gym-pybullet-drones`) serves this
+- [Gymnasium classic control and Box2D (CartPole, Pendulum, BipedalWalker, LunarLander, CarRacing)](../benchmark/gymnasium-classic-box2d.md) (`benchmark:gymnasium-classic-box2d`) serves this
+- [Gymnasium MuJoCo (Ant, HalfCheetah, Hopper, Walker2d, Humanoid, ...)](../benchmark/gymnasium-mujoco.md) (`benchmark:gymnasium-mujoco`) serves this
+- [Gymnasium-Robotics (Fetch, Shadow Hand, Adroit, Franka Kitchen, Ant and Point Maze, MaMuJoCo)](../benchmark/gymnasium-robotics.md) (`benchmark:gymnasium-robotics`) serves this
+- [Gymnasium-Robotics Fetch and Shadow Hand](../benchmark/gymnasium-robotics-fetch-hand.md) (`benchmark:gymnasium-robotics-fetch-hand`) serves this
+- [Habitat 2.0/3.0 (Home Assistant Benchmark, rearrangement, social navigation)](../benchmark/habitat.md) (`benchmark:habitat`) serves this
+- [Habitat Challenge ObjectNav / HM3D-OVON](../benchmark/habitat-objectnav.md) (`benchmark:habitat-objectnav`) serves this
+- [highway-env](../benchmark/highway-env.md) (`benchmark:highway-env`) serves this
+- [Habitat ObjectNav / HM3D-OVON](../benchmark/hm3d-ovon.md) (`benchmark:hm3d-ovon`) serves this
+- [Holodeck](../benchmark/holodeck-generator.md) (`benchmark:holodeck-generator`) serves this
+- [HoloOcean](../benchmark/holoocean.md) (`benchmark:holoocean`) serves this
+- [HomeRobot OVMM (Open-Vocabulary Mobile Manipulation challenge)](../benchmark/homerobot-ovmm.md) (`benchmark:homerobot-ovmm`) serves this
+- [HUGSIM](../benchmark/hugsim.md) (`benchmark:hugsim`) serves this
+- [Humanoid-Gym](../benchmark/humanoid-gym.md) (`benchmark:humanoid-gym`) serves this
+- [ASAP, HumanoidVerse and BeyondMimic (humanoid whole-body tracking for sim-to-real)](../benchmark/humanoid-tracking-sim2real.md) (`benchmark:humanoid-tracking-sim2real`) serves this
+- [HumanoidBench](../benchmark/humanoidbench.md) (`benchmark:humanoidbench`) serves this
+- [iGibson 1.0/2.0 (BEHAVIOR-100)](../benchmark/igibson.md) (`benchmark:igibson`) serves this
+- [Factory / IndustReal](../benchmark/industreal.md) (`benchmark:industreal`) serves this
+- [Infinigen (Indoors and Articulated)](../benchmark/infinigen.md) (`benchmark:infinigen`) serves this
+- [Infinite Mobility](../benchmark/infinite-mobility.md) (`benchmark:infinite-mobility`) serves this
+- [InternNav (VLN-PE and related navigation benchmarks)](../benchmark/internnav.md) (`benchmark:internnav`) serves this
+- [InternUtopia / GRUtopia (GRScenes, GRBench)](../benchmark/internutopia.md) (`benchmark:internutopia`) serves this
+- [Isaac Lab task set](../benchmark/isaac-lab.md) (`benchmark:isaac-lab`) serves this
+- [IsaacGymEnvs](../benchmark/isaacgymenvs.md) (`benchmark:isaacgymenvs`) serves this
+- [Language-Table](../benchmark/language-table.md) (`benchmark:language-table`) serves this
+- [Language to Rewards](../benchmark/language-to-rewards.md) (`benchmark:language-to-rewards`) serves this
+- [LapGym (sofa_env)](../benchmark/lapgym.md) (`benchmark:lapgym`) serves this
+- [legged_gym](../benchmark/legged-gym.md) (`benchmark:legged-gym`) serves this
+- [LIBERO](../benchmark/libero.md) (`benchmark:libero`) serves this
+- [LIBERO-Plus](../benchmark/libero-plus.md) (`benchmark:libero-plus`) serves this
+- [LocoMuJoCo](../benchmark/loco-mujoco.md) (`benchmark:loco-mujoco`) serves this
+- [ManiSkill 3](../benchmark/maniskill.md) (`benchmark:maniskill`) serves this
+- [ManiSkill-HAB](../benchmark/maniskill-hab.md) (`benchmark:maniskill-hab`) serves this
+- [ManiSkill-ViTac Challenge](../benchmark/maniskill-vitac.md) (`benchmark:maniskill-vitac`) serves this
+- [MetaDrive and ScenarioNet](../benchmark/metadrive.md) (`benchmark:metadrive`) serves this
+- [Meta-World](../benchmark/metaworld.md) (`benchmark:metaworld`) serves this
+- [MimicGen](../benchmark/mimicgen.md) (`benchmark:mimicgen`) serves this
+- [mjlab](../benchmark/mjlab.md) (`benchmark:mjlab`) serves this
+- [MolmoSpaces (MS-Bench, MolmoBot benchmarks)](../benchmark/molmospaces.md) (`benchmark:molmospaces`) serves this
+- [MuJoCo MPC task set](../benchmark/mujoco-mpc.md) (`benchmark:mujoco-mpc`) serves this
+- [MuJoCo Playground](../benchmark/mujoco-playground.md) (`benchmark:mujoco-playground`) serves this
+- [MyoSuite and MyoChallenge](../benchmark/myosuite.md) (`benchmark:myosuite`) serves this
+- [NAVSIM](../benchmark/navsim.md) (`benchmark:navsim`) serves this
+- [NeuroNCAP](../benchmark/neuroncap.md) (`benchmark:neuroncap`) serves this
+- [Newton](../benchmark/newton.md) (`benchmark:newton`) serves this
+- [nuPlan](../benchmark/nuplan.md) (`benchmark:nuplan`) serves this
+- [OGBench](../benchmark/ogbench.md) (`benchmark:ogbench`) serves this
+- [OGBench manipulation (cube, scene, puzzle)](../benchmark/ogbench-manip.md) (`benchmark:ogbench-manip`) serves this
+- [OMNI-EPIC](../benchmark/omni-epic.md) (`benchmark:omni-epic`) serves this
+- [OpenEQA](../benchmark/openeqa.md) (`benchmark:openeqa`) serves this
+- [ORBIT-Surgical](../benchmark/orbit-surgical.md) (`benchmark:orbit-surgical`) serves this
+- [Extreme Parkour and Robot Parkour Learning](../benchmark/parkour.md) (`benchmark:parkour`) serves this
+- [PartNet-Mobility](../benchmark/partnet-mobility.md) (`benchmark:partnet-mobility`) serves this
+- [PARTNR](../benchmark/partnr.md) (`benchmark:partnr`) serves this
+- [PerAct 18-task RLBench protocol](../benchmark/peract-rlbench18.md) (`benchmark:peract-rlbench18`) serves this
+- [PHC and SMPLOlympics](../benchmark/phc-smplolympics.md) (`benchmark:phc-smplolympics`) serves this
+- [PHYRE](../benchmark/phyre.md) (`benchmark:phyre`) serves this
+- [PhyScene](../benchmark/physcene.md) (`benchmark:physcene`) serves this
+- [PlasticineLab](../benchmark/plasticinelab.md) (`benchmark:plasticinelab`) serves this
+- [PolaRIS](../benchmark/polaris.md) (`benchmark:polaris`) serves this
+- [ProcTHOR (ProcTHOR-10K)](../benchmark/procthor.md) (`benchmark:procthor`) serves this
+- [ProtoMotions](../benchmark/protomotions.md) (`benchmark:protomotions`) serves this
+- [Push-T](../benchmark/pusht.md) (`benchmark:pusht`) serves this
+- [Room-to-Room (R2R) and Matterport3D Simulator](../benchmark/r2r.md) (`benchmark:r2r`) serves this
+- [Ravens / CLIPort tasks](../benchmark/ravens.md) (`benchmark:ravens`) serves this
+- [Real2Code](../benchmark/real2code.md) (`benchmark:real2code`) serves this
+- [Real2SimLab](../benchmark/real2simlab.md) (`benchmark:real2simlab`) serves this
+- [REVERIE](../benchmark/reverie.md) (`benchmark:reverie`) serves this
+- [RLBench](../benchmark/rlbench.md) (`benchmark:rlbench`) serves this
+- [RLE-Bench](../benchmark/rle-bench.md) (`benchmark:rle-bench`) serves this
+- [RoboARCade](../benchmark/roboarcade.md) (`benchmark:roboarcade`) serves this
+- [RoboArena](../benchmark/roboarena.md) (`benchmark:roboarena`) serves this
+- [RoboCasa / RoboCasa365](../benchmark/robocasa.md) (`benchmark:robocasa`) serves this
+- [RoboChallenge (Table30)](../benchmark/robochallenge.md) (`benchmark:robochallenge`) serves this
+- [RoboCup Soccer Simulation (2D/3D) and RoboCup@Home sim](../benchmark/robocup-sim.md) (`benchmark:robocup-sim`) serves this
+- [RoboGen](../benchmark/robogen.md) (`benchmark:robogen`) serves this
+- [RoboHive](../benchmark/robohive.md) (`benchmark:robohive`) serves this
+- [robomimic](../benchmark/robomimic.md) (`benchmark:robomimic`) serves this
+- [robosuite](../benchmark/robosuite.md) (`benchmark:robosuite`) serves this
+- [Robot Daily Exam](../benchmark/robot-daily-exam.md) (`benchmark:robot-daily-exam`) serves this
+- [RoboTwin 2.0](../benchmark/robotwin.md) (`benchmark:robotwin`) serves this
+- [RoboTwin 2.0 task and code generator](../benchmark/robotwin-generator.md) (`benchmark:robotwin-generator`) serves this
+- [RobotWorld](../benchmark/robotworld.md) (`benchmark:robotworld`) serves this
+- [RoboUniverse-10K](../benchmark/robouniverse-10k.md) (`benchmark:robouniverse-10k`) serves this
+- [RoboVerse (MetaSim)](../benchmark/roboverse.md) (`benchmark:roboverse`) serves this
+- [RoCoBench](../benchmark/rocobench.md) (`benchmark:rocobench`) serves this
+- [RxR (Room-Across-Room)](../benchmark/rxr.md) (`benchmark:rxr`) serves this
+- [safe-control-gym](../benchmark/safe-control-gym.md) (`benchmark:safe-control-gym`) serves this
+- [Safety-Gymnasium](../benchmark/safety-gymnasium.md) (`benchmark:safety-gymnasium`) serves this
+- [ScenarioNet](../benchmark/scenarionet.md) (`benchmark:scenarionet`) serves this
+- [SceneEval](../benchmark/sceneeval.md) (`benchmark:sceneeval`) serves this
+- [SimplerEnv (SIMPLER)](../benchmark/simplerenv.md) (`benchmark:simplerenv`) serves this
+- [SoftGym](../benchmark/softgym.md) (`benchmark:softgym`) serves this
+- [SPOC / CHORES](../benchmark/spoc-chores.md) (`benchmark:spoc-chores`) serves this
+- [AccelNet Surgical Robotics Challenge](../benchmark/surgical-robotics-challenge.md) (`benchmark:surgical-robotics-challenge`) serves this
+- [SurRoL](../benchmark/surrol.md) (`benchmark:surrol`) serves this
+- [TacSL (Isaac Lab tactile)](../benchmark/tacsl.md) (`benchmark:tacsl`) serves this
+- [Tactile Gym 2.0](../benchmark/tactile-gym.md) (`benchmark:tactile-gym`) serves this
+- [TACTO](../benchmark/tacto.md) (`benchmark:tacto`) serves this
+- [TD-MPC2 multi-task suite (MT30, MT80)](../benchmark/tdmpc2-suite.md) (`benchmark:tdmpc2-suite`) serves this
+- [ThreeDWorld (TDW; Transport Challenge, TDW-MAT)](../benchmark/tdw.md) (`benchmark:tdw`) serves this
+- [TEACh](../benchmark/teach.md) (`benchmark:teach`) serves this
+- [Text2CAD / DeepCAD family](../benchmark/text2cad.md) (`benchmark:text2cad`) serves this
+- [Text2Reward](../benchmark/text2reward.md) (`benchmark:text2reward`) serves this
+- [Text2Sim](../benchmark/text2sim.md) (`benchmark:text2sim`) serves this
+- [OpenUAV / TravelUAV](../benchmark/travel-uav.md) (`benchmark:travel-uav`) serves this
+- [Unitree RL Gym and Unitree RL Lab](../benchmark/unitree-rl.md) (`benchmark:unitree-rl`) serves this
+- [URDFormer](../benchmark/urdformer.md) (`benchmark:urdformer`) serves this
+- [VABAR](../benchmark/vabar.md) (`benchmark:vabar`) serves this
+- [VIMA-Bench](../benchmark/vima-bench.md) (`benchmark:vima-bench`) serves this
+- [VirtualHome (and Watch-And-Help, C-WAH)](../benchmark/virtualhome.md) (`benchmark:virtualhome`) serves this
+- [VLABench](../benchmark/vlabench.md) (`benchmark:vlabench`) serves this
+- [VLN-CE (R2R-CE, RxR-CE)](../benchmark/vln-ce.md) (`benchmark:vln-ce`) serves this
+- [VMAS](../benchmark/vmas.md) (`benchmark:vmas`) serves this
+- [VoxPoser](../benchmark/voxposer.md) (`benchmark:voxposer`) serves this
+- [Virtual RobotX (VRX)](../benchmark/vrx.md) (`benchmark:vrx`) serves this
+- [Waymax and the Waymo Sim Agents challenge](../benchmark/waymax.md) (`benchmark:waymax`) serves this

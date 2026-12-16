@@ -1,0 +1,32 @@
+{
+ "robot": "Crazyflie 2.x, X layout",
+ "notes": "mass, inertia, arm and thrust to weight are those of gym-pybullet-drones' cf2x.urdf (MIT), the same airframe",
+ "actuators": [
+  "rotor0",
+  "rotor1",
+  "rotor2",
+  "rotor3"
+ ],
+ "controller": {
+  "type": "torque"
+ },
+ "action": {
+  "low": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "high": [
+   0.149,
+   0.149,
+   0.149,
+   0.149
+  ]
+ },
+ "base": "drone",
+ "native": {
+  "controller": "rotor thrusts, normalised",
+  "ours": "rotor thrusts in newtons"
+ }
+}

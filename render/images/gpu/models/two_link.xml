@@ -1,0 +1,23 @@
+<!-- Two-link pendulum for the G4 MJWarp throughput row (written for this batch, 8 Dec 2026). No contacts. -->
+<mujoco model="two_link">
+  <option timestep="0.002">
+    <flag contact="disable"/>
+  </option>
+  <worldbody>
+    <body name="link1" pos="0 0 2">
+      <joint name="j1" type="hinge" axis="0 1 0" damping="0.01"/>
+      <geom type="capsule" fromto="0 0 0 0 0 -0.5" size="0.04" mass="1"/>
+      <body name="link2" pos="0 0 -0.5">
+        <joint name="j2" type="hinge" axis="0 1 0" damping="0.01"/>
+        <geom type="capsule" fromto="0 0 0 0 0 -0.5" size="0.04" mass="1"/>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <motor joint="j1" ctrlrange="-1 1"/>
+    <motor joint="j2" ctrlrange="-1 1"/>
+  </actuator>
+  <keyframe>
+    <key qpos="0.5 0"/>
+  </keyframe>
+</mujoco>

@@ -1,0 +1,23 @@
+glTF Transform command line tool 4.5.1 and its npm dependencies
+
+Source: npm, @gltf-transform/cli@4.5.1, installed with the image's Node.js into /opt/tools/gltf (npm install --omit=dev,
+resolved as of 2026-11-27T08:56:00Z). /opt/tools/bin/gltf-transform starts it. The build compares the whole installed
+tree with images/open/gltf-transform-tree.txt (157 packages, name, version and declared licence) and stops on any
+difference.
+
+Licences, as each package.json declares them (every package keeps its own licence file in its folder under
+/opt/tools/gltf/node_modules):
+- @gltf-transform/cli, core, extensions and functions: MIT.
+- meshoptimizer 1.2.0: MIT. draco3dgltf 1.5.9: Apache-2.0. gltf-validator 2.0.0-dev.3.10: Apache-2.0.
+- sharp 0.35.5: Apache-2.0. @img/sharp-libvips-linux-x64 or -linux-arm64 1.3.4 (prebuilt libvips and the libraries it
+  is built with): LGPL-3.0-or-later.
+- Five packages are BlueOak-1.0.0 (jackspeak, keyframe-resample, minipass, package-json-from-dist, path-scurry), one
+  0BSD, one BSD-2-Clause, one BSD-3-Clause, ten ISC and the rest MIT.
+
+How libvips is linked: sharp's native addon (@img/sharp-linux-x64 or -arm64) loads the shared library libvips-cpp from
+its @img/sharp-libvips package at run time. It is a separate file in its own package folder and can be replaced. npm
+also installs @img/sharp-wasm32 0.35.5, a WebAssembly build that compiles libvips statically into one module; sharp does
+not use it on Linux, and the build deletes it and fails if a sharp .wasm module remains, so no statically combined
+libvips ships.
+
+No engine operation uses it. It is available to scripts run by sandbox.run.

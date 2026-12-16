@@ -1,0 +1,14 @@
+{
+ "palette": [
+  "#000000",
+  "#FFFFFF"
+ ],
+ "ground": "#FFFFFF",
+ "ink": "#000000",
+ "accent": "#000000",
+ "kind": "pattern2",
+ "type": [
+  "sans-serif",
+  "700"
+ ]
+}

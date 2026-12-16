@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- Breakdown wipe, smallest version: 1920 x 1080, 8 s, three aligned layers drawn in SVG. -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; }
+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+  #stage { background: #101216; font-family: sans-serif; }
+  .layer { position: absolute; inset: 0; }
+  #label { position: absolute; left: 80px; bottom: 70px; font-size: 44px; color: #F2F2F2; }
+  #line { position: absolute; top: 0; width: 4px; height: 1080px; background: #F2F2F2; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="main" data-width="1920" data-height="1080" data-duration="8">
+  <svg class="layer" id="wire" viewBox="0 0 1920 1080"><g fill="none" stroke="#6FD3FF" stroke-width="3">
+    <rect x="560" y="380" width="800" height="420"/><polygon points="560,380 960,160 1360,380"/><line x1="0" y1="800" x2="1920" y2="800"/>
+    <line x1="960" y1="160" x2="960" y2="800"/><line x1="560" y1="590" x2="1360" y2="590"/></g></svg>
+  <svg class="layer" id="clay" viewBox="0 0 1920 1080"><rect width="1920" height="1080" fill="#8A8A8A"/>
+    <rect y="800" width="1920" height="280" fill="#6E6E6E"/><rect x="560" y="380" width="800" height="420" fill="#B5B5B5"/>
+    <polygon points="560,380 960,160 1360,380" fill="#9C9C9C"/></svg>
+  <svg class="layer" id="final" viewBox="0 0 1920 1080"><rect width="1920" height="1080" fill="#F2B880"/>
+    <rect y="800" width="1920" height="280" fill="#5B7F4F"/><rect x="560" y="380" width="800" height="420" fill="#EFE3CF"/>
+    <polygon points="560,380 960,160 1360,380" fill="#B5483A"/><rect x="900" y="600" width="120" height="200" fill="#4A3426"/></svg>
+  <div id="line"></div><div id="label"></div>
+</div>
+<script src="src/timeline.js"></script>
+<script>
+  const el = (id) => document.getElementById(id);
+  const NAMES = ['Wireframe', 'Clay', 'Final'];
+  registerTimeline('main', 8, (t) => {
+    // 0 to 2 s wireframe; 2 to 3 s clay wipes in; 3 to 5 s clay; 5 to 6 s final wipes in; 6 to 8 s final.
+    const a = span(t, 2, 1), b = span(t, 5, 1);
+    el('clay').style.clipPath = 'inset(0 ' + (100 * (1 - a)) + '% 0 0)';
+    el('final').style.clipPath = 'inset(0 ' + (100 * (1 - b)) + '% 0 0)';
+    const moving = (a > 0 && a < 1) ? a : (b > 0 && b < 1) ? b : -1;
+    el('line').style.opacity = moving < 0 ? 0 : 1;
+    el('line').style.left = (1920 * Math.max(moving, 0) - 2) + 'px';
+    el('label').textContent = NAMES[b >= 0.5 ? 2 : a >= 0.5 ? 1 : 0];
+  });
+</script>
+</body>
+</html>

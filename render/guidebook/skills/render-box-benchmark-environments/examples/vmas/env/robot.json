@@ -1,0 +1,32 @@
+{
+ "robot": "two holonomic disc agents (the scene carries them)",
+ "notes": "the action is a 2-D force for each agent, as in the original's default dynamics; mass 1 kg and the force scale are ours",
+ "actuators": [
+  "agent_0_x_act",
+  "agent_0_y_act",
+  "agent_1_x_act",
+  "agent_1_y_act"
+ ],
+ "controller": {
+  "type": "torque"
+ },
+ "action": {
+  "low": [
+   -1.0,
+   -1.0,
+   -1.0,
+   -1.0
+  ],
+  "high": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "base": "agent_0",
+ "native": {
+  "action": "2-D force a agent, one policy call for all agents and all vectorised worlds",
+  "ours": "one 4-D action for both agents, one world"
+ }
+}

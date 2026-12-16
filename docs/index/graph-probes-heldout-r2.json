@@ -1,0 +1,521 @@
+[
+ {
+  "name": "format-robot-sim-world-with-sensors-xml",
+  "stratum": "format",
+  "brief": "I need the XML description of a whole robot simulation world, with links, joints, lidar and camera sensors, plugins and lighting, for the open robotics simulator.",
+  "expected": [
+   "format:sdformat"
+  ]
+ },
+ {
+  "name": "format-toy-brick-model-text-file",
+  "stratum": "format",
+  "brief": "Which open text file format describes toy brick models built from a shared parts library, the kind LeoCAD and Bricksmith open?",
+  "expected": [
+   "format:ldraw"
+  ]
+ },
+ {
+  "name": "method-arm-reach-target-with-frozen-base-joints",
+  "stratum": "method",
+  "brief": "Load a robot arm's joint chain from its description file, keep the base links fixed, and numerically find joint angles that put the gripper at a target position and orientation.",
+  "expected": [
+   "method:solve-inverse-kinematics-on-a-urdf-chain-with-an-active-link-mask",
+   "repo:phylliade/ikpy"
+  ]
+ },
+ {
+  "name": "method-pen-sketch-to-hand-order-reveal",
+  "stratum": "method",
+  "brief": "Scan of a pen sketch should appear on screen as if being drawn: thin the ink lines to single paths, discard tiny bits, and sequence them like a person's hand would.",
+  "expected": [
+   "method:trace-line-art-to-ordered-centreline-strokes-for-draw-on"
+  ]
+ },
+ {
+  "name": "method-reuse-speaker-embedding-across-runs",
+  "stratum": "method",
+  "brief": "Our cloned narrator re-encodes the same reference sample every request. Store that expensive encoding keyed on the audio bytes and transcript, on disk too, and prove the cache on the production path.",
+  "expected": [
+   "method:cache-a-voice-clone-reference-encoding-by-content-hash-and-test-the-real-path"
+  ]
+ },
+ {
+  "name": "method-verify-references-before-adding-doi-links",
+  "stratum": "method",
+  "brief": "Our generated report cites papers; only attach a DOI when the lookup agrees on publication year, lead author and title, otherwise leave a plain reference.",
+  "expected": [
+   "method:link-citations-only-after-crossref-matches-year-author-and-title"
+  ]
+ },
+ {
+  "name": "model-judge-many-image-questions-no-decoding",
+  "stratum": "model",
+  "brief": "Need a judge model that reads a frame once and answers dozens of yes/no questions in under a second, without generating any text tokens; something around 26B.",
+  "expected": [
+   "model:d3-turbo"
+  ]
+ },
+ {
+  "name": "model-small-encoder-sensitive-to-3d-shape",
+  "stratum": "model",
+  "brief": "Small permissively licensed image encoder that captures three-dimensional form well, to embed shots and measure how similar they are.",
+  "expected": [
+   "model:inkling-2-small"
+  ]
+ },
+ {
+  "name": "multihop-founder-vlog-dense-edit-ab-judge",
+  "stratum": "multihop",
+  "brief": "Turn my rambling founder vlog into a busy motion edit with real screenshots for every product I mention, and let a video-reading model pick the better of two versions with timestamps as proof it watched.",
+  "expected": [
+   "method:auto-edit-a-talking-head-with-evidence-layers-and-a-vlm-judge-loop"
+  ],
+  "path": [
+   "method:auto-edit-a-talking-head-with-evidence-layers-and-a-vlm-judge-loop",
+   "verifier:pairwise-vlm-judge-for-talking-head-motion-edits"
+  ]
+ },
+ {
+  "name": "multihop-fresh-builder-then-two-reviewers-per-task",
+  "stratum": "multihop",
+  "brief": "Work through a written plan one item at a time: a new coding subagent builds each item, then one reviewer checks it matches the item and another checks code quality, and nothing is ticked off until someone other than the builder confirms it.",
+  "expected": [
+   "method:run-each-plan-task-through-implementer-spec-review-and-quality-review-subagents"
+  ],
+  "path": [
+   "method:run-each-plan-task-through-implementer-spec-review-and-quality-review-subagents",
+   "method:advance-a-task-list-only-on-independent-verification"
+  ]
+ },
+ {
+  "name": "multihop-national-geodata-pixel-town",
+  "stratum": "multihop",
+  "brief": "Pixel-art isometric map of my hometown built from government footprints, laser heights and street data, with helper agents modelling landmarks; first I need to decide which open source to take for each data layer.",
+  "expected": [
+   "method:build-an-isometric-pixel-city-from-cadastre-lidar-and-osm-with-checker-agents"
+  ],
+  "path": [
+   "method:build-an-isometric-pixel-city-from-cadastre-lidar-and-osm-with-checker-agents",
+   "method:choose-open-data-sources-per-layer-for-a-voxel-city",
+   "repo:kunifujiwara/voxcity"
+  ]
+ },
+ {
+  "name": "multihop-phone-clip-to-splat-scored-on-unseen-frames",
+  "stratum": "multihop",
+  "brief": "An agent turns my handheld walkaround clip into a splat and mesh using only typed tools, sets some frames aside before training, and judges every choice by image-similarity scores on those unseen views; which training library backs that scoring?",
+  "expected": [
+   "method:reconstruct-a-splat-from-video-through-typed-agent-tools-with-a-frozen-holdout"
+  ],
+  "path": [
+   "method:reconstruct-a-splat-from-video-through-typed-agent-tools-with-a-frozen-holdout",
+   "verifier:held-out-view-psnr-ssim-lpips-benchmark",
+   "repo:nerfstudio-project/gsplat"
+  ]
+ },
+ {
+  "name": "multihop-photos-to-moving-film-concrete-camera-specs",
+  "stratum": "multihop",
+  "brief": "I only have a dozen photographs but want a film that doesn't feel like a slideshow, with layered 3D camera pushes; and the shot notes should say exactly where the camera starts and stops, not just 'cinematic'.",
+  "expected": [
+   "method:turn-stills-into-film-with-depth-parallax-shots"
+  ],
+  "path": [
+   "method:turn-stills-into-film-with-depth-parallax-shots",
+   "method:direct-shots-with-explicit-camera-instructions-not-adjectives"
+  ]
+ },
+ {
+  "name": "multihop-sourced-textbook-pages-with-math-clips",
+  "stratum": "multihop",
+  "brief": "From approved sources, lay out a study book as prerequisite-ordered chapters whose pages mix quizzes, callouts and figures, and hand some blocks off as math animations that get checked for overlapping objects before rendering.",
+  "expected": [
+   "method:plan-a-sourced-book-as-a-concept-graph-then-typed-block-pages"
+  ],
+  "path": [
+   "method:plan-a-sourced-book-as-a-concept-graph-then-typed-block-pages",
+   "method:generate-a-teaching-manim-animation-with-collision-check-and-frame-review",
+   "op:manim.render"
+  ]
+ },
+ {
+  "name": "multihop-strip-ums-then-export-timeline-for-editor",
+  "stratum": "multihop",
+  "brief": "Remove filler words, long gaps and restarted sentences from a recorded monologue automatically, let an agent drop repeated ideas, then give my editor a timeline file they can open and nudge instead of re-rendering.",
+  "expected": [
+   "method:rough-cut-talking-head-with-rules-then-agent-sentence-edits"
+  ],
+  "path": [
+   "method:rough-cut-talking-head-with-rules-then-agent-sentence-edits",
+   "method:hand-off-a-code-made-cut-as-an-editable-nle-draft",
+   "tool:opentimelineio"
+  ]
+ },
+ {
+  "name": "negative-closed-engine-swap-open",
+  "stratum": "negative",
+  "brief": "Leaving the proprietary game engine with per-seat fees behind; which free open engine can export builds and render scenes with no display attached?",
+  "expected": [
+   "tool:godot",
+   "repo:godotengine/godot"
+  ]
+ },
+ {
+  "name": "negative-commercial-voice-cloning-avoid",
+  "stratum": "negative",
+  "brief": "Want to stop paying a commercial voice-cloning subscription for narration; which engine step speaks written lines with an open model and an acting direction?",
+  "expected": [
+   "op:audio.speak"
+  ]
+ },
+ {
+  "name": "negative-hosted-node-canvas-to-local",
+  "stratum": "negative",
+  "brief": "We used a closed hosted node canvas that chains one vendor's generators. What open, locally run graph runner for diffusion models replaces it?",
+  "expected": [
+   "tool:comfyui",
+   "repo:comfy-org/comfyui"
+  ]
+ },
+ {
+  "name": "negative-no-paid-song-service-score-to-audio",
+  "stratum": "negative",
+  "brief": "I'd rather not pay for a hosted vocal-song generator over MCP; what in the engine turns written note regions into per-instrument audio stems instead?",
+  "expected": [
+   "op:music.render",
+   "tool:fluidsynth"
+  ]
+ },
+ {
+  "name": "negative-older-flow-transformer-family-successor",
+  "stratum": "negative",
+  "brief": "Alpha-VLLM's earlier flow-based diffusion transformer family for text-to-anything feels dated; what newer text-to-image release from the same lab supersedes it?",
+  "expected": [
+   "repo:alpha-vllm/lumina-image-2.0",
+   "model:alpha-vllm/lumina-image-2.0"
+  ]
+ },
+ {
+  "name": "negative-rented-hosted-blender-sessions",
+  "stratum": "negative",
+  "brief": "Instead of renting a third-party cloud service that spins up Blender sessions for agents, what does the engine itself offer for final Cycles frames on a GPU?",
+  "expected": [
+   "op:blender.render"
+  ]
+ },
+ {
+  "name": "op-chop-synth-bounce-sampler",
+  "stratum": "op",
+  "brief": "Take this synth bounce, slice it at its transients, drop it an octave the way an old sampler would, and give me an instrument file mapping the slices to keys.",
+  "expected": [
+   "op:sound.resample"
+  ]
+ },
+ {
+  "name": "op-choppy-12fps-inbetweens",
+  "stratum": "op",
+  "brief": "My 12 fps clip stutters. Can you synthesise the in-between frames so it plays smoothly at two or four times the rate?",
+  "expected": [
+   "op:video.interpolate"
+  ]
+ },
+ {
+  "name": "op-crop-logo-caption-overlay",
+  "stratum": "op",
+  "brief": "Crop this screenshot, paste our logo in the top corner at half opacity and write a white caption with a dark outline along the bottom.",
+  "expected": [
+   "op:image.edit"
+  ]
+ },
+ {
+  "name": "op-dancer-phone-video-joints",
+  "stratum": "op",
+  "brief": "Get the joint positions and facial movement of the dancer in this phone video, without suits or markers, so I can put the motion on a rig.",
+  "expected": [
+   "op:video.pose_track"
+  ]
+ },
+ {
+  "name": "op-figure-path-walk-wave-run",
+  "stratum": "op",
+  "brief": "A character should stride briskly to the door, stand and wave for two seconds, then run to the car. Assemble that from stock mocap clips along those ground points.",
+  "expected": [
+   "op:motion.match"
+  ]
+ },
+ {
+  "name": "op-full-decode-before-delivery",
+  "stratum": "op",
+  "brief": "Before I hand this file to the client, confirm the picture and the sound actually play through to the end without decode errors, not just that the header looks fine.",
+  "expected": [
+   "op:media.verify"
+  ]
+ },
+ {
+  "name": "op-many-molecular-replicas-gpu",
+  "stratum": "op",
+  "brief": "I need dozens of copies of one solvated system stepped together on a graphics card, sampling each copy's energies and atom coordinates.",
+  "expected": [
+   "op:chem.batch"
+  ]
+ },
+ {
+  "name": "op-match-colours-to-hero-still",
+  "stratum": "op",
+  "brief": "Make this clip's colours look like the still from our hero shot, and give the correction back as a cube file I can keep adjusting.",
+  "expected": [
+   "op:video.grade_match"
+  ]
+ },
+ {
+  "name": "op-note-regions-to-stems",
+  "stratum": "op",
+  "brief": "Turn my composed note regions into actual audio, a separate track per instrument plus everything summed together.",
+  "expected": [
+   "op:music.render"
+  ]
+ },
+ {
+  "name": "op-presenter-mouths-new-sentence",
+  "stratum": "op",
+  "brief": "We filmed a presenter, then rewrote one sentence and recorded it as audio only. Make her lips in the footage form the new words.",
+  "expected": [
+   "op:video.lip_sync"
+  ]
+ },
+ {
+  "name": "op-remeasure-saved-sim-rows",
+  "stratum": "op",
+  "brief": "I already stepped the rigid-body sweep and kept the rows file. Compute different measures, for another body, from that saved trace without simulating again.",
+  "expected": [
+   "op:physics.measure"
+  ]
+ },
+ {
+  "name": "op-soundtrack-48k-mono-minus16",
+  "stratum": "op",
+  "brief": "Pull the soundtrack off this video as a 48 kHz mono WAV and bring it to -16 LUFS integrated.",
+  "expected": [
+   "op:audio.process"
+  ]
+ },
+ {
+  "name": "op-swap-flubbed-sentence-keep-sync",
+  "stratum": "op",
+  "brief": "The actor fluffed one sentence in our finished cut. Drop his re-recorded version in where the old one was, so it still fits the original timing and his mouth on screen.",
+  "expected": [
+   "op:audio.adr"
+  ]
+ },
+ {
+  "name": "op-title-card-overflow-safe-area",
+  "stratum": "op",
+  "brief": "Check my SVG title card: captions mustn't spill out of their boxes or overlap each other, everything stays inside the safe margins, and the type is big and contrasty enough.",
+  "expected": [
+   "op:measure.layout"
+  ]
+ },
+ {
+  "name": "op-two-runs-same-output",
+  "stratum": "op",
+  "brief": "I have the records of a job and of a second uncached run of the same job. Prove the outputs are identical, or within a small per-frame difference.",
+  "expected": [
+   "op:measure.replay"
+  ]
+ },
+ {
+  "name": "paper-accurate-depth-normals-from-unchanged-splats",
+  "stratum": "paper",
+  "brief": "Is there work on a drop-in rasterizer that gets precise depth and surface normals out of existing Gaussian splats without retraining, so I can extract a mesh?",
+  "expected": [
+   "paper:arxiv:2406.01467",
+   "repo:baowenz/rade-gs"
+  ]
+ },
+ {
+  "name": "paper-random-procedural-scenes-train-reconstruction",
+  "stratum": "paper",
+  "brief": "Research showing feed-forward 3D reconstruction can be trained on hundreds of thousands of meaningless procedurally made scenes, because geometric variety matters more than realism.",
+  "expected": [
+   "paper:megasynth"
+  ]
+ },
+ {
+  "name": "repo-cpp-runtime-sample-blend-skin",
+  "stratum": "repo",
+  "brief": "C++ runtime with offline import tools for glTF and FBX characters that samples clips, blends layers, does IK and skins meshes in a game.",
+  "expected": [
+   "repo:guillaumeblanc/ozz-animation",
+   "method:sample-blend-and-skin-skeletal-animation-as-separate-jobs"
+  ]
+ },
+ {
+  "name": "repo-gis-pointcloud-to-streaming-tiles-java",
+  "stratum": "repo",
+  "brief": "Convert our point clouds, building models and GIS layers into the OGC streaming tileset format for a web globe; a Java converter is fine.",
+  "expected": [
+   "repo:gaia3d/mago-3d-tiler"
+  ]
+ },
+ {
+  "name": "repo-lens-trajectory-and-metric-depth-from-footage",
+  "stratum": "repo",
+  "brief": "From ordinary phone footage, estimate the lens intrinsics, the camera path, and dense depth in metres for every frame.",
+  "expected": [
+   "repo:nv-tlabs/vipe"
+  ]
+ },
+ {
+  "name": "repo-lit-2d-sprite-maps-desktop-app",
+  "stratum": "repo",
+  "brief": "Desktop tool to make normal, specular, occlusion and parallax maps for my hand-drawn 2D game sprites and preview them under a moving light.",
+  "expected": [
+   "repo:azagaya/laigter"
+  ]
+ },
+ {
+  "name": "skill-2d-platformer-footage",
+  "stratum": "skill",
+  "brief": "Record a little Phaser platformer level as footage for a trailer, with the jumps and collisions identical on every capture.",
+  "expected": [
+   "skills/render-box-game-engines-physics/SKILL.md"
+  ]
+ },
+ {
+  "name": "skill-8bit-jingle-from-code",
+  "stratum": "skill",
+  "brief": "I want a retro 8-bit victory jingle and a low drone written entirely as code, no General MIDI bank. Which guide covers that?",
+  "expected": [
+   "skills/render-box-sound-synthesis/SKILL.md"
+  ]
+ },
+ {
+  "name": "skill-boards-markup-leaks-repeats",
+  "stratum": "skill",
+  "brief": "Some of our panels still show red correction scribbles and several reuse the same framing. How should frames be fixed and checked at that stage?",
+  "expected": [
+   "skills/render-studio-storyboard/SKILL.md"
+  ]
+ },
+ {
+  "name": "skill-cast-sheets-palette-per-scene",
+  "stratum": "skill",
+  "brief": "Before anyone draws boards: pin down our colours as hex codes, line and shadow rules, spin-around views and face-emotion sheets for each character, and numeric colour aims for every scene, checking the cast don't read alike in outline.",
+  "expected": [
+   "skills/render-studio-look-dev/SKILL.md"
+  ]
+ },
+ {
+  "name": "skill-detect-pan-tilt-static",
+  "stratum": "skill",
+  "brief": "I want numbers that tell me whether the camera pans, tilts or holds still in each part of this clip, and how much it flickers.",
+  "expected": [
+   "skills/render-box-vision-measure/SKILL.md"
+  ]
+ },
+ {
+  "name": "skill-pdf-deck-words-checked",
+  "stratum": "skill",
+  "brief": "Pull the words out of every page of this client PDF deck, including the ones baked into images, and show me the reading can be trusted.",
+  "expected": [
+   "skills/render-box-read-text/SKILL.md"
+  ]
+ },
+ {
+  "name": "skill-react-scene-seek-any-frame",
+  "stratum": "skill",
+  "brief": "My scene is written in React with three.js components and a bloom pass; it needs to jump to any frame number so it can be captured exactly.",
+  "expected": [
+   "skills/render-box-web-motion-libraries/SKILL.md"
+  ]
+ },
+ {
+  "name": "skill-reviewer-families-licences-upfront",
+  "stratum": "skill",
+  "brief": "Where, at the very start of a film, do I set which model families will review it, the loudness targets and a ledger of the licences we rely on?",
+  "expected": [
+   "skills/render-studio-brief/SKILL.md"
+  ]
+ },
+ {
+  "name": "skill-screenplay-plain-text-timed",
+  "stratum": "skill",
+  "brief": "Write the short's screenplay in plain-text Fountain, timed to the running length, after the characters and world are settled.",
+  "expected": [
+   "skills/render-studio-script/SKILL.md"
+  ]
+ },
+ {
+  "name": "skill-shot-swapped-after-handoff",
+  "stratum": "skill",
+  "brief": "We replaced one shot after the film was already handed over. What has to be redone so the final file keeps one consistent colour treatment and still passes every check?",
+  "expected": [
+   "skills/render-studio-grade-deliver/SKILL.md"
+  ]
+ },
+ {
+  "name": "skill-silent-retell-timed-boards",
+  "stratum": "skill",
+  "brief": "The drawings are approved. Time them to the shots with scratch voices and placeholder music, see if someone can retell the story with the sound off, then freeze it.",
+  "expected": [
+   "skills/render-studio-animatic/SKILL.md"
+  ]
+ },
+ {
+  "name": "skill-split-review-fix-note",
+  "stratum": "skill",
+  "brief": "Two model reviewers passed this stage and one failed it. How do I combine the votes, sign it off, or write up what needs fixing?",
+  "expected": [
+   "skills/render-studio-gates/SKILL.md"
+  ]
+ },
+ {
+  "name": "skill-textured-mesh-from-photo-set",
+  "stratum": "skill",
+  "brief": "I walked around a statue and took forty photos. How do I get a textured 3D model out of them, then a compact GLB that passes validation?",
+  "expected": [
+   "skills/render-box-3d-assets/SKILL.md"
+  ]
+ },
+ {
+  "name": "tool-adaptive-streaming-segments",
+  "stratum": "tool",
+  "brief": "Which command-line program cuts a finished MP4 into adaptive-bitrate segments and manifests for both Apple and MPEG players, with optional encryption?",
+  "expected": [
+   "tool:shaka-packager"
+  ]
+ },
+ {
+  "name": "tool-voice-to-cartoon-mouths",
+  "stratum": "tool",
+  "brief": "Is there a program that listens to a voice recording and gives me timed mouth shapes for a flat 2D cartoon?",
+  "expected": [
+   "tool:rhubarb"
+  ]
+ },
+ {
+  "name": "verifier-caching-proved-by-live-token-counts",
+  "stratum": "verifier",
+  "brief": "How do I know provider prompt caching really works, rather than trusting that our requests are shaped right?",
+  "expected": [
+   "verifier:prompt-cache-proven-by-cache-read-tokens"
+  ]
+ },
+ {
+  "name": "verifier-interactive-preview-matches-final-render",
+  "stratum": "verifier",
+  "brief": "The scrubbable preview of our animated page and the final export sometimes disagree; grab both at fixed timestamps and fail if too many pixels differ.",
+  "expected": [
+   "verifier:preview-vs-renderer-parity-at-checkpoints"
+  ]
+ },
+ {
+  "name": "verifier-realtime-renderer-vs-path-traced-ground-truth",
+  "stratum": "verifier",
+  "brief": "Benchmark our new realtime renderer against high-sample offline path-traced images of the same scenes from Blender, reporting average per-channel colour difference and frame time.",
+  "expected": [
+   "verifier:mean-rgb-error-against-cycles-reference-renders"
+  ]
+ }
+]

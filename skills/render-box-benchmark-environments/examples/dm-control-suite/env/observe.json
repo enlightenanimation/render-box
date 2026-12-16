@@ -1,0 +1,34 @@
+{
+ "keys": [
+  {
+   "name": "position_slider",
+   "read": "joint:slider/qpos",
+   "dim": 1
+  },
+  {
+   "name": "position_angle",
+   "read": "joint:hinge_1/qpos",
+   "apply": "cos_sin",
+   "dim": 2
+  },
+  {
+   "name": "velocity",
+   "read": "qvel",
+   "dim": 2
+  }
+ ],
+ "not_in_the_form": [
+  {
+   "cameras": [
+    {
+     "name": "fixed",
+     "width": 320,
+     "height": 240,
+     "modalities": [
+      "rgb"
+     ]
+    }
+   ]
+  }
+ ]
+}

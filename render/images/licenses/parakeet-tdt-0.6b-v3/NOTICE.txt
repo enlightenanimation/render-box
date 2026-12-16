@@ -1,0 +1,25 @@
+NVIDIA Parakeet TDT 0.6B v3 speech recognition, int8 ONNX conversion for onnx-asr
+
+Attribution (CC BY 4.0): "parakeet-tdt-0.6b-v3" by NVIDIA (https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3),
+licensed under the Creative Commons Attribution 4.0 International licence
+(https://creativecommons.org/licenses/by/4.0/). Converted to ONNX and quantized to int8 by the author of
+https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx, also published under CC BY 4.0. The files below are that
+conversion, unmodified; no further changes were made for this image.
+
+Files in /opt/tools/models/parakeet-tdt-0.6b-v3/, from https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx at
+revision 8f23f0c03c8761650bdb5b40aaf3e40d2c15f1ce:
+- encoder-model.int8.onnx, 652183999 bytes, sha256 6139d2fa7e1b086097b277c7149725edbab89cc7c7ae64b23c741be4055aff09
+- decoder_joint-model.int8.onnx, 18202004 bytes, sha256 eea7483ee3d1a30375daedc8ed83e3960c91b098812127a0d99d1c8977667a70
+- nemo128.onnx, 139764 bytes, sha256 a9fde1486ebfcc08f328d75ad4610c67835fea58c73ba57e3209a6f6cf019e9f
+- vocab.txt, 93939 bytes, sha256 d58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d
+- config.json, 97 bytes, sha256 666903c76b9798caf2c210afd4f6cd60b08a8dbf9800ec8d7a3bc0d2148ac466
+The full-precision encoder (encoder-model.onnx and its 2.4 GB data file) is not in the image.
+
+Licence: CC-BY-4.0. Both model cards declare license: cc-by-4.0. Anyone who redistributes these files or their
+outputs as part of a work must keep the attribution above. The onnx-asr package that loads them is MIT. NeMo is not
+installed.
+
+Open: no statement covers the training data's terms for the weights.
+
+No engine operation uses it. It is available to scripts run by sandbox.run, with the ml venv's onnx-asr 0.12.0:
+onnx_asr.load_model("nemo-parakeet-tdt-0.6b-v3", "/opt/tools/models/parakeet-tdt-0.6b-v3", quantization="int8").

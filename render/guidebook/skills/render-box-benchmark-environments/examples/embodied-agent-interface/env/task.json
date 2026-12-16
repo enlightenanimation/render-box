@@ -1,0 +1,14 @@
+{
+ "instructions": [
+  "Turn on the light and put the book on the sofa."
+ ],
+ "action_vocabulary": [
+  "WALK",
+  "GRAB",
+  "PUTBACK",
+  "SWITCHON",
+  "SWITCHOFF",
+  "OPEN",
+  "CLOSE"
+ ]
+}

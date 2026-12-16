@@ -1,0 +1,11 @@
+Render Box physical material table (images/pb_materials.json)
+
+material.synth and its pb_material() Blender helper read measured material values from this table: linear sRGB
+albedo, metalness, roughness, index of refraction and the metals' F82 tint, for 122 named materials.
+
+Source: Physically Based (https://physicallybased.info), the API repository
+        https://github.com/AntonPalmqvist/physically-based-api at commit bed520ab9800de4fc9800304f6557f85ce788e69,
+        file deploy/v2/materials.json (schema version 2.2, updated 2026-11-03).
+Licence: CC0-1.0 (public domain dedication), as declared in that file's header and the repository's LICENSE.
+No attribution is required; the project is credited here as the source. Fields beyond those above were dropped;
+the kept values are the source's own.

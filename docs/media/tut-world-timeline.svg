@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<rect width="960" height="300" fill="#ffffff"/>
+<text x="110" y="24" font-size="15" fill="#222">One world, four writers: each dot is a version (UTC, 5 December 2026)</text>
+<rect x="420.7" y="44" width="233.1" height="200" fill="#eeeeee"/>
+<text x="537.3" y="58" text-anchor="middle" fill="#666">new renders held (service restart)</text>
+<text x="100" y="74" text-anchor="end" fill="#222">lead</text>
+<line x1="110" y1="70" x2="930" y2="70" stroke="#dddddd"/>
+<text x="100" y="124" text-anchor="end" fill="#222">t1-previs</text>
+<line x1="110" y1="120" x2="930" y2="120" stroke="#dddddd"/>
+<rect x="179.1" y="115" width="673.3" height="10" rx="5" fill="#2f6fb0" opacity="0.18"/>
+<text x="100" y="174" text-anchor="end" fill="#222">t2-talking</text>
+<line x1="110" y1="170" x2="930" y2="170" stroke="#dddddd"/>
+<rect x="187.7" y="165" width="595.6" height="10" rx="5" fill="#c0602a" opacity="0.18"/>
+<text x="100" y="224" text-anchor="end" fill="#222">t3-performance</text>
+<line x1="110" y1="220" x2="930" y2="220" stroke="#dddddd"/>
+<rect x="187.7" y="215" width="578.3" height="10" rx="5" fill="#3a8a4a" opacity="0.18"/>
+<circle cx="158.6" cy="70" r="5" fill="#555555"/>
+<text x="158.6" y="58" text-anchor="middle" font-size="11" fill="#555555">v0</text>
+<circle cx="169.0" cy="70" r="5" fill="#555555"/>
+<text x="169.0" y="92" text-anchor="middle" font-size="11" fill="#555555">v1</text>
+<circle cx="202.6" cy="170" r="5" fill="#c0602a"/>
+<text x="202.6" y="158" text-anchor="middle" font-size="11" fill="#c0602a">v2</text>
+<circle cx="218.2" cy="220" r="5" fill="#3a8a4a"/>
+<text x="218.2" y="208" text-anchor="middle" font-size="11" fill="#3a8a4a">v3</text>
+<circle cx="243.6" cy="220" r="5" fill="#3a8a4a"/>
+<text x="243.6" y="208" text-anchor="middle" font-size="11" fill="#3a8a4a">v4</text>
+<circle cx="278.2" cy="120" r="5" fill="#2f6fb0"/>
+<text x="278.2" y="108" text-anchor="middle" font-size="11" fill="#2f6fb0">v5</text>
+<circle cx="292.8" cy="170" r="5" fill="#c0602a"/>
+<text x="292.8" y="158" text-anchor="middle" font-size="11" fill="#c0602a">v6</text>
+<circle cx="490.2" cy="120" r="5" fill="#2f6fb0"/>
+<text x="490.2" y="108" text-anchor="middle" font-size="11" fill="#2f6fb0">v7</text>
+<circle cx="644.0" cy="120" r="5" fill="#2f6fb0"/>
+<text x="644.0" y="108" text-anchor="middle" font-size="11" fill="#2f6fb0">v8</text>
+<circle cx="652.2" cy="170" r="5" fill="#c0602a"/>
+<text x="652.2" y="158" text-anchor="middle" font-size="11" fill="#c0602a">v9</text>
+<circle cx="658.1" cy="170" r="5" fill="#c0602a"/>
+<text x="658.1" y="192" text-anchor="middle" font-size="11" fill="#c0602a">v10</text>
+<circle cx="763.7" cy="220" r="5" fill="#3a8a4a"/>
+<text x="763.7" y="208" text-anchor="middle" font-size="11" fill="#3a8a4a">v11</text>
+<circle cx="775.8" cy="170" r="5" fill="#c0602a"/>
+<text x="775.8" y="158" text-anchor="middle" font-size="11" fill="#c0602a">v12</text>
+<circle cx="848.4" cy="120" r="5" fill="#2f6fb0"/>
+<text x="848.4" y="108" text-anchor="middle" font-size="11" fill="#2f6fb0">v13</text>
+<circle cx="851.6" cy="120" r="5" fill="#2f6fb0"/>
+<text x="851.6" y="142" text-anchor="middle" font-size="11" fill="#2f6fb0">v14</text>
+<circle cx="878.4" cy="70" r="5" fill="#555555"/>
+<circle cx="880.4" cy="70" r="5" fill="#555555"/>
+<circle cx="881.7" cy="70" r="5" fill="#555555"/>
+<circle cx="882.5" cy="70" r="5" fill="#555555"/>
+<text x="878.2" y="58" text-anchor="middle" font-size="11" fill="#555">v15 to v18: race test</text>
+<line x1="196.3" y1="244" x2="196.3" y2="250" stroke="#888"/>
+<text x="196.3" y="266" text-anchor="middle" fill="#555">07:30</text>
+<line x1="325.8" y1="244" x2="325.8" y2="250" stroke="#888"/>
+<text x="325.8" y="266" text-anchor="middle" fill="#555">07:45</text>
+<line x1="455.3" y1="244" x2="455.3" y2="250" stroke="#888"/>
+<text x="455.3" y="266" text-anchor="middle" fill="#555">08:00</text>
+<line x1="584.7" y1="244" x2="584.7" y2="250" stroke="#888"/>
+<text x="584.7" y="266" text-anchor="middle" fill="#555">08:15</text>
+<line x1="714.2" y1="244" x2="714.2" y2="250" stroke="#888"/>
+<text x="714.2" y="266" text-anchor="middle" fill="#555">08:30</text>
+<line x1="843.7" y1="244" x2="843.7" y2="250" stroke="#888"/>
+<text x="843.7" y="266" text-anchor="middle" fill="#555">08:45</text>
+<text x="110" y="290" font-size="11" fill="#666">Bars: each agent from start to finish. No change was refused while the agents worked; the race test refused one on purpose.</text>
+</svg>

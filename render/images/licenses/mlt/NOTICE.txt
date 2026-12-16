@@ -1,0 +1,16 @@
+MLT 7.42.0 (libmlt, libmlt++, its LGPL modules and the melt program), built from source
+
+Source: https://github.com/mltframework/mlt/releases/download/v7.42.0/mlt-7.42.0.tar.gz, 6819514 bytes, sha256
+8800e343f43aaa885bd5d9d23553030fa220aa3e2f0c94d9fd6a936d41638cdd, unmodified, built in the image with CMake into
+/opt/tools/mlt (melt is /opt/tools/bin/melt). The configuration is in images/open/wave2/cli_tools.sh: GPL=OFF and
+GPL3=OFF, so no GPL module is built; the modules are avformat, core, kdenlive, oldfilm, plus, vorbis and xml. The
+avformat module links the image's own FFmpeg (/opt/ffmpeg, LGPL, no H.264 or HEVC encoder) dynamically.
+
+Licences: libmlt, libmlt++ and the modules built here are LGPL-2.1-or-later (COPYING beside this file). FLAGGED: the
+melt program (src/melt/melt.c) is GPL-2.0-or-later (GPL beside this file). It is a separate program, started as its
+own process; nothing in the image links it. Its complete corresponding source is the tarball above, and the build
+script is images/open/wave2/cli_tools.sh in the engine's published source.
+
+The build fails if any library or module it installed names libjbig, libfftw3, libreadline, libx264, libx265 or
+libfluidsynth directly. No engine operation uses MLT. It is available to scripts run by sandbox.run, for example
+melt clip.mkv -consumer avformat:out.mkv vcodec=ffv1

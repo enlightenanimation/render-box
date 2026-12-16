@@ -1,0 +1,1 @@
+- Render EXR with the Standard view before `image.tonemap`. Otherwise: AgX or Filmic is applied twice and the frames go grey.

@@ -1,0 +1,24 @@
+{
+ "name": "bfs-head-swap-klein-4b",
+ "publisher": "Alissonerdx",
+ "licence": "MIT",
+ "licence_url": "https://huggingface.co/Alissonerdx/BFS-Best-Face-Swap/blob/2209ae537ac5e883d6ec7db5b7bd6dccf1a0eba7/README.md",
+ "operations": [
+  "video.face_swap"
+ ],
+ "total_bytes": 369644384,
+ "files": [
+  {
+   "path": "bfs_head_v1_flux-klein_4b.safetensors",
+   "url": "https://huggingface.co/Alissonerdx/BFS-Best-Face-Swap/resolve/2209ae537ac5e883d6ec7db5b7bd6dccf1a0eba7/bfs_head_v1_flux-klein_4b.safetensors",
+   "sha256": "77aabcd6144612dd4873080b99283dd9a27977712548bee161894f62c91ff09c",
+   "bytes": 369644384
+  }
+ ],
+ "published": {
+  "first_published": "2025-11-07",
+  "precision": "day",
+  "basis": "first commit of the model repository",
+  "source": "https://huggingface.co/Alissonerdx/BFS-Best-Face-Swap/commits/main"
+ }
+}

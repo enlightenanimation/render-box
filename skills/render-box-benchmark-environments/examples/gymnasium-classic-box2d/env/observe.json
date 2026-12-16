@@ -1,0 +1,14 @@
+{
+ "keys": [
+  {
+   "name": "q",
+   "read": "qpos",
+   "dim": 2
+  },
+  {
+   "name": "qd",
+   "read": "qvel",
+   "dim": 2
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "kind": "render.reset.v1",
+ "fixed": {},
+ "variables": [
+  {
+   "target": "body:object/pos.xy",
+   "uniform": {
+    "lo": [
+     1.32,
+     0.73
+    ],
+    "hi": [
+     1.36,
+     0.77
+    ]
+   }
+  }
+ ],
+ "reject": [],
+ "settle_steps": 20,
+ "frozen": {
+  "count": 20,
+  "seed": 0
+ }
+}

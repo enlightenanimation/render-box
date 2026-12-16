@@ -1,0 +1,17 @@
+{
+  "schema": "studio.mix_in.v1",
+  "master": "out/master.wav",
+  "stems": {
+    "dialogue": "out/stems/dialogue.wav",
+    "music": "out/stems/music.wav",
+    "effects": "out/stems/effects.wav",
+    "ambience": "out/stems/ambience.wav"
+  },
+  "cues": "cues.json",
+  "cuts": "cuts.json",
+  "brief": {"target_lufs": -16, "tolerance_lu": 1, "true_peak_dbtp": -1, "lra": [4, 12], "fps": 24, "silent": false},
+  "transcripts": {"dry": "transcripts/dialogue_dry.json", "mix": "transcripts/master.json"},
+  "score": "music/score.mid",
+  "detune_curve": [],
+  "notes": "String values are input names in the sandbox.run call. detune_curve is inline, never a path: paste the list of {t0, t1, cents} segments from music/detune_curve.json (an empty list means no note is detuned). B11 reads each dialogue cue's line from the cue sheet; to check other text, add script_lines as an inline list [{\"cue\": \"D1\", \"text\": \"...\"}] naming cues on the sheet, never a path. score is the score stage's film-timeline music/score.mid, never a cue-relative music/<cue>.mid. transcripts.dry is the stem before mix.sh. Add \"delivery\": \"deliver/final.webm\" at the grade stage to rerun B01-B03, B14, B19 and B20 on the delivered file."
+}

@@ -1,0 +1,25 @@
+SpeechBrain ECAPA-TDNN speaker embeddings (spkrec-ecapa-voxceleb)
+
+Files, unmodified, in /opt/tools/models/spkrec-ecapa-voxceleb/, from
+https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb at revision 0f99f2d0ebe89ac095bcc5903c4dd8f72b367286:
+- hyperparams.yaml, 1919 bytes, sha256 6f78854fa04ba59e761437b76a2575d3aba5e5016de3e9b69f0c9a5077fb1a41
+- embedding_model.ckpt, 83316686 bytes, sha256 0575cb64845e6b9a10db9bcb74d5ac32b326b8dc90352671d345e2ee3d0126a2
+- classifier.ckpt, 5534328 bytes, sha256 fd9e3634fe68bd0a427c95e354c0c677374f62b3f434e45b78599950d860d535
+- mean_var_norm_emb.ckpt, 1921 bytes, sha256 cd70225b05b37be64fc5a95e24395d804231d43f74b2e1e5a513db7b69b34c33
+- label_encoder.txt, 128619 bytes, sha256 e13c3a167bb4112685670ee896d20e2b565af16b3a4ceeaa8689fa4d22adb8b9
+The repository's example1.wav and example2.flac (recordings of real speakers) are not fetched.
+
+Licence: Apache-2.0. The model card at the pinned revision declares license: apache-2.0; SpeechBrain itself is
+Apache-2.0. LICENSE-APACHE beside this file is the Apache License 2.0 text.
+
+Open: the model is trained on VoxCeleb 1 and 2; the card states no terms for that data.
+
+Beside it in the ml venv, two of SpeechBrain's dependencies ship no licence file in their wheels, so their texts are
+here: sentencepiece 0.2.3 (Apache-2.0, LICENSE-APACHE; its wheel also bundles GCC's libgomp, GPL-3.0-or-later with
+the GCC Runtime Library Exception 3.1, as torch's wheel does) and ruamel.yaml.clib 0.2.15 (MIT,
+LICENSE-RUAMEL-YAML-CLIB, the project's LICENSE file).
+
+No engine operation uses it. It is available to scripts run by sandbox.run, with the ml venv's speechbrain 1.1.2:
+EncoderClassifier.from_hparams(source="/opt/tools/models/spkrec-ecapa-voxceleb", savedir=<a writable folder>,
+run_opts={"device": "cpu"}, overrides={"pretrained_path": "/opt/tools/models/spkrec-ecapa-voxceleb"}), which then
+fetches nothing from the hub.

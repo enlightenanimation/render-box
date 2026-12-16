@@ -1,0 +1,58 @@
+sandbox.run,measure.layout,skill:render-box-slide-deck-and-presentation	a five-slide pitch deck where no slide's text runs off the edge
+sandbox.run,measure.slides,skill:render-box-slide-deck-and-presentation	a ten-slide talk, each slide checked for too many words
+sandbox.run,measure.chart_truth,skill:render-box-infographic-and-diagram	a line chart of monthly sales that must plot exactly the numbers I gave
+sandbox.run,measure.layout,skill:render-box-key-art-poster-and-cover-still	a concert poster whose band names never collide with the artwork
+sandbox.run,measure.layout,skill:render-box-packaging-and-label-design	a jar label whose ingredients block stays inside the printable area
+sandbox.run,measure.motion,skill:render-box-title-and-logo-sting	a logo reveal that settles without wobbling past its final position
+sandbox.run,measure.layout,skill:render-box-social-short-with-captions	captions for a vertical clip that never cover the speaker's face
+sandbox.run,measure.layout,skill:render-box-title-sequence-and-credits	end credits that scroll at a readable speed with no overlapping names
+sandbox.run,measure.layout,skill:render-box-comic-page-and-webtoon-strip	a comic page whose speech balloons stay inside their panels
+sandbox.run,measure.layout,skill:render-box-sticker-and-emoji-pack	a sticker pack where every sticker fits its 512 pixel square with margin
+sandbox.run,sprite.flipbook,skill:render-box-2d-sprite-tileset-and-ui-kit	a walk cycle sheet of eight frames, each frame exactly the same size
+sandbox.run,measure.layout,skill:render-box-ui-screen-and-design-system	a settings screen mock where buttons meet the minimum touch size
+sandbox.run,measure.layout,skill:render-box-infographic-and-diagram	a flow diagram whose arrows never cross a label
+sandbox.run,measure.chart_truth,skill:render-box-data-and-documentary-story	a pie chart of a budget, verified that slices add up to the totals
+sandbox.run,measure.printability,skill:render-box-3d-print-and-cad-part	a phone stand with no overhang steeper than 45 degrees
+sandbox.run,measure.printability,skill:render-box-3d-print-and-cad-part	a replacement knob that is one closed solid and fits on the print bed
+cad.build,measure.clearance,skill:render-box-3d-print-and-cad-part	a two-part enclosure where the lid clears the base by half a millimetre
+sandbox.run,sound.measure,skill:render-box-sound-synthesis	a notification chime under one second that peaks below minus one decibel
+sound.design,sound.measure,skill:render-box-sound-synthesis	a whoosh for a transition delivered at minus 23 LUFS
+sandbox.run,sound.measure,skill:render-studio-score-sound	a looping ambient bed that joins seamlessly and stays quiet
+audio.speak,audio.line_check,skill:render-box-speech	a narration line read aloud, checked that every word was spoken
+audio.speak,audio.loudness,skill:render-box-talking-presenter	a voice-over for a 30-second ad, levelled for broadcast loudness
+mix.build,audio.loudness,skill:render-studio-mix	a final mix of voice and music where the voice always sits on top
+ffmpeg.run,measure.cuts,skill:render-studio-edit	a montage whose cuts land on the beats of my song
+ffmpeg.run,media.verify,skill:render-box-join-subtitles-package	a delivery file with burned subtitles, checked for resolution and duration
+ffmpeg.run,measure.grade,skill:render-studio-grade-deliver	a graded clip whose skin tones stay within the target range
+blender.render,blender.check,skill:render-box-3d-game-ready-model-and-prop	a game prop under five thousand triangles, rendered from four sides
+blender.render,measure.visual,skill:render-box-character-showcase-and-turnaround	a character turntable where every angle is lit evenly
+blender.render,blender.check,skill:render-box-architecture-and-interior-walkthrough	a living room walkthrough whose camera never passes through a wall
+blender.render,measure.motion,skill:render-box-exploded-view-assembly-film	an exploded gearbox animation where no part collides while flying apart
+blender.render,measure.visual,skill:render-box-product-ad	a product hero shot where the bottle stays sharp and centred
+blender.render,measure.grain,skill:render-box-cinematic-short	a moody night shot rendered without visible noise
+glsl.render,measure.motion,skill:render-box-seamless-loop-and-generative-artwork	a generative loop whose last frame matches its first
+glsl.render,measure.motion,skill:render-box-vj-loop-set	a VJ clip that loops at exactly four bars of 128 bpm
+manim.render,measure.layout,skill:render-box-manim	a maths animation where each equation stays readable on screen
+lottie.render,measure.motion,skill:render-box-lottie-thorvg	a small app animation that eases in and never overshoots
+physics.run,physics.measure,skill:render-box-game-or-toy-physics-prototype	a stack of blocks that must stay standing for ten seconds
+physics.run,measure.trajectory,skill:render-box-scripted-controller-and-trajectory	a drone flying a figure eight, judged by how far it strays from the path
+physics.run,physics.measure,skill:render-box-robot-or-mechanism-model	a four-bar linkage whose output angle follows the design curve
+physics.run,measure.trajectory,skill:render-box-policy-or-controller-evaluation	a walking robot judged by how far it gets before falling
+physics.run,physics.measure,skill:render-box-failure-and-stress-test	a robot arm pushed until a joint exceeds its torque limit
+rl.train,physics.measure,skill:render-box-reinforcement-learning-policy	a cart-pole policy that keeps the pole up for a full episode
+physics.run,measure.replay,skill:render-box-teleoperation-and-demonstration-data	a recorded demonstration that replays to the same end pose
+cloth.sim,physics.measure,system:cloth-rope-and-thin-shells	a flag in wind that never passes through its pole
+physics.run,physics.measure,system:liquids	water poured into a glass that never leaks through the walls
+fem.solve,measure.convergence,skill:render-box-simulation-study	a beam under load whose deflection settles as the mesh gets finer
+physics.run,measure.convergence,skill:render-box-validation-against-experiment-or-theory	a pendulum simulation compared with the textbook period
+physics.batch,physics.measure,skill:render-box-parameter-sweep-and-design-optimisation	twenty gripper widths tried, each scored for grasp success
+dataset.render,dataset.labels,skill:render-box-synthetic-dataset-with-labels	a thousand images of boxes with boxes drawn exactly around each object
+sensor.simulate,measure.visual,skill:render-box-sensor-simulation	a lidar scan of a room checked for missing returns
+interactive.play,measure.playtest,skill:render-box-playable-game-prototype	a tiny platformer where every level can be finished
+web.capture,measure.layout,skill:render-box-app-and-website-demo	a website demo recording where no popup hides the feature
+web.capture,measure.layout,skill:render-box-screen-tutorial	a screen tutorial where the cursor always points at the button being named
+video.lip_sync,measure.audio_match,skill:render-box-talking-presenter	a presenter clip whose mouth matches the narration
+video.reframe,measure.visual,skill:render-box-social-short-with-captions	a vertical cut of a podcast that keeps the speaker in frame
+video.camera_solve,measure.visual,skill:render-box-vfx-shot-on-footage	a CG object added to my drone footage that never slides
+video.planar_track,measure.visual,skill:render-box-screen-or-sign-replacement	a phone screen replaced in my clip without jitter
+music.render,music.beats,skill:render-box-music-video	a backing track at 90 bpm whose beats line up with the cut points

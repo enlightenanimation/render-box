@@ -1,0 +1,37 @@
+{
+ "kind": "render.predicate.v1",
+ "form": "ours: within 1 m of the station for 50 control steps; the goal heading is not scored",
+ "success": {
+  "held": {
+   "steps": 50,
+   "of": {
+    "atom": "distance_xy",
+    "a": "body:hull",
+    "b": "site:station",
+    "lt": 1.0
+   }
+  }
+ },
+ "reward": [
+  {
+   "atom": "distance_xy",
+   "a": "body:hull",
+   "b": "site:station",
+   "tolerance": {
+    "lo": null,
+    "hi": 0.0,
+    "margin": 10.0
+   },
+   "weight": 1.0
+  }
+ ],
+ "native": {
+  "score": "mean pose error over the scored window, position and heading together",
+  "threshold": "unverified: 1 m and 50 steps are ours"
+ },
+ "not_in_the_form": [
+  {
+   "atom": "heading error at the station"
+  }
+ ]
+}

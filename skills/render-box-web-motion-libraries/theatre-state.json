@@ -1,0 +1,57 @@
+{
+ "sheetsById": {
+  "s": {
+   "staticOverrides": {
+    "byObject": {}
+   },
+   "sequence": {
+    "subUnitsPerUnit": 30,
+    "length": 2,
+    "type": "PositionalSequence",
+    "tracksByObject": {
+     "o0": {
+      "trackData": {
+       "t0": {
+        "type": "BasicKeyframedTrack",
+        "__debugName": "o0:[\"x\"]",
+        "keyframes": [
+         {
+          "id": "a",
+          "position": 0,
+          "connectedRight": true,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "value": 0
+         },
+         {
+          "id": "b",
+          "position": 1,
+          "connectedRight": true,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "value": 100
+         }
+        ]
+       }
+      },
+      "trackIdByPropPath": {
+       "[\"x\"]": "t0"
+      }
+     }
+    }
+   }
+  }
+ },
+ "definitionVersion": "0.4.0",
+ "revisionHistory": [
+  "x"
+ ]
+}

@@ -1,0 +1,12 @@
+vmaf command line tool (libvmaf 3.2.1, static build)
+
+Source: the release assets of https://github.com/Netflix/vmaf/releases/tag/v3.2.1, installed unmodified as
+/opt/tools/bin/vmaf:
+- linux/amd64: vmaf-linux-x86_64-clang.zip, 550079 bytes, sha256 7469083046f30fc97ebca01b06f4e4df572142e62f56fd65833c010653c5240f
+- linux/arm64: vmaf-linux-arm64-clang.zip, 401782 bytes, sha256 94fddd3fa6440c68664d0498eb0716ae0808e2bae2ecede767deb6a30753c74e
+Each zip holds the one executable, vmaf. `vmaf --version` prints the build's commit, f85a853.
+
+Licence: BSD-2-Clause-Patent. LICENSE beside this file is the repository's LICENSE at tag v3.2.1, byte for byte.
+
+The image's FFmpeg is not built with libvmaf; this executable is the route to VMAF scores. No engine operation uses
+it. It is available to scripts run by sandbox.run.

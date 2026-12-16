@@ -1,0 +1,51 @@
+{
+ "kind": "render.reset.v1",
+ "fixed": {
+  "site:target/pos.xy": [
+   -1.0,
+   -1.0
+  ]
+ },
+ "variables": [
+  {
+   "target": "body:particle/pos.xy",
+   "choice": [
+    [
+     -1,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     -1,
+     -1
+    ],
+    [
+     0,
+     -1
+    ],
+    [
+     1,
+     -1
+    ]
+   ],
+   "noise": 0.1
+  }
+ ],
+ "reject": [],
+ "settle_steps": 0,
+ "frozen": {
+  "count": 100,
+  "seed": 0
+ }
+}

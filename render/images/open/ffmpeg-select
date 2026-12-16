@@ -1,0 +1,10 @@
+#!/bin/sh
+# ffmpeg-select: /usr/bin/ffmpeg and /opt/render/bin/ffmpeg. Runs the OpenH264 build only while the person's Cisco
+# library is in the data volume and has Cisco's checksum (codecs.sh enable-openh264); otherwise the default build.
+lib=/data/.engine/codecs/libopenh264.so.8
+if [ -f "$lib" ]; then
+  case "$(md5sum "$lib" 2>/dev/null | cut -d' ' -f1)" in
+    1859c0aaf825429cbf36f1f496c5e08c|9394e36085a540e34fc6e5d16929f151) exec /opt/ffmpeg/bin/ffmpeg-openh264 "$@" ;;
+  esac
+fi
+exec /opt/ffmpeg/bin/ffmpeg "$@"
