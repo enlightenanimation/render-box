@@ -1,3 +1,0 @@
-{"bone_map": "game_engine",
- "cleanup": {"jitter_hz": 0, "drift": "in_place", "ground": true, "foot_lock": true,
-             "limits": {"calf_l": {"x": [0, 150]}, "calf_r": {"x": [0, 150]}}}}

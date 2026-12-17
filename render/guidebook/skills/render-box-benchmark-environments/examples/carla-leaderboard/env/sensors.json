@@ -1,7 +1,0 @@
-{"track": "SENSORS", "sensors": [
-  {"type": "sensor.camera.rgb", "id": "front", "x": 0.7, "y": 0.0, "z": 1.6, "roll": 0, "pitch": 0, "yaw": 0, "width": 1280, "height": 720, "fov": 100},
-  {"type": "sensor.lidar.ray_cast", "id": "lidar", "x": 0.7, "y": 0.0, "z": 1.6, "roll": 0, "pitch": 0, "yaw": -90},
-  {"type": "sensor.other.gnss", "id": "gps", "x": 0.0, "y": 0.0, "z": 1.6},
-  {"type": "sensor.other.imu", "id": "imu", "x": 0.0, "y": 0.0, "z": 1.6},
-  {"type": "sensor.speedometer", "id": "speed"}],
- "notes": "unverified: this is the shape an agent's sensors() returns, written from memory of the leaderboard's autonomous_agent.py; the allowed counts and placement box are in the leaderboard's sensor validation"}

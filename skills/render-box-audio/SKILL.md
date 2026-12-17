@@ -1,6 +1,6 @@
 ---
 name: render-box-audio
-description: Check RMS, peak level, band energy and CLAP reference similarity. Compose, render, measure and gate film sound on Render Box without hearing it (cue sheet, mido MIDI, FluidSynth with the MuseScore General SoundFont, librosa and beat_this, EBU R128 loudness with FFmpeg, the audio sheet and the mix gate). Load it before you write a music cue, render or mix a stem, or claim anything about how a film sounds.
+description: "Check RMS, peak level, band energy and CLAP reference similarity. Compose, render, measure and gate film sound on Render Box without hearing it (cue sheet, mido MIDI, FluidSynth with the MuseScore General SoundFont, librosa and beat_this, EBU R128 loudness with FFmpeg, the audio sheet and the mix gate). Load it before you write a music cue, render or mix a stem, or claim anything about how a film sounds."
 ---
 
 # Sound on Render Box, for an agent that cannot hear

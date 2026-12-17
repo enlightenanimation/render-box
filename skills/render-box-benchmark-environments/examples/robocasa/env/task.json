@@ -1,8 +1,0 @@
-{
- "instructions": [
-  "pick the can from the counter and place it in the cabinet"
- ],
- "goal": {
-  "visible": true
- }
-}

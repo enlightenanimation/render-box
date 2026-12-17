@@ -1,6 +1,6 @@
 ---
 name: render-box-procedural
-description: Make terrain, scatter, textures and other procedural elements as pure functions of coordinates, a seed and parameters, and prove that every renderer that draws them (Python, a page, a shader, Blender) agrees; load it before any noise, Geometry Nodes or seeded generation on Render Box.
+description: "Make terrain, scatter, textures and other procedural elements as pure functions of coordinates, a seed and parameters, and prove that every renderer that draws them (Python, a page, a shader, Blender) agrees; load it before any noise, Geometry Nodes or seeded generation on Render Box."
 ---
 
 # Procedural elements on Render Box

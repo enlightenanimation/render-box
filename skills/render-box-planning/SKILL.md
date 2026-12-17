@@ -1,6 +1,6 @@
 ---
 name: render-box-planning
-description: Choose a supported Render Box or SuperDirector MCP workflow for media production, identity or speech editing, render diagnostics, or simulated robotics tasks. Use when defining creative goals, selecting a method, assigning source inputs, judging a draft or planning revisions. Skip general explanations and writing tasks that only mention media.
+description: "Choose a supported Render Box or SuperDirector MCP workflow for media production, identity or speech editing, render diagnostics, or simulated robotics tasks. Use when defining creative goals, selecting a method, assigning source inputs, judging a draft or planning revisions. Skip general explanations and writing tasks that only mention media."
 ---
 
 # Plan from the requested result

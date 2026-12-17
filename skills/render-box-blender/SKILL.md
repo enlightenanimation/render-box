@@ -1,6 +1,6 @@
 ---
 name: render-box-blender
-description: Render Blender scenes on Render Box: preview at a few samples, then final frames, then frames to video. Use when a task needs a .blend file or a Blender Python script turned into images or an animation.
+description: "Render Blender scenes on Render Box: preview at a few samples, then final frames, then frames to video. Use when a task needs a .blend file or a Blender Python script turned into images or an animation."
 ---
 
 # Blender on Render Box

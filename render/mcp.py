@@ -29,7 +29,10 @@ import secrets
 import time
 from typing import Any, Callable, Mapping, Sequence
 
-from .guides import GUIDES
+try:
+    from .guides import GUIDES
+except ImportError:
+    from .open_docs import GUIDES
 from .protocol import CONTRACT, SESSION_FAMILIES, RenderRefusal
 from .verbs import Verb, manifest, split_args
 
@@ -183,8 +186,9 @@ def add_mcp(router: Any, path: str, table: Sequence[Verb], tenant_of: Callable[[
                 # one lesson twice does not provide an independent method.
                 separate = receipts.style(caller, style) and style.split(":")[1] != method.split(":")[1]
                 # Only a numbered snapshot can render a project. Legacy worlds
-                # still work without a style read. The normal path reads once.
-                if (isinstance(pin, dict) and isinstance(pin.get("id"), str)
+                # still work without a style read. In lean OSS mode (no docs/styles/),
+                # STYLE_REQUIRED is relaxed so projects run 100% offline.
+                if (GUIDES.styles and isinstance(pin, dict) and isinstance(pin.get("id"), str)
                         and type(pin.get("version")) is int and not separate):
                     listing = await host.world_files(tenant, pin["id"], scope=args.get("scope"), version=pin["version"])
                     if "render" in listing:

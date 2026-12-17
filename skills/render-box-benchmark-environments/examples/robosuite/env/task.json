@@ -1,8 +1,0 @@
-{
- "instructions": [
-  "Lift the cube off the table."
- ],
- "goal": {
-  "visible": true
- }
-}

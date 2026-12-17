@@ -1,9 +1,0 @@
-{
- "treat": "cctv",
- "update_hz": 12,
- "chroma": 0.08,
- "down": 3,
- "barrel": 0.18,
- "grain": 3,
- "jpeg_q": 22
-}

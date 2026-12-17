@@ -1,6 +1,6 @@
 ---
 name: render-box-worlds
-description: Reopen and render a creative project from remote code and source assets. Several agents can fork a version, edit a shared set of files and revise a scene without changing the accepted version. Keep results separate. Use for multi-shot production, iterations, identity review, continuity, cloud migration, rework and handoff. Covers quick Blender edits in a separate warm session. 项目交接、分镜制作、云端迁移、版本存档、创作树和继续返工。
+description: "Reopen and render a creative project from remote code and source assets. Several agents can fork a version, edit a shared set of files and revise a scene without changing the accepted version. Keep results separate. Use for multi-shot production, iterations, identity review, continuity, cloud migration, rework and handoff. Covers quick Blender edits in a separate warm session. 项目交接、分镜制作、云端迁移、版本存档、创作树和继续返工。"
 ---
 
 # Worlds on Render Box

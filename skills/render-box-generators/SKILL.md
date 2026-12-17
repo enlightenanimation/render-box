@@ -1,6 +1,6 @@
 ---
 name: render-box-generators
-description: Choose between hosted SuperDirector generation, a direct provider such as MiniMax H3 and an engine pass. Use before making or editing a picture, shot, voice, sound effect or song. Check input roles, consent, price and provenance before spending.
+description: "Choose between hosted SuperDirector generation, a direct provider such as MiniMax H3 and an engine pass. Use before making or editing a picture, shot, voice, sound effect or song. Check input roles, consent, price and provenance before spending."
 ---
 
 # Choose a generator

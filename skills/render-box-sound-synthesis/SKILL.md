@@ -1,6 +1,6 @@
 ---
 name: render-box-sound-synthesis
-description: Render MIDI stems, resample slices, synthesise impacts, sync contact Foley and spatialise sound. Synthesise effects, drones and chiptune cues from code on Render Box with sandbox.run (Csound, SuperCollider's scsynth in non-real-time mode, Chirp, and pretty-midi for note files), with no SoundFont needed. Load it when a person wants a sound made from a score or a script rather than played from a General MIDI bank, after render-box-audio has set the cue sheet.
+description: "Render MIDI stems, resample slices, synthesise impacts, sync contact Foley and spatialise sound. Synthesise effects, drones and chiptune cues from code on Render Box with sandbox.run (Csound, SuperCollider's scsynth in non-real-time mode, Chirp, and pretty-midi for note files), with no SoundFont needed. Load it when a person wants a sound made from a score or a script rather than played from a General MIDI bank, after render-box-audio has set the cue sheet."
 ---
 
 # Sound synthesis on Render Box
