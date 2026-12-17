@@ -114,11 +114,11 @@ SFIZZ_BYTES=19102967
 SFIZZ_SHA256=a9339eac7620d7f0f6b44bdfe860680fab73e66efad4b5f15b21198dd9436822
 # VCSL (CC0-1.0) at the v1.2.2-RC commit: twelve instruments, each file by size and sha256 in images/licenses/vcsl/FILES.tsv.
 VCSL_COMMIT=b6e6ac82d22248edee98a0bde185eb9ef6d439ad
-# SADIE II's KEMAR (D2) HRIRs at 48 kHz for sound.spatial's hrtf sadie_kemar (Apache-2.0, University of York): the
-# record's D2_HRIR_SOFA.zip by size and sha256, then its 48 kHz member by sha256.
-SADIE_URL='https://zenodo.org/records/12092466/files/D2_HRIR_SOFA.zip?download=1'
-SADIE_BYTES=38042020
-SADIE_SHA256=2561af2c09688c95f3909303cd2ac51cb8c15abb574903f17f635e1376cbce94
+# SADIE II's KEMAR (D2) HRIRs at 48 kHz for sound.spatial's hrtf sadie_kemar (Apache-2.0, University of York,
+# Zenodo record 12092466): pinned release mirror of D2_HRIR_SOFA.zip by size and sha256, then its 48 kHz member by sha256.
+SADIE_URL='https://github.com/enlightenanimation/render-box/releases/download/assets-v0.2.3/D2_HRIR_SOFA.zip'
+SADIE_BYTES=10868404
+SADIE_SHA256=1a6a93bab729bf74228ad161a962fc845bf050b2ca481812d7639cd261045159
 SADIE_MEMBER=D2_HRIR_SOFA/D2_48K_24bit_256tap_FIR_SOFA.sofa
 SADIE_MEMBER_SHA256=bb4f3d4126e686f438c4dcd8c11541e62393c0d90db1da6f17d1dd13d01c8ef7
 # h5py reads a SOFA file (HDF5) in the tool venv, where sound.spatial runs; its wheel bundles libhdf5 (BSD-3-Clause).

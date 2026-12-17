@@ -1,8 +1,0 @@
-{
- "treat": "vector",
- "grain": 0.5,
- "halo": 0.45,
- "colours": {
-  "phosphor": "#39FF7A"
- }
-}

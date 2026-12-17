@@ -3516,7 +3516,7 @@
    "version": "zenodo 12092466",
    "sha256": "bb4f3d4126e686f438c4dcd8c11541e62393c0d90db1da6f17d1dd13d01c8ef7",
    "spdx": "Apache-2.0",
-   "source": "https://zenodo.org/records/12092466/files/D2_HRIR_SOFA.zip?download=1",
+   "source": "https://github.com/enlightenanimation/render-box/releases/download/assets-v0.2.3/D2_HRIR_SOFA.zip",
    "size_bytes": 36310650,
    "images": [
     "render-box"

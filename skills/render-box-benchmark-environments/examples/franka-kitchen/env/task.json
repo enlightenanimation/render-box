@@ -1,8 +1,0 @@
-{
- "instructions": [
-  "Open the microwave door."
- ],
- "goal": {
-  "visible": true
- }
-}

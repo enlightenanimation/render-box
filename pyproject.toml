@@ -9,7 +9,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "render-box"
-version = "0.2.2"
+version = "0.2.3"
 description = "Self-hosted media rendering with Blender, FFmpeg, web capture, and Typst over HTTP, MCP, and CLI."
 readme = "README.md"
 # 3.12 is the only version the engine has been run on (the Docker image's own). Widening it is a CI-matrix change.
@@ -35,7 +35,7 @@ render-box = "render.cli:entry"
 Repository = "https://github.com/enlightenanimation/render-box"
 
 [tool.setuptools]
-# Include the runtime packages explicitly. Include the public guidebook from the export.
+# Include the runtime packages explicitly. The lean OSS wheel ships no guidebook/ bloat.
 packages = ["render", "render.tiers", "render.library", "render.worker", "render.worker.openvoice_lite",
             "render.worker.nara_wpe", "render.studio"]
 include-package-data = false
@@ -43,7 +43,7 @@ include-package-data = false
 [tool.setuptools.package-data]
 # Every other file the package ships. The tools, IMAGE.json and the tenant keys are never in the package: render setup
 # writes them per person, in the data folder.
-render = ["VERBS.json", "guidebook/**/*", "guidebook/*"]
+render = ["VERBS.json"]
 # The vendored OpenVoice/VITS code ships with its MIT licence texts (THIRD_PARTY_NOTICES.md).
 "render.worker.openvoice_lite" = ["LICENSE", "LICENSE-VITS"]
 "render.worker.nara_wpe" = ["LICENSE"]

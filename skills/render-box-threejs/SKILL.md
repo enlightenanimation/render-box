@@ -1,6 +1,6 @@
 ---
 name: render-box-threejs
-description: Build a three.js shot for Render Box against the image's pinned three.js r147, with camera recipes in numbers and measured checks for subject size, parallax and loop seams; load it whenever a page draws with THREE.
+description: "Build a three.js shot for Render Box against the image's pinned three.js r147, with camera recipes in numbers and measured checks for subject size, parallax and loop seams; load it whenever a page draws with THREE."
 ---
 
 # three.js on Render Box

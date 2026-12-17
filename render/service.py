@@ -137,7 +137,10 @@ from typing import Any, Callable, Mapping, Sequence
 from dataclasses import replace as dc_replace
 
 from .dispatcher import WAIT_MAX_S, BusyRefusal, CapacityRefusal, Dispatcher
-from .guides import VERBS as GUIDE_VERBS
+try:
+    from .guides import VERBS as GUIDE_VERBS
+except ImportError:
+    from .open_docs import VERBS as GUIDE_VERBS
 from .library.catalogue import LibraryRefusal
 from .library.resolve import resolve_inputs
 from .library.routes import VERBS as LIBRARY_VERBS
@@ -274,7 +277,7 @@ class Engine:
             )
             upsell = is_local and why is not None and gpu_or_hosted
             unavailable_msg = (
-                f"{why} Run it on Superdirector Cloud Render Box (NVIDIA L4 24GB): {HOSTED_RENDER_URL}"
+                f"{why} Run it on Superdirector Cloud Render Box (NVIDIA L4 24GB) on Spot GPUs: {HOSTED_RENDER_URL}"
                 if upsell else why
             )
             rows.append({**spec.public(), **(keys(spec.name) if keys is not None else {}), "slot_count": spec.slot_count,

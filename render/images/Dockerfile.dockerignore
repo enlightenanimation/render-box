@@ -31,6 +31,11 @@ examples
 ci/doors.yml
 ci/ISSUE_TEMPLATE
 ci/pull_request_template.md
+ci/semantic
+ci/combo_reliability_probe.py
+ci/index_eval
+ci/index_eval.py
+ci/lang_eval.py
 # Local leftovers.
 images/out
 **/__pycache__

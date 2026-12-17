@@ -2696,6 +2696,10 @@
             "minimum": 80,
             "type": "integer"
           },
+          "intent": {
+            "description": "Optional domain intent hint (social, intent, world-judge, combo, verify, replace) for edge-typed graph PPR.",
+            "type": "string"
+          },
           "kind": {
             "enum": [
               "doc",
@@ -2711,6 +2715,10 @@
           },
           "q": {
             "description": "A task, keyword, operation or a plain question in English (\"what loudness should a short's mix hit?\"). Search titles, aliases, lessons and linked concepts. Inspect facts, matches and skills.",
+            "type": "string"
+          },
+          "world_stage": {
+            "description": "Optional world-state iteration stage slug (e.g. v0-layout-blocking-and-timing, surgical-patch-and-freeze) to focus PPR and BM25F.",
             "type": "string"
           }
         },

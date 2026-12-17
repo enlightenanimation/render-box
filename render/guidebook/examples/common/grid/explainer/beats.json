@@ -1,9 +1,0 @@
-{
-  "comment": "Smallest useful explainer: three beats, one idea each. Times come from the voice take; here they are placeholders until audio.transcribe returns word times.",
-  "fps": 30,
-  "beats": [
-    {"id": "question", "line": "Why does ice float?", "start": 0.0, "end": 2.4, "reveal_at": [0.3]},
-    {"id": "structure", "line": "Frozen water locks into an open lattice, so the same molecules take up more room.", "start": 2.4, "end": 7.6, "reveal_at": [2.9, 4.6]},
-    {"id": "answer", "line": "More room means lower density, and lower density floats.", "start": 7.6, "end": 11.5, "reveal_at": [8.0, 9.6]}
-  ]
-}

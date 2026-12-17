@@ -1,6 +1,6 @@
 ---
 name: render-box-manim
-description: Render a Manim Community scene on Render Box (manim.render) as a diegetic insert, chalk on a board or a projection on a wall, mapped onto a lit prop in the set; load it before any Manim work, and never to make a full-frame explainer shot.
+description: "Render a Manim Community scene on Render Box (manim.render) as a diegetic insert, chalk on a board or a projection on a wall, mapped onto a lit prop in the set; load it before any Manim work, and never to make a full-frame explainer shot."
 ---
 
 # Manim on Render Box

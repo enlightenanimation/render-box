@@ -1,8 +1,0 @@
-{"kind": "render.road.v0", "lane_width": 3.5, "lanes": 3, "spawn_lane": "random",
- "blocks": [{"type": "straight", "length": 60.0},
-            {"type": "curve", "radius": 50.0, "angle_deg": 60.0, "turn": "left"},
-            {"type": "straight", "length": 40.0},
-            {"type": "curve", "radius": 50.0, "angle_deg": 60.0, "turn": "right"},
-            {"type": "straight", "length": 60.0}],
- "notes": "MetaDrive's default is map=3: three blocks drawn at random from its block set (straight, curve, ramps, roundabout, intersections) per seed. This is one hand-fixed sequence of its two simplest block types.",
- "traffic": {"density": 0.0, "note": "the original default is 0.1 with trigger mode; traffic agents are left out"}}
