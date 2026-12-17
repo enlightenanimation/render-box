@@ -40,6 +40,21 @@ server; it has no health check, and its connection was not tested.
 command can use the CLI instead: `render <noun> <verb>` runs the same verbs (`render --help`). Every install route is
 checked with `initialize`, `tools/list` and one Typst render through `tools/call`.
 
+### Recommended: add the free Knowledge MCP (`RENDER_KNOWLEDGE_MCP_URL`)
+
+The lean open-source engine ships core engine skills offline. For the full style, audio, and multi-tool
+Knowledge Index, Render Box embeds `RENDER_KNOWLEDGE_MCP_URL` defaulting to `https://superdirector.app/mcp/knowledge`
+(free, zero login, read-only). Replace it with your own server via `RENDER_KNOWLEDGE_MCP_URL=<url>`, or disable with
+`RENDER_KNOWLEDGE_MCP_URL=off`:
+
+```bash
+# Claude Code
+claude mcp add --transport http render-knowledge https://superdirector.app/mcp/knowledge
+
+# Codex
+codex mcp add render-knowledge --url https://superdirector.app/mcp/knowledge
+```
+
 <img src="media/agents-tools.webp" width="880" alt="Claude Code's first event: the render server connected, and its 31 tools from call_cancel to world_version">
 
 What your agent then holds: Claude Code, given Render Box as its only server, receives one tool per engine verb (`VERBS.json` lists them; the picture, from 4 Dec 2026, shows the 31 there were then).
@@ -57,7 +72,9 @@ Inspect the actual media. Compare alternatives with the approved parent against 
 Each folder in `skills/` is one skill: a `SKILL.md` your agent reads when the task fits. Copy the whole folder into
 your agent's skills folder (for Claude Code, `~/.claude/skills/` or a project's `.claude/skills/`). One skill's Blender
 script (`render-box-procedural/gn_seed.py`) is GPL-3.0-or-later and lives in render-box-blender: run
-`python3 render/blender_files.py examples` first to put it beside its page. There are 172; these are the core ones:
+`python3 render/blender_files.py examples` first to put it beside its page. The lean open-source repository ships
+core engine skills offline, while the full Knowledge Index is served via `RENDER_KNOWLEDGE_MCP_URL`
+(default `https://superdirector.app/mcp/knowledge`). There are 181; these are the core ones:
 
 | Skill | Reach for it when |
 | --- | --- |
@@ -82,23 +99,23 @@ retrying. Status, cancellation and session close do not require a receipt. HTTP 
 their existing arguments.
 
 **Look first, then render.** Before any render of a project, write down the look: the goal, the style and the
-checks that will say it worked. Ask `docs_list` with the request in plain words; when it names a kind of project or
-a style, the answer carries a `grid` object: `project` (the skill for that kind of project), `style` (the style's
-file in `docs/styles/`), `cell` (how well that style fits that project, the route of operations to take and the gap
-to expect), and `other_projects` and `other_styles` when the request could mean more than one. Read the project
-skill and the style file with `docs_get`; the style file's `style_receipt` goes on the project render.
-`docs/index/grid.json` lists every project type and style by name for a request the search matched to neither.
-Look them up again before each step, not only at the start. Write only source into a world version, render each
-version once, and judge it against its parent and the checks you wrote. Add complexity in the order the project
-skill gives, one step at a time, until the brief is met.
+checks that will say it worked. Ask `docs_list` (or `render_docs` on your `RENDER_KNOWLEDGE_MCP_URL` server) with the
+request in plain words; when it names a kind of project or a style, the hosted Knowledge Index returns a `grid` object:
+`project` (the skill for that kind of project), `style`, `cell` (how well that style fits that project, the route of
+operations to take and the gap to expect), and `other_projects` and `other_styles` when the request could mean more
+than one. Read the project skill and style guide with `docs_get` (or `render_docs`). Look them up again before each
+step, not only at the start. Write only source into a world version, render each version once, and judge it against its
+parent and the checks you wrote. Add complexity in the order the project skill gives, one step at a time, until the
+brief is met.
 
-**Search, then follow one link.** `docs_list` with the task in the agent's own words ranks guides and graph nodes
+**Search, then follow one link.** `docs_list` (and `render_docs` on the Knowledge MCP) ranks guides and graph nodes
 together, and answers nothing when no page is about it. Every node page lists its Links and Linked from: for a
-question with two parts (a job and the check or tool it needs), read the top hit with `docs_get`, then the pages it
-links. On a sealed set of 29 such questions that found the answer 83% of the time, against 66% for the top hit alone.
+question with two parts (a job and the check or tool it needs), read the top hit, then the pages it links. On a sealed
+set of 29 such questions that found the answer 83% of the time, against 66% for the top hit alone.
 
-**Give it the map first.** [`index/llms.txt`](index/llms.txt) is one short page in the order an agent looks things
-up, and [`index/index.json`](index/index.json) is the same map with every field.
+**Give it the map first.** Call `docs_get {}` (with no path) for a short map of the offline core skills and docs, and
+connect `RENDER_KNOWLEDGE_MCP_URL` (default `https://superdirector.app/mcp/knowledge`) when you want the full hosted
+Knowledge Index.
 
 <details>
 <summary>Skills served by the engine, and writing your own</summary>

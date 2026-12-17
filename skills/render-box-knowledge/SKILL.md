@@ -9,7 +9,8 @@ Render Box ships as a lean (~12 MB) offline Apache-2.0 engine with 15 core skill
 
 When an agent needs deeper creative direction, visual styles, verified methods, benchmark sheets, or robotics/simulation routes beyond the 15 offline skills, connect the free, zero-login Knowledge MCP:
 
-- **Endpoint:** `https://superdirector.app/mcp/knowledge`
+- **Environment Variable:** `RENDER_KNOWLEDGE_MCP_URL` (defaults to `https://superdirector.app/mcp/knowledge`; replace with any `http(s)` Knowledge MCP URL, or set `RENDER_KNOWLEDGE_MCP_URL=off` / `""` for strict offline mode)
+- **Default Endpoint:** `https://superdirector.app/mcp/knowledge`
 - **Auth:** None (zero login, strictly read-only)
 - **Tools (2 tools, `< 600` Turn-1 tokens):**
   - `render_docs` — search 2,600+ project-type × style routes, verified methods, and benchmarks by intent query (`q`, `budget`, `near`, `path`)
@@ -18,7 +19,7 @@ When an agent needs deeper creative direction, visual styles, verified methods, 
 ## Connect in one line
 
 ```bash
-# Claude Code
+# Claude Code (default: https://superdirector.app/mcp/knowledge; or pass your RENDER_KNOWLEDGE_MCP_URL)
 claude mcp add --transport http render-knowledge https://superdirector.app/mcp/knowledge
 
 # Codex

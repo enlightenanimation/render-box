@@ -28,6 +28,7 @@ hours), worlds (kept until you delete them) and a ledger of calls (kept two days
 | `RENDER_BIND` | The listen address. `127.0.0.1` on a native install, `0.0.0.0` inside the container. |
 | `RENDER_PUBLIC_URL` | The address put in signed links. Default `http://127.0.0.1:<port>`; behind a proxy, the address callers use. |
 | `RENDER_MACHINES` | How many worker shares. Default one per four cores, at least one and at most four. |
+| `RENDER_KNOWLEDGE_MCP_URL` | Suggested Knowledge MCP endpoint. Default `https://superdirector.app/mcp/knowledge` (free, zero login); set any `http(s)` URL to use your own Knowledge MCP server, or `off` / `""` to disable. |
 
 ## Size the host
 

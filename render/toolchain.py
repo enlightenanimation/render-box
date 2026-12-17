@@ -1762,6 +1762,13 @@ def main(argv: list[str] | None = None, env: Mapping[str, str] | None = None, ou
         parser.error(f"no tool {', '.join(unknown)}; the tools are {', '.join(BY_NAME)}")
     args.only += [extra for name in list(args.only) for extra in WITH.get(name, ()) if extra not in args.only]
     env = os.environ if env is None else env
+    from .open_docs import DEFAULT_KNOWLEDGE_MCP_URL, KNOWLEDGE_MCP_ENV, knowledge_mcp_url  # noqa: PLC0415
+
+    try:
+        kmcp = knowledge_mcp_url(env)
+    except ValueError as error:
+        err.write(f"render setup: {error}\n")
+        return 2
     cache, conf, record = tools_dir(env), config_file(env), data_dir(env) / "IMAGE.json"
     choices = _load(conf)
     choices["declined"] = [name for name in choices["declined"] if name not in args.only]
@@ -1807,13 +1814,24 @@ def main(argv: list[str] | None = None, env: Mapping[str, str] | None = None, ou
     _save(conf, choices)
     available, missing_ops = _ops_summary(ops.build_table((ops.CORE,)), report)
     if args.json:
-        out.write(json.dumps({"record": str(record), "tools": [_row(results[name]) for name in names],
-                              "ops": {"available": available, "unavailable": missing_ops}}, indent=2) + "\n")
+        out.write(json.dumps({
+            "record": str(record),
+            "tools": [_row(results[name]) for name in names],
+            "ops": {"available": available, "unavailable": missing_ops},
+            "knowledge_mcp": {"env": KNOWLEDGE_MCP_ENV, "url": kmcp, "default": DEFAULT_KNOWLEDGE_MCP_URL},
+        }, indent=2) + "\n")
     else:
         out.write("\n")
         _table(results, names, out)
         out.write(f"render setup: {available} of {available + len(missing_ops)} ops available; {len(missing_ops)} "
                   "unavailable (listed in \"render serve\" /health and GET /render/ops)\n")
+        if kmcp:
+            out.write(f"render setup: optional Knowledge MCP ({KNOWLEDGE_MCP_ENV}): {kmcp}\n")
+            out.write(f"render setup:   Claude Code: claude mcp add --transport http render-knowledge {kmcp}\n")
+            out.write(f"render setup:   Codex:       codex mcp add render-knowledge --url {kmcp}\n")
+            out.write(f"render setup:   Replace with your own server via {KNOWLEDGE_MCP_ENV}=<url>, or set {KNOWLEDGE_MCP_ENV}=off to disable.\n")
+        else:
+            out.write(f"render setup: Knowledge MCP disabled ({KNOWLEDGE_MCP_ENV}=off); running 100% offline.\n")
     if failed:
         return 3
     # a tool with no fetch on this OS (whisper, graphviz, ...) is listed, never a failure: only a fetchable one still
