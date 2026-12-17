@@ -56,14 +56,14 @@ wave2_cli_tools_install() {
   render_record_binary csound 1:6.18.1+dfsg-1ubuntu4 LGPL-2.1-or-later apt:csound /usr/bin/csound
   render_record_binary supercollider-scsynth 1:3.13.0+repack-1ubuntu3 GPL-3.0-or-later apt:supercollider-server /usr/bin/scsynth
 
-  # MediaInfo 26.10: MediaArea's debs by sha256 (noble's own is 24.01); apt resolves libmms0 from Ubuntu.
+  # MediaInfo 26.12: MediaArea's debs by sha256 (noble's own is 24.01); apt resolves libmms0 from Ubuntu.
   for entry in $ma_arch; do
     light_fetch "$ma_pool/${entry%%:*}" "$w/$(basename "${entry%%:*}")" "$(cut -d: -f2 <<<"$entry")" "${entry##*:}"
   done
   apt_install "$w"/*.deb
-  [ "$(dpkg-query -W -f='${Version}' mediainfo)" = 26.10-1 ] || render_fail "mediainfo is not 26.10-1"
+  [ "$(dpkg-query -W -f='${Version}' mediainfo)" = 26.12-1 ] || render_fail "mediainfo is not 26.12-1"
   # MediaInfo and libmediainfo are BSD-2-Clause; libzen0v5 (ZenLib) is the zlib licence.
-  render_record_binary mediainfo 26.10-1 "BSD-2-Clause AND Zlib" "$ma_pool/${entry%%:*}" /usr/bin/mediainfo
+  render_record_binary mediainfo 26.12-1 "BSD-2-Clause AND Zlib" "$ma_pool/${entry%%:*}" /usr/bin/mediainfo
 
   # Shaka Packager 3.9.3, the static release binary (no encoder: it packages what FFmpeg encoded).
   light_fetch "$shaka_url" /opt/tools/bin/packager "$shaka_bytes" "$shaka_sha"
