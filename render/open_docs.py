@@ -1,11 +1,11 @@
 """Lean offline docs and skill-receipt provider for the open-source Render Box engine.
 
-Serves the kept core docs, the 15 core engine skills, and worked examples directly from the checkout (or a compact
+Serves the kept basic usage docs, the 4 basic usage skills, and worked examples directly from the checkout (or a compact
 built-in ``skills/render-box/SKILL.md`` fallback when installed as a standalone wheel) with zero network calls and
 zero login. Issues ``skill_ops`` so MCP ``call_start`` / ``session_*`` / ``world_call`` receipts work 100% offline.
-For the full 2,600+ cell style, benchmark, and method Knowledge Index, ``RENDER_KNOWLEDGE_MCP_URL`` defaults to
-``https://superdirector.app/mcp/knowledge`` (free, no login) and may be overridden with any http(s) URL or set to
-empty/``off`` to disable.
+For all 178 deep, creative, and detailed craft skills plus the full 2,600+ cell style, benchmark, and method Knowledge
+Index, ``RENDER_KNOWLEDGE_MCP_URL`` defaults to ``https://superdirector.app/mcp/knowledge`` (free, no login) and may be
+overridden with any http(s) URL or set to empty/``off`` to disable.
 """
 from __future__ import annotations
 
@@ -92,7 +92,7 @@ def _title(text: str, fallback: str) -> str:
 
 
 class OpenDocs:
-    """Offline guide reader over the lean OSS tree (core docs, 15 kept skills, examples)."""
+    """Offline guide reader over the lean OSS tree (basic usage docs, 4 basic usage skills, examples)."""
 
     def __init__(self, pkg_dir: Path) -> None:
         self.pkg_dir = pkg_dir

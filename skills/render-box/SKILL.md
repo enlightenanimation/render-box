@@ -64,6 +64,7 @@ An input is `{name, url, sha256, bytes}`: `name` is the path the op sees, and pa
   and, unless `present` is true (the engine already holds the bytes), an `upload_url` to PUT the bytes to with the header
   `x-ms-blob-type: BlockBlob`, before `expires_at`. Hash the bytes yourself; the engine checks them. Name the same scope in the call, session or world write that reads it.
 - **A link you already have**: a read link plus its sha256 and byte count.
+- **A public YouTube video (`media.fetch`)**: when authorized on your tenant key (`public-video` egress), call `media.fetch` with the 11-character `video_id` (optional `max_height` default 720, `max_seconds` default 1200) to fetch `out/video.mp4` and `out/info.json` with no inputs needed, then pass those outputs into downstream ops.
 
 A call may name up to 64 variants in `items` (one params overlay each); they run side by side as machines free, each on
 its own machine unless the op's `seats` is over 1, and are answered in one record. A frame range is one call, never one

@@ -9,7 +9,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "render-box"
-version = "0.2.4"
+version = "0.2.5"
 description = "Self-hosted media rendering with Blender, FFmpeg, web capture, and Typst over HTTP, MCP, and CLI."
 readme = "README.md"
 # 3.12 is the only version the engine has been run on (the Docker image's own). Widening it is a CI-matrix change.

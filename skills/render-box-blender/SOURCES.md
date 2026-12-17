@@ -1,1 +1,0 @@
-- **Read for this skill**: https://github.com/h3r2tic/tony-mc-mapface (Tony McMapface, MIT or Apache-2.0)
