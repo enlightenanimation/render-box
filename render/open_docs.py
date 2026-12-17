@@ -3,11 +3,14 @@
 Serves the kept core docs, the 15 core engine skills, and worked examples directly from the checkout (or a compact
 built-in ``skills/render-box/SKILL.md`` fallback when installed as a standalone wheel) with zero network calls and
 zero login. Issues ``skill_ops`` so MCP ``call_start`` / ``session_*`` / ``world_call`` receipts work 100% offline.
-For the full 2,600+ cell style, benchmark, and method Knowledge Index, see ``https://superdirector.app/mcp/knowledge`` (free, no login).
+For the full 2,600+ cell style, benchmark, and method Knowledge Index, ``RENDER_KNOWLEDGE_MCP_URL`` defaults to
+``https://superdirector.app/mcp/knowledge`` (free, no login) and may be overridden with any http(s) URL or set to
+empty/``off`` to disable.
 """
 from __future__ import annotations
 
 import hashlib
+import os
 import re
 from collections.abc import Mapping
 from pathlib import Path
@@ -17,7 +20,10 @@ from . import ops
 from .protocol import RenderRefusal
 from .verbs import Verb, arguments
 
-KNOWLEDGE_MCP_URL = "https://superdirector.app/mcp/knowledge"
+KNOWLEDGE_MCP_ENV = "RENDER_KNOWLEDGE_MCP_URL"
+DEFAULT_KNOWLEDGE_MCP_URL = "https://superdirector.app/mcp/knowledge"
+KNOWLEDGE_MCP_URL = DEFAULT_KNOWLEDGE_MCP_URL
+_DISABLED_VALUES = frozenset({"off", "none", "false", "0", "disabled"})
 KINDS = ("doc", "skill", "example", "node")
 MEDIA_TYPES = {
     ".md": "text/markdown", ".json": "application/json", ".html": "text/html", ".css": "text/css",
@@ -28,16 +34,41 @@ _FRONTMATTER = re.compile(r"\A---\s*\n(.*?)\n---\s*\n", re.DOTALL)
 _OP_TOKEN = re.compile(r"\b[a-z][a-z0-9_]*\.[a-z][a-z0-9_.]*\b")
 _WORD = re.compile(r"[a-z0-9_.-]+")
 
-_FALLBACK_SKILL = (
-    "---\n"
-    "name: render-box\n"
-    'description: "Render video, images, 3D, documents, and diagrams offline with Render Box."\n'
-    "---\n\n"
-    "# Render Box (Offline Core Skill)\n\n"
-    "Use `ops_list` to inspect available operations and parameters, `world_create` / `world_change` for versioned\n"
-    "project files, and `call_start` / `call_wait` to execute jobs. For the full style and method Knowledge Index,\n"
-    f"connect the free read-only MCP at {KNOWLEDGE_MCP_URL} (no login required).\n"
-)
+
+def knowledge_mcp_url(env: Mapping[str, str] | None = None) -> str | None:
+    """Resolve ``RENDER_KNOWLEDGE_MCP_URL``: defaults to ``DEFAULT_KNOWLEDGE_MCP_URL`` when unset, returns ``None``
+    when empty or set to ``off``/``none``/``false``/``0``/``disabled``, and validates ``http://`` or ``https://``."""
+    source = os.environ if env is None else env
+    if KNOWLEDGE_MCP_ENV not in source:
+        return DEFAULT_KNOWLEDGE_MCP_URL
+    raw = source[KNOWLEDGE_MCP_ENV].strip()
+    if not raw or raw.casefold() in _DISABLED_VALUES:
+        return None
+    if not raw.startswith(("http://", "https://")):
+        raise ValueError(f"{KNOWLEDGE_MCP_ENV} must be an http:// or https:// URL, empty, or 'off'")
+    return raw
+
+
+def _fallback_skill_text(url: str | None) -> str:
+    tail = (
+        f"For the full style and method Knowledge Index,\n"
+        f"connect the Knowledge MCP at {url} (override or disable with {KNOWLEDGE_MCP_ENV}).\n"
+        if url
+        else f"Remote Knowledge MCP is disabled ({KNOWLEDGE_MCP_ENV}=off); running 100% offline.\n"
+    )
+    return (
+        "---\n"
+        "name: render-box\n"
+        'description: "Render video, images, 3D, documents, and diagrams offline with Render Box."\n'
+        "---\n\n"
+        "# Render Box (Offline Core Skill)\n\n"
+        "Use `ops_list` to inspect available operations and parameters, `world_create` / `world_change` for versioned\n"
+        "project files, and `call_start` / `call_wait` to execute jobs. "
+        + tail
+    )
+
+
+_FALLBACK_SKILL = _fallback_skill_text(DEFAULT_KNOWLEDGE_MCP_URL)
 
 
 def _frontmatter(text: str) -> tuple[str, str]:
@@ -182,14 +213,17 @@ class OpenDocs:
         self._ensure()
         return list(self._skill_ops.get(path, ()))
 
-    def _map_text(self) -> str:
+    def _map_text(self, knowledge_url: str | None) -> str:
         lines = [
             "# Render Box (Lean Open-Source Engine)",
             "",
-            f"Full style, benchmark & method Knowledge Index (free, no login): {KNOWLEDGE_MCP_URL}",
-            "",
-            "## Core Skills",
         ]
+        if knowledge_url:
+            lines.extend([
+                f"Full style, benchmark & method Knowledge Index (override via {KNOWLEDGE_MCP_ENV}): {knowledge_url}",
+                "",
+            ])
+        lines.append("## Core Skills")
         for row in self._rows:
             if row["kind"] == "skill":
                 lines.append(f"- `{row['path']}` — {row['description']}")
@@ -201,15 +235,16 @@ class OpenDocs:
 
     def get(self, path: str | None = None) -> dict[str, Any]:
         self._ensure()
+        kmcp = knowledge_mcp_url()
         if not path:
-            text = self._map_text()
+            text = self._map_text(kmcp)
             raw = text.encode("utf-8")
             return {
                 "schema": "render.docs_get.v1", "path": "docs/open-map.md", "media_type": "text/markdown",
                 "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(), "text": text, "files": [],
             }
         if path in self._inline:
-            text = self._inline[path]
+            text = _fallback_skill_text(kmcp) if path == "skills/render-box/SKILL.md" else self._inline[path]
             raw = text.encode("utf-8")
         elif path in self._files:
             raw = self._files[path].read_bytes()
@@ -248,7 +283,8 @@ class OpenDocs:
             "start_here": start_here,
             "index": ["README.md"] if "README.md" in self._files else [],
             "guides": guides,
-            "knowledge_mcp": KNOWLEDGE_MCP_URL,
+            "knowledge_mcp": knowledge_mcp_url(),
+            "knowledge_mcp_env": KNOWLEDGE_MCP_ENV,
         }
         if q and q.strip():
             query = q.strip().casefold()
@@ -303,7 +339,8 @@ VERBS = (
          "render.docs_list.v1",
          "Lists the engine's core skills, documents, and worked examples offline. Search with q for matching guides and "
          "suggested skills. Read a listed SKILL.md with docs_get before MCP compute. For the full style and method "
-         f"Knowledge Index, see {KNOWLEDGE_MCP_URL} (free, no login).",
+         f"Knowledge Index, {KNOWLEDGE_MCP_ENV} defaults to {DEFAULT_KNOWLEDGE_MCP_URL} (free, no login; override or "
+         "set off via environment variable).",
          "read", "none", call=_list),
     Verb("docs_get", "GET", "/render/docs/get",
          arguments(path={"type": "string", "description": "A path docs_list names; omit for a short map of core skills and docs."}),

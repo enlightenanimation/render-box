@@ -18,7 +18,9 @@ the OS's per-user data folder; it holds the key, staging, worlds, ledger and mac
 ``RENDER_BIND`` (``0.0.0.0`` in the image, ``127.0.0.1`` on a native host, so a laptop's engine is not on its
 network until the person says so), ``RENDER_PUBLIC_URL`` (``http://127.0.0.1:<port>``: the base of every link the engine
 signs, so a caller elsewhere needs the address it reaches the engine at), ``RENDER_MACHINES`` (default
-``max(1, min(4, cores // 4))``; a full host queues), and the keys: ``RENDER_TENANTS`` (JSON, as the hosted engine's),
+``max(1, min(4, cores // 4))``; a full host queues), ``RENDER_KNOWLEDGE_MCP_URL`` (default
+``https://superdirector.app/mcp/knowledge``; replaceable with any http(s) Knowledge MCP URL, or set to empty/``off``
+to disable), and the keys: ``RENDER_TENANTS`` (JSON, as the hosted engine's),
 or ``RENDER_TENANTS_FILE`` (a file holding it); with neither, the first start writes ``<data>/tenants.json`` (0600)
 with one tenant ``local`` that may call every op, and prints its path, never the key. A key is always required.
 
@@ -70,6 +72,7 @@ from typing import Any, Mapping, Sequence, TextIO
 from . import dispatcher as dsp
 from . import ops, toolchain
 from .local import Links, LocalStaging, ServedStore, add_blob_routes, private_folder
+from .open_docs import DEFAULT_KNOWLEDGE_MCP_URL, KNOWLEDGE_MCP_ENV, knowledge_mcp_url
 from .protocol import PRIORITIES, Tenant, image_carries, parse_tenants
 from .service import Engine, add_routes
 from .tiers.local import LocalTier
@@ -228,19 +231,35 @@ def key_source(data: Path, env: Mapping[str, str]) -> str:
     return str(env.get("RENDER_TENANTS_FILE") or data / "tenants.json")
 
 
-def started(engine: Engine, bind: str, port: int, keys: str) -> str:
-    """The block ``main`` prints on start: the address, the key file, the host's adapter and isolation, the op counts."""
+def started(engine: Engine, bind: str, port: int, keys: str, env: Mapping[str, str] | None = None) -> str:
+    """The block ``main`` prints on start: the address, the key file, the host's adapter and isolation, the op counts,
+    and the configured Knowledge MCP endpoint (``RENDER_KNOWLEDGE_MCP_URL``)."""
     host, rows = engine.host or {}, engine.ops()
     up = sum(1 for row in rows if row.get("available"))
+    kmcp = knowledge_mcp_url(env)
+    if kmcp == DEFAULT_KNOWLEDGE_MCP_URL:
+        kmcp_line = (
+            f"render: knowledge MCP ({KNOWLEDGE_MCP_ENV}): {kmcp} "
+            f"(default SuperDirector free Knowledge MCP; override or set off via {KNOWLEDGE_MCP_ENV})\n"
+        )
+    elif kmcp:
+        kmcp_line = f"render: knowledge MCP ({KNOWLEDGE_MCP_ENV}): {kmcp}\n"
+    else:
+        kmcp_line = f"render: knowledge MCP ({KNOWLEDGE_MCP_ENV}): disabled\n"
     return (f"render: listening on http://{bind}:{port} (links signed for {engine.staging.links.public_url})\n"
             f"render: keys in {keys}\n"
             f"render: host adapter {host.get('adapter')}, isolation {host.get('isolation')}: {host.get('note')}\n"
-            f"render: {up} ops available, {len(rows) - up} unavailable\n")
+            f"render: {up} ops available, {len(rows) - up} unavailable\n"
+            + kmcp_line)
 
 
 def main(argv: list[str] | None = None, env: Mapping[str, str] | None = None, out: TextIO = sys.stdout) -> int:
     argparse.ArgumentParser(prog="render serve", description=__doc__.split("\n\n")[0]).parse_args(argv)
     env = os.environ if env is None else env
+    try:
+        knowledge_mcp_url(env)
+    except ValueError as error:
+        raise SystemExit(f"render: {error}") from None
     if sys.platform == "darwin" and os.geteuid() == 0:
         print("render: run the engine as your own user, not root: on macOS its ops would run as root", file=sys.stderr)
         return 2
@@ -268,7 +287,7 @@ def main(argv: list[str] | None = None, env: Mapping[str, str] | None = None, ou
         print(f"render: tools from {record} ({present} of {len(tools)} present)", file=out)
         if present < len(tools):
             print(f'render: {len(tools) - present} tools missing; run "render setup" to fetch them', file=out)
-    print(started(engine, bind, port, key_source(data, env)), end="", file=out, flush=True)
+    print(started(engine, bind, port, key_source(data, env), env), end="", file=out, flush=True)
     from aiohttp import web  # noqa: PLC0415
 
     web.run_app(build_app(engine), host=bind, port=port, print=None)

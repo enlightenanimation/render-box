@@ -7,7 +7,7 @@ https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx, also published under
 conversion, unmodified; no further changes were made for this image.
 
 Files in /opt/tools/models/parakeet-tdt-0.6b-v3/, from https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx at
-revision 8f23f0c03c8761650bdb5b40aaf3e40d2c15f1ce:
+revision 96a516af41686ac16739edcdf3f3292d8cab5789:
 - encoder-model.int8.onnx, 652183999 bytes, sha256 6139d2fa7e1b086097b277c7149725edbab89cc7c7ae64b23c741be4055aff09
 - decoder_joint-model.int8.onnx, 18202004 bytes, sha256 eea7483ee3d1a30375daedc8ed83e3960c91b098812127a0d99d1c8977667a70
 - nemo128.onnx, 139764 bytes, sha256 a9fde1486ebfcc08f328d75ad4610c67835fea58c73ba57e3209a6f6cf019e9f

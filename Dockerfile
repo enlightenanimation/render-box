@@ -6,7 +6,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     RENDER_DATA=/data \
     RENDER_BIND=0.0.0.0 \
-    RENDER_PORT=8080
+    RENDER_PORT=8080 \
+    RENDER_KNOWLEDGE_MCP_URL=https://superdirector.app/mcp/knowledge
 
 WORKDIR /app
 

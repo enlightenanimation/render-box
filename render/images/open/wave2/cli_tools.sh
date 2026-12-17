@@ -25,13 +25,13 @@ wave2_cli_tools_install() {
       shaka_url=https://github.com/shaka-project/shaka-packager/releases/download/v3.9.3/packager-linux-x64
       shaka_bytes=10289600 shaka_sha=7a3cf35ad146fd7810b4ededab363c8a3e6121d1b2c8391f53863126186f9ee6
       # MediaArea's own noble debs (name:bytes:sha256, from its apt index's Packages file)
-      ma_arch="libz/libzen/libzen0v5_0.4.41-1_amd64.deb:108260:56591441f8f475337ae3bbc2f8ceb76104ede84964fe9df8d0c1cc96460b37f0
+      ma_arch="libz/libzen/libzen0v5_0.4.42-1_amd64.deb:153862:e50c690e27981d2d1aa92d4bab8b73bd5148c8b3c37bf124882cbd37d21e0d3b
                libm/libmediainfo/libmediainfo0v5_26.10-1_amd64.deb:3139682:457705ed9c0e4384150fce2271ed01c49fb6e4b35a27071f0f0a1c30c497560c
                m/mediainfo/mediainfo_26.10-1_amd64.deb:76966:bbd2228ef9d0288c0050954b2045dd4e5ee6382db8d3be03c2b5c4c518ac987a" ;;
     arm64)
       shaka_url=https://github.com/shaka-project/shaka-packager/releases/download/v3.9.3/packager-linux-arm64
       shaka_bytes=9741480 shaka_sha=d3a50cecc139b54435be1bbbfba5c0ea822d9e1e7edc3531f7821fba65ceebb0
-      ma_arch="libz/libzen/libzen0v5_0.4.41-1_arm64.deb:104232:4cd5942ada281ab1b1c63fb97ac8fe9655175c13e38c2be3d8f83784d4a450f0
+      ma_arch="libz/libzen/libzen0v5_0.4.42-1_arm64.deb:145168:772e613976651591eac78321c386a49ffdd42ebddb4682c1b49c10ed0cce1a80
                libm/libmediainfo/libmediainfo0v5_26.10-1_arm64.deb:3017338:d22ad05c5162275bd4afa38ba67c5fc17c3921f9da70637df48b1cad063eba37
                m/mediainfo/mediainfo_26.10-1_arm64.deb:76276:ca683ec0582bbd5bfaeac530c6c7378ac20c558d66ff0b370fc937cffd169773" ;;
     *) render_fail "wave2 cli_tools has no pins for $RENDER_ARCH" ;;

@@ -240,7 +240,7 @@ person, never shipped here.
 | rf-detr-seg-small | model weight, wave two | rfdetr-1.12.1 | Apache-2.0 |
 | video-depth-anything-small | model weight, wave two | 256875362cff76724b920335dfb4b29dd611f66e | Apache-2.0 |
 | spkrec-ecapa-voxceleb | model weight, wave two | 0f99f2d0ebe89ac095bcc5903c4dd8f72b367286 | Apache-2.0 |
-| parakeet-tdt-0.6b-v3-int8 | model weight, wave two | 8f23f0c03c8761650bdb5b40aaf3e40d2c15f1ce | CC-BY-4.0 (FLAGGED) |
+| parakeet-tdt-0.6b-v3-int8 | model weight, wave two | 96a516af41686ac16739edcdf3f3292d8cab5789 | CC-BY-4.0 (FLAGGED) |
 
 This repository holds no font file. The image's fonts arrive with Ubuntu 24.04's packages, installed by your own build, each
 with its copyright file at `/usr/share/doc/<package>/copyright`. Their licences, as those files state them (read on 4

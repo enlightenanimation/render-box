@@ -1648,11 +1648,11 @@
    "version": "26.10-1",
    "sha256": "bbd2228ef9d0288c0050954b2045dd4e5ee6382db8d3be03c2b5c4c518ac987a",
    "spdx": "BSD-2-Clause AND Zlib",
-   "source": "https://mediaarea.net/repo/deb/ubuntu/pool/noble/main/m/mediainfo/mediainfo_26.10-1_amd64.deb (with libmediainfo0v5_26.10-1 and libzen0v5_0.4.41-1 from the same pool; arm64: the _arm64.deb files)",
+   "source": "https://mediaarea.net/repo/deb/ubuntu/pool/noble/main/m/mediainfo/mediainfo_26.10-1_amd64.deb (with libmediainfo0v5_26.10-1 and libzen0v5_0.4.42-1 from the same pool; arm64: the _arm64.deb files)",
    "images": [
     "render-box"
    ],
-   "note": "wave two (cli_tools): in the image for sandbox.run, no engine operation of its own; MediaArea's own noble debs (noble's own mediainfo is 24.01), each by size and sha256 from MediaArea's apt index; /usr/bin/mediainfo; sha256 is the amd64 mediainfo deb's, arm64 ca683ec0582bbd5bfaeac530c6c7378ac20c558d66ff0b370fc937cffd169773; libzen0v5 amd64 56591441f8f475337ae3bbc2f8ceb76104ede84964fe9df8d0c1cc96460b37f0, arm64 4cd5942ada281ab1b1c63fb97ac8fe9655175c13e38c2be3d8f83784d4a450f0; libmediainfo0v5 amd64 457705ed9c0e4384150fce2271ed01c49fb6e4b35a27071f0f0a1c30c497560c, arm64 d22ad05c5162275bd4afa38ba67c5fc17c3921f9da70637df48b1cad063eba37; MediaInfo and libmediainfo0v5 BSD-2-Clause, libzen0v5 (ZenLib) Zlib; apt adds libmms0 (LGPL-2.1-or-later, dynamically linked) from Ubuntu; measured 9.9 MB (amd64), 9.3 MB (arm64)"
+   "note": "wave two (cli_tools): in the image for sandbox.run, no engine operation of its own; MediaArea's own noble debs (noble's own mediainfo is 24.01), each by size and sha256 from MediaArea's apt index; /usr/bin/mediainfo; sha256 is the amd64 mediainfo deb's, arm64 ca683ec0582bbd5bfaeac530c6c7378ac20c558d66ff0b370fc937cffd169773; libzen0v5 amd64 e50c690e27981d2d1aa92d4bab8b73bd5148c8b3c37bf124882cbd37d21e0d3b, arm64 772e613976651591eac78321c386a49ffdd42ebddb4682c1b49c10ed0cce1a80; libmediainfo0v5 amd64 457705ed9c0e4384150fce2271ed01c49fb6e4b35a27071f0f0a1c30c497560c, arm64 d22ad05c5162275bd4afa38ba67c5fc17c3921f9da70637df48b1cad063eba37; MediaInfo and libmediainfo0v5 BSD-2-Clause, libzen0v5 (ZenLib) Zlib; apt adds libmms0 (LGPL-2.1-or-later, dynamically linked) from Ubuntu; measured 9.9 MB (amd64), 9.3 MB (arm64)"
   },
   {
    "name": "csound",
@@ -3438,7 +3438,7 @@
   },
   {
    "name": "parakeet-tdt-0.6b-v3-int8",
-   "version": "8f23f0c03c8761650bdb5b40aaf3e40d2c15f1ce",
+   "version": "96a516af41686ac16739edcdf3f3292d8cab5789",
    "sha256": "6139d2fa7e1b086097b277c7149725edbab89cc7c7ae64b23c741be4055aff09",
    "spdx": "CC-BY-4.0",
    "source": "https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx",

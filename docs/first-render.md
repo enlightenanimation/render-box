@@ -28,6 +28,19 @@ fonts (`render setup --only typst fonts`). Leave `serve` running. Each download 
 to know: Manim (`python.manim`) comes with PyPI's `av` wheel, which bundles an FFmpeg with x264 and x265
 (GPL-2.0-or-later). The Docker image builds `av` from source on its own LGPL FFmpeg instead.
 
+At the end of `render setup` (and in `render serve` startup output), Render Box also prints the configured
+`RENDER_KNOWLEDGE_MCP_URL` (default `https://superdirector.app/mcp/knowledge`, free and zero-login) so you can
+optionally connect the SuperDirector Knowledge MCP to your AI agent for 2,600+ style and pipeline recipes:
+
+```bash
+claude mcp add --transport http render-knowledge https://superdirector.app/mcp/knowledge
+# or Codex:
+codex mcp add render-knowledge --url https://superdirector.app/mcp/knowledge
+```
+
+Set `RENDER_KNOWLEDGE_MCP_URL=<your-url>` to point at your own Knowledge MCP server, or `RENDER_KNOWLEDGE_MCP_URL=off`
+for strict air-gapped offline use. Local rendering never requires it.
+
 Blender work needs Blender and Render Box's own Blender scripts. The scripts use Blender's Python API, so they are
 GPL-3.0-or-later and live in their own repository, [render-box-blender](https://github.com/enlightenanimation/render-box-blender). `render setup --only blender` fetches both: the scripts at the
 commit this repository pins, each checked by SHA-256.

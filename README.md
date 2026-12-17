@@ -4,7 +4,7 @@
 
 # Render Box: bridge discrete LLMs to the continuous visual world
 
-### Render Box v0.2.3 is a lean (~12 MB) Apache-2.0 headless render server for AI agents.
+### Render Box v0.2.4 is a lean (~12 MB) Apache-2.0 headless render server for AI agents.
 
 AI agents call it over HTTP or MCP to make films, images, documents, 3D models, audio and simulations with Blender, FFmpeg, Typst, Chromium, Manim, GLSL, three.js and physics engines.<br>
 **Runs 100% offline with zero login and zero network calls.**<br>
@@ -54,7 +54,7 @@ python -m render.cli setup --only typst fonts
 python -m render.cli serve
 ```
 
-Or build the clean non-root MCP container directly from the repository root:
+Or build the clean non-root MCP container directly from the repository root (sets `RENDER_KNOWLEDGE_MCP_URL=https://superdirector.app/mcp/knowledge` by default; override with `-e RENDER_KNOWLEDGE_MCP_URL=<url>` or `-e RENDER_KNOWLEDGE_MCP_URL=off`):
 
 ```bash
 docker build -t render-box-mcp .
@@ -71,7 +71,17 @@ See [Self-hosting](docs/self-hosting.md) for the full Ubuntu + FFmpeg + Chromium
 export RENDER_KEY="$(uvx render-box key)"
 ```
 
-**3 · Ask your agent for a render.**
+**3 · (Recommended) Connect the free SuperDirector Knowledge MCP.** `render setup` and `render serve` default `RENDER_KNOWLEDGE_MCP_URL` to `https://superdirector.app/mcp/knowledge` (zero login, strictly read-only). Connect it to your agent so it can query 2,600+ verified style, audio, and multi-tool recipes — or replace the URL with your own server via `RENDER_KNOWLEDGE_MCP_URL` (or `off` for strict air-gapped use):
+
+```bash
+# Claude Code (default: https://superdirector.app/mcp/knowledge)
+claude mcp add --transport http render-knowledge https://superdirector.app/mcp/knowledge
+
+# Codex
+codex mcp add render-knowledge --url https://superdirector.app/mcp/knowledge
+```
+
+**4 · Ask your agent for a render.**
 
 ```text
 Read docs/agents.md and skills/render-box/SKILL.md.
@@ -85,16 +95,20 @@ Render Box ships as a **~12 MB lean engine** with **15 core engine skills** so `
 
 When your agent wants deeper creative direction — 2,600+ project-type × style routes, verified visual/audio methods, benchmarks, and multi-step pipelines — connect the **free, zero-login SuperDirector Knowledge MCP**:
 
-- **URL:** `https://superdirector.app/mcp/knowledge`
+- **Default Environment Variable:** `RENDER_KNOWLEDGE_MCP_URL` (defaults to `https://superdirector.app/mcp/knowledge`)
+- **Replaceable / Open:** Set `RENDER_KNOWLEDGE_MCP_URL=https://your-host.example/mcp/knowledge` to use your own Knowledge MCP server, or `RENDER_KNOWLEDGE_MCP_URL=off` (or `""`) for strict air-gapped offline operation. `render setup`, `render serve`, `docs_list`, and Docker all respect this variable.
 - **Auth:** None (zero login, strictly read-only, 2 tools: `render_docs` and `render_ops`)
 - **Skill:** [`skills/render-box-knowledge/SKILL.md`](skills/render-box-knowledge/SKILL.md)
 
 ```bash
-# Claude Code
+# Claude Code (default: https://superdirector.app/mcp/knowledge)
 claude mcp add --transport http render-knowledge https://superdirector.app/mcp/knowledge
 
 # Codex
 codex mcp add render-knowledge --url https://superdirector.app/mcp/knowledge
+
+# Override with your own Knowledge MCP or disable in Docker:
+docker run --rm -p 127.0.0.1:8080:8080 -e RENDER_KNOWLEDGE_MCP_URL=off -v render-data:/data render-box-mcp
 ```
 
 ### Turn-1 token budget comparison

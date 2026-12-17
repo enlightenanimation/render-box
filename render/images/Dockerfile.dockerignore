@@ -25,7 +25,26 @@ library/recipes
 # Published at the top of the public repository, not under render/ (live/export_repository.sh maps them); the
 # image has no use for them.
 docs
+docs/photoreal-capture
+docs/frontier-models
+docs/photoreal-pipeline
+docs/cross-matrix
+docs/index/grid7*
+docs/index/grid8*
+docs/index/grid9*
+docs/index/cross-matrix-recipes.jsonl
+docs/index/v024_bench.py
+docs/index/*-probes-*.json
 skills
+skills/render-box-camera-capture-realism
+skills/render-box-generative-ugc
+skills/render-box-pov-handheld-vlog
+skills/render-box-virtual-influencer
+skills/render-box-frontier-video-models
+skills/render-box-ai-short-drama
+skills/render-box-tvc-commercial
+skills/render-box-condition-editing-and-previs
+skills/render-box-photoreal-post-and-repair
 packaging
 examples
 ci/doors.yml

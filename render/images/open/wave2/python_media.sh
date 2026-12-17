@@ -117,11 +117,11 @@ spkrec-ecapa-voxceleb/embedding_model.ckpt 83316686 0575cb64845e6b9a10db9bcb74d5
 spkrec-ecapa-voxceleb/classifier.ckpt 5534328 fd9e3634fe68bd0a427c95e354c0c677374f62b3f434e45b78599950d860d535 https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb/resolve/0f99f2d0ebe89ac095bcc5903c4dd8f72b367286/classifier.ckpt
 spkrec-ecapa-voxceleb/mean_var_norm_emb.ckpt 1921 cd70225b05b37be64fc5a95e24395d804231d43f74b2e1e5a513db7b69b34c33 https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb/resolve/0f99f2d0ebe89ac095bcc5903c4dd8f72b367286/mean_var_norm_emb.ckpt
 spkrec-ecapa-voxceleb/label_encoder.txt 128619 e13c3a167bb4112685670ee896d20e2b565af16b3a4ceeaa8689fa4d22adb8b9 https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb/resolve/0f99f2d0ebe89ac095bcc5903c4dd8f72b367286/label_encoder.txt
-parakeet-tdt-0.6b-v3/encoder-model.int8.onnx 652183999 6139d2fa7e1b086097b277c7149725edbab89cc7c7ae64b23c741be4055aff09 https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx/resolve/8f23f0c03c8761650bdb5b40aaf3e40d2c15f1ce/encoder-model.int8.onnx
-parakeet-tdt-0.6b-v3/decoder_joint-model.int8.onnx 18202004 eea7483ee3d1a30375daedc8ed83e3960c91b098812127a0d99d1c8977667a70 https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx/resolve/8f23f0c03c8761650bdb5b40aaf3e40d2c15f1ce/decoder_joint-model.int8.onnx
-parakeet-tdt-0.6b-v3/nemo128.onnx 139764 a9fde1486ebfcc08f328d75ad4610c67835fea58c73ba57e3209a6f6cf019e9f https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx/resolve/8f23f0c03c8761650bdb5b40aaf3e40d2c15f1ce/nemo128.onnx
-parakeet-tdt-0.6b-v3/vocab.txt 93939 d58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx/resolve/8f23f0c03c8761650bdb5b40aaf3e40d2c15f1ce/vocab.txt
-parakeet-tdt-0.6b-v3/config.json 97 666903c76b9798caf2c210afd4f6cd60b08a8dbf9800ec8d7a3bc0d2148ac466 https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx/resolve/8f23f0c03c8761650bdb5b40aaf3e40d2c15f1ce/config.json
+parakeet-tdt-0.6b-v3/encoder-model.int8.onnx 652183999 6139d2fa7e1b086097b277c7149725edbab89cc7c7ae64b23c741be4055aff09 https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx/resolve/96a516af41686ac16739edcdf3f3292d8cab5789/encoder-model.int8.onnx
+parakeet-tdt-0.6b-v3/decoder_joint-model.int8.onnx 18202004 eea7483ee3d1a30375daedc8ed83e3960c91b098812127a0d99d1c8977667a70 https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx/resolve/96a516af41686ac16739edcdf3f3292d8cab5789/decoder_joint-model.int8.onnx
+parakeet-tdt-0.6b-v3/nemo128.onnx 139764 a9fde1486ebfcc08f328d75ad4610c67835fea58c73ba57e3209a6f6cf019e9f https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx/resolve/96a516af41686ac16739edcdf3f3292d8cab5789/nemo128.onnx
+parakeet-tdt-0.6b-v3/vocab.txt 93939 d58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx/resolve/96a516af41686ac16739edcdf3f3292d8cab5789/vocab.txt
+parakeet-tdt-0.6b-v3/config.json 97 666903c76b9798caf2c210afd4f6cd60b08a8dbf9800ec8d7a3bc0d2148ac466 https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx/resolve/96a516af41686ac16739edcdf3f3292d8cab5789/config.json
 EOF
 
   # Video Depth Anything has no package: its inference code is vendored from the v1.3.1 tag's commit, each file checked
@@ -187,7 +187,7 @@ PY
     "git+https://github.com/DepthAnything/Video-Depth-Anything@aa35cb905c1c62278d222452122d668f6bd597cb" "$vda/video_depth_anything/video_depth.py"
   render_record_weight spkrec-ecapa-voxceleb 0f99f2d0ebe89ac095bcc5903c4dd8f72b367286 Apache-2.0 \
     https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb "$models/spkrec-ecapa-voxceleb/embedding_model.ckpt"
-  render_record_weight parakeet-tdt-0.6b-v3-int8 8f23f0c03c8761650bdb5b40aaf3e40d2c15f1ce CC-BY-4.0 \
+  render_record_weight parakeet-tdt-0.6b-v3-int8 96a516af41686ac16739edcdf3f3292d8cab5789 CC-BY-4.0 \
     https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx "$models/parakeet-tdt-0.6b-v3/encoder-model.int8.onnx"
 
   # Their licence texts and notes go beside them in render_cpu.sh's licence loop (images/licenses/<name>/).
