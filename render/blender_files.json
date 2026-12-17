@@ -1,6 +1,6 @@
 {
  "repository": "enlightenanimation/render-box-blender",
- "commit": "8b6ff5aff09bd5cfea63e8d35a90af291085e782",
+ "commit": "c073d5f6083044ae67ec6a004ca8a18d0a6b4e99",
  "licence": "GPL-3.0-or-later",
  "files": {
   "examples/chain-reaction/world/bake.py": "d99842b8e8a63f2a2b17840d9b822dc3e1191329d61c063057da90d54f88b0d1",
@@ -104,10 +104,7 @@
   "render/worker/previs_build.py": "3de626762b27b48ec9d4d5fd09f28de3217fae5411c17f331ca69ecd1e84c647",
   "render/worker/session_blender.py": "173d2c7bc4ebddd0e17f277c9ccdeb1a9e4a2ac66f61c88a682f4beaaa5dd42c",
   "render/worker/session_reload_check.py": "a462c80d28f97e8d560d8b4f821e0162d6305b92ea39679ad6f6a4e5c7de56e4",
-  "render/worker/splat_path.py": "239d643cccbae7cff31e5691e36a1130736c554428d52625d67858b4e491c2c2",
-  "skills/render-box-blender/looks.py": "0b20360fa76cd32379e23e1492665cafb22bcad02d7fc5d71d0fa48c940ac3cf",
-  "skills/render-box-blender/recipes.py": "0f52ff1932cb2cd5649186f576d5df4cc2cfd6577330e7e7804a38c8738ccfa6",
-  "skills/render-box-procedural/gn_seed.py": "6a3a6c736c266c3e8ed5f3bbd46a299000897807029c6c0a837683e7ddc159bd"
+  "render/worker/splat_path.py": "239d643cccbae7cff31e5691e36a1130736c554428d52625d67858b4e491c2c2"
  },
  "guide_refs": {
   "examples/chain-reaction/world/bake.py": {
@@ -550,32 +547,6 @@
   "examples/weather-in-a-jar/world/shots.py": {
    "ops": [],
    "tools": []
-  },
-  "skills/render-box-blender/looks.py": {
-   "ops": [
-    "blender.preview",
-    "blender.render",
-    "image.shadow_threshold"
-   ],
-   "tools": [
-    "blender"
-   ]
-  },
-  "skills/render-box-blender/recipes.py": {
-   "ops": [
-    "blender.preview",
-    "blender.render"
-   ],
-   "tools": [
-    "blender"
-   ]
-  },
-  "skills/render-box-procedural/gn_seed.py": {
-   "ops": [],
-   "tools": [
-    "blender",
-    "numpy"
-   ]
   }
  }
 }

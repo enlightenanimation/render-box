@@ -27,14 +27,14 @@ For tool licences and sources, see the
 
 ## Operations by area
 
-290 operations in eighty areas, from FFmpeg and page capture to vision, 3D and scripts.
+291 operations in eighty areas, from FFmpeg and page capture to vision, 3D and scripts.
 
 <details>
 <summary>Every operation by area, and what runs it in the open image and on a native install</summary>
 
 | Area | Operations | In the open Docker image | On a native install |
 | --- | --- | --- | --- |
-| Media and audio | `ffmpeg.run`, `media.transcode`, `media.probe`, `media.verify`, `media.join`, `media.concat`, `video.transition`, `video.frames`, `audio.process`, `audio.fx`, `audio.stretch`, `audio.separate`, `audio.loudness`, `video.grade`, `video.alpha`, `video.gif`, `video.stabilize`, `audio.measure` | An LGPL FFmpeg; VP9 in WebM by default; NumPy for `audio.measure` | Your FFmpeg; its build decides the encoders |
+| Media and audio | `ffmpeg.run`, `media.transcode`, `media.probe`, `media.verify`, `media.fetch`, `media.join`, `media.concat`, `video.transition`, `video.frames`, `audio.process`, `audio.fx`, `audio.stretch`, `audio.separate`, `audio.loudness`, `video.grade`, `video.alpha`, `video.gif`, `video.stabilize`, `audio.measure` | An LGPL FFmpeg; VP9 in WebM by default; NumPy for `audio.measure`; yt-dlp in the tool venv for `media.fetch` (tenant-keyed `public-video` egress) | Your FFmpeg; its build decides the encoders |
 | Media evidence | `media.evidence` | The bundled LGPL FFmpeg lacks the required `blackframe` filter. | With an FFmpeg that has it |
 | Transcription | `audio.transcribe`, `audio.align` | whisper.cpp with `ggml-small` `audio.align` places words you supply with wav2vec2-base-960h (Apache-2.0, 0.38 GB, English) and our own alignment; untimed until an image build. | Install whisper.cpp; setup fetches the model |
 | Pages and coded video | `web.capture`, `web.capture.gpu` (the browser on an L4), `web.snapshot`, `web.pdf`, `glsl.render`, `lottie.render` | Chromium headless shell, HyperFrames, Three.js, lottie-web and more | Setup finds or fetches them |
@@ -501,7 +501,7 @@ Each line says what the model is best for, what it is not for and what to use in
 
 | Model | Where | Licence | First published | Source | Boundaries |
 | --- | --- | --- | --- | --- | --- |
-| motion-library | baked into the image | CC0-1.0 AND LicenseRef-CMU-Mocap | published 2026-12-08 | [source](git commit 49730f5608) | Best for ready animation clips for rigged characters. Not for motion from a specific video: use mocapanything-v2 from video. |
+| motion-library | baked into the image | CC0-1.0 AND LicenseRef-CMU-Mocap | published 2026-12-08 | `git commit 49730f5608` | Best for ready animation clips for rigged characters. Not for motion from a specific video: use mocapanything-v2 from video. |
 | talkinghead | weights on demand | Apache-2.0 | published 2026-11-26 | [source](https://huggingface.co/ampixa/talkinghead/commits/main) | Best for one photo plus speech to a talking head. Not for unchecked languages beyond Nepali and English. |
 | inworld-voice-isolator | weights on demand | Apache-2.0 | published 2026-11-14 | [source](https://huggingface.co/inworld/voice-isolator/commits/main) | Best for speech pulled away from music, crowd and street noise. Not for light room noise on a clean take: use audio.clean. |
 | trustmark-q | weights on demand | MIT | published 2026-09-28 | [source](https://cai-watermark.adobe.net/watermarking/trustmark-models/encoder_Q.onnx) | Best for an invisible mark that survives re-saving a still. Not for signed provenance a viewer can check: use media.credentials. |

@@ -74,9 +74,6 @@ __pycache__/
 /examples/weather-in-a-jar/world/mouse.py
 /examples/weather-in-a-jar/world/shots.py
 /render/ci/passlist_exec.json
-/skills/render-box-procedural/gn_seed.py
-/skills/render-box-blender/looks.py
-/skills/render-box-blender/recipes.py
 /render/worker/blender_load.py
 /render/worker/cloth_shell.py
 /render/worker/blender_rig.py

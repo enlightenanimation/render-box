@@ -25,15 +25,15 @@ wave2_cli_tools_install() {
       shaka_url=https://github.com/shaka-project/shaka-packager/releases/download/v3.9.3/packager-linux-x64
       shaka_bytes=10289600 shaka_sha=7a3cf35ad146fd7810b4ededab363c8a3e6121d1b2c8391f53863126186f9ee6
       # MediaArea's own noble debs (name:bytes:sha256, from its apt index's Packages file)
-      ma_arch="libz/libzen/libzen0v5_0.4.42-1_amd64.deb:153862:e50c690e27981d2d1aa92d4bab8b73bd5148c8b3c37bf124882cbd37d21e0d3b
-               libm/libmediainfo/libmediainfo0v5_26.10-1_amd64.deb:3139682:457705ed9c0e4384150fce2271ed01c49fb6e4b35a27071f0f0a1c30c497560c
-               m/mediainfo/mediainfo_26.10-1_amd64.deb:76966:bbd2228ef9d0288c0050954b2045dd4e5ee6382db8d3be03c2b5c4c518ac987a" ;;
+      ma_arch="libz/libzen/libzen0v5_0.4.42-1_amd64.deb:153894:23061462a10eb0d4e8528fd1c93b781069de4d07df3c84abd73cb54c5645e999
+               libm/libmediainfo/libmediainfo0v5_26.12-1_amd64.deb:4313644:0b0441f767754222486c071211c3186acb8b3e948081c5121b9cb3ca651f6763
+               m/mediainfo/mediainfo_26.12-1_amd64.deb:81740:6498db8426b32ed5e7f30b9289bc5e78e2663b5bd1ace7bcefcf030c4ff73589" ;;
     arm64)
       shaka_url=https://github.com/shaka-project/shaka-packager/releases/download/v3.9.3/packager-linux-arm64
       shaka_bytes=9741480 shaka_sha=d3a50cecc139b54435be1bbbfba5c0ea822d9e1e7edc3531f7821fba65ceebb0
-      ma_arch="libz/libzen/libzen0v5_0.4.42-1_arm64.deb:145168:772e613976651591eac78321c386a49ffdd42ebddb4682c1b49c10ed0cce1a80
-               libm/libmediainfo/libmediainfo0v5_26.10-1_arm64.deb:3017338:d22ad05c5162275bd4afa38ba67c5fc17c3921f9da70637df48b1cad063eba37
-               m/mediainfo/mediainfo_26.10-1_arm64.deb:76276:ca683ec0582bbd5bfaeac530c6c7378ac20c558d66ff0b370fc937cffd169773" ;;
+      ma_arch="libz/libzen/libzen0v5_0.4.42-1_arm64.deb:145184:23f9c4576c94ffb5950d84292dd39b14957d6eab34e679f0a33fbb542a0e594f
+               libm/libmediainfo/libmediainfo0v5_26.12-1_arm64.deb:4106982:69cc8d4c8295307289720b43590dd564ea5460318a5333cd48bd2b1ed3643452
+               m/mediainfo/mediainfo_26.12-1_arm64.deb:80738:bc1b81b49644ec1bad2d2b598dba32f5d7e1e5ae0d2cad29e780fd2c6397e1f6" ;;
     *) render_fail "wave2 cli_tools has no pins for $RENDER_ARCH" ;;
   esac
 
@@ -56,14 +56,14 @@ wave2_cli_tools_install() {
   render_record_binary csound 1:6.18.1+dfsg-1ubuntu4 LGPL-2.1-or-later apt:csound /usr/bin/csound
   render_record_binary supercollider-scsynth 1:3.13.0+repack-1ubuntu3 GPL-3.0-or-later apt:supercollider-server /usr/bin/scsynth
 
-  # MediaInfo 26.10: MediaArea's debs by sha256 (noble's own is 24.01); apt resolves libmms0 from Ubuntu.
+  # MediaInfo 26.12: MediaArea's debs by sha256 (noble's own is 24.01); apt resolves libmms0 from Ubuntu.
   for entry in $ma_arch; do
     light_fetch "$ma_pool/${entry%%:*}" "$w/$(basename "${entry%%:*}")" "$(cut -d: -f2 <<<"$entry")" "${entry##*:}"
   done
   apt_install "$w"/*.deb
-  [ "$(dpkg-query -W -f='${Version}' mediainfo)" = 26.10-1 ] || render_fail "mediainfo is not 26.10-1"
+  [ "$(dpkg-query -W -f='${Version}' mediainfo)" = 26.12-1 ] || render_fail "mediainfo is not 26.12-1"
   # MediaInfo and libmediainfo are BSD-2-Clause; libzen0v5 (ZenLib) is the zlib licence.
-  render_record_binary mediainfo 26.10-1 "BSD-2-Clause AND Zlib" "$ma_pool/${entry%%:*}" /usr/bin/mediainfo
+  render_record_binary mediainfo 26.12-1 "BSD-2-Clause AND Zlib" "$ma_pool/${entry%%:*}" /usr/bin/mediainfo
 
   # Shaka Packager 3.9.3, the static release binary (no encoder: it packages what FFmpeg encoded).
   light_fetch "$shaka_url" /opt/tools/bin/packager "$shaka_bytes" "$shaka_sha"

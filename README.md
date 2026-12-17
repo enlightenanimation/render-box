@@ -4,7 +4,7 @@
 
 # Render Box: bridge discrete LLMs to the continuous visual world
 
-### Render Box v0.2.4 is a lean (~12 MB) Apache-2.0 headless render server for AI agents.
+### Render Box v0.2.5 is a lean (~12 MB) Apache-2.0 headless render server for AI agents.
 
 AI agents call it over HTTP or MCP to make films, images, documents, 3D models, audio and simulations with Blender, FFmpeg, Typst, Chromium, Manim, GLSL, three.js and physics engines.<br>
 **Runs 100% offline with zero login and zero network calls.**<br>
@@ -13,7 +13,7 @@ AI agents call it over HTTP or MCP to make films, images, documents, 3D models, 
 [![License](https://img.shields.io/badge/license-Apache--2.0-111111)](LICENSE) [![Checks](https://github.com/enlightenanimation/render-box/actions/workflows/doors.yml/badge.svg)](https://github.com/enlightenanimation/render-box/actions/workflows/doors.yml) [![Glama MCP Server](https://glama.ai/mcp/servers/enlightenanimation/render-box/badges/score.svg)](https://glama.ai/mcp/servers/enlightenanimation/render-box)<br>
 ![Linux](https://img.shields.io/badge/Linux-FCC624?logo=linux&logoColor=black) ![macOS](https://img.shields.io/badge/macOS-000000?logo=apple&logoColor=white) ![Windows](https://img.shields.io/badge/Windows-0078D4?logo=windows&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 
-**[First render](docs/first-render.md)** &nbsp;·&nbsp; **[Agents](docs/agents.md)** &nbsp;·&nbsp; **[Self-hosting](docs/self-hosting.md)** &nbsp;·&nbsp; **[Free Knowledge MCP](#free-superdirector-knowledge-mcp)** &nbsp;·&nbsp; **[Cloud Render Box](https://superdirector.app/render)** &nbsp;·&nbsp; **[Films](docs/films.md)** &nbsp;·&nbsp; **[Glama MCP](https://glama.ai/mcp/servers/enlightenanimation/render-box)**
+**[First render](docs/first-render.md)** &nbsp;·&nbsp; **[Agents](docs/agents.md)** &nbsp;·&nbsp; **[Self-hosting](docs/self-hosting.md)** &nbsp;·&nbsp; **[Free Knowledge MCP](#free-superdirector-knowledge-mcp)** &nbsp;·&nbsp; **[Cloud Render Box](https://superdirector.app/render)** &nbsp;·&nbsp; **[Films](#films)** &nbsp;·&nbsp; **[Glama MCP](https://glama.ai/mcp/servers/enlightenanimation/render-box)**
 
 <br>
 
@@ -27,7 +27,7 @@ AI agents call it over HTTP or MCP to make films, images, documents, 3D models, 
 
 | 6× closer 3D previs | 10×–33× Cloud GPU speed | Zero silent exit-0 cuts |
 | :-- | :-- | :-- |
-| `0.010` vs `0.060` mean centre error; `r = 0.99` vs `0.53` motion timing ([3D previs](docs/previs-to-footage.md) · [Performance](docs/performance-footage.md)) | Blender Cycles glass scene in `13.9s` (`0.26¢`) on L4 and `4.2s` (`0.20¢`) on RTX PRO 6000 vs `141.1s` CPU ([GPU benchmark](docs/gpu-benchmark.md)) | Every output carries SHA-256 receipts, pixel/layout/grade checks, and visual Sound Sheets ([First render](docs/first-render.md) · [Sound skill](skills/render-box-audio/SKILL.md)) |
+| `0.010` vs `0.060` mean centre error; `r = 0.99` vs `0.53` motion timing ([Knowledge MCP](#free-superdirector-knowledge-mcp) · [Examples](examples/README.md)) | Blender Cycles glass scene in `13.9s` (`0.26¢`) on L4 and `4.2s` (`0.20¢`) on RTX PRO 6000 vs `141.1s` CPU ([GPU benchmark](docs/gpu-benchmark.md)) | Every output carries SHA-256 receipts, pixel/layout/grade checks, and visual Sound Sheets ([First render](docs/first-render.md) · [Knowledge MCP](#free-superdirector-knowledge-mcp)) |
 
 ## Quick start (100% offline, zero login)
 
@@ -37,7 +37,7 @@ AI agents call it over HTTP or MCP to make films, images, documents, 3D models, 
 uvx render-box setup --only typst fonts && uvx render-box serve
 ```
 
-Install the 15 core Render Box agent skills into your coding agent:
+Install the 4 basic usage Render Box agent skills into your coding agent:
 
 ```bash
 npx skills add enlightenanimation/render-box
@@ -71,7 +71,7 @@ See [Self-hosting](docs/self-hosting.md) for the full Ubuntu + FFmpeg + Chromium
 export RENDER_KEY="$(uvx render-box key)"
 ```
 
-**3 · (Recommended) Connect the free SuperDirector Knowledge MCP.** `render setup` and `render serve` default `RENDER_KNOWLEDGE_MCP_URL` to `https://superdirector.app/mcp/knowledge` (zero login, strictly read-only). Connect it to your agent so it can query 2,600+ verified style, audio, and multi-tool recipes — or replace the URL with your own server via `RENDER_KNOWLEDGE_MCP_URL` (or `off` for strict air-gapped use):
+**3 · (Recommended) Connect the free SuperDirector Knowledge MCP.** `render setup` and `render serve` default `RENDER_KNOWLEDGE_MCP_URL` to `https://superdirector.app/mcp/knowledge` (zero login, strictly read-only). Connect it to your agent for all **178 deep, creative, detailed craft skills**, creative production guides, and 2,600+ verified style, audio, and multi-tool recipes — or replace the URL with your own server via `RENDER_KNOWLEDGE_MCP_URL` (or `off` for strict air-gapped use):
 
 ```bash
 # Claude Code (default: https://superdirector.app/mcp/knowledge)
@@ -91,9 +91,9 @@ Make the poster from docs/first-render.md, and show me that its SHA-256 matches 
 
 ## Free SuperDirector Knowledge MCP
 
-Render Box ships as a **~12 MB lean engine** with **15 core engine skills** so `pip` / `uvx` installs are fast, clean, and 100% offline.
+Render Box ships as a **~12 MB lean engine** with **4 basic usage skills** so `pip` / `uvx` installs are fast, clean, and 100% offline.
 
-When your agent wants deeper creative direction — 2,600+ project-type × style routes, verified visual/audio methods, benchmarks, and multi-step pipelines — connect the **free, zero-login SuperDirector Knowledge MCP**:
+All **178 deep, creative, and detailed craft skills** (Blender, three.js, GLSL, Manim, audio, sound synthesis, identity, vision measurement, procedural generation, photoreal/UGC/TVC pipelines) and creative production guides — alongside 2,600+ project-type × style routes, verified visual/audio methods, benchmarks, and multi-step pipelines — live in the **free, zero-login SuperDirector Knowledge MCP**:
 
 - **Default Environment Variable:** `RENDER_KNOWLEDGE_MCP_URL` (defaults to `https://superdirector.app/mcp/knowledge`)
 - **Replaceable / Open:** Set `RENDER_KNOWLEDGE_MCP_URL=https://your-host.example/mcp/knowledge` to use your own Knowledge MCP server, or `RENDER_KNOWLEDGE_MCP_URL=off` (or `""`) for strict air-gapped offline operation. `render setup`, `render serve`, `docs_list`, and Docker all respect this variable.
@@ -115,8 +115,8 @@ docker run --rm -p 127.0.0.1:8080:8080 -e RENDER_KNOWLEDGE_MCP_URL=off -v render
 
 | Surface | Package / payload | Turn-1 MCP `tools/list` overhead | Login required |
 | :-- | :-- | :-- | :-- |
-| **Lean OSS Render Box** (this repo) | ~12 MB repo / 15 core skills, zero `guidebook/` bloat | Engine verbs only, offline `skill_receipt` | None (100% offline) |
-| **Free SuperDirector Knowledge MCP** (`https://superdirector.app/mcp/knowledge`) | Hosted 2,600+ cell Knowledge Index, benchmarks & methods | `< 600` Turn-1 tokens (2 tools: `render_docs`, `render_ops`) | None (free, read-only) |
+| **Lean OSS Render Box** (this repo) | ~12 MB repo / 4 basic usage skills, zero `guidebook/` bloat | Engine verbs only, offline `skill_receipt` | None (100% offline) |
+| **Free SuperDirector Knowledge MCP** (`https://superdirector.app/mcp/knowledge`) | Hosted 178 deep/creative skills, 2,600+ cell Knowledge Index, benchmarks & methods | `< 600` Turn-1 tokens (2 tools: `render_docs`, `render_ops`) | None (free, read-only) |
 | **Monolithic bundled index** (legacy v0.2) | 10,031+ files / 53.8 MiB wheel bloat | Heavy multi-thousand-token catalog dumps | None |
 
 ## Self-host free or run on Cloud Render Box
@@ -125,7 +125,7 @@ docker run --rm -p 127.0.0.1:8080:8080 -e RENDER_KNOWLEDGE_MCP_URL=off -v render
 | :-- | :-- | :-- |
 | **License & price** | Apache-2.0, free forever on your laptop or server | Hosted pay-as-you-go service on Spot & On-Demand GPUs |
 | **Hardware** | Runs on CPU (Linux, macOS, Windows, Docker); no GPU needed | NVIDIA L4 24 GB and RTX PRO 6000 96 GB, zero CUDA setup |
-| **Tools & models** | Full open engine, 15 core skills, versioned worlds, Blender, FFmpeg, Typst, Chromium, SAM 2.1, Grounding DINO, Depth Anything | Everything in the open engine plus hosted GPU-exclusive models (SeedVR2 3B upscale, lip sync, relighting, directed voices, grade matching, FILM interpolation) |
+| **Tools & models** | Full open engine, 4 basic usage skills, versioned worlds, Blender, FFmpeg, Typst, Chromium, SAM 2.1, Grounding DINO, Depth Anything | Everything in the open engine plus hosted GPU-exclusive models (SeedVR2 3B upscale, lip sync, relighting, directed voices, grade matching, FILM interpolation) |
 
 Measured wall time and machine cost per job (Spot / On-Demand, from [docs/gpu-benchmark.md](docs/gpu-benchmark.md)):
 
@@ -154,27 +154,18 @@ See [Connect an AI agent](docs/agents.md) for a full walkthrough.
 <img src="docs/media/world-tree.svg#gh-light-mode-only" width="390" alt="Version 0 creates the world and version 1 blocks out the scene; a terrain branch and an animation branch start from version 1; merging both makes version 4, the assembled scene, and version 5 is the render">
 <img src="docs/media/world-tree-dark.svg#gh-dark-mode-only" width="390" alt="Version 0 creates the world and version 1 blocks out the scene; a terrain branch and an animation branch start from version 1; merging both makes version 4, the assembled scene, and version 5 is the render">
 
-Every change creates a new immutable numbered version. Renders pin `{id, version}`, edits guard against concurrent changes with `if_version` (`WORLD_MOVED`), branches fork without copying bytes, and `world_export` / `world_import` move reproducible `.rwb` bundles between servers. See [the worlds skill](skills/render-box-worlds/SKILL.md) and [the world-tree skill](skills/render-box-world-tree/SKILL.md).
+Every change creates a new immutable numbered version. Renders pin `{id, version}`, edits guard against concurrent changes with `if_version` (`WORLD_MOVED`), branches fork without copying bytes, and `world_export` / `world_import` move reproducible `.rwb` bundles between servers. See [the worlds skill](skills/render-box-worlds/SKILL.md) and [World render](docs/world-render.md).
 
-## 15 core engine skills
+## 4 basic usage skills
 
 | Skill | Focus |
 | :-- | :-- |
-| [`render-box`](skills/render-box/SKILL.md) | Core engine call flow, offline `skill_receipt`, inputs, outputs, errors |
-| [`render-box-worlds`](skills/render-box-worlds/SKILL.md) | Versioned worlds, forks, recipes, warm sessions |
-| [`render-box-world-tree`](skills/render-box-world-tree/SKILL.md) | Branching, comparing, merging and promoting multi-step worlds |
-| [`render-box-planning`](skills/render-box-planning/SKILL.md) | Planning goals, selecting methods, judging drafts |
-| [`render-box-blender`](skills/render-box-blender/SKILL.md) | Blender Cycles previews, frame renders and scripts |
-| [`render-box-threejs`](skills/render-box-threejs/SKILL.md) | Deterministic three.js r147 shots and camera recipes |
-| [`render-box-glsl`](skills/render-box-glsl/SKILL.md) | GLSL ES 3.00 fragment shaders on headless WebGL2 |
-| [`render-box-manim`](skills/render-box-manim/SKILL.md) | Manim Community animated diagrams and inserts |
-| [`render-box-audio`](skills/render-box-audio/SKILL.md) | Sound sheets, loudness, stems and mix verification |
-| [`render-box-sound-synthesis`](skills/render-box-sound-synthesis/SKILL.md) | Csound, SuperCollider and MIDI sound synthesis |
-| [`render-box-identity`](skills/render-box-identity/SKILL.md) | Consented face/voice replacement and dialogue cleanup |
-| [`render-box-vision-measure`](skills/render-box-vision-measure/SKILL.md) | CPU vision measurement gates (DINOv2, MediaPipe, VMAF, OCR) |
-| [`render-box-procedural`](skills/render-box-procedural/SKILL.md) | Seeded cross-renderer procedural terrain, scatter and textures |
-| [`render-box-generators`](skills/render-box-generators/SKILL.md) | Choosing between generative passes and engine ops |
-| [`render-box-knowledge`](skills/render-box-knowledge/SKILL.md) | Connecting the free zero-login Knowledge MCP (`https://superdirector.app/mcp/knowledge`) |
+| [`render-box`](skills/render-box/SKILL.md) | Basic server/MCP/REST ops call flow, offline `skill_receipt`, inputs, outputs, errors |
+| [`render-box-worlds`](skills/render-box-worlds/SKILL.md) | Basic Worlds API: create, files, change, version, call, branch, compare, merge |
+| [`render-box-planning`](skills/render-box-planning/SKILL.md) | Basic entry router pointing to `RENDER_KNOWLEDGE_MCP_URL` |
+| [`render-box-knowledge`](skills/render-box-knowledge/SKILL.md) | Connecting, overriding, or disabling `RENDER_KNOWLEDGE_MCP_URL` for all 178 deep, creative, detailed skills |
+
+All **178 deep, creative, and detailed craft skills** and creative production guides live in the free hosted Knowledge Index via `RENDER_KNOWLEDGE_MCP_URL` (`https://superdirector.app/mcp/knowledge`).
 
 ## Films
 
@@ -193,7 +184,7 @@ Each film is a script in [`examples/`](examples/README.md) that you can read, ru
 </tr>
 </table>
 
-[All films and how each one is built](docs/films.md)
+[All films and how each one is built](examples/README.md)
 
 ## Documentation
 
@@ -203,7 +194,7 @@ Each film is a script in [`examples/`](examples/README.md) that you can read, ru
 | **[Connect an AI agent](docs/agents.md)** | Claude Code, Codex and other agents, the skills, and a first render as tool calls |
 | **[Self-hosting](docs/self-hosting.md)** | Settings, sizing, a TLS proxy and how the server works |
 | **[World render](docs/world-render.md)** | Pinned source worlds, recipes and reproducible renders |
-| **[Films](docs/films.md)** | Every film, how it is built and how to change it |
+| **[Several agents on one box](docs/several-agents-one-box.md)** | Sharing one Render Box safely across multiple concurrent agents |
 | **[What's inside](docs/ml-models.md)** | Every tool and model, its licence and whether we have run it |
 | **[How fast it runs](docs/gpu-benchmark.md)** | Hosted Render Box timed on five kinds of GPU and CPU, with cost per job |
 | **[Release notes](docs/release-notes.md)** | What changed, newest first |
