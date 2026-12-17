@@ -3438,7 +3438,7 @@
   },
   {
    "name": "parakeet-tdt-0.6b-v3-int8",
-   "version": "8f23f0c03c8761650bdb5b40aaf3e40d2c15f1ce",
+   "version": "96a516af41686ac16739edcdf3f3292d8cab5789",
    "sha256": "6139d2fa7e1b086097b277c7149725edbab89cc7c7ae64b23c741be4055aff09",
    "spdx": "CC-BY-4.0",
    "source": "https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx",
