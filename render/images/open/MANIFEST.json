@@ -1652,7 +1652,7 @@
    "images": [
     "render-box"
    ],
-   "note": "wave two (cli_tools): in the image for sandbox.run, no engine operation of its own; MediaArea's own noble debs (noble's own mediainfo is 24.01), each by size and sha256 from MediaArea's apt index; /usr/bin/mediainfo; sha256 is the amd64 mediainfo deb's, arm64 bc1b81b49644ec1bad2d2b598dba32f5d7e1e5ae0d2cad29e780fd2c6397e1f6; libzen0v5 amd64 e50c690e27981d2d1aa92d4bab8b73bd5148c8b3c37bf124882cbd37d21e0d3b, arm64 772e613976651591eac78321c386a49ffdd42ebddb4682c1b49c10ed0cce1a80; libmediainfo0v5 amd64 0b0441f767754222486c071211c3186acb8b3e948081c5121b9cb3ca651f6763, arm64 69cc8d4c8295307289720b43590dd564ea5460318a5333cd48bd2b1ed3643452; MediaInfo and libmediainfo0v5 BSD-2-Clause, libzen0v5 (ZenLib) Zlib; apt adds libmms0 (LGPL-2.1-or-later, dynamically linked) from Ubuntu; measured 9.9 MB (amd64), 9.3 MB (arm64)"
+   "note": "wave two (cli_tools): in the image for sandbox.run, no engine operation of its own; MediaArea's own noble debs (noble's own mediainfo is 24.01), each by size and sha256 from MediaArea's apt index; /usr/bin/mediainfo; sha256 is the amd64 mediainfo deb's, arm64 bc1b81b49644ec1bad2d2b598dba32f5d7e1e5ae0d2cad29e780fd2c6397e1f6; libzen0v5 amd64 23061462a10eb0d4e8528fd1c93b781069de4d07df3c84abd73cb54c5645e999, arm64 23f9c4576c94ffb5950d84292dd39b14957d6eab34e679f0a33fbb542a0e594f; libmediainfo0v5 amd64 0b0441f767754222486c071211c3186acb8b3e948081c5121b9cb3ca651f6763, arm64 69cc8d4c8295307289720b43590dd564ea5460318a5333cd48bd2b1ed3643452; MediaInfo and libmediainfo0v5 BSD-2-Clause, libzen0v5 (ZenLib) Zlib; apt adds libmms0 (LGPL-2.1-or-later, dynamically linked) from Ubuntu; measured 9.9 MB (amd64), 9.3 MB (arm64)"
   },
   {
    "name": "csound",
