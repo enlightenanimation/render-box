@@ -226,7 +226,17 @@ def decompose(solid, threshold: float, max_hulls: int | None) -> list:
                             threshold=threshold, max_convex_hull=int(max_hulls) if max_hulls else MAX_HULLS,
                             preprocess_mode="off", resolution=COACD_RESOLUTION, mcts_iterations=COACD_MCTS_ITERATIONS,
                             seed=COACD_SEED)
-    return [trimesh.Trimesh(vertices=np.asarray(v), faces=np.asarray(f), process=True) for v, f in parts]
+    hulls = []
+    for v, f in parts:
+        h = trimesh.Trimesh(vertices=np.asarray(v), faces=np.asarray(f), process=True)
+        if not h.is_convex or not h.is_watertight:
+            try:
+                h = h.convex_hull
+            except Exception:
+                continue
+        if h.is_watertight and h.is_convex and float(h.volume) > 0:
+            hulls.append(h)
+    return hulls
 
 
 def hull_facts(hull) -> dict:

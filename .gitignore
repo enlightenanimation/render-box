@@ -111,3 +111,4 @@ __pycache__/
 /examples/common/grid/talking-presenter/head.bpy.py
 /examples/common/grid/toon-and-cel/scene.bpy.py
 /examples/common/grid/vfx-shot-on-footage/place_camera.bpy.py
+/render/worker/blender_handcraft.py

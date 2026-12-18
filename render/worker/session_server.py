@@ -72,6 +72,7 @@ change and finished call appended to the events blob as one JSON line, ``{"event
 from __future__ import annotations
 
 import argparse
+import contextlib
 import hashlib
 import json
 import os
@@ -86,14 +87,14 @@ import time
 import urllib.error
 import urllib.request
 from pathlib import Path
-from typing import Any, Callable, Mapping
+from typing import Any, Callable, Iterator, Mapping
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import render_worker as rw  # noqa: E402 - beside this file: /opt/render in the image, worker/ in the repository
 from render import protocol  # noqa: E402
 from render.protocol import RenderRefusal, WorkerCall, WorkerSession  # noqa: E402
-from render.worker import scene_facts, scene_rule, session_snapshot  # noqa: E402
+from render.worker import gpu_gate as gpu_gate_mod, scene_facts, scene_rule, session_snapshot  # noqa: E402
 from render.worker.ops_tools import MODEL_VERBS, SERVE_PYTHON, serve_command  # noqa: E402
 
 #: The session script Blender runs (GPL-3.0-or-later, from render-box-blender, absent until ``render setup --only
@@ -339,12 +340,16 @@ class SessionServer:
     def __init__(self, root: Path | str = "/", *, spawn: Callable[..., subprocess.Popen] = spawn_blender,
                  spawn_models: Callable[..., subprocess.Popen] = spawn_models,
                  report: Callable[[dict], None] | None = None, clock: Callable[[], float] = time.time,
-                 tick_s: float = INBOX_TICK_S, hello_s: float = HELLO_S) -> None:
+                 tick_s: float = INBOX_TICK_S, hello_s: float = HELLO_S,
+                 gpu_gate: gpu_gate_mod.GpuGate | None = None) -> None:
         self.paths = SessionPaths(root)
         #: The program paths of the root's record (``protocol.image_carries``): Blender and the model interpreters.
         self.tools = rw.image_carries(rw.Paths(root))["tools"]
         self.spawn, self.report, self.clock, self.tick_s, self.hello_s = spawn, report, clock, tick_s, hello_s
         self.spawn_models = spawn_models
+        self.gpu_gate: gpu_gate_mod.GpuGate | None = gpu_gate
+        self.call_meters: dict[str, dict[str, Any]] = {}
+        self._call_gpu_wait_s: float | None = None
         self.session: WorkerSession | None = None
         self.blender: Blender | None = None
         self.blend: Path | None = None   # the loaded scene's file, which a pushed file never replaces
@@ -451,6 +456,46 @@ class SessionServer:
 
     def _world_kind(self) -> bool:
         return (protocol.SESSION_FAMILIES.get(self.session.op_family) or {}).get("kind") == "world"
+
+    def _gpu_active(self) -> bool:
+        """Whether this session runs on a GPU (declared compute or active GPU device in hello)."""
+        if self.session is not None and self.session.compute == "gpu":
+            return True
+        if self.blender is not None:
+            gpu_val = self.blender.hello.get("gpu")
+            if gpu_val and str(gpu_val).strip().lower() not in ("none", "cpu", "false", "0"):
+                return True
+        if self.models is not None:
+            dev = self.models.hello.get("device") or self.models.hello.get("compute")
+            if dev and str(dev).strip().lower().startswith(("cuda", "gpu")):
+                return True
+        return False
+
+    def _resolve_gpu_gate(self) -> gpu_gate_mod.GpuGate:
+        if self.gpu_gate is None:
+            self.gpu_gate = gpu_gate_mod.GpuGate.from_env()
+        return self.gpu_gate
+
+    @contextlib.contextmanager
+    def _gpu_slot(self, call: WorkerCall, meter: rw.Meter, log: rw.Log) -> Iterator[None]:
+        """Acquire a GPU semaphore slot for GPU-backed calls and record ``gpu_wait_s``."""
+        if not self._gpu_active():
+            yield
+            return
+        gate = self._resolve_gpu_gate()
+        timeout = max(0.0, min(float(call.deadline_unix), self.clock() + call.wall_s) - self.clock())
+        try:
+            with gate.acquire(timeout_s=timeout) as wait_s:
+                rounded = round(wait_s, 4)
+                meter.gpu_wait_s = rounded
+                self._call_gpu_wait_s = rounded
+                log.line(f"gpu_gate: waited {rounded} s")
+                yield
+        except TimeoutError:
+            raise rw.WorkerFailure(
+                "WALL_EXCEEDED",
+                f"timed out waiting for a GPU slot within the call's {call.wall_s} s wall",
+            ) from None
 
     def _materialize_world(self, session: WorkerSession) -> None:
         """Download every file of a ``work`` session's world into ``project`` as private writable copies."""
@@ -700,6 +745,7 @@ class SessionServer:
         log = rw.Log(paths.log, "wb")
         self.current = log
         self.facts_metrics = None
+        self._call_gpu_wait_s = None
         exit_code, outputs, ignored, failure, lost, verified, raised = WORKER_FAILED, [], [], None, None, 0, None
         op_run: rw.OpRun | None = None   # a work call's op run: its exit and the tail of what it printed
         doc = raw if isinstance(raw, dict) else {}
@@ -786,9 +832,17 @@ class SessionServer:
                   op_run=op_run)
         _write_atomic(self.paths.exit(call_id), f"{exit_code}\n")
         self.done.add(call_id)
+        call_meters: dict[str, Any] = {}
+        if self._call_gpu_wait_s is not None:
+            call_meters["gpu_wait_s"] = self._call_gpu_wait_s
+        self.call_meters[call_id] = call_meters
         if self.report is not None:
-            self.report({"event": "call", "call_id": call_id, "attempt": doc.get("attempt"), "exit_code": exit_code,
-                         "at": round(self.clock(), 3)})
+            event: dict[str, Any] = {"event": "call", "call_id": call_id, "attempt": doc.get("attempt"),
+                                     "exit_code": exit_code, "at": round(self.clock(), 3)}
+            if call_meters:
+                event["meters"] = dict(call_meters)
+                event["gpu_wait_s"] = call_meters["gpu_wait_s"]
+            self.report(event)
         return lost
 
     def _script_input(self, call: WorkerCall, script: Any) -> dict | None:
@@ -945,8 +999,9 @@ class SessionServer:
         if rw.isolated():
             rw._hand_tree(self.paths.project)
         env = rw.op_environment(mounted, paths)
-        deadline = min(float(call.deadline_unix), self.clock() + call.wall_s)
-        op_code = rw.run_op(mounted, self.paths.project, env, deadline, log, paths, op_run)
+        with self._gpu_slot(call, meter, log):
+            deadline = min(float(call.deadline_unix), self.clock() + call.wall_s)
+            op_code = rw.run_op(mounted, self.paths.project, env, deadline, log, paths, op_run)
         outputs, ignored = rw.collect(call, paths, before)
         after_state = dict(before)
         for row in outputs:
@@ -986,8 +1041,9 @@ class SessionServer:
         paths.scratch.mkdir(parents=True)
         before = rw.materialize(call, paths.scratch, paths, meter, log)
         rw.prepare_declared(paths.scratch, call.declared_outputs)
-        timeout = min(float(call.deadline_unix), self.clock() + call.wall_s) - self.clock()
-        outcome, answer = self.models.ask({"verb": verb, "spec": spec, "cwd": str(paths.scratch)}, timeout)
+        with self._gpu_slot(call, meter, log):
+            timeout = min(float(call.deadline_unix), self.clock() + call.wall_s) - self.clock()
+            outcome, answer = self.models.ask({"verb": verb, "spec": spec, "cwd": str(paths.scratch)}, timeout)
         if outcome == "timeout":
             self.models.proc.kill()
             raise SessionLost("WALL_EXCEEDED", f"the call ran past its {call.wall_s} s wall; the models' process "
@@ -1025,8 +1081,9 @@ class SessionServer:
         out = scratch / "out"
         out.mkdir(parents=True)
         room = len(call.slots) - 1
-        timeout = min(float(call.deadline_unix), self.clock() + call.wall_s) - self.clock()
-        outcome, answer = self.blender.ask({**message, "out": str(out), "max_frames": room}, timeout)
+        with self._gpu_slot(call, meter, log):
+            timeout = min(float(call.deadline_unix), self.clock() + call.wall_s) - self.clock()
+            outcome, answer = self.blender.ask({**message, "out": str(out), "max_frames": room}, timeout)
         if outcome == "timeout":
             self.blender.proc.kill()
             raise SessionLost("WALL_EXCEEDED", f"the render ran past the call's {call.wall_s} s wall; Blender "

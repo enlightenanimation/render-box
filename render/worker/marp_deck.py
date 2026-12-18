@@ -98,7 +98,8 @@ def render(params: Mapping[str, Any], tools: Mapping[str, str]) -> dict[str, Any
     cmd = [marp, "--no-stdin", "--allow-local-files", "--browser-path", chrome, "--config-file", str(config),
            *FORMATS[fmt], str(deck), "-o", str(target)]
     done = subprocess.run(cmd, capture_output=True, text=True, timeout=540,
-                          env={**os.environ, "CHROME_PATH": chrome, "PUPPETEER_SKIP_DOWNLOAD": "1"})
+                          env={**os.environ, "CHROME_PATH": chrome, "CHROME_NO_SANDBOX": "1",
+                               "PUPPETEER_SKIP_DOWNLOAD": "1"})
     config.unlink()
     if done.returncode != 0:
         raise Failure(f"marp exited {done.returncode}: {(done.stderr or done.stdout).strip()[-400:]}")

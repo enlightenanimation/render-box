@@ -727,3 +727,15 @@ venv, with `--no-deps` (SciPy and typing-extensions are mesh.collision's rows ab
 | yourdfpy, six | tool or library, light set | 0.0.60, 1.17.0 | MIT |
 | robosuite (its robot and object assets; never imported) | tool or library, light set | 1.5.2 | MIT |
 | mesa-vulkan-drivers (lavapipe, for MuJoCo's Filament renderer) | tool or library, light set | apt (measured 25.2.8-0ubuntu0.24.04.5) | MIT |
+
+## Wave 3 (v0.2.6) Open Toolpack
+
+- **bonedry** (v0.2.0, MIT): https://github.com/wrong-nebula/bonedry (`sha256` `bfde84eb3750ac05fd2ba50cca4dab8423e83b8ca3776bfcbca9ad2a5cafb1d1` amd64 / `717d7232d3433c2c97c7c461a1991b88b5af86584327fcb0359e628333e774ec` arm64).
+- **hypbr** (83a0cb859ad0, MIT): https://github.com/wrong-nebula/hypbr (`sha256` `3e2b21958c0d52221f1d714dc8ad6ba8edff8b482234c43a932081f09b6d12db`).
+- **partfit** (ca414f72081d, Apache-2.0): https://github.com/weilueluo/partfit (`sha256` `3ce286b421b1aba3e220fdd3f1c0cd988c691df5497bb4a267c57eabb7db3062`).
+- **walzerjs** (0.2.0, MIT): https://github.com/dominikscholz/walzer (`sha256` `60f8f581128cbede2b4eac7c35416cb2a43b24519c5dab3b1e09122d4759e5bd`).
+- **ply2d** (0.1.1, MIT): https://github.com/danielwh2/ply2d (`sha256` `437af7abade12d157696e39e2658e5f095a87fb67fa3770e78922ac3800123b5`).
+- **lumenshaders** (3c5440002537, MIT): https://github.com/leonxlnx/lumenshaders (`sha256` `7696fe708e00d6060e3d9d0e6b7b8a1beff1f50d5e09047e65f950497340ada9`).
+- **handcraft** (af2c578e6489, MIT): https://github.com/kevintngo/handcraft (`sha256` `d73bdd16623ff4e352fbf209774fc0d353fb5157b413a69ea8afb3f2b0e54bf4`).
+- **reverse-animate-anything** (5aeda9f079b6, MIT): https://github.com/gamefxai/reverse-animate-anything (`sha256` `15b6395011b32a45476558305ade834f69a8dc68c3c6490b556c7e23c413e64e`).
+- **kinesia** (0e5628d6462d, CC0-1.0, GPU image): https://github.com/flyaurelien/kinesia (`sha256` `7daf24681693290d188fb73b691f55f4c49261d6de5b8c559ef7419bfd14bfc4`).

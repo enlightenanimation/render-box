@@ -74,7 +74,7 @@ your agent's skills folder (for Claude Code, `~/.claude/skills/` or a project's 
 script (`render-box-procedural/gn_seed.py`) is GPL-3.0-or-later and lives in render-box-blender: run
 `python3 render/blender_files.py examples` first to put it beside its page. The lean open-source repository ships
 core engine skills offline, while the full Knowledge Index is served via `RENDER_KNOWLEDGE_MCP_URL`
-(default `https://superdirector.app/mcp/knowledge`). There are 178; these are the core ones:
+(default `https://superdirector.app/mcp/knowledge`). There are 188; these are the core ones:
 
 | Skill | Reach for it when |
 | --- | --- |

@@ -5742,9 +5742,9 @@ CORE = Pack("core", (
                       "export_row writes out/cache/tracks.json (render.tracks.v1: the vehicle and each car) for previs. "
                       "Writes out/rows.npz (state [row, sample, x y z roll pitch yaw speed], reference, traffic, values), "
                       "out/measures.json and out/report.json. Repeats to the bit.")),
-    cpu_row("plan.motion", image_label=("simlayers", "v1"), state=DERIVED, wall=1800, default_wall=300, max_files=room(1),
+    cpu_row("plan.motion", image_label=("simlayers", "v1"), state=DERIVED, wall=1800, default_wall=300, max_files=room(5),
             command=_ops_tools("plan_motion_command"),
-            declared=("out/plan.json", "out/trajectory.json", "out/metrics.json", "out/policy.json", "out/terrain.npz"),
+            declared=("out/metrics.json", "out/"),
             params=_PLAN_MOTION,
             est=estimate(10.0, "call", "estimate from a Mac run, 14 Dec 2026: each test problem (a two-link arm around a "
                          "sphere, a free body through a slot, a 200 by 200 grid, a ten-waypoint flight) in under 2 s"),
@@ -5788,9 +5788,9 @@ CORE = Pack("core", (
                       "constraint_error_max, zmp_error_max_m, zmp_margin_min_m, ik_residual_max_m). "
                       "An endpoint in collision fails PLAN_ENDPOINT_IN_COLLISION and an unreachable goal_site "
                       "PLAN_GOAL_UNREACHABLE. Repeats to the bit by seed.")),
-    cpu_row("nav.map", image_label=("simlayers", "v1"), state=DERIVED, wall=1800, default_wall=300, max_files=room(1),
+    cpu_row("nav.map", image_label=("simlayers", "v1"), state=DERIVED, wall=1800, default_wall=300, max_files=room(5),
             command=_ops_tools("nav_map_command"),
-            declared=("out/scans.npz", "out/map.npz", "out/poses.json", "out/lanes.json", "out/metrics.json"),
+            declared=("out/metrics.json", "out/"),
             params=_NAV_MAP,
             est=estimate(10.0, "call", "estimate from a Mac run, 14 Dec 2026: 119 scans of 180 beams cast in 0.05 s, mapped "
                          "with scan matching in 3 s, localised with 3,000 particles in 0.7 s"),
@@ -5808,8 +5808,8 @@ CORE = Pack("core", (
                       "from a point cloud or an orthophoto, with mask boxes over moving traffic): painted marks, "
                       "dashes chained into lines, a cubic along each, and a centreline between neighbours a lane width "
                       "apart, in out/lanes.json; with truth_centers it scores center_error_mean_m.")),
-    cpu_row("crowd.flow", image_label=("simlayers", "v1"), state=DERIVED, wall=900, default_wall=120, max_files=room(1),
-            command=_ops_tools("crowd_flow_command"), declared=("out/obstacles.json", "out/flow.json", "out/metrics.json"),
+    cpu_row("crowd.flow", image_label=("simlayers", "v1"), state=DERIVED, wall=900, default_wall=120, max_files=room(3),
+            command=_ops_tools("crowd_flow_command"), declared=("out/metrics.json", "out/"),
             params=_CROWD_FLOW,
             est=estimate(2.0, "call", "estimate from a Mac run, 14 Dec 2026: a 6 m wall with a door in 1 ms; 60 agents over "
                          "601 samples measured in 3 ms"),

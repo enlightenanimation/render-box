@@ -131,6 +131,22 @@ RENDER_GPUSIM_PYTHON=$SIM/bin/python-gpu
 RENDER_OPENMM_PYTHON=$OMM/bin/python-gpu
 RENDER_MACE_PYTHON=$MACE/bin/python-gpu
 ENV
+# v0.2.6 GPU open toolpack: kinesia (0e5628d646, CC0-1.0) in its own isolated venv
+KINESIA=/opt/tools/kinesia
+KINESIA_URL="https://github.com/flyaurelien/kinesia/archive/0e5628d6462da4df657f56bd8563fb3d2eb9a11a.tar.gz"
+KINESIA_BYTES="75640474"
+KINESIA_SHA256="7daf24681693290d188fb73b691f55f4c49261d6de5b8c559ef7419bfd14bfc4"
+mkdir -p /var/tmp/uv-gpu/kinesia
+curl -fsSL --retry 3 --retry-delay 2 -o /var/tmp/uv-gpu/kinesia.tar.gz "$KINESIA_URL"
+[ "$(stat -c %s /var/tmp/uv-gpu/kinesia.tar.gz)" = "$KINESIA_BYTES" ] || { echo "kinesia size mismatch" >&2; exit 1; }
+[ "$(sha256sum /var/tmp/uv-gpu/kinesia.tar.gz | awk '{print $1}')" = "$KINESIA_SHA256" ] || { echo "kinesia sha256 mismatch" >&2; exit 1; }
+tar -xzf /var/tmp/uv-gpu/kinesia.tar.gz -C /var/tmp/uv-gpu/kinesia --strip-components=1
+export PATH="/usr/local/bin:/root/.local/bin:/opt/tools/bin:$PATH"
+uv venv --python /usr/local/bin/python3 "$KINESIA"
+uv pip install --python "$KINESIA/bin/python" --no-cache /var/tmp/uv-gpu/kinesia
+"$KINESIA/bin/kinesia" --help >/dev/null
+echo "RENDER_KINESIA_BIN=$KINESIA/bin/kinesia" >> /etc/render/gpu.env
+
 cat > /etc/systemd/system/render-mps.service <<'UNIT'
 [Unit]
 Description=NVIDIA MPS control daemon for the render pool (render_gpu.sh)

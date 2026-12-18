@@ -1,5 +1,10 @@
 # Release notes
 
+## v0.2.6 (2026-12-18)
+
+- **Wave 3 Permissive OSS Toolpack (CPU + GPU + Blender)**: added SHA-256-pinned `bonedry` (MIT Rust headless rigging/kinematics), `hypbr` (MIT 500-material seamless PBR synthesizer), `partfit` (Apache-2.0 multi-part 3D assembly), `walzerjs` (MIT programmatic JS/WASM audio scoring), `ply2d` (MIT 2.5D pixel-art sprite-stacking), `lumenshaders` (MIT WebGL2 shader studio), `handcraft` (MIT 64 60fps hand animations + `worker/blender_handcraft.py` in `render-box-blender`), `reverse-animate-anything` (MIT universal 3D animation retargeting), and GPU `kinesia` (CC0-1.0 multi-person monocular 3D mocap).
+- **Hosted Knowledge Index Expansion (SuperDirector MCP `/mcp/knowledge`)**: expanded from 178 to 188 curated skills (+10 net-new skills covering reverse video deconstruction, ComfyUI agent pipelines, 6-master film scoring, anti-AI-slop design gates, explainer channel styles, transcript cutting, UI motion transitions, viral topic research, geospatial storytelling, and game-engine agent rendering; +6 upgraded frontier/short-drama/camera/Three.js/rigging/materials skills) and re-embedded the private `v026` ML retrieval stack while keeping the public OSS package ultra-lean (4 core skills, 0 private leaks).
+
 What changed in each release, newest first; where nothing has checked a claim, it says "not yet verified".
 
 <img src="media/the-last-train.webp" width="640" alt="The train doors open, the rat jumps the gap, and inside it sits on the carriage floor">
@@ -114,7 +119,7 @@ The second release. An agent can search what Render Box knows by keywords at any
 - **Procedures in a versioned world.** A page for each of 52 styles, and procedures for kinds of film, simulation methods and creative methods, give the steps in order inside a world: create, branch, change, compare, and merge branches by instruction (efforts, terrain pieces, animation segments). A written guide covers each of 51 project types.
 - **Robotics and physical simulation.** 29 task types across 26 physical systems. A task can be packaged as a benchmark environment with a hidden verifier, and 176 worked packages show the form.
 - **Coverage check.** 2,511 of the 2,652 project-and-style pairs and 644 of the 754 task-and-system pairs have a written route; the README draws them.
-- **Operations.** 291 operations are listed and 287 of them run on a proven image today; 178 skills teach them. The table above names each one.
+- **Operations.** 291 operations are listed and 287 of them run on a proven image today; 188 skills teach them. The table above names each one.
 <!-- /v0.2 -->
 
 ### Known limits of v0.2

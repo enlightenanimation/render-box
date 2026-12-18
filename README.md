@@ -4,7 +4,7 @@
 
 # Render Box: bridge discrete LLMs to the continuous visual world
 
-### Render Box v0.2.5 is a lean (~12 MB) Apache-2.0 headless render server for AI agents.
+### Render Box v0.2.6 is a lean (~12 MB) Apache-2.0 headless render server for AI agents.
 
 AI agents call it over HTTP or MCP to make films, images, documents, 3D models, audio and simulations with Blender, FFmpeg, Typst, Chromium, Manim, GLSL, three.js and physics engines.<br>
 **Runs 100% offline with zero login and zero network calls.**<br>
@@ -71,7 +71,7 @@ See [Self-hosting](docs/self-hosting.md) for the full Ubuntu + FFmpeg + Chromium
 export RENDER_KEY="$(uvx render-box-engine key)"
 ```
 
-**3 · (Recommended) Connect the free SuperDirector Knowledge MCP.** `render setup` and `render serve` default `RENDER_KNOWLEDGE_MCP_URL` to `https://superdirector.app/mcp/knowledge` (zero login, strictly read-only). Connect it to your agent for all **178 deep, creative, detailed craft skills**, creative production guides, and 2,600+ verified style, audio, and multi-tool recipes — or replace the URL with your own server via `RENDER_KNOWLEDGE_MCP_URL` (or `off` for strict air-gapped use):
+**3 · (Recommended) Connect the free SuperDirector Knowledge MCP.** `render setup` and `render serve` default `RENDER_KNOWLEDGE_MCP_URL` to `https://superdirector.app/mcp/knowledge` (zero login, strictly read-only). Connect it to your agent for all **188 deep, creative, detailed craft skills**, creative production guides, and 2,600+ verified style, audio, and multi-tool recipes — or replace the URL with your own server via `RENDER_KNOWLEDGE_MCP_URL` (or `off` for strict air-gapped use):
 
 ```bash
 # Claude Code (default: https://superdirector.app/mcp/knowledge)
@@ -93,7 +93,7 @@ Make the poster from docs/first-render.md, and show me that its SHA-256 matches 
 
 Render Box ships as a **~12 MB lean engine** with **4 basic usage skills** so `pip` / `uvx` installs are fast, clean, and 100% offline.
 
-All **178 deep, creative, and detailed craft skills** (Blender, three.js, GLSL, Manim, audio, sound synthesis, identity, vision measurement, procedural generation, photoreal/UGC/TVC pipelines) and creative production guides — alongside 2,600+ project-type × style routes, verified visual/audio methods, benchmarks, and multi-step pipelines — live in the **free, zero-login SuperDirector Knowledge MCP**:
+All **188 deep, creative, and detailed craft skills** (Blender, three.js, GLSL, Manim, audio, sound synthesis, identity, vision measurement, procedural generation, photoreal/UGC/TVC pipelines) and creative production guides — alongside 2,600+ project-type × style routes, verified visual/audio methods, benchmarks, and multi-step pipelines — live in the **free, zero-login SuperDirector Knowledge MCP**:
 
 - **Default Environment Variable:** `RENDER_KNOWLEDGE_MCP_URL` (defaults to `https://superdirector.app/mcp/knowledge`)
 - **Replaceable / Open:** Set `RENDER_KNOWLEDGE_MCP_URL=https://your-host.example/mcp/knowledge` to use your own Knowledge MCP server, or `RENDER_KNOWLEDGE_MCP_URL=off` (or `""`) for strict air-gapped offline operation. `render setup`, `render serve`, `docs_list`, and Docker all respect this variable.
@@ -116,7 +116,7 @@ docker run --rm -p 127.0.0.1:8080:8080 -e RENDER_KNOWLEDGE_MCP_URL=off -v render
 | Surface | Package / payload | Turn-1 MCP `tools/list` overhead | Login required |
 | :-- | :-- | :-- | :-- |
 | **Lean OSS Render Box** (this repo) | ~12 MB repo / 4 basic usage skills, zero `guidebook/` bloat | Engine verbs only, offline `skill_receipt` | None (100% offline) |
-| **Free SuperDirector Knowledge MCP** (`https://superdirector.app/mcp/knowledge`) | Hosted 178 deep/creative skills, 2,600+ cell Knowledge Index, benchmarks & methods | `< 600` Turn-1 tokens (2 tools: `render_docs`, `render_ops`) | None (free, read-only) |
+| **Free SuperDirector Knowledge MCP** (`https://superdirector.app/mcp/knowledge`) | Hosted 188 deep/creative skills, 2,600+ cell Knowledge Index, benchmarks & methods | `< 600` Turn-1 tokens (2 tools: `render_docs`, `render_ops`) | None (free, read-only) |
 | **Monolithic bundled index** (legacy v0.2) | 10,031+ files / 53.8 MiB wheel bloat | Heavy multi-thousand-token catalog dumps | None |
 
 ## Self-host free or run on Cloud Render Box
@@ -163,9 +163,9 @@ Every change creates a new immutable numbered version. Renders pin `{id, version
 | [`render-box`](skills/render-box/SKILL.md) | Basic server/MCP/REST ops call flow, offline `skill_receipt`, inputs, outputs, errors |
 | [`render-box-worlds`](skills/render-box-worlds/SKILL.md) | Basic Worlds API: create, files, change, version, call, branch, compare, merge |
 | [`render-box-planning`](skills/render-box-planning/SKILL.md) | Basic entry router pointing to `RENDER_KNOWLEDGE_MCP_URL` |
-| [`render-box-knowledge`](skills/render-box-knowledge/SKILL.md) | Connecting, overriding, or disabling `RENDER_KNOWLEDGE_MCP_URL` for all 178 deep, creative, detailed skills |
+| [`render-box-knowledge`](skills/render-box-knowledge/SKILL.md) | Connecting, overriding, or disabling `RENDER_KNOWLEDGE_MCP_URL` for all 188 deep, creative, detailed skills |
 
-All **178 deep, creative, and detailed craft skills** and creative production guides live in the free hosted Knowledge Index via `RENDER_KNOWLEDGE_MCP_URL` (`https://superdirector.app/mcp/knowledge`).
+All **188 deep, creative, and detailed craft skills** and creative production guides live in the free hosted Knowledge Index via `RENDER_KNOWLEDGE_MCP_URL` (`https://superdirector.app/mcp/knowledge`).
 
 ## Films
 

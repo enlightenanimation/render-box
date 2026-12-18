@@ -2208,6 +2208,15 @@ PY
   render_record_pip /usr/local/bin/python3 aiohttp "Apache-2.0 AND MIT"
 fi
 
+echo "== wave3: v0.2.6 open toolpack"
+WAVE3_SH="/opt/render/render/images/open/wave3/v026_tools.sh"
+[ -f "$WAVE3_SH" ] || WAVE3_SH="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/open/wave3/v026_tools.sh"
+if [ -f "$WAVE3_SH" ]; then
+  export PATH="/usr/local/bin:/root/.local/bin:/opt/tools/bin:$PATH"
+  . "$WAVE3_SH"
+  wave3_v026_install
+fi
+
 echo "== ownership"
 chown -R root:root /opt/harness /opt/render /opt/tools
 chmod -R a+rX /opt/harness /opt/render /opt/tools
@@ -2215,6 +2224,13 @@ chown -R agent:agent /work
 chmod 755 /work
 
 echo "== check as uid 1000 with the worker's HOME"
+WAVE3_SH="/opt/render/render/images/open/wave3/v026_tools.sh"
+[ -f "$WAVE3_SH" ] || WAVE3_SH="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/open/wave3/v026_tools.sh"
+if [ -f "$WAVE3_SH" ]; then
+  export PATH="/usr/local/bin:/root/.local/bin:/opt/tools/bin:$PATH"
+  . "$WAVE3_SH"
+  wave3_v026_check
+fi
 su agent -s /bin/bash -c ". /opt/tools/env.sh; HOME=/work/home \$HF --version" >/tmp/hf_agent_version 2>&1 || { cat /tmp/hf_agent_version >&2; echo "agent cannot run hyperframes" >&2; exit 1; }
 su agent -s /bin/bash -c '/opt/tools/venv/bin/python - <<PY
 import mediapipe, numpy, PIL
