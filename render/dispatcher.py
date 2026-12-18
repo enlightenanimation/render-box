@@ -436,12 +436,18 @@ from .world import scope_of, touched
 POLL_INTERVAL_S = 15
 #: Default worker-unit cap when an adapter supplies none.
 MACHINES = 3
-#: Maximum session slots per host and the memory reserved for the host itself.
-SLOTS_MAX = 4
+#: Maximum session slots per host by host memory class (standard < 128 GiB, large >= 128 GiB) and the memory
+#: reserved for the host itself.
+SLOTS_MAX = 8
+SLOTS_MAX_LARGE = 10
+HOST_LARGE_GIB = 128
 HOST_RESERVE_GIB = 5
-#: The most calls those machines run at once (each takes at most its op's ``seats``, or ``SLOTS_MAX`` session calls):
+#: Idle duration (seconds) after which a ready session host with only idle sessions may be evicted under pool
+#: capacity pressure (overridable via ``RENDER_SESSION_PRESSURE_IDLE_S``; 0 disables).
+SESSION_PRESSURE_IDLE_S = 45
+#: The most calls those machines run at once (each takes at most its op's ``seats``):
 #: it sizes the gateway's pools.
-CALLS_AT_ONCE = MACHINES * max(SLOTS_MAX, *(spec.seats for spec in OPS.values()))
+CALLS_AT_ONCE = MACHINES * max(4, *(spec.seats for spec in OPS.values()))
 #: A batch whose completed pieces average more than this many seconds is long for the express rule.
 EXPRESS_PIECE_S = 120
 #: The rule is off from this many machines up: with six, fair share alone keeps a machine near for short work.
@@ -1449,10 +1455,23 @@ class _Session:
     admit_since: float | None = None
     #: Its place in arrival order, which orders a group's waiting members.
     seq: int = 0
+    #: True while a world write (``_world_saved`` / ``_world_work_saved``) is committing to the world store.
+    writing: bool = False
 
     @property
     def session_id(self) -> str:
         return self.rec.session_id
+
+
+def _pressure_idle_s() -> float:
+    """Idle threshold (seconds) for pressure-driven idle host turnover; 0 disables."""
+    raw = os.environ.get("RENDER_SESSION_PRESSURE_IDLE_S")
+    if raw is None or not str(raw).strip():
+        return float(SESSION_PRESSURE_IDLE_S)
+    try:
+        return max(0.0, float(raw))
+    except ValueError:
+        return float(SESSION_PRESSURE_IDLE_S)
 
 
 @dataclass
@@ -1485,15 +1504,23 @@ class _Host:
     draining: bool = False
     quiet: set[str] = field(default_factory=set)
     #: ``creating`` once its create was asked (before that, a host every session left is dropped with nothing made);
-    #: ``gone`` once its delete began.
+    #: ``gone`` once its delete began; ``evicting`` while pressure-driven idle turnover is closing its sessions.
     creating: bool = False
     gone: bool = False
+    evicting: bool = False
+
+    @property
+    def max_slots(self) -> int:
+        """Maximum session slots this host may carry: 1 if unfenced or the tier does not isolate slots,
+        ``SLOTS_MAX_LARGE`` for large hosts (>= ``HOST_LARGE_GIB``), else ``SLOTS_MAX``."""
+        if self.fenced is False or not self.holds_slots:
+            return 1
+        return SLOTS_MAX_LARGE if self.budget_gib + HOST_RESERVE_GIB >= HOST_LARGE_GIB else SLOTS_MAX
 
     def takes(self, memory_gib: int, now: float) -> bool:
         """Whether a new slot of this reserve may go here now."""
-        most = 1 if self.fenced is False or not self.holds_slots else SLOTS_MAX
         return (not self.gone and not self.draining and not self.quiet and now - self.asked_at <= STATE_MAX_S
-                and len(self.slots) < most and sum(self.reserves.values()) + memory_gib <= self.budget_gib)
+                and len(self.slots) < self.max_slots and sum(self.reserves.values()) + memory_gib <= self.budget_gib)
 
 
 def _new_id(prefix: str, tenant: str, key: str, request_sha: str) -> str:
@@ -1602,6 +1629,8 @@ class Dispatcher:
         self._warm: dict[str, _Warm] = {}
         #: The session hosts by name (module docstring, Hosts and slots).
         self._session_hosts: dict[str, _Host] = {}
+        #: Count of idle session hosts evicted under pool capacity pressure (``_reclaim_idle_sessions``).
+        self._turnover_evictions: int = 0
         #: holder id -> (priority, tenant, units, gpu)
         self._held: dict[str, tuple[str, str, int, bool]] = {}
         #: The next accepted call's place in arrival order (module docstring, Admission).
@@ -1674,6 +1703,8 @@ class Dispatcher:
                 # each tier's declared promise (tiers/base.py ``holds_slots``): sessions of one key share a host
                 "shared_hosts": {name: bool(tier.holds_slots) for name, tier in sorted(self.tiers.items())},
                 "slots_open": sum(len(h.slots) for h in self._session_hosts.values()),
+                "max_slots": {"standard": SLOTS_MAX, "large": SLOTS_MAX_LARGE, "large_gib": HOST_LARGE_GIB},
+                "turnover_evictions": self._turnover_evictions,
                 "warm_idle": sum(1 for w in self._warm.values() if w.busy is None),
                 "states_idle": sum(1 for w in self._warm.values() if w.busy is None and w.state_key),
                 "machines_idle": sum(1 for w in self._warm.values() if w.busy is None and w.shared and w.sandbox_id),
@@ -2256,6 +2287,7 @@ class Dispatcher:
                 break
             given = True
         self._release_idle_states(line)
+        self._reclaim_idle_sessions(line)
         if given and notify:
             self._room_changed()
         return given
@@ -2322,6 +2354,101 @@ class Dispatcher:
             if self._claim_drop(warm):
                 alive -= 1
                 self._spawn_free(self._delete_warm(warm))
+
+    @staticmethod
+    def _session_idle_for_pressure(sess: _Session, now: float, idle_s: float) -> bool:
+        """Whether a session on a host is ready, idle past ``idle_s``, and has no active call, queued turn, or
+        world write in progress."""
+        return (sess.rec.open and sess.rec.state == "ready" and not sess.opening
+                and sess.rec.busy is None and not sess.line and not sess.writing
+                and sess.last_activity is not None and now - sess.last_activity >= idle_s)
+
+    @staticmethod
+    def _pressure_eviction_error(sess: _Session) -> dict[str, Any]:
+        """Structured reopen metadata recorded when an idle session is closed under pool capacity pressure."""
+        reopen: dict[str, Any] = {
+            "op_family": sess.rec.op_family,
+            "compute": sess.rec.compute,
+            "op": sess.rec.op,
+            "scope": sess.request.scope,
+            "tag": sess.rec.tag,
+            "image_id": sess.rec.image_id,
+        }
+        if sess.rec.world is not None:
+            reopen["world"] = {
+                "id": sess.rec.world["id"],
+                "version": sess.rec.world.get("version"),
+                **({"scene": sess.rec.world["scene"]} if sess.rec.world.get("scene") is not None else {}),
+                "writer": bool(sess.rec.world.get("writer")),
+            }
+        if sess.rec.snapshot is not None:
+            reopen["snapshot"] = {
+                "sha256": sess.rec.snapshot.get("sha256"),
+                "expires_at": sess.rec.snapshot.get("expires_at"),
+            }
+        return {
+            "code": "SESSION_EVICTED_PRESSURE",
+            "message": "this idle session was closed under pool pressure to free a render machine for waiting work; "
+                       "reopen on a fresh machine",
+            "reopen": reopen,
+        }
+
+    def _reclaim_idle_sessions(self, line: Sequence[_Call | _Host]) -> None:
+        """Pressure-driven idle session turnover: when a waiting call or session host in line is blocked by pool
+        capacity (``RENDER_CAPACITY_FULL``), evict the oldest eligible idle session hosts so their VM units free for
+        waiting work. Candidate hosts hold a unit and contain only ready sessions idle for at least
+        ``SESSION_PRESSURE_IDLE_S`` with no busy call, queued turn, or active world write. Strict
+        1-VM-per-(tenant, scope) isolation is preserved."""
+        idle_s = _pressure_idle_s()
+        if idle_s <= 0 or not line:
+            return
+        need = sum(1 for rec in line if (isinstance(rec, _Host) or rec.lined) and self._pool_refuses(rec))
+        if need <= 0:
+            return
+        evicting = sum(1 for h in self._session_hosts.values() if h.evicting)
+        need -= evicting
+        if need <= 0:
+            return
+        now = self.clock()
+        candidates: list[tuple[float, float, _Host]] = []
+        for host in self._session_hosts.values():
+            if host.gone or host.evicting or host.lined_since is not None or host.name not in self._held or not host.slots:
+                continue
+            open_sessions = [self._sessions[sid] for sid in host.slots.values()
+                             if sid in self._sessions and self._sessions[sid].rec.open]
+            if not open_sessions or any(not self._session_idle_for_pressure(sess, now, idle_s) for sess in open_sessions):
+                continue
+            last_active = max(sess.last_activity for sess in open_sessions if sess.last_activity is not None)
+            candidates.append((last_active, host.asked_at, host))
+        candidates.sort(key=lambda item: (item[0], item[1]))
+        for _, _, host in candidates[:need]:
+            was_draining = host.draining
+            host.draining = True
+            host.evicting = True
+            self._spawn_free(self._evict_idle_host(host, was_draining))
+
+    async def _evict_idle_host(self, host: _Host, was_draining: bool) -> None:
+        """Close every idle session on ``host`` with ``SESSION_EVICTED_PRESSURE`` so its VM deletes and frees its unit."""
+        idle_s = _pressure_idle_s()
+        now = self.clock()
+        try:
+            if host.gone or idle_s <= 0:
+                return
+            targets = [self._sessions[sid] for sid in list(host.slots.values())
+                       if sid in self._sessions and self._sessions[sid].rec.open]
+            if not targets:
+                await self._drop_if_empty(host)
+                return
+            if not all(self._session_idle_for_pressure(sess, now, idle_s) for sess in targets):
+                host.draining = was_draining
+                return
+            self._turnover_evictions += 1
+            for sess in targets:
+                if sess.rec.open and sess.rec.busy is None and not sess.writing:
+                    await self._end_session(sess, "closed", "SESSION_EVICTED_PRESSURE",
+                                            self._pressure_eviction_error(sess))
+        finally:
+            host.evicting = False
 
     async def _wait_in_line(self, rec: _Call) -> bool:
         """A queued call's wait for its first unit: True once it holds one; False once it settled, cancelled, or
@@ -5512,7 +5639,7 @@ class Dispatcher:
         return True
 
     def _take_slot(self, sess: _Session, host: _Host, memory_gib: int) -> None:
-        index = min(set(range(1, SLOTS_MAX + 1)) - set(host.slots))
+        index = min(set(range(1, host.max_slots + 1)) - set(host.slots))
         host.slots[index], host.reserves[index] = sess.session_id, memory_gib
         sess.host, sess.slot, sess.memory_gib = host, index, memory_gib
 
@@ -6035,6 +6162,7 @@ class Dispatcher:
             sess.held = dict(rec.grants["held"])
         stale: dict[str, list[str]] = {}
         if not world.get("detached"):
+            sess.writing = True
             try:
                 saved = self._saved_scene(rec) if rec.call.params == {"save": True} else None
                 if saved is None:
@@ -6067,6 +6195,8 @@ class Dispatcher:
                 world = {**world, "detached": refusal.code}
             except Exception:  # noqa: BLE001 - a storage fault detaches too, and never loses the exec's own result
                 world = {**world, "detached": "STAGING_UNAVAILABLE"}
+            finally:
+                sess.writing = False
             sess.rec = dc_replace(sess.rec, world=world)
             self._record_session(sess)
             if world.get("detached"):
@@ -6135,6 +6265,7 @@ class Dispatcher:
             ref_rows = [o for o in rec.result.outputs
                         if o["path"] != log_path and o["path"] not in output_blobs and o.get("ref") and o.get("sha256")]
             if staged or ref_rows:
+                sess.writing = True
                 try:
                     if self.worlds is None:
                         raise RenderRefusal("RENDER_NOT_CONFIGURED", "this engine keeps no worlds", 503)
@@ -6169,6 +6300,8 @@ class Dispatcher:
                     world = {**world, "detached": refusal.code}
                 except Exception:  # noqa: BLE001 - a storage fault detaches without losing the call's outputs
                     world = {**world, "detached": "STAGING_UNAVAILABLE"}
+                finally:
+                    sess.writing = False
                 sess.rec = dc_replace(sess.rec, world=world)
                 self._record_session(sess)
                 if world.get("detached"):

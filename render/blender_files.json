@@ -1,6 +1,6 @@
 {
  "repository": "enlightenanimation/render-box-blender",
- "commit": "c073d5f6083044ae67ec6a004ca8a18d0a6b4e99",
+ "commit": "8c0b596f0190aef4d382785284a866c937981396",
  "licence": "GPL-3.0-or-later",
  "files": {
   "examples/chain-reaction/world/bake.py": "d99842b8e8a63f2a2b17840d9b822dc3e1191329d61c063057da90d54f88b0d1",
@@ -76,6 +76,7 @@
   "render/worker/blender_face_shapes.py": "30106b5ebde71fbfcd68b3180b7c0f7756d49221ec8769de9f2257ba619360dc",
   "render/worker/blender_facts.py": "088cfcc4a4b610bc25d2ee8d3166659e52e4711f5bf713a79c004bf273c594fb",
   "render/worker/blender_flip_proof.py": "a1181067c7edfdf5878e33e3e2e114c31be7ff2675d3aacc203a59ee69a9fc9b",
+  "render/worker/blender_handcraft.py": "7dfb718a9457e2345216561ac2c1b14c604d1e90d1ff48c35da86f890a73c1fe",
   "render/worker/blender_lineart.py": "5233ac9960543c38376ec8135dbceab86b12986d630f0230e1a944ab410201e1",
   "render/worker/blender_liquid.py": "1b7600595f55eb0c5352e42e09069959c6b25fb687dfe12224fed363753d60cf",
   "render/worker/blender_load.py": "8332406c05d02fe7b4d469ed6c14d344f7e7f3f4d19c7e45db5f2150e848e7e8",

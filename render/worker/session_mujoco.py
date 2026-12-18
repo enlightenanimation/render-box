@@ -357,17 +357,21 @@ def control(spec: Mapping[str, Any], engine: Any = None) -> dict[str, Any]:
     cwd = Path.cwd()
     names = [str(name) for name in spec.get("inputs") or ()]   # ops_tools._spec carries the input names as plain strings
     model_name = str(params.get("model") or "")
-    if model_name not in names:
+    reuse_held = (not names and HELD.get("key") is not None
+                  and (not model_name or model_name == HELD.get("model_name")))
+    if reuse_held:
+        model_name = str(HELD["model_name"])
+    elif model_name not in names:
         physics.fail("params.model names the call's MJCF input")
     steps = int(params.get("steps", 1))
     if not 0 <= steps <= CONTROL_STEPS_MAX:
         physics.fail(f"params.steps is 0 to {CONTROL_STEPS_MAX:,}")
-    key = files_hash(cwd, names)
+    key = HELD["key"] if reuse_held else files_hash(cwd, names)
     continued = HELD.get("key") == key and not params.get("reset") and "keyframe" not in params
     if HELD.get("key") != key:
         HELD.pop("key", None)
         model, _ = engine.load(str(cwd / model_name))
-        HELD.update(key=key, model=model, data=mj.MjData(model))
+        HELD.update(key=key, model_name=model_name, model=model, data=mj.MjData(model))
     model, data = HELD["model"], HELD["data"]
     if not continued:
         mj.mj_resetData(model, data)
@@ -446,7 +450,7 @@ def control(spec: Mapping[str, Any], engine: Any = None) -> dict[str, Any]:
     report["equality"] = {name: bool(data.eq_active[i])
                           for i, name in enumerate(_names(mj, model, mj.mjtObj.mjOBJ_EQUALITY, model.neq))}
     report["controller"] = driven[1]() if driven else None
-    report["frames"] = None if "frames" not in params else physics.render_frames(
+    report["frames"] = None if not params.get("frames") else physics.render_frames(
         engine, model, {**params, "frames": 1, "frame_row": 0}, ["state"], np.asarray([data.time]),
         np.asarray(data.qpos, dtype=np.float64)[None, None], np.asarray(data.qvel, dtype=np.float64)[None, None])
     report["timings"] = {"s_step": round(s_step, 4), "s_call": round(time.perf_counter() - started, 4)}

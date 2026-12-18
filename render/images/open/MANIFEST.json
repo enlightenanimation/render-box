@@ -30,11 +30,109 @@
  ],
  "binaries": [
   {
+   "name": "3dmol",
+   "version": "3.0.0",
+   "sha256": null,
+   "spdx": "BSD-3-Clause AND MIT AND Zlib",
+   "source": "npm:3dmol@3.0.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "wave two (web_libs): in the image for sandbox.run and pages, no engine operation of its own; /opt/tools/vendor/3dmol/ (3Dmol.js, a molecule viewer that plays a trajectory as frames); the copied files must be the bytes and sha256 images/open/wave2/web_libs-vendor.txt lists, and the npm tree they came from images/open/wave2/web_libs-trees.txt's",
+   "licence_files": [
+    "/opt/tools/share/licenses/web-libs/NOTICE.txt",
+    "/opt/tools/vendor/3dmol/THIRD-PARTY-LICENSES.txt"
+   ]
+  },
+  {
+   "name": "absl-py",
+   "version": "2.5.1",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "pypi:absl-py==2.5.1",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
    "name": "aiohttp",
    "version": "3.14.5",
    "sha256": "20f085697d7e911f1f73c43ed03fafbed1e7121797e2eb5428efa80398060584",
    "spdx": "Apache-2.0 AND MIT",
    "source": "pypi:aiohttp==3.14.5 (cp312 manylinux x86_64 wheel; sha256 is the wheel's; arm64: the cp312 manylinux aarch64 wheel of the same version, with its own sha256)",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "alicevision",
+   "version": "3.3.0",
+   "sha256": "f43f498312859af627f2f7f65a6d33c2a3411b37989b8b680c04c8c690dcb640",
+   "spdx": "MPL-2.0",
+   "source": "https://github.com/alicevision/AliceVision/releases/download/v3.3.0/AliceVision-3.3.0-Linux.tar.gz",
+   "images": [
+    "render-box"
+   ],
+   "note": "video.camera_solve: the pinned Linux release (x86_64 only), size and SHA-256 checked, trimmed by common.sh's render_stage_alicevision to the five programs the op runs (cameraInit, featureExtraction, imageMatching, featureMatching, globalSfM) and the libraries ldd says they load from the release, about 1.3 GB (mostly the CUDA libraries Ceres and PopSift link; the op runs on the CPU); no learned weights; the release's bundled third-party licences are kept beside it",
+   "licence_files": [
+    "/opt/tools/alicevision/share/licenses/COPYING.md",
+    "/opt/tools/alicevision/share/licenses/LICENSE-MPL2.md",
+    "/opt/tools/alicevision/share/licenses/LICENSE-MIT-libmv.md"
+   ]
+  },
+  {
+   "name": "animejs",
+   "version": "4.5.0",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "npm:animejs@4.5.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "wave two (web_libs): in the image for sandbox.run, no engine operation of its own; /opt/tools/vendor/anime/ (ES module and UMD builds); the copied files must be the bytes and sha256 images/open/wave2/web_libs-vendor.txt lists, and the npm tree they came from images/open/wave2/web_libs-trees.txt's",
+   "licence_files": [
+    "/opt/tools/share/licenses/web-libs/NOTICE.txt",
+    "/opt/tools/vendor/anime/THIRD-PARTY-LICENSES.txt"
+   ]
+  },
+  {
+   "name": "antv-infographic",
+   "version": "0.2.20",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "npm:@antv/infographic@0.2.20",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "ase",
+   "version": "3.30.0",
+   "sha256": null,
+   "spdx": "LGPL-2.1-or-later",
+   "source": "pypi:ase==3.30.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "chem.run: the Atomic Simulation Environment, imported as a library in /opt/tools/chem; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
+  },
+  {
+   "name": "assimp",
+   "version": "5.3.1+ds-2build1",
+   "sha256": null,
+   "spdx": "BSD-3-Clause AND BSD-2-Clause AND BSL-1.0 AND MIT",
+   "source": "apt:assimp-utils=5.3.1+ds-2build1",
+   "images": [
+    "render-box"
+   ],
+   "note": "wave two (cli_tools): in the image for sandbox.run, no engine operation of its own; Open Asset Import Library's assimp command (export, info) from noble's release pocket, /usr/bin/assimp; with libassimp5, libdraco8 (Apache-2.0), libminizip1t64 (Zlib) and libpugixml1v5 (MIT); BSD-3-Clause is the main licence, with BSD-2-Clause, BSL-1.0 and Expat contrib code per its copyright file; GPL-3+ there covers only Debian's packaging; 5.x parser CVEs: run it on user files only inside the sandbox; measured 10.9 MB (amd64), 10.5 MB (arm64)"
+  },
+  {
+   "name": "audioseal",
+   "version": "0.2.1",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:audioseal==0.2.1",
    "images": [
     "render-box"
    ]
@@ -60,6 +158,27 @@
    ]
   },
   {
+   "name": "basic-pitch",
+   "version": "0.4.0",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "pypi:basic-pitch==0.4.0",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "beat-this",
+   "version": "1.1.0",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:beat-this==1.1.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set: in the image for sandbox.run, no engine operation of its own; in /opt/tools/ml, with einops 0.8.2 and rotary-embedding-torch 0.9.2 (MIT); without madmom (non-commercial), so its DBN option is unavailable"
+  },
+  {
    "name": "blender",
    "version": "5.3.0",
    "sha256": "dacb8264197a3f7fda6001285a5a506fc97ee943881261c2c3bd63c882f22e05",
@@ -67,6 +186,112 @@
    "source": "https://download.blender.org/release/Blender5.3/blender-5.3.0-linux-x64.tar.xz",
    "images": [],
    "note": "not in the image: /opt/render/blender.sh downloads it on the person's machine into the data volume; on arm64 it is the Ubuntu distro package (4.0.2), installed by blender.sh enable-blender"
+  },
+  {
+   "name": "bone-2d",
+   "version": "1.7.0 @ 9e7ddb2f6e4fa4afae8427491c98197fea2e6312",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "git+https://github.com/iamgatz/Bone-2D@9e7ddb2f6e4fa4afae8427491c98197fea2e6312",
+   "images": [
+    "render-box"
+   ],
+   "note": "wave two (web_libs): in the image for sandbox.run, no engine operation of its own; /opt/tools/vendor/bone2d/bone2d.js, the web game player (src/runtime) built at image build time with the repository's vite build from its lockfile; no release or package exists, so git fetches the pinned commit and checks it; the player bundles no npm package; the toolchain, which includes @esotericsoftware/spine-core (Spine Runtimes License) as a development dependency, stays in the build folder and the build fails if Spine code reaches the player; the bundle's sha256 is in the image's binaries record",
+   "licence_files": [
+    "/opt/tools/share/licenses/web-libs/NOTICE.txt",
+    "/opt/tools/vendor/bone2d/LICENSE"
+   ]
+  },
+  {
+   "name": "bonedry",
+   "version": "v0.2.0",
+   "sha256": "bfde84eb3750ac05fd2ba50cca4dab8423e83b8ca3776bfcbca9ad2a5cafb1d1",
+   "spdx": "MIT",
+   "source": "https://github.com/wrong-nebula/bonedry/releases/download/v0.2.0/bonedry-linux-x86_64.tar.gz",
+   "images": [
+    "render-box"
+   ],
+   "note": "wave3 (v0.2.6): pure-Rust static headless 3D/2D rigging, IK/FK kinematics, cloth and procedural animation CLI at /opt/tools/bin/bonedry (MIT)"
+  },
+  {
+   "name": "boxes",
+   "version": "1.2",
+   "sha256": null,
+   "spdx": "GPL-3.0-or-later",
+   "source": "git:https://github.com/florianfesti/boxes@84e392b39191d81db6d381bf1c20a7fc6ae0c8ce",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "build123d",
+   "version": "0.14.0",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "pypi:build123d==0.14.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "cad.build and model.preview: in /opt/tools/cad, resolved at CAD_PIN_TIME 2026-12-05T00:00:00Z; amd64 only (F3D has no Linux arm64 wheel); the open image records each file's sha256 in its own /opt/render/binaries.jsonl (the amd64 image only: the arm64 image skips it)"
+  },
+  {
+   "name": "c2pa-python",
+   "version": "0.39.1",
+   "sha256": null,
+   "spdx": "MIT OR Apache-2.0",
+   "source": "pypi:c2pa-python==0.39.1",
+   "images": [
+    "render-box"
+   ],
+   "note": "media.credentials"
+  },
+  {
+   "name": "c2pa-python",
+   "version": "0.39.1",
+   "sha256": null,
+   "spdx": "MIT OR Apache-2.0",
+   "source": "pypi:c2pa-python==0.39.1",
+   "images": [
+    "render-box"
+   ],
+   "note": "media.credentials"
+  },
+  {
+   "name": "cadquery-ocp-novtk",
+   "version": "8.0.1.1.0",
+   "sha256": null,
+   "spdx": "Apache-2.0 AND LGPL-2.1-only WITH OCCT-exception-1.0",
+   "source": "pypi:cadquery-ocp-novtk==8.0.1.1.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "cad.build and model.preview: OCP's no-VTK wheel, build123d's OCCT bindings (Apache-2.0) with OCCT itself (LGPL-2.1 with its exception), in /opt/tools/cad; amd64 only; the open image records each file's sha256 in its own /opt/render/binaries.jsonl (the amd64 image only: the arm64 image skips it)"
+  },
+  {
+   "name": "cantera",
+   "version": "3.2.0",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "pypi:cantera==3.2.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "chem.run: in /opt/tools/chem; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
+  },
+  {
+   "name": "chirp",
+   "version": "0.1.0 @ cf19067075c345f2c400edb4ba30c10c3ba01791",
+   "sha256": null,
+   "spdx": "MIT AND MPL-2.0",
+   "source": "git+https://github.com/uilianks/chirp@cf19067075c345f2c400edb4ba30c10c3ba01791",
+   "images": [
+    "render-box"
+   ],
+   "note": "wave two (web_libs): in the image for sandbox.run, no engine operation of its own; /opt/tools/chirp, started as /opt/tools/bin/chirp (game audio and chiptune builder writing WAV; runs its TypeScript sources with Node's type stripping); no release and not on npm: fetched by git at the commit (git checks every object against it), without its docs/ and test/ folders; the build checks its LICENSE is the MIT licence; MIT (LICENSE and NOTICE in the folder) with @resvg/resvg-js MPL-2.0",
+   "licence_files": [
+    "/opt/tools/share/licenses/web-libs/NOTICE.txt",
+    "/opt/tools/share/licenses/resvg-js/NOTICE.txt"
+   ]
   },
   {
    "name": "chrome-headless-shell",
@@ -80,6 +305,163 @@
    "note": "the copied libraries' Debian copyright files are in /opt/tools/chromium/share/licenses"
   },
   {
+   "name": "cloudpickle",
+   "version": "3.1.3",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "pypi:cloudpickle==3.1.3",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "cmasher",
+   "version": "1.9.4",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "pypi:cmasher==1.9.4",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "cmeel-assimp",
+   "version": "6.0.5",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "pypi:cmeel-assimp==6.0.5",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo, at ROBOTICS_PIN_TIME 2026-12-09T00:00:00Z; Assimp, Coal's mesh loader (with cmeel-zlib 1.3.2, Zlib); the open image records each file's sha256 in its own /opt/render/binaries.jsonl",
+   "licence_files": [
+    "/opt/tools/share/licenses/robotics/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "cmeel-boost",
+   "version": "1.90.0",
+   "sha256": null,
+   "spdx": "BSL-1.0",
+   "source": "pypi:cmeel-boost==1.90.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo; the C++ libraries Pinocchio's cmeel wheels carry: Boost; with cmeel-urdfdom 6.0.0, cmeel-assimp 6.0.5 and cmeel-octomap 1.10.0 (BSD-3-Clause), cmeel-console-bridge 1.0.2.3, cmeel-tinyxml2 11.0.0 and cmeel-zlib 1.3.2 (Zlib), cmeel-qhull 8.0.2.1 (Qhull); the cmeel prefix measured 388 MB",
+   "licence_files": [
+    "/opt/tools/share/licenses/robotics/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "cmeel-octomap",
+   "version": "1.10.0",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "pypi:cmeel-octomap==1.10.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo, at ROBOTICS_PIN_TIME 2026-12-09T00:00:00Z; OctoMap, Coal's occupancy trees; the open image records each file's sha256 in its own /opt/render/binaries.jsonl",
+   "licence_files": [
+    "/opt/tools/share/licenses/robotics/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "cmeel-qhull",
+   "version": "8.0.2.1",
+   "sha256": null,
+   "spdx": "Qhull",
+   "source": "pypi:cmeel-qhull==8.0.2.1",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo, at ROBOTICS_PIN_TIME 2026-12-09T00:00:00Z; Qhull, Coal's convex hulls; the open image records each file's sha256 in its own /opt/render/binaries.jsonl",
+   "licence_files": [
+    "/opt/tools/share/licenses/robotics/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "cmeel-urdfdom",
+   "version": "6.0.0",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "pypi:cmeel-urdfdom==6.0.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo, at ROBOTICS_PIN_TIME 2026-12-09T00:00:00Z; urdfdom, Pinocchio's URDF parser (with cmeel-console-bridge 1.0.2.3 and cmeel-tinyxml2 11.0.0, Zlib); the open image records each file's sha256 in its own /opt/render/binaries.jsonl",
+   "licence_files": [
+    "/opt/tools/share/licenses/robotics/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "coacd",
+   "version": "1.0.14",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:coacd==1.0.14",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set: the mesh.collision operation's convex decomposition; in /opt/tools/gfx"
+  },
+  {
+   "name": "coal",
+   "version": "3.0.3",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "pypi:coal==3.0.3",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo, at ROBOTICS_PIN_TIME 2026-12-09T00:00:00Z; Coal, Pinocchio's collision library (with libcoal 3.0.3, BSD-3-Clause); the open image records each file's sha256 in its own /opt/render/binaries.jsonl",
+   "licence_files": [
+    "/opt/tools/share/licenses/robotics/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "colorspacious",
+   "version": "1.1.2",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:colorspacious==1.1.2",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "colour-science",
+   "version": "0.4.7",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "pypi:colour-science==0.4.7",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set: in the image for sandbox.run, no engine operation of its own; in /opt/tools/gfx"
+  },
+  {
+   "name": "csound",
+   "version": "1:6.18.1+dfsg-1ubuntu4",
+   "sha256": null,
+   "spdx": "LGPL-2.1-or-later",
+   "source": "apt:csound=1:6.18.1+dfsg-1ubuntu4",
+   "images": [
+    "render-box"
+   ],
+   "note": "wave two (cli_tools): in the image for sandbox.run, no engine operation of its own; the csound command line from noble's release pocket, /usr/bin/csound; with csound-data, csound-soundfont, libcsound64-6.0, liblo7 (LGPL-2.1-or-later), libportaudio2 and libportmidi0 (MIT-style); GPL-2+ in its copyright file covers only Debian's packaging; measured 10.7 MB (amd64), 11.7 MB (arm64)"
+  },
+  {
+   "name": "d2",
+   "version": "0.11.0",
+   "sha256": null,
+   "spdx": "MPL-2.0",
+   "source": "https://github.com/terrastruct/d2/releases/download/v0.11.0/d2-v0.11.0-linux-amd64.tar.gz (arm64: https://github.com/terrastruct/d2/releases/download/v0.11.0/d2-v0.11.0-linux-arm64.tar.gz)",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
    "name": "d3",
    "version": "7.9.2",
    "sha256": null,
@@ -90,53 +472,31 @@
    ]
   },
   {
-   "name": "tactile-js",
-   "version": "1.0.0",
-   "sha256": null,
-   "spdx": "BSD-3-Clause",
-   "source": "npm:tactile-js@1.0.0",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "svg2roughjs",
-   "version": "3.2.3",
+   "name": "daqp",
+   "version": "0.12.0",
    "sha256": null,
    "spdx": "MIT",
-   "source": "npm:svg2roughjs@3.2.3",
+   "source": "pypi:daqp==0.12.0",
    "images": [
     "render-box"
+   ],
+   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo, at ROBOTICS_PIN_TIME 2026-12-09T00:00:00Z; the quadratic-program solver mink calls through qpsolvers; the open image records each file's sha256 in its own /opt/render/binaries.jsonl",
+   "licence_files": [
+    "/opt/tools/share/licenses/robotics/NOTICE.txt"
    ]
   },
   {
-   "name": "turf",
-   "version": "7.4.0",
+   "name": "dash",
+   "version": "4.5.2",
    "sha256": null,
    "spdx": "MIT",
-   "source": "npm:@turf/turf@7.4.0",
+   "source": "pypi:dash==4.5.2",
    "images": [
     "render-box"
-   ]
-  },
-  {
-   "name": "model-viewer",
-   "version": "4.4.0",
-   "sha256": null,
-   "spdx": "Apache-2.0",
-   "source": "npm:@google/model-viewer@4.4.0",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "antv-infographic",
-   "version": "0.2.20",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "npm:@antv/infographic@0.2.20",
-   "images": [
-    "render-box"
+   ],
+   "note": "the light set (Real2Sim): in the open and hosted images, in /opt/tools/venv for worker/real2sim.py (real2sim.reconstruct, measure.xray, real2sim.fit_pose, real2sim.fit_light); installed with --no-deps at uv's cutoff 2026-12-10T12:00:00Z; with Flask, Werkzeug, Jinja2, MarkupSafe, itsdangerous, blinker, pydantic, retrying, janus, comm, nest-asyncio and the rest the note lists; present only because Open3D's Plotly viewer imports it; no page is served; measured 39 MB",
+   "licence_files": [
+    "/opt/tools/share/licenses/real2sim/NOTICE.txt"
    ]
   },
   {
@@ -156,19 +516,40 @@
    ]
   },
   {
-   "name": "openvoice-lite",
-   "version": "74a1d147b17a8c3092dd5430504bd83ef6c7eb23",
+   "name": "draco3dgltf",
+   "version": "1.5.9",
    "sha256": null,
-   "spdx": "MIT",
-   "source": "https://github.com/myshell-ai/OpenVoice/tree/74a1d147b17a8c3092dd5430504bd83ef6c7eb23",
+   "spdx": "Apache-2.0",
+   "source": "npm:draco3dgltf@1.5.9",
    "images": [
     "render-box"
    ],
-   "licence_files": [
-    "/opt/render/render/worker/openvoice_lite/LICENSE",
-    "/opt/render/render/worker/openvoice_lite/LICENSE-VITS"
+   "note": "the light set: in the image for sandbox.run, no engine operation of its own; a dependency of @gltf-transform/cli 4.5.1, in /opt/tools/gltf"
+  },
+  {
+   "name": "eigenpy",
+   "version": "3.13.0",
+   "sha256": null,
+   "spdx": "BSD-2-Clause",
+   "source": "pypi:eigenpy==3.13.0",
+   "images": [
+    "render-box"
    ],
-   "note": "source vendored into the engine as worker/openvoice_lite/ (models.py, modules.py, commons.py, mel_processing.py), built on VITS (https://github.com/jaywalnut310/vits, MIT, Copyright (c) 2021 Jaehyeon Kim); no installed binary, so no recorded hash"
+   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo, at ROBOTICS_PIN_TIME 2026-12-09T00:00:00Z; Eigen's NumPy bindings Pinocchio loads (with cmeel 0.62.0, BSD-2-Clause); the open image records each file's sha256 in its own /opt/render/binaries.jsonl",
+   "licence_files": [
+    "/opt/tools/share/licenses/robotics/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "f3d",
+   "version": "4.0.1",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "pypi:f3d==4.0.1",
+   "images": [
+    "render-box"
+   ],
+   "note": "model.preview: F3D's wheel in /opt/tools/cad (it bundles VTK and an LGPL FFmpeg with OpenH264 only); amd64 only, as it has no Linux arm64 wheel; the open image records each file's sha256 in its own /opt/render/binaries.jsonl (the amd64 image only: the arm64 image skips it)"
   },
   {
    "name": "ffmpeg",
@@ -182,6 +563,51 @@
    "note": "built shared into /opt/ffmpeg with no --enable-gpl, no --enable-nonfree and no H.264/HEVC encoder; sha256 is the source tarball's"
   },
   {
+   "name": "fluidsynth",
+   "version": "apt snapshot (measured 2.3.4-1build3)",
+   "sha256": null,
+   "spdx": "LGPL-2.1-or-later AND GPL-3.0-or-later",
+   "source": "apt:fluidsynth",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set: in the image for sandbox.run, no engine operation of its own; the separate program /usr/bin/fluidsynth only. FLAGGED: the program as shipped is a GPL-3.0-or-later combined work, since libfluidsynth3 links GNU readline (libreadline8t64, GPL-3.0-or-later) and depends on distribution libraries whose copyright files name GPL parts; nothing in the image loads libfluidsynth in-process (no pyfluidsynth or pretty_midi; the build fails if any module under /opt/tools or /opt/render names it)",
+   "licence_files": [
+    "/opt/tools/share/licenses/fluidsynth/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "fmpy",
+   "version": "0.3.32",
+   "sha256": null,
+   "spdx": "BSD-2-Clause",
+   "source": "pypi:fmpy==0.3.32",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "geocalib",
+   "version": "1.0+1dedb29f94",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "https://github.com/cvg/GeoCalib/archive/1dedb29f94fc11b896c5f572005978aeebccd67f.tar.gz",
+   "images": [
+    "render-box"
+   ],
+   "note": "image.calibrate; weights pulled on demand (images/weights/geocalib-pinhole.json)"
+  },
+  {
+   "name": "gifsicle",
+   "version": "apt snapshot 20261110T230000Z",
+   "sha256": null,
+   "spdx": "GPL-2.0-only",
+   "source": "apt:gifsicle",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
    "name": "glslang",
    "version": "apt snapshot 20261110T230000Z",
    "sha256": null,
@@ -189,6 +615,62 @@
    "source": "apt:glslang-tools",
    "images": [
     "render-box"
+   ]
+  },
+  {
+   "name": "gltf-transform",
+   "version": "4.5.1",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "npm:@gltf-transform/cli@4.5.1",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set: in the image for sandbox.run, no engine operation of its own; in /opt/tools/gltf, started as /opt/tools/bin/gltf-transform; the installed npm tree must equal images/open/gltf-transform-tree.txt (157 packages; npm's @img/sharp-wasm32, a static WebAssembly build of libvips, is deleted before the comparison)",
+   "licence_files": [
+    "/opt/tools/share/licenses/gltf-transform/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "gltf-validator",
+   "version": "2.0.0-dev.3.10",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "npm:gltf-validator@2.0.0-dev.3.10",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set: in the image for sandbox.run, no engine operation of its own; a dependency of @gltf-transform/cli 4.5.1, in /opt/tools/gltf"
+  },
+  {
+   "name": "gltfpack",
+   "version": "1.3.0",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "npm:gltfpack@1.3.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "wave two (threed): in the image for sandbox.run, no engine operation of its own; meshoptimizer's WebAssembly gltfpack in /opt/tools/gltfpack, started as /opt/tools/bin/gltfpack with the image's Node.js, both architectures (no -tc KTX2 compression in the WASM build); the installed tree and its sha512 integrity must equal images/open/wave2/threed-npm-tree.txt; measured 0.35 MB",
+   "licence_files": [
+    "/opt/tools/gltfpack/LICENSE.md",
+    "/opt/tools/gltfpack/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "godot",
+   "version": "4.7.2-stable",
+   "sha256": "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4",
+   "spdx": "MIT",
+   "source": "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip (arm64: Godot_v4.7.2-stable_linux.arm64.zip of the same release)",
+   "images": [
+    "render-box"
+   ],
+   "note": "wave two (cli_tools): in the image for sandbox.run, no engine operation of its own; the official editor binary (it also runs projects and --script headless) in /opt/tools/godot, started as /opt/tools/bin/godot; sha256 is the amd64 zip's (77860424 bytes), arm64 5dd0d86405cf7e8adf79fb6377b38ba682a2846cb378ffe5364f38c01ad29b9d (77008699 bytes); third-party code compiled in is permissive or file-level weak copyleft (MPL-2.0), as COPYRIGHT.txt sets out; no export templates; measured 146.4 MB (amd64), 138.0 MB (arm64)",
+   "licence_files": [
+    "/opt/tools/godot/LICENSE.txt",
+    "/opt/tools/godot/COPYRIGHT.txt",
+    "/opt/tools/godot/NOTICE.txt"
    ]
   },
   {
@@ -202,6 +684,63 @@
    ]
   },
   {
+   "name": "gstreamer",
+   "version": "apt snapshot 20261110T230000Z",
+   "sha256": null,
+   "spdx": "LGPL-2.1-or-later",
+   "source": "apt:gstreamer1.0-plugins-base gstreamer1.0-plugins-good",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "gymnasium",
+   "version": "1.4.0",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:gymnasium==1.4.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo; the environment interface; with cloudpickle 3.1.3 (BSD-3-Clause), farama-notifications 0.0.6 (MIT) and typing-extensions 4.16.0 (PSF-2.0)",
+   "licence_files": [
+    "/opt/tools/share/licenses/robotics/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "h5py",
+   "version": "3.16.0",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "pypi:h5py==3.16.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "sound.spatial reads SOFA files (HDF5) with it in /opt/tools/venv; the wheel bundles libhdf5 (BSD-3-Clause); the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
+  },
+  {
+   "name": "handcraft",
+   "version": "af2c578e6489",
+   "sha256": "d73bdd16623ff4e352fbf209774fc0d353fb5157b413a69ea8afb3f2b0e54bf4",
+   "spdx": "MIT",
+   "source": "https://github.com/kevintngo/handcraft/archive/af2c578e6489afe88bf5dcc092a5da5cac11be68.tar.gz",
+   "images": [
+    "render-box"
+   ],
+   "note": "wave3 (v0.2.6): 64 reusable 60fps two-hand animation clips (library/hands.glb) and Blender retarget assets at /opt/tools/assets/handcraft (MIT)"
+  },
+  {
+   "name": "hypbr",
+   "version": "83a0cb859ad0",
+   "sha256": "3e2b21958c0d52221f1d714dc8ad6ba8edff8b482234c43a932081f09b6d12db",
+   "spdx": "MIT",
+   "source": "https://github.com/wrong-nebula/hypbr/archive/83a0cb859ad03324185632019402ba01ba31f242.tar.gz",
+   "images": [
+    "render-box"
+   ],
+   "note": "wave3 (v0.2.6): 500-material agent-ready seamless PBR atlas and exact-periodic hybrid procedural PBR synthesizer (15 calibrated maps) at /opt/tools/hypbr (MIT)"
+  },
+  {
    "name": "hyperframes",
    "version": "0.8.206",
    "sha256": null,
@@ -212,14 +751,201 @@
    ]
   },
   {
-   "name": "gifsicle",
-   "version": "apt snapshot 20261110T230000Z",
+   "name": "imagecorruptions",
+   "version": "1.1.2",
    "sha256": null,
-   "spdx": "GPL-2.0-only",
-   "source": "apt:gifsicle",
+   "spdx": "Apache-2.0",
+   "source": "git:bethgelab/imagecorruptions@c959e659c9713837d2acd7ce785a81202d4be799",
    "images": [
     "render-box"
    ]
+  },
+  {
+   "name": "imagemagick",
+   "version": "7.1.2-36",
+   "sha256": null,
+   "spdx": "ImageMagick",
+   "source": "git+https://github.com/ImageMagick/ImageMagick@dcec873ede2912a1b045a50fd54cd138ee5f3fa4 (tag 7.1.2-36)",
+   "images": [
+    "render-box"
+   ],
+   "note": "wave two (cli_tools): in the image for sandbox.run, no engine operation of its own; built from its tag (the commit above; no source checksum is published) into /opt/tools/imagemagick, shared, with modules; /opt/tools/bin/magick; delegates linked dynamically from the image's Ubuntu libraries (libheif LGPL-3.0 with AV1 plugins only, the rest permissive); no Ghostscript (AGPL), LibRaw, X or JBIG coder (GPL); FLAGGED: Ubuntu's libtiff6 depends on libjbig0, so the TIFF coder loads it indirectly, as the base image's libvips does; policy.xml locks off delegate programs, PostScript, PDF, XPS, MVG, MSL and URL coders and caps resources; build-only -dev packages (with libheif-dev's libx265) are purged; measured 26.0 MB (amd64), 31.7 MB (arm64)",
+   "licence_files": [
+    "/opt/tools/imagemagick/share/licenses/imagemagick/LICENSE",
+    "/opt/tools/imagemagick/share/licenses/imagemagick/NOTICE",
+    "/opt/tools/imagemagick/share/licenses/imagemagick/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "inkjs",
+   "version": "2.4.0",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "npm:inkjs@2.4.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "story.compile and interactive.play compile and play ink with it, in the image's Node; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
+  },
+  {
+   "name": "inworld-voice-isolation",
+   "version": "1.0.0",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "pypi:inworld-voice-isolation==1.0.0",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "joblib",
+   "version": "1.6.0",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "pypi:joblib==1.6.0",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "jolt-physics",
+   "version": "1.1.2",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "npm:jolt-physics@1.1.2",
+   "images": [
+    "render-box"
+   ],
+   "note": "wave two (web_libs): in the image for sandbox.run, no engine operation of its own; /opt/tools/vendor/jolt-physics/jolt-physics.js, the wasm-compat build (WebAssembly inlined); the copied files must be the bytes and sha256 images/open/wave2/web_libs-vendor.txt lists, and the npm tree they came from images/open/wave2/web_libs-trees.txt's",
+   "licence_files": [
+    "/opt/tools/share/licenses/web-libs/NOTICE.txt",
+    "/opt/tools/vendor/jolt-physics/THIRD-PARTY-LICENSES.txt"
+   ]
+  },
+  {
+   "name": "jsbarcode",
+   "version": "3.12.3",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "npm:jsbarcode@3.12.3",
+   "images": [
+    "render-box"
+   ],
+   "note": "vendor/JsBarcode.all.min.js, web.capture and web.snapshot pages (barcodes)"
+  },
+  {
+   "name": "jsonschema",
+   "version": "4.26.0",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:jsonschema==4.26.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set: schema tools: in the image for sandbox.run, no engine operation of its own; in /opt/tools/gfx, with jsonschema-specifications 2025.9.1 (MIT), referencing 0.37.0 (MIT), rpds-py 2026.9.1 (MIT), attrs 26.1.0 (MIT) and typing-extensions 4.16.0 (PSF-2.0)"
+  },
+  {
+   "name": "kaplay",
+   "version": "3001.0.19",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "npm:kaplay@3001.0.19",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "kaplay",
+   "version": "3001.0.19",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "npm:kaplay@3001.0.19",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "kiln",
+   "version": "git 48a65ab0b4bbfb956efb916e955be9d79c63b8a9",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "git+https://github.com/uilianks/kiln@48a65ab0b4bbfb956efb916e955be9d79c63b8a9",
+   "images": [
+    "render-box"
+   ],
+   "note": "wave two (threed): in the image for sandbox.run, no engine operation of its own; kiln-3d-assets 0.1.0 (not on npm, no tags: the commit is the pin) in /opt/tools/kiln, started as /opt/tools/bin/kiln with the image's Node.js; `kiln build` writes GLB models and preview PNGs without Blender (`kiln render` needs Blender, installed at first use); its dependency from its own package-lock.json via npm ci, checked against images/open/wave2/threed-npm-tree.txt; portions adapted from claude-pxl (MIT); measured 4.7 MB (amd64), 4.2 MB (arm64)",
+   "licence_files": [
+    "/opt/tools/kiln/LICENSE",
+    "/opt/tools/kiln/NOTICE",
+    "/opt/tools/kiln/licenses/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "kinesia",
+   "version": "0e5628d6462d",
+   "sha256": "7daf24681693290d188fb73b691f55f4c49261d6de5b8c559ef7419bfd14bfc4",
+   "spdx": "CC0-1.0",
+   "source": "https://github.com/flyaurelien/kinesia/archive/0e5628d6462da4df657f56bd8563fb3d2eb9a11a.tar.gz",
+   "images": [
+    "render-gpu"
+   ],
+   "note": "wave3 (v0.2.6 GPU): markerless multi-person 3D motion capture from monocular video at /opt/tools/kinesia (CC0-1.0)"
+  },
+  {
+   "name": "kornia",
+   "version": "0.9.2",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "pypi:kornia==0.9.2",
+   "images": [
+    "render-box"
+   ],
+   "note": "image.calibrate (GeoCalib)"
+  },
+  {
+   "name": "leonardo-contrast-colors",
+   "version": "1.1.0",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "npm:@adobe/leonardo-contrast-colors@1.1.0",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "libmypaint",
+   "version": "apt snapshot 20261110T230000Z",
+   "sha256": null,
+   "spdx": "ISC",
+   "source": "apt:libmypaint-dev",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "libpinocchio",
+   "version": "4.1.0",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "pypi:libpinocchio==4.1.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo, at ROBOTICS_PIN_TIME 2026-12-09T00:00:00Z; Pinocchio's C++ library, as its cmeel wheel; the open image records each file's sha256 in its own /opt/render/binaries.jsonl",
+   "licence_files": [
+    "/opt/tools/share/licenses/robotics/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "librosa",
+   "version": "1.0.1",
+   "sha256": null,
+   "spdx": "ISC",
+   "source": "pypi:librosa==1.0.1",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set: in the image for sandbox.run, no engine operation of its own; in /opt/tools/ml, with cffi 2.1.1, cloudpickle 3.1.3, decorator 5.3.2, joblib 1.6.0, msgpack 1.2.4, narwhals 2.29.0, pycparser 3.12, scikit-learn 1.9.1, soundfile 0.14.0, soxr 1.1.0 and threadpoolctl 3.8.0 (the venv's numba, scipy and numpy unchanged)"
   },
   {
    "name": "librsvg",
@@ -229,6 +955,20 @@
    "source": "apt:librsvg2-bin",
    "images": [
     "render-box"
+   ]
+  },
+  {
+   "name": "libtbb12",
+   "version": "apt snapshot (measured 2021.11.0-2ubuntu2)",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "apt:libtbb12",
+   "images": [
+    "render-box"
+   ],
+   "note": "wave two (threed): in the image for sandbox.run, no engine operation of its own; oneTBB's runtime library, the one package MVE and texrecon link that the image lacked (0.3 MB measured); dynamically linked",
+   "licence_files": [
+    "/opt/tools/mve/share/licenses/libtbb12-copyright.txt"
    ]
   },
   {
@@ -242,6 +982,16 @@
    ]
   },
   {
+   "name": "llvmlite",
+   "version": "0.50.0",
+   "sha256": null,
+   "spdx": "BSD-2-Clause AND Apache-2.0 WITH LLVM-exception",
+   "source": "pypi:llvmlite==0.50.0",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
    "name": "lottie-web",
    "version": "5.13.0",
    "sha256": null,
@@ -250,6 +1000,42 @@
    "images": [
     "render-box"
    ]
+  },
+  {
+   "name": "lumenshaders",
+   "version": "3c5440002537",
+   "sha256": "7696fe708e00d6060e3d9d0e6b7b8a1beff1f50d5e09047e65f950497340ada9",
+   "spdx": "MIT",
+   "source": "https://github.com/leonxlnx/lumenshaders/archive/3c544000253721f4da8be28c70e85ddb7911cb3f.tar.gz",
+   "images": [
+    "render-box"
+   ],
+   "note": "wave3 (v0.2.6): generative WebGL2 shader studio library (9 art modes + 12-gene style synthesizer) at /opt/tools/vendor/lumenshaders (MIT)"
+  },
+  {
+   "name": "lxml",
+   "version": "6.2.1",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "pypi:lxml==6.2.1",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo, at ROBOTICS_PIN_TIME 2026-12-09T00:00:00Z; yourdfpy's XML parser; the open image records each file's sha256 in its own /opt/render/binaries.jsonl",
+   "licence_files": [
+    "/opt/tools/share/licenses/robotics/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "manifold3d",
+   "version": "3.5.5",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "pypi:manifold3d==3.5.5",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set: the mesh.collision operation's watertight union; in /opt/tools/gfx"
   },
   {
    "name": "manim",
@@ -272,6 +1058,36 @@
    ]
   },
   {
+   "name": "maplibre-gl",
+   "version": "6.18.0",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "npm:maplibre-gl@6.18.0",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "marp-cli",
+   "version": "4.5.1",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "npm:@marp-team/marp-cli@4.5.1",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "matchering",
+   "version": "2.0.6",
+   "sha256": null,
+   "spdx": "GPL-3.0-only",
+   "source": "pypi:matchering==2.0.6",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
    "name": "matplotlib",
    "version": "3.11.2",
    "sha256": null,
@@ -282,54 +1098,26 @@
    ]
   },
   {
-   "name": "cmasher",
-   "version": "1.9.4",
+   "name": "mdanalysis",
+   "version": "2.11.0",
    "sha256": null,
-   "spdx": "BSD-3-Clause",
-   "source": "pypi:cmasher==1.9.4",
+   "spdx": "LGPL-3.0-or-later",
+   "source": "pypi:mdanalysis==2.11.0",
    "images": [
     "render-box"
-   ]
+   ],
+   "note": "chem.measure: imported as a library in /opt/tools/chem; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
   },
   {
-   "name": "colorspacious",
-   "version": "1.1.2",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "pypi:colorspacious==1.1.2",
+   "name": "mediainfo",
+   "version": "26.12-1",
+   "sha256": "6498db8426b32ed5e7f30b9289bc5e78e2663b5bd1ace7bcefcf030c4ff73589",
+   "spdx": "BSD-2-Clause AND Zlib",
+   "source": "https://mediaarea.net/repo/deb/ubuntu/pool/noble/main/m/mediainfo/mediainfo_26.12-1_amd64.deb (with libmediainfo0v5_26.12-1 and libzen0v5_0.4.42-1 from the same pool; arm64: the _arm64.deb files)",
    "images": [
     "render-box"
-   ]
-  },
-  {
-   "name": "vpype",
-   "version": "1.15.0",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "pypi:vpype==1.15.0",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "boxes",
-   "version": "1.2",
-   "sha256": null,
-   "spdx": "GPL-3.0-or-later",
-   "source": "git:https://github.com/florianfesti/boxes@84e392b39191d81db6d381bf1c20a7fc6ae0c8ce",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "qiji-font",
-   "version": "0.0.4",
-   "sha256": "2ee30738d37b102bfa90e56cd04fde2620ccef012b44390b77b0703cf995cf5b",
-   "spdx": "OFL-1.1",
-   "source": "https://github.com/LingDong-/qiji-font/releases/download/0.0.4/qiji.ttf",
-   "images": [
-    "render-box"
-   ]
+   ],
+   "note": "wave two (cli_tools): in the image for sandbox.run, no engine operation of its own; MediaArea's own noble debs (noble's own mediainfo is 24.01), each by size and sha256 from MediaArea's apt index; /usr/bin/mediainfo; sha256 is the amd64 mediainfo deb's, arm64 bc1b81b49644ec1bad2d2b598dba32f5d7e1e5ae0d2cad29e780fd2c6397e1f6; libzen0v5 amd64 23061462a10eb0d4e8528fd1c93b781069de4d07df3c84abd73cb54c5645e999, arm64 23f9c4576c94ffb5950d84292dd39b14957d6eab34e679f0a33fbb542a0e594f; libmediainfo0v5 amd64 0b0441f767754222486c071211c3186acb8b3e948081c5121b9cb3ca651f6763, arm64 69cc8d4c8295307289720b43590dd564ea5460318a5333cd48bd2b1ed3643452; MediaInfo and libmediainfo0v5 BSD-2-Clause, libzen0v5 (ZenLib) Zlib; apt adds libmms0 (LGPL-2.1-or-later, dynamically linked) from Ubuntu; measured 9.9 MB (amd64), 9.3 MB (arm64)"
   },
   {
    "name": "mediapipe",
@@ -352,621 +1140,17 @@
    ]
   },
   {
-   "name": "node",
-   "version": "22.23.2",
+   "name": "mesa-vulkan-drivers",
+   "version": "apt (measured 25.2.8-0ubuntu0.24.04.5)",
    "sha256": null,
    "spdx": "MIT",
-   "source": "https://nodejs.org/dist/v22.23.2/node-v22.23.2-linux-x64.tar.xz (arm64: https://nodejs.org/dist/v22.23.2/node-v22.23.2-linux-arm64.tar.xz)",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "numpy",
-   "version": "2.5.4",
-   "sha256": null,
-   "spdx": "BSD-3-Clause",
-   "source": "pypi:numpy==2.5.4",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "onnxruntime",
-   "version": "1.31.1",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "pypi:onnxruntime==1.31.1",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "inworld-voice-isolation",
-   "version": "1.0.0",
-   "sha256": null,
-   "spdx": "Apache-2.0",
-   "source": "pypi:inworld-voice-isolation==1.0.0",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "audioseal",
-   "version": "0.2.1",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "pypi:audioseal==0.2.1",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "rtmlib",
-   "version": "0.0.16",
-   "sha256": null,
-   "spdx": "Apache-2.0",
-   "source": "pypi:rtmlib==0.0.16",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "pyarrow",
-   "version": "26.0.1",
-   "sha256": null,
-   "spdx": "Apache-2.0",
-   "source": "pypi:pyarrow==26.0.1",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "opencv-contrib-python",
-   "version": "5.0.0.93",
-   "sha256": null,
-   "spdx": "Apache-2.0",
-   "source": "pypi:opencv-contrib-python==5.0.0.93",
+   "source": "apt:mesa-vulkan-drivers",
    "images": [
     "render-box"
    ],
-   "note": "MediaPipe's own dependency, pinned for video.face_replace; the manylinux wheel bundles its own LGPL FFmpeg and Qt libraries"
-  },
-  {
-   "name": "openh264",
-   "version": "2.6.0",
-   "sha256": null,
-   "spdx": "BSD-2-Clause",
-   "source": "https://ciscobinary.openh264.org/ (libopenh264-2.6.0-linux64.8.so.bz2 and libopenh264-2.6.0-linux-arm64.8.so.bz2)",
-   "images": [],
-   "note": "Cisco's own binary, not in the image: /opt/render/codecs.sh enable-openh264 downloads it on the person's machine into the data volume, checked against Cisco's MD5 (x64 1859c0aaf825429cbf36f1f496c5e08c, arm64 9394e36085a540e34fc6e5d16929f151). Cisco's patent grant covers that binary only, downloaded separately and switchable off; licence https://www.openh264.org/BINARY_LICENSE.txt"
-  },
-  {
-   "name": "p5",
-   "version": "2.3.4",
-   "sha256": null,
-   "spdx": "LGPL-2.1-only",
-   "source": "npm:p5@2.3.4",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "p5.brush",
-   "version": "3.0.0",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "npm:p5.brush@3.0.0",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "pillow",
-   "version": "13.0.0",
-   "sha256": null,
-   "spdx": "HPND",
-   "source": "pypi:pillow==13.0.0",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "pycairo",
-   "version": "1.29.2",
-   "sha256": null,
-   "spdx": "LGPL-2.1-only OR MPL-1.1",
-   "source": "pypi:pycairo==1.29.2",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "python",
-   "version": "3.12 (3.12.12 in the sandbox images, common.sh's RENDER_PYTHON)",
-   "sha256": null,
-   "spdx": "PSF-2.0",
-   "source": "https://github.com/astral-sh/python-build-standalone",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "rembg",
-   "version": "2.0.87",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "pypi:rembg==2.0.87",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "resvg",
-   "version": "0.49.0",
-   "sha256": null,
-   "spdx": "Apache-2.0 OR MIT",
-   "source": "https://github.com/linebender/resvg/releases/download/v0.49.0/resvg-linux-x86_64.tar.gz (arm64: https://github.com/linebender/resvg/releases/download/v0.49.0/resvg-linux-aarch64.tar.gz)",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "msdfgen",
-   "version": "1.13.1",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "https://github.com/Chlumsky/msdfgen/archive/refs/tags/v1.13.1.tar.gz",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "tesseract-ocr",
-   "version": "apt snapshot 20261110T230000Z",
-   "sha256": null,
-   "spdx": "Apache-2.0",
-   "source": "apt:tesseract-ocr",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "texlive",
-   "version": "apt snapshot 20261110T230000Z",
-   "sha256": null,
-   "spdx": "LPPL-1.3c",
-   "source": "apt:texlive-latex-base",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "three",
-   "version": "0.147.0",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "npm:three@0.147.0",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "torch",
-   "version": "2.14.1+cpu",
-   "sha256": null,
-   "spdx": "BSD-3-Clause",
-   "source": "https://download.pytorch.org/whl/cpu/torch-2.14.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl (arm64: the same wheel name with manylinux_2_28_aarch64)",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "torchvision",
-   "version": "0.29.1+cpu",
-   "sha256": null,
-   "spdx": "BSD-3-Clause",
-   "source": "https://download.pytorch.org/whl/cpu/torchvision-0.29.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl (arm64: the same wheel name with manylinux_2_28_aarch64)",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "transformers",
-   "version": "5.22.2",
-   "sha256": null,
-   "spdx": "Apache-2.0",
-   "source": "pypi:transformers==5.22.2",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "typst",
-   "version": "0.15.1",
-   "sha256": null,
-   "spdx": "Apache-2.0",
-   "source": "https://github.com/typst/typst/releases/download/v0.15.1/typst-x86_64-unknown-linux-musl.tar.xz (arm64: https://github.com/typst/typst/releases/download/v0.15.1/typst-aarch64-unknown-linux-musl.tar.xz)",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "d2",
-   "version": "0.11.0",
-   "sha256": null,
-   "spdx": "MPL-2.0",
-   "source": "https://github.com/terrastruct/d2/releases/download/v0.11.0/d2-v0.11.0-linux-amd64.tar.gz (arm64: https://github.com/terrastruct/d2/releases/download/v0.11.0/d2-v0.11.0-linux-arm64.tar.gz)",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "util-linux-setpriv",
-   "version": "apt snapshot 20261110T230000Z",
-   "sha256": null,
-   "spdx": "GPL-2.0-or-later",
-   "source": "apt:util-linux",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "uv",
-   "version": "0.9.5",
-   "sha256": null,
-   "spdx": "MIT OR Apache-2.0",
-   "source": "https://github.com/astral-sh/uv/releases/download/0.9.5/uv-x86_64-unknown-linux-gnu.tar.gz (arm64: https://github.com/astral-sh/uv/releases/download/0.9.5/uv-aarch64-unknown-linux-gnu.tar.gz)",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "vtracer",
-   "version": "0.6.15",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "pypi:vtracer==0.6.15",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "sgp4",
-   "version": "2.27",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "pypi:sgp4==2.27",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "c2pa-python",
-   "version": "0.39.1",
-   "sha256": null,
-   "spdx": "MIT OR Apache-2.0",
-   "source": "pypi:c2pa-python==0.39.1",
-   "images": [
-    "render-box"
-   ],
-   "note": "media.credentials"
-  },
-  {
-   "name": "whisper.cpp",
-   "version": "v1.9.5",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "git+https://github.com/ggml-org/whisper.cpp@v1.9.5",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "whisper.cpp-server",
-   "version": "v1.9.5",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "git+https://github.com/ggml-org/whisper.cpp@v1.9.5",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "thorvg-python",
-   "version": "1.1.3",
-   "sha256": null,
-   "spdx": "LGPL-2.1-only AND MIT",
-   "source": "pypi:thorvg-python==1.1.3",
-   "images": [
-    "render-box"
-   ],
-   "note": "the light set: in the image for sandbox.run, no engine operation of its own; in /opt/tools/gfx. The bindings are LGPL-2.1 (the wheel's licence file); the ThorVG 1.0.4 library they load at run time with ctypes (libthorvg-1.so, a separate file in the package, dynamically loaded) is MIT",
+   "note": "the light set (robotics): from Ubuntu's archive; Mesa's lavapipe, the CPU Vulkan driver MuJoCo's Filament renderer runs on (EGL's llvmpipe is the base image's); its copyright at /usr/share/doc/mesa-vulkan-drivers/copyright",
    "licence_files": [
-    "/opt/tools/share/licenses/thorvg/LICENSE-THORVG",
-    "/opt/tools/share/licenses/thorvg/NOTICE.txt"
-   ]
-  },
-  {
-   "name": "trimesh",
-   "version": "5.2.2",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "pypi:trimesh==5.2.2",
-   "images": [
-    "render-box"
-   ],
-   "note": "the light set: in the image for sandbox.run, no engine operation of its own; in /opt/tools/gfx"
-  },
-  {
-   "name": "openimageio",
-   "version": "3.2.2.0",
-   "sha256": null,
-   "spdx": "Apache-2.0",
-   "source": "pypi:openimageio==3.2.2.0",
-   "images": [
-    "render-box"
-   ],
-   "note": "the light set: in the image for sandbox.run, no engine operation of its own; in /opt/tools/gfx; the wheel links its image-format libraries statically into libOpenImageIO (OpenImageIO_BUILD_MISSING_DEPS=all, LINKSTATIC=1), all permissive by its build recipes; the build fails on an ffmpeg, heif or raw plugin or on FFmpeg, libheif, libde265, x264, x265, OpenH264 or LibRaw in its library_list, and records that list beside the note; the wheel carries only OpenImageIO's own LICENSE.md and THIRD-PARTY.md, so the static libraries' licence texts are not yet shipped",
-   "licence_files": [
-    "/opt/tools/share/licenses/openimageio/NOTICE.txt",
-    "/opt/tools/share/licenses/openimageio/library_list.txt"
-   ]
-  },
-  {
-   "name": "opencolorio",
-   "version": "2.6.0",
-   "sha256": null,
-   "spdx": "BSD-3-Clause",
-   "source": "pypi:opencolorio==2.6.0",
-   "images": [
-    "render-box"
-   ],
-   "note": "the light set: in the image for sandbox.run, no engine operation of its own; in /opt/tools/gfx; its built-in configs (ocio://) are used, no config file is shipped separately; the wheel's only licence file is its LICENSE, and the dependencies it links statically have not been inventoried"
-  },
-  {
-   "name": "colour-science",
-   "version": "0.4.7",
-   "sha256": null,
-   "spdx": "BSD-3-Clause",
-   "source": "pypi:colour-science==0.4.7",
-   "images": [
-    "render-box"
-   ],
-   "note": "the light set: in the image for sandbox.run, no engine operation of its own; in /opt/tools/gfx"
-  },
-  {
-   "name": "coacd",
-   "version": "1.0.14",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "pypi:coacd==1.0.14",
-   "images": [
-    "render-box"
-   ],
-   "note": "the light set: the mesh.collision operation's convex decomposition; in /opt/tools/gfx"
-  },
-  {
-   "name": "manifold3d",
-   "version": "3.5.5",
-   "sha256": null,
-   "spdx": "Apache-2.0",
-   "source": "pypi:manifold3d==3.5.5",
-   "images": [
-    "render-box"
-   ],
-   "note": "the light set: the mesh.collision operation's watertight union; in /opt/tools/gfx"
-  },
-  {
-   "name": "rtree",
-   "version": "1.4.1",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "pypi:rtree==1.4.1",
-   "images": [
-    "render-box"
-   ],
-   "note": "the light set: trimesh's spatial index for mesh.collision; in /opt/tools/gfx; the wheel bundles libspatialindex (MIT)"
-  },
-  {
-   "name": "scipy",
-   "version": "1.18.1",
-   "sha256": null,
-   "spdx": "BSD-3-Clause",
-   "source": "pypi:scipy==1.18.1",
-   "images": [
-    "render-box"
-   ],
-   "note": "the light set: trimesh's graph and hull routines for mesh.collision; in /opt/tools/gfx (the wheel bundles OpenBLAS, BSD-3-Clause, and libgfortran, GPL-3.0-or-later WITH GCC-exception-3.1)"
-  },
-  {
-   "name": "networkx",
-   "version": "3.7",
-   "sha256": null,
-   "spdx": "BSD-3-Clause",
-   "source": "pypi:networkx==3.7",
-   "images": [
-    "render-box"
-   ],
-   "note": "the light set: trimesh's hole filling for mesh.collision; in /opt/tools/gfx"
-  },
-  {
-   "name": "jsonschema",
-   "version": "4.26.0",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "pypi:jsonschema==4.26.0",
-   "images": [
-    "render-box"
-   ],
-   "note": "the light set: schema tools: in the image for sandbox.run, no engine operation of its own; in /opt/tools/gfx, with jsonschema-specifications 2025.9.1 (MIT), referencing 0.37.0 (MIT), rpds-py 2026.9.1 (MIT), attrs 26.1.0 (MIT) and typing-extensions 4.16.0 (PSF-2.0)"
-  },
-  {
-   "name": "tomlkit",
-   "version": "0.15.3",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "pypi:tomlkit==0.15.3",
-   "images": [
-    "render-box"
-   ],
-   "note": "the light set: schema tools: in the image for sandbox.run, no engine operation of its own; in /opt/tools/gfx"
-  },
-  {
-   "name": "pyyaml",
-   "version": "6.0.3",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "pypi:pyyaml==6.0.3",
-   "images": [
-    "render-box"
-   ],
-   "note": "the light set: schema tools: in the image for sandbox.run, no engine operation of its own; in /opt/tools/gfx"
-  },
-  {
-   "name": "scenedetect",
-   "version": "0.7.3",
-   "sha256": null,
-   "spdx": "BSD-3-Clause",
-   "source": "pypi:scenedetect==0.7.3",
-   "images": [
-    "render-box"
-   ],
-   "note": "the light set: in the image for sandbox.run, no engine operation of its own; in /opt/tools/venv with --no-deps, reusing that venv's opencv-contrib-python (its opencv-python requirement is left unmet on purpose); click 8.5.1 (BSD-3-Clause), platformdirs 4.14.8 (MIT) and tqdm 4.70.1 (MPL-2.0 AND MIT) beside it"
-  },
-  {
-   "name": "mido",
-   "version": "1.3.3",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "pypi:mido==1.3.3",
-   "images": [
-    "render-box"
-   ],
-   "note": "the light set: in the image for sandbox.run, no engine operation of its own; in /opt/tools/venv; renders through the fluidsynth program, never an in-process synthesizer"
-  },
-  {
-   "name": "pysubs2",
-   "version": "1.9.1",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "pypi:pysubs2==1.9.1",
-   "images": [
-    "render-box"
-   ],
-   "note": "the light set: in the image for sandbox.run, no engine operation of its own; in /opt/tools/venv"
-  },
-  {
-   "name": "opentimelineio",
-   "version": "0.18.1",
-   "sha256": null,
-   "spdx": "Apache-2.0",
-   "source": "pypi:opentimelineio==0.18.1",
-   "images": [
-    "render-box"
-   ],
-   "note": "the light set: in the image for sandbox.run, no engine operation of its own; in /opt/tools/venv; read and round-tripped the Weather in a Jar cut-A.otio and cut-B.otio on the measurement run"
-  },
-  {
-   "name": "librosa",
-   "version": "1.0.1",
-   "sha256": null,
-   "spdx": "ISC",
-   "source": "pypi:librosa==1.0.1",
-   "images": [
-    "render-box"
-   ],
-   "note": "the light set: in the image for sandbox.run, no engine operation of its own; in /opt/tools/ml, with cffi 2.1.1, cloudpickle 3.1.3, decorator 5.3.2, joblib 1.6.0, msgpack 1.2.4, narwhals 2.29.0, pycparser 3.12, scikit-learn 1.9.1, soundfile 0.14.0, soxr 1.1.0 and threadpoolctl 3.8.0 (the venv's numba, scipy and numpy unchanged)"
-  },
-  {
-   "name": "scikit-learn",
-   "version": "1.9.1",
-   "sha256": null,
-   "spdx": "BSD-3-Clause",
-   "source": "pypi:scikit-learn==1.9.1",
-   "images": [
-    "render-box"
-   ],
-   "note": "the light set: in the image for sandbox.run, no engine operation of its own; in /opt/tools/ml, librosa's dependency"
-  },
-  {
-   "name": "soundfile",
-   "version": "0.14.0",
-   "sha256": null,
-   "spdx": "BSD-3-Clause",
-   "source": "pypi:soundfile==0.14.0",
-   "images": [
-    "render-box"
-   ],
-   "note": "the light set: in the image for sandbox.run, no engine operation of its own; in /opt/tools/ml; the wheel bundles libsndfile (LGPL-2.1-or-later), a separate shared library loaded at run time with cffi"
-  },
-  {
-   "name": "soxr",
-   "version": "1.1.0",
-   "sha256": null,
-   "spdx": "LGPL-2.1-or-later",
-   "source": "pypi:soxr==1.1.0",
-   "images": [
-    "render-box"
-   ],
-   "note": "the light set: in the image for sandbox.run, no engine operation of its own; in /opt/tools/ml; python-soxr's extension module with libsoxr (LGPL-2.1-or-later) built in; source at https://github.com/dofuuz/python-soxr"
-  },
-  {
-   "name": "beat-this",
-   "version": "1.1.0",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "pypi:beat-this==1.1.0",
-   "images": [
-    "render-box"
-   ],
-   "note": "the light set: in the image for sandbox.run, no engine operation of its own; in /opt/tools/ml, with einops 0.8.2 and rotary-embedding-torch 0.9.2 (MIT); without madmom (non-commercial), so its DBN option is unavailable"
-  },
-  {
-   "name": "torchaudio",
-   "version": "2.11.1+cpu",
-   "sha256": "fc050a1aeb556f8a7f5ee01531e6ae9f130aed81452da6d9052d3429e3a68d9e",
-   "spdx": "BSD-2-Clause",
-   "source": "https://download.pytorch.org/whl/cpu/torchaudio-2.11.1%2Bcpu-py3-none-manylinux_2_28_x86_64.whl (arm64: the same version's manylinux_2_28_aarch64 wheel)",
-   "images": [
-    "render-box"
-   ],
-   "note": "the light set: in the image for sandbox.run, no engine operation of its own; in /opt/tools/ml, beat_this's dependency; amd64 wheel sha256 fc050a1aeb556f8a7f5ee01531e6ae9f130aed81452da6d9052d3429e3a68d9e, arm64 684d418d5aa2c98a8dff9a4e8911825da1109cda9b9e757eaf58ff9428c4577b"
-  },
-  {
-   "name": "trackers",
-   "version": "2.7.1",
-   "sha256": null,
-   "spdx": "Apache-2.0",
-   "source": "pypi:trackers==2.7.1",
-   "images": [
-    "render-box"
-   ],
-   "note": "the light set: in the image for sandbox.run, no engine operation of its own; in /opt/tools/venv with --no-deps, with jsonargparse 4.53.0 (MIT), docstring-parser 0.18.0 (MIT), pydeprecate 0.15.0 (Apache-2.0), rich 15.0.0 with markdown-it-py 4.3.0, mdurl 0.1.2 and pygments 2.21.0, and requests 2.34.2 with charset-normalizer 3.5.2, idna 3.20 and urllib3 2.8.0 (the versions /opt/tools/ml holds); it uses the venv's opencv-contrib-python (its opencv-python requirement is left unmet on purpose)"
-  },
-  {
-   "name": "supervision",
-   "version": "0.32.3",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "pypi:supervision==0.32.3",
-   "images": [
-    "render-box"
-   ],
-   "note": "the light set: in the image for sandbox.run, no engine operation of its own; in /opt/tools/venv with --no-deps, on the venv's matplotlib, with scipy 1.18.1, pyyaml 6.0.3 and defusedxml 0.7.1; without PyAV (PyPI's av wheel bundles an FFmpeg with x264), so its video readers that import av do not work in the image"
-  },
-  {
-   "name": "gltf-transform",
-   "version": "4.5.1",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "npm:@gltf-transform/cli@4.5.1",
-   "images": [
-    "render-box"
-   ],
-   "note": "the light set: in the image for sandbox.run, no engine operation of its own; in /opt/tools/gltf, started as /opt/tools/bin/gltf-transform; the installed npm tree must equal images/open/gltf-transform-tree.txt (157 packages; npm's @img/sharp-wasm32, a static WebAssembly build of libvips, is deleted before the comparison)",
-   "licence_files": [
-    "/opt/tools/share/licenses/gltf-transform/NOTICE.txt"
+    "/opt/tools/share/licenses/robotics/NOTICE.txt"
    ]
   },
   {
@@ -981,702 +1165,28 @@
    "note": "the light set: in the image for sandbox.run, no engine operation of its own; a dependency of @gltf-transform/cli 4.5.1, in /opt/tools/gltf"
   },
   {
-   "name": "draco3dgltf",
-   "version": "1.5.9",
+   "name": "mido",
+   "version": "1.3.3",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:mido==1.3.3",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set: in the image for sandbox.run, no engine operation of its own; in /opt/tools/venv; renders through the fluidsynth program, never an in-process synthesizer"
+  },
+  {
+   "name": "mink",
+   "version": "1.4.0",
    "sha256": null,
    "spdx": "Apache-2.0",
-   "source": "npm:draco3dgltf@1.5.9",
+   "source": "pypi:mink==1.4.0",
    "images": [
     "render-box"
    ],
-   "note": "the light set: in the image for sandbox.run, no engine operation of its own; a dependency of @gltf-transform/cli 4.5.1, in /opt/tools/gltf"
-  },
-  {
-   "name": "gltf-validator",
-   "version": "2.0.0-dev.3.10",
-   "sha256": null,
-   "spdx": "Apache-2.0",
-   "source": "npm:gltf-validator@2.0.0-dev.3.10",
-   "images": [
-    "render-box"
-   ],
-   "note": "the light set: in the image for sandbox.run, no engine operation of its own; a dependency of @gltf-transform/cli 4.5.1, in /opt/tools/gltf"
-  },
-  {
-   "name": "sharp",
-   "version": "0.35.5",
-   "sha256": null,
-   "spdx": "Apache-2.0",
-   "source": "npm:sharp@0.35.5",
-   "images": [
-    "render-box"
-   ],
-   "note": "the light set: in the image for sandbox.run, no engine operation of its own; a dependency of @gltf-transform/cli 4.5.1, in /opt/tools/gltf"
-  },
-  {
-   "name": "sharp-libvips",
-   "version": "1.3.4",
-   "sha256": null,
-   "spdx": "LGPL-3.0-or-later",
-   "source": "npm:@img/sharp-libvips-linux-x64@1.3.4 (arm64: @img/sharp-libvips-linux-arm64@1.3.4)",
-   "images": [
-    "render-box"
-   ],
-   "note": "the light set: in the image for sandbox.run, no engine operation of its own; sharp's prebuilt libvips, a separate shared library in its own npm package that sharp loads at run time (dynamically linked); its package folder holds the licence texts of the libraries it is built with"
-  },
-  {
-   "name": "rhubarb",
-   "version": "1.14.0",
-   "sha256": "a9a9074862cff47b2d59b8bf399a678a3b0b74f9452ad6ad94cb292913dd8667",
-   "spdx": "MIT",
-   "source": "https://github.com/DanielSWolf/rhubarb-lip-sync/releases/download/v1.14.0/Rhubarb-Lip-Sync-1.14.0-Linux.zip",
-   "images": [
-    "render-box"
-   ],
-   "note": "the light set: in the image for sandbox.run, no engine operation of its own; amd64 image only (the release has no Linux arm64 asset); the release tree in /opt/tools/rhubarb, started as /opt/tools/bin/rhubarb; sha256 is the zip's (87225003 bytes). Bundled dependencies (CMU Sphinx models, PocketSphinx, sphinxbase, Boost, Flite and others) are MIT, BSD, Boost or similarly permissive, as the release's LICENSE.md sets out",
+   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo; differential inverse kinematics on MuJoCo models; with qpsolvers 4.13.0 (LGPL-3.0-or-later, an unmodified separate package) and daqp 0.12.0 (MIT)",
    "licence_files": [
-    "/opt/tools/rhubarb/LICENSE.md",
-    "/opt/tools/rhubarb/NOTICE.txt"
-   ]
-  },
-  {
-   "name": "ntsc-rs",
-   "version": "0.9.7",
-   "sha256": "968fdb21d1d34d53004e7f822d941ba6a93b1cce067e492d2095f071d43567d1",
-   "spdx": "GPL-3.0-only",
-   "source": "https://github.com/valadaptive/ntsc-rs/releases/download/v0.9.7/ntsc-rs-linux-standalone.zip",
-   "images": [
-    "render-box"
-   ],
-   "note": "the light set: in the image for sandbox.run, no engine operation of its own; amd64 image only (the release has no Linux arm64 asset); ntsc-rs-cli in /opt/tools/bin, loading Debian's GStreamer (gstreamer1.0-plugins-base, -good, -libav; LGPL) at run time; sha256 is the zip's",
-   "licence_files": [
-    "/opt/tools/share/licenses/ntsc-rs/NOTICE.txt",
-    "/opt/tools/share/licenses/ntsc-rs/LICENSE-GPL-3.0"
-   ]
-  },
-  {
-   "name": "vmaf",
-   "version": "3.2.1",
-   "sha256": "7469083046f30fc97ebca01b06f4e4df572142e62f56fd65833c010653c5240f",
-   "spdx": "BSD-2-Clause-Patent",
-   "source": "https://github.com/Netflix/vmaf/releases/download/v3.2.1/vmaf-linux-x86_64-clang.zip (arm64: vmaf-linux-arm64-clang.zip of the same release)",
-   "images": [
-    "render-box"
-   ],
-   "note": "the light set: in the image for sandbox.run, no engine operation of its own; libvmaf's static vmaf executable at /opt/tools/bin/vmaf (the image's FFmpeg has no libvmaf filter); sha256 is the amd64 zip's, arm64 94fddd3fa6440c68664d0498eb0716ae0808e2bae2ecede767deb6a30753c74e",
-   "licence_files": [
-    "/opt/tools/share/licenses/vmaf/LICENSE",
-    "/opt/tools/share/licenses/vmaf/NOTICE.txt"
-   ]
-  },
-  {
-   "name": "fluidsynth",
-   "version": "apt snapshot (measured 2.3.4-1build3)",
-   "sha256": null,
-   "spdx": "LGPL-2.1-or-later AND GPL-3.0-or-later",
-   "source": "apt:fluidsynth",
-   "images": [
-    "render-box"
-   ],
-   "note": "the light set: in the image for sandbox.run, no engine operation of its own; the separate program /usr/bin/fluidsynth only. FLAGGED: the program as shipped is a GPL-3.0-or-later combined work, since libfluidsynth3 links GNU readline (libreadline8t64, GPL-3.0-or-later) and depends on distribution libraries whose copyright files name GPL parts; nothing in the image loads libfluidsynth in-process (no pyfluidsynth or pretty_midi; the build fails if any module under /opt/tools or /opt/render names it)",
-   "licence_files": [
-    "/opt/tools/share/licenses/fluidsynth/NOTICE.txt"
-   ]
-  },
-  {
-   "name": "musescore-general-soundfont",
-   "version": "apt snapshot (measured 0.2.1-1)",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "apt:musescore-general-soundfont",
-   "images": [
-    "render-box"
-   ],
-   "note": "the light set: in the image for sandbox.run, no engine operation of its own; the SoundFont /usr/share/sounds/sf3/MuseScore_General_Full.sf3 (parts public domain or CC0, as /usr/share/doc/musescore-general-soundfont/copyright sets out); installed before fluidsynth so TimGM6mb (GPL-2.0) is never installed, which the build checks"
-  },
-  {
-   "name": "pyloudnorm",
-   "version": "0.2.0",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "pypi:pyloudnorm==0.2.0",
-   "images": [
-    "render-box"
-   ],
-   "note": "wave two (python_media): in the image for sandbox.run, no engine operation of its own; in /opt/tools/venv with --no-deps (numpy and scipy are the venv's); ITU-R BS.1770 loudness meter"
-  },
-  {
-   "name": "uharfbuzz",
-   "version": "0.57.0",
-   "sha256": null,
-   "spdx": "Apache-2.0 AND MIT-Modern-Variant",
-   "source": "pypi:uharfbuzz==0.57.0",
-   "images": [
-    "render-box"
-   ],
-   "note": "wave two (python_media): in the image for sandbox.run, no engine operation of its own; in /opt/tools/gfx; the extension module compiles in HarfBuzz 15.0.0 (Old MIT), whose COPYING ships beside the note because the wheel carries none; the image's libharfbuzz is not used",
-   "licence_files": [
-    "/opt/tools/share/licenses/uharfbuzz/COPYING-HARFBUZZ",
-    "/opt/tools/share/licenses/uharfbuzz/NOTICE.txt"
-   ]
-  },
-  {
-   "name": "pretty-midi",
-   "version": "0.2.11.post0",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "pypi:pretty-midi==0.2.11.post0",
-   "images": [
-    "render-box"
-   ],
-   "note": "wave two (python_media): in the image for sandbox.run, no engine operation of its own; in /opt/tools/ml with mido 1.3.3 (MIT), six 1.17.0 (MIT) and importlib-resources 7.1.0 (Apache-2.0); the wheel's bundled TimGM6mb.sf2 (GPL-2.0) is deleted at build and the build checks it is gone; pyfluidsynth is never installed, so it renders through the fluidsynth program only"
-  },
-  {
-   "name": "silero-vad",
-   "version": "6.3",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "pypi:silero-vad==6.3",
-   "images": [
-    "render-box"
-   ],
-   "note": "wave two (python_media): in the image for sandbox.run, no engine operation of its own; in /opt/tools/ml with --no-deps (torch and packaging are the venv's; the [audio] extra is left out, read audio with soundfile); its JIT and ONNX models are inside the wheel, under the same MIT licence"
-  },
-  {
-   "name": "opencv-python-headless",
-   "version": "5.0.0.93",
-   "sha256": null,
-   "spdx": "Apache-2.0",
-   "source": "pypi:opencv-python-headless==5.0.0.93",
-   "images": [
-    "render-box"
-   ],
-   "note": "wave two (python_media): in the image for sandbox.run, no engine operation of its own; in /opt/tools/ml, which had no OpenCV: the headless build of the tool venv's opencv-contrib-python version, shared by RapidOCR, docTR, RF-DETR and Video Depth Anything; the manylinux wheel bundles its own LGPL FFmpeg (the build's encoder gate checks it carries no x264, x265 or GPL configuration) and its LICENSE-3RD-PARTY.txt"
-  },
-  {
-   "name": "rapidocr",
-   "version": "3.10.0",
-   "sha256": null,
-   "spdx": "Apache-2.0",
-   "source": "pypi:rapidocr==3.10.0",
-   "images": [
-    "render-box"
-   ],
-   "note": "wave two (python_media): in the image for sandbox.run, no engine operation of its own; in /opt/tools/ml with --no-deps, with pyclipper 1.4.0 (MIT), shapely 2.2.0 (BSD-3-Clause, bundles GEOS, LGPL-2.1, as a separate shared library with its licence in the wheel), omegaconf 2.4.0 (BSD-3-Clause) and colorlog 6.12.0 (MIT); runs the PP-OCRv5 models in /opt/tools/models/pp-ocrv5 with the v2.0 classifier its wheel ships; PaddlePaddle is not installed"
-  },
-  {
-   "name": "python-doctr",
-   "version": "1.2.0",
-   "sha256": null,
-   "spdx": "Apache-2.0",
-   "source": "pypi:python-doctr==1.2.0",
-   "images": [
-    "render-box"
-   ],
-   "note": "wave two (python_media): in the image for sandbox.run, no engine operation of its own; in /opt/tools/ml with --no-deps, with h5py 3.16.0 (BSD-3-Clause), rapidfuzz 3.14.6 (MIT), anyascii 0.3.3 (ISC), langdetect 1.0.9 (Apache-2.0, built from its sdist), validators 0.36.0 (MIT) and pypdfium2; its onnx and opencv-python requirements are left unmet on purpose (it runs on the headless cv2 and the PyTorch backend); set DOCTR_CACHE_DIR=/opt/tools/models/doctr"
-  },
-  {
-   "name": "pypdfium2",
-   "version": "5.15.2",
-   "sha256": null,
-   "spdx": "Apache-2.0 OR BSD-3-Clause",
-   "source": "pypi:pypdfium2==5.15.2",
-   "images": [
-    "render-box"
-   ],
-   "note": "wave two (python_media): in the image for sandbox.run, no engine operation of its own; in /opt/tools/ml, docTR's PDF reader; bundles PDFium (BSD-3-Clause) as libpdfium.so with its dependencies' licence texts in the wheel's .dist-info folder, which the build checks"
-  },
-  {
-   "name": "rfdetr",
-   "version": "1.12.1",
-   "sha256": null,
-   "spdx": "Apache-2.0",
-   "source": "pypi:rfdetr==1.12.1",
-   "images": [
-    "render-box"
-   ],
-   "note": "wave two (python_media): in the image for sandbox.run, no engine operation of its own; in /opt/tools/ml with --no-deps, with supervision 0.32.3 (MIT; its av and matplotlib requirements left unmet: only its video readers and plots use them), pydeprecate 0.9.0 (Apache-2.0) and defusedxml 0.7.1 (PSF-2.0); Apache-2.0 sizes only: rfdetr[plus] (PML-1.0) is never installed and the build checks rfdetr_plus does not import"
-  },
-  {
-   "name": "speechbrain",
-   "version": "1.1.2",
-   "sha256": null,
-   "spdx": "Apache-2.0",
-   "source": "pypi:speechbrain==1.1.2",
-   "images": [
-    "render-box"
-   ],
-   "note": "wave two (python_media): in the image for sandbox.run, no engine operation of its own; in /opt/tools/ml with --no-deps, with hyperpyyaml 1.2.3 (Apache-2.0), ruamel.yaml 0.18.17 and ruamel.yaml.clib 0.2.15 (MIT; the clib's licence text ships with the ECAPA weights' note); torch, torchaudio and the rest are the venv's"
-  },
-  {
-   "name": "sentencepiece",
-   "version": "0.2.3",
-   "sha256": null,
-   "spdx": "Apache-2.0",
-   "source": "pypi:sentencepiece==0.2.3",
-   "images": [
-    "render-box"
-   ],
-   "note": "wave two (python_media): in the image for sandbox.run, no engine operation of its own; in /opt/tools/ml, SpeechBrain's dependency; the wheel bundles GCC's libgomp (GPL-3.0-or-later WITH GCC-exception-3.1, as torch's does) and carries no licence file, so the Apache text ships with the ECAPA weights' note",
-   "licence_files": [
-    "/opt/tools/models/spkrec-ecapa-voxceleb/LICENSE-APACHE",
-    "/opt/tools/models/spkrec-ecapa-voxceleb/NOTICE.txt"
-   ]
-  },
-  {
-   "name": "onnx-asr",
-   "version": "0.12.0",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "pypi:onnx-asr==0.12.0",
-   "images": [
-    "render-box"
-   ],
-   "note": "wave two (python_media): in the image for sandbox.run, no engine operation of its own; in /opt/tools/ml with --no-deps, on the venv's onnxruntime 1.31.1 and numpy; loads the Parakeet ONNX files; NeMo is not installed"
-  },
-  {
-   "name": "video-depth-anything-code",
-   "version": "v1.3.1",
-   "sha256": null,
-   "spdx": "Apache-2.0",
-   "source": "git+https://github.com/DepthAnything/Video-Depth-Anything@aa35cb905c1c62278d222452122d668f6bd597cb",
-   "images": [
-    "render-box"
-   ],
-   "note": "wave two (python_media): in the image for sandbox.run, no engine operation of its own; video_depth_anything/ and utils/util.py vendored unmodified into /opt/tools/models/video-depth-anything-small/src, each file checked against its git blob id at the tag's commit, with src/LICENSE; easydict (LGPL-3.0-only) is replaced by a five-line MIT stand-in written for the image; sha256 is the build's hash of video_depth.py",
-   "licence_files": [
-    "/opt/tools/models/video-depth-anything-small/src/LICENSE",
-    "/opt/tools/models/video-depth-anything-small/NOTICE.txt"
-   ]
-  },
-  {
-   "name": "rapier3d-compat",
-   "version": "0.21.0",
-   "sha256": null,
-   "spdx": "Apache-2.0",
-   "source": "npm:@dimforge/rapier3d-compat@0.21.0",
-   "images": [
-    "render-box"
-   ],
-   "note": "wave two (web_libs): in the image for sandbox.run, no engine operation of its own; /opt/tools/vendor/rapier/rapier3d.mjs (WebAssembly inlined); the copied files must be the bytes and sha256 images/open/wave2/web_libs-vendor.txt lists, and the npm tree they came from images/open/wave2/web_libs-trees.txt's",
-   "licence_files": [
-    "/opt/tools/share/licenses/web-libs/NOTICE.txt",
-    "/opt/tools/vendor/rapier/THIRD-PARTY-LICENSES.txt"
-   ]
-  },
-  {
-   "name": "rapier2d-compat",
-   "version": "0.21.0",
-   "sha256": null,
-   "spdx": "Apache-2.0",
-   "source": "npm:@dimforge/rapier2d-compat@0.21.0",
-   "images": [
-    "render-box"
-   ],
-   "note": "wave two (web_libs): in the image for sandbox.run, no engine operation of its own; /opt/tools/vendor/rapier/rapier2d.mjs (WebAssembly inlined); the copied files must be the bytes and sha256 images/open/wave2/web_libs-vendor.txt lists, and the npm tree they came from images/open/wave2/web_libs-trees.txt's",
-   "licence_files": [
-    "/opt/tools/share/licenses/web-libs/NOTICE.txt",
-    "/opt/tools/vendor/rapier/THIRD-PARTY-LICENSES.txt"
-   ]
-  },
-  {
-   "name": "jolt-physics",
-   "version": "1.1.2",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "npm:jolt-physics@1.1.2",
-   "images": [
-    "render-box"
-   ],
-   "note": "wave two (web_libs): in the image for sandbox.run, no engine operation of its own; /opt/tools/vendor/jolt-physics/jolt-physics.js, the wasm-compat build (WebAssembly inlined); the copied files must be the bytes and sha256 images/open/wave2/web_libs-vendor.txt lists, and the npm tree they came from images/open/wave2/web_libs-trees.txt's",
-   "licence_files": [
-    "/opt/tools/share/licenses/web-libs/NOTICE.txt",
-    "/opt/tools/vendor/jolt-physics/THIRD-PARTY-LICENSES.txt"
-   ]
-  },
-  {
-   "name": "mujoco",
-   "version": "4.0.1",
-   "sha256": null,
-   "spdx": "Apache-2.0",
-   "source": "npm:@mujoco/mujoco@4.0.1",
-   "images": [
-    "render-box"
-   ],
-   "note": "wave two (web_libs): in the image for sandbox.run and pages, no engine operation of its own; /opt/tools/vendor/mujoco/ (mujoco.js and mujoco.wasm, the single-threaded build), the same MuJoCo the physics operations run, so a page can step a model in the browser; the copied files must be the bytes and sha256 images/open/wave2/web_libs-vendor.txt lists",
-   "licence_files": [
-    "/opt/tools/share/licenses/web-libs/NOTICE.txt",
-    "/opt/tools/vendor/mujoco/THIRD-PARTY-LICENSES.txt"
-   ]
-  },
-  {
-   "name": "animejs",
-   "version": "4.5.0",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "npm:animejs@4.5.0",
-   "images": [
-    "render-box"
-   ],
-   "note": "wave two (web_libs): in the image for sandbox.run, no engine operation of its own; /opt/tools/vendor/anime/ (ES module and UMD builds); the copied files must be the bytes and sha256 images/open/wave2/web_libs-vendor.txt lists, and the npm tree they came from images/open/wave2/web_libs-trees.txt's",
-   "licence_files": [
-    "/opt/tools/share/licenses/web-libs/NOTICE.txt",
-    "/opt/tools/vendor/anime/THIRD-PARTY-LICENSES.txt"
-   ]
-  },
-  {
-   "name": "onnxruntime-web",
-   "version": "1.31.1",
-   "sha256": null,
-   "spdx": "MIT AND Apache-2.0 AND BSD-3-Clause AND ISC",
-   "source": "npm:onnxruntime-web@1.31.1",
-   "images": [
-    "render-box"
-   ],
-   "note": "wave two (web_libs): in the image for sandbox.run and pages, no engine operation of its own; /opt/tools/vendor/onnxruntime-web/ (ONNX Runtime's WebAssembly build, single-threaded in a page, for a policy network beside MuJoCo); the copied files must be the bytes and sha256 images/open/wave2/web_libs-vendor.txt lists, and the npm tree they came from images/open/wave2/web_libs-trees.txt's",
-   "licence_files": [
-    "/opt/tools/share/licenses/web-libs/NOTICE.txt",
-    "/opt/tools/vendor/onnxruntime-web/THIRD-PARTY-LICENSES.txt"
-   ]
-  },
-  {
-   "name": "3dmol",
-   "version": "3.0.0",
-   "sha256": null,
-   "spdx": "BSD-3-Clause AND MIT AND Zlib",
-   "source": "npm:3dmol@3.0.0",
-   "images": [
-    "render-box"
-   ],
-   "note": "wave two (web_libs): in the image for sandbox.run and pages, no engine operation of its own; /opt/tools/vendor/3dmol/ (3Dmol.js, a molecule viewer that plays a trajectory as frames); the copied files must be the bytes and sha256 images/open/wave2/web_libs-vendor.txt lists, and the npm tree they came from images/open/wave2/web_libs-trees.txt's",
-   "licence_files": [
-    "/opt/tools/share/licenses/web-libs/NOTICE.txt",
-    "/opt/tools/vendor/3dmol/THIRD-PARTY-LICENSES.txt"
-   ]
-  },
-  {
-   "name": "pixi.js",
-   "version": "8.23.0",
-   "sha256": null,
-   "spdx": "MIT AND ISC AND BSD-3-Clause",
-   "source": "npm:pixi.js@8.23.0",
-   "images": [
-    "render-box"
-   ],
-   "note": "wave two (web_libs): in the image for sandbox.run, no engine operation of its own; /opt/tools/vendor/pixi/ (pixi.min.mjs and pixi.min.js); the licence covers every runtime package of its npm tree (earcut ISC, tiny-lru BSD-3-Clause, the rest MIT); the copied files must be the bytes and sha256 images/open/wave2/web_libs-vendor.txt lists, and the npm tree they came from images/open/wave2/web_libs-trees.txt's",
-   "licence_files": [
-    "/opt/tools/share/licenses/web-libs/NOTICE.txt",
-    "/opt/tools/vendor/pixi/THIRD-PARTY-LICENSES.txt"
-   ]
-  },
-  {
-   "name": "kaplay",
-   "version": "3001.0.19",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "npm:kaplay@3001.0.19",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "playcanvas",
-   "version": "2.24.3",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "npm:playcanvas@2.24.3",
-   "images": [
-    "render-box"
-   ],
-   "note": "wave two (web_libs): in the image for sandbox.run, no engine operation of its own; /opt/tools/vendor/playcanvas/ (playcanvas.min.mjs and playcanvas.min.js); the copied files must be the bytes and sha256 images/open/wave2/web_libs-vendor.txt lists, and the npm tree they came from images/open/wave2/web_libs-trees.txt's",
-   "licence_files": [
-    "/opt/tools/share/licenses/web-libs/NOTICE.txt",
-    "/opt/tools/vendor/playcanvas/THIRD-PARTY-LICENSES.txt"
-   ]
-  },
-  {
-   "name": "three-0.187.0",
-   "version": "0.187.0",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "npm:three@0.187.0",
-   "images": [
-    "render-box"
-   ],
-   "note": "wave two (web_libs): in the image for sandbox.run, no engine operation of its own; /opt/tools/vendor/three-0.187.0/ (three.module.js and the three.core.js it imports), the three that three-mesh-bvh, the React Three Fiber bundles and postprocessing import (postprocessing 6.39.6 accepts three below 0.188); the image's three 0.147.0 stays as /opt/tools/vendor/three.min.js; the copied files must be the bytes and sha256 images/open/wave2/web_libs-vendor.txt lists, and the npm tree they came from images/open/wave2/web_libs-trees.txt's",
-   "licence_files": [
-    "/opt/tools/share/licenses/web-libs/NOTICE.txt",
-    "/opt/tools/vendor/three-0.187.0/THIRD-PARTY-LICENSES.txt"
-   ]
-  },
-  {
-   "name": "three-mesh-bvh",
-   "version": "0.10.0",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "npm:three-mesh-bvh@0.10.0",
-   "images": [
-    "render-box"
-   ],
-   "note": "wave two (web_libs): in the image for sandbox.run, no engine operation of its own; /opt/tools/vendor/three-mesh-bvh/index.module.js, importing three 0.187.0; the copied files must be the bytes and sha256 images/open/wave2/web_libs-vendor.txt lists, and the npm tree they came from images/open/wave2/web_libs-trees.txt's",
-   "licence_files": [
-    "/opt/tools/share/licenses/web-libs/NOTICE.txt",
-    "/opt/tools/vendor/three-mesh-bvh/THIRD-PARTY-LICENSES.txt"
-   ]
-  },
-  {
-   "name": "react-three-fiber",
-   "version": "9.8.2",
-   "sha256": null,
-   "spdx": "MIT AND BSD-3-Clause",
-   "source": "npm:@react-three/fiber@9.8.2 + react@19.3.1 (esbuild 0.28.2 bundle)",
-   "images": [
-    "render-box"
-   ],
-   "note": "wave two (web_libs): in the image for sandbox.run, no engine operation of its own; /opt/tools/vendor/r3f/r3f.bundle.mjs: React Three Fiber and React in one ES module, made at build time by esbuild 0.28.2 (MIT, not shipped) from the pinned tree, three left external; the bundle's sha256 is in the image's binaries record; the licence covers every runtime package of the tree (ieee754 BSD-3-Clause, the rest MIT)",
-   "licence_files": [
-    "/opt/tools/share/licenses/web-libs/NOTICE.txt",
-    "/opt/tools/vendor/r3f/THIRD-PARTY-LICENSES.txt"
-   ]
-  },
-  {
-   "name": "react-postprocessing",
-   "version": "3.2.2",
-   "sha256": null,
-   "spdx": "MIT AND Zlib AND ISC AND BSD-3-Clause AND Apache-2.0",
-   "source": "npm:@react-three/postprocessing@3.2.2 + @react-three/fiber@9.8.2 + postprocessing@6.39.6 (esbuild 0.28.2 bundle)",
-   "images": [
-    "render-box"
-   ],
-   "note": "wave two (web_libs): in the image for sandbox.run, no engine operation of its own; /opt/tools/vendor/postprocessing/r3f-postprocessing.bundle.mjs: @react-three/postprocessing with React Three Fiber, React, postprocessing, n8ao 2.1.0 and maath 0.10.8 in one ES module (esbuild 0.28.2 at build time, three left external); the licence covers every runtime package of the tree, a superset of the bundle (Apache-2.0 is @dimforge/rapier3d-compat 0.12.0, which @types/three pulls in)",
-   "licence_files": [
-    "/opt/tools/share/licenses/web-libs/NOTICE.txt",
-    "/opt/tools/vendor/postprocessing/THIRD-PARTY-LICENSES.txt"
-   ]
-  },
-  {
-   "name": "postprocessing",
-   "version": "6.39.6",
-   "sha256": null,
-   "spdx": "Zlib",
-   "source": "npm:postprocessing@6.39.6",
-   "images": [
-    "render-box"
-   ],
-   "note": "wave two (web_libs): in the image for sandbox.run, no engine operation of its own; /opt/tools/vendor/postprocessing/postprocessing.js, the package's build/index.js for plain three pages; the copied files must be the bytes and sha256 images/open/wave2/web_libs-vendor.txt lists, and the npm tree they came from images/open/wave2/web_libs-trees.txt's",
-   "licence_files": [
-    "/opt/tools/share/licenses/web-libs/NOTICE.txt",
-    "/opt/tools/vendor/postprocessing/THIRD-PARTY-LICENSES.txt"
-   ]
-  },
-  {
-   "name": "theatre-core",
-   "version": "0.7.2",
-   "sha256": null,
-   "spdx": "Apache-2.0 AND MIT",
-   "source": "npm:@theatre/core@0.7.2 + @theatre/dataverse@0.7.2 (esbuild 0.28.2 bundle)",
-   "images": [
-    "render-box"
-   ],
-   "note": "wave two (web_libs): in the image for sandbox.run, no engine operation of its own; /opt/tools/vendor/theatre/theatre-core.bundle.mjs: @theatre/core, @theatre/dataverse (Apache-2.0) and lodash-es (MIT) in one ES module (esbuild 0.28.2 at build time); keyframes come as hand-written state JSON. @theatre/studio, the editor, is AGPL-3.0-only and is never installed (the build fails if it is)",
-   "licence_files": [
-    "/opt/tools/share/licenses/web-libs/NOTICE.txt",
-    "/opt/tools/vendor/theatre/THIRD-PARTY-LICENSES.txt"
-   ]
-  },
-  {
-   "name": "tone",
-   "version": "15.1.22",
-   "sha256": null,
-   "spdx": "MIT AND 0BSD",
-   "source": "npm:tone@15.1.22",
-   "images": [
-    "render-box"
-   ],
-   "note": "wave two (web_libs): in the image for sandbox.run, no engine operation of its own; /opt/tools/vendor/tone/Tone.js (UMD, global Tone); no sample sets; WebAudio is not in frame capture, so pages render with Tone.Offline; the licence covers its tree (tslib 0BSD, the rest MIT); the copied files must be the bytes and sha256 images/open/wave2/web_libs-vendor.txt lists, and the npm tree they came from images/open/wave2/web_libs-trees.txt's",
-   "licence_files": [
-    "/opt/tools/share/licenses/web-libs/NOTICE.txt",
-    "/opt/tools/vendor/tone/THIRD-PARTY-LICENSES.txt"
-   ]
-  },
-  {
-   "name": "bone-2d",
-   "version": "1.7.0 @ 9e7ddb2f6e4fa4afae8427491c98197fea2e6312",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "git+https://github.com/iamgatz/Bone-2D@9e7ddb2f6e4fa4afae8427491c98197fea2e6312",
-   "images": [
-    "render-box"
-   ],
-   "note": "wave two (web_libs): in the image for sandbox.run, no engine operation of its own; /opt/tools/vendor/bone2d/bone2d.js, the web game player (src/runtime) built at image build time with the repository's vite build from its lockfile; no release or package exists, so git fetches the pinned commit and checks it; the player bundles no npm package; the toolchain, which includes @esotericsoftware/spine-core (Spine Runtimes License) as a development dependency, stays in the build folder and the build fails if Spine code reaches the player; the bundle's sha256 is in the image's binaries record",
-   "licence_files": [
-    "/opt/tools/share/licenses/web-libs/NOTICE.txt",
-    "/opt/tools/vendor/bone2d/LICENSE"
-   ]
-  },
-  {
-   "name": "svgo",
-   "version": "4.1.0",
-   "sha256": null,
-   "spdx": "MIT AND BSD-2-Clause AND ISC AND CC0-1.0 AND BlueOak-1.0.0 AND BSD-3-Clause",
-   "source": "npm:svgo@4.1.0",
-   "images": [
-    "render-box"
-   ],
-   "note": "wave two (web_libs): in the image for sandbox.run, no engine operation of its own; /opt/tools/svgo, started as /opt/tools/bin/svgo; the installed tree must equal images/open/wave2/web_libs-trees.txt (19 packages)",
-   "licence_files": [
-    "/opt/tools/share/licenses/web-libs/NOTICE.txt"
-   ]
-  },
-  {
-   "name": "vex",
-   "version": "0.1.0 @ 4f9d9c7ad01c8d617cb58786e1ee2de55b544178",
-   "sha256": null,
-   "spdx": "MIT AND MPL-2.0",
-   "source": "git+https://github.com/uilianks/vex@4f9d9c7ad01c8d617cb58786e1ee2de55b544178",
-   "images": [
-    "render-box"
-   ],
-   "note": "wave two (web_libs): in the image for sandbox.run, no engine operation of its own; /opt/tools/vex, started as /opt/tools/bin/vex (vector game art as code; runs its TypeScript sources with Node's type stripping); no release and not on npm: fetched by git at the commit (git checks every object against it), without its docs/ and test/ folders; the build checks its LICENSE is the MIT licence; MIT (LICENSE and NOTICE in the folder) with @resvg/resvg-js MPL-2.0",
-   "licence_files": [
-    "/opt/tools/share/licenses/web-libs/NOTICE.txt",
-    "/opt/tools/share/licenses/resvg-js/NOTICE.txt"
-   ]
-  },
-  {
-   "name": "chirp",
-   "version": "0.1.0 @ cf19067075c345f2c400edb4ba30c10c3ba01791",
-   "sha256": null,
-   "spdx": "MIT AND MPL-2.0",
-   "source": "git+https://github.com/uilianks/chirp@cf19067075c345f2c400edb4ba30c10c3ba01791",
-   "images": [
-    "render-box"
-   ],
-   "note": "wave two (web_libs): in the image for sandbox.run, no engine operation of its own; /opt/tools/chirp, started as /opt/tools/bin/chirp (game audio and chiptune builder writing WAV; runs its TypeScript sources with Node's type stripping); no release and not on npm: fetched by git at the commit (git checks every object against it), without its docs/ and test/ folders; the build checks its LICENSE is the MIT licence; MIT (LICENSE and NOTICE in the folder) with @resvg/resvg-js MPL-2.0",
-   "licence_files": [
-    "/opt/tools/share/licenses/web-libs/NOTICE.txt",
-    "/opt/tools/share/licenses/resvg-js/NOTICE.txt"
-   ]
-  },
-  {
-   "name": "resvg-js",
-   "version": "2.6.2",
-   "sha256": null,
-   "spdx": "MPL-2.0",
-   "source": "npm:@resvg/resvg-js@2.6.2 + @resvg/resvg-js-linux-x64-gnu@2.6.2 (arm64: @resvg/resvg-js-linux-arm64-gnu@2.6.2)",
-   "images": [
-    "render-box"
-   ],
-   "note": "wave two (web_libs): in the image for sandbox.run, no engine operation of its own; in /opt/tools/vex and /opt/tools/chirp (web_libs) and /opt/tools/kiln (threed), each from its own lockfile; a weak copyleft native module shipped unmodified with its licence text (node_modules/@resvg/resvg-js/LICENSE)",
-   "licence_files": [
-    "/opt/tools/share/licenses/web-libs/NOTICE.txt",
-    "/opt/tools/share/licenses/resvg-js/NOTICE.txt",
-    "/opt/tools/kiln/licenses/MPL-2.0.txt",
-    "/opt/tools/kiln/licenses/NOTICE.txt"
-   ]
-  },
-  {
-   "name": "godot",
-   "version": "4.7.2-stable",
-   "sha256": "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4",
-   "spdx": "MIT",
-   "source": "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip (arm64: Godot_v4.7.2-stable_linux.arm64.zip of the same release)",
-   "images": [
-    "render-box"
-   ],
-   "note": "wave two (cli_tools): in the image for sandbox.run, no engine operation of its own; the official editor binary (it also runs projects and --script headless) in /opt/tools/godot, started as /opt/tools/bin/godot; sha256 is the amd64 zip's (77860424 bytes), arm64 5dd0d86405cf7e8adf79fb6377b38ba682a2846cb378ffe5364f38c01ad29b9d (77008699 bytes); third-party code compiled in is permissive or file-level weak copyleft (MPL-2.0), as COPYRIGHT.txt sets out; no export templates; measured 146.4 MB (amd64), 138.0 MB (arm64)",
-   "licence_files": [
-    "/opt/tools/godot/LICENSE.txt",
-    "/opt/tools/godot/COPYRIGHT.txt",
-    "/opt/tools/godot/NOTICE.txt"
-   ]
-  },
-  {
-   "name": "xvfb",
-   "version": "apt, at least 2:21.1.12-1ubuntu1.9 (noble-updates; measured 2:21.1.12-1ubuntu1.9)",
-   "sha256": null,
-   "spdx": "MIT AND X11",
-   "source": "apt:xvfb (with xauth=1:1.1.2-1build1, libxcursor1=1:1.2.1-1build1, libxinerama1=2:1.1.4-3build1)",
-   "images": [
-    "render-box"
-   ],
-   "note": "wave two (cli_tools): in the image for sandbox.run, no engine operation of its own; the virtual display Godot's Movie Maker draws into (xvfb-run, Compatibility renderer on Mesa llvmpipe); with xauth, libxcursor1 and libxinerama1, which Godot's X11 backend loads, and apt's own dependencies (xserver-common, x11-xkb-utils, libxfont2, libxkbfile1, libxmuu1, libunwind8); X.Org MIT/X11-style permissive licences, none GPL, per each package's /usr/share/doc/<package>/copyright; measured 3.4 MB (amd64), 4.1 MB (arm64)",
-   "licence_files": [
-    "/opt/tools/godot/NOTICE.txt"
-   ]
-  },
-  {
-   "name": "assimp",
-   "version": "5.3.1+ds-2build1",
-   "sha256": null,
-   "spdx": "BSD-3-Clause AND BSD-2-Clause AND BSL-1.0 AND MIT",
-   "source": "apt:assimp-utils=5.3.1+ds-2build1",
-   "images": [
-    "render-box"
-   ],
-   "note": "wave two (cli_tools): in the image for sandbox.run, no engine operation of its own; Open Asset Import Library's assimp command (export, info) from noble's release pocket, /usr/bin/assimp; with libassimp5, libdraco8 (Apache-2.0), libminizip1t64 (Zlib) and libpugixml1v5 (MIT); BSD-3-Clause is the main licence, with BSD-2-Clause, BSL-1.0 and Expat contrib code per its copyright file; GPL-3+ there covers only Debian's packaging; 5.x parser CVEs: run it on user files only inside the sandbox; measured 10.9 MB (amd64), 10.5 MB (arm64)"
-  },
-  {
-   "name": "shaka-packager",
-   "version": "3.9.3",
-   "sha256": "7a3cf35ad146fd7810b4ededab363c8a3e6121d1b2c8391f53863126186f9ee6",
-   "spdx": "BSD-3-Clause",
-   "source": "https://github.com/shaka-project/shaka-packager/releases/download/v3.9.3/packager-linux-x64 (arm64: packager-linux-arm64 of the same release)",
-   "images": [
-    "render-box"
-   ],
-   "note": "wave two (cli_tools): in the image for sandbox.run, no engine operation of its own; the static packager executable at /opt/tools/bin/packager (DASH and HLS packaging and encryption, no encoder); sha256 is the amd64 binary's (10289600 bytes), arm64 d3a50cecc139b54435be1bbbfba5c0ea822d9e1e7edc3531f7821fba65ceebb0 (9741480 bytes); statically linked third-party code is permissive (Apache-2.0, MIT, BSD-3-Clause, curl, libpng, Zlib) and each library's licence file, at the submodule commit the tag pins, is fetched by size and sha256 into /opt/tools/share/licenses/shaka-packager/; the GPL Mongoose test server is not linked; measured 10.3 MB (amd64), 9.7 MB (arm64)",
-   "licence_files": [
-    "/opt/tools/share/licenses/shaka-packager/LICENSE",
-    "/opt/tools/share/licenses/shaka-packager/NOTICE.txt",
-    "/opt/tools/share/licenses/shaka-packager/abseil-cpp-LICENSE",
-    "/opt/tools/share/licenses/shaka-packager/c-ares-LICENSE.md",
-    "/opt/tools/share/licenses/shaka-packager/curl-COPYING",
-    "/opt/tools/share/licenses/shaka-packager/json-LICENSE.MIT",
-    "/opt/tools/share/licenses/shaka-packager/libpng-LICENSE",
-    "/opt/tools/share/licenses/shaka-packager/libwebm-LICENSE.TXT",
-    "/opt/tools/share/licenses/shaka-packager/libwebm-PATENTS.TXT",
-    "/opt/tools/share/licenses/shaka-packager/libxml2-Copyright",
-    "/opt/tools/share/licenses/shaka-packager/mbedtls-LICENSE",
-    "/opt/tools/share/licenses/shaka-packager/mimalloc-LICENSE",
-    "/opt/tools/share/licenses/shaka-packager/protobuf-LICENSE",
-    "/opt/tools/share/licenses/shaka-packager/zlib-LICENSE"
-   ]
-  },
-  {
-   "name": "mediainfo",
-   "version": "26.12-1",
-   "sha256": "6498db8426b32ed5e7f30b9289bc5e78e2663b5bd1ace7bcefcf030c4ff73589",
-   "spdx": "BSD-2-Clause AND Zlib",
-   "source": "https://mediaarea.net/repo/deb/ubuntu/pool/noble/main/m/mediainfo/mediainfo_26.12-1_amd64.deb (with libmediainfo0v5_26.12-1 and libzen0v5_0.4.42-1 from the same pool; arm64: the _arm64.deb files)",
-   "images": [
-    "render-box"
-   ],
-   "note": "wave two (cli_tools): in the image for sandbox.run, no engine operation of its own; MediaArea's own noble debs (noble's own mediainfo is 24.01), each by size and sha256 from MediaArea's apt index; /usr/bin/mediainfo; sha256 is the amd64 mediainfo deb's, arm64 bc1b81b49644ec1bad2d2b598dba32f5d7e1e5ae0d2cad29e780fd2c6397e1f6; libzen0v5 amd64 23061462a10eb0d4e8528fd1c93b781069de4d07df3c84abd73cb54c5645e999, arm64 23f9c4576c94ffb5950d84292dd39b14957d6eab34e679f0a33fbb542a0e594f; libmediainfo0v5 amd64 0b0441f767754222486c071211c3186acb8b3e948081c5121b9cb3ca651f6763, arm64 69cc8d4c8295307289720b43590dd564ea5460318a5333cd48bd2b1ed3643452; MediaInfo and libmediainfo0v5 BSD-2-Clause, libzen0v5 (ZenLib) Zlib; apt adds libmms0 (LGPL-2.1-or-later, dynamically linked) from Ubuntu; measured 9.9 MB (amd64), 9.3 MB (arm64)"
-  },
-  {
-   "name": "csound",
-   "version": "1:6.18.1+dfsg-1ubuntu4",
-   "sha256": null,
-   "spdx": "LGPL-2.1-or-later",
-   "source": "apt:csound=1:6.18.1+dfsg-1ubuntu4",
-   "images": [
-    "render-box"
-   ],
-   "note": "wave two (cli_tools): in the image for sandbox.run, no engine operation of its own; the csound command line from noble's release pocket, /usr/bin/csound; with csound-data, csound-soundfont, libcsound64-6.0, liblo7 (LGPL-2.1-or-later), libportaudio2 and libportmidi0 (MIT-style); GPL-2+ in its copyright file covers only Debian's packaging; measured 10.7 MB (amd64), 11.7 MB (arm64)"
-  },
-  {
-   "name": "supercollider-scsynth",
-   "version": "1:3.13.0+repack-1ubuntu3",
-   "sha256": null,
-   "spdx": "GPL-3.0-or-later",
-   "source": "apt:supercollider-server=1:3.13.0+repack-1ubuntu3",
-   "images": [
-    "render-box"
-   ],
-   "note": "wave two (cli_tools): in the image for sandbox.run, no engine operation of its own; FLAGGED: GPL-3.0-or-later, a separately invoked program only: /usr/bin/scsynth, run non-real-time (an OSC score in, a sound file out); shipped linked with GPL libraries (libfftw3-single3, libzita-alsa-pcmi0t64, libzita-resampler1) and pulling JACK as a package dependency: FLAGGED, jackd2 (jackd=5+nmu1, jackd2=1.9.21~dfsg-3ubuntu3), whose jackd server is GPL-2.0-or-later, is installed but never started; nothing in the image loads libscsynth in-process; no sclang, no sc3-plugins; source: Ubuntu's source package supercollider 1:3.13.0+repack-1ubuntu3; measured 9.5 MB (amd64), 11.8 MB (arm64)",
-   "licence_files": [
-    "/opt/tools/share/licenses/supercollider-scsynth/NOTICE.txt"
+    "/opt/tools/share/licenses/robotics/NOTICE.txt"
    ]
   },
   {
@@ -1696,50 +1206,61 @@
    ]
   },
   {
-   "name": "imagemagick",
-   "version": "7.1.2-36",
+   "name": "model-viewer",
+   "version": "4.4.0",
    "sha256": null,
-   "spdx": "ImageMagick",
-   "source": "git+https://github.com/ImageMagick/ImageMagick@dcec873ede2912a1b045a50fd54cd138ee5f3fa4 (tag 7.1.2-36)",
+   "spdx": "Apache-2.0",
+   "source": "npm:@google/model-viewer@4.4.0",
    "images": [
     "render-box"
-   ],
-   "note": "wave two (cli_tools): in the image for sandbox.run, no engine operation of its own; built from its tag (the commit above; no source checksum is published) into /opt/tools/imagemagick, shared, with modules; /opt/tools/bin/magick; delegates linked dynamically from the image's Ubuntu libraries (libheif LGPL-3.0 with AV1 plugins only, the rest permissive); no Ghostscript (AGPL), LibRaw, X or JBIG coder (GPL); FLAGGED: Ubuntu's libtiff6 depends on libjbig0, so the TIFF coder loads it indirectly, as the base image's libvips does; policy.xml locks off delegate programs, PostScript, PDF, XPS, MVG, MSL and URL coders and caps resources; build-only -dev packages (with libheif-dev's libx265) are purged; measured 26.0 MB (amd64), 31.7 MB (arm64)",
-   "licence_files": [
-    "/opt/tools/imagemagick/share/licenses/imagemagick/LICENSE",
-    "/opt/tools/imagemagick/share/licenses/imagemagick/NOTICE",
-    "/opt/tools/imagemagick/share/licenses/imagemagick/NOTICE.txt"
    ]
   },
   {
-   "name": "gltfpack",
-   "version": "1.3.0",
+   "name": "mpfb",
+   "version": "2.0.18",
+   "sha256": "c075b3e9b94b8e5556a5f03f4653602d02ea306de08126e8f55ed6dee28a2dad",
+   "spdx": "GPL-3.0-or-later",
+   "source": "https://extensions.blender.org/download/sha256:c075b3e9b94b8e5556a5f03f4653602d02ea306de08126e8f55ed6dee28a2dad/add-on-mpfb-v2.0.18.zip",
+   "images": [
+    "render-box"
+   ],
+   "note": "human.build: MPFB2 runs only inside the image's Blender; its code is GPL-3.0-or-later and its data CC0-1.0, as its blender_manifest.toml declares. Unpacked into /opt/tools/mpfb/mpfb (76 MB); notice in images/licenses/mpfb/NOTICE.txt; the sha256 is the release zip's"
+  },
+  {
+   "name": "msdfgen",
+   "version": "1.13.1",
    "sha256": null,
    "spdx": "MIT",
-   "source": "npm:gltfpack@1.3.0",
+   "source": "https://github.com/Chlumsky/msdfgen/archive/refs/tags/v1.13.1.tar.gz",
    "images": [
     "render-box"
-   ],
-   "note": "wave two (threed): in the image for sandbox.run, no engine operation of its own; meshoptimizer's WebAssembly gltfpack in /opt/tools/gltfpack, started as /opt/tools/bin/gltfpack with the image's Node.js, both architectures (no -tc KTX2 compression in the WASM build); the installed tree and its sha512 integrity must equal images/open/wave2/threed-npm-tree.txt; measured 0.35 MB",
-   "licence_files": [
-    "/opt/tools/gltfpack/LICENSE.md",
-    "/opt/tools/gltfpack/NOTICE.txt"
    ]
   },
   {
-   "name": "usd-core",
-   "version": "26.11",
-   "sha256": "c412fa1d2a5dd0c7bc65484ffe34add8f3fc7b03510867e7e019bcaf06b76177",
-   "spdx": "LicenseRef-TOST-1.0",
-   "source": "https://files.pythonhosted.org/packages/68/37/01c0d76d58fc95e24d786e8399cffe352eb147e8d41dea49a923fca9c961/usd_core-26.11-cp312-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (arm64: https://files.pythonhosted.org/packages/ba/96/1cb21601562c49172b5ea2cbef7311859e6f0169836e1b6dbbae497bbbab/usd_core-26.11-cp312-none-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl)",
+   "name": "mujoco",
+   "version": "4.0.1",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "npm:@mujoco/mujoco@4.0.1",
    "images": [
     "render-box"
    ],
-   "note": "wave two (threed): in the image for sandbox.run, no engine operation of its own; OpenUSD's pxr modules in /opt/tools/gfx, installed with --no-deps (the wheel declares no dependency); sha256 is the amd64 wheel's (28776103 bytes), arm64 f546816f4a565731bb9e1e8c168b074cfb3c2f44131e18e8df926baeb52a2d5e (27722662 bytes); Tomorrow Open Source Technology License 1.0 = Apache-2.0 with Section 6 (Trademarks) changed; bundles oneTBB (Apache-2.0); no usdcat or usdview; measured 216.7 MB (amd64), 220.0 MB (arm64)",
+   "note": "wave two (web_libs): in the image for sandbox.run and pages, no engine operation of its own; /opt/tools/vendor/mujoco/ (mujoco.js and mujoco.wasm, the single-threaded build), the same MuJoCo the physics operations run, so a page can step a model in the browser; the copied files must be the bytes and sha256 images/open/wave2/web_libs-vendor.txt lists",
    "licence_files": [
-    "/opt/tools/share/licenses/usd-core/NOTICE.txt",
-    "/opt/tools/gfx/lib/python3.12/site-packages/usd_core-26.11.dist-info/licenses/LICENSE.txt"
+    "/opt/tools/share/licenses/web-libs/NOTICE.txt",
+    "/opt/tools/vendor/mujoco/THIRD-PARTY-LICENSES.txt"
    ]
+  },
+  {
+   "name": "musescore-general-soundfont",
+   "version": "apt snapshot (measured 0.2.1-1)",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "apt:musescore-general-soundfont",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set: in the image for sandbox.run, no engine operation of its own; the SoundFont /usr/share/sounds/sf3/MuseScore_General_Full.sf3 (parts public domain or CC0, as /usr/share/doc/musescore-general-soundfont/copyright sets out); installed before fluidsynth so TimGM6mb (GPL-2.0) is never installed, which the build checks"
   },
   {
    "name": "mve",
@@ -1777,33 +1298,115 @@
    ]
   },
   {
-   "name": "libtbb12",
-   "version": "apt snapshot (measured 2021.11.0-2ubuntu2)",
+   "name": "mypaint-brushes",
+   "version": "apt snapshot 20261110T230000Z",
    "sha256": null,
-   "spdx": "Apache-2.0",
-   "source": "apt:libtbb12",
+   "spdx": "CC0-1.0",
+   "source": "apt:mypaint-brushes",
    "images": [
     "render-box"
-   ],
-   "note": "wave two (threed): in the image for sandbox.run, no engine operation of its own; oneTBB's runtime library, the one package MVE and texrecon link that the image lacked (0.3 MB measured); dynamically linked",
-   "licence_files": [
-    "/opt/tools/mve/share/licenses/libtbb12-copyright.txt"
    ]
   },
   {
-   "name": "kiln",
-   "version": "git 48a65ab0b4bbfb956efb916e955be9d79c63b8a9",
+   "name": "networkx",
+   "version": "3.7",
    "sha256": null,
-   "spdx": "MIT",
-   "source": "git+https://github.com/uilianks/kiln@48a65ab0b4bbfb956efb916e955be9d79c63b8a9",
+   "spdx": "BSD-3-Clause",
+   "source": "pypi:networkx==3.7",
    "images": [
     "render-box"
    ],
-   "note": "wave two (threed): in the image for sandbox.run, no engine operation of its own; kiln-3d-assets 0.1.0 (not on npm, no tags: the commit is the pin) in /opt/tools/kiln, started as /opt/tools/bin/kiln with the image's Node.js; `kiln build` writes GLB models and preview PNGs without Blender (`kiln render` needs Blender, installed at first use); its dependency from its own package-lock.json via npm ci, checked against images/open/wave2/threed-npm-tree.txt; portions adapted from claude-pxl (MIT); measured 4.7 MB (amd64), 4.2 MB (arm64)",
+   "note": "the light set: trimesh's hole filling for mesh.collision; in /opt/tools/gfx"
+  },
+  {
+   "name": "node",
+   "version": "22.23.2",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "https://nodejs.org/dist/v22.23.2/node-v22.23.2-linux-x64.tar.xz (arm64: https://nodejs.org/dist/v22.23.2/node-v22.23.2-linux-arm64.tar.xz)",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "noisereduce",
+   "version": "3.0.3",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:noisereduce==3.0.3",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "ntsc-rs",
+   "version": "0.9.7",
+   "sha256": "968fdb21d1d34d53004e7f822d941ba6a93b1cce067e492d2095f071d43567d1",
+   "spdx": "GPL-3.0-only",
+   "source": "https://github.com/valadaptive/ntsc-rs/releases/download/v0.9.7/ntsc-rs-linux-standalone.zip",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set: in the image for sandbox.run, no engine operation of its own; amd64 image only (the release has no Linux arm64 asset); ntsc-rs-cli in /opt/tools/bin, loading Debian's GStreamer (gstreamer1.0-plugins-base, -good, -libav; LGPL) at run time; sha256 is the zip's",
    "licence_files": [
-    "/opt/tools/kiln/LICENSE",
-    "/opt/tools/kiln/NOTICE",
-    "/opt/tools/kiln/licenses/NOTICE.txt"
+    "/opt/tools/share/licenses/ntsc-rs/NOTICE.txt",
+    "/opt/tools/share/licenses/ntsc-rs/LICENSE-GPL-3.0"
+   ]
+  },
+  {
+   "name": "numba",
+   "version": "0.68.1",
+   "sha256": null,
+   "spdx": "BSD-2-Clause",
+   "source": "pypi:numba==0.68.1",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "numpy",
+   "version": "2.5.4",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "pypi:numpy==2.5.4",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "onnx-asr",
+   "version": "0.12.0",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:onnx-asr==0.12.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "wave two (python_media): in the image for sandbox.run, no engine operation of its own; in /opt/tools/ml with --no-deps, on the venv's onnxruntime 1.31.1 and numpy; loads the Parakeet ONNX files; NeMo is not installed"
+  },
+  {
+   "name": "onnxruntime",
+   "version": "1.31.1",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:onnxruntime==1.31.1",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "onnxruntime-web",
+   "version": "1.31.1",
+   "sha256": null,
+   "spdx": "MIT AND Apache-2.0 AND BSD-3-Clause AND ISC",
+   "source": "npm:onnxruntime-web@1.31.1",
+   "images": [
+    "render-box"
+   ],
+   "note": "wave two (web_libs): in the image for sandbox.run and pages, no engine operation of its own; /opt/tools/vendor/onnxruntime-web/ (ONNX Runtime's WebAssembly build, single-threaded in a page, for a policy network beside MuJoCo); the copied files must be the bytes and sha256 images/open/wave2/web_libs-vendor.txt lists, and the npm tree they came from images/open/wave2/web_libs-trees.txt's",
+   "licence_files": [
+    "/opt/tools/share/licenses/web-libs/NOTICE.txt",
+    "/opt/tools/vendor/onnxruntime-web/THIRD-PARTY-LICENSES.txt"
    ]
   },
   {
@@ -1822,18 +1425,37 @@
    ]
   },
   {
-   "name": "scikit-image",
-   "version": "0.26.0",
+   "name": "opencolorio",
+   "version": "2.6.0",
    "sha256": null,
    "spdx": "BSD-3-Clause",
-   "source": "pypi:scikit-image==0.26.0",
+   "source": "pypi:opencolorio==2.6.0",
    "images": [
     "render-box"
    ],
-   "note": "the light set (Real2Sim): in the open and hosted images, in /opt/tools/venv for worker/real2sim.py (real2sim.reconstruct, measure.xray, real2sim.fit_pose, real2sim.fit_light); installed with --no-deps at uv's cutoff 2026-12-10T12:00:00Z; with networkx 3.6, imageio 2.38.2, tifffile 2025.12.12 and lazy-loader 0.4; measured 30 MB; measure.xray's Canny edges",
-   "licence_files": [
-    "/opt/tools/share/licenses/real2sim/NOTICE.txt"
-   ]
+   "note": "the light set: in the image for sandbox.run, no engine operation of its own; in /opt/tools/gfx; its built-in configs (ocio://) are used, no config file is shipped separately; the wheel's only licence file is its LICENSE, and the dependencies it links statically have not been inventoried"
+  },
+  {
+   "name": "opencv-contrib-python",
+   "version": "5.0.0.93",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "pypi:opencv-contrib-python==5.0.0.93",
+   "images": [
+    "render-box"
+   ],
+   "note": "MediaPipe's own dependency, pinned for video.face_replace; the manylinux wheel bundles its own LGPL FFmpeg and Qt libraries"
+  },
+  {
+   "name": "opencv-python-headless",
+   "version": "5.0.0.93",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "pypi:opencv-python-headless==5.0.0.93",
+   "images": [
+    "render-box"
+   ],
+   "note": "wave two (python_media): in the image for sandbox.run, no engine operation of its own; in /opt/tools/ml, which had no OpenCV: the headless build of the tool venv's opencv-contrib-python version, shared by RapidOCR, docTR, RF-DETR and Video Depth Anything; the manylinux wheel bundles its own LGPL FFmpeg (the build's encoder gate checks it carries no x264, x265 or GPL configuration) and its LICENSE-3RD-PARTY.txt"
   },
   {
    "name": "openexr",
@@ -1850,58 +1472,146 @@
    ]
   },
   {
-   "name": "plotly",
-   "version": "7.2.0",
+   "name": "openh264",
+   "version": "2.6.0",
    "sha256": null,
-   "spdx": "MIT",
-   "source": "pypi:plotly==7.2.0",
+   "spdx": "BSD-2-Clause",
+   "source": "https://ciscobinary.openh264.org/ (libopenh264-2.6.0-linux64.8.so.bz2 and libopenh264-2.6.0-linux-arm64.8.so.bz2)",
+   "images": [],
+   "note": "Cisco's own binary, not in the image: /opt/render/codecs.sh enable-openh264 downloads it on the person's machine into the data volume, checked against Cisco's MD5 (x64 1859c0aaf825429cbf36f1f496c5e08c, arm64 9394e36085a540e34fc6e5d16929f151). Cisco's patent grant covers that binary only, downloaded separately and switchable off; licence https://www.openh264.org/BINARY_LICENSE.txt"
+  },
+  {
+   "name": "openimageio",
+   "version": "3.2.2.0",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "pypi:openimageio==3.2.2.0",
    "images": [
     "render-box"
    ],
-   "note": "the light set (Real2Sim): in the open and hosted images, in /opt/tools/venv for worker/real2sim.py (real2sim.reconstruct, measure.xray, real2sim.fit_pose, real2sim.fit_light); installed with --no-deps at uv's cutoff 2026-12-10T12:00:00Z; with narwhals 2.31.0; present only because Open3D's package import loads its Plotly viewer; measured 39 MB",
+   "note": "the light set: in the image for sandbox.run, no engine operation of its own; in /opt/tools/gfx; the wheel links its image-format libraries statically into libOpenImageIO (OpenImageIO_BUILD_MISSING_DEPS=all, LINKSTATIC=1), all permissive by its build recipes; the build fails on an ffmpeg, heif or raw plugin or on FFmpeg, libheif, libde265, x264, x265, OpenH264 or LibRaw in its library_list, and records that list beside the note; the wheel carries only OpenImageIO's own LICENSE.md and THIRD-PARTY.md, so the static libraries' licence texts are not yet shipped",
    "licence_files": [
-    "/opt/tools/share/licenses/real2sim/NOTICE.txt"
+    "/opt/tools/share/licenses/openimageio/NOTICE.txt",
+    "/opt/tools/share/licenses/openimageio/library_list.txt"
    ]
   },
   {
-   "name": "dash",
-   "version": "4.5.2",
+   "name": "opentimelineio",
+   "version": "0.18.1",
    "sha256": null,
-   "spdx": "MIT",
-   "source": "pypi:dash==4.5.2",
+   "spdx": "Apache-2.0",
+   "source": "pypi:opentimelineio==0.18.1",
    "images": [
     "render-box"
    ],
-   "note": "the light set (Real2Sim): in the open and hosted images, in /opt/tools/venv for worker/real2sim.py (real2sim.reconstruct, measure.xray, real2sim.fit_pose, real2sim.fit_light); installed with --no-deps at uv's cutoff 2026-12-10T12:00:00Z; with Flask, Werkzeug, Jinja2, MarkupSafe, itsdangerous, blinker, pydantic, retrying, janus, comm, nest-asyncio and the rest the note lists; present only because Open3D's Plotly viewer imports it; no page is served; measured 39 MB",
+   "note": "the light set: in the image for sandbox.run, no engine operation of its own; in /opt/tools/venv; read and round-tripped the Weather in a Jar cut-A.otio and cut-B.otio on the measurement run"
+  },
+  {
+   "name": "opentype.js",
+   "version": "2.0.0",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "npm:opentype.js@2.0.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "vendor/opentype.min.js, web.capture and web.snapshot pages"
+  },
+  {
+   "name": "openvoice-lite",
+   "version": "74a1d147b17a8c3092dd5430504bd83ef6c7eb23",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "https://github.com/myshell-ai/OpenVoice/tree/74a1d147b17a8c3092dd5430504bd83ef6c7eb23",
+   "images": [
+    "render-box"
+   ],
    "licence_files": [
-    "/opt/tools/share/licenses/real2sim/NOTICE.txt"
+    "/opt/render/render/worker/openvoice_lite/LICENSE",
+    "/opt/render/render/worker/openvoice_lite/LICENSE-VITS"
+   ],
+   "note": "source vendored into the engine as worker/openvoice_lite/ (models.py, modules.py, commons.py, mel_processing.py), built on VITS (https://github.com/jaywalnut310/vits, MIT, Copyright (c) 2021 Jaehyeon Kim); no installed binary, so no recorded hash"
+  },
+  {
+   "name": "osmnx",
+   "version": "2.2.0",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:osmnx==2.2.0",
+   "images": [
+    "render-box"
    ]
   },
   {
-   "name": "mpfb",
-   "version": "2.0.18",
-   "sha256": "c075b3e9b94b8e5556a5f03f4653602d02ea306de08126e8f55ed6dee28a2dad",
-   "spdx": "GPL-3.0-or-later",
-   "source": "https://extensions.blender.org/download/sha256:c075b3e9b94b8e5556a5f03f4653602d02ea306de08126e8f55ed6dee28a2dad/add-on-mpfb-v2.0.18.zip",
+   "name": "p5",
+   "version": "2.3.4",
+   "sha256": null,
+   "spdx": "LGPL-2.1-only",
+   "source": "npm:p5@2.3.4",
    "images": [
     "render-box"
-   ],
-   "note": "human.build: MPFB2 runs only inside the image's Blender; its code is GPL-3.0-or-later and its data CC0-1.0, as its blender_manifest.toml declares. Unpacked into /opt/tools/mpfb/mpfb (76 MB); notice in images/licenses/mpfb/NOTICE.txt; the sha256 is the release zip's"
+   ]
   },
   {
-   "name": "alicevision",
-   "version": "3.3.0",
-   "sha256": "f43f498312859af627f2f7f65a6d33c2a3411b37989b8b680c04c8c690dcb640",
-   "spdx": "MPL-2.0",
-   "source": "https://github.com/alicevision/AliceVision/releases/download/v3.3.0/AliceVision-3.3.0-Linux.tar.gz",
+   "name": "p5.brush",
+   "version": "3.0.0",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "npm:p5.brush@3.0.0",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "partfit",
+   "version": "ca414f72081d",
+   "sha256": "3ce286b421b1aba3e220fdd3f1c0cd988c691df5497bb4a267c57eabb7db3062",
+   "spdx": "Apache-2.0",
+   "source": "https://github.com/weilueluo/partfit/archive/ca414f72081ddab1896b6ee3d477614252a30b66.tar.gz",
    "images": [
     "render-box"
    ],
-   "note": "video.camera_solve: the pinned Linux release (x86_64 only), size and SHA-256 checked, trimmed by common.sh's render_stage_alicevision to the five programs the op runs (cameraInit, featureExtraction, imageMatching, featureMatching, globalSfM) and the libraries ldd says they load from the release, about 1.3 GB (mostly the CUDA libraries Ceres and PopSift link; the op runs on the CPU); no learned weights; the release's bundled third-party licences are kept beside it",
-   "licence_files": [
-    "/opt/tools/alicevision/share/licenses/COPYING.md",
-    "/opt/tools/alicevision/share/licenses/LICENSE-MPL2.md",
-    "/opt/tools/alicevision/share/licenses/LICENSE-MIT-libmv.md"
+   "note": "wave3 (v0.2.6): concept-guided multi-part 3D mesh assembly and contact fitting Python engine at /opt/tools/partfit (Apache-2.0)"
+  },
+  {
+   "name": "pd",
+   "version": "0.55.2 (apt puredata-core)",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "apt:puredata-core",
+   "images": [
+    "render-box"
+   ],
+   "note": "sound.patch: Pure Data vanilla, puredata-core alone with --no-install-recommends; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
+  },
+  {
+   "name": "picosvg",
+   "version": "0.23.0",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "pypi:picosvg==0.23.0",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "pillow",
+   "version": "13.0.0",
+   "sha256": null,
+   "spdx": "HPND",
+   "source": "pypi:pillow==13.0.0",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "pillow-lut",
+   "version": "1.1.0",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:pillow-lut==1.1.0",
+   "images": [
+    "render-box"
    ]
   },
   {
@@ -1919,231 +1629,89 @@
    ]
   },
   {
-   "name": "cmeel-boost",
-   "version": "1.90.0",
+   "name": "pixi-dragonbones-runtime",
+   "version": "8.0.3",
    "sha256": null,
-   "spdx": "BSL-1.0",
-   "source": "pypi:cmeel-boost==1.90.0",
+   "spdx": "MIT",
+   "source": "npm:pixi-dragonbones-runtime@8.0.3",
    "images": [
     "render-box"
-   ],
-   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo; the C++ libraries Pinocchio's cmeel wheels carry: Boost; with cmeel-urdfdom 6.0.0, cmeel-assimp 6.0.5 and cmeel-octomap 1.10.0 (BSD-3-Clause), cmeel-console-bridge 1.0.2.3, cmeel-tinyxml2 11.0.0 and cmeel-zlib 1.3.2 (Zlib), cmeel-qhull 8.0.2.1 (Qhull); the cmeel prefix measured 388 MB",
-   "licence_files": [
-    "/opt/tools/share/licenses/robotics/NOTICE.txt"
    ]
   },
   {
-   "name": "mink",
-   "version": "1.4.0",
+   "name": "pixi.js",
+   "version": "8.23.0",
    "sha256": null,
-   "spdx": "Apache-2.0",
-   "source": "pypi:mink==1.4.0",
+   "spdx": "MIT AND ISC AND BSD-3-Clause",
+   "source": "npm:pixi.js@8.23.0",
    "images": [
     "render-box"
    ],
-   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo; differential inverse kinematics on MuJoCo models; with qpsolvers 4.13.0 (LGPL-3.0-or-later, an unmodified separate package) and daqp 0.12.0 (MIT)",
+   "note": "wave two (web_libs): in the image for sandbox.run, no engine operation of its own; /opt/tools/vendor/pixi/ (pixi.min.mjs and pixi.min.js); the licence covers every runtime package of its npm tree (earcut ISC, tiny-lru BSD-3-Clause, the rest MIT); the copied files must be the bytes and sha256 images/open/wave2/web_libs-vendor.txt lists, and the npm tree they came from images/open/wave2/web_libs-trees.txt's",
    "licence_files": [
-    "/opt/tools/share/licenses/robotics/NOTICE.txt"
+    "/opt/tools/share/licenses/web-libs/NOTICE.txt",
+    "/opt/tools/vendor/pixi/THIRD-PARTY-LICENSES.txt"
    ]
   },
   {
-   "name": "gymnasium",
-   "version": "1.4.0",
+   "name": "playcanvas",
+   "version": "2.24.3",
    "sha256": null,
    "spdx": "MIT",
-   "source": "pypi:gymnasium==1.4.0",
+   "source": "npm:playcanvas@2.24.3",
    "images": [
     "render-box"
    ],
-   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo; the environment interface; with cloudpickle 3.1.3 (BSD-3-Clause), farama-notifications 0.0.6 (MIT) and typing-extensions 4.16.0 (PSF-2.0)",
+   "note": "wave two (web_libs): in the image for sandbox.run, no engine operation of its own; /opt/tools/vendor/playcanvas/ (playcanvas.min.mjs and playcanvas.min.js); the copied files must be the bytes and sha256 images/open/wave2/web_libs-vendor.txt lists, and the npm tree they came from images/open/wave2/web_libs-trees.txt's",
    "licence_files": [
-    "/opt/tools/share/licenses/robotics/NOTICE.txt"
+    "/opt/tools/share/licenses/web-libs/NOTICE.txt",
+    "/opt/tools/vendor/playcanvas/THIRD-PARTY-LICENSES.txt"
    ]
   },
   {
-   "name": "yourdfpy",
-   "version": "0.0.60",
+   "name": "plotly",
+   "version": "7.2.0",
    "sha256": null,
    "spdx": "MIT",
-   "source": "pypi:yourdfpy==0.0.60",
+   "source": "pypi:plotly==7.2.0",
    "images": [
     "render-box"
    ],
-   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo; URDF loading and forward kinematics; with lxml 6.2.1 (BSD-3-Clause) and six 1.17.0 (MIT)",
+   "note": "the light set (Real2Sim): in the open and hosted images, in /opt/tools/venv for worker/real2sim.py (real2sim.reconstruct, measure.xray, real2sim.fit_pose, real2sim.fit_light); installed with --no-deps at uv's cutoff 2026-12-10T12:00:00Z; with narwhals 2.31.0; present only because Open3D's package import loads its Plotly viewer; measured 39 MB",
    "licence_files": [
-    "/opt/tools/share/licenses/robotics/NOTICE.txt"
+    "/opt/tools/share/licenses/real2sim/NOTICE.txt"
    ]
   },
   {
-   "name": "robosuite",
-   "version": "1.5.2",
-   "sha256": null,
+   "name": "ply2d",
+   "version": "0.1.1",
+   "sha256": "437af7abade12d157696e39e2658e5f095a87fb67fa3770e78922ac3800123b5",
    "spdx": "MIT",
-   "source": "pypi:robosuite==1.5.2",
+   "source": "https://registry.npmjs.org/ply2d/-/ply2d-0.1.1.tgz",
    "images": [
     "render-box"
    ],
-   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo; carried for its MJCF robot and object assets and never imported (its numba, OpenCV and input-device dependencies are not installed); measured 540 MB",
-   "licence_files": [
-    "/opt/tools/share/licenses/robotics/NOTICE.txt"
-   ]
+   "note": "wave3 (v0.2.6): zero-WebGL 2.5D pixel-art sprite-stacking browser library at /opt/tools/vendor/ply2d (MIT)"
   },
   {
-   "name": "mesa-vulkan-drivers",
-   "version": "apt (measured 25.2.8-0ubuntu0.24.04.5)",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "apt:mesa-vulkan-drivers",
-   "images": [
-    "render-box"
-   ],
-   "note": "the light set (robotics): from Ubuntu's archive; Mesa's lavapipe, the CPU Vulkan driver MuJoCo's Filament renderer runs on (EGL's llvmpipe is the base image's); its copyright at /usr/share/doc/mesa-vulkan-drivers/copyright",
-   "licence_files": [
-    "/opt/tools/share/licenses/robotics/NOTICE.txt"
-   ]
-  },
-  {
-   "name": "inkjs",
-   "version": "2.4.0",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "npm:inkjs@2.4.0",
-   "images": [
-    "render-box"
-   ],
-   "note": "story.compile and interactive.play compile and play ink with it, in the image's Node; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
-  },
-  {
-   "name": "style-dictionary",
-   "version": "5.8.0",
-   "sha256": null,
-   "spdx": "Apache-2.0",
-   "source": "npm:style-dictionary@5.8.0",
-   "images": [
-    "render-box"
-   ],
-   "note": "tokens.build runs its CLI in the image's Node; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
-  },
-  {
-   "name": "xprite-pixelate",
-   "version": "0.2.3",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "npm:@xprite/pixelate@0.2.3",
-   "images": [
-    "render-box"
-   ],
-   "note": "image.pixel_clean recovers pixel art's grid and palette with it (its WASM inside), in the image's Node; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
-  },
-  {
-   "name": "build123d",
-   "version": "0.14.0",
-   "sha256": null,
-   "spdx": "Apache-2.0",
-   "source": "pypi:build123d==0.14.0",
-   "images": [
-    "render-box"
-   ],
-   "note": "cad.build and model.preview: in /opt/tools/cad, resolved at CAD_PIN_TIME 2026-12-05T00:00:00Z; amd64 only (F3D has no Linux arm64 wheel); the open image records each file's sha256 in its own /opt/render/binaries.jsonl (the amd64 image only: the arm64 image skips it)"
-  },
-  {
-   "name": "cadquery-ocp-novtk",
-   "version": "8.0.1.1.0",
-   "sha256": null,
-   "spdx": "Apache-2.0 AND LGPL-2.1-only WITH OCCT-exception-1.0",
-   "source": "pypi:cadquery-ocp-novtk==8.0.1.1.0",
-   "images": [
-    "render-box"
-   ],
-   "note": "cad.build and model.preview: OCP's no-VTK wheel, build123d's OCCT bindings (Apache-2.0) with OCCT itself (LGPL-2.1 with its exception), in /opt/tools/cad; amd64 only; the open image records each file's sha256 in its own /opt/render/binaries.jsonl (the amd64 image only: the arm64 image skips it)"
-  },
-  {
-   "name": "f3d",
-   "version": "4.0.1",
+   "name": "pmtiles",
+   "version": "3.8.2",
    "sha256": null,
    "spdx": "BSD-3-Clause",
-   "source": "pypi:f3d==4.0.1",
+   "source": "pypi:pmtiles==3.8.2",
    "images": [
     "render-box"
-   ],
-   "note": "model.preview: F3D's wheel in /opt/tools/cad (it bundles VTK and an LGPL FFmpeg with OpenH264 only); amd64 only, as it has no Linux arm64 wheel; the open image records each file's sha256 in its own /opt/render/binaries.jsonl (the amd64 image only: the arm64 image skips it)"
+   ]
   },
   {
-   "name": "tblite",
-   "version": "0.8.0",
-   "sha256": null,
-   "spdx": "LGPL-3.0-or-later",
-   "source": "pypi:tblite==0.8.0",
-   "images": [
-    "render-box"
-   ],
-   "note": "chem.run's engine xtb (GFN2-xTB), imported as a library in /opt/tools/chem; amd64 only (no Linux arm64 wheel); the open image records each file's sha256 in its own /opt/render/binaries.jsonl (the amd64 image only: the arm64 image skips it)"
-  },
-  {
-   "name": "rdkit",
-   "version": "2026.9.3",
+   "name": "pmtiles-js",
+   "version": "4.5.0",
    "sha256": null,
    "spdx": "BSD-3-Clause",
-   "source": "pypi:rdkit==2026.9.3",
+   "source": "npm:pmtiles@4.5.0",
    "images": [
     "render-box"
-   ],
-   "note": "chem.run and chem.measure: in /opt/tools/chem, resolved at CHEM_PIN_TIME 2026-12-01T00:00:00Z; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
-  },
-  {
-   "name": "selfies",
-   "version": "2.2.0",
-   "sha256": null,
-   "spdx": "Apache-2.0",
-   "source": "pypi:selfies==2.2.0",
-   "images": [
-    "render-box"
-   ],
-   "note": "chem.run: in /opt/tools/chem; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
-  },
-  {
-   "name": "ase",
-   "version": "3.30.0",
-   "sha256": null,
-   "spdx": "LGPL-2.1-or-later",
-   "source": "pypi:ase==3.30.0",
-   "images": [
-    "render-box"
-   ],
-   "note": "chem.run: the Atomic Simulation Environment, imported as a library in /opt/tools/chem; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
-  },
-  {
-   "name": "pyscf",
-   "version": "2.15.1",
-   "sha256": null,
-   "spdx": "Apache-2.0",
-   "source": "pypi:pyscf==2.15.1",
-   "images": [
-    "render-box"
-   ],
-   "note": "chem.run: in /opt/tools/chem; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
-  },
-  {
-   "name": "cantera",
-   "version": "3.2.0",
-   "sha256": null,
-   "spdx": "BSD-3-Clause",
-   "source": "pypi:cantera==3.2.0",
-   "images": [
-    "render-box"
-   ],
-   "note": "chem.run: in /opt/tools/chem; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
-  },
-  {
-   "name": "pymatgen",
-   "version": "2026.10.24",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "pypi:pymatgen==2026.10.24",
-   "images": [
-    "render-box"
-   ],
-   "note": "chem.run and chem.measure: in /opt/tools/chem; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
+   ]
   },
   {
    "name": "posebusters",
@@ -2157,123 +1725,217 @@
    "note": "chem.measure's pose checks: in /opt/tools/chem; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
   },
   {
-   "name": "spyrmsd",
-   "version": "0.9.0",
+   "name": "poselib",
+   "version": "2.0.5",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "pypi:poselib==2.0.5",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "postprocessing",
+   "version": "6.39.6",
+   "sha256": null,
+   "spdx": "Zlib",
+   "source": "npm:postprocessing@6.39.6",
+   "images": [
+    "render-box"
+   ],
+   "note": "wave two (web_libs): in the image for sandbox.run, no engine operation of its own; /opt/tools/vendor/postprocessing/postprocessing.js, the package's build/index.js for plain three pages; the copied files must be the bytes and sha256 images/open/wave2/web_libs-vendor.txt lists, and the npm tree they came from images/open/wave2/web_libs-trees.txt's",
+   "licence_files": [
+    "/opt/tools/share/licenses/web-libs/NOTICE.txt",
+    "/opt/tools/vendor/postprocessing/THIRD-PARTY-LICENSES.txt"
+   ]
+  },
+  {
+   "name": "pretty-midi",
+   "version": "0.2.11.post0",
    "sha256": null,
    "spdx": "MIT",
-   "source": "pypi:spyrmsd==0.9.0",
+   "source": "pypi:pretty-midi==0.2.11.post0",
    "images": [
     "render-box"
    ],
-   "note": "chem.measure's symmetry-corrected RMSD: in /opt/tools/chem; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
+   "note": "wave two (python_media): in the image for sandbox.run, no engine operation of its own; in /opt/tools/ml with mido 1.3.3 (MIT), six 1.17.0 (MIT) and importlib-resources 7.1.0 (Apache-2.0); the wheel's bundled TimGM6mb.sf2 (GPL-2.0) is deleted at build and the build checks it is gone; pyfluidsynth is never installed, so it renders through the fluidsynth program only"
   },
   {
-   "name": "mdanalysis",
-   "version": "2.11.0",
-   "sha256": null,
-   "spdx": "LGPL-3.0-or-later",
-   "source": "pypi:mdanalysis==2.11.0",
-   "images": [
-    "render-box"
-   ],
-   "note": "chem.measure: imported as a library in /opt/tools/chem; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
-  },
-  {
-   "name": "libpinocchio",
-   "version": "4.1.0",
+   "name": "py-dem-bones",
+   "version": "0.13.1",
    "sha256": null,
    "spdx": "BSD-3-Clause",
-   "source": "pypi:libpinocchio==4.1.0",
+   "source": "pypi:py-dem-bones==0.13.1",
    "images": [
     "render-box"
-   ],
-   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo, at ROBOTICS_PIN_TIME 2026-12-09T00:00:00Z; Pinocchio's C++ library, as its cmeel wheel; the open image records each file's sha256 in its own /opt/render/binaries.jsonl",
-   "licence_files": [
-    "/opt/tools/share/licenses/robotics/NOTICE.txt"
    ]
   },
   {
-   "name": "coal",
-   "version": "3.0.3",
+   "name": "py360convert",
+   "version": "1.0.4",
    "sha256": null,
-   "spdx": "BSD-3-Clause",
-   "source": "pypi:coal==3.0.3",
+   "spdx": "MIT",
+   "source": "pypi:py360convert==1.0.4",
    "images": [
     "render-box"
-   ],
-   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo, at ROBOTICS_PIN_TIME 2026-12-09T00:00:00Z; Coal, Pinocchio's collision library (with libcoal 3.0.3, BSD-3-Clause); the open image records each file's sha256 in its own /opt/render/binaries.jsonl",
-   "licence_files": [
-    "/opt/tools/share/licenses/robotics/NOTICE.txt"
    ]
   },
   {
-   "name": "eigenpy",
-   "version": "3.13.0",
+   "name": "pyarrow",
+   "version": "26.0.1",
    "sha256": null,
-   "spdx": "BSD-2-Clause",
-   "source": "pypi:eigenpy==3.13.0",
+   "spdx": "Apache-2.0",
+   "source": "pypi:pyarrow==26.0.1",
    "images": [
     "render-box"
-   ],
-   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo, at ROBOTICS_PIN_TIME 2026-12-09T00:00:00Z; Eigen's NumPy bindings Pinocchio loads (with cmeel 0.62.0, BSD-2-Clause); the open image records each file's sha256 in its own /opt/render/binaries.jsonl",
-   "licence_files": [
-    "/opt/tools/share/licenses/robotics/NOTICE.txt"
    ]
   },
   {
-   "name": "cmeel-urdfdom",
-   "version": "6.0.0",
+   "name": "pycairo",
+   "version": "1.29.2",
    "sha256": null,
-   "spdx": "BSD-3-Clause",
-   "source": "pypi:cmeel-urdfdom==6.0.0",
+   "spdx": "LGPL-2.1-only OR MPL-1.1",
+   "source": "pypi:pycairo==1.29.2",
    "images": [
     "render-box"
-   ],
-   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo, at ROBOTICS_PIN_TIME 2026-12-09T00:00:00Z; urdfdom, Pinocchio's URDF parser (with cmeel-console-bridge 1.0.2.3 and cmeel-tinyxml2 11.0.0, Zlib); the open image records each file's sha256 in its own /opt/render/binaries.jsonl",
-   "licence_files": [
-    "/opt/tools/share/licenses/robotics/NOTICE.txt"
    ]
   },
   {
-   "name": "cmeel-assimp",
-   "version": "6.0.5",
+   "name": "pyloudnorm",
+   "version": "0.2.0",
    "sha256": null,
-   "spdx": "BSD-3-Clause",
-   "source": "pypi:cmeel-assimp==6.0.5",
+   "spdx": "MIT",
+   "source": "pypi:pyloudnorm==0.2.0",
    "images": [
     "render-box"
    ],
-   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo, at ROBOTICS_PIN_TIME 2026-12-09T00:00:00Z; Assimp, Coal's mesh loader (with cmeel-zlib 1.3.2, Zlib); the open image records each file's sha256 in its own /opt/render/binaries.jsonl",
-   "licence_files": [
-    "/opt/tools/share/licenses/robotics/NOTICE.txt"
+   "note": "wave two (python_media): in the image for sandbox.run, no engine operation of its own; in /opt/tools/venv with --no-deps (numpy and scipy are the venv's); ITU-R BS.1770 loudness meter"
+  },
+  {
+   "name": "pymatgen",
+   "version": "2026.10.24",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:pymatgen==2026.10.24",
+   "images": [
+    "render-box"
+   ],
+   "note": "chem.run and chem.measure: in /opt/tools/chem; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
+  },
+  {
+   "name": "pyoxipng",
+   "version": "9.1.1",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:pyoxipng==9.1.1",
+   "images": [
+    "render-box"
    ]
   },
   {
-   "name": "cmeel-octomap",
-   "version": "1.10.0",
+   "name": "pypdfium2",
+   "version": "5.15.2",
    "sha256": null,
-   "spdx": "BSD-3-Clause",
-   "source": "pypi:cmeel-octomap==1.10.0",
+   "spdx": "Apache-2.0 OR BSD-3-Clause",
+   "source": "pypi:pypdfium2==5.15.2",
    "images": [
     "render-box"
    ],
-   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo, at ROBOTICS_PIN_TIME 2026-12-09T00:00:00Z; OctoMap, Coal's occupancy trees; the open image records each file's sha256 in its own /opt/render/binaries.jsonl",
-   "licence_files": [
-    "/opt/tools/share/licenses/robotics/NOTICE.txt"
+   "note": "wave two (python_media): in the image for sandbox.run, no engine operation of its own; in /opt/tools/ml, docTR's PDF reader; bundles PDFium (BSD-3-Clause) as libpdfium.so with its dependencies' licence texts in the wheel's .dist-info folder, which the build checks"
+  },
+  {
+   "name": "pyroomacoustics",
+   "version": "0.11.0",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:pyroomacoustics==0.11.0",
+   "images": [
+    "render-box"
    ]
   },
   {
-   "name": "cmeel-qhull",
-   "version": "8.0.2.1",
+   "name": "pyscf",
+   "version": "2.15.1",
    "sha256": null,
-   "spdx": "Qhull",
-   "source": "pypi:cmeel-qhull==8.0.2.1",
+   "spdx": "Apache-2.0",
+   "source": "pypi:pyscf==2.15.1",
    "images": [
     "render-box"
    ],
-   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo, at ROBOTICS_PIN_TIME 2026-12-09T00:00:00Z; Qhull, Coal's convex hulls; the open image records each file's sha256 in its own /opt/render/binaries.jsonl",
-   "licence_files": [
-    "/opt/tools/share/licenses/robotics/NOTICE.txt"
+   "note": "chem.run: in /opt/tools/chem; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
+  },
+  {
+   "name": "pysubs2",
+   "version": "1.9.1",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:pysubs2==1.9.1",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set: in the image for sandbox.run, no engine operation of its own; in /opt/tools/venv"
+  },
+  {
+   "name": "python",
+   "version": "3.12 (3.12.12 in the sandbox images, common.sh's RENDER_PYTHON)",
+   "sha256": null,
+   "spdx": "PSF-2.0",
+   "source": "https://github.com/astral-sh/python-build-standalone",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "python-doctr",
+   "version": "1.2.0",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "pypi:python-doctr==1.2.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "wave two (python_media): in the image for sandbox.run, no engine operation of its own; in /opt/tools/ml with --no-deps, with h5py 3.16.0 (BSD-3-Clause), rapidfuzz 3.14.6 (MIT), anyascii 0.3.3 (ISC), langdetect 1.0.9 (Apache-2.0, built from its sdist), validators 0.36.0 (MIT) and pypdfium2; its onnx and opencv-python requirements are left unmet on purpose (it runs on the headless cv2 and the PyTorch backend); set DOCTR_CACHE_DIR=/opt/tools/models/doctr"
+  },
+  {
+   "name": "python-stretch",
+   "version": "0.3.1",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:python-stretch==0.3.1",
+   "images": [
+    "render-box"
+   ],
+   "note": "audio.stretch (Signalsmith Stretch, MIT)"
+  },
+  {
+   "name": "pyvista",
+   "version": "0.49.3",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:pyvista==0.49.3",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "pyyaml",
+   "version": "6.0.3",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:pyyaml==6.0.3",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set: schema tools: in the image for sandbox.run, no engine operation of its own; in /opt/tools/gfx"
+  },
+  {
+   "name": "qiji-font",
+   "version": "0.0.4",
+   "sha256": "2ee30738d37b102bfa90e56cd04fde2620ccef012b44390b77b0703cf995cf5b",
+   "spdx": "OFL-1.1",
+   "source": "https://github.com/LingDong-/qiji-font/releases/download/0.0.4/qiji.ttf",
+   "images": [
+    "render-box"
    ]
   },
   {
@@ -2291,54 +1953,319 @@
    ]
   },
   {
-   "name": "daqp",
-   "version": "0.12.0",
+   "name": "qrcode",
+   "version": "8.2",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "pypi:qrcode==8.2",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "quarks.core",
+   "version": "0.16.0",
    "sha256": null,
    "spdx": "MIT",
-   "source": "pypi:daqp==0.12.0",
+   "source": "npm:quarks.core@0.16.0",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "rapidocr",
+   "version": "3.10.0",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "pypi:rapidocr==3.10.0",
    "images": [
     "render-box"
    ],
-   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo, at ROBOTICS_PIN_TIME 2026-12-09T00:00:00Z; the quadratic-program solver mink calls through qpsolvers; the open image records each file's sha256 in its own /opt/render/binaries.jsonl",
+   "note": "wave two (python_media): in the image for sandbox.run, no engine operation of its own; in /opt/tools/ml with --no-deps, with pyclipper 1.4.0 (MIT), shapely 2.2.0 (BSD-3-Clause, bundles GEOS, LGPL-2.1, as a separate shared library with its licence in the wheel), omegaconf 2.4.0 (BSD-3-Clause) and colorlog 6.12.0 (MIT); runs the PP-OCRv5 models in /opt/tools/models/pp-ocrv5 with the v2.0 classifier its wheel ships; PaddlePaddle is not installed"
+  },
+  {
+   "name": "rapier2d-compat",
+   "version": "0.21.0",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "npm:@dimforge/rapier2d-compat@0.21.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "wave two (web_libs): in the image for sandbox.run, no engine operation of its own; /opt/tools/vendor/rapier/rapier2d.mjs (WebAssembly inlined); the copied files must be the bytes and sha256 images/open/wave2/web_libs-vendor.txt lists, and the npm tree they came from images/open/wave2/web_libs-trees.txt's",
+   "licence_files": [
+    "/opt/tools/share/licenses/web-libs/NOTICE.txt",
+    "/opt/tools/vendor/rapier/THIRD-PARTY-LICENSES.txt"
+   ]
+  },
+  {
+   "name": "rapier3d-compat",
+   "version": "0.21.0",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "npm:@dimforge/rapier3d-compat@0.21.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "wave two (web_libs): in the image for sandbox.run, no engine operation of its own; /opt/tools/vendor/rapier/rapier3d.mjs (WebAssembly inlined); the copied files must be the bytes and sha256 images/open/wave2/web_libs-vendor.txt lists, and the npm tree they came from images/open/wave2/web_libs-trees.txt's",
+   "licence_files": [
+    "/opt/tools/share/licenses/web-libs/NOTICE.txt",
+    "/opt/tools/vendor/rapier/THIRD-PARTY-LICENSES.txt"
+   ]
+  },
+  {
+   "name": "rdkit",
+   "version": "2026.9.3",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "pypi:rdkit==2026.9.3",
+   "images": [
+    "render-box"
+   ],
+   "note": "chem.run and chem.measure: in /opt/tools/chem, resolved at CHEM_PIN_TIME 2026-12-01T00:00:00Z; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
+  },
+  {
+   "name": "react-postprocessing",
+   "version": "3.2.2",
+   "sha256": null,
+   "spdx": "MIT AND Zlib AND ISC AND BSD-3-Clause AND Apache-2.0",
+   "source": "npm:@react-three/postprocessing@3.2.2 + @react-three/fiber@9.8.2 + postprocessing@6.39.6 (esbuild 0.28.2 bundle)",
+   "images": [
+    "render-box"
+   ],
+   "note": "wave two (web_libs): in the image for sandbox.run, no engine operation of its own; /opt/tools/vendor/postprocessing/r3f-postprocessing.bundle.mjs: @react-three/postprocessing with React Three Fiber, React, postprocessing, n8ao 2.1.0 and maath 0.10.8 in one ES module (esbuild 0.28.2 at build time, three left external); the licence covers every runtime package of the tree, a superset of the bundle (Apache-2.0 is @dimforge/rapier3d-compat 0.12.0, which @types/three pulls in)",
+   "licence_files": [
+    "/opt/tools/share/licenses/web-libs/NOTICE.txt",
+    "/opt/tools/vendor/postprocessing/THIRD-PARTY-LICENSES.txt"
+   ]
+  },
+  {
+   "name": "react-three-fiber",
+   "version": "9.8.2",
+   "sha256": null,
+   "spdx": "MIT AND BSD-3-Clause",
+   "source": "npm:@react-three/fiber@9.8.2 + react@19.3.1 (esbuild 0.28.2 bundle)",
+   "images": [
+    "render-box"
+   ],
+   "note": "wave two (web_libs): in the image for sandbox.run, no engine operation of its own; /opt/tools/vendor/r3f/r3f.bundle.mjs: React Three Fiber and React in one ES module, made at build time by esbuild 0.28.2 (MIT, not shipped) from the pinned tree, three left external; the bundle's sha256 is in the image's binaries record; the licence covers every runtime package of the tree (ieee754 BSD-3-Clause, the rest MIT)",
+   "licence_files": [
+    "/opt/tools/share/licenses/web-libs/NOTICE.txt",
+    "/opt/tools/vendor/r3f/THIRD-PARTY-LICENSES.txt"
+   ]
+  },
+  {
+   "name": "rembg",
+   "version": "2.0.87",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:rembg==2.0.87",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "resvg",
+   "version": "0.49.0",
+   "sha256": null,
+   "spdx": "Apache-2.0 OR MIT",
+   "source": "https://github.com/linebender/resvg/releases/download/v0.49.0/resvg-linux-x86_64.tar.gz (arm64: https://github.com/linebender/resvg/releases/download/v0.49.0/resvg-linux-aarch64.tar.gz)",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "resvg-js",
+   "version": "2.6.2",
+   "sha256": null,
+   "spdx": "MPL-2.0",
+   "source": "npm:@resvg/resvg-js@2.6.2 + @resvg/resvg-js-linux-x64-gnu@2.6.2 (arm64: @resvg/resvg-js-linux-arm64-gnu@2.6.2)",
+   "images": [
+    "render-box"
+   ],
+   "note": "wave two (web_libs): in the image for sandbox.run, no engine operation of its own; in /opt/tools/vex and /opt/tools/chirp (web_libs) and /opt/tools/kiln (threed), each from its own lockfile; a weak copyleft native module shipped unmodified with its licence text (node_modules/@resvg/resvg-js/LICENSE)",
+   "licence_files": [
+    "/opt/tools/share/licenses/web-libs/NOTICE.txt",
+    "/opt/tools/share/licenses/resvg-js/NOTICE.txt",
+    "/opt/tools/kiln/licenses/MPL-2.0.txt",
+    "/opt/tools/kiln/licenses/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "reverse-animate-anything",
+   "version": "5aeda9f079b6",
+   "sha256": "15b6395011b32a45476558305ade834f69a8dc68c3c6490b556c7e23c413e64e",
+   "spdx": "MIT",
+   "source": "https://github.com/gamefxai/reverse-animate-anything/archive/5aeda9f079b69ca29a35e393e7db809dea974b2b.tar.gz",
+   "images": [
+    "render-box"
+   ],
+   "note": "wave3 (v0.2.6): universal 3D animation retargeting Node CLI onto arbitrary AI-generated GLB meshes with foot IK at /opt/tools/reverse-animate-anything (MIT)"
+  },
+  {
+   "name": "rfdetr",
+   "version": "1.12.1",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "pypi:rfdetr==1.12.1",
+   "images": [
+    "render-box"
+   ],
+   "note": "wave two (python_media): in the image for sandbox.run, no engine operation of its own; in /opt/tools/ml with --no-deps, with supervision 0.32.3 (MIT; its av and matplotlib requirements left unmet: only its video readers and plots use them), pydeprecate 0.9.0 (Apache-2.0) and defusedxml 0.7.1 (PSF-2.0); Apache-2.0 sizes only: rfdetr[plus] (PML-1.0) is never installed and the build checks rfdetr_plus does not import"
+  },
+  {
+   "name": "rhubarb",
+   "version": "1.14.0",
+   "sha256": "a9a9074862cff47b2d59b8bf399a678a3b0b74f9452ad6ad94cb292913dd8667",
+   "spdx": "MIT",
+   "source": "https://github.com/DanielSWolf/rhubarb-lip-sync/releases/download/v1.14.0/Rhubarb-Lip-Sync-1.14.0-Linux.zip",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set: in the image for sandbox.run, no engine operation of its own; amd64 image only (the release has no Linux arm64 asset); the release tree in /opt/tools/rhubarb, started as /opt/tools/bin/rhubarb; sha256 is the zip's (87225003 bytes). Bundled dependencies (CMU Sphinx models, PocketSphinx, sphinxbase, Boost, Flite and others) are MIT, BSD, Boost or similarly permissive, as the release's LICENSE.md sets out",
+   "licence_files": [
+    "/opt/tools/rhubarb/LICENSE.md",
+    "/opt/tools/rhubarb/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "robosuite",
+   "version": "1.5.2",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:robosuite==1.5.2",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo; carried for its MJCF robot and object assets and never imported (its numba, OpenCV and input-device dependencies are not installed); measured 540 MB",
    "licence_files": [
     "/opt/tools/share/licenses/robotics/NOTICE.txt"
    ]
   },
   {
-   "name": "lxml",
-   "version": "6.2.1",
+   "name": "roughjs",
+   "version": "4.6.6",
    "sha256": null,
-   "spdx": "BSD-3-Clause",
-   "source": "pypi:lxml==6.2.1",
+   "spdx": "MIT",
+   "source": "npm:roughjs@4.6.6",
    "images": [
     "render-box"
    ],
-   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo, at ROBOTICS_PIN_TIME 2026-12-09T00:00:00Z; yourdfpy's XML parser; the open image records each file's sha256 in its own /opt/render/binaries.jsonl",
-   "licence_files": [
-    "/opt/tools/share/licenses/robotics/NOTICE.txt"
+   "note": "vendor/rough.js, web.capture and web.snapshot pages (hand-drawn strokes)"
+  },
+  {
+   "name": "rtmlib",
+   "version": "0.0.16",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "pypi:rtmlib==0.0.16",
+   "images": [
+    "render-box"
    ]
   },
   {
-   "name": "h5py",
-   "version": "3.16.0",
+   "name": "rtree",
+   "version": "1.4.1",
    "sha256": null,
-   "spdx": "BSD-3-Clause",
-   "source": "pypi:h5py==3.16.0",
+   "spdx": "MIT",
+   "source": "pypi:rtree==1.4.1",
    "images": [
     "render-box"
    ],
-   "note": "sound.spatial reads SOFA files (HDF5) with it in /opt/tools/venv; the wheel bundles libhdf5 (BSD-3-Clause); the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
+   "note": "the light set: trimesh's spatial index for mesh.collision; in /opt/tools/gfx; the wheel bundles libspatialindex (MIT)"
   },
   {
-   "name": "pd",
-   "version": "0.55.2 (apt puredata-core)",
+   "name": "satori",
+   "version": "0.63.2",
+   "sha256": null,
+   "spdx": "MPL-2.0",
+   "source": "npm:satori@0.63.2",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "scenedetect",
+   "version": "0.7.3",
    "sha256": null,
    "spdx": "BSD-3-Clause",
-   "source": "apt:puredata-core",
+   "source": "pypi:scenedetect==0.7.3",
    "images": [
     "render-box"
    ],
-   "note": "sound.patch: Pure Data vanilla, puredata-core alone with --no-install-recommends; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
+   "note": "the light set: in the image for sandbox.run, no engine operation of its own; in /opt/tools/venv with --no-deps, reusing that venv's opencv-contrib-python (its opencv-python requirement is left unmet on purpose); click 8.5.1 (BSD-3-Clause), platformdirs 4.14.8 (MIT) and tqdm 4.70.1 (MPL-2.0 AND MIT) beside it"
+  },
+  {
+   "name": "scikit-image",
+   "version": "0.26.0",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "pypi:scikit-image==0.26.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set (Real2Sim): in the open and hosted images, in /opt/tools/venv for worker/real2sim.py (real2sim.reconstruct, measure.xray, real2sim.fit_pose, real2sim.fit_light); installed with --no-deps at uv's cutoff 2026-12-10T12:00:00Z; with networkx 3.6, imageio 2.38.2, tifffile 2025.12.12 and lazy-loader 0.4; measured 30 MB; measure.xray's Canny edges",
+   "licence_files": [
+    "/opt/tools/share/licenses/real2sim/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "scikit-learn",
+   "version": "1.9.1",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "pypi:scikit-learn==1.9.1",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set: in the image for sandbox.run, no engine operation of its own; in /opt/tools/ml, librosa's dependency"
+  },
+  {
+   "name": "scipy",
+   "version": "1.18.1",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "pypi:scipy==1.18.1",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set: trimesh's graph and hull routines for mesh.collision; in /opt/tools/gfx (the wheel bundles OpenBLAS, BSD-3-Clause, and libgfortran, GPL-3.0-or-later WITH GCC-exception-3.1)"
+  },
+  {
+   "name": "sea-raft-code",
+   "version": "9137517b",
+   "sha256": "4bb02c831f04b16a27fd016c8bb4ecfcf5834ea88f40e84fac9d2555864d5979",
+   "spdx": "BSD-3-Clause",
+   "source": "https://codeload.github.com/princeton-vl/SEA-RAFT/tar.gz/9137517ba24e628442aec097d3afe71d03503b75",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "selfies",
+   "version": "2.2.0",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "pypi:selfies==2.2.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "chem.run: in /opt/tools/chem; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
+  },
+  {
+   "name": "sentencepiece",
+   "version": "0.2.3",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "pypi:sentencepiece==0.2.3",
+   "images": [
+    "render-box"
+   ],
+   "note": "wave two (python_media): in the image for sandbox.run, no engine operation of its own; in /opt/tools/ml, SpeechBrain's dependency; the wheel bundles GCC's libgomp (GPL-3.0-or-later WITH GCC-exception-3.1, as torch's does) and carries no licence file, so the Apache text ships with the ECAPA weights' note",
+   "licence_files": [
+    "/opt/tools/models/spkrec-ecapa-voxceleb/LICENSE-APACHE",
+    "/opt/tools/models/spkrec-ecapa-voxceleb/NOTICE.txt"
+   ]
   },
   {
    "name": "sfizz_render",
@@ -2352,35 +2279,74 @@
    "note": "music.render's lib: instruments: built in the image from the release tarball (sha256 a9339eac7620d7f0f6b44bdfe860680fab73e66efad4b5f15b21198dd9436822), static; bundled code and texts in images/licenses/sfizz/NOTICE.txt; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
   },
   {
-   "name": "surgepy",
-   "version": "1.3.4",
+   "name": "sgp4",
+   "version": "2.27",
    "sha256": null,
-   "spdx": "GPL-3.0-or-later",
-   "source": "git+https://github.com/surge-synthesizer/surge@f7b97c682ade0b87da85ca5968b63d5c7c98e68d",
+   "spdx": "MIT",
+   "source": "pypi:sgp4==2.27",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "shaka-packager",
+   "version": "3.9.3",
+   "sha256": "7a3cf35ad146fd7810b4ededab363c8a3e6121d1b2c8391f53863126186f9ee6",
+   "spdx": "BSD-3-Clause",
+   "source": "https://github.com/shaka-project/shaka-packager/releases/download/v3.9.3/packager-linux-x64 (arm64: packager-linux-arm64 of the same release)",
    "images": [
     "render-box"
    ],
-   "note": "music.render's surge: instruments: Surge XT's Python module built from release_xt_1.3.4 with its submodules (common.sh render_stage_surge, the surgepy target only) into /opt/tools/surge; run only as its own program (worker/surge_xt_render.py); bundles JUCE 7.0.12 (ISC core, GPL-3.0 dsp and audio_formats, not AGPL) and MIT, BSD and 0BSD libraries, texts in /opt/tools/surge/licenses; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
-  },
-  {
-   "name": "fmpy",
-   "version": "0.3.32",
-   "sha256": null,
-   "spdx": "BSD-2-Clause",
-   "source": "pypi:fmpy==0.3.32",
-   "images": [
-    "render-box"
+   "note": "wave two (cli_tools): in the image for sandbox.run, no engine operation of its own; the static packager executable at /opt/tools/bin/packager (DASH and HLS packaging and encryption, no encoder); sha256 is the amd64 binary's (10289600 bytes), arm64 d3a50cecc139b54435be1bbbfba5c0ea822d9e1e7edc3531f7821fba65ceebb0 (9741480 bytes); statically linked third-party code is permissive (Apache-2.0, MIT, BSD-3-Clause, curl, libpng, Zlib) and each library's licence file, at the submodule commit the tag pins, is fetched by size and sha256 into /opt/tools/share/licenses/shaka-packager/; the GPL Mongoose test server is not linked; measured 10.3 MB (amd64), 9.7 MB (arm64)",
+   "licence_files": [
+    "/opt/tools/share/licenses/shaka-packager/LICENSE",
+    "/opt/tools/share/licenses/shaka-packager/NOTICE.txt",
+    "/opt/tools/share/licenses/shaka-packager/abseil-cpp-LICENSE",
+    "/opt/tools/share/licenses/shaka-packager/c-ares-LICENSE.md",
+    "/opt/tools/share/licenses/shaka-packager/curl-COPYING",
+    "/opt/tools/share/licenses/shaka-packager/json-LICENSE.MIT",
+    "/opt/tools/share/licenses/shaka-packager/libpng-LICENSE",
+    "/opt/tools/share/licenses/shaka-packager/libwebm-LICENSE.TXT",
+    "/opt/tools/share/licenses/shaka-packager/libwebm-PATENTS.TXT",
+    "/opt/tools/share/licenses/shaka-packager/libxml2-Copyright",
+    "/opt/tools/share/licenses/shaka-packager/mbedtls-LICENSE",
+    "/opt/tools/share/licenses/shaka-packager/mimalloc-LICENSE",
+    "/opt/tools/share/licenses/shaka-packager/protobuf-LICENSE",
+    "/opt/tools/share/licenses/shaka-packager/zlib-LICENSE"
    ]
   },
   {
-   "name": "py360convert",
-   "version": "1.0.4",
+   "name": "sharp",
+   "version": "0.35.5",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "npm:sharp@0.35.5",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set: in the image for sandbox.run, no engine operation of its own; a dependency of @gltf-transform/cli 4.5.1, in /opt/tools/gltf"
+  },
+  {
+   "name": "sharp-libvips",
+   "version": "1.3.4",
+   "sha256": null,
+   "spdx": "LGPL-3.0-or-later",
+   "source": "npm:@img/sharp-libvips-linux-x64@1.3.4 (arm64: @img/sharp-libvips-linux-arm64@1.3.4)",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set: in the image for sandbox.run, no engine operation of its own; sharp's prebuilt libvips, a separate shared library in its own npm package that sharp loads at run time (dynamically linked); its package folder holds the licence texts of the libraries it is built with"
+  },
+  {
+   "name": "silero-vad",
+   "version": "6.3",
    "sha256": null,
    "spdx": "MIT",
-   "source": "pypi:py360convert==1.0.4",
+   "source": "pypi:silero-vad==6.3",
    "images": [
     "render-box"
-   ]
+   ],
+   "note": "wave two (python_media): in the image for sandbox.run, no engine operation of its own; in /opt/tools/ml with --no-deps (torch and packaging are the venv's; the [audio] extra is left out, read audio with soundfile); its JIT and ONNX models are inside the wheel, under the same MIT licence"
   },
   {
    "name": "skia-pathops",
@@ -2393,43 +2359,138 @@
    ]
   },
   {
-   "name": "picosvg",
-   "version": "0.23.0",
-   "sha256": null,
-   "spdx": "Apache-2.0",
-   "source": "pypi:picosvg==0.23.0",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "absl-py",
-   "version": "2.5.1",
-   "sha256": null,
-   "spdx": "Apache-2.0",
-   "source": "pypi:absl-py==2.5.1",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "poselib",
-   "version": "2.0.5",
+   "name": "soundfile",
+   "version": "0.14.0",
    "sha256": null,
    "spdx": "BSD-3-Clause",
-   "source": "pypi:poselib==2.0.5",
+   "source": "pypi:soundfile==0.14.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set: in the image for sandbox.run, no engine operation of its own; in /opt/tools/ml; the wheel bundles libsndfile (LGPL-2.1-or-later), a separate shared library loaded at run time with cffi"
+  },
+  {
+   "name": "soxr",
+   "version": "1.1.0",
+   "sha256": null,
+   "spdx": "LGPL-2.1-or-later",
+   "source": "pypi:soxr==1.1.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set: in the image for sandbox.run, no engine operation of its own; in /opt/tools/ml; python-soxr's extension module with libsoxr (LGPL-2.1-or-later) built in; source at https://github.com/dofuuz/python-soxr"
+  },
+  {
+   "name": "spark",
+   "version": "2.4.0",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "npm:@sparkjsdev/spark@2.4.0",
    "images": [
     "render-box"
    ]
   },
   {
-   "name": "pyoxipng",
-   "version": "9.1.1",
+   "name": "spectral_film_lut",
+   "version": "0.18.14",
    "sha256": null,
    "spdx": "MIT",
-   "source": "pypi:pyoxipng==9.1.1",
+   "source": "pypi:spectral_film_lut==0.18.14",
    "images": [
     "render-box"
+   ]
+  },
+  {
+   "name": "speechbrain",
+   "version": "1.1.2",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "pypi:speechbrain==1.1.2",
+   "images": [
+    "render-box"
+   ],
+   "note": "wave two (python_media): in the image for sandbox.run, no engine operation of its own; in /opt/tools/ml with --no-deps, with hyperpyyaml 1.2.3 (Apache-2.0), ruamel.yaml 0.18.17 and ruamel.yaml.clib 0.2.15 (MIT; the clib's licence text ships with the ECAPA weights' note); torch, torchaudio and the rest are the venv's"
+  },
+  {
+   "name": "spyrmsd",
+   "version": "0.9.0",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:spyrmsd==0.9.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "chem.measure's symmetry-corrected RMSD: in /opt/tools/chem; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
+  },
+  {
+   "name": "style-dictionary",
+   "version": "5.8.0",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "npm:style-dictionary@5.8.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "tokens.build runs its CLI in the image's Node; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
+  },
+  {
+   "name": "supercollider-scsynth",
+   "version": "1:3.13.0+repack-1ubuntu3",
+   "sha256": null,
+   "spdx": "GPL-3.0-or-later",
+   "source": "apt:supercollider-server=1:3.13.0+repack-1ubuntu3",
+   "images": [
+    "render-box"
+   ],
+   "note": "wave two (cli_tools): in the image for sandbox.run, no engine operation of its own; FLAGGED: GPL-3.0-or-later, a separately invoked program only: /usr/bin/scsynth, run non-real-time (an OSC score in, a sound file out); shipped linked with GPL libraries (libfftw3-single3, libzita-alsa-pcmi0t64, libzita-resampler1) and pulling JACK as a package dependency: FLAGGED, jackd2 (jackd=5+nmu1, jackd2=1.9.21~dfsg-3ubuntu3), whose jackd server is GPL-2.0-or-later, is installed but never started; nothing in the image loads libscsynth in-process; no sclang, no sc3-plugins; source: Ubuntu's source package supercollider 1:3.13.0+repack-1ubuntu3; measured 9.5 MB (amd64), 11.8 MB (arm64)",
+   "licence_files": [
+    "/opt/tools/share/licenses/supercollider-scsynth/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "supervision",
+   "version": "0.32.3",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:supervision==0.32.3",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set: in the image for sandbox.run, no engine operation of its own; in /opt/tools/venv with --no-deps, on the venv's matplotlib, with scipy 1.18.1, pyyaml 6.0.3 and defusedxml 0.7.1; without PyAV (PyPI's av wheel bundles an FFmpeg with x264), so its video readers that import av do not work in the image"
+  },
+  {
+   "name": "surgepy",
+   "version": "1.3.4",
+   "sha256": null,
+   "spdx": "GPL-3.0-or-later",
+   "source": "git+https://github.com/surge-synthesizer/surge@f7b97c682ade0b87da85ca5968b63d5c7c98e68d",
+   "images": [
+    "render-box"
+   ],
+   "note": "music.render's surge: instruments: Surge XT's Python module built from release_xt_1.3.4 with its submodules (common.sh render_stage_surge, the surgepy target only) into /opt/tools/surge; run only as its own program (worker/surge_xt_render.py); bundles JUCE 7.0.12 (ISC core, GPL-3.0 dsp and audio_formats, not AGPL) and MIT, BSD and 0BSD libraries, texts in /opt/tools/surge/licenses; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
+  },
+  {
+   "name": "svg2roughjs",
+   "version": "3.2.3",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "npm:svg2roughjs@3.2.3",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "svgo",
+   "version": "4.1.0",
+   "sha256": null,
+   "spdx": "MIT AND BSD-2-Clause AND ISC AND CC0-1.0 AND BlueOak-1.0.0 AND BSD-3-Clause",
+   "source": "npm:svgo@4.1.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "wave two (web_libs): in the image for sandbox.run, no engine operation of its own; /opt/tools/svgo, started as /opt/tools/bin/svgo; the installed tree must equal images/open/wave2/web_libs-trees.txt (19 packages)",
+   "licence_files": [
+    "/opt/tools/share/licenses/web-libs/NOTICE.txt"
    ]
   },
   {
@@ -2453,91 +2514,132 @@
    ]
   },
   {
-   "name": "pyroomacoustics",
-   "version": "0.11.0",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "pypi:pyroomacoustics==0.11.0",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "noisereduce",
-   "version": "3.0.3",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "pypi:noisereduce==3.0.3",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "tqdm",
-   "version": "4.70.1",
-   "sha256": null,
-   "spdx": "MPL-2.0 AND MIT",
-   "source": "pypi:tqdm==4.70.1",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "joblib",
-   "version": "1.6.0",
+   "name": "tactile-js",
+   "version": "1.0.0",
    "sha256": null,
    "spdx": "BSD-3-Clause",
-   "source": "pypi:joblib==1.6.0",
+   "source": "npm:tactile-js@1.0.0",
    "images": [
     "render-box"
    ]
   },
   {
-   "name": "cloudpickle",
-   "version": "3.1.3",
+   "name": "tblite",
+   "version": "0.8.0",
    "sha256": null,
-   "spdx": "BSD-3-Clause",
-   "source": "pypi:cloudpickle==3.1.3",
+   "spdx": "LGPL-3.0-or-later",
+   "source": "pypi:tblite==0.8.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "chem.run's engine xtb (GFN2-xTB), imported as a library in /opt/tools/chem; amd64 only (no Linux arm64 wheel); the open image records each file's sha256 in its own /opt/render/binaries.jsonl (the amd64 image only: the arm64 image skips it)"
+  },
+  {
+   "name": "tesseract-ocr",
+   "version": "apt snapshot 20261110T230000Z",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "apt:tesseract-ocr",
    "images": [
     "render-box"
    ]
   },
   {
-   "name": "pillow-lut",
-   "version": "1.1.0",
+   "name": "texlive",
+   "version": "apt snapshot 20261110T230000Z",
+   "sha256": null,
+   "spdx": "LPPL-1.3c",
+   "source": "apt:texlive-latex-base",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "theatre-core",
+   "version": "0.7.2",
+   "sha256": null,
+   "spdx": "Apache-2.0 AND MIT",
+   "source": "npm:@theatre/core@0.7.2 + @theatre/dataverse@0.7.2 (esbuild 0.28.2 bundle)",
+   "images": [
+    "render-box"
+   ],
+   "note": "wave two (web_libs): in the image for sandbox.run, no engine operation of its own; /opt/tools/vendor/theatre/theatre-core.bundle.mjs: @theatre/core, @theatre/dataverse (Apache-2.0) and lodash-es (MIT) in one ES module (esbuild 0.28.2 at build time); keyframes come as hand-written state JSON. @theatre/studio, the editor, is AGPL-3.0-only and is never installed (the build fails if it is)",
+   "licence_files": [
+    "/opt/tools/share/licenses/web-libs/NOTICE.txt",
+    "/opt/tools/vendor/theatre/THIRD-PARTY-LICENSES.txt"
+   ]
+  },
+  {
+   "name": "thorvg-python",
+   "version": "1.1.3",
+   "sha256": null,
+   "spdx": "LGPL-2.1-only AND MIT",
+   "source": "pypi:thorvg-python==1.1.3",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set: in the image for sandbox.run, no engine operation of its own; in /opt/tools/gfx. The bindings are LGPL-2.1 (the wheel's licence file); the ThorVG 1.0.4 library they load at run time with ctypes (libthorvg-1.so, a separate file in the package, dynamically loaded) is MIT",
+   "licence_files": [
+    "/opt/tools/share/licenses/thorvg/LICENSE-THORVG",
+    "/opt/tools/share/licenses/thorvg/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "three",
+   "version": "0.147.0",
    "sha256": null,
    "spdx": "MIT",
-   "source": "pypi:pillow-lut==1.1.0",
+   "source": "npm:three@0.147.0",
    "images": [
     "render-box"
    ]
   },
   {
-   "name": "pmtiles",
-   "version": "3.8.2",
-   "sha256": null,
-   "spdx": "BSD-3-Clause",
-   "source": "pypi:pmtiles==3.8.2",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "pixi-dragonbones-runtime",
-   "version": "8.0.3",
+   "name": "three-0.187.0",
+   "version": "0.187.0",
    "sha256": null,
    "spdx": "MIT",
-   "source": "npm:pixi-dragonbones-runtime@8.0.3",
+   "source": "npm:three@0.187.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "wave two (web_libs): in the image for sandbox.run, no engine operation of its own; /opt/tools/vendor/three-0.187.0/ (three.module.js and the three.core.js it imports), the three that three-mesh-bvh, the React Three Fiber bundles and postprocessing import (postprocessing 6.39.6 accepts three below 0.188); the image's three 0.147.0 stays as /opt/tools/vendor/three.min.js; the copied files must be the bytes and sha256 images/open/wave2/web_libs-vendor.txt lists, and the npm tree they came from images/open/wave2/web_libs-trees.txt's",
+   "licence_files": [
+    "/opt/tools/share/licenses/web-libs/NOTICE.txt",
+    "/opt/tools/vendor/three-0.187.0/THIRD-PARTY-LICENSES.txt"
+   ]
+  },
+  {
+   "name": "three-gpu-pathtracer",
+   "version": "0.0.24",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "npm:three-gpu-pathtracer@0.0.24",
    "images": [
     "render-box"
    ]
   },
   {
-   "name": "spark",
-   "version": "2.4.0",
+   "name": "three-mesh-bvh",
+   "version": "0.10.0",
    "sha256": null,
    "spdx": "MIT",
-   "source": "npm:@sparkjsdev/spark@2.4.0",
+   "source": "npm:three-mesh-bvh@0.10.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "wave two (web_libs): in the image for sandbox.run, no engine operation of its own; /opt/tools/vendor/three-mesh-bvh/index.module.js, importing three 0.187.0; the copied files must be the bytes and sha256 images/open/wave2/web_libs-vendor.txt lists, and the npm tree they came from images/open/wave2/web_libs-trees.txt's",
+   "licence_files": [
+    "/opt/tools/share/licenses/web-libs/NOTICE.txt",
+    "/opt/tools/vendor/three-mesh-bvh/THIRD-PARTY-LICENSES.txt"
+   ]
+  },
+  {
+   "name": "three-module",
+   "version": "0.181.2",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "npm:three@0.181.2",
    "images": [
     "render-box"
    ]
@@ -2553,31 +2655,285 @@
    ]
   },
   {
-   "name": "three-module",
-   "version": "0.181.2",
+   "name": "three.quarks",
+   "version": "0.16.0",
    "sha256": null,
    "spdx": "MIT",
-   "source": "npm:three@0.181.2",
+   "source": "npm:three.quarks@0.16.0",
    "images": [
     "render-box"
    ]
   },
   {
-   "name": "osmnx",
-   "version": "2.2.0",
+   "name": "tomlkit",
+   "version": "0.15.3",
    "sha256": null,
    "spdx": "MIT",
-   "source": "pypi:osmnx==2.2.0",
+   "source": "pypi:tomlkit==0.15.3",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set: schema tools: in the image for sandbox.run, no engine operation of its own; in /opt/tools/gfx"
+  },
+  {
+   "name": "tone",
+   "version": "15.1.22",
+   "sha256": null,
+   "spdx": "MIT AND 0BSD",
+   "source": "npm:tone@15.1.22",
+   "images": [
+    "render-box"
+   ],
+   "note": "wave two (web_libs): in the image for sandbox.run, no engine operation of its own; /opt/tools/vendor/tone/Tone.js (UMD, global Tone); no sample sets; WebAudio is not in frame capture, so pages render with Tone.Offline; the licence covers its tree (tslib 0BSD, the rest MIT); the copied files must be the bytes and sha256 images/open/wave2/web_libs-vendor.txt lists, and the npm tree they came from images/open/wave2/web_libs-trees.txt's",
+   "licence_files": [
+    "/opt/tools/share/licenses/web-libs/NOTICE.txt",
+    "/opt/tools/vendor/tone/THIRD-PARTY-LICENSES.txt"
+   ]
+  },
+  {
+   "name": "tony-mc-mapface",
+   "version": "0f249d36",
+   "sha256": "a492a9f4dd981e05ff5f1edbf6775ac26b8c8bbeaaecc8b48207873bf46dbdf0",
+   "spdx": "MIT OR Apache-2.0",
+   "source": "https://raw.githubusercontent.com/h3r2tic/tony-mc-mapface/0f249d366c9e960aa9828818786a6d5900fd85d9/shader/tony_mc_mapface.dds",
    "images": [
     "render-box"
    ]
   },
   {
-   "name": "pyvista",
-   "version": "0.49.3",
+   "name": "torch",
+   "version": "2.14.1+cpu",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "https://download.pytorch.org/whl/cpu/torch-2.14.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl (arm64: the same wheel name with manylinux_2_28_aarch64)",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "torchaudio",
+   "version": "2.11.1+cpu",
+   "sha256": "fc050a1aeb556f8a7f5ee01531e6ae9f130aed81452da6d9052d3429e3a68d9e",
+   "spdx": "BSD-2-Clause",
+   "source": "https://download.pytorch.org/whl/cpu/torchaudio-2.11.1%2Bcpu-py3-none-manylinux_2_28_x86_64.whl (arm64: the same version's manylinux_2_28_aarch64 wheel)",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set: in the image for sandbox.run, no engine operation of its own; in /opt/tools/ml, beat_this's dependency; amd64 wheel sha256 fc050a1aeb556f8a7f5ee01531e6ae9f130aed81452da6d9052d3429e3a68d9e, arm64 684d418d5aa2c98a8dff9a4e8911825da1109cda9b9e757eaf58ff9428c4577b"
+  },
+  {
+   "name": "torchvision",
+   "version": "0.29.1+cpu",
+   "sha256": null,
+   "spdx": "BSD-3-Clause",
+   "source": "https://download.pytorch.org/whl/cpu/torchvision-0.29.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl (arm64: the same wheel name with manylinux_2_28_aarch64)",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "tqdm",
+   "version": "4.70.1",
+   "sha256": null,
+   "spdx": "MPL-2.0 AND MIT",
+   "source": "pypi:tqdm==4.70.1",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "trackers",
+   "version": "2.7.1",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "pypi:trackers==2.7.1",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set: in the image for sandbox.run, no engine operation of its own; in /opt/tools/venv with --no-deps, with jsonargparse 4.53.0 (MIT), docstring-parser 0.18.0 (MIT), pydeprecate 0.15.0 (Apache-2.0), rich 15.0.0 with markdown-it-py 4.3.0, mdurl 0.1.2 and pygments 2.21.0, and requests 2.34.2 with charset-normalizer 3.5.2, idna 3.20 and urllib3 2.8.0 (the versions /opt/tools/ml holds); it uses the venv's opencv-contrib-python (its opencv-python requirement is left unmet on purpose)"
+  },
+  {
+   "name": "transformers",
+   "version": "5.22.2",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "pypi:transformers==5.22.2",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "trimesh",
+   "version": "5.2.2",
    "sha256": null,
    "spdx": "MIT",
-   "source": "pypi:pyvista==0.49.3",
+   "source": "pypi:trimesh==5.2.2",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set: in the image for sandbox.run, no engine operation of its own; in /opt/tools/gfx"
+  },
+  {
+   "name": "ttyd",
+   "version": "1.7.4",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "apt:ttyd",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "turf",
+   "version": "7.4.0",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "npm:@turf/turf@7.4.0",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "typst",
+   "version": "0.15.1",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "https://github.com/typst/typst/releases/download/v0.15.1/typst-x86_64-unknown-linux-musl.tar.xz (arm64: https://github.com/typst/typst/releases/download/v0.15.1/typst-aarch64-unknown-linux-musl.tar.xz)",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "uharfbuzz",
+   "version": "0.57.0",
+   "sha256": null,
+   "spdx": "Apache-2.0 AND MIT-Modern-Variant",
+   "source": "pypi:uharfbuzz==0.57.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "wave two (python_media): in the image for sandbox.run, no engine operation of its own; in /opt/tools/gfx; the extension module compiles in HarfBuzz 15.0.0 (Old MIT), whose COPYING ships beside the note because the wheel carries none; the image's libharfbuzz is not used",
+   "licence_files": [
+    "/opt/tools/share/licenses/uharfbuzz/COPYING-HARFBUZZ",
+    "/opt/tools/share/licenses/uharfbuzz/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "usd-core",
+   "version": "26.11",
+   "sha256": "c412fa1d2a5dd0c7bc65484ffe34add8f3fc7b03510867e7e019bcaf06b76177",
+   "spdx": "LicenseRef-TOST-1.0",
+   "source": "https://files.pythonhosted.org/packages/68/37/01c0d76d58fc95e24d786e8399cffe352eb147e8d41dea49a923fca9c961/usd_core-26.11-cp312-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (arm64: https://files.pythonhosted.org/packages/ba/96/1cb21601562c49172b5ea2cbef7311859e6f0169836e1b6dbbae497bbbab/usd_core-26.11-cp312-none-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl)",
+   "images": [
+    "render-box"
+   ],
+   "note": "wave two (threed): in the image for sandbox.run, no engine operation of its own; OpenUSD's pxr modules in /opt/tools/gfx, installed with --no-deps (the wheel declares no dependency); sha256 is the amd64 wheel's (28776103 bytes), arm64 f546816f4a565731bb9e1e8c168b074cfb3c2f44131e18e8df926baeb52a2d5e (27722662 bytes); Tomorrow Open Source Technology License 1.0 = Apache-2.0 with Section 6 (Trademarks) changed; bundles oneTBB (Apache-2.0); no usdcat or usdview; measured 216.7 MB (amd64), 220.0 MB (arm64)",
+   "licence_files": [
+    "/opt/tools/share/licenses/usd-core/NOTICE.txt",
+    "/opt/tools/gfx/lib/python3.12/site-packages/usd_core-26.11.dist-info/licenses/LICENSE.txt"
+   ]
+  },
+  {
+   "name": "util-linux-setpriv",
+   "version": "apt snapshot 20261110T230000Z",
+   "sha256": null,
+   "spdx": "GPL-2.0-or-later",
+   "source": "apt:util-linux",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "uv",
+   "version": "0.9.5",
+   "sha256": null,
+   "spdx": "MIT OR Apache-2.0",
+   "source": "https://github.com/astral-sh/uv/releases/download/0.9.5/uv-x86_64-unknown-linux-gnu.tar.gz (arm64: https://github.com/astral-sh/uv/releases/download/0.9.5/uv-aarch64-unknown-linux-gnu.tar.gz)",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "vex",
+   "version": "0.1.0 @ 4f9d9c7ad01c8d617cb58786e1ee2de55b544178",
+   "sha256": null,
+   "spdx": "MIT AND MPL-2.0",
+   "source": "git+https://github.com/uilianks/vex@4f9d9c7ad01c8d617cb58786e1ee2de55b544178",
+   "images": [
+    "render-box"
+   ],
+   "note": "wave two (web_libs): in the image for sandbox.run, no engine operation of its own; /opt/tools/vex, started as /opt/tools/bin/vex (vector game art as code; runs its TypeScript sources with Node's type stripping); no release and not on npm: fetched by git at the commit (git checks every object against it), without its docs/ and test/ folders; the build checks its LICENSE is the MIT licence; MIT (LICENSE and NOTICE in the folder) with @resvg/resvg-js MPL-2.0",
+   "licence_files": [
+    "/opt/tools/share/licenses/web-libs/NOTICE.txt",
+    "/opt/tools/share/licenses/resvg-js/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "vhs",
+   "version": "2.0.0",
+   "sha256": "d6c9a967824f4e324194c042f40bc692dc8441c0d60028d38ec8cb6f4924293b",
+   "spdx": "MIT",
+   "source": "https://github.com/charmbracelet/vhs/releases/download/v2.0.0/vhs_2.0.0_Linux_x86_64.tar.gz",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "video-depth-anything-code",
+   "version": "v1.3.1",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "git+https://github.com/DepthAnything/Video-Depth-Anything@aa35cb905c1c62278d222452122d668f6bd597cb",
+   "images": [
+    "render-box"
+   ],
+   "note": "wave two (python_media): in the image for sandbox.run, no engine operation of its own; video_depth_anything/ and utils/util.py vendored unmodified into /opt/tools/models/video-depth-anything-small/src, each file checked against its git blob id at the tag's commit, with src/LICENSE; easydict (LGPL-3.0-only) is replaced by a five-line MIT stand-in written for the image; sha256 is the build's hash of video_depth.py",
+   "licence_files": [
+    "/opt/tools/models/video-depth-anything-small/src/LICENSE",
+    "/opt/tools/models/video-depth-anything-small/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "vizzu",
+   "version": "0.18.0",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "npm:vizzu@0.18.0",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "vmaf",
+   "version": "3.2.1",
+   "sha256": "7469083046f30fc97ebca01b06f4e4df572142e62f56fd65833c010653c5240f",
+   "spdx": "BSD-2-Clause-Patent",
+   "source": "https://github.com/Netflix/vmaf/releases/download/v3.2.1/vmaf-linux-x86_64-clang.zip (arm64: vmaf-linux-arm64-clang.zip of the same release)",
+   "images": [
+    "render-box"
+   ],
+   "note": "the light set: in the image for sandbox.run, no engine operation of its own; libvmaf's static vmaf executable at /opt/tools/bin/vmaf (the image's FFmpeg has no libvmaf filter); sha256 is the amd64 zip's, arm64 94fddd3fa6440c68664d0498eb0716ae0808e2bae2ecede767deb6a30753c74e",
+   "licence_files": [
+    "/opt/tools/share/licenses/vmaf/LICENSE",
+    "/opt/tools/share/licenses/vmaf/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "vocos",
+   "version": "451e522f7a11c3652c9522f63ea6780736d93de0",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "git+https://github.com/langtech-bsc/vocos@451e522f7a11c3652c9522f63ea6780736d93de0",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "vpype",
+   "version": "1.15.0",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "pypi:vpype==1.15.0",
    "images": [
     "render-box"
    ]
@@ -2593,340 +2949,83 @@
    ]
   },
   {
-   "name": "py-dem-bones",
-   "version": "0.13.1",
-   "sha256": null,
-   "spdx": "BSD-3-Clause",
-   "source": "pypi:py-dem-bones==0.13.1",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "basic-pitch",
-   "version": "0.4.0",
-   "sha256": null,
-   "spdx": "Apache-2.0",
-   "source": "pypi:basic-pitch==0.4.0",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "imagecorruptions",
-   "version": "1.1.2",
-   "sha256": null,
-   "spdx": "Apache-2.0",
-   "source": "git:bethgelab/imagecorruptions@c959e659c9713837d2acd7ce785a81202d4be799",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "leonardo-contrast-colors",
-   "version": "1.1.0",
-   "sha256": null,
-   "spdx": "Apache-2.0",
-   "source": "npm:@adobe/leonardo-contrast-colors@1.1.0",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "python-stretch",
-   "version": "0.3.1",
+   "name": "vtracer",
+   "version": "0.6.15",
    "sha256": null,
    "spdx": "MIT",
-   "source": "pypi:python-stretch==0.3.1",
+   "source": "pypi:vtracer==0.6.15",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "walzerjs",
+   "version": "0.2.0",
+   "sha256": "60f8f581128cbede2b4eac7c35416cb2a43b24519c5dab3b1e09122d4759e5bd",
+   "spdx": "MIT",
+   "source": "https://registry.npmjs.org/walzerjs/-/walzerjs-0.2.0.tgz",
    "images": [
     "render-box"
    ],
-   "note": "audio.stretch (Signalsmith Stretch, MIT)"
+   "note": "wave3 (v0.2.6): headless JavaScript/WASM programmatic audio and film-score synthesis engine at /opt/tools/walzer (MIT)"
   },
   {
-   "name": "c2pa-python",
-   "version": "0.39.1",
+   "name": "whisper.cpp",
+   "version": "v1.9.5",
    "sha256": null,
-   "spdx": "MIT OR Apache-2.0",
-   "source": "pypi:c2pa-python==0.39.1",
+   "spdx": "MIT",
+   "source": "git+https://github.com/ggml-org/whisper.cpp@v1.9.5",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "whisper.cpp-server",
+   "version": "v1.9.5",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "git+https://github.com/ggml-org/whisper.cpp@v1.9.5",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "xprite-pixelate",
+   "version": "0.2.3",
+   "sha256": null,
+   "spdx": "MIT",
+   "source": "npm:@xprite/pixelate@0.2.3",
    "images": [
     "render-box"
    ],
-   "note": "media.credentials"
+   "note": "image.pixel_clean recovers pixel art's grid and palette with it (its WASM inside), in the image's Node; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
   },
   {
-   "name": "kornia",
-   "version": "0.9.2",
+   "name": "xvfb",
+   "version": "apt, at least 2:21.1.12-1ubuntu1.9 (noble-updates; measured 2:21.1.12-1ubuntu1.9)",
    "sha256": null,
-   "spdx": "Apache-2.0",
-   "source": "pypi:kornia==0.9.2",
+   "spdx": "MIT AND X11",
+   "source": "apt:xvfb (with xauth=1:1.1.2-1build1, libxcursor1=1:1.2.1-1build1, libxinerama1=2:1.1.4-3build1)",
    "images": [
     "render-box"
    ],
-   "note": "image.calibrate (GeoCalib)"
+   "note": "wave two (cli_tools): in the image for sandbox.run, no engine operation of its own; the virtual display Godot's Movie Maker draws into (xvfb-run, Compatibility renderer on Mesa llvmpipe); with xauth, libxcursor1 and libxinerama1, which Godot's X11 backend loads, and apt's own dependencies (xserver-common, x11-xkb-utils, libxfont2, libxkbfile1, libxmuu1, libunwind8); X.Org MIT/X11-style permissive licences, none GPL, per each package's /usr/share/doc/<package>/copyright; measured 3.4 MB (amd64), 4.1 MB (arm64)",
+   "licence_files": [
+    "/opt/tools/godot/NOTICE.txt"
+   ]
   },
   {
-   "name": "geocalib",
-   "version": "1.0+1dedb29f94",
+   "name": "yourdfpy",
+   "version": "0.0.60",
    "sha256": null,
-   "spdx": "Apache-2.0",
-   "source": "https://github.com/cvg/GeoCalib/archive/1dedb29f94fc11b896c5f572005978aeebccd67f.tar.gz",
+   "spdx": "MIT",
+   "source": "pypi:yourdfpy==0.0.60",
    "images": [
     "render-box"
    ],
-   "note": "image.calibrate; weights pulled on demand (images/weights/geocalib-pinhole.json)"
-  },
-  {
-   "name": "opentype.js",
-   "version": "2.0.0",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "npm:opentype.js@2.0.0",
-   "images": [
-    "render-box"
-   ],
-   "note": "vendor/opentype.min.js, web.capture and web.snapshot pages"
-  },
-  {
-   "name": "roughjs",
-   "version": "4.6.6",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "npm:roughjs@4.6.6",
-   "images": [
-    "render-box"
-   ],
-   "note": "vendor/rough.js, web.capture and web.snapshot pages (hand-drawn strokes)"
-  },
-  {
-   "name": "jsbarcode",
-   "version": "3.12.3",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "npm:jsbarcode@3.12.3",
-   "images": [
-    "render-box"
-   ],
-   "note": "vendor/JsBarcode.all.min.js, web.capture and web.snapshot pages (barcodes)"
-  },
-  {
-   "name": "vizzu",
-   "version": "0.18.0",
-   "sha256": null,
-   "spdx": "Apache-2.0",
-   "source": "npm:vizzu@0.18.0",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "maplibre-gl",
-   "version": "6.18.0",
-   "sha256": null,
-   "spdx": "BSD-3-Clause",
-   "source": "npm:maplibre-gl@6.18.0",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "pmtiles-js",
-   "version": "4.5.0",
-   "sha256": null,
-   "spdx": "BSD-3-Clause",
-   "source": "npm:pmtiles@4.5.0",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "kaplay",
-   "version": "3001.0.19",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "npm:kaplay@3001.0.19",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "marp-cli",
-   "version": "4.5.1",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "npm:@marp-team/marp-cli@4.5.1",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "vhs",
-   "version": "2.0.0",
-   "sha256": "d6c9a967824f4e324194c042f40bc692dc8441c0d60028d38ec8cb6f4924293b",
-   "spdx": "MIT",
-   "source": "https://github.com/charmbracelet/vhs/releases/download/v2.0.0/vhs_2.0.0_Linux_x86_64.tar.gz",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "ttyd",
-   "version": "1.7.4",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "apt:ttyd",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "matchering",
-   "version": "2.0.6",
-   "sha256": null,
-   "spdx": "GPL-3.0-only",
-   "source": "pypi:matchering==2.0.6",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "tony-mc-mapface",
-   "version": "0f249d36",
-   "sha256": "a492a9f4dd981e05ff5f1edbf6775ac26b8c8bbeaaecc8b48207873bf46dbdf0",
-   "spdx": "MIT OR Apache-2.0",
-   "source": "https://raw.githubusercontent.com/h3r2tic/tony-mc-mapface/0f249d366c9e960aa9828818786a6d5900fd85d9/shader/tony_mc_mapface.dds",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "libmypaint",
-   "version": "apt snapshot 20261110T230000Z",
-   "sha256": null,
-   "spdx": "ISC",
-   "source": "apt:libmypaint-dev",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "mypaint-brushes",
-   "version": "apt snapshot 20261110T230000Z",
-   "sha256": null,
-   "spdx": "CC0-1.0",
-   "source": "apt:mypaint-brushes",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "sea-raft-code",
-   "version": "9137517b",
-   "sha256": "4bb02c831f04b16a27fd016c8bb4ecfcf5834ea88f40e84fac9d2555864d5979",
-   "spdx": "BSD-3-Clause",
-   "source": "https://codeload.github.com/princeton-vl/SEA-RAFT/tar.gz/9137517ba24e628442aec097d3afe71d03503b75",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "qrcode",
-   "version": "8.2",
-   "sha256": null,
-   "spdx": "BSD-3-Clause",
-   "source": "pypi:qrcode==8.2",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "llvmlite",
-   "version": "0.50.0",
-   "sha256": null,
-   "spdx": "BSD-2-Clause AND Apache-2.0 WITH LLVM-exception",
-   "source": "pypi:llvmlite==0.50.0",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "numba",
-   "version": "0.68.1",
-   "sha256": null,
-   "spdx": "BSD-2-Clause",
-   "source": "pypi:numba==0.68.1",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "spectral_film_lut",
-   "version": "0.18.14",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "pypi:spectral_film_lut==0.18.14",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "vocos",
-   "version": "451e522f7a11c3652c9522f63ea6780736d93de0",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "git+https://github.com/langtech-bsc/vocos@451e522f7a11c3652c9522f63ea6780736d93de0",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "satori",
-   "version": "0.63.2",
-   "sha256": null,
-   "spdx": "MPL-2.0",
-   "source": "npm:satori@0.63.2",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "three.quarks",
-   "version": "0.16.0",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "npm:three.quarks@0.16.0",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "quarks.core",
-   "version": "0.16.0",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "npm:quarks.core@0.16.0",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "three-gpu-pathtracer",
-   "version": "0.0.24",
-   "sha256": null,
-   "spdx": "MIT",
-   "source": "npm:three-gpu-pathtracer@0.0.24",
-   "images": [
-    "render-box"
-   ]
-  },
-  {
-   "name": "gstreamer",
-   "version": "apt snapshot 20261110T230000Z",
-   "sha256": null,
-   "spdx": "LGPL-2.1-or-later",
-   "source": "apt:gstreamer1.0-plugins-base gstreamer1.0-plugins-good",
-   "images": [
-    "render-box"
+   "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo; URDF loading and forward kinematics; with lxml 6.2.1 (BSD-3-Clause) and six 1.17.0 (MIT)",
+   "licence_files": [
+    "/opt/tools/share/licenses/robotics/NOTICE.txt"
    ]
   },
   {

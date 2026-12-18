@@ -1295,6 +1295,13 @@ def _members(raw: Any, spec: Any) -> dict[str, Any]:
     return dict(members)
 
 
+def _normalize_op_params(spec: Any, params: Mapping[str, Any]) -> dict[str, Any]:
+    out = dict(params)
+    if spec.name == "physics.control" and out.get("frames") is False:
+        out.pop("frames", None)
+    return out
+
+
 def validate_call(body: Any, op_table: Mapping[str, Any], tenant: Tenant, *, staging_host: str,
                   images: Mapping[str, Sequence[str]], world: WorldLoad | None = None,
                   world_inputs: Sequence[Input] = (), issued: Issued = None) -> RenderCall | RenderRefusal:
@@ -1343,7 +1350,7 @@ def _validate(body: Any, op_table: Mapping[str, Any], tenant: Tenant, staging_ho
     count = spec.slot_count if joined(spec, items) else (len(items) or 1) * spec.slot_count
     slots = _slots(body.get("outputs"), count, {staging_host, *tenant.blob_hosts}, issued)
     return RenderCall(op=spec.name, op_version=spec.version, idempotency_key=body["idempotency_key"], inputs=inputs,
-                      params=dict(params), members=members, wall_s=wall_s, priority=_priority(body.get("priority"), tenant),
+                      params=_normalize_op_params(spec, params), members=members, wall_s=wall_s, priority=_priority(body.get("priority"), tenant),
                       slots=slots, hold_s=hold_s, image_id=_image(body.get("image_id"), spec, images),
                       tag=_tag(body.get("tag")), items=items, scope=_tag(body.get("scope"), "scope"),
                       keep_warm_s=keep_warm_s, deadline_s=_deadline(body.get("limits")),
@@ -1655,14 +1662,19 @@ def validate_session_call(body: Any, op_table: Mapping[str, Any], tenant: Tenant
                               slots=slots, tag=session.tag, items=(), session_id=session.session_id,
                               actor=_tag(body.get("actor"), "actor"))
         if family["kind"] == "model":
-            inputs = _inputs(body.get("inputs"), required=True, issued=issued)
-            check_params(spec, params, {i.name for i in inputs}, required=True)
+            raw_inputs = body.get("inputs")
+            if spec.name == "physics.control" and not raw_inputs:
+                inputs = ()
+                check_params(spec, params, set(), required=False)
+            else:
+                inputs = _inputs(raw_inputs, required=True, issued=issued)
+                check_params(spec, params, {i.name for i in inputs}, required=True)
             if body.get("items") is not None:
                 raise _bad(f"a {spec.name} session runs one call at a time on its models; send each as its own call")
             wall_s, _ = _limits(body.get("limits"), spec, None, hold=False)
             slots = _slots(body.get("outputs"), spec.slot_count, {staging_host, *tenant.blob_hosts}, issued)
             return RenderCall(op=spec.name, op_version=spec.version, idempotency_key=body["idempotency_key"],
-                              inputs=inputs, params=dict(params), members={}, wall_s=wall_s, priority=session.priority,
+                              inputs=inputs, params=_normalize_op_params(spec, params), members={}, wall_s=wall_s, priority=session.priority,
                               slots=slots, tag=session.tag, items=(), session_id=session.session_id,
                               actor=_tag(body.get("actor"), "actor"))
         if body.get("inputs"):

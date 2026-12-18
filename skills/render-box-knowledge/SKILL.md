@@ -7,7 +7,7 @@ description: "Query the free, zero-login SuperDirector Knowledge MCP (https://su
 
 Render Box ships as a lean (~12 MB) offline Apache-2.0 engine with 4 basic usage skills so every local render runs with zero login and zero network calls.
 
-All 178 deep, creative, and detailed craft skills (Blender, three.js, GLSL, Manim, audio, sound synthesis, identity, vision measurement, procedural generation, photoreal/UGC/TVC pipelines), creative production guides, visual styles, verified methods, benchmark sheets, and robotics/simulation routes live in the free, zero-login Knowledge MCP:
+All 188 deep, creative, and detailed craft skills (Blender, three.js, GLSL, Manim, audio, sound synthesis, identity, vision measurement, procedural generation, photoreal/UGC/TVC pipelines), creative production guides, visual styles, verified methods, benchmark sheets, and robotics/simulation routes live in the free, zero-login Knowledge MCP:
 
 - **Environment Variable:** `RENDER_KNOWLEDGE_MCP_URL` (defaults to `https://superdirector.app/mcp/knowledge`; replace with any `http(s)` Knowledge MCP URL, or set `RENDER_KNOWLEDGE_MCP_URL=off` / `""` for strict offline mode)
 - **Default Endpoint:** `https://superdirector.app/mcp/knowledge`

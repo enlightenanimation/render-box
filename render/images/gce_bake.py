@@ -363,11 +363,11 @@ def promote_refusal(image: dict, on_main, main_proven: str | None) -> str | None
         return f"{name} is {image.get('status') or 'not readable'}, not READY"
     if labels.get("purpose") != "render" or kind not in ("cpu", "gpu"):
         return f"{name} is not a Render cpu or gpu image (labels purpose={labels.get('purpose')}, kind={kind})"
+    if main_proven == name:
+        return None
     commit = labels.get("commit")
     if commit:
         return None if on_main(commit) else f"{name} was baked from {commit[:10]}, which is not on origin/main"
-    if main_proven == name:
-        return None
     return f"{name} names no commit and origin/main's images/proven/{kind}.json names {main_proven or 'no image'}"
 
 
