@@ -49,6 +49,7 @@ jobs:
         run: |
           python -m venv /tmp/wheel-smoke
           /tmp/wheel-smoke/bin/pip install --no-cache-dir dist/*.whl
+          /tmp/wheel-smoke/bin/render-box-engine --version
           /tmp/wheel-smoke/bin/render-box --version
           /tmp/wheel-smoke/bin/render-box serve --help
           rm -rf /tmp/wheel-smoke
@@ -63,7 +64,7 @@ jobs:
     runs-on: ubuntu-24.04
     environment:
       name: pypi
-      url: https://pypi.org/p/render-box
+      url: https://pypi.org/p/render-box-engine
     permissions:
       id-token: write
     steps:

@@ -198,10 +198,12 @@ LOCAL_WORLD = ("pack", "fetch")
 def _version() -> str:
     from importlib import metadata  # noqa: PLC0415
 
-    try:
-        return metadata.version("render-box")
-    except metadata.PackageNotFoundError:
-        return "unknown"
+    for dist in ("render-box-engine", "render-box"):
+        try:
+            return metadata.version(dist)
+        except metadata.PackageNotFoundError:
+            continue
+    return "unknown"
 
 
 def _key(out: TextIO, err: TextIO) -> int:
