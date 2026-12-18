@@ -8,7 +8,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "render-box"
+name = "render-box-engine"
 version = "0.2.5"
 description = "Self-hosted media rendering with Blender, FFmpeg, web capture, and Typst over HTTP, MCP, and CLI."
 readme = "README.md"
@@ -30,6 +30,7 @@ classifiers = [
 [project.scripts]
 render = "render.cli:entry"
 render-box = "render.cli:entry"
+render-box-engine = "render.cli:entry"
 
 [project.urls]
 Repository = "https://github.com/enlightenanimation/render-box"

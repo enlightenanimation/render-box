@@ -34,7 +34,7 @@ AI agents call it over HTTP or MCP to make films, images, documents, 3D models, 
 **1 · Start the lean engine in one command (`uvx`).** Setup asks before each download and prints the licence of what it fetches.
 
 ```bash
-uvx render-box setup --only typst fonts && uvx render-box serve
+uvx render-box-engine setup --only typst fonts && uvx render-box-engine serve
 ```
 
 Install the 4 basic usage Render Box agent skills into your coding agent:
@@ -68,7 +68,7 @@ See [Self-hosting](docs/self-hosting.md) for the full Ubuntu + FFmpeg + Chromium
 **2 · Get a local key for your agent.** In a second terminal:
 
 ```bash
-export RENDER_KEY="$(uvx render-box key)"
+export RENDER_KEY="$(uvx render-box-engine key)"
 ```
 
 **3 · (Recommended) Connect the free SuperDirector Knowledge MCP.** `render setup` and `render serve` default `RENDER_KNOWLEDGE_MCP_URL` to `https://superdirector.app/mcp/knowledge` (zero login, strictly read-only). Connect it to your agent for all **178 deep, creative, detailed craft skills**, creative production guides, and 2,600+ verified style, audio, and multi-tool recipes — or replace the URL with your own server via `RENDER_KNOWLEDGE_MCP_URL` (or `off` for strict air-gapped use):
