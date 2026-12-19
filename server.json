@@ -1,0 +1,54 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "app.superdirector/render-box",
+  "title": "Render Box",
+  "description": "Headless render server for AI agents: films, images, 3D, audio and docs with Blender and FFmpeg.",
+  "websiteUrl": "https://superdirector.app/render",
+  "repository": {
+    "url": "https://github.com/enlightenanimation/render-box",
+    "source": "github"
+  },
+  "version": "0.2.7",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "render-box-engine",
+      "version": "0.2.7",
+      "runtimeHint": "uvx",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "serve"
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "RENDER_PORT",
+          "description": "Port the engine listens on (127.0.0.1).",
+          "default": "8080",
+          "format": "number"
+        }
+      ],
+      "transport": {
+        "type": "streamable-http",
+        "url": "http://127.0.0.1:{RENDER_PORT}/render/mcp",
+        "headers": [
+          {
+            "name": "Authorization",
+            "description": "The engine's key: run `uvx render-box-engine key`.",
+            "value": "Bearer {render_key}",
+            "isRequired": true,
+            "variables": {
+              "render_key": {
+                "description": "Key printed by `uvx render-box-engine key`.",
+                "isRequired": true,
+                "isSecret": true
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
