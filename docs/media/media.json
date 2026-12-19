@@ -655,6 +655,32 @@
       "film": "swiss-world-merge",
       "cut": "0 to 10 s of swiss-world-merge-720.mp4 (the file on release showcase-v0.2.2), animated WebP, picture only, RIFF metadata stripped",
       "render": "hosted Render Box, 15 December 2026: rc_7795790c67d14fd9 (web.snapshot), rc_b8f3a74ad2dde77e (measure.layout), rc_ffd25d0505bca917 (web.capture), rc_191f1322593477e6 (sandbox.run audio/mux/WebP), verified by rc_02d52b5f80f421d2 (media.verify)"
+    },
+    "readme-founder.webp": {
+      "sha256": "eca972c2dfb760ebad870d59712aa922c410130c83921e8a86054612588901f2",
+      "what": "A founder points to his app on a laptop.",
+      "render": "Superdirector landing page, cv-app-founder. Generated creator cover with a fictional subject. Original WebP."
+    },
+    "readme-unboxing.webp": {
+      "sha256": "dfe4def65b8c8befec555b1efe4079c310fa41e12239a30a96c9f4941c536cff",
+      "what": "A woman opens a delivery on camera.",
+      "render": "Superdirector landing page, cv-unboxing-woman. Generated creator cover with a fictional subject. Original WebP."
+    },
+    "readme-street.webp": {
+      "sha256": "c624f65c16971d2761a51f78aae508333ad404e951e071419c5260a89738668f",
+      "what": "A passerby answers a question about his morning routine.",
+      "render": "Superdirector landing page, cv-street-interview. Generated creator cover with a fictional subject. Original WebP."
+    },
+    "readme-trail.webp": {
+      "sha256": "c4e553155606799b18feeed7ba9f6c699bb2d6f648d614ffa573185ef3ae3304",
+      "what": "A hiker records a trail diary in the fog.",
+      "render": "Superdirector landing page, cv-hiker. Generated creator cover with a fictional subject. Original WebP."
+    },
+    "readme-rooftop.webp": {
+      "sha256": "d73cc5aaf7e202c4f8340af793692a9b1644cef01679d8623a1494e7c2933914",
+      "film": "Rooftop teaser",
+      "cut": "3.25 to 5 s, then 0 to 3.25 s. Animated WebP, 480×270 at 12 fps, picture only.",
+      "render": "Superdirector landing page cut of the talking-to-camera and previs-to-footage tutorials. Render Box staged the rooftop in Blender. A video model generated the fictional presenter."
     }
   }
 }
