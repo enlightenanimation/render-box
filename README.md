@@ -1,10 +1,11 @@
+<!-- mcp-name: app.superdirector/render-box -->
 <div align="center">
 
 <img src="docs/media/duck-mark.webp" width="160" alt="The rubber duck from Rain in a circle, with the gold Enlighten Animation mark on a small dark badge at its lower right">
 
 # Render Box: bridge discrete LLMs to the continuous visual world
 
-### Render Box v0.2.6 is a lean (~12 MB) Apache-2.0 headless render server for AI agents.
+### Render Box v0.2.7 is a lean (~12 MB) Apache-2.0 headless render server for AI agents.
 
 AI agents call it over HTTP or MCP to make films, images, documents, 3D models, audio and simulations with Blender, FFmpeg, Typst, Chromium, Manim, GLSL, three.js and physics engines.<br>
 **Runs 100% offline with zero login and zero network calls.**<br>

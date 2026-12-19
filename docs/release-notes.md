@@ -1,5 +1,9 @@
 # Release notes
 
+## v0.2.7 (2026-12-19)
+
+- **Official MCP Registry listing**: Render Box is listed as `app.superdirector/render-box`. `server.json` at the repository root describes the PyPI package `render-box-engine` and its local MCP endpoint `http://127.0.0.1:<RENDER_PORT>/render/mcp`. No engine change.
+
 ## v0.2.6 (2026-12-18)
 
 - **Wave 3 Permissive OSS Toolpack (CPU + GPU + Blender)**: added SHA-256-pinned `bonedry` (MIT Rust headless rigging/kinematics), `hypbr` (MIT 500-material seamless PBR synthesizer), `partfit` (Apache-2.0 multi-part 3D assembly), `walzerjs` (MIT programmatic JS/WASM audio scoring), `ply2d` (MIT 2.5D pixel-art sprite-stacking), `lumenshaders` (MIT WebGL2 shader studio), `handcraft` (MIT 64 60fps hand animations + `worker/blender_handcraft.py` in `render-box-blender`), `reverse-animate-anything` (MIT universal 3D animation retargeting), and GPU `kinesia` (CC0-1.0 multi-person monocular 3D mocap).
