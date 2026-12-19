@@ -1,32 +1,52 @@
 <!-- mcp-name: app.superdirector/render-box -->
-<div align="center">
+<h1 align="center"><img src="docs/media/readme-hero.svg" width="100%" alt="Superdirector Render Box. Parallel rendering for AI agents."></h1>
 
-<img src="docs/media/duck-mark.webp" width="84" alt="Render Box rubber duck">
+<p align="center">
+  <strong>Animate in Blender, check the frames, and cut with FFmpeg.</strong><br>
+  Render Box is an open-source engine your AI can run locally over MCP, HTTP, or the command line.
+</p>
 
-# Render Box
+<p align="center">
+  <a href="#quick-start"><img src="docs/media/readme-local.svg" width="142" alt="Run locally"></a>&nbsp;
+  <a href="#free-superdirector-knowledge-mcp"><img src="docs/media/readme-connect.svg" width="178" alt="Connect your AI"></a>
+</p>
 
-**An open-source render engine for AI agents**
-
-Direct a camera in Blender, animate a shader, or cut a film with FFmpeg.<br>
-Your agent can preview a shot, change one detail, and keep both versions.
-
-[**Run locally**](#quick-start) &nbsp; · &nbsp; [**Connect with Superdirector**](https://superdirector.app/render) &nbsp; · &nbsp; [**Explore the films**](#films)
-
+<p align="center">
 <a href="examples/rain/README.md"><img src="docs/media/rain-boots.webp" width="32%" alt="Rain, a 3D short in which yellow boots stop a rubber duck at a storm drain"></a>
 <a href="https://github.com/enlightenanimation/render-box/releases/tag/showcase-v0.2.2"><img src="docs/media/loop-chromatic-caustics.webp" width="32%" alt="Chromatic Caustics, a GLSL shader that casts colored light through a twisting glass knot"></a>
 <a href="https://github.com/enlightenanimation/render-box/releases/tag/showcase-v0.2.2"><img src="docs/media/loop-pixel-harbor-night.webp" width="32%" alt="Pixel Harbor Night, a pixel animation of a ferry crossing a moonlit harbor"></a>
+</p>
 
-<sub><a href="examples/rain/README.md">Rain</a> · Blender &nbsp;&nbsp; / &nbsp;&nbsp; <a href="https://github.com/enlightenanimation/render-box/releases/tag/showcase-v0.2.2">Chromatic Caustics</a> · GLSL &nbsp;&nbsp; / &nbsp;&nbsp; <a href="https://github.com/enlightenanimation/render-box/releases/tag/showcase-v0.2.2">Pixel Harbor Night</a> · Pixel art</sub>
+<p align="center"><a href="examples/rain/README.md">Blender short</a> &nbsp; · &nbsp; <a href="https://github.com/enlightenanimation/render-box/releases/tag/showcase-v0.2.2">GLSL and pixel art sources</a> &nbsp; · &nbsp; <a href="#films">More films</a></p>
 
-</div>
+## Change one shot. Keep the rest.
+
+*“Move the boots ten frames later.”*
+
+In [Rain](examples/rain/README.md), yellow boots land just in time to save a duck from a storm drain. Move that moment from frame 400 to 410 and the duck slips through. The ending changes from two ducks to one.
+
+<img src="docs/media/readme-timeline.svg" width="100%" alt="Shots 1–9 share 372 frames. Version 0 ends with two ducks. In version 1 the boots arrive ten frames later and the film ends with one duck.">
+
+Change `boots` in [`world/params.json`](examples/rain/world/params.json). The [build script](examples/rain/build.py) keeps the first **372 frames**, renders shots 10–14 again, and rebuilds the soundtrack and final cut.
+
+[Watch Rain](https://github.com/enlightenanimation/render-box/releases/download/tutorial-films-2/rain-720.mp4) · [Inspect the edit](examples/rain/README.md#the-version-1-edit)
+
+<details>
+<summary><strong>How versioned worlds work</strong></summary>
+
+A world holds your project files and their history. Each render uses a world ID and a specific version. Two agents can branch from the same scene, work on different files, and merge their edits. You can still render the original version.
+
+Use `if_version` to guard edits against a stale copy. If the world has moved, the engine returns `WORLD_MOVED`. Use `world_export` and `world_import` to move the project between servers as a `.rwb` bundle.
+
+[World recipes](docs/world-render.md) · [Branching and merging](skills/render-box-worlds/SKILL.md) · [Several agents on one server](docs/several-agents-one-box.md)
+
+</details>
 
 ## Quick start
 
-Render Box runs on your machine over MCP, HTTP, or the command line. You can use the [Apache 2.0](LICENSE) engine without a Superdirector account. A free verified account adds [188 production skills](#free-superdirector-knowledge-mcp).
+Your first render is a poster made with Typst. You need [uv](https://docs.astral.sh/uv/getting-started/installation/), Python 3.12 or newer, and a Bash-compatible shell. A CPU is enough. Local rendering works without a Superdirector account.
 
-### 1. Start the engine
-
-The first project is a poster made with Typst. A CPU is enough. Use [uv](https://docs.astral.sh/uv/getting-started/installation/) with Python 3.12 or newer in a Bash-compatible shell.
+### 1. Start Render Box
 
 ```bash
 uvx render-box-engine setup --only typst fonts
@@ -37,38 +57,58 @@ Approve the downloads and leave the server running. Once the tools, fonts, and i
 
 ### 2. Connect your agent
 
-In a second terminal, load the local server key, then choose your client. Keep this key private.
+In a second terminal, load the local server key. Keep the key private.
 
 ```bash
 export RENDER_KEY="$(uvx render-box-engine key)"
 ```
 
-**Codex** · Add the server, then start Codex from this shell so it can read `RENDER_KEY`.
-
-```bash
-codex mcp add render --url http://127.0.0.1:8080/render/mcp --bearer-token-env-var RENDER_KEY
-```
-
-**Claude Code** · Run this in the project where you want to use Render Box.
-
-```bash
-claude mcp add --transport http render http://127.0.0.1:8080/render/mcp --header "Authorization: Bearer $RENDER_KEY"
-```
-
-**Cursor and other MCP clients** · Use Streamable HTTP at `http://127.0.0.1:8080/render/mcp` with the header `Authorization: Bearer <key>`. [Agent setup guide](docs/agents.md#add-render-box-to-your-client)
-
-### 3. Ask for your first render
-
-> Use the local Render Box server to make a 16:9 poster that says “Hello from Render” in cream on navy. Read the local guide for `typst.compile`, render a PNG, and show it to me. Check the downloaded file's SHA-256 against the render receipt.
-
 <details>
-<summary>What happens during a render?</summary>
+<summary><strong>Codex</strong></summary>
 
-The agent finds the operation with `ops_list`, reads its skill with `docs_list` and `docs_get`, then passes the returned `skill_receipt` to `call_start`. When `call_wait` reports success, you get a download link, byte count, and checksum.
+```bash
+codex mcp add render --url http://127.0.0.1:8080/render/mcp \
+  --bearer-token-env-var RENDER_KEY
+```
+
+Start Codex from this shell so it can read `RENDER_KEY`.
 
 </details>
 
-[Follow the tool calls](docs/agents.md#a-first-render-as-tool-calls) · [Make the same poster with curl](docs/first-render.md#connect) · [Troubleshoot setup](docs/first-render.md#when-something-goes-wrong)
+<details>
+<summary><strong>Claude Code</strong></summary>
+
+Run this in the project where you want to use Render Box.
+
+```bash
+claude mcp add --transport http render http://127.0.0.1:8080/render/mcp \
+  --header "Authorization: Bearer $RENDER_KEY"
+```
+
+</details>
+
+<details>
+<summary><strong>Cursor and other MCP clients</strong></summary>
+
+Use Streamable HTTP at `http://127.0.0.1:8080/render/mcp` with the header `Authorization: Bearer <key>`. [Agent setup guide](docs/agents.md#add-render-box-to-your-client)
+
+</details>
+
+### 3. Ask for a poster
+
+> Use local Render Box to make a 16:9 poster that says “Hello from Render” in cream on navy. Read the local guide for `typst.compile`, render a PNG, and show it to me. Check the downloaded file’s SHA-256 against the receipt.
+
+<details>
+<summary><strong>Follow the tool calls</strong></summary>
+
+1. Check that `typst.compile` is available with `ops_list`.
+2. Search `docs_list` for `typst.compile`. Use `docs_get` to read the matching skill and save its `skill_receipt`.
+3. Save the poster source with `world_create`. Pass the world ID, version, operation parameters, and receipt to `call_start`.
+4. Use `call_wait` to check the result. Download the PNG and compare its byte count and SHA-256 with the output receipt.
+
+[Render the poster with curl](docs/first-render.md#connect) · [Troubleshoot setup](docs/first-render.md#when-something-goes-wrong)
+
+</details>
 
 <details>
 <summary><strong>Run from source or Docker</strong></summary>
@@ -81,11 +121,11 @@ cd render-box
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install .
-render setup --only typst fonts
-render serve
+python -m render.cli setup --only typst fonts
+python -m render.cli serve
 ```
 
-On Windows with Git Bash, use `python` and activate with `. .venv/Scripts/activate`. In a second terminal with the environment active, use `export RENDER_KEY="$(render key)"`.
+On Windows with Git Bash, use `python` and activate with `. .venv/Scripts/activate`. In a second terminal with the environment active, use `export RENDER_KEY="$(python -m render.cli key)"`.
 
 For a minimal MCP server, run these commands from the repository root.
 
@@ -98,37 +138,11 @@ Read its key in a second terminal with `export RENDER_KEY="$(docker exec render-
 
 </details>
 
-## Versioned worlds
-
-> “Move the boots ten frames later. Keep the first nine shots exactly as they are.”
-
-In [Rain](examples/rain/README.md), a rubber duck is drifting toward a drain. Yellow boots land at frame 400 and save it. Change one number in [`world/params.json`](examples/rain/world/params.json) and the boots arrive too late.
-
-```diff
-- "boots": 400
-+ "boots": 410
-```
-
-The [example driver](examples/rain/build.py) reuses the first **372 frames**, redraws shots 10–14, and rebuilds the soundtrack and final cut. [Watch the film](https://github.com/enlightenanimation/render-box/releases/download/tutorial-films-2/rain-720.mp4) · [Inspect the edit](examples/rain/README.md#the-version-1-edit)
-
-A **world** holds the source files for a project and their history. A render pins a world ID and version. Two agents can branch from the same scene, work on different files, and merge their changes. The original version stays available.
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/media/world-tree-dark.svg">
-    <img src="docs/media/world-tree.svg" width="390" alt="Terrain and animation branch from the same scene, then merge for the final render">
-  </picture>
-</p>
-
-Use `if_version` to guard edits against a stale copy. If the world has moved, the engine returns `WORLD_MOVED`. Use `world_export` and `world_import` to move a project between servers as a `.rwb` bundle.
-
-[World recipes](docs/world-render.md) · [Branching and merging](skills/render-box-worlds/SKILL.md) · [Several agents on one server](docs/several-agents-one-box.md)
-
 ## Free Superdirector Knowledge MCP
 
-Ask your agent to plan a tracking shot, match the light between takes, or edit a sequence to a reference. One connection gives it access to **188 production skills** without installing each one.
+One connection gives your AI **188 production skills**. Ask it to plan a tracking shot, match the light between takes, or find a cut that fits your reference.
 
-[Open Superdirector](https://superdirector.app/render), choose **Connect your AI**, and sign in with a verified account. Knowledge access is free. Hosted rendering and generation have separate costs.
+[Open Superdirector](https://superdirector.app/render), choose **Connect your AI**, and sign in with a verified account. The skills are free. Hosted rendering and generation are billed separately.
 
 For a read-only connection, use this server address in an MCP client that supports OAuth.
 
@@ -160,35 +174,43 @@ Set `RENDER_KNOWLEDGE_MCP_URL` to your own guide server or set it to `off` befor
 
 ## Films
 
-These six projects each include a build script and a change you can make to the story. Select a scene to open its tutorial.
+Each preview opens a project you can run and change. Change when the shutter closes, slow down a wingbeat, or reroute a chain of dominoes.
 
-<table>
-<tr>
-<td width="33%" valign="top"><a href="examples/the-iris/README.md"><img src="docs/media/the-iris.webp" width="100%" alt="A red balloon framed by a camera iris"></a><br><b>The Iris</b><br>Close the shutter 20 frames later and the balloon escapes the photograph.<br><a href="examples/the-iris/README.md">Tutorial</a> · <a href="https://github.com/enlightenanimation/render-box/releases/download/tutorial-films-2/the-iris-720.mp4">Film</a></td>
-<td width="33%" valign="top"><a href="examples/smoke-and-silk/README.md"><img src="docs/media/smoke-and-silk.webp" width="100%" alt="A moth approaches a candle in slow motion"></a><br><b>Smoke and Silk</b><br>Change the slow motion from 40× to 12× and the moth reaches the flame.<br><a href="examples/smoke-and-silk/README.md">Tutorial</a> · <a href="https://github.com/enlightenanimation/render-box/releases/download/tutorial-films-2/smoke-and-silk-720.mp4">Film</a></td>
-<td width="33%" valign="top"><a href="examples/one-day-of-tides/README.md"><img src="docs/media/one-day-of-tides.webp" width="100%" alt="A ship on the horizon sends a wake toward a stranded boat"></a><br><b>One Day of Tides</b><br>Remove the ship and see whether the tide alone can lift a stranded boat.<br><a href="examples/one-day-of-tides/README.md">Tutorial</a> · <a href="https://github.com/enlightenanimation/render-box/releases/download/tutorial-films-2/one-day-of-tides-720.mp4">Film</a></td>
-</tr>
-<tr>
-<td width="33%" valign="top"><a href="examples/hover-rally/README.md"><img src="docs/media/hover-rally.webp" width="100%" alt="Two toy hovercraft race up a sand dune"></a><br><b>Hover Rally</b><br>Remove a single steering input and the blue racer finishes alone.<br><a href="examples/hover-rally/README.md">Tutorial</a> · <a href="https://github.com/enlightenanimation/render-box/releases/download/tutorial-films-2/hover-rally-720.mp4">Film</a></td>
-<td width="33%" valign="top"><a href="examples/chain-reaction/README.md"><img src="docs/media/chain-reaction.webp" width="100%" alt="A mouse watches a lime roll toward a row of dominoes"></a><br><b>The Chain Reaction</b><br>Rotate the ramp by 12° to send the lime down a different row of dominoes.<br><a href="examples/chain-reaction/README.md">Tutorial</a> · <a href="https://github.com/enlightenanimation/render-box/releases/download/tutorial-films-2/chain-reaction-720.mp4">Film</a></td>
-<td width="33%" valign="top"><a href="examples/weather-in-a-jar/README.md"><img src="docs/media/weather-in-a-jar.webp" width="100%" alt="A mouse waits beside a jar containing a tiny rainstorm"></a><br><b>Weather in a Jar</b><br>Turn the crack toward the window and the storm escapes into the garden.<br><a href="examples/weather-in-a-jar/README.md">Tutorial</a> · <a href="https://github.com/enlightenanimation/render-box/releases/download/tutorial-films-2/weather-in-a-jar-720.mp4">Film</a></td>
-</tr>
-</table>
+<p align="center">
+<a href="examples/the-iris/README.md"><img src="docs/media/the-iris.webp" width="32%" alt="The Iris. A red balloon framed by a camera iris"></a>
+<a href="examples/smoke-and-silk/README.md"><img src="docs/media/smoke-and-silk.webp" width="32%" alt="Smoke and Silk. A moth approaches a candle in slow motion"></a>
+<a href="examples/one-day-of-tides/README.md"><img src="docs/media/one-day-of-tides.webp" width="32%" alt="One Day of Tides. A ship on the horizon sends a wake toward a stranded boat"></a><br>
+<a href="examples/hover-rally/README.md"><img src="docs/media/hover-rally.webp" width="32%" alt="Hover Rally. Two toy hovercraft race up a sand dune"></a>
+<a href="examples/chain-reaction/README.md"><img src="docs/media/chain-reaction.webp" width="32%" alt="The Chain Reaction. A mouse watches a lime roll toward a row of dominoes"></a>
+<a href="examples/weather-in-a-jar/README.md"><img src="docs/media/weather-in-a-jar.webp" width="32%" alt="Weather in a Jar. A mouse waits beside a jar containing a tiny rainstorm"></a>
+</p>
+
+<details>
+<summary><strong>Watch the films and recreate each edit</strong></summary>
+
+| Project | Try a second cut | Film |
+| --- | --- | --- |
+| [The Iris](examples/the-iris/README.md) | Close the shutter 20 frames later and the balloon escapes the photograph. | [Watch](https://github.com/enlightenanimation/render-box/releases/download/tutorial-films-2/the-iris-720.mp4) |
+| [Smoke and Silk](examples/smoke-and-silk/README.md) | Change the slow motion from 40× to 12× and the moth reaches the flame. | [Watch](https://github.com/enlightenanimation/render-box/releases/download/tutorial-films-2/smoke-and-silk-720.mp4) |
+| [One Day of Tides](examples/one-day-of-tides/README.md) | Remove the ship and see whether the tide alone can lift a stranded boat. | [Watch](https://github.com/enlightenanimation/render-box/releases/download/tutorial-films-2/one-day-of-tides-720.mp4) |
+| [Hover Rally](examples/hover-rally/README.md) | Remove a single steering input and the blue racer finishes alone. | [Watch](https://github.com/enlightenanimation/render-box/releases/download/tutorial-films-2/hover-rally-720.mp4) |
+| [The Chain Reaction](examples/chain-reaction/README.md) | Rotate the ramp by 12° to send the lime down a different row of dominoes. | [Watch](https://github.com/enlightenanimation/render-box/releases/download/tutorial-films-2/chain-reaction-720.mp4) |
+| [Weather in a Jar](examples/weather-in-a-jar/README.md) | Turn the crack toward the window and the storm escapes into the garden. | [Watch](https://github.com/enlightenanimation/render-box/releases/download/tutorial-films-2/weather-in-a-jar-720.mp4) |
 
 For the Blender examples, run `python3 render/blender_files.py examples` from the repository root to fetch the pinned scene scripts. [All examples and build instructions](examples/README.md)
 
+</details>
+
 ## Documentation
 
-| I want to… | Guide |
-| --- | --- |
-| Render my first PNG and verify it | [First render](docs/first-render.md) |
-| Connect an MCP client or use the HTTP API | [Agents](docs/agents.md) · [API verbs](render/VERBS.json) |
-| Run a server on Linux, macOS, Windows, or Docker | [Self-hosting](docs/self-hosting.md) · [Security](SECURITY.md) |
-| Choose a tool or size a machine | [Tools and models](docs/ml-models.md) · [Historical GPU benchmarks](docs/gpu-benchmark.md) |
-| Check a release or contribute | [Release notes](docs/release-notes.md) · [PyPI](https://pypi.org/project/render-box-engine/) · [Glama](https://glama.ai/mcp/servers/enlightenanimation/render-box) · [Contributing](CONTRIBUTING.md) |
+**Get started** &nbsp; [First render](docs/first-render.md) · [Connect an agent](docs/agents.md) · [API verbs](render/VERBS.json)
+
+**Run your own server** &nbsp; [Self-hosting](docs/self-hosting.md) · [Tools and models](docs/ml-models.md) · [GPU benchmarks](docs/gpu-benchmark.md) · [Security](SECURITY.md)
+
+**Project** &nbsp; [Release notes](docs/release-notes.md) · [PyPI](https://pypi.org/project/render-box-engine/) · [Glama](https://glama.ai/mcp/servers/enlightenanimation/render-box) · [Contributing](CONTRIBUTING.md)
 
 ## License
 
 Render Box is licensed under [Apache 2.0](LICENSE). The Blender scripts that import `bpy` live in [render-box-blender](https://github.com/enlightenanimation/render-box-blender) under GPL-3.0-or-later. Render Box verifies each script against the [pinned SHA-256 hashes](render/blender_files.json).
 
-[Third-party tools and assets](THIRD_PARTY_NOTICES.md) retain their own licenses. The Enlighten Animation mark is excluded from the Apache license.
+[Third-party tools and assets](THIRD_PARTY_NOTICES.md) retain their own licenses. The Superdirector and Enlighten Animation marks are excluded from the Apache license.
