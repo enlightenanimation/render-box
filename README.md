@@ -12,12 +12,12 @@
 </p>
 
 <p align="center">
+<a href="#the-rooftop-interview"><img src="docs/media/readme-rooftop.webp" width="32%" alt="A presenter in a mustard sweater takes a seat on a rooftop at dusk"></a>
 <a href="examples/rain/README.md"><img src="docs/media/rain-boots.webp" width="32%" alt="Rain, a 3D short in which yellow boots stop a rubber duck at a storm drain"></a>
-<a href="https://github.com/enlightenanimation/render-box/releases/tag/showcase-v0.2.2"><img src="docs/media/loop-chromatic-caustics.webp" width="32%" alt="Chromatic Caustics, a GLSL shader that casts colored light through a twisting glass knot"></a>
-<a href="https://github.com/enlightenanimation/render-box/releases/tag/showcase-v0.2.2"><img src="docs/media/loop-pixel-harbor-night.webp" width="32%" alt="Pixel Harbor Night, a pixel animation of a ferry crossing a moonlit harbor"></a>
+<a href="https://github.com/enlightenanimation/render-box/releases/download/showcase-v0.2.2/ukiyo-e-squall-720.mp4"><img src="docs/media/loop-ukiyo-e-squall.webp" width="32%" alt="Ukiyo-e Squall, an animated woodblock print of a boat in a storm beneath Mount Fuji"></a>
 </p>
 
-<p align="center"><a href="examples/rain/README.md">Blender short</a> &nbsp; · &nbsp; <a href="https://github.com/enlightenanimation/render-box/releases/tag/showcase-v0.2.2">GLSL and pixel art sources</a> &nbsp; · &nbsp; <a href="#films">More films</a></p>
+<p align="center"><a href="#the-rooftop-interview">Rooftop interview</a> &nbsp; · &nbsp; <a href="examples/rain/README.md">Blender short</a> &nbsp; · &nbsp; <a href="https://github.com/enlightenanimation/render-box/releases/download/showcase-v0.2.2/ukiyo-e-squall-src.tar.gz">Woodblock source</a></p>
 
 ## Change one shot. Keep the rest.
 
@@ -174,15 +174,50 @@ Set `RENDER_KNOWLEDGE_MCP_URL` to your own guide server or set it to `off` befor
 
 ## Films
 
-Each preview opens a project you can run and change. Change when the shutter closes, slow down a wingbeat, or reroute a chain of dominoes.
+### The rooftop interview
+
+*“Have her walk in from the right, sit down, then cut to a close-up.”*
+
+Read each column from top to bottom. Render Box staged the walk in Blender, first in gray and then in sunset light. A video model used the gray pass to guide the presenter’s movements in the final take.
+
+<p align="center">
+<a href="https://github.com/enlightenanimation/render-box/blob/tutorial-footage-1/docs/previs-to-footage.md"><img src="docs/media/tut-previs-2.webp" width="100%" alt="Clay pass. A stand-in enters the rooftop, crosses to the chair and sits."></a><br>
+<a href="https://github.com/enlightenanimation/render-box/blob/tutorial-footage-1/docs/previs-to-footage.md"><img src="docs/media/tut-previs-3.webp" width="100%" alt="Lighting pass. Long shadows fall across the set as the figure approaches the chair."></a><br>
+<a href="https://github.com/enlightenanimation/render-box/releases/download/tutorial-footage-1/previs-to-footage.mp4"><img src="docs/media/tut-previs-5.webp" width="100%" alt="Final take. The fictional presenter follows the same path against a city skyline."></a>
+</p>
+
+[Watch the interview](https://github.com/enlightenanimation/render-box/releases/download/tutorial-footage-1/talking-to-camera.mp4) · [Block the walk](https://github.com/enlightenanimation/render-box/blob/tutorial-footage-1/docs/previs-to-footage.md) · [Direct the close-up](https://github.com/enlightenanimation/render-box/blob/tutorial-footage-1/docs/talking-to-camera.md) · [Project files](examples/common/tutorials/README.md)
+
+### Vertical shorts
+
+*“Cut this down to 20 seconds. Trim the pauses and keep the captions clear of the controls.”*
+
+<p align="center">
+<img src="docs/media/readme-founder.webp" width="23%" alt="A founder points to his app on a laptop">
+<img src="docs/media/readme-unboxing.webp" width="23%" alt="A woman opens a delivery on camera">
+<img src="docs/media/readme-street.webp" width="23%" alt="A passerby answers a question about his morning routine">
+<img src="docs/media/readme-trail.webp" width="23%" alt="A hiker records a trail diary in the fog">
+</p>
+
+Four openings for a Reel, from a founder demo to a trail diary. Superdirector generated these covers with fictional creators.
+
+[Caption a vertical clip](examples/common/grid/social-short-with-captions/README.md) · [Plan an app demo](examples/common/grid/app-and-website-demo/README.md)
+
+### Animation in code
+
+<p align="center">
+<a href="https://github.com/enlightenanimation/render-box/releases/download/showcase-v0.2.2/chromatic-caustics-720.mp4"><img src="docs/media/loop-chromatic-caustics.webp" width="49%" alt="Chromatic Caustics. A glass knot bends light into bands of color."></a>
+<a href="https://github.com/enlightenanimation/render-box/releases/download/showcase-v0.2.2/pixel-harbor-night-720.mp4"><img src="docs/media/loop-pixel-harbor-night.webp" width="49%" alt="Pixel Harbor Night. A ferry crosses a moonlit pixel harbor."></a>
+</p>
+
+[Chromatic Caustics](https://github.com/enlightenanimation/render-box/releases/download/showcase-v0.2.2/chromatic-caustics-src.tar.gz) bends light with a GLSL shader. [Pixel Harbor Night](https://github.com/enlightenanimation/render-box/releases/download/showcase-v0.2.2/pixel-harbor-night-src.tar.gz) draws the ferry crossing in 96 frames with a fixed palette. [Browse the films and source files](https://github.com/enlightenanimation/render-box/releases/tag/showcase-v0.2.2)
+
+### Blender shorts
 
 <p align="center">
 <a href="examples/the-iris/README.md"><img src="docs/media/the-iris.webp" width="32%" alt="The Iris. A red balloon framed by a camera iris"></a>
-<a href="examples/smoke-and-silk/README.md"><img src="docs/media/smoke-and-silk.webp" width="32%" alt="Smoke and Silk. A moth approaches a candle in slow motion"></a>
-<a href="examples/one-day-of-tides/README.md"><img src="docs/media/one-day-of-tides.webp" width="32%" alt="One Day of Tides. A ship on the horizon sends a wake toward a stranded boat"></a><br>
+<a href="examples/one-day-of-tides/README.md"><img src="docs/media/one-day-of-tides.webp" width="32%" alt="One Day of Tides. A ship on the horizon sends a wake toward a stranded boat"></a>
 <a href="examples/hover-rally/README.md"><img src="docs/media/hover-rally.webp" width="32%" alt="Hover Rally. Two toy hovercraft race up a sand dune"></a>
-<a href="examples/chain-reaction/README.md"><img src="docs/media/chain-reaction.webp" width="32%" alt="The Chain Reaction. A mouse watches a lime roll toward a row of dominoes"></a>
-<a href="examples/weather-in-a-jar/README.md"><img src="docs/media/weather-in-a-jar.webp" width="32%" alt="Weather in a Jar. A mouse waits beside a jar containing a tiny rainstorm"></a>
 </p>
 
 <details>
