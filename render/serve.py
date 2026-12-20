@@ -241,6 +241,8 @@ def started(engine: Engine, bind: str, port: int, keys: str, env: Mapping[str, s
         kmcp_line = (
             f"render: knowledge MCP ({KNOWLEDGE_MCP_ENV}): {kmcp} "
             f"(default SuperDirector free Knowledge MCP; override or set off via {KNOWLEDGE_MCP_ENV})\n"
+            f"render: knowledge MCP privacy: your agent's searches go there, never files, renders or keys; "
+            f"{KNOWLEDGE_MCP_ENV}=off keeps every search on this machine\n"
         )
     elif kmcp:
         kmcp_line = f"render: knowledge MCP ({KNOWLEDGE_MCP_ENV}): {kmcp}\n"

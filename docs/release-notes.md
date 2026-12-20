@@ -18,7 +18,7 @@ The Last Train as it is now, remade after release candidate 4; notes about its e
 <!-- operations: build_index.py writes this section from the op rows (ops.py); never edit it by hand -->
 ## The operations today
 
-Render Box lists 291 operations, and 287 of them run on a proven image. The other 4 wait for an image that carries them: `audio.isolate_voice`, `audio.voice_clone`, `audio.watermark`, `video.portrait_speak`.
+Render Box lists 293 operations, and 287 of them run on a proven image. The other 6 wait for an image that carries them: `audio.isolate_voice`, `audio.voice_clone`, `audio.watermark`, `edit.export`, `measure.remake`, `video.portrait_speak`.
 
 | Family | Operations |
 | --- | --- |
@@ -36,6 +36,7 @@ Render Box lists 291 operations, and 287 of them run on a proven image. The othe
 | `data` | `data.read` |
 | `dataset` | `dataset.labels`, `dataset.read`, `dataset.render` |
 | `demo` | `demo.generate` |
+| `edit` | `edit.export` (waits for an image) |
 | `env` | `env.rollout` |
 | `export` | `export.fmu`, `export.ros2` |
 | `face` | `face.from_audio`, `face.head_fit`, `face.readback`, `face.shapes_from_template`, `face.visemes` |
@@ -65,7 +66,7 @@ Render Box lists 291 operations, and 287 of them run on a proven image. The othe
 | `manim` | `manim.render` |
 | `material` | `material.synth` |
 | `matte` | `matte.render` |
-| `measure` | `measure.audio_match`, `measure.chart_truth`, `measure.clearance`, `measure.convergence`, `measure.cuts`, `measure.dynamics`, `measure.grade`, `measure.grain`, `measure.layout`, `measure.mechanism`, `measure.mesh_match`, `measure.motion`, `measure.odometry`, `measure.playtest`, `measure.printability`, `measure.replay`, `measure.slides`, `measure.text_match`, `measure.tokens`, `measure.trace`, `measure.trajectory`, `measure.visual`, `measure.xray` |
+| `measure` | `measure.audio_match`, `measure.chart_truth`, `measure.clearance`, `measure.convergence`, `measure.cuts`, `measure.dynamics`, `measure.grade`, `measure.grain`, `measure.layout`, `measure.mechanism`, `measure.mesh_match`, `measure.motion`, `measure.odometry`, `measure.playtest`, `measure.printability`, `measure.remake` (waits for an image), `measure.replay`, `measure.slides`, `measure.text_match`, `measure.tokens`, `measure.trace`, `measure.trajectory`, `measure.visual`, `measure.xray` |
 | `media` | `media.concat`, `media.credentials`, `media.evidence`, `media.fetch`, `media.join`, `media.probe`, `media.transcode`, `media.verify` |
 | `mermaid` | `mermaid.render` |
 | `mesh` | `mesh.collision`, `mesh.collision_set`, `mesh.explode`, `mesh.flex`, `mesh.fracture`, `mesh.from_depth`, `mesh.skin_transfer`, `mesh.volume` |
@@ -123,7 +124,7 @@ The second release. An agent can search what Render Box knows by keywords at any
 - **Procedures in a versioned world.** A page for each of 52 styles, and procedures for kinds of film, simulation methods and creative methods, give the steps in order inside a world: create, branch, change, compare, and merge branches by instruction (efforts, terrain pieces, animation segments). A written guide covers each of 51 project types.
 - **Robotics and physical simulation.** 29 task types across 26 physical systems. A task can be packaged as a benchmark environment with a hidden verifier, and 176 worked packages show the form.
 - **Coverage check.** 2,511 of the 2,652 project-and-style pairs and 644 of the 754 task-and-system pairs have a written route; the README draws them.
-- **Operations.** 291 operations are listed and 287 of them run on a proven image today; 188 skills teach them. The table above names each one.
+- **Operations.** 293 operations are listed and 287 of them run on a proven image today; 189 skills teach them. The table above names each one.
 <!-- /v0.2 -->
 
 ### Known limits of v0.2

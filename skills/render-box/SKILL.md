@@ -72,12 +72,16 @@ call per frame.
 
 ## 3. Start, follow, collect
 
-1. `call_start {schema: "render.call.v2", op, op_version, params, inputs | world, idempotency_key}`. The key is 8 to 128
-   characters of letters, digits and `_.:-`; the same key and body answer the same call, so retry freely. A different
-   body under the same key is refused `IDEMPOTENCY_CONFLICT`.
-2. `call_wait {call_id, seconds: 45}`. While the state is `queued` or `running`, wait again. States: `queued`,
+1. On the MCP, read the op's skill with `docs_get {path}` first (`docs_list {q: "<op>"}` names it in `skills`). Check
+   that its `skill_ops` holds your op and pass its `skill_receipt` at the top level of `call_start`, `world_call`,
+   `session_open`, `session_call` and `world_render_diff`. A skill read elsewhere (on your computer, or the Knowledge MCP) gives no receipt.
+   On SuperDirector the read is `render_docs {path}`; pass its `skillReceipt` to `render_quote` and `render_start`.
+2. `call_start {schema: "render.call.v2", op, op_version, params, inputs | world, idempotency_key, skill_receipt}`. The
+   key is 8 to 128 characters of letters, digits and `_.:-`; the same key and body answer the same call, so retry
+   freely. A different body under the same key is refused `IDEMPOTENCY_CONFLICT`.
+3. `call_wait {call_id, seconds: 45}`. While the state is `queued` or `running`, wait again. States: `queued`,
    `running`, `succeeded`, `failed`, `cancelled`.
-3. A succeeded record's `outputs` are `{path, sha256, bytes, media_type, url, expires_at}`. Download `url` (no key
+4. A succeeded record's `outputs` are `{path, sha256, bytes, media_type, url, expires_at}`. Download `url` (no key
    needed). Outputs are kept a day; `call_get` answers fresh links.
 
 Start independent calls in one message so they run side by side. `call_cancel` stops one; give related calls a `tag`
@@ -129,6 +133,7 @@ A refusal that carries `retry_after_s` started nothing: send the same body again
 
 | Code | Meaning, and what to do |
 | --- | --- |
+| `SKILL_REQUIRED` | The MCP call carried no current `skill_receipt` for its op; nothing started. Read one of the listed `skills` with `docs_get`, then send the call again with its `skill_receipt`. A receipt lasts one hour and ends when the server restarts. |
 | `BAD_REQUEST` | The body or a param is wrong; the message names which. Fix it, do not retry unchanged. |
 | `INPUT_HASH_MISMATCH` or `INPUT_UNREADABLE` | The bytes or link do not match what you named. Upload again with the right hash. |
 | `NOT_IN_IMAGE` | The host lacks something the call needs (an H.264 encoder, GSAP). Change the call. |

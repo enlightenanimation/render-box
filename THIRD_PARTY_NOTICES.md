@@ -62,6 +62,7 @@ person, never shipped here.
 | opencv-contrib-python | tool or library | 5.0.0.93 | Apache-2.0 |
 | openvoice-lite (vendored OpenVoice code, built on VITS) | source | 74a1d147b17a8c3092dd5430504bd83ef6c7eb23 | MIT |
 | nara-wpe (vendored nara_wpe/wpe.py, the command line left out) | source | 0.0.11 | MIT |
+| rea-video (modified transitions.py and one function of motion.py) | source | 951275620a906f2aa16bd071af1c50aecc89be0d | Apache-2.0 |
 | render-box-blender (Render Box's Blender scripts, fetched by the image build) | source | the commit in render/blender_files.json | GPL-3.0-or-later |
 | osmnx | tool or library | 2.2.0 | MIT |
 | kaplay | tool or library | 3001.0.19 | MIT |
@@ -638,6 +639,13 @@ puts that notice and NVIDIA's own copy of the Agreement (version of 24 October 2
   engine; no file of it is copied. The file says so in its header. The Apache-2.0 text is this repository's own
   [LICENSE](LICENSE). rea-video's NOTICE file at that commit reads, in full: "rea-video / Copyright 2026 JuneYaooo /
   Licensed under the Apache License, Version 2.0."
+
+- **rea-video, copied code** (https://github.com/JuneYaooo/rea-video, commit 951275620a906f2aa16bd071af1c50aecc89be0d,
+  Apache-2.0, Copyright 2026 JuneYaooo). `render/worker/rea_video/transitions.py` (`measure.remake`) is a modified copy of
+  its `rea_video/transitions.py`, with `_easing` from `rea_video/motion.py`: OpenCV is replaced by NumPy, the camera
+  tracking and the joining of boundaries are left out, and each change is marked CHANGED in the file. Its `LICENSE` and
+  `NOTICE` are in the same folder, unchanged. The NOTICE reads, in full: "rea-video / Copyright 2026 JuneYaooo / Licensed
+  under the Apache License, Version 2.0."
 
 - **TrustMark** (https://github.com/adobe/trustmark, MIT, Copyright 2023 Adobe). `render/worker/trustmark_ecc.py` is its
   `python/trustmark/bchecc.py` and `python/trustmark/datalayer.py` copied unchanged except for datalayer's demo and its

@@ -1732,7 +1732,8 @@
    "source": "pypi:poselib==2.0.5",
    "images": [
     "render-box"
-   ]
+   ],
+   "note": "image.camera_pose in /opt/tools/gfx; amd64 only, as it has no Linux arm64 wheel (the arm64 image skips it)"
   },
   {
    "name": "postprocessing",

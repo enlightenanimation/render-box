@@ -407,6 +407,7 @@ from __future__ import annotations
 
 import asyncio
 import hashlib
+import inspect
 import json
 import math
 import os
@@ -418,7 +419,9 @@ from dataclasses import dataclass, field, replace as dc_replace
 from pathlib import Path
 from typing import Any, Callable, Iterator, Mapping, Sequence
 
-from .ops import OPS, PUBLIC_VIDEO, OpSpec, egress_hosts, gpu_bound, image_carries_of, reuses, shares
+from .ops import (CPU_SEAT_UNITS, GPU_MACHINES, MACHINE_TYPES, OPS, PUBLIC_VIDEO, RUNS_CALLER_CODE, OpSpec, check_consent_bytes,
+                  consent_requirement, cpu_seat_units, effective_cpu_seats, egress_hosts, gpu_bound, gpu_seat_vram_gib,
+                  image_carries_of, reuses, shares)
 from .weightsets import NotMirrored
 from .protocol import (KEEP_WARM_MAX_S, KEEP_WARM_S, LINE_MAX_S, OUTPUT_MAX_BYTES, PRIORITIES, TRAINING, SCENE_ACTIONS, SESSION_FAMILIES, BLENDER_SESSION_DEFAULT_MEMORY_GIB, CarriedCall, Input, RenderCall, RenderRefusal, RenderResult,
                        SHA256_RE, SessionOpen, SessionRecord, Tenant, WorkerCall, WorkerResult, WorkerSession, WorldLoad,
@@ -515,15 +518,41 @@ STATE_IDLE_MAX = 2
 #: How often a state that is loading is read.
 STATE_LOAD_POLL_S = 1.0
 #: How long a machine its call has left is kept for the same tenant and scope's next shared call (``_release_machine``).
-#: 15 s since 17 Nov (45 since 11-14, 120 before): the next call of a busy scope comes within the Runtime's 10 s line
+#: 15 s from 17 Nov (45 since 11-14, 120 before): the next call of a busy scope comes within the Runtime's 10 s line
 #: poll (``LINE_FRONT_POLL_SECONDS``) or a refused call's 10 s retry (``RETRY_AFTER_S``), and an agent's next call
 #: seconds after its last one settled. A machine held 45 s for no one was the largest loss: eight cold encodes used
 #: 42.4% of the core time paid with every machine held 45 s (5 runs, 14 Nov) and 80.2% when the machines were deleted
 #: as they freed (1 run, 17 Nov) (measured in our own render experiments, Nov 2026). From 17 to 21 Nov a machine was
 #: held only while its scope ran another call, and every sequential call paid a create and the 3 s egress probe (21 Nov,
-#: 10 of 10 calls 2 s apart on new machines); the hold is now kept short instead, at most 15 s of one idle machine a
-#: call. An idle machine holds no unit and is the first thing deleted when a create needs its room (``_trim_warm``).
-MACHINE_IDLE_S = 15
+#: 10 of 10 calls 2 s apart on new machines), so the hold was kept short instead. 8 s since 19 Dec: that day 391 held
+#: sandboxes were taken again 58 times, 43 of them within 8 s; each saved about 5.3 s, and the misses idled 3,059 s at Google's
+#: 12 to 35 s, which Azure's machines had taken over, against 2,194 s at 8 s. An idle machine holds no unit and is the first thing deleted when a create needs its room (``_trim_warm``).
+MACHINE_IDLE_S = 8
+#: Wave-aware asymmetric idle hold for cold-boot machines (GCE): keep an unproven first-shot VM briefly
+#: (``GCE_IDLE_FIRST_S``), scale one proven multi-call wave survivor's hold proportionally to its measured active op
+#: time between ``GCE_IDLE_TAIL_MIN_S`` and ``GCE_IDLE_TAIL_S`` (``GCE_IDLE_WORK_RATIO``), and drain excess idle burst
+#: VMs quickly (``GCE_IDLE_EXCESS_S``), always returning to 0 VMs at rest (strict scale-to-zero).
+GCE_IDLE_FIRST_S: dict[str, float] = {"cpu": 12.0, "g4": 10.0, "l4": 15.0}
+GCE_IDLE_TAIL_MIN_S: dict[str, float] = {"cpu": 12.0, "g4": 12.0, "l4": 15.0}
+GCE_IDLE_TAIL_S: dict[str, float] = {"cpu": 35.0, "g4": 25.0, "l4": 35.0}
+GCE_IDLE_WORK_RATIO: dict[str, float] = {"cpu": 0.75, "g4": 0.5, "l4": 0.75}
+GCE_IDLE_EXCESS_S: float = 5.0
+#: Maximum concurrent MPS GPU slots per confirmed GPU VM (further bounded by VRAM minus ``GPU_RESERVE_GIB``).
+GPU_PACK_MAX: dict[str, int] = {"l4": 2, "g4": 3}
+GPU_RESERVE_GIB: float = 2.0
+#: Per-scope wave concurrency caps for cold-boot batches (overridable via ``RENDER_WAVE_CAP_{CPU,L4,G4}``; 0 disables).
+WAVE_CAP: dict[str, int] = {"cpu": 4, "l4": 4, "g4": 3}
+#: Fast warm-queue handoff wait (seconds) before cold-booting a new VM when a compatible same-scope VM is running
+#: on a cold-boot tier (overridable via ``RENDER_HANDOFF_WAIT_S`` or ``RENDER_HANDOFF_WAIT_{CPU,G4,L4}_S``; 0 disables).
+HANDOFF_WAIT_S: dict[str, float] = {"cpu": 20.0, "g4": 35.0, "l4": 60.0}
+#: Boot-aware handoff wait (seconds) while a compatible same-scope VM is still booting (``sandbox_id is None``), so
+#: concurrent plain calls pack onto slots 2..N the instant boot finishes instead of timing out mid-boot and spawning
+#: duplicate cold VMs (overridable via ``RENDER_HANDOFF_BOOT_WAIT_{CPU,G4,L4}_S`` or ``RENDER_HANDOFF_BOOT_WAIT_S``).
+HANDOFF_BOOT_WAIT_S: dict[str, float] = {"cpu": 45.0, "g4": 80.0, "l4": 130.0}
+#: Brief grace wait (seconds) when a compatible active warm VM (``sandbox_id is not None``) is saturated (0 free seats)
+#: and the overflow backlog is small, avoiding a 40-120 s cold boot for a short render (strictly < 35% of cold-boot
+#: time; overridable via ``RENDER_SATURATED_SEAT_WAIT_{CPU,G4,L4}_S`` or ``RENDER_SATURATED_SEAT_WAIT_S``; 0 disables).
+SATURATED_SEAT_WAIT_S: dict[str, float] = {"cpu": 10.0, "g4": 15.0, "l4": 20.0}
 #: The tier's warm spares are asked for at most this often (``_ask_spares``).
 SPARES_EVERY_S = 10.0
 #: Idle machines one tenant can keep under one scope.
@@ -544,6 +573,8 @@ AZURE_FULL_FRESH_S = 60
 #: many times, after the first waits of ``AZURE_FULL_RETRY_S`` (15 s, then 30 s), before its sessions end
 #: ``RENDER_CAPACITY_FULL``.
 SESSION_FULL_TRIES = 2
+#: The programs whose last measured work is remembered (``_note_work``).
+WORK_SEEN_MAX = 2000
 #: The window ``load()`` reports utilization over (module docstring, Meters).
 UTILIZATION_WINDOW_S = 3600
 #: A worker made ahead of a call (``prepare_worker``) that no call took this long after it was asked for is deleted:
@@ -566,6 +597,9 @@ RESUME_SWEEP_GRACE_S = 60
 #: node's ``allocate_s + boot_s``), and never before this, or the call settles ``WORKER_LOST`` (10 Dec 2026: a start
 #: that found its machine deleted waited 12 hours as ``WORKER_STARTING`` and held every deploy's drain).
 RESUME_START_MIN_S = 600
+#: A pre-restart running call with no recorded worker/handle and no live cloud VM older than this is proven dead and
+#: auto-settled ``WORKER_LOST`` in ``_settle_gone`` (matches ``gateway_busy.DEAD_AFTER_S``: no VM boot takes an hour).
+DEAD_AFTER_S = 3600
 #: A split capture's part output, the file its join reads as ``parts/<index>.mp4``.
 JOIN_PART = "out/capture.mp4"
 #: The file a scene session's ``save`` writes (``worker/session_blender.py``), which a world's writing session commits
@@ -1284,6 +1318,8 @@ class _Call:
     machines_made: int = 0
     create_error: dict[str, Any] | None = None
     create_failures: int = 0
+    #: When this shared batch first paused cold-boot scale-out for a small saturated-warm-seat overflow, or None.
+    overflow_since: float | None = None
     #: Azure full (module docstring, Machines): this call's creates refused for room or rate in a row, when it may ask
     #: again (an item's are kept on its parent, which stands in line for it), and since when an item or a shared call
     #: has been refused, which ``LINE_MAX_S`` counts from (a plain call's own ``line_since`` is its accept).
@@ -1316,6 +1352,34 @@ class _Call:
         if self.dispatched_at is None:
             return None
         return self.dispatched_at + self.call.wall_s + (self.grants or {}).get("lead_s", 0)
+
+
+_MACHINE_TYPE_TO_KIND: dict[str, str] = {mt.machine: kind for kind, mt in MACHINE_TYPES.items()}
+
+
+def _placed_kind_of(data: Mapping[str, Any] | None) -> str | None:
+    """Resolve confirmed machine kind (``cpu``, ``l4``, ``g4``) from ``handle.data``.
+
+    Live GCE writes ``handle.data["placed"] = {"kind": "g4", "type": "g4-standard-48", ...}`` (``tiers/gce.py``);
+    older/test shapes may supply ``placed["machine"]``, top-level ``kind``/``machine``, or ``ran_on``.
+    """
+    if not isinstance(data, Mapping):
+        return None
+    placed = data.get("placed") if isinstance(data.get("placed"), Mapping) else {}
+    for candidate in (placed.get("kind"), placed.get("machine"), data.get("kind"), data.get("machine")):
+        if isinstance(candidate, str) and candidate in MACHINE_TYPES:
+            return candidate
+    mtype = placed.get("type")
+    if isinstance(mtype, str) and mtype.strip():
+        token = mtype.rsplit("/", 1)[-1].split()[0].lower()
+        if token in _MACHINE_TYPE_TO_KIND:
+            return _MACHINE_TYPE_TO_KIND[token]
+    ran_on = data.get("ran_on")
+    if isinstance(ran_on, (list, tuple)) and len(ran_on) >= 2 and isinstance(ran_on[1], str) and ran_on[1].strip():
+        token = ran_on[1].split()[0].lower()
+        if token in _MACHINE_TYPE_TO_KIND:
+            return _MACHINE_TYPE_TO_KIND[token]
+    return None
 
 
 @dataclass
@@ -1364,6 +1428,22 @@ class _Warm:
     #: idle ``standard`` worker and a ``max_gpu="l4"`` call never reuses an idle G4 worker.
     provisioning: str | None = None
     max_gpu: str | None = None
+    #: Confirmed actual machine kind from ``handle.data["placed"]["machine"]`` (``cpu``, ``l4``, ``g4``) once placed.
+    placed_kind: str | None = None
+    #: For a lazy-maker batch VM (``sandbox_id is None`` and ``creating is None``), the child currently booting it.
+    maker: str | None = None
+    #: Per-rider packing accounting on this machine (CPU seat units out of ``CPU_SEAT_UNITS``, GPU VRAM GiB, op name,
+    #: and exclusive ``gpu_bound`` riders such as EEVEE).
+    rider_units: dict[str, int] = field(default_factory=dict)
+    rider_vram: dict[str, float] = field(default_factory=dict)
+    rider_ops: dict[str, str] = field(default_factory=dict)
+    rider_gpu_bound: set[str] = field(default_factory=set)
+    #: Dynamic idle hold for cold-boot machines (asymmetric tail vs excess burst drain); None falls back to ``MACHINE_IDLE_S``.
+    idle_ttl_s: float | None = None
+    #: Cumulative active op seconds measured on this machine (used for work-proportional short-burst tail TTL).
+    active_op_s: float = 0.0
+    #: Single active idle-expiry sleeper task for this worker (cancelled on claim, drop, or tighter deadline).
+    expire_task: asyncio.Task | None = None
 
     def runs(self, spec: Any) -> bool:
         """Whether this machine can serve ``spec``: every kind it could be is one the op runs on (unknown: none)."""
@@ -1372,12 +1452,15 @@ class _Warm:
     def matches_policy(self, call: RenderCall) -> bool:
         """Whether this idle/shared worker satisfies ``call``'s ``provisioning`` and ``max_gpu`` guardrails."""
         data = self.handle.get("data") if isinstance(self.handle, Mapping) else None
+        placed = data.get("placed") if isinstance(data, Mapping) and isinstance(data.get("placed"), Mapping) else None
         if call.provisioning == "spot":
-            prov = self.provisioning or (data.get("provisioning") if isinstance(data, Mapping) else None)
+            prov = (self.provisioning
+                    or (placed.get("provisioning") if placed else None)
+                    or (data.get("provisioning") if isinstance(data, Mapping) else None))
             if prov == "standard" or prov != "spot":
                 return False
         if call.max_gpu == "l4":
-            placed_kind = data.get("kind") if isinstance(data, Mapping) else None
+            placed_kind = self.placed_kind or _placed_kind_of(data)
             if placed_kind == "g4" or ("g4" in self.machines and self.max_gpu != "l4" and placed_kind != "l4"):
                 return False
         return True
@@ -1389,7 +1472,9 @@ class _Warm:
 
     @property
     def ttl(self) -> float:
-        return MACHINE_IDLE_S if self.shared else STATE_TTL_S if self.state_key else WARM_TTL_S
+        if self.shared:
+            return self.idle_ttl_s if self.idle_ttl_s is not None else MACHINE_IDLE_S
+        return STATE_TTL_S if self.state_key else WARM_TTL_S
 
     @property
     def kind(self) -> str:
@@ -1406,11 +1491,23 @@ class _Warm:
         end = self.ends_at()
         return end is not None and now > end
 
+    def cancel_expire(self) -> None:
+        """Cancel any superseded idle-expiry sleeper for this worker."""
+        task = self.expire_task
+        self.expire_task = None
+        if task is not None and not task.done():
+            try:
+                if task is not asyncio.current_task():
+                    task.cancel()
+            except RuntimeError:
+                task.cancel()
+
     def end_idle(self, now: float) -> None:
         """The idle stretch since ``idle_since`` is added to ``idle_s``."""
         if self.idle_since is not None:
             self.idle_s += max(0.0, now - self.idle_since)
         self.idle_since = None
+        self.cancel_expire()
 
 
 @dataclass
@@ -1600,6 +1697,8 @@ class Dispatcher:
         #: After ``resume``, the one check that settles the open calls whose machines are gone (``_settle_gone``);
         #: a resumed start waits for it, so it never makes a second machine for a call that check settles.
         self._gone_check: asyncio.Task | None = None
+        #: Top-level running calls loaded by ``resume()`` that await ``_gone_check`` before creating new machines.
+        self._resumed_open: set[str] = set()
         #: The running calls and items that check found on a gone machine and left to be taken over, with why
         #: (module docstring, Takeover); their resumed run (``_continue``) takes each over once.
         self._gone_over: dict[str, str] = {}
@@ -1627,6 +1726,8 @@ class Dispatcher:
         self._deleting: set[tuple[str, str, str]] = set()
         self._session_keys: dict[tuple[str, str, str], str] = {}
         self._warm: dict[str, _Warm] = {}
+        #: Plain calls currently waiting in ``_wait_for_handoff``, keyed by call_id -> (tenant, scope, image, cls, kind).
+        self._handoff_waiters: dict[str, tuple[str, str | None, str | None, str, str]] = {}
         #: The session hosts by name (module docstring, Hosts and slots).
         self._session_hosts: dict[str, _Host] = {}
         #: Count of idle session hosts evicted under pool capacity pressure (``_reclaim_idle_sessions``).
@@ -1661,6 +1762,8 @@ class Dispatcher:
         self._full_why: str | None = None
         #: Each machine deleted inside ``UTILIZATION_WINDOW_S``: (deleted_at, its ``usage`` row), for ``load()``.
         self._usage: list[tuple[float, dict[str, Any]]] = []
+        #: What the last measured run of a program took (``_note_work``), by tenant, op and the program's bytes.
+        self._work_seen: dict[tuple[str, ...], float] = {}
         if "aca" in self.tiers:
             self.tiers["aca"].on_refused = self._refused_from_tier
 
@@ -2170,7 +2273,7 @@ class Dispatcher:
             if rec.create_failures >= MACHINE_CREATE_TRIES or not self._waiting_items(rec):
                 return False
             open_items = sum(1 for c in rec.children if not self._calls[c].result.terminal)
-            needed = self._machines_needed(self.ops[rec.call.op], open_items)
+            needed = self._batch_machines_needed(self.ops[rec.call.op], rec.call, open_items)
             return len(self._call_machines(rec)) >= rec.units and rec.units < needed
         return rec.unit_waiters > rec.units - rec.on_units and rec.units < self._units_wanted(rec)
 
@@ -2264,7 +2367,7 @@ class Dispatcher:
         seat = self._busy_seat(rec.tenant, rec.call, spec)
         if seat is None:
             return False
-        seat.riders.add(rec.call_id)
+        self._add_rider(seat, rec, spec)
         rec.machine = seat.name
         rec.lined = False
         rec.result = _replace(rec.result, worker={**rec.result.worker, "reused": True})
@@ -2529,6 +2632,24 @@ class Dispatcher:
             return await self._wait_in_line(rec)
         rec.full_since = rec.full_since or self.clock()
         self._record(rec)
+        if self._shares(parent):
+            warm = self._warm.get(rec.machine) if rec.machine else None
+            rec.machine = None
+            if warm is not None:
+                self._remove_rider(warm, rec.call_id)
+                if warm.maker == rec.call_id:
+                    warm.maker = None
+                if warm.sandbox_id is None:
+                    self._release_machine(warm)
+            self._units_to_machines(parent)
+            self._room_changed()
+            if await self._seat(parent, rec, self.ops[rec.call.op]) is not None:
+                return True
+            if parent.cancel_requested:
+                await self._settle(rec, "cancelled", None)
+            else:
+                await self._settle(rec, "failed", dict(parent.create_error or self._line_expired()))
+            return False
         expired = False
         async with self._room:
             parent.on_units -= 1   # ``_run_items`` counts it again when this returns, however it ends
@@ -2597,7 +2718,7 @@ class Dispatcher:
             return None
         name = spec.worker_name(_new_id("rp_", tenant.name, str(tag), f"{now}:{len(self._warm)}"))
         warm = _Warm(name=name, tenant=tenant.name, image_id=image, cls=spec.cls, sandbox_id=None, handle={},
-                     tier=spec.tier, idle_since=now, tag=tag, prepared=True, machines=tuple(spec.machines))
+                     tier=spec.tier, idle_since=now, tag=tag, prepared=True, **self._made_as(spec))
         self._warm[name] = warm
         warm.creating = asyncio.get_running_loop().create_task(self._prepare(warm, spec, tenant))
         self._tasks.add(warm.creating)
@@ -2720,12 +2841,13 @@ class Dispatcher:
             raise RenderRefusal("NOT_IN_IMAGE", f"{call.op} splits into parts joined as H.264, and its image carries "
                                 "no H.264 encoder: leave params.seconds out to capture the page whole", 403)
         want = call.item_count if spec.one_use else 1
-        if call.items and shares(spec, call.hold_s) and not call.session_id:
-            # a unit is a machine of the call, seats items each; items on states ask the same machines, one state each
-            want = self._machines_needed(spec, call.item_count)
-        # a call bound to a GPU machine (an EEVEE render) takes no reused machine: an idle one may be a CPU machine
+        if call.items and not call.session_id and reuses(spec, call.hold_s) and not joined(spec, call.items):
+            if shares(spec, call.hold_s) or not self._keeps_states(spec, call):
+                # a unit is a machine of the call, packed by effective seats and bounded by wave cap on cold-boot tiers
+                want = self._batch_machines_needed(spec, call, call.item_count)
+        # a call bound to a GPU machine (EEVEE) reuses only confirmed GPU VMs on cold-boot tiers, never unplaced/CPU boxes
         plain = (not call.items and reuses(spec, call.hold_s) and not call.session_id
-                 and not gpu_bound(spec, call.params))
+                 and (not gpu_bound(spec, call.params) or self._cold_boot(spec)))
         lineable = self._lineable(spec, call)
         # others already in line go first: a new call joins the line behind them (it may still be served at once)
         line_busy = lineable and bool(self._in_line())
@@ -2764,10 +2886,11 @@ class Dispatcher:
             rec.lined, rec.line_since = True, self.clock()
         if idle is not None:   # claimed now, so a sibling submitted next cannot take it before this call's worker pick
             idle.end_idle(self.clock())
+            idle.idle_ttl_s = None
             idle.busy, idle.seats = call_id, spec.seats
             seat = idle
         if seat is not None:   # a free seat on its scope's busy machine, or the idle machine it claimed (Machines)
-            seat.riders.add(call_id)
+            self._add_rider(seat, rec, spec)
             rec.machine = seat.name
             rec.result = _replace(rec.result, worker={**rec.result.worker, "reused": True})
         self._record(rec, first=True)
@@ -2913,6 +3036,53 @@ class Dispatcher:
                                      skip=set(deleted))
         return {"calls_cancelled": cancelled, "workers_deleted": sorted(set(deleted)), "batch_jobs": batch_jobs,
                 "sessions_closed": closed}
+
+    def _work_label(self, rec: _Call, spec: OpSpec) -> dict[str, str]:
+        """``{"work_s": seconds}``: what a new machine is estimated to run for this call, which chooses between Azure's
+        sandboxes and its big VMs (``tiers/azure_vm.py``). An item's machine runs its batch's items one after another, so
+        it counts its share of the batch. A row's estimate allows ``start_s`` for a machine's start, which is no work and is
+        left out (45 s: a batch of 31 quick frames counted 127 s and took a VM for 14 s of drawing, 19 Dec 2026). A caller's
+        own program goes by what it last measured (``_note_work``), and by the row's flat guess until it has run. Empty
+        where the row cannot estimate these params."""
+        batch = self._calls.get(rec.parent) if rec.parent else None
+        calls = [self._calls[c].call for c in batch.children if c in self._calls] if batch is not None else [rec.call]
+        seconds = [spec.estimate_s(call.params) for call in calls]
+        seconds = [None if s is None else max(0.0, s - spec.estimate.start_s) for s in seconds]
+        if self._flat_guess(spec):
+            seconds = [self._work_seen.get(self._program(rec.tenant, call), s) for s, call in zip(seconds, calls)]
+        if not seconds or None in seconds:
+            return {}
+        return {"work_s": str(round(sum(seconds) / min(len(seconds), self.max_workers)))}
+
+    @staticmethod
+    def _flat_guess(spec: OpSpec) -> bool:
+        """Whether the row gives every program a caller brings one unmeasured figure (``sandbox.run``: 60 s a call)."""
+        return spec.name in RUNS_CALLER_CODE and spec.estimate.unit == "call" and not spec.estimate.measured
+
+    def _program(self, tenant: str, call: RenderCall) -> tuple[str, ...]:
+        """The program a call runs: its tenant, its op and the bytes of the inputs its required params name (a script's
+        ``entry``, an encode's source). Its other inputs and its arguments change from call to call and are left out."""
+        spec, shas = self.ops[call.op], {i.name: i.sha256 for i in call.inputs}
+        named = [shas.get(str(call.params.get(key))) for key, rule in sorted(spec.params.items())
+                 if rule.kind == "input" and rule.required]
+        return (tenant, call.op, *(sha for sha in named if sha))
+
+    def _note_work(self, rec: _Call) -> None:
+        """A call that succeeded leaves its measured work for the next call of the same program: its CPU seconds over a
+        machine's cores, the time it would take with every core busy. So a long program that uses one core stays light.
+        Kept only where the row's own figure is a flat guess; a restart reads it back from the ledger (``resume``)."""
+        spec, cpu_s = self.ops.get(rec.call.op), (rec.result.meters or {}).get("cpu_s")
+        if spec is None or not self._flat_guess(spec) or rec.children or rec.result.state != "succeeded" or not cpu_s:
+            return
+        tier = self.tiers.get(spec.tier)
+        cores = tier.size(spec.cls).get("vcpu") if tier is not None else None
+        key = self._program(rec.tenant, rec.call)
+        if not cores or len(key) < 3:
+            return
+        self._work_seen.pop(key, None)   # the newest is last, and the oldest is forgotten first
+        self._work_seen[key] = float(cpu_s) / float(cores)
+        if len(self._work_seen) > WORK_SEEN_MAX:
+            del self._work_seen[next(iter(self._work_seen))]
 
     @staticmethod
     def _scoped(worker: Any, scope: str) -> Any:
@@ -3309,7 +3479,14 @@ class Dispatcher:
     async def _run_held(self, rec: _Call, *, resumed: bool = False, past_wall: bool = False) -> None:
         """Every end settles the call by name. A call with items runs its children over the units it holds."""
         tier = self._tier(rec)
+        cancelled = False
         try:
+            if rec.call_id in self._resumed_open:
+                self._resumed_open.discard(rec.call_id)
+                if self._gone_check is not None and not self._gone_check.done():
+                    await asyncio.shield(self._gone_check)
+                if rec.result.terminal:
+                    return
             if rec.lined and not await self._wait_in_line(rec):
                 return
             if rec.result.terminal:   # cancelled in line before its task ran
@@ -3323,6 +3500,9 @@ class Dispatcher:
                 await self._continue(rec, tier)
             else:
                 await self._attempts(rec, tier)
+        except asyncio.CancelledError:
+            cancelled = True
+            raise
         except LedgerFenced:
             raise
         except RenderRefusal as refusal:
@@ -3338,7 +3518,8 @@ class Dispatcher:
             await self._settle_open_items(rec, "failed", doc)
             await self._settle(rec, "failed", doc)
         finally:
-            rec.done.set()
+            if not cancelled or rec.result.terminal:
+                rec.done.set()
 
     @staticmethod
     def _failure(refusal: RenderRefusal) -> dict[str, str]:
@@ -3353,6 +3534,7 @@ class Dispatcher:
         if rec.result.state == "queued":
             rec.result = _replace(rec.result, state="running", started_at=iso(self.clock()))
             self._record(rec)
+        await self._precheck_batch_consent(rec, self.ops[rec.call.op])
 
         async def one(child_id: str) -> None:
             child = self._calls[child_id]
@@ -3478,24 +3660,341 @@ class Dispatcher:
 
     # -- shared machines (module docstring, Machines) -----------------------------------------------------------
 
+    @staticmethod
+    def _env_int(name: str, default: int, minimum: int = 0) -> int:
+        raw = os.environ.get(name)
+        if raw is not None and raw.strip() != "":
+            try:
+                return max(minimum, int(raw.strip()))
+            except ValueError:
+                pass
+        return max(minimum, default)
+
+    @staticmethod
+    def _env_float(name: str, default: float, minimum: float = 0.0) -> float:
+        raw = os.environ.get(name)
+        if raw is not None and raw.strip() != "":
+            try:
+                return max(minimum, float(raw.strip()))
+            except ValueError:
+                pass
+        return max(minimum, default)
+
+    def _cold_boot_tier(self, tier_name: str) -> bool:
+        tier = self.tiers.get(tier_name)
+        return bool(tier is not None and (getattr(tier, "lead_s", 0) or 0) > 0
+                    and getattr(tier, "only_kind", None) is None)   # most of Azure's machines are sandboxes, up in seconds
+
+    def _cold_boot(self, spec: OpSpec) -> bool:
+        return self._cold_boot_tier(spec.tier)
+
+    def _only_kind(self, spec: OpSpec) -> str | None:
+        """The one kind every machine of the op's tier is (``AcaTier.only_kind``: an Azure sandbox is a ``cpu`` machine),
+        or None where the kind is known only once a machine is placed."""
+        return getattr(self.tiers.get(spec.tier), "only_kind", None)
+
+    def _packs(self, spec: OpSpec) -> bool:
+        """Whether the op's machines pack by weight (``CPU_SEAT_UNITS``, GPU memory): on Google's and on Azure's. The
+        waits for a machine that is still starting are apart (``_cold_boot``): a sandbox is up in seconds."""
+        return self._cold_boot(spec) or self._only_kind(spec) is not None
+
+    def _made_as(self, spec: OpSpec) -> dict[str, Any]:
+        """What a new machine's row knows of its kind: the tier's one kind, else every kind the op may be given."""
+        kind = self._only_kind(spec)
+        return {"machines": tuple(spec.machines) if kind is None else (kind,), "placed_kind": kind}
+
+    def _cpu_gib(self, spec: OpSpec) -> int:
+        """The memory of the CPU machine the op is packed on: the sandbox class's on Azure, else Google's CPU type's."""
+        if self._only_kind(spec) == "cpu":
+            return int(self.tiers[spec.tier].size(spec.cls)["gib"])
+        return MACHINE_TYPES["cpu"].ram_gib
+
+    def _target_kind(self, spec: OpSpec, call: RenderCall) -> str:
+        only = self._only_kind(spec)
+        if only is not None:
+            return only
+        machines = tuple(spec.machines)
+        if machines == ("cpu",) or not any(m in GPU_MACHINES for m in machines):
+            return "cpu"
+        if call.max_gpu == "l4" or "g4" not in machines:
+            return "l4" if "l4" in machines else machines[0]
+        return "g4"
+
+    def _gpu_pack_limit(self, kind: str) -> int:
+        default = GPU_PACK_MAX.get(kind, 1)
+        return self._env_int(f"RENDER_GPU_PACK_{kind.upper()}", default, minimum=1)
+
+    def _wave_cap_for(self, spec: OpSpec, call: RenderCall) -> int | None:
+        kind = self._target_kind(spec, call)
+        env_key = f"RENDER_WAVE_CAP_{kind.upper()}"
+        if env_key in os.environ:
+            val = self._env_int(env_key, 0, minimum=0)
+            return val if val > 0 else None
+        if not self._cold_boot(spec):
+            return None
+        val = WAVE_CAP.get(kind, 0)
+        return val if val > 0 else None
+
+    def _handoff_wait_s(self, spec: OpSpec, call: RenderCall) -> float:
+        kind = self._target_kind(spec, call)
+        for env_key in (f"RENDER_HANDOFF_WAIT_{kind.upper()}_S", "RENDER_HANDOFF_WAIT_S"):
+            if env_key in os.environ:
+                return self._env_float(env_key, 0.0, minimum=0.0)
+        if not self._cold_boot(spec):
+            return 0.0
+        return float(HANDOFF_WAIT_S.get(kind, 0.0))
+
+    def _handoff_boot_wait_s(self, spec: OpSpec, call: RenderCall, base_wait_s: float) -> float:
+        if base_wait_s <= 0:
+            return 0.0
+        kind = self._target_kind(spec, call)
+        for env_key in (f"RENDER_HANDOFF_BOOT_WAIT_{kind.upper()}_S", "RENDER_HANDOFF_BOOT_WAIT_S"):
+            if env_key in os.environ:
+                return max(base_wait_s, self._env_float(env_key, base_wait_s, minimum=0.0))
+        if f"RENDER_HANDOFF_WAIT_{kind.upper()}_S" in os.environ or "RENDER_HANDOFF_WAIT_S" in os.environ:
+            return base_wait_s
+        if not self._cold_boot(spec):
+            return base_wait_s
+        return max(base_wait_s, float(HANDOFF_BOOT_WAIT_S.get(kind, base_wait_s)))
+
+    def _saturated_seat_wait_s(self, spec: OpSpec, call: RenderCall) -> float:
+        """Grace wait (seconds) before cold-booting another VM when a compatible active warm VM is saturated
+        (0 free seats) and the overflow backlog is small."""
+        kind = self._target_kind(spec, call)
+        for env_key in (f"RENDER_SATURATED_SEAT_WAIT_{kind.upper()}_S", "RENDER_SATURATED_SEAT_WAIT_S"):
+            if env_key in os.environ:
+                return self._env_float(env_key, 0.0, minimum=0.0)
+        if not self._cold_boot(spec):
+            return 0.0
+        return float(SATURATED_SEAT_WAIT_S.get(kind, 0.0))
+
+    def _warm_slot_capacity(self, warm: _Warm, spec: OpSpec, call: RenderCall) -> int:
+        """Concurrent slot capacity of ``warm`` for ``(spec, call)``."""
+        if gpu_bound(spec, call.params) or warm.rider_gpu_bound:
+            return 1
+        kind = warm.placed_kind or (warm.machines[0] if len(warm.machines) == 1 else self._target_kind(spec, call))
+        if kind in GPU_MACHINES:
+            mt = MACHINE_TYPES.get(kind)
+            vram_slots = (max(1, int(max(0.0, mt.vram_gib - GPU_RESERVE_GIB) // gpu_seat_vram_gib(spec)))
+                          if mt is not None and mt.vram_gib > 0 else 1)
+            return max(1, min(self._gpu_pack_limit(kind), vram_slots))
+        if kind == "cpu" and self._packs(spec):
+            return effective_cpu_seats(spec, self._cpu_gib(spec))
+        return max(1, warm.seats)
+
+    def _batch_overflow_wait_s(
+        self, rec: _Call, spec: OpSpec, machines: Sequence[_Warm], open_items: int
+    ) -> float:
+        """Remaining saturated warm-seat grace wait (seconds) for a shared batch, or 0.0 to allow scaling out now.
+
+        When the batch already holds at least one active warm VM (``sandbox_id is not None``) and the overflow beyond
+        its live warm capacity is small (``1 <= overflow <= warm_capacity``), hold off cold-booting an extra VM for up
+        to ``_saturated_seat_wait_s`` so fast ops reuse the warm VM's next free seat. Large bursts
+        (``overflow > warm_capacity``) return 0.0 immediately and scale out up to ``WAVE_CAP``.
+        """
+        grace_s = self._saturated_seat_wait_s(spec, rec.call)
+        if grace_s <= 0:
+            rec.overflow_since = None
+            return 0.0
+        up = [w for w in machines if w.sandbox_id is not None and not w.draining and not w.abandoned]
+        if not up:
+            rec.overflow_since = None
+            return 0.0
+        if any(w.sandbox_id is None and not w.draining and not w.abandoned for w in machines):
+            return 0.0   # another VM is already starting for this batch
+        warm_capacity = sum(self._warm_slot_capacity(w, spec, rec.call) for w in up)
+        overflow = open_items - warm_capacity
+        if overflow <= 0 or overflow > warm_capacity:
+            rec.overflow_since = None
+            return 0.0
+        now = self.clock()
+        if rec.overflow_since is None:
+            rec.overflow_since = now
+        remaining = (rec.overflow_since + grace_s) - now
+        return remaining if remaining > 0 else 0.0
+
+    def _idle_first_s(self, kind: str) -> float:
+        default = float(GCE_IDLE_FIRST_S.get(kind, MACHINE_IDLE_S))
+        return self._env_float(f"RENDER_IDLE_FIRST_{kind.upper()}_S", default, minimum=1.0)
+
+    def _idle_tail_min_s(self, kind: str) -> float:
+        default = float(GCE_IDLE_TAIL_MIN_S.get(kind, MACHINE_IDLE_S))
+        return self._env_float(f"RENDER_IDLE_TAIL_MIN_{kind.upper()}_S", default, minimum=1.0)
+
+    def _idle_tail_s(self, kind: str) -> float:
+        default = float(GCE_IDLE_TAIL_S.get(kind, MACHINE_IDLE_S))
+        return self._env_float(f"RENDER_IDLE_TAIL_{kind.upper()}_S", default, minimum=1.0)
+
+    def _idle_excess_s(self) -> float:
+        return self._env_float("RENDER_IDLE_EXCESS_S", GCE_IDLE_EXCESS_S, minimum=1.0)
+
+    def _idle_ttl_for(self, warm: _Warm, kind: str) -> float:
+        """Work-proportional asymmetric idle hold for a cold-boot machine.
+
+        First-shot VMs hold briefly (``GCE_IDLE_FIRST_S``). Proven multi-call wave survivors (``warm.calls >= 2``)
+        scale between ``GCE_IDLE_TAIL_MIN_S`` and ``GCE_IDLE_TAIL_S`` in proportion to measured ``warm.active_op_s``
+        so short bursts never linger idle on expensive G4/CPU VMs while heavy waves bridge multi-step gaps.
+        """
+        if warm.calls < 2:
+            return self._idle_first_s(kind)
+        cap = self._idle_tail_s(kind)
+        floor = min(cap, self._idle_tail_min_s(kind))
+        ratio = float(GCE_IDLE_WORK_RATIO.get(kind, 0.75))
+        return round(min(cap, max(floor, warm.active_op_s * ratio)), 3)
+
+    def _schedule_expire(self, warm: _Warm, since: float) -> None:
+        """Schedule (or tighten) the single idle-expiry sleeper for ``warm``."""
+        warm.cancel_expire()
+        warm.expire_task = self._spawn_free(self._expire_idle(warm, since))
+
+    def _batch_has_gpu_bound(self, rec: _Call, spec: OpSpec) -> bool:
+        if gpu_bound(spec, rec.call.params):
+            return True
+        if rec.children:
+            return any(gpu_bound(spec, self._calls[c].call.params) for c in rec.children if c in self._calls)
+        return any(gpu_bound(spec, rec.call.item_params(i)) for i in range(len(rec.call.items)))
+
+    def _expected_batch_slots(self, spec: OpSpec, call: RenderCall) -> int:
+        if not self._packs(spec):
+            return max(1, spec.seats)
+        if gpu_bound(spec, call.params) or any(gpu_bound(spec, call.item_params(i)) for i in range(len(call.items))):
+            return 1
+        kind = self._target_kind(spec, call)
+        if kind == "cpu":
+            return effective_cpu_seats(spec, self._cpu_gib(spec))
+        mt = MACHINE_TYPES.get(kind)
+        vram_slots = (max(1, int(max(0.0, mt.vram_gib - GPU_RESERVE_GIB) // gpu_seat_vram_gib(spec)))
+                      if mt is not None and mt.vram_gib > 0 else 1)
+        return max(1, min(self._gpu_pack_limit(kind), vram_slots))
+
+    def _batch_machines_needed(self, spec: OpSpec, call: RenderCall, items: int) -> int:
+        slots = self._expected_batch_slots(spec, call)
+        needed = -(-items // max(1, slots))
+        cap = self._wave_cap_for(spec, call)
+        return min(needed, cap) if cap is not None else needed
+
+    def _add_rider(self, warm: _Warm, rec: _Call, spec: OpSpec) -> None:
+        warm.riders.add(rec.call_id)
+        warm.rider_ops[rec.call_id] = spec.name
+        warm.rider_units[rec.call_id] = cpu_seat_units(spec, self._cpu_gib(spec))
+        warm.rider_vram[rec.call_id] = gpu_seat_vram_gib(spec)
+        if gpu_bound(spec, rec.call.params):
+            warm.rider_gpu_bound.add(rec.call_id)
+
+    @staticmethod
+    def _remove_rider(warm: _Warm, call_id: str) -> None:
+        warm.riders.discard(call_id)
+        warm.rider_ops.pop(call_id, None)
+        warm.rider_units.pop(call_id, None)
+        warm.rider_vram.pop(call_id, None)
+        warm.rider_gpu_bound.discard(call_id)
+
+    @staticmethod
+    def _clear_riders(warm: _Warm) -> None:
+        warm.riders.clear()
+        warm.rider_ops.clear()
+        warm.rider_units.clear()
+        warm.rider_vram.clear()
+        warm.rider_gpu_bound.clear()
+
+    @staticmethod
+    def _note_placed(warm: _Warm, handle: TierHandle) -> None:
+        """Record actual placed machine kind from ``handle.data`` and narrow ``warm.machines`` to that confirmed kind."""
+        data = handle.data or {}
+        placed = data.get("placed") if isinstance(data.get("placed"), Mapping) else {}
+        kind = _placed_kind_of(data)
+        if kind is not None:
+            warm.placed_kind = kind
+            warm.machines = (kind,)
+        prov = placed.get("provisioning") or data.get("provisioning")
+        if prov:
+            warm.provisioning = str(prov)
+
+    def _kind_compatible(self, warm: _Warm, call: RenderCall, spec: OpSpec, *, allow_cpu_fallback: bool = False) -> bool:
+        """Guard GPU-bound ops (EEVEE) onto confirmed GPU VMs and keep GPU-preferring ops off unrelated CPU boxes, except
+        where every machine is one (Azure): waiting for a GPU there would never end."""
+        allow_cpu_fallback = allow_cpu_fallback or self._only_kind(spec) == "cpu"
+        if gpu_bound(spec, call.params):
+            return warm.placed_kind in GPU_MACHINES
+        if not allow_cpu_fallback and spec.machines and spec.machines[0] in GPU_MACHINES and warm.placed_kind == "cpu":
+            return False
+        return True
+
+    def _machine_has_room(
+        self, warm: _Warm, call: RenderCall, spec: OpSpec, *, cross_op: bool = True, allow_cpu_fallback: bool = False
+    ) -> bool:
+        """Whether ``warm`` can host ``call`` alongside its current riders under weighted CPU / GPU MPS limits."""
+        if not (warm.runs(spec)
+                and self._kind_compatible(warm, call, spec, allow_cpu_fallback=allow_cpu_fallback)
+                and warm.matches_policy(call)):
+            return False
+        if gpu_bound(spec, call.params) or warm.rider_gpu_bound:
+            return len(warm.riders) == 0
+        if warm.placed_kind in GPU_MACHINES:
+            limit = self._gpu_pack_limit(warm.placed_kind)
+            if len(warm.riders) >= limit:
+                return False
+            if not warm.riders:
+                return True
+            mt = MACHINE_TYPES.get(warm.placed_kind)
+            budget = max(0.0, mt.vram_gib - GPU_RESERVE_GIB) if mt is not None else 0.0
+            return sum(warm.rider_vram.values()) + gpu_seat_vram_gib(spec) <= budget
+        if warm.placed_kind == "cpu" or (self._cold_boot(spec) and warm.machines == ("cpu",)):
+            if not warm.riders:
+                return True
+            return sum(warm.rider_units.values()) + cpu_seat_units(spec, self._cpu_gib(spec)) <= CPU_SEAT_UNITS
+        if len(warm.riders) >= warm.seats:
+            return False
+        if not cross_op:
+            if warm.seats != spec.seats:
+                return False
+            return all(r in self._calls and self._calls[r].call.op == call.op for r in warm.riders)
+        return True
+
+    def _multi_slot_capable(self, rec: _Call, spec: OpSpec, warm: _Warm | None = None) -> bool:
+        """Whether ``rec``'s machine may run concurrent riders (so ``alone``/``ALONE_CLEAR`` must stay off)."""
+        if spec.seats > 1:
+            return True
+        if gpu_bound(spec, rec.call.params):
+            return False
+        if warm is not None and warm.placed_kind in GPU_MACHINES:
+            return self._gpu_pack_limit(warm.placed_kind) > 1
+        if warm is not None and warm.placed_kind == "cpu":
+            return effective_cpu_seats(spec, self._cpu_gib(spec)) > 1
+        if self._packs(spec):
+            kind = self._target_kind(spec, rec.call)
+            if kind == "cpu":
+                return effective_cpu_seats(spec, self._cpu_gib(spec)) > 1
+            return self._gpu_pack_limit(kind) > 1
+        return False
+
+    def _uses_lazy_maker(self, rec: _Call, spec: OpSpec) -> bool:
+        """Whether a shared batch allocates lazy-maker machines (booted by the first seated child via ``tier.submit``)
+        instead of ``tier.prepare`` (which only sets ``shared=True`` for ``seats > 1`` and carries no policy labels)."""
+        return not (shares(spec, rec.call.hold_s) and rec.call.provisioning != "spot" and rec.call.max_gpu is None
+                    and rec.call.priority != TRAINING and not self._batch_has_gpu_bound(rec, spec))
+
     def _shares(self, rec: _Call) -> bool:
-        """Whether the call runs on shared machines: a shared row's, unless its items run on warm states; and a plain
-        call (no items, no parent) of any row its scope may reuse a machine of (``ops.reuses``: one seat, alone)."""
+        """Whether the call runs on shared/reusable machines: plain calls and reusable batches (including 1-seat GPU
+        and CPU batches), excluding sessions, warm states, joined split captures, and non-cold-boot EEVEE calls."""
         if rec.call.session_id or self._on_states(rec):
             return False
         spec = self.ops[rec.call.op]
-        if gpu_bound(spec, rec.call.params):   # its machine is a GPU one of its own (``ops.gpu_bound``)
+        top = self._calls.get(rec.parent) if rec.parent is not None else rec
+        if top is not None and top.call.items and joined(spec, top.call.items):
             return False
-        if rec.parent is None and not rec.children and not rec.call.items:
-            return reuses(spec, rec.call.hold_s)
-        return shares(spec, rec.call.hold_s)
+        if gpu_bound(spec, rec.call.params) or (top is not None and self._batch_has_gpu_bound(top, spec)):
+            return self._cold_boot(spec) and reuses(spec, rec.call.hold_s)
+        return reuses(spec, rec.call.hold_s)
 
-    def _reused(self, rec: _Call, worker: Any) -> Any:
-        """A plain one-seat call's worker made reusable (``ops.reuses``): a shared machine, alone on it, emptied after
-        the call and kept for the scope's next one as any shared machine is (``base.SHARED_DELETE_S``)."""
+    def _reused(self, rec: _Call, worker: Any, *, warm: _Warm | None = None) -> Any:
+        """A reusable call's worker: ``shared=True, one_use=False, auto_delete_s=SHARED_DELETE_S``. Exclusive 1-seat
+        calls keep ``alone=True``; multi-slot CPU and GPU MPS VMs set ``alone=False`` so concurrent riders never wipe
+        one another's workspace."""
         if worker.shared or not self._shares(rec):
             return worker
-        return dc_replace(worker, shared=True, alone=True, one_use=False, auto_delete_s=SHARED_DELETE_S)
+        alone = not self._multi_slot_capable(rec, self.ops[rec.call.op], warm)
+        return dc_replace(worker, shared=True, alone=alone, one_use=False, auto_delete_s=SHARED_DELETE_S)
 
     @staticmethod
     def _keeps_states(spec: OpSpec, call: RenderCall) -> bool:
@@ -3540,15 +4039,25 @@ class Dispatcher:
                 if not c.result.terminal and c.machine is None and c.handle is None]
 
     def _waiting_for_seats(self, rec: _Call, items: list[_Call]) -> dict[str, Any] | None:
-        """``waiting`` for a shared call: its items not yet on a machine, its machines up and starting."""
+        """``waiting`` for a shared call: its items not yet on a machine, or seated on machines still starting."""
         open_items = [c for c in items if not c.result.terminal]
         waiting = [c for c in open_items if c.machine is None and c.handle is None]
         if not waiting:
-            return None
+            starting_items = [c for c in open_items if c.handle is None and c.dispatched_at is not None]
+            if not starting_items:
+                return None
+            now = self.clock()
+            since = min(c.dispatched_at for c in starting_items if c.dispatched_at is not None)
+            running = sum(1 for c in open_items if c.handle is not None)
+            return {"code": "WORKER_STARTING",
+                    "message": (f"{len(starting_items)} of this call's {len(items)} machines are starting; "
+                                f"the longest has waited {int(now - since)} s"),
+                    "items": len(items), "running": running, "waiting": 0,
+                    "starting": len(starting_items), "since": iso(since)}
         machines = self._call_machines(rec)
         up = [w for w in machines if w.sandbox_id is not None]
         starting = [w for w in machines if w.sandbox_id is None]
-        seats = self.ops[rec.call.op].seats
+        seats = self._expected_batch_slots(self.ops[rec.call.op], rec.call)
         running = len(open_items) - len(waiting)
         now, since = self.clock(), min((w.asked_at for w in starting if w.asked_at is not None), default=None)
         if starting:
@@ -3561,7 +4070,7 @@ class Dispatcher:
             message = (f"{len(waiting)} of {len(items)} items wait for a seat: every seat of this call's {len(up)} "
                        f"machines is taken (up to {seats} items each); each waiting item starts as one ends")
             if self._express_waits(rec):
-                message += "; one machine is kept free for short jobs, so this batch takes no other"
+                message += "; one machine is kept free for short jobs, so this batch's next piece starts when another of its pieces ends"
         return {"code": code, "message": message, "items": len(items), "running": running, "waiting": len(waiting),
                 "starting": len(starting), "since": iso(since) if since is not None else None}
 
@@ -3572,14 +4081,25 @@ class Dispatcher:
         if rec.result.state == "queued":
             rec.result = _replace(rec.result, state="running", started_at=iso(self.clock()))
             self._record(rec)
+        await self._precheck_batch_consent(rec, self.ops[rec.call.op])
         spec = self.ops[rec.call.op]
         if not rec.cancel_requested:
             self._ask_machines(rec, spec)
+        fenced = False
+        tasks = [asyncio.create_task(self._shared_item(rec, child_id, spec)) for child_id in rec.children]
         try:
-            await asyncio.gather(*(self._shared_item(rec, child_id, spec) for child_id in rec.children))
+            await asyncio.gather(*tasks)
+        except LedgerFenced:
+            fenced = True
+            for task in tasks:
+                if not task.done():
+                    task.cancel()
+            await asyncio.gather(*tasks, return_exceptions=True)
+            raise
         finally:
-            for warm in self._call_machines(rec):
-                self._release_machine(warm)
+            if not fenced:
+                for warm in self._call_machines(rec):
+                    self._release_machine(warm)
         await self._finish_items(rec)
 
     async def _shared_item(self, rec: _Call, child_id: str, spec: OpSpec) -> None:
@@ -3591,6 +4111,7 @@ class Dispatcher:
         placed = child.handle is not None or child.machine is not None
         if not placed:
             placed = await self._seat(rec, child, spec) is not None
+        fenced = False
         try:
             if rec.cancel_requested and not child.result.terminal:
                 await self._settle(child, "cancelled", None)
@@ -3602,13 +4123,19 @@ class Dispatcher:
             resumed = child.result.state == "running"
             await self._run(child, resumed=resumed, past_wall=resumed and child.wall_deadline is not None
                             and self.clock() >= child.wall_deadline + WALL_GRACE_S)
+        except (LedgerFenced, asyncio.CancelledError):
+            fenced = True
+            raise
         finally:
-            held = self._warm.get(child.machine) if child.machine else None
-            if held is not None:
-                held.riders.discard(child_id)
-            self._share_machines(rec)
-            self._tidy_machines(rec)
-            self._room_changed()
+            if not fenced:
+                held = self._warm.get(child.machine) if child.machine else None
+                if held is not None:
+                    self._remove_rider(held, child_id)
+                    if held.maker == child_id and held.sandbox_id is None:
+                        held.maker = None
+                self._share_machines(rec)
+                self._tidy_machines(rec)
+                self._room_changed()
 
     def _share_machines(self, rec: _Call) -> None:
         """Fair share for a shared call (module docstring, Admission): while it yields (``_yields``: its tenant and scope
@@ -3638,10 +4165,15 @@ class Dispatcher:
                 if rec.cancel_requested:
                     return None
                 self._share_machines(rec)   # over its share, a machine drains before this item could take its seat
-                machine = self._free_seat(rec)
+                machine = self._free_seat(rec, child, spec)
                 if machine is not None:
-                    machine.riders.add(child.call_id)
+                    if machine.sandbox_id is None and machine.creating is None and machine.maker is None:
+                        machine.maker = child.call_id
+                    self._add_rider(machine, child, spec)
                     child.machine = machine.name
+                    if machine.sandbox_id is not None:
+                        child.result = _replace(child.result, worker={**child.result.worker, "reused": True})
+                        rec.overflow_since = None   # warm seat made progress: reset saturated overflow grace timer
                     rec.full_since = None   # seated: a later loss of every machine counts its line time afresh
                     self._tidy_machines(rec)   # the last waiting item seated: creates still refused are given up
                     return machine
@@ -3651,18 +4183,38 @@ class Dispatcher:
                     return None
                 if not self._ask_machines(rec, spec):
                     return None
+                if self._free_seat(rec, child, spec) is not None:
+                    continue
                 if self._backing_off(rec):   # Azure refused its machine: asked again once its wait is out
                     try:
                         await asyncio.wait_for(self._room.wait(), LINE_CHECK_S)
                     except asyncio.TimeoutError:
                         pass
                     continue
+                open_items = sum(1 for c in rec.children if not self._calls[c].result.terminal)
+                grace_rem = self._batch_overflow_wait_s(rec, spec, self._call_machines(rec), open_items)
+                if grace_rem > 0:
+                    try:
+                        await asyncio.wait_for(self._room.wait(), grace_rem)
+                    except asyncio.TimeoutError:
+                        pass
+                    continue
                 await self._room.wait()
 
-    def _free_seat(self, rec: _Call) -> _Warm | None:
-        up = [w for w in self._call_machines(rec)
-              if w.sandbox_id is not None and len(w.riders) < w.seats and not w.draining]
-        return min(up, key=lambda w: (len(w.riders), w.asked_at or 0.0)) if up else None
+    def _free_seat(self, rec: _Call, child: _Call | None = None, spec: OpSpec | None = None) -> _Warm | None:
+        spec = spec or self.ops[rec.call.op]
+        call = child.call if child is not None else rec.call
+        machines = self._call_machines(rec)
+        up = [w for w in machines
+              if w.sandbox_id is not None and not w.draining
+              and self._machine_has_room(w, call, spec, allow_cpu_fallback=True)]
+        if up:
+            return min(up, key=lambda w: (len(w.riders), w.asked_at or 0.0))
+        if self._backing_off(rec):
+            return None
+        lazy = [w for w in machines
+                if w.sandbox_id is None and w.creating is None and w.maker is None and not w.draining and not w.abandoned]
+        return min(lazy, key=lambda w: w.asked_at or 0.0) if lazy else None
 
     @staticmethod
     def _machines_needed(spec: OpSpec, items: int) -> int:
@@ -3678,13 +4230,16 @@ class Dispatcher:
         machines = self._call_machines(rec)
         while self._waiting_items(rec):
             open_items = sum(1 for c in rec.children if not self._calls[c].result.terminal)
-            needed = self._machines_needed(spec, open_items)
+            needed = self._batch_machines_needed(spec, rec.call, open_items)
             while len(machines) < min(rec.units, needed) and rec.create_failures < MACHINE_CREATE_TRIES:
                 machine = self._take_idle_machine(rec, spec, owner=rec.call_id)
                 if machine is None:
                     if self._backing_off(rec):   # an idle machine needs no create; a new one waits out Azure's refusal
                         break
+                    if self._batch_overflow_wait_s(rec, spec, machines, open_items) > 0:
+                        break   # brief saturated warm-seat grace wait before cold-booting another VM for small overflow
                     machine = self._ask_machine(rec, spec)
+                    rec.overflow_since = None
                 machines.append(machine)
             held = rec.units
             self._serve_line()
@@ -3694,40 +4249,53 @@ class Dispatcher:
 
     def _idle_machine(self, tenant: str, call: RenderCall, spec: OpSpec) -> _Warm | None:
         """An up, idle machine of the call's tenant, scope, image and class inside its idle hold, any op whose machine
-        kinds cover every kind it could be (``_Warm.machines``), or None.
+        kinds cover every kind it could be (``_Warm.machines``), or None. Prefers ``spec.machines`` priority order
+        (e.g. ``g4`` before ``l4``) and the freshest tail survivor.
         Claiming nothing: ``_take_idle_machine`` and ``submit``'s idle-first both match through this one rule."""
         now, scope, image = self.clock(), self._scope(call), self._image(call, spec)
-        for warm in self._warm.values():
+        matches = [
+            warm for warm in self._warm.values()
             if (warm.shared and warm.busy is None and warm.sandbox_id is not None and not warm.abandoned
-                    and warm.tenant == tenant and warm.tag == scope and warm.image_id == image
-                    and warm.cls == spec.cls and warm.idle_since is not None and now - warm.idle_since <= MACHINE_IDLE_S
-                    and warm.runs(spec) and warm.matches_policy(call)):
-                return warm
-        return None
+                and warm.tenant == tenant and warm.tag == scope and warm.image_id == image
+                and warm.cls == spec.cls and warm.idle_since is not None and now - warm.idle_since <= warm.ttl
+                and warm.runs(spec) and self._kind_compatible(warm, call, spec) and warm.matches_policy(call))
+        ]
+        if not matches:
+            return None
+        order = {k: i for i, k in enumerate(spec.machines)}
+
+        def rank(w: _Warm) -> tuple[int, float]:
+            kind = w.placed_kind or (w.machines[0] if len(w.machines) == 1 else "")
+            return (order.get(kind, len(order)), -(w.idle_since or 0.0))
+
+        return min(matches, key=rank)
 
     def _take_idle_machine(self, rec: _Call, spec: OpSpec, *, owner: str) -> _Warm | None:
         """An idle machine of the call's tenant, scope, image and class inside its idle hold, now held by ``owner``."""
         warm = self._idle_machine(rec.tenant, rec.call, spec)
         if warm is not None:
             warm.end_idle(self.clock())
+            warm.idle_ttl_s = None
             warm.busy, warm.seats = owner, spec.seats   # it now serves this op: its seats, not the last op's
         return warm
 
     def _busy_seat(self, tenant: str, call: RenderCall, spec: OpSpec) -> _Warm | None:
-        """A free seat for a plain call on a machine already running plain calls of the same op, tenant, scope, image and
-        class, up to the op's ``seats`` (the least loaded, then the oldest), or None. The machine may still be starting:
-        the call waits for it (``_machine_up``) rather than being refused. A batch's machines are its own, and a machine
-        running another op is left to it: seats are counted per op. ``submit`` asks this only after idle first found no
-        idle machine, or its unit was refused."""
+        """A free seat for a plain call on a machine already running plain calls of the same tenant, scope, image and
+        class (the least loaded, then the oldest), or None. On confirmed GCE CPU/GPU VMs, allows cross-op weighted CPU
+        packing and GPU MPS packing bounded by ``CPU_SEAT_UNITS`` and VRAM; on unplaced/non-cold-boot boxes preserves
+        per-op ``seats`` packing."""
         scope, image, found = self._scope(call), self._image(call, spec), []
+        cold_boot = self._cold_boot(spec)
         for warm in self._warm.values():
             owner = self._calls.get(warm.busy) if warm.busy else None
-            if (warm.shared and owner is not None and owner.parent is None and not owner.children
-                    and not owner.result.terminal and not warm.abandoned
-                    and warm.tenant == tenant and warm.tag == scope and warm.image_id == image and warm.cls == spec.cls
-                    and warm.seats == spec.seats and len(warm.riders) < spec.seats and warm.runs(spec)
-                    and warm.matches_policy(call)
-                    and all(r in self._calls and self._calls[r].call.op == call.op for r in warm.riders)):
+            if not (warm.shared and owner is not None and owner.parent is None and not owner.children
+                    and not owner.result.terminal and not warm.abandoned and not warm.draining
+                    and warm.tenant == tenant and warm.tag == scope and warm.image_id == image and warm.cls == spec.cls):
+                continue
+            if cold_boot and warm.sandbox_id is None and warm.machines != ("cpu",):
+                continue   # GPU-capable cold boot: wait in handoff until placed kind (g4/l4/cpu) is confirmed
+            cross_op = warm.placed_kind is not None or (cold_boot and warm.machines == ("cpu",))
+            if warm.runs(spec) and self._machine_has_room(warm, call, spec, cross_op=cross_op):
                 found.append(warm)
         return min(found, key=lambda w: (len(w.riders), w.asked_at or 0.0)) if found else None
 
@@ -3742,7 +4310,7 @@ class Dispatcher:
         """A plain call leaves its shared machine. The last call to leave releases it (``_release_machine``); while
         other plain calls still run on it, the leaving call's hold passes to one of them, which takes the machine's unit
         when it holds none, so the machine is counted once in ``C`` and never goes idle under a running call."""
-        warm.riders.discard(rec.call_id)
+        self._remove_rider(warm, rec.call_id)
         if warm.busy != rec.call_id:
             return
         if not warm.riders:
@@ -3753,7 +4321,8 @@ class Dispatcher:
             # on it takes a unit and a machine of its own (``_pick_worker``)
             for rider in warm.riders:
                 self._calls[rider].machine = None
-            warm.busy, warm.riders = None, set()
+            warm.busy = None
+            self._clear_riders(warm)
             del self._warm[warm.name]
             self._room_changed()
             return
@@ -3767,15 +4336,22 @@ class Dispatcher:
     def _machine(self, rec: _Call, spec: OpSpec, name: str, *, owner: str) -> _Warm:
         warm = _Warm(name=name, tenant=rec.tenant, image_id=self._image(rec.call, spec), cls=spec.cls, sandbox_id=None,
                      handle={}, tier=spec.tier, busy=owner, tag=self._scope(rec.call), shared=True, seats=spec.seats,
-                     asked_at=self.clock(), machines=tuple(spec.machines))
+                     asked_at=self.clock(), **self._made_as(spec))
         self._warm[name] = warm
         self._trim_for_create()
         return warm
 
     def _ask_machine(self, rec: _Call, spec: OpSpec) -> _Warm:
-        """A new machine for the call, its create in the background (``_make_machine``)."""
+        """A new machine for the call: ``tier.prepare`` for unlabelled multi-seat batches, or a lazy-maker ``_Warm``
+        booted by its first seated child through ``tier.submit`` (preserving policy labels and 1-seat/GPU reuse)."""
         rec.machines_made += 1
         warm = self._machine(rec, spec, f"{spec.worker_name(rec.call_id)}-m{rec.machines_made}", owner=rec.call_id)
+        if self._uses_lazy_maker(rec, spec):
+            if rec.call.priority == TRAINING or rec.call.provisioning == "spot":
+                warm.provisioning = "spot"
+            if rec.call.max_gpu is not None:
+                warm.max_gpu = rec.call.max_gpu
+            return warm
         warm.creating = asyncio.get_running_loop().create_task(self._make_machine(rec, warm, spec))
         self._tasks.add(warm.creating)
         warm.creating.add_done_callback(self._tasks.discard)
@@ -3803,6 +4379,7 @@ class Dispatcher:
             self._room_changed()
             return
         warm.sandbox_id, warm.handle = handle.ref, handle.to_json()
+        self._note_placed(warm, handle)
         rec.full_tries, rec.full_since = 0, None
         self.ledger.append({"kind": "worker", **handle.worker_record()})
         if warm.busy != rec.call_id or not self._waiting_items(rec):
@@ -3811,22 +4388,24 @@ class Dispatcher:
 
     def _tidy_machines(self, rec: _Call) -> None:
         """With no item of the call waiting, creates still in flight are given up and machines running nothing leave
-        the call (``_release_machine``)."""
+        the call (``_release_machine``). Lazy-maker machines actively booting for a seated child stay owned."""
         if self._waiting_items(rec):
             return
         for warm in self._call_machines(rec):
-            if warm.sandbox_id is None or not warm.riders:
+            if (warm.sandbox_id is None and warm.maker is None) or not warm.riders:
                 self._release_machine(warm)
+        self._units_to_machines(rec)
 
     def _release_machine(self, warm: _Warm) -> None:
-        """The machine leaves its call: kept idle ``MACHINE_IDLE_S`` for its tenant and scope's next shared call, or
-        deleted at once when Azure refused a create within ``REFUSED_RECENT_S`` (an idle box of ours then stands in
-        someone's way) or its call gave it up (``abandoned``). A create still in flight is given up; if it lands anyway,
-        this runs again for it."""
+        """The machine leaves its call: kept idle for its tenant and scope's next shared call, or deleted at once when
+        Azure refused a create within ``REFUSED_RECENT_S`` or its call gave it up (``abandoned``). On cold-boot tiers,
+        the newest surviving tail VM gets ``GCE_IDLE_TAIL_S`` while excess burst VMs drain in ``GCE_IDLE_EXCESS_S``,
+        always returning to 0 VMs at rest. A machine on Azure (``only_kind``) is held ``MACHINE_IDLE_S``."""
         if self._warm.get(warm.name) is not warm:
             return
         owner = self._calls.get(warm.busy) if warm.busy else None
-        warm.busy, warm.riders, warm.draining = None, set(), False
+        warm.busy, warm.maker, warm.draining = None, None, False
+        self._clear_riders(warm)
         if owner is not None and owner.children and not owner.result.terminal:
             self._units_to_machines(owner)
         if warm.sandbox_id is None:
@@ -3839,7 +4418,26 @@ class Dispatcher:
         if warm.abandoned or (self._refused_at is not None and now - self._refused_at < REFUSED_RECENT_S):
             self._spawn_free(self._drop_warm(warm))
             return
-        self._spawn_free(self._expire_idle(warm, now))
+        if warm.placed_kind is not None or self._cold_boot_tier(warm.tier):
+            tail_kind = warm.placed_kind or (warm.machines[0] if len(warm.machines) == 1 else "cpu")
+            # an Azure machine is back in seconds, so Google's holds, which make up for a minute's boot, are not for it
+            azure = getattr(self.tiers.get(warm.tier), "only_kind", None) is not None
+            warm.idle_ttl_s = float(MACHINE_IDLE_S) if azure else self._idle_ttl_for(warm, tail_kind)
+            excess_s = self._idle_excess_s()
+            for other in list(self._warm.values()):
+                if (other is not warm and other.shared and other.busy is None and other.sandbox_id is not None
+                        and other.tenant == warm.tenant and other.tag == warm.tag
+                        and other.placed_kind == warm.placed_kind and other.idle_since is not None):
+                    if other.idle_ttl_s is None or other.idle_ttl_s > excess_s:
+                        other.idle_ttl_s = excess_s
+                        if other.stale(now):
+                            self._spawn_free(self._drop_warm(other))
+                        else:
+                            self._schedule_expire(other, other.idle_since)
+        else:
+            warm.idle_ttl_s = None
+        self._schedule_expire(warm, now)
+        self._room_changed()   # wake any same-scope caller waiting in handoff for an idle machine
         self._spawn_free(self._trim_warm())   # the tenant and scope's idle cap, and C
 
     def _units_to_machines(self, rec: _Call) -> None:
@@ -3858,7 +4456,9 @@ class Dispatcher:
         owner = self._calls.get(warm.busy) if warm.busy else None
         if self._warm.get(warm.name) is warm:
             del self._warm[warm.name]
-        warm.busy, warm.riders = None, set()
+        warm.cancel_expire()
+        warm.busy, warm.maker = None, None
+        self._clear_riders(warm)
         if owner is not None and owner.children and not owner.result.terminal:
             self._units_to_machines(owner)
         if warm.handle and not TierHandle.from_json(warm.handle).deleted_at:
@@ -3959,6 +4559,7 @@ class Dispatcher:
         if rec.result.state == "queued":
             rec.result = _replace(rec.result, state="running", started_at=iso(self.clock()))
             self._record(rec)
+        await self._precheck_batch_consent(rec, self.ops[rec.call.op])
         allowed = 1 if rec.call.slots is not None else MAX_ATTEMPTS
         per_job = max(1, (int(tier.max_span_s) - int(tier.lead_s)) // (rec.call.wall_s + LINK_MARGIN_S))
         while True:
@@ -4260,6 +4861,7 @@ class Dispatcher:
         caller = rec.scope
         inputs = await self._stage(tenant, signed, minted, ttl, scope=rec.call_id, deadline_s=call.wall_s,
                                    caller_scope=caller)
+        await self._check_consent_pre_vm(rec, spec, inputs=inputs)
         if call.slots is not None:
             slots = [{"url": s.url, "kind": s.kind, "max_bytes": OUTPUT_MAX_BYTES, "id": s.id} for s in call.slots]
         else:
@@ -4373,6 +4975,186 @@ class Dispatcher:
     def _image(self, call: RenderCall, spec: OpSpec) -> str | None:
         return call.image_id or self.images.get(spec.image)
 
+    async def _check_consent_pre_vm(self, rec: _Call, spec: OpSpec,
+                                    inputs: Sequence[Mapping[str, Any]] | None = None) -> None:
+        """Validate ``render.consent.v1`` staged records before booting any VM (eliminates cold boots on bad consent)."""
+        req = consent_requirement(spec.name, rec.call.params)
+        if req is None:
+            return
+        required_inputs, roles = req
+        consent_name = rec.call.params.get("consent")
+        if not consent_name:
+            raise RenderRefusal("BAD_REQUEST",
+                                "CONSENT_REQUIRED: params.consent is the render.consent.v1 record of the people involved",
+                                400)
+        if inputs is not None:
+            by_name: dict[str, tuple[str, str | None]] = {
+                str(i["name"]): (str(i["url"]), i.get("sha256")) for i in inputs if "name" in i and "url" in i
+            }
+        else:
+            by_name = {i.name: (i.url, i.sha256) for i in rec.call.inputs}
+        consent_entry = by_name.get(str(consent_name))
+        if consent_entry is None:
+            return
+        blob = self.staging.blob_of(consent_entry[0], rec.tenant, rec.scope)
+        if blob is None:
+            return
+        reader = getattr(self.staging, "read", None)
+        if not callable(reader):
+            return
+        try:
+            raw = reader(blob)
+            if inspect.isawaitable(raw):
+                raw = await raw
+        except Exception:  # noqa: BLE001 - transient/missing staging read falls through to normal INPUT_UNREADABLE
+            return
+        if raw is None:
+            return
+        input_hashes: dict[str, str] = {}
+        for param_key in required_inputs:
+            val = rec.call.params.get(param_key)
+            if not val:
+                continue
+            entry = by_name.get(str(val))
+            if entry is None or not entry[1]:
+                return   # missing input or hash: let normal input validation / worker check handle it
+            input_hashes[param_key] = str(entry[1])
+        refusal = check_consent_bytes(raw, input_hashes, required_inputs, roles)
+        if refusal is not None:
+            code, reason = refusal
+            raise RenderRefusal("BAD_REQUEST", f"{code}: {reason}", 400)
+
+    async def _precheck_batch_consent(self, rec: _Call, spec: OpSpec) -> None:
+        """Pre-check staged consent records across batch children before booting any VM."""
+        if not rec.children or consent_requirement(spec.name, rec.call.params) is None:
+            return
+        for child_id in rec.children:
+            child = self._calls.get(child_id)
+            if child is None or child.result.terminal:
+                continue
+            try:
+                await self._check_consent_pre_vm(child, spec)
+            except RenderRefusal as refusal:
+                await self._settle(child, "failed", self._failure(refusal))
+
+    def _handoff_snapshot(self, rec: _Call, spec: OpSpec) -> tuple[list[_Warm], list[_Warm]]:
+        """Return ``(up_vms, booting_vms)`` for compatible same-tenant/scope/image/class shared VMs."""
+        scope, image = self._scope(rec.call), self._image(rec.call, spec)
+        up: list[_Warm] = []
+        booting: list[_Warm] = []
+        for warm in self._warm.values():
+            if not (warm.shared and not warm.abandoned and not warm.draining
+                    and warm.tenant == rec.tenant and warm.tag == scope
+                    and warm.image_id == image and warm.cls == spec.cls):
+                continue
+            if warm.busy == rec.call_id or rec.call_id in warm.riders:
+                continue
+            if not warm.matches_policy(rec.call):
+                continue
+            if warm.sandbox_id is not None:
+                if warm.runs(spec) and self._kind_compatible(warm, rec.call, spec):
+                    up.append(warm)
+            elif warm.runs(spec):
+                booting.append(warm)
+        return up, booting
+
+    def _handoff_candidates(self, rec: _Call, spec: OpSpec) -> tuple[bool, bool]:
+        """Return ``(has_any, has_booting)`` for compatible same-tenant/scope/image/class shared VMs."""
+        up, booting = self._handoff_snapshot(rec, spec)
+        return bool(up or booting), bool(booting)
+
+    def _has_handoff_candidate(self, rec: _Call, spec: OpSpec) -> bool:
+        """Whether a compatible same-tenant/scope/image/class shared VM is active or booting and could free a slot."""
+        return self._handoff_candidates(rec, spec)[0]
+
+    async def _wait_for_handoff(self, rec: _Call, spec: OpSpec) -> tuple[str, str] | None:
+        """Before cold-booting a VM on a cold-boot tier, claim any live idle/busy seat or wait briefly for an
+        active/booting same-scope VM to free a slot, waking immediately on ``_room_changed()``.
+
+        Uses ``_handoff_boot_wait_s`` while a compatible candidate with expected room is still booting, and
+        ``_saturated_seat_wait_s`` when compatible active warm VMs are saturated with a small overflow backlog.
+        Genuinely large bursts (``backlog > max(2, capacity)`` below ``WAVE_CAP``) return ``None`` immediately so
+        parallel fanout scales out without stalling.
+        """
+        handoff_s = self._handoff_wait_s(spec, rec.call)
+        if handoff_s <= 0 or rec.parent is not None or rec.machine is not None:
+            return None
+        kind = self._target_kind(spec, rec.call)
+        sat_env = (f"RENDER_SATURATED_SEAT_WAIT_{kind.upper()}_S" in os.environ
+                   or "RENDER_SATURATED_SEAT_WAIT_S" in os.environ)
+        ho_env = (f"RENDER_HANDOFF_WAIT_{kind.upper()}_S" in os.environ
+                  or "RENDER_HANDOFF_WAIT_S" in os.environ)
+        if sat_env:
+            up_wait_s = self._saturated_seat_wait_s(spec, rec.call)
+        elif ho_env:
+            up_wait_s = handoff_s
+        else:
+            up_wait_s = min(handoff_s, self._saturated_seat_wait_s(spec, rec.call))
+        boot_wait_s = self._handoff_boot_wait_s(spec, rec.call, handoff_s)
+        waiter_key = (rec.tenant, self._scope(rec.call), self._image(rec.call, spec), spec.cls, kind)
+        started = self.clock()
+        self._handoff_waiters[rec.call_id] = waiter_key
+        try:
+            async with self._room:
+                while not rec.cancel_requested:
+                    idle_cand = self._idle_machine(rec.tenant, rec.call, spec)
+                    if idle_cand is not None:
+                        if not rec.units:
+                            try:
+                                self._take_unit(rec, spec)
+                            except RenderRefusal:
+                                idle_cand = None
+                        if idle_cand is not None:
+                            idle = self._take_idle_machine(rec, spec, owner=rec.call_id)
+                            if idle is not None:
+                                self._add_rider(idle, rec, spec)
+                                rec.machine = idle.name
+                                rec.result = _replace(rec.result, worker={**rec.result.worker, "reused": True})
+                                self._record(rec)
+                                return idle.name, idle.sandbox_id
+                    seat = self._busy_seat(rec.tenant, rec.call, spec)
+                    if seat is not None and seat.sandbox_id is not None:
+                        self._add_rider(seat, rec, spec)
+                        rec.machine = seat.name
+                        rec.result = _replace(rec.result, worker={**rec.result.worker, "reused": True})
+                        if rec.units:
+                            self._held.pop(rec.call_id, None)
+                            self._held_since.pop(rec.call_id, None)
+                            rec.units = 0
+                            self._room_changed()
+                        self._record(rec)
+                        return seat.name, seat.sandbox_id
+                    up, booting = self._handoff_snapshot(rec, spec)
+                    if not up and not booting:
+                        return None
+                    active = up + booting
+                    cap = self._wave_cap_for(spec, rec.call)
+                    capacity = sum(self._warm_slot_capacity(w, spec, rec.call) for w in active)
+                    overflow_limit = max(2, capacity)
+                    backlog = sum(1 for k in self._handoff_waiters.values() if k == waiter_key)
+                    if backlog > overflow_limit and (cap is None or len(active) < cap):
+                        return None
+                    boot_has_room = any(len(w.riders) < self._warm_slot_capacity(w, spec, rec.call) for w in booting)
+                    deadline_s = boot_wait_s if (booting and (not up or boot_has_room)) else up_wait_s
+                    remaining = (started + deadline_s) - self.clock()
+                    if remaining <= 0:
+                        return None
+                    try:
+                        await asyncio.wait_for(self._room.wait(), remaining)
+                    except asyncio.TimeoutError:
+                        up, booting = self._handoff_snapshot(rec, spec)
+                        if not up and not booting:
+                            return None
+                        boot_has_room = any(
+                            len(w.riders) < self._warm_slot_capacity(w, spec, rec.call) for w in booting
+                        )
+                        deadline_s = boot_wait_s if (booting and (not up or boot_has_room)) else up_wait_s
+                        if self.clock() >= started + deadline_s:
+                            return None
+        finally:
+            self._handoff_waiters.pop(rec.call_id, None)
+        return None
+
     async def _start(self, rec: _Call, spec: OpSpec, tier: Any) -> None:
         if rec.call.session_id:
             sess = self._sessions.get(rec.call.session_id)
@@ -4388,7 +5170,18 @@ class Dispatcher:
             reuse = not on_demand and not training   # spot_only checks warm.matches_policy(call) before reusing
             while True:
                 await self._machine_up(rec)
-                name, sandbox_id = self._pick_worker(rec, spec, reuse=reuse)
+                if (reuse and rec.parent is None and rec.machine is None and self._shares(rec)
+                        and self._idle_machine(rec.tenant, rec.call, spec) is None
+                        and self._has_handoff_candidate(rec, spec)):
+                    handoff = await self._wait_for_handoff(rec, spec)
+                    if rec.cancel_requested:
+                        raise RenderRefusal("WORKER_CREATE_FAILED", "the call was cancelled while waiting for a warm machine", 409)
+                    if handoff is not None:
+                        name, sandbox_id = handoff
+                    else:
+                        name, sandbox_id = self._pick_worker(rec, spec, reuse=reuse)
+                else:
+                    name, sandbox_id = self._pick_worker(rec, spec, reuse=reuse)
                 taken = self._warm.get(name)
                 if taken is not None and taken.creating is not None and not taken.creating.done():
                     await asyncio.shield(taken.creating)
@@ -4400,9 +5193,9 @@ class Dispatcher:
                 try:
                     worker = self._scoped(self._reused(rec, tier.worker_spec(
                         rec.call, spec, rec.call_id, tenant=tenant.name, name=name, image_id=self._image(rec.call, spec),
-                        hosts=self._hosts(tenant, spec), hold_s=rec.call.hold_s, sandbox_id=sandbox_id)), rec.scope)
+                        hosts=self._hosts(tenant, spec), hold_s=rec.call.hold_s, sandbox_id=sandbox_id), warm=taken), rec.scope)
                     if sandbox_id is None:
-                        policy_labels: dict[str, str] = {}
+                        policy_labels: dict[str, str] = self._work_label(rec, spec)
                         if on_demand:
                             policy_labels["provisioning"] = "standard"
                         elif spot_only:
@@ -4431,25 +5224,38 @@ class Dispatcher:
                         rec.result = _replace(rec.result, worker={k: v for k, v in rec.result.worker.items()
                                                                   if k != "reused"})
                         continue
+                    if sandbox_id is None and rec.parent is not None and rec.parent in self._calls:
+                        parent = self._calls[rec.parent]
+                        parent.create_failures += 1
+                        parent.create_error = self._failure(refusal)
+                        self._room_changed()
                     rec.result = _replace(rec.result, egress={"refused": refusal.code, "message": refusal.message})
                     raise
                 except BaseException:
                     self._drop_failed_start(name, rec, worker_gone=False)
                     raise
             warm = self._warm.get(name)
-            if warm is not None and (not spec.one_use or (warm.shared and not warm.handle)):
-                warm.sandbox_id, warm.handle = rec.handle.ref, rec.handle.to_json()
-                placed_prov = (rec.handle.data or {}).get("provisioning")
-                if placed_prov:
-                    warm.provisioning = str(placed_prov)
-                elif on_demand:
-                    warm.provisioning = "standard"
-                elif spot_only:
-                    warm.provisioning = "spot"
+            if warm is not None and rec.handle is not None:
+                if not spec.one_use or (warm.shared and not warm.handle):
+                    warm.sandbox_id, warm.handle = rec.handle.ref, rec.handle.to_json()
+                    warm.maker = None
+                self._note_placed(warm, rec.handle)
+                if warm.provisioning is None:
+                    if on_demand:
+                        warm.provisioning = "standard"
+                    elif spot_only:
+                        warm.provisioning = "spot"
                 if rec.call.max_gpu is not None:
                     warm.max_gpu = rec.call.max_gpu
                 if warm.shared:
-                    self._room_changed()   # plain calls seated while it started go to it now (``_machine_up``)
+                    self._room_changed()   # plain calls and batch siblings seated/waiting wake now
+        elif rec.parent is None and rec.machine is not None:
+            # it runs on a state, not on the machine it was seated on: it leaves that machine now, or it would inherit
+            # it once settled and nothing would ever release it (19 Dec 2026: a machine left on 11 min for the sweeper)
+            seat, rec.machine = self._warm.get(rec.machine), None
+            if seat is not None and seat.shared:
+                self._leave_machine(rec, seat)
+                self._room_changed()
         rec.full_tries, rec.full_since = 0, None   # a start ends a run of Azure's refusals, for its call too
         if rec.parent is not None and rec.parent in self._calls:
             self._calls[rec.parent].full_tries, self._calls[rec.parent].full_since = 0, None
@@ -4476,11 +5282,17 @@ class Dispatcher:
         warm = self._warm.get(name)
         if warm is None or not warm.shared:
             return self._warm.pop(name, None)
-        warm.riders.discard(rec.call_id)
+        self._remove_rider(warm, rec.call_id)
+        if warm.maker == rec.call_id:
+            warm.maker = None
         rec.machine = None
         if worker_gone:
+            owner = self._calls.get(warm.busy) if warm.busy else None
             del self._warm[name]
-            warm.busy, warm.riders = None, set()
+            warm.busy, warm.maker = None, None
+            self._clear_riders(warm)
+            if owner is not None and owner.children and not owner.result.terminal:
+                self._units_to_machines(owner)
             self._room_changed()   # calls seated on it while it started make or find another (``_machine_up``)
             return warm
         if rec.parent is None:
@@ -4580,7 +5392,7 @@ class Dispatcher:
     def _rest_state(self, warm: _Warm) -> None:
         now = self.clock()
         warm.busy, warm.idle_since = None, now
-        self._spawn_free(self._expire_idle(warm, now))
+        self._schedule_expire(warm, now)
 
     async def _start_on_state(self, rec: _Call, spec: OpSpec, tier: Any) -> bool:
         """The call delivered to a warm state: True once it is; False for a call that runs on a worker of its own
@@ -4674,7 +5486,7 @@ class Dispatcher:
                             created_at=now, egress_expected=egress_triple(hosts) if tier.egress_wall else None)
         warm = _Warm(name=worker.name, tenant=tenant.name, image_id=image_id, cls=spec.cls, sandbox_id=None, handle={},
                      tier=spec.tier, busy=rec.call_id, tag=scope, state_key=key, state_id=state_id,
-                     deadline=now + STATE_MAX_S, machines=tuple(spec.machines),
+                     deadline=now + STATE_MAX_S, **self._made_as(spec),
                      provisioning=state_labels.get("provisioning"), max_gpu=rec.call.max_gpu)
         self._warm[warm.name] = warm
         self._trim_for_create()
@@ -4739,34 +5551,47 @@ class Dispatcher:
         self._rest_state(warm)
 
     async def _expire_idle(self, warm: _Warm, since: float) -> None:
-        """A state is deleted at its ``expires`` and an idle machine its ``MACHINE_IDLE_S`` after it went idle, unless
+        """A state is deleted at its ``expires`` and an idle machine right at its ``ends_at()`` deadline, unless
         a call took it since. A state kept past ``STATE_HEARTBEAT_S`` is read that often meanwhile, which keeps its
         sandbox from suspending; one that answers failed, ended or lost is deleted then. A read that goes unanswered
         (``session_state`` None) or raises is tried again at the next beat: one missed exec never throws a keep away,
         and the state still ends at its ``expires``."""
         beat = since
-        while True:
-            end = warm.ends_at()
-            if end is None:
-                return
-            wake = min(end, beat + STATE_HEARTBEAT_S) if warm.state_key else end
-            await asyncio.sleep(max(0.0, wake - self.clock()))
-            if warm.busy is not None or warm.idle_since != since or self._warm.get(warm.name) is not warm:
-                return
-            if wake >= end:
-                await self._drop_warm(warm)
-                return
+        try:
+            while True:
+                end = warm.ends_at()
+                if end is None:
+                    return
+                wake = min(end, beat + STATE_HEARTBEAT_S) if warm.state_key else end
+                await asyncio.sleep(max(0.0, wake - self.clock()))
+                if warm.busy is not None or warm.idle_since != since or self._warm.get(warm.name) is not warm:
+                    return
+                if wake >= end:
+                    latest_end = warm.ends_at()
+                    if latest_end is None:
+                        return
+                    if latest_end > wake:
+                        continue   # deadline extended while asleep (e.g. state keep refreshed)
+                    await self._drop_warm(warm)
+                    return
+                try:
+                    ready = await self.tiers[warm.tier].session_state(TierHandle.from_json(warm.handle))
+                except Exception:   # noqa: BLE001 - an unread beat is a missed beat, never the end of this loop
+                    ready = None
+                if warm.busy is not None or warm.idle_since != since or self._warm.get(warm.name) is not warm:
+                    return   # a call took it during the read; that call's own read decides
+                if ready is not None and ready.get("state") in ("failed", "ended", "lost"):
+                    if self._claim_drop(warm):
+                        await self._delete_warm(warm)
+                    return
+                beat = self.clock()
+        finally:
             try:
-                ready = await self.tiers[warm.tier].session_state(TierHandle.from_json(warm.handle))
-            except Exception:   # noqa: BLE001 - an unread beat is a missed beat, never the end of this loop
-                ready = None
-            if warm.busy is not None or warm.idle_since != since or self._warm.get(warm.name) is not warm:
-                return   # a call took it during the read; that call's own read decides
-            if ready is not None and ready.get("state") in ("failed", "ended", "lost"):
-                if self._claim_drop(warm):
-                    await self._delete_warm(warm)
-                return
-            beat = self.clock()
+                cur = asyncio.current_task()
+            except RuntimeError:
+                cur = None
+            if cur is not None and warm.expire_task is cur:
+                warm.expire_task = None
 
     def _pick_worker(self, rec: _Call, spec: OpSpec, *, reuse: bool = True) -> tuple[str, str | None]:
         """A one-use op's own worker; a ``tree`` op's idle warm worker of the same tenant and tag (the run: a box that
@@ -4779,17 +5604,41 @@ class Dispatcher:
             seated = self._warm.get(rec.machine) if rec.machine else None
             if seated is not None and seated.sandbox_id is not None:
                 return seated.name, seated.sandbox_id
+            if seated is not None and seated.sandbox_id is None and seated.maker == rec.call_id:
+                return seated.name, None
+            if rec.parent is not None and rec.parent in self._calls:
+                parent = self._calls[rec.parent]
+                existing = self._free_seat(parent, rec, spec)
+                if existing is not None and existing.sandbox_id is not None:
+                    self._add_rider(existing, rec, spec)
+                    rec.machine = existing.name
+                    rec.result = _replace(rec.result, worker={**rec.result.worker, "reused": True})
+                    self._record(rec)
+                    return existing.name, existing.sandbox_id
+            if reuse and rec.parent is None and self._idle_machine(rec.tenant, rec.call, spec) is None and self._packs(spec):
+                seat = self._busy_seat(rec.tenant, rec.call, spec)
+                if seat is not None and seat.sandbox_id is not None:
+                    self._add_rider(seat, rec, spec)
+                    rec.machine = seat.name
+                    rec.result = _replace(rec.result, worker={**rec.result.worker, "reused": True})
+                    if rec.units:
+                        self._held.pop(rec.call_id, None)
+                        self._held_since.pop(rec.call_id, None)
+                        rec.units = 0
+                        self._room_changed()
+                    self._record(rec)
+                    return seat.name, seat.sandbox_id
             if rec.parent is None and not rec.units:
                 self._take_unit(rec, spec)   # it rode a busy machine that is gone: any other machine needs a unit
             idle = self._take_idle_machine(rec, spec, owner=rec.call_id) if reuse and rec.parent is None else None
             if idle is not None:
-                idle.riders.add(rec.call_id)
+                self._add_rider(idle, rec, spec)
                 rec.machine = idle.name
                 rec.result = _replace(rec.result, worker={**rec.result.worker, "reused": True})
                 self._record(rec)   # a restart re-sends the call to this machine, never to another
                 return idle.name, idle.sandbox_id
             warm = self._machine(rec, spec, self._attempt_worker(rec, spec), owner=rec.parent or rec.call_id)
-            warm.riders.add(rec.call_id)
+            self._add_rider(warm, rec, spec)
             rec.machine = warm.name
             return warm.name, None
         if spec.one_use:
@@ -4825,7 +5674,7 @@ class Dispatcher:
         name = self._attempt_worker(rec, spec)
         self._warm[name] = _Warm(name=name, tenant=rec.tenant, image_id=image_id, cls=spec.cls, sandbox_id=None,
                                  handle={}, busy=rec.call_id, tag=rec.call.tag, tier=spec.tier,
-                                 machines=tuple(spec.machines))
+                                 **self._made_as(spec))
         # only a new box can pass ``C``: the trim runs now, never for a call that takes an idle worker (it adds none)
         self._trim_for_create()
         return name, None
@@ -5163,14 +6012,25 @@ class Dispatcher:
         """A ``tree`` call's worker becomes idle holding the call's inputs with its outputs applied; a worker that is
         gone leaves the warm set."""
         handle = rec.handle
+        self._note_work(rec)
         if rec.children:
             self._unpark(rec)   # the states its items left between them go idle for their keep
         seated = self._warm.get(rec.machine) if rec.machine and rec.parent is None else None
         if handle is None and seated is not None and seated.shared and rec.call_id in seated.riders:
             self._leave_machine(rec, seated)   # a plain call seated on a machine that settled before it started
         kept = self._warm.get(handle.worker) if handle is not None else None
-        if kept is not None and rec.result.meters.get("cpu_s"):
-            kept.busy_core_s += float(rec.result.meters["cpu_s"])   # the kept machine's measured work (Meters)
+        if kept is not None:
+            if rec.result.meters.get("cpu_s"):
+                kept.busy_core_s += float(rec.result.meters["cpu_s"])   # the kept machine's measured work (Meters)
+            op_s = rec.result.meters.get("op_s")
+            if op_s is None and parsed is not None:
+                began, ended = unix_of(parsed.op_started_at), unix_of(parsed.op_finished_at)
+                if began is not None and ended is not None and ended >= began:
+                    op_s = ended - began
+            if op_s is None and rec.result.meters.get("running_s") is not None:
+                op_s = float(rec.result.meters["running_s"])
+            if op_s is not None and float(op_s) > 0:
+                kept.active_op_s += float(op_s)
         if handle is not None and handle.data.get("state"):
             self._settle_state(rec, handle)
             return
@@ -5205,7 +6065,7 @@ class Dispatcher:
         warm = self._warm.get(handle.worker)
         if warm is None or not warm.shared:
             return   # retired already
-        warm.riders.discard(rec.call_id)
+        self._remove_rider(warm, rec.call_id)
         warm.calls += 1
         if handle.deleted_at is not None or (rec.result.error or {}).get("code") == "WORKER_LOST":
             self._retire_machine(warm)
@@ -6574,6 +7434,8 @@ class Dispatcher:
                 elif rec.call_id not in parent.children:
                     parent.children.append(rec.call_id)
         self._seq = max([self._seq, *(rec.seq for rec in recs.values())])
+        for rec in sorted(recs.values(), key=lambda rec: str(rec.result.finished_at or "")):
+            self._note_work(rec)
         for rec in recs.values():
             rec.children.sort(key=lambda c: recs[c].index if c in recs else 0)
             self._calls.setdefault(rec.call_id, rec)
@@ -6613,11 +7475,16 @@ class Dispatcher:
                 h = rec.handle
                 self._warm[h.worker] = _Warm(name=h.worker, tenant=rec.tenant, image_id=h.image_id, cls=h.cls,
                                              sandbox_id=h.ref, handle=h.to_json(), tier=spec.tier, busy=rec.call_id,
-                                             tag=rec.call.tag, machines=tuple(spec.machines))
+                                             tag=rec.call.tag, **self._made_as(spec))
         for rec in recs.values():
             self._adopt_machine(rec, folded["worker"])
         deleted = {name for name, row in folded["worker"].items() if row.get("deleted_at") is not None}
         placed = {rec.call_id: self._placed(rec) for rec in recs.values() if not rec.result.terminal}
+        self._resumed_open = {
+            rec.call_id for rec in recs.values()
+            if (rec.parent is None and not rec.result.terminal and not rec.gpu
+                and not rec.call.session_id and rec.result.state == "running" and not rec.lined)
+        }
         self._gone_check = self._spawn_free(self._settle_gone(placed, deleted))
         for rec in recs.values():
             if rec.parent is not None:
@@ -6647,18 +7514,30 @@ class Dispatcher:
         """After a restart, each open top-level call whose every open part sits on a machine that is gone: its
         machine's worker row says it was deleted, or the tier's listing of render machines lacks its sandbox id
         (another instance's sweep may delete it and write nothing, as on 10 Dec 2026, when two Cloud Run instances
-        overlapped). When every such part can run a next attempt (``_retakes``) each is marked to be taken over by its
-        resumed run (module docstring, Takeover); otherwise the call settles ``WORKER_LOST``, its open items with it. A
-        call with no machine yet, one that exited, one on a GPU or in a session, and one whose machine changed since
-        the ledger was read are left to run; an unread listing settles only what the ledger proves. Returns how many
-        calls settled."""
+        overlapped). Also auto-settles handleless pre-restart ``WORKER_STARTING`` calls older than ``DEAD_AFTER_S``
+        when no live cloud VM carries the call or its items, so orphaned pre-restart calls never leak capacity slots or
+        block deploy drains. When every gone-machine part can run a next attempt (``_retakes``) each is marked to be
+        taken over by its resumed run (module docstring, Takeover); otherwise the call settles ``WORKER_LOST``, its
+        open items with it. A call with a live machine, one that exited, one on a GPU Batch pool or in a session, and
+        one whose machine changed since the ledger was read are left to run; an unread listing settles only what the
+        ledger proves. Returns how many calls settled."""
         listed: set[str] | None = None
+        listed_calls: set[str] | None = None
+        listed_names: set[str] | None = None
         tier = self.tiers.get("aca")
         if tier is not None:
             try:
-                listed = {box["sandbox_id"] for box in await tier.list_workers({"purpose": "render"})}
+                boxes = await tier.list_workers({"purpose": "render"})
+                listed = {box["sandbox_id"] for box in boxes}
+                listed_calls = {
+                    str(lbls["call"])
+                    for box in boxes
+                    for lbls in (box.get("labels"),)
+                    if isinstance(lbls, Mapping) and lbls.get("call")
+                }
+                listed_names = {str(box["name"]) for box in boxes if box.get("name")}
             except Exception:  # noqa: BLE001 - an unread listing proves nothing gone
-                listed = None
+                listed, listed_calls, listed_names = None, None, None
 
         def gone(part: _Call) -> str | None:
             was = placed.get(part.call_id)
@@ -6673,24 +7552,90 @@ class Dispatcher:
                 return "machine not listed at the restart"
             return None
 
+        now = self.clock()
+
+        def stale_zombie_age(rec: _Call, parts: list[_Call], part_why: Mapping[str, str | None]) -> float | None:
+            """Age (seconds) of a pre-restart dead call or multi-item batch older than ``DEAD_AFTER_S`` with zero
+            live cloud VMs, or None when fresh, live-VM-backed, mutated since ledger load, or listing unread.
+
+            Covers both pure handleless ``WORKER_STARTING`` calls and multi-item batches stuck in
+            ``RENDER_MACHINES_BUSY`` with any mix of proven-gone handles (``part_why[c]``) and handleless
+            ``running``/``queued`` children.
+            """
+            if rec.result.state != "running" or rec.lined or rec.result.exit_code is not None:
+                return None
+            if tier is not None and (listed is None or listed_calls is None or listed_names is None):
+                return None   # unread listing: never settle a stale call/batch without verifying no live VM owns it
+            if rec.handle is not None and not gone(rec):
+                return None
+            started = unix_of(rec.result.started_at) or rec.dispatched_at
+            if started is None:
+                times = [t for p in parts for t in (unix_of(p.result.started_at), p.dispatched_at) if t is not None]
+                started = min(times) if times else unix_of(rec.result.created_at)
+            if started is None:
+                return None
+            age = now - started
+            if age <= DEAD_AFTER_S:
+                return None
+            ours = {rec.call_id, *(c for c in rec.children)}
+            if listed_calls is not None and (ours & listed_calls):
+                return None
+            refs: set[str] = set()
+            names: set[str] = set()
+            for item in (rec, *parts):
+                if item.handle is not None:
+                    refs.add(item.handle.ref)
+                    names.add(item.handle.worker)
+                if item.machine_ref:
+                    refs.add(item.machine_ref)
+                if item.machine:
+                    names.add(item.machine)
+                wdoc = item.result.worker if isinstance(item.result.worker, Mapping) else {}
+                if wdoc.get("sandbox_id"):
+                    refs.add(str(wdoc["sandbox_id"]))
+                if wdoc.get("name"):
+                    names.add(str(wdoc["name"]))
+            if listed is not None and (refs & listed):
+                return None
+            if listed_names is not None and (names & listed_names):
+                return None
+            for part in parts:
+                if part.result.exit_code is not None:
+                    return None
+                if part.handle is not None and "exit_code" in part.handle.data:
+                    return None
+                if placed.get(part.call_id) != self._placed(part):
+                    return None
+                if (part.handle is not None or part.machine_ref is not None) and not part_why.get(part.call_id):
+                    return None
+            return age
+
         settled = 0
         for rec in list(self._open.values()):
             if rec.result.terminal or rec.gpu or rec.call.session_id or rec.call_id not in placed:
                 continue
             parts = [self._calls[c] for c in rec.children if c in self._calls and not self._calls[c].result.terminal]
-            why = {part.call_id: gone(part) for part in (parts or [rec])}
-            if not all(why.values()):
-                continue
-            if all(self._retakes(part) for part in (parts or [rec])):
-                self._gone_over.update(why)
-                continue
+            check_parts = parts or [rec]
+            why = {part.call_id: gone(part) for part in check_parts}
+            if all(why.values()):
+                if all(self._retakes(part) for part in check_parts):
+                    self._gone_over.update(why)
+                    continue
+                doc = {"code": "WORKER_LOST", "message": "the worker's machine was gone when the gateway restarted"}
+            else:
+                stale_age = stale_zombie_age(rec, check_parts, why)
+                if stale_age is None:
+                    continue
+                doc = {"code": "WORKER_LOST",
+                       "message": f"the call had no live worker {int(stale_age)} s after starting when the gateway restarted"}
             task = rec.task
             if task is not None and not task.done() and task is not asyncio.current_task():
-                task.cancel()   # its run was waiting on the gone machine; nothing else will end it
+                task.cancel()   # its run was waiting on the gone/missing machine; nothing else will end it
                 await asyncio.gather(task, return_exceptions=True)
-            doc = {"code": "WORKER_LOST", "message": "the worker's machine was gone when the gateway restarted"}
             await self._settle_open_items(rec, "failed", doc)
             await self._settle(rec, "failed", doc)
+            for warm in self._call_machines(rec):
+                self._retire_machine(warm)
             settled += 1
         return settled
 
@@ -6769,8 +7714,10 @@ class Dispatcher:
             warm = self._warm[name] = _Warm(name=name, tenant=rec.tenant, image_id=handle.get("image_id"), cls=spec.cls,
                                             sandbox_id=ref, handle=handle, tier=spec.tier, busy=rec.parent or rec.call_id,
                                             tag=self._scope(rec.call), shared=True, seats=spec.seats,
-                                            machines=tuple(spec.machines))
-        warm.riders.add(rec.call_id)
+                                            **self._made_as(spec))
+        if rec.handle is not None:
+            self._note_placed(warm, rec.handle)
+        self._add_rider(warm, rec, spec)
         if rec.units:
             warm.busy = rec.call_id   # of the plain calls on one machine, the one holding its unit holds the machine
 

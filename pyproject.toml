@@ -38,7 +38,7 @@ Repository = "https://github.com/enlightenanimation/render-box"
 [tool.setuptools]
 # Include the runtime packages explicitly. The lean OSS wheel ships no guidebook/ bloat.
 packages = ["render", "render.tiers", "render.library", "render.worker", "render.worker.openvoice_lite",
-            "render.worker.nara_wpe", "render.studio"]
+            "render.worker.nara_wpe", "render.worker.rea_video", "render.studio"]
 include-package-data = false
 
 [tool.setuptools.package-data]
@@ -48,6 +48,7 @@ render = ["VERBS.json"]
 # The vendored OpenVoice/VITS code ships with its MIT licence texts (THIRD_PARTY_NOTICES.md).
 "render.worker.openvoice_lite" = ["LICENSE", "LICENSE-VITS"]
 "render.worker.nara_wpe" = ["LICENSE"]
+"render.worker.rea_video" = ["LICENSE", "NOTICE"]
 
 [tool.ruff.lint]
 # Pyflakes only: unused names, imports and undefined names. `ruff check` in the repository root runs exactly this.

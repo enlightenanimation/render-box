@@ -77,6 +77,11 @@ SHARED_DELETE_S = 300
 SESSION_DELETE_S = 300
 
 
+class NotReadYet(str):
+    """Why an op is unavailable while nobody knows yet whether its image holds it (the image's record did not answer):
+    the one such reason a caller may ask again about, so the engine refuses it 503 and every other one for good."""
+
+
 class CreateRefused(RenderRefusal):
     """A create Azure refused for room or rate (``sandbox.azure_full``: 429 ``QuotaExceeded``, ``TooManyRequests``):
     nothing was made and the job is not at fault, so the dispatcher puts it back in its line, never fails it (18 Nov

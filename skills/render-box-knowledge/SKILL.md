@@ -16,6 +16,8 @@ All 188 deep, creative, and detailed craft skills (Blender, three.js, GLSL, Mani
   - `render_docs` — search 2,600+ project-type × style routes, verified methods, and benchmarks by intent query (`q`, `budget`, `near`, `path`)
   - `render_ops` — filterable lookup of Render Box operations and schemas
 
+**Privacy.** Render Box makes no call to the Knowledge MCP itself; it only names the address for your agent. When your agent connects, each search sends its search words and the guide paths it reads to that server. Files, renders, worlds, keys and job inputs never go there. The default free server counts requests per IP address for its rate limits, counts each connect and call in its analytics under a daily-changing hash of the IP address (never the search words or paths), and keeps a short in-memory sample of search words, with links, emails and keys removed, to improve search; none of it is tied to an account. Set `RENDER_KNOWLEDGE_MCP_URL=off` to keep every search on your machine.
+
 ## Connect in one line
 
 ```bash

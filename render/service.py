@@ -149,6 +149,7 @@ from .library.store import Library
 from .mcp import add_mcp, target_op
 from . import ops, weightsets
 from .ops import ENGINE_NEEDS_GPU, gpu_bound
+from .tiers.base import NotReadYet
 from .weightsets import NotMirrored, WeightStore
 from .protocol import (CALL_SCHEMA, CONTRACT, LIBRARY_REF_MAX, MAX_ITEMS, PRIORITIES, RESULT_SCHEMA,
                        SESSION_CALL_SCHEMA, SESSION_OPEN_SCHEMA, SESSION_SCHEMA, TAG_RE, WORLD_MAX_FILES, Input,
@@ -277,7 +278,7 @@ class Engine:
             )
             upsell = is_local and why is not None and gpu_or_hosted
             unavailable_msg = (
-                f"{why} Run it on Superdirector Cloud Render Box (NVIDIA L4 24GB) on Spot GPUs: {HOSTED_RENDER_URL}"
+                f"{why} See which ops Superdirector Cloud Render Box runs now: {HOSTED_RENDER_URL}"
                 if upsell else why
             )
             rows.append({**spec.public(), **(keys(spec.name) if keys is not None else {}), "slot_count": spec.slot_count,
@@ -313,9 +314,11 @@ class Engine:
             raise RenderRefusal("OP_NOT_ALLOWED", str(error), 503, details={"weights": error.name}) from None
 
     def _runnable(self, op: Any) -> None:
+        """An op this engine does not offer is refused here, before any machine starts, and for good (400): asking again
+        gets the same answer until the next deploy. Only a reason nobody could read yet (``NotReadYet``) is a 503."""
         why = self.unavailable.get(op) if isinstance(op, str) else None
         if why is not None:
-            raise RenderRefusal("OP_NOT_ALLOWED", f"{op}: {why}", 503)
+            raise RenderRefusal("OP_NOT_ALLOWED", f"{op}: {why}", 503 if isinstance(why, NotReadYet) else 400)
 
     def _gpu_offered(self, call: RenderCall) -> None:
         """A call bound to a GPU machine (``ops.gpu_bound``: an EEVEE render) is refused here, before any machine
@@ -325,8 +328,8 @@ class Engine:
             return
         if not any(kind in self.boots for kind in spec.machines if kind != "cpu"):
             raise RenderRefusal(ENGINE_NEEDS_GPU, f"{call.op}: engine {call.params.get('engine')} renders on a GPU "
-                                "machine only, and this engine offers none: choose an engine that offers a GPU "
-                                "machine (the hosted one does), or send engine CYCLES", 400)
+                                "machine only, and this engine offers none: send engine CYCLES, which renders "
+                                "on CPU, or choose an engine whose listing shows a GPU machine", 400)
 
     def submit(self, tenant: Tenant, body: Any, *, loaded: Any = None) -> RenderResult:
         self._runnable(body.get("op") if isinstance(body, dict) else None)
