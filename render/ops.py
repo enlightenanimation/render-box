@@ -259,8 +259,8 @@ _WARM = (" The loaded scene, or the loaded models, stay warm on their machine af
 #: run one after another on warm states (``_WARM``), so its sentence says so and follows ``_WARM``.
 _SHARED = (" {lead} share machines: each item starts on a machine of its own as soon as one is free, one machine "
            "runs up to {seats} items at once while more are slow to start, and a machine that finishes an item "
-           "takes the next at once. While a workspace has calls running, a machine one of them leaves stays up 15 seconds "
-           "for that workspace's next call, and calls of one workspace started together share a busy machine's {seats} "
+           "takes the next at once. While a workspace has calls running, a machine one of them leaves stays up a few "
+           "seconds for that workspace's next call, and calls of one workspace started together share a busy machine's {seats} "
            "seats, so send many "
            "files or variants as one call with items, or as calls started together.")
 #: The families a session may host: Blender's scene, and each ML op's models.
@@ -268,6 +268,21 @@ SESSION_FAMILIES = frozenset(_SESSION_FAMILY_TABLE)
 
 #: The image manifest beside this file (``images/MANIFEST.json``), whose rows say what each image carries.
 IMAGE_MANIFEST = Path(__file__).resolve().parent / "images" / "MANIFEST.json"
+
+
+def _image_row(image: str, manifest: Path) -> Mapping[str, Any] | None:
+    """``image``'s row of the manifest, or None when the manifest cannot be read or names no such image."""
+    try:
+        rows = json.loads(manifest.read_text()).get("images") or []
+    except (OSError, ValueError, AttributeError):
+        rows = []
+    return next((r for r in rows if isinstance(r, Mapping) and r.get("name") == image), None)
+
+
+def image_labels_of(image: str = CPU_IMAGE, manifest: Path = IMAGE_MANIFEST) -> dict[str, str]:
+    """The features ``image``'s own bake proved, ``{key: value}`` as rows name them (``OpSpec.image_label``): its
+    MANIFEST.json row's ``labels``, which ``images/bake.py`` writes. A row without them has proved none."""
+    return dict((_image_row(image, manifest) or {}).get("labels") or {})
 
 
 def image_carries_of(image: str = CPU_IMAGE, manifest: Path = IMAGE_MANIFEST) -> dict[str, Any]:
@@ -282,11 +297,7 @@ def image_carries_of(image: str = CPU_IMAGE, manifest: Path = IMAGE_MANIFEST) ->
         stamp = None
     key = (str(manifest), image, stamp)
     if key not in _CARRIES_READ:
-        try:
-            rows = json.loads(manifest.read_text()).get("images") or []
-        except (OSError, ValueError, AttributeError):
-            rows = []
-        row = next((r for r in rows if isinstance(r, Mapping) and r.get("name") == image), None)
+        row = _image_row(image, manifest)
         _CARRIES_READ[key] = (image_carries(row) if row is not None and "carries" in row
                               else {**HOSTED_CARRIES, "encoders": list(HOSTED_CARRIES["encoders"])})
     return dict(_CARRIES_READ[key])
@@ -419,15 +430,21 @@ GPU_START_S = 300.0
 @dataclass(frozen=True)
 class Estimate:
     """Seconds to start the worker and seconds per ``unit`` of work. ``measured`` is True only when ``run_s`` comes from
-    a live meter; ``basis`` names the measurement or says it is a design estimate."""
+    a live meter; ``basis`` names the measurement or says it is a design estimate. ``sample_s`` is a frame's seconds for one
+    sample of one pixel: a call that names its samples and its size is estimated from them instead of ``run_s``."""
     start_s: float
     run_s: float
     unit: str
     measured: bool
     basis: str
+    sample_s: float | None = None
 
-    def seconds(self, units: float) -> float:
-        return round(self.start_s + self.run_s * units, 1)
+    def seconds(self, units: float, params: Mapping[str, Any] | None = None) -> float:
+        drawn = [(params or {}).get(key) for key in ("samples", "resolution_x", "resolution_y")]
+        if self.sample_s is None or None in drawn:
+            return round(self.start_s + self.run_s * units, 1)
+        share = ((params or {}).get("resolution_percentage") or 100) / 100
+        return round(self.start_s + self.sample_s * math.prod(drawn) * share ** 2 * units, 1)
 
     def public(self) -> dict[str, Any]:
         return {"start_s": self.start_s, "run_s": self.run_s, "unit": self.unit, "measured": self.measured,
@@ -622,7 +639,7 @@ class OpSpec:
         """Wall seconds from dispatch for these params (an estimate unless ``estimate.measured``), or None when the
         unit count is unknown and none is given."""
         count = units if units is not None else self.units(params)
-        return None if count is None else self.estimate.seconds(count)
+        return None if count is None else self.estimate.seconds(count, params)
 
     def accepts(self, params: Mapping[str, Any]) -> bool:
         """These params' keys and values fit this row's rules (an ``input`` value is not checked: only the call's
@@ -692,6 +709,159 @@ def reuses(spec: Any, hold_s: int = 0) -> bool:
     ``MACHINE_IDLE_S`` for the scope's next plain call of the same image and class, which skips a new machine's start.
     Items of a one-seat row still run each on a machine of its own."""
     return spec.tier == ACA and spec.output_rule == "declared" and not hold_s and spec.egress != PUBLIC_VIDEO
+
+
+#: Weighted CPU packing budget on one 16-vCPU worker (Google's ``t2d-standard-16``, Azure's 3XL sandbox). Ops keep their declared ``OpSpec.seats``
+#: unchanged (preserving public guidance and graph snapshots) while multi-op packing sums ``cpu_seat_units(spec)``
+#: against this 16-unit budget: Heavy=16 (1/VM exclusive), Medium=6 (2/VM), Med-Light=4 (4/VM), Light=2 (8/VM).
+CPU_SEAT_UNITS = 16
+
+CPU_OP_UNITS: Mapping[str, int] = {
+    # Heavy (16 units = 1/VM exclusive: legitimately saturate 10-16 vCPU)
+    "sandbox.run": 16,
+    "blender.render": 16,
+    "blender.preview": 16,
+    "glsl.render": 16,
+    "media.transcode": 16,
+    "policy.train": 16,
+    "video.upscale": 16,
+    "splat.train": 16,
+    "real2sim.reconstruct": 16,
+    # Medium (6 units = 2/VM: 2.5-6 vCPU p90)
+    "ffmpeg.run": 6,
+    "web.capture": 6,
+    "audio.speaker_match": 6,
+    "audio.voice_convert": 6,
+    "video.face_match": 6,
+    "audio.voice_clone": 6,
+    "video.lip_sync": 6,
+    "video.portrait_animate": 6,
+    "video.portrait_speak": 6,
+    "video.face_replace": 6,
+    "video.face_restore": 6,
+    "video.face_swap": 6,
+    "video.alpha": 6,
+    "video.corner_pin": 6,
+    "video.planar_track": 6,
+    "video.pose_track": 6,
+    "video.grade": 6,
+    # Med-Light (4 units = 4/VM: 1.8-4.6 vCPU p90)
+    "media.verify": 4,
+    "measure.cuts": 4,
+    "measure.remake": 4,
+    "audio.align": 4,
+    "video.frames": 4,
+    "measure.grade": 4,
+    "mesh.collision_set": 4,
+    "measure.visual": 4,
+    "measure.xray": 4,
+    "measure.tokens": 4,
+    "video.camera_solve": 4,
+    "image.pixel_clean": 4,
+    "mix.build": 4,
+    "music.beats": 4,
+    # Light (2 units = 8/VM: 0.1-2.7 vCPU p90)
+    "web.snapshot": 2,
+    "face.readback": 2,
+    "media.evidence": 2,
+    "measure.layout": 2,
+    "sound.measure": 2,
+    "physics.control": 2,
+    "image.film_look": 2,
+    "physics.run": 2,
+    "image.convert": 2,
+    "svg.render": 2,
+    "svg.morph": 2,
+    "svg.strokes": 2,
+    "audio.process": 2,
+    "media.probe": 2,
+    "blender.check": 2,
+    "image.sheet": 2,
+    "web.pdf": 2,
+    "edit.export": 2,
+}
+
+
+def cpu_seat_units(spec: Any, gib: int = MACHINE_TYPES["cpu"].ram_gib) -> int:
+    """Weighted CPU seat units for ``spec`` out of ``CPU_SEAT_UNITS`` (16) on a machine of ``gib`` memory. Unknown ops
+    derive from ``spec.seats``. ``CPU_OP_UNITS`` was measured on a 64 GiB machine. A smaller one (Azure's 3XL, 32 GiB)
+    holds as many fewer of them as it has less memory, so a call keeps the memory it was measured with, but never
+    fewer than ``spec.seats``, which were set for that class."""
+    declared = max(1, int(getattr(spec, "seats", 1) or 1))
+    units = CPU_OP_UNITS.get(getattr(spec, "name", ""))
+    if units is None:
+        return max(2, min(CPU_SEAT_UNITS, CPU_SEAT_UNITS // declared))
+    measured = CPU_SEAT_UNITS // units
+    seats = min(measured, max(declared, measured * gib // MACHINE_TYPES["cpu"].ram_gib))
+    return units if seats == measured else CPU_SEAT_UNITS // seats
+
+
+def effective_cpu_seats(spec: Any, gib: int = MACHINE_TYPES["cpu"].ram_gib) -> int:
+    """Maximum concurrent instances of ``spec`` on one 16-vCPU CPU worker of ``gib`` memory under weighted packing."""
+    return max(1, CPU_SEAT_UNITS // cpu_seat_units(spec, gib))
+
+
+def gpu_seat_vram_gib(spec: Any) -> float:
+    """Estimated VRAM reservation (GiB) per concurrent GPU MPS slot for ``spec`` (minimum 4 GiB floor)."""
+    raw = float(getattr(spec, "vram_gib", 0.0) or 0.0)
+    return max(4.0, raw)
+
+
+#: Pre-VM consent validation rules mirroring ``worker/consent_record.py`` (no worker/ import in core).
+CONSENT_SCHEMA = "render.consent.v1"
+CONSENT_MAX_BYTES = 64 * 1024
+
+_CONSENT_FACE_ON_FACE = ("face_rights", "target_rights", "non_deceptive")
+_CONSENT_NEW_LINE = ("face_rights", "voice_rights", "non_deceptive")
+_CONSENT_PERFORMANCE = ("face_rights", "performance_rights", "non_deceptive")
+_CONSENT_VOICE_ON_VOICE = ("voice_owner", "performance_rights", "non_deceptive")
+
+CONSENT_RULES: Mapping[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
+    "audio.voice_convert": (("source", "target"), _CONSENT_VOICE_ON_VOICE),
+    "audio.voice_clone": (("voice", "text"), ("voice_owner", "script_rights", "non_deceptive")),
+    "video.lip_sync": (("video", "audio"), _CONSENT_NEW_LINE),
+    "video.lip_sync.sharp": (("video", "audio"), _CONSENT_NEW_LINE),
+    "video.portrait_animate": (("source", "driving"), _CONSENT_PERFORMANCE),
+    "video.portrait_speak": (("source", "audio"), _CONSENT_NEW_LINE),
+    "video.face_restore": (("video",), ("face_rights",)),
+    "video.face_swap": (("video", "face"), _CONSENT_FACE_ON_FACE),
+}
+
+
+def consent_requirement(op: str, params: Mapping[str, Any]) -> tuple[tuple[str, ...], tuple[str, ...]] | None:
+    """``(required_input_param_names, roles)`` for consent-gated people ops, or None."""
+    if op == "video.face_replace":
+        second = "donor" if params.get("donor") else "replacement"
+        return (("video", second), _CONSENT_FACE_ON_FACE)
+    return CONSENT_RULES.get(op)
+
+
+def check_consent_bytes(raw: bytes | None, input_hashes: Mapping[str, str], required_inputs: tuple[str, ...],
+                        roles: tuple[str, ...]) -> tuple[str, str] | None:
+    """Validate a ``render.consent.v1`` JSON payload pre-VM. Returns ``(code, reason)`` on refusal, or None if valid."""
+    if raw is None or len(raw) > CONSENT_MAX_BYTES:
+        return ("CONSENT_REQUIRED", f"params.consent is not a readable {CONSENT_SCHEMA} record")
+    try:
+        doc = json.loads(raw)
+    except ValueError:
+        return ("CONSENT_REQUIRED", f"params.consent is not a readable {CONSENT_SCHEMA} record")
+    if not isinstance(doc, dict) or doc.get("schema") != CONSENT_SCHEMA:
+        return ("CONSENT_REQUIRED", f"params.consent is not a readable {CONSENT_SCHEMA} record")
+    for key in ("project", "document"):
+        if not isinstance(doc.get(key), str) or not doc[key].strip():
+            return ("CONSENT_REQUIRED", f"the record's {key} is empty: name the project and where the "
+                    "signed permission is kept")
+    for role in ("disclosure", *roles):
+        if doc.get(role) is not True:
+            return ("CONSENT_REQUIRED", f"the record does not grant {role} (it must be exactly true)")
+    expected = [name for name in required_inputs if name in input_hashes]
+    named = doc.get("inputs")
+    if not isinstance(named, dict) or set(named) != set(expected):
+        return ("CONSENT_MISMATCH", f"the record's inputs must name exactly {', '.join(sorted(expected))}")
+    for name in expected:
+        if named[name] != input_hashes[name]:
+            return ("CONSENT_MISMATCH", f"the record was made for another {name} file")
+    return None
 
 
 def egress_hosts(spec: Any, staging_host: str) -> tuple[str, ...]:
@@ -1892,8 +2062,10 @@ CORE = Pack("core", (
                     "resolution_percentage": Param("int", minimum=1, maximum=100), "trace": Param("bool"),
                     "passes": Param("bool"), "splats": Param("argv"), "molecules": Param("argv"),
                     "liquid": Param("bool"), "smoke": Param("bool"), "extensions": Param("argv")},
-            est=estimate(60, "frame", "live 12-01, one photoreal 1080p frame at 256 samples with OpenImageDenoise: 39 s on an "
-                         "L4, 295 s on 16 vCPU; 60 s is an upper estimate at 128 samples on an L4 and a low one on 16 vCPU"),
+            # sample_s: 143 s for one 1920x1080 frame of the glass scene at 256 samples on a 3XL sandbox (live 19 Dec 2026)
+            est=replace(estimate(60, "frame", "live 12-01, one photoreal 1080p frame at 256 samples with OpenImageDenoise: 39 s on an "
+                                 "L4, 295 s on 16 vCPU; 60 s is an upper estimate at 128 samples on an L4 and a low one on 16 vCPU"),
+                        sample_s=143 / (256 * 1920 * 1080)),
             guidance=("Final Blender frames, on a GPU where the machine has one (the hosted engine asks for an NVIDIA L4, and "
                       "falls back to 16 vCPU when none is free within three minutes; the log's BLENDER_DEVICE line says which): Cycles at the samples you set (1 to 4096; adaptive sampling stops "
                       "early where the image is clean), with denoise (OpenImageDenoise) on request, at resolution_x by "
@@ -2329,6 +2501,27 @@ CORE = Pack("core", (
                       "none). A clip's caption and cta are drawn in white on a dark box near the bottom, the cta lowest and "
                       "largest; a line feed starts a new line. crf defaults to 18 for H.264 "
                       "and 32 for VP9; the sound is AAC at 44.1 kHz or Opus at 48 kHz, 96 kbit/s.")),
+
+    # The cut as a timeline file with its media: OpenTimelineIO's JSON or CMX 3600, both written here (worker/edit_export.py).
+    cpu_row("edit.export", image_label=("editexport", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=1800,
+            default_wall=300, max_files=2, command=_ops_tools("edit_export_command"),
+            declared=("out/edit.zip", "out/report.json"),
+            params={"timeline": Param("input", required=True), "captions": Param("input"), "format": Param("enum", choices=("otio", "edl"))},
+            est=estimate(10, "call", "design estimate, not a live call: ffprobe reads each source's length, then the media is copied into one zip"),
+            guidance=("Hands a finished cut over as a timeline to change in a desktop editor: out/edit.zip with the timeline "
+                      "file, a media/ folder it points to by relative path, captions.srt and README.txt. timeline is a .json: "
+                      "{schema: render.edit.v1, name, fps, size: [w, h], tracks: [{name, kind: video or audio, clips: [{source, "
+                      "in_s, out_s, at_s, level_db, name}]}]}. source is one of the call's inputs; video tracks are listed "
+                      "bottom first; a video clip carries its picture only, so put its sound on an audio track as another clip "
+                      "of the same file. fps is 23.976, 24, 25, 29.97, 30, 48, 50, 59.94 or 60, and every time falls on a whole "
+                      "frame (at 29.97 that is n x 1001 / 30000 s). format otio (default) is one OpenTimelineIO file; edl is one "
+                      "CMX 3600 file a track, straight cuts only. captions is an .srt or audio.transcribe's transcript.json. "
+                      "Cuts, trims, order, tracks and caption times stay editable. Page animation, masks, grades, transitions "
+                      "and burnt-in text arrive as rendered, so render each animated page as its own clip first. Levels are not "
+                      "carried: they and everything else to set by hand are listed in not_carried of out/report.json and in the "
+                      "README. Refused by name: SOURCE_MISSING, SOURCE_TOO_SHORT, CLIPS_OVERLAP (two clips at once on one "
+                      "track) and OFF_FRAME_TIME. The zip is read back and must give the same cut to the frame; no editor has "
+                      "opened one yet, so open it once before promising it to anyone.")),
 
     # Clips joined with a transition over each cut: FFmpeg's xfade and acrossfade, no weights (worker/transition.py).
     cpu_row("video.transition", image_label=("transition", "v1"), state=FILES, cacheable=True, seats=SEATS_FFMPEG, wall=3600,
@@ -4625,7 +4818,7 @@ CORE = Pack("core", (
             params={"consent": Param("input", required=True), "video": Param("input", required=True), "audio": Param("input", required=True),
                     "transcript": Param("input"), "max_frames": Param("int", minimum=1, maximum=900), "trim": Param("bool"),
                     "overlap": Param("int", minimum=0, maximum=8), "steps": Param("int", minimum=10, maximum=50),
-                    "guidance": Param("number", minimum=1.0, maximum=3.0), "seed": Param("int", minimum=0, maximum=2**31 - 1)},
+                    "guidance": Param("float", minimum=1.0, maximum=3.0), "seed": Param("int", minimum=0, maximum=2**31 - 1)},
             est=estimate(20.0, "input_second", "design estimate, not measured on any machine: twenty denoising steps for each "
                          "sixteen frames at 512 pixels; the first call on a fresh machine also pulls 4.7 GiB of weights"),
             guidance=("Makes a filmed face's mouth say a new line with the mouth drawn at 512 pixels, for close-ups where "
@@ -4945,6 +5138,30 @@ CORE = Pack("core", (
                       "found within tolerance_frames (default 2); no spurious cut. A warning: the mean offset over half "
                       "the tolerance. Dissolves are not detected, so a plan lists hard cuts only. Writes "
                       "out/metrics.json with each missed and spurious cut's time and frame and a score from 0 to 1.")),
+    cpu_row("measure.remake", image_label=("remake", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=1800, default_wall=600, max_files=2,
+            command=_ops_tools("measure_remake_command"), declared=("out/metrics.json", "out/pairs.png"),
+            params={"candidate": Param("input", required=True), "reference": Param("input", required=True),
+                    "cuts": Param("numbers", minimum=0, maximum=600, max_items=239), "reference_cuts": Param("numbers", minimum=0, maximum=600, max_items=239),
+                    "map": Param("numbers", minimum=0, maximum=240, max_items=240), "length": Param("enum", choices=("match", "free")),
+                    "max_seconds": Param("float", minimum=1, maximum=600)},
+            est=estimate(0.5, "input_second", "design estimate: FFmpeg decodes both videos to 128 pixel frames, then one block "
+                         "search eight times a second of each"),
+            guidance=("Says which shots of a remake differ most in form from the video it remakes, so the next fix goes "
+                      "there. candidate is the remake, reference the original. The score, 0 to 1, is a ranking, never a pass mark: it "
+                      "orders the shots of one remake or two remakes of one original, and nobody has calibrated it on remakes "
+                      "ranked by hand. It never judges whether subject or words match; those are meant to differ. Shots are "
+                      "found by their hard cuts and their fades, dissolves, wipes and slides, or named by cuts and reference_cuts "
+                      "(seconds), which is surer when the edit list is known. They pair in order; map instead gives, for each "
+                      "shot of the original, the number of the remake's shot that remakes it, or 0 for one left out on "
+                      "purpose. Five lanes a pair: rhythm (length), transition (the kind at the shot's head: cut, fade, flash, "
+                      "dissolve, wipe, slide, blur, or effect for a whip, zoom, spin or glitch), movement (which way and how "
+                      "fast the moving part goes, when it starts and settles), framing (place and size of the largest face, "
+                      "else of the moving area) and colour. A handheld, shaking, plain or very short shot has no movement "
+                      "score (not_applicable), never a low one. Blockers: both videos decode and show a picture; every "
+                      "original shot is paired or left out by map; the total length is within 10% unless length is free, "
+                      "which scales both to one length. out/metrics.json holds every pair's readings, worst (the five lowest "
+                      "pairs, each with its reason) and worst_by_lane; out/pairs.png shows those five, the original above the "
+                      "remake, at the middle of the shot. Videos up to max_seconds (default 180).")),
     cpu_row("measure.layout", image_label=("measure", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=600, default_wall=120, max_files=1,
             command=_ops_tools("measure_command"), declared=("out/metrics.json",),
             params={"layout": Param("input", required=True), "expect": Param("argv"),
@@ -5279,8 +5496,8 @@ CORE = Pack("core", (
                     "iterations": Param("int", minimum=1, maximum=10_000),
                     "directions": Param("int", minimum=1, maximum=256), "top": Param("int", minimum=1, maximum=256),
                     "resets": Param("int", minimum=1, maximum=64),
-                    "step_size": Param("number", minimum=1e-5, maximum=10.0),
-                    "noise": Param("number", minimum=1e-5, maximum=10.0),
+                    "step_size": Param("float", minimum=1e-5, maximum=10.0),
+                    "noise": Param("float", minimum=1e-5, maximum=10.0),
                     "seed": Param("int", minimum=0, maximum=2**31 - 1), "only_success": Param("bool")},
             est=estimate(5.0, "call", "design estimate, not a live call: cloning a few thousand recorded steps into a "
                          "two-layer network takes seconds of NumPy, and a search of 50 iterations of 17 episodes of "
@@ -7495,7 +7712,7 @@ CORE = Pack("core", (
                       "with measure.grade.")),
     cpu_row("measure.grade", image_label=("rowchecks", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=300,
             max_files=2, command=_ops_tools("grade_measure_command"), encodes=False, declared=("out/grade.json", "out/scopes.png"),
-            params={"image": Param("input", required=True), "reference": Param("input"), "style": Param("str")},
+            params={"image": Param("input", required=True), "reference": Param("input"), "style": Param("id")},
             est=estimate(2, "call", "design estimate, not a live call: histograms of one picture in numpy"),
             guidance=("A picture's grade as numbers and as scopes, in one call. out/grade.json gives, in per cent of "
                       "full scale: luma mean and median, black_point and white_point (the 1st and 99th "

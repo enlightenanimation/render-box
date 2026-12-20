@@ -74,6 +74,7 @@ import datetime
 import errno
 import hashlib
 import http.client
+import importlib
 import importlib.util
 import json
 import os
@@ -140,9 +141,19 @@ PACK_OF: dict[str, ops.Pack] = pack_of(LOADED)
 RANGE_BYTES = 32 * 1024 * 1024
 MIN_RANGE_BYTES = 4 * 1024 * 1024
 BLOCK_BYTES = 4 * 1024 * 1024
-#: A block or range is tried once and retried three times on a 5xx answer or a connection error.
+#: A block or range is tried once and retried three times on a 408/429/5xx answer or a connection error.
 RETRIES = 3
 HTTP_TIMEOUT_S = 120
+#: Bounded TCP+TLS connect timeout so a dropped SYN or cross-cloud handshake stall fails fast and retries
+#: instead of hanging for the full ``HTTP_TIMEOUT_S`` (120 s) on a 14 KB input.
+CONNECT_TIMEOUT_S = 10.0
+#: Per-request read/write timeout floor for small objects/ranges, scaled up by size up to ``HTTP_TIMEOUT_S``.
+SMALL_HTTP_TIMEOUT_S = 20.0
+#: Minimum transfer rate (bytes/s) assumed when scaling request timeouts above ``SMALL_HTTP_TIMEOUT_S``.
+MIN_TRANSFER_BPS = 512 * 1024
+#: Drop thread-local keep-alive connections idle longer than this (e.g. across a long op between stage_in and
+#: stage_out) so the worker never writes into a NAT-expired silent-drop socket.
+KEEPALIVE_MAX_IDLE_S = 30.0
 #: Inputs downloaded, or outputs uploaded, at once. Each thread keeps one connection per host.
 TRANSFERS = 4
 #: Hosts a blob-egress worker must not reach. The probe passes unless one answers 2xx over its own TLS session: an
@@ -237,7 +248,9 @@ class Paths:
         self.op_run = self.dir / "op"
         self.op_call = self.dir / "op_call.json"
         self.home = self.work / "home"
-        self.tmp = self.work / "tmp"
+        #: Per-call temporary folder when running in an isolated call dir (``--dir calls/<id>``), so concurrent packed
+        #: calls on one shared VM never collide in ``TMPDIR``; ``HOME`` remains ``/work/home`` for baked model caches.
+        self.tmp = self.dir / "tmp" if dir is not None else self.work / "tmp"
         self.image = self.root / "opt" / "render" / "IMAGE.json"
 
 
@@ -518,8 +531,31 @@ def refuse_lists(call: WorkerCall, tree: Path, paths: Paths) -> None:
 
 def _retryable(error: BaseException) -> bool:
     if isinstance(error, urllib.error.HTTPError):
-        return error.code >= 500
+        return error.code in (408, 429) or error.code >= 500
     return isinstance(error, (urllib.error.URLError, OSError))
+
+
+def _retry_delay_s(attempt: int, error: BaseException) -> float:
+    if isinstance(error, urllib.error.HTTPError) and error.headers is not None:
+        raw = error.headers.get("Retry-After")
+        if raw:
+            try:
+                parsed = float(raw.strip())
+                if parsed > 0:
+                    return min(8.0, max(0.5, parsed))
+            except ValueError:
+                pass
+    return min(8.0, 0.5 * 2 ** attempt)
+
+
+def _transfer_timeout_s(size: int | None, *, cap: float | None = HTTP_TIMEOUT_S) -> float:
+    """Per-request read/write timeout scaled to ``size`` so small-object stalls fail fast and retry."""
+    if size is None or size < 0:
+        return float(HTTP_TIMEOUT_S)
+    scaled = SMALL_HTTP_TIMEOUT_S + size / MIN_TRANSFER_BPS
+    if cap is not None:
+        return min(float(cap), max(SMALL_HTTP_TIMEOUT_S, scaled))
+    return max(SMALL_HTTP_TIMEOUT_S, scaled)
 
 
 _held = threading.local()
@@ -533,32 +569,56 @@ def _connection(scheme: str, netloc: str, timeout: float) -> http.client.HTTPCon
 
 
 def _request(method: str, url: str, *, data: Any = None, headers: Mapping[str, str] | None = None,
-             timeout: float = HTTP_TIMEOUT_S) -> tuple[int, Any, bytes]:
-    """One request on this thread's kept-alive connection to the URL's host. A status of 400 or more raises
-    ``urllib.error.HTTPError`` and a lost connection ``urllib.error.URLError``, so ``_with_retries`` treats both as
-    before; the connection is dropped after any failure and the next try opens a fresh one."""
+             timeout: float = HTTP_TIMEOUT_S, connect_timeout: float = CONNECT_TIMEOUT_S) -> tuple[int, Any, bytes]:
+    """One request on this thread's kept-alive connection to the URL's host. Enforces a bounded TCP+TLS
+    ``connect_timeout`` on fresh connections, refreshes live socket timeouts on reused connections, and drops
+    connections idle longer than ``KEEPALIVE_MAX_IDLE_S``. A status of 400 or more raises ``urllib.error.HTTPError``
+    and a lost connection ``urllib.error.URLError``, so ``_with_retries`` treats both as before; the connection is
+    dropped after any failure and the next try opens a fresh one."""
     parts = urllib.parse.urlsplit(url)
     target = parts.path + ("?" + parts.query if parts.query else "")
     held = getattr(_held, "connections", None)
     if held is None:
         held = _held.connections = {}
     key = (parts.scheme, parts.netloc)
-    connection = held.get(key)
+    now = time.monotonic()
+    entry = held.get(key)
+    connection = None
+    if entry is not None:
+        old_conn, last_used = entry
+        if now - last_used > KEEPALIVE_MAX_IDLE_S:
+            held.pop(key, None)
+            with contextlib.suppress(OSError, http.client.HTTPException):
+                old_conn.close()
+        else:
+            connection = old_conn
+    connect_limit = min(float(connect_timeout), float(timeout))
     if connection is None:
-        connection = held[key] = _connection(parts.scheme, parts.netloc, timeout)
-    connection.timeout = timeout
+        connection = _connection(parts.scheme, parts.netloc, connect_limit)
+        held[key] = (connection, now)
     try:
+        if getattr(connection, "sock", None) is None and callable(getattr(connection, "connect", None)):
+            connection.timeout = connect_limit
+            connection.connect()
+        connection.timeout = timeout
+        sock = getattr(connection, "sock", None)
+        if sock is not None and callable(getattr(sock, "settimeout", None)):
+            sock.settimeout(timeout)
         connection.request(method, target, body=data, headers=dict(headers or {}))
         response = connection.getresponse()
         body = response.read()
     except (OSError, http.client.HTTPException) as error:
         held.pop(key, None)
-        connection.close()
-        raise urllib.error.URLError(error) from None
-    if response.status >= 400:
-        if (response.getheader("Connection") or "").lower() == "close":
-            held.pop(key, None)
+        with contextlib.suppress(OSError, http.client.HTTPException):
             connection.close()
+        raise urllib.error.URLError(error) from None
+    if (response.getheader("Connection") or "").lower() == "close":
+        held.pop(key, None)
+        with contextlib.suppress(OSError, http.client.HTTPException):
+            connection.close()
+    else:
+        held[key] = (connection, time.monotonic())
+    if response.status >= 400:
         raise urllib.error.HTTPError(url, response.status, response.reason, response.headers, None)
     return response.status, response.headers, body
 
@@ -574,21 +634,21 @@ def _parallel(action, items: list, *, ways: int = TRANSFERS) -> list:
 
 
 def _with_retries(action, describe: str):
-    """Run ``action(attempt)``; retry three times on a 5xx answer or a connection error."""
+    """Run ``action(attempt)``; retry three times on a 408/429/5xx answer or a connection error."""
     for attempt in range(RETRIES + 1):
         try:
             return action(attempt)
         except (urllib.error.URLError, OSError) as error:
             if attempt == RETRIES or not _retryable(error):
                 raise
-            time.sleep(min(8.0, 0.5 * 2 ** attempt))
+            time.sleep(_retry_delay_s(attempt, error))
     raise AssertionError(describe)
 
 
-def fetch_whole(url: str, target: Path, meter: Meter) -> str:
+def fetch_whole(url: str, target: Path, meter: Meter, *, timeout: float = HTTP_TIMEOUT_S) -> str:
     """One object to ``target`` (atomically); its sha256."""
     def get(_attempt: int) -> bytes:
-        return _request("GET", url)[2]
+        return _request("GET", url, timeout=timeout)[2]
 
     data = _with_retries(get, url)
     meter.add(into=len(data))
@@ -612,8 +672,11 @@ def download(item: Mapping[str, Any], target: Path, meter: Meter, *, ways: int =
     ranges = [(offset, min(offset + piece, size) - 1) for offset in range(0, size, piece)]
 
     def get(offset: int, end: int) -> tuple[bytes, bool]:
+        span_timeout = _transfer_timeout_s(end - offset + 1)
+
         def once(_attempt: int) -> tuple[bytes, bool]:
-            status, headers, body = _request("GET", item["url"], headers={"Range": f"bytes={offset}-{end}"})
+            status, headers, body = _request("GET", item["url"], headers={"Range": f"bytes={offset}-{end}"},
+                                             timeout=span_timeout)
             whole = status == 200 and offset == 0 and len(body) == size
             total = (headers.get("Content-Range") or "").rpartition("/")[2]
             if not whole and (status != 206 or total != str(size) or len(body) != end - offset + 1):
@@ -676,12 +739,14 @@ def put_whole(slot: Mapping[str, Any], data_path: Any, meter: Meter, *, data: by
         raise WorkerFailure("OUTPUT_TOO_LARGE", f"an output of {size} bytes is past its slot's {max_bytes}")
     headers = {"x-ms-blob-type": "BlockBlob", "Content-Type": "application/octet-stream", "Content-Length": str(size)}
 
+    req_timeout = max(_transfer_timeout_s(size, cap=HTTP_TIMEOUT_S), size / 4e6)
+
     def put(_attempt: int) -> None:
         if data is not None:
-            _request("PUT", url, data=data, headers=headers, timeout=max(HTTP_TIMEOUT_S, size / 4e6))
+            _request("PUT", url, data=data, headers=headers, timeout=req_timeout)
             return
         with _reading(data_path) as stream:
-            _request("PUT", url, data=stream, headers=headers, timeout=max(HTTP_TIMEOUT_S, size / 4e6))
+            _request("PUT", url, data=stream, headers=headers, timeout=req_timeout)
     try:
         _with_retries(put, "put")
     except urllib.error.HTTPError as error:
@@ -723,7 +788,7 @@ def append(slot: Mapping[str, Any], data_path: Any, meter: Meter, *, data: bytes
             headers = {"Content-Type": "application/octet-stream", "x-ms-blob-condition-appendpos": str(offset),
                        "x-ms-blob-condition-maxsize": str(max_bytes)}
             try:
-                _request("PUT", url, data=block, headers=headers)
+                _request("PUT", url, data=block, headers=headers, timeout=_transfer_timeout_s(len(block)))
             except urllib.error.HTTPError as error:
                 if error.code != 412:
                     raise
@@ -1310,10 +1375,185 @@ def place_weights(call: WorkerCall, paths: Paths, meter: Meter, log: Any) -> Any
     return held
 
 
+_GPU_ENV_KEYS = frozenset({
+    "CUDA_MPS_PIPE_DIRECTORY", "CUDA_MPS_LOG_DIRECTORY", "CUDA_DEVICE_ORDER", "CUDA_VISIBLE_DEVICES",
+    "NVIDIA_DRIVER_CAPABILITIES", "RENDER_GPU_SLOTS", "RENDER_GPU_VRAM_GIB", "RENDER_GPU_SKU",
+    "RENDER_GPU_MACHINE", "RENDER_GPU_LOCK_DIR", "RENDER_GPU_GATE", "RENDER_GPU_METRICS",
+})
+
+_GPU_VRAM_CACHE: dict[str, float | None] = {}
+
+
+def _detect_gpu_vram_gib() -> float | None:
+    """Detect installed GPU VRAM (GiB) once per process via ``nvidia-smi``; returns None if unavailable.
+
+    One GPU image serves both L4 (24 GiB) and G4 (96 GiB) without SKU hints in ``/etc/render/gpu.env``,
+    so auto-detecting VRAM ensures ``GpuGate`` aligns with G4 (3 MPS slots) vs L4 (2 MPS slots).
+    """
+    if "gib" in _GPU_VRAM_CACHE:
+        return _GPU_VRAM_CACHE["gib"]
+    gib: float | None = None
+    if shutil.which("nvidia-smi"):
+        try:
+            proc = subprocess.run(
+                ["nvidia-smi", "--query-gpu=memory.total", "--format=csv,noheader,nounits"],
+                stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=2.0, check=False,
+            )
+            if proc.returncode == 0:
+                vals: list[float] = []
+                for line in proc.stdout.splitlines():
+                    text = line.strip()
+                    if not text:
+                        continue
+                    try:
+                        mib = float(text)
+                    except ValueError:
+                        continue
+                    if mib > 0:
+                        vals.append(mib / 1024.0)
+                if vals:
+                    gib = round(max(vals), 2)
+        except (OSError, subprocess.SubprocessError):
+            gib = None
+    _GPU_VRAM_CACHE["gib"] = gib
+    return gib
+
+
+def _load_gpu_env(root: Path) -> dict[str, str]:
+    """Read GPU/MPS environment defaults from ``<root>/etc/render/gpu.env``.
+
+    ``CUDA_MPS_PIPE_DIRECTORY`` and ``CUDA_MPS_LOG_DIRECTORY`` are forwarded only when the pipe directory exists on
+    disk, so non-GPU hosts or VMs where MPS is inactive never inherit a broken MPS socket path.
+    """
+    env_file = root / "etc" / "render" / "gpu.env"
+    try:
+        text = env_file.read_text(encoding="utf-8")
+    except OSError:
+        return {}
+    parsed: dict[str, str] = {}
+    for raw_line in text.splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("export "):
+            line = line[7:].strip()
+        if "=" not in line:
+            continue
+        key, val = line.split("=", 1)
+        key = key.strip()
+        val = val.strip()
+        if len(val) >= 2 and val[0] == val[-1] and val[0] in ("'", '"'):
+            val = val[1:-1]
+        if key in _GPU_ENV_KEYS and val:
+            parsed[key] = val
+    pipe_dir = parsed.get("CUDA_MPS_PIPE_DIRECTORY")
+    if pipe_dir and not Path(pipe_dir).is_dir():
+        parsed.pop("CUDA_MPS_PIPE_DIRECTORY", None)
+        parsed.pop("CUDA_MPS_LOG_DIRECTORY", None)
+    return parsed
+
+
+def _import_gpu_gate() -> Any | None:
+    for mod_name in ("render.worker.gpu_gate", "gpu_gate"):
+        try:
+            return importlib.import_module(mod_name)
+        except ImportError:
+            continue
+    return None
+
+
+def _import_gpu_sampler() -> Any | None:
+    for mod_name in ("render.worker.metrics", "metrics"):
+        try:
+            mod = importlib.import_module(mod_name)
+        except ImportError:
+            continue
+        sampler = getattr(mod, "GpuSampler", None)
+        if sampler is not None:
+            return sampler
+    return None
+
+
+def _gpu_host_active(env: Mapping[str, str] | None = None) -> bool:
+    """Whether this worker runs on a live GPU host (NVIDIA device node or verified MPS pipe dir)."""
+    return Path("/dev/nvidia0").exists() or bool((env or {}).get("CUDA_MPS_PIPE_DIRECTORY"))
+
+
+@contextlib.contextmanager
+def _gpu_gate_for_op(spec: Any, call: WorkerCall, env: Mapping[str, str], deadline: float):
+    """Acquire an MPS-aware ``GpuGate`` slot for GPU-capable ops.
+
+    Enabled by default on every GPU VM (``/dev/nvidia0`` or live ``CUDA_MPS_PIPE_DIRECTORY``) and whenever
+    ``RENDER_GPU_GATE=1`` or ``RENDER_GPU_LOCK_DIR`` is set; set ``RENDER_GPU_GATE=0`` to disable explicitly.
+    """
+    if not any(m in ops.GPU_MACHINES for m in getattr(spec, "machines", ())):
+        yield
+        return
+    merged = {**env, **os.environ}
+    if merged.get("RENDER_GPU_GATE") == "0":
+        yield
+        return
+    if not (_gpu_host_active(merged) or merged.get("RENDER_GPU_GATE") == "1"
+            or bool(merged.get("RENDER_GPU_LOCK_DIR"))):
+        yield
+        return
+    gate_mod = _import_gpu_gate()
+    if gate_mod is None:
+        yield
+        return
+    vram_gib = _detect_gpu_vram_gib()
+    if ops.gpu_bound(spec, call.params):
+        merged["RENDER_GPU_SLOTS"] = "1"
+    elif "RENDER_GPU_SLOTS" not in merged and merged.get("CUDA_MPS_PIPE_DIRECTORY"):
+        # When NVIDIA MPS is live and no explicit slot count was supplied, align with dispatcher packing (G4=3, L4=2).
+        base_slots = gate_mod.gpu_slots_from_env(merged, vram_gib=vram_gib)
+        merged["RENDER_GPU_SLOTS"] = "3" if base_slots >= 2 else "2"
+    gate = gate_mod.GpuGate.from_env(merged, vram_gib=vram_gib)
+    try:
+        with gate.acquire(timeout_s=max(1.0, deadline - time.time())):
+            yield
+    except TimeoutError:
+        raise WorkerFailure("WALL_EXCEEDED", f"{call.op} timed out waiting for a GPU slot") from None
+
+
+def _start_gpu_sampler(spec: Any, env: Mapping[str, str] | None = None) -> Any | None:
+    """Start fail-safe ``GpuSampler`` for GPU-capable ops.
+
+    Enabled by default on every GPU VM (``/dev/nvidia0`` or live ``CUDA_MPS_PIPE_DIRECTORY``) and whenever
+    ``RENDER_GPU_METRICS=1`` is set; set ``RENDER_GPU_METRICS=0`` to disable explicitly.
+    """
+    if not any(m in ops.GPU_MACHINES for m in getattr(spec, "machines", ())):
+        return None
+    merged = {**(env or {}), **os.environ}
+    if merged.get("RENDER_GPU_METRICS") == "0":
+        return None
+    if not (_gpu_host_active(merged) or merged.get("RENDER_GPU_METRICS") == "1"):
+        return None
+    sampler_cls = _import_gpu_sampler()
+    if sampler_cls is None:
+        return None
+    try:
+        return sampler_cls().start()
+    except Exception:  # noqa: BLE001 - GPU telemetry must never break op execution
+        return None
+
+
+def _stop_gpu_sampler(sampler: Any | None) -> dict[str, Any]:
+    if sampler is None:
+        return {}
+    try:
+        summary = sampler.stop()
+        notes = summary.to_notes() if summary is not None and hasattr(summary, "to_notes") else {}
+        return dict(notes) if isinstance(notes, Mapping) else {}
+    except Exception:  # noqa: BLE001 - GPU telemetry must never break op execution
+        return {}
+
+
 def op_environment(call: WorkerCall, paths: Paths) -> dict[str, str]:
     """The image's environment (``IMAGE.json``), then the op's pack's (``Pack.env``) and the call's media under the
-    pack's ``media_env`` when it names one, then the worker's own variables. A core op gets the image's alone. Where
-    the record names no HOME or temporary folder (a native host's record), the op gets the machine's own."""
+    pack's ``media_env`` when it names one, then GPU/MPS defaults from ``/etc/render/gpu.env``, then the worker's own
+    variables. A core op gets the image's alone. Where the record names no HOME or temporary folder (a native host's
+    record), the op gets the machine's own."""
     try:
         image = json.loads(paths.image.read_text())
     except (OSError, ValueError):
@@ -1327,6 +1567,8 @@ def op_environment(call: WorkerCall, paths: Paths) -> dict[str, str]:
         env.update(pack.env)
         if media is not None and pack.media_env:
             env[pack.media_env] = media
+    for key, val in _load_gpu_env(paths.root).items():
+        env.setdefault(key, val)
     if call.weights:   # the op's own weights.ensure reads the cache the driver filled (worker/weights.py)
         env["RENDER_WEIGHTS_DIR"] = str(weights_root(paths))
     env.update({"RENDER_ROOT": str(paths.root), "RENDER_OP_RUN": str(paths.op_run), "RENDER_OP_CALL": str(paths.op_call)})
@@ -1334,9 +1576,17 @@ def op_environment(call: WorkerCall, paths: Paths) -> dict[str, str]:
         env["RENDER_OP_CONTAINED"] = "1"
     if os.environ.get("RENDER_DATA"):   # a local engine's data folder, where the person's OpenH264 is (image_carries)
         env["RENDER_DATA"] = os.environ["RENDER_DATA"]
-    for name, folder in (("HOME", paths.home), ("TMPDIR", paths.tmp), *((("TEMP", paths.tmp), ("TMP", paths.tmp))
-                                                                       if "tools" in image else ())):
-        env.setdefault(name, str(folder))
+    env.setdefault("HOME", str(paths.home))
+    if paths.dir != paths.work:
+        env["TMPDIR"] = str(paths.tmp)
+        if "tools" in image or "TEMP" in env:
+            env["TEMP"] = str(paths.tmp)
+        if "tools" in image or "TMP" in env:
+            env["TMP"] = str(paths.tmp)
+    else:
+        for name, folder in (("TMPDIR", paths.tmp), *((("TEMP", paths.tmp), ("TMP", paths.tmp))
+                                                      if "tools" in image else ())):
+            env.setdefault(name, str(folder))
     return env
 
 
@@ -1752,45 +2002,57 @@ def run_op(call: WorkerCall, tree: Path, env: Mapping[str, str], deadline: float
     record.oom_before = _oom_kills()
     record.started_at = now_iso()
     paths.run.mkdir(parents=True, exist_ok=True)
+    paths.tmp.mkdir(parents=True, exist_ok=True)
     paths.op_started.write_text(record.started_at + "\n")
-    began, cpu_before = time.monotonic(), processes.children_cpu_s()
-    process = subprocess.Popen(argv, cwd=tree, env=dict(env), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                               stderr=subprocess.STDOUT, **processes.detached())
-    _running["op"] = process
+    with _gpu_gate_for_op(spec, call, env, deadline):
+        sampler = _start_gpu_sampler(spec, env)
+        began, cpu_before = time.monotonic(), processes.children_cpu_s()
+        process = subprocess.Popen(argv, cwd=tree, env=dict(env), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                                   stderr=subprocess.STDOUT, **processes.detached())
+        _running["op"] = process
 
-    def pump() -> None:
-        for chunk in iter(lambda: process.stdout.read1(65536), b""):
-            log.write(chunk)
-            record.keep(chunk)
+        def pump() -> None:
+            for chunk in iter(lambda: process.stdout.read1(65536), b""):
+                log.write(chunk)
+                record.keep(chunk)
 
-    def ended(code: int) -> None:
-        _running.pop("op", None)
-        record.op_s = round(time.monotonic() - began, 3)
-        cpu_after = processes.children_cpu_s()
-        record.cpu_s = None if cpu_before is None or cpu_after is None else round(max(0.0, cpu_after - cpu_before), 3)
-        record.finished_at, record.exit_code = now_iso(), code
-        record.oom_after = _oom_kills()
-        record.notes = read_op_notes(paths)
-        record.events_text, record.metrics = read_op_record(paths)
+        def ended(code: int) -> None:
+            nonlocal sampler
+            _running.pop("op", None)
+            record.op_s = round(time.monotonic() - began, 3)
+            cpu_after = processes.children_cpu_s()
+            record.cpu_s = None if cpu_before is None or cpu_after is None else round(max(0.0, cpu_after - cpu_before), 3)
+            record.finished_at, record.exit_code = now_iso(), code
+            record.oom_after = _oom_kills()
+            notes = read_op_notes(paths)
+            gpu_notes = _stop_gpu_sampler(sampler)
+            sampler = None
+            if gpu_notes:
+                notes = protocol.op_notes({**(notes or {}), **gpu_notes})
+            record.notes = notes
+            record.events_text, record.metrics = read_op_record(paths)
+            try:
+                record.disk_free_bytes = shutil.disk_usage(tree).free
+            except OSError:
+                pass
+            paths.op_exit.write_text(f"{code} {record.op_s}\n")
+
+        reader = threading.Thread(target=pump, daemon=True)
+        reader.start()
         try:
-            record.disk_free_bytes = shutil.disk_usage(tree).free
-        except OSError:
-            pass
-        paths.op_exit.write_text(f"{code} {record.op_s}\n")
-
-    reader = threading.Thread(target=pump, daemon=True)
-    reader.start()
-    try:
-        code = wait_op(process, max(0.0, deadline - time.time()))
-    except subprocess.TimeoutExpired:
-        processes.kill_tree(process.pid, hard=True)   # the namespace's parent and pid 1: the kernel ends the rest
-        code = process.wait()
-        reader.join(timeout=5)
+            code = wait_op(process, max(0.0, deadline - time.time()))
+        except subprocess.TimeoutExpired:
+            processes.kill_tree(process.pid, hard=True)   # the namespace's parent and pid 1: the kernel ends the rest
+            code = process.wait()
+            reader.join(timeout=5)
+            ended(code)
+            log.line(f"killed at the deadline (exit {code})")
+            raise WorkerFailure("WALL_EXCEEDED", f"{call.op} ran past its {call.wall_s} s wall") from None
+        except BaseException:
+            _stop_gpu_sampler(sampler)
+            raise
+        reader.join(timeout=30)
         ended(code)
-        log.line(f"killed at the deadline (exit {code})")
-        raise WorkerFailure("WALL_EXCEEDED", f"{call.op} ran past its {call.wall_s} s wall") from None
-    reader.join(timeout=30)
-    ended(code)
     log.line(f"{call.op} exited {code} after {record.op_s} s")
     exhausted = record.failure(call.op)
     if exhausted is not None:
@@ -1930,7 +2192,7 @@ def install_code(paths: Paths, call_url: str | None = None) -> int:
     log = None
     if call_url:
         try:
-            fetch_whole(call_url, paths.call, meter)
+            fetch_whole(call_url, paths.call, meter, timeout=SMALL_HTTP_TIMEOUT_S)
         except (urllib.error.URLError, OSError) as error:
             # No call, so no slot to answer in: the gateway sees the exit and no result (UNKNOWN_OUTCOME).
             print(f"render_worker: call.json could not be read: {error}", file=sys.stderr)

@@ -27,7 +27,7 @@ For tool licences and sources, see the
 
 ## Operations by area
 
-291 operations in eighty areas, from FFmpeg and page capture to vision, 3D and scripts.
+293 operations in eighty-two areas, from FFmpeg and page capture to vision, 3D and scripts.
 
 <details>
 <summary>Every operation by area, and what runs it in the open image and on a native install</summary>
@@ -60,6 +60,8 @@ For tool licences and sources, see the
 | Removal through a whole clip | `video.inpaint` | LaMa, the model `image.inpaint` runs on a still, on CPU: the hole is followed through the clip, filled on every frame, steadied over time and put back inside the hole only; the report carries `flicker` | Refused `NOT_IN_IMAGE` without the model |
 | Matching and depth | `video.face_match`, `audio.speaker_match`, `video.depth`, `image.inpaint`, `image.depth_layers` | YuNet, SFace, ECAPA-TDNN, Video Depth Anything Small, LaMa | Refused `NOT_IN_IMAGE` without the models |
 | Directed dialogue | `audio.line_check`, `audio.dialogue_time`, `audio.voice_consistency`, `audio.adr` | whisper.cpp, Silero VAD, ECAPA-TDNN and MediaPipe. Each operation writes scores to `out/metrics.json`. | Refused `NOT_IN_IMAGE` without them |
+| Timeline export | `edit.export` | No model weights. Plain Python writes the OpenTimelineIO or CMX 3600 file and reads it back; OpenTimelineIO (Apache-2.0) reads it too where installed; not yet opened in an editor | Python and your FFmpeg (ffprobe) |
+| Remake ranking | `measure.remake` | NumPy and Pillow with modified code from rea-video (Apache-2.0), and YuNet (MIT) from the image for faces; a ranking, never a pass mark | NumPy, Pillow and your FFmpeg |
 | Measures | `measure.replay`, `measure.motion`, `measure.cuts`, `measure.layout`, `measure.visual`, `measure.trace` | Python's standard library, FFmpeg to decode and Pillow for text widths (NVIDIA FLIP, BSD-3, read only where the image carries it); each writes a scored `out/metrics.json` | Python and your FFmpeg |
 | Text and sound likeness | `measure.text_match`, `measure.audio_match` | Hosted GPU only. PE-Core S16-384 (Apache-2.0, 0.35 GB) scores pictures against text through open_clip (MIT). LAION CLAP larger_clap_general (Apache-2.0, fp16, 0.39 GB) scores sound against text or reference clips through transformers. Both write `out/metrics.json`. | The native setup does not install these model weights. |
 | Sound and music | `sound.cues`, `score.from_cuts`, `music.midi`, `music.render`, `music.beats`, `music.sections`, `sound.patch`, `sound.resample`, `sound.measure`, `sound.design`, `foley.events`, `mix.build`, `sound.spatial` | NumPy and SciPy for analysis and processing. The image includes FluidSynth, sfizz, the VCSL selection, Surge XT, Pure Data and SADIE II. | Install the renderer for each instrument type. FluidSynth needs a soundfont. SFZ uses sfizz and Surge uses surgepy. `sound.patch` requires Pure Data. The `sadie_kemar` option needs its HRIR file. |
@@ -336,9 +338,10 @@ the same to the sample. 3 s of work on 16 vCPU.
 - One `audio.clean` call takes up to ten minutes of stereo at 48 kHz. Outside Linux x64 there is no `deep-filter`
   unless you install it; `ffmpeg_afftdn` still runs.
 
-The `identity` CI job runs all three on pinned public-domain fixtures and checks these guarantees
-([`render/ci/identity_check.py`](../render/ci/identity_check.py)). Public domain is not consent, so the job keeps only
-pass or fail and the numbers, never a face or voice it made.
+The `identity` CI job ([`render/ci/identity_check.py`](../render/ci/identity_check.py)) checks that the face and voice
+operations refuse a call without consent, then runs them on drawn patterns and computed tones, which show and voice
+nobody, and checks these guarantees there. It does not check that a face is found and tracked. `audio.clean` runs on a
+public-domain reading. The job keeps only pass or fail and the numbers.
 
 </details>
 
@@ -552,8 +555,10 @@ Each line says what the model is best for, what it is not for and what to use in
 | musetalk-1.5 | baked into the image | MIT | published 2024-04-02 | [source](https://huggingface.co/TMElyralab/MuseTalk/commits/main) | Best for fast lip sync of a face region. Not for mouths needing over 256 px: use latentsync-1.6 for sharp teeth and lips. |
 | audioseal-16bits | weights on demand | MIT | published 2024-03-11 | [source](https://huggingface.co/facebook/audioseal/commits/main) | Best for an inaudible mark in speech that survives re-encoding. Not for signed provenance a viewer can check: use media.credentials. |
 | handrefiner-depth-control | weights on demand | Apache-2.0 | published 2023-12-30 | [source](https://huggingface.co/hr16/ControlNet-HandRefiner-pruned/commits/main) | Best for fixing malformed hands by depth-guided inpainting. Not for cartoon or anime hands, or hands under 60 px: use regenerating the shot. |
+| rtmw-rtmw-dw-x-l_256x192.onnx | baked into the image | Apache-2.0 | published 2023-11-22 | [source](https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip) | Best for 133 body, feet, face and hand points a person. Not for a BVH skeleton clip: use video.mocap. |
 | film | baked into the image | Apache-2.0 | published 2023-11-21 | [source](https://github.com/dajes/frame-interpolation-pytorch/releases/tag/v1.0.2) | Best for in-between frames across large motion. Not for frames across a scene cut: use a cut or crossfade (media.concat). |
 | clap-general-fp16 | baked into the image | Apache-2.0 | published 2023-10-30 | [source](https://huggingface.co/laion/larger_clap_general/commits/main) | Best for matching audio to text: music, speech, sounds. Not for transcribing words: use ggml-small.bin (Whisper) for speech to text. |
+| rtmw-yolox_m_humanart.onnx | baked into the image | Apache-2.0 | published 2023-09-28 | [source](https://download.openmmlab.com/mmpose/v1/projects/rtmposev1/onnx_sdk/yolox_m_8xb8-300e_humanart-c2c7a14a.zip) | Best for finding several people in a frame, filmed or drawn. Not for body or hand points: use rtmw-dw-x-l on its boxes. |
 | grounding-dino-tiny | baked into the image | Apache-2.0 | published 2023-09-25 | [source](https://huggingface.co/IDEA-Research/grounding-dino-tiny/commits/main) | Best for finding objects named in text. Not for fixed common classes at speed: use rf-detr-small for common classes. |
 | vittrack-2023sep | baked into the image | Apache-2.0 | published 2023-09-19 | [source](https://huggingface.co/opencv/object_tracking_vittrack/commits/main) | Best for single-object tracking on CPU. Not for several objects at once: use sam2.1-hiera-small for masks through a clip. |
 | restoreformer-pp | weights on demand | Apache-2.0 | published 2023-09-15 | [source](https://github.com/wzhouxiff/RestoreFormerPlusPlus/releases/tag/v1.0.0) | Best for blind restoration of degraded faces. Not for whole scenes beyond faces: use seedvr2 for whole frames. |

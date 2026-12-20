@@ -55,6 +55,8 @@ claude mcp add --transport http render-knowledge https://superdirector.app/mcp/k
 codex mcp add render-knowledge --url https://superdirector.app/mcp/knowledge
 ```
 
+**Privacy.** Render Box makes no call to the Knowledge MCP itself; it only names the address for your agent. When your agent connects, each search sends its search words and the guide paths it reads to that server. Files, renders, worlds, keys and job inputs never go there. The default free server counts requests per IP address for its rate limits, counts each connect and call in its analytics under a daily-changing hash of the IP address (never the search words or paths), and keeps a short in-memory sample of search words, with links, emails and keys removed, to improve search; none of it is tied to an account. Set `RENDER_KNOWLEDGE_MCP_URL=off` to keep every search on your machine.
+
 <img src="media/agents-tools.webp" width="880" alt="Claude Code's first event: the render server connected, and its 31 tools from call_cancel to world_version">
 
 What your agent then holds: Claude Code, given Render Box as its only server, receives one tool per engine verb (`VERBS.json` lists them; the picture, from 4 Dec 2026, shows the 31 there were then).
@@ -74,7 +76,7 @@ your agent's skills folder (for Claude Code, `~/.claude/skills/` or a project's 
 script (`render-box-procedural/gn_seed.py`) is GPL-3.0-or-later and lives in render-box-blender: run
 `python3 render/blender_files.py examples` first to put it beside its page. The lean open-source repository ships
 core engine skills offline, while the full Knowledge Index is served via `RENDER_KNOWLEDGE_MCP_URL`
-(default `https://superdirector.app/mcp/knowledge`). There are 188; these are the core ones:
+(default `https://superdirector.app/mcp/knowledge`). There are 189; these are the core ones:
 
 | Skill | Reach for it when |
 | --- | --- |

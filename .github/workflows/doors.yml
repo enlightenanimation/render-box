@@ -863,11 +863,12 @@ jobs:
           retention-days: 14
 
   # The identity ops (render/ci/identity_check.py) on Linux amd64, by hand (the identity input) and on release tags:
-  # this run's amd64 image (or image_ref), one engine, and each op's promise checked from its outputs. The fixtures are
-  # fetched by https and checked by sha256 when the check runs. The image's arm64 build carries no deep-filter, so this
+  # this run's amd64 image (or image_ref), one engine, and each op's promise checked from its outputs. Its one fetched
+  # fixture comes by https and is checked by sha256 when the check runs. The image's arm64 build carries no deep-filter, so this
   # job is amd64.
-  # The fixtures are engineering fixtures, NOT approved for release: they show and voice real people, and public domain
-  # is not their consent. The job keeps and uploads no replaced face, converted voice or cleaned take: only the
+  # The face and voice ops must refuse a call without consent by name; they then run on drawn patterns and computed tones,
+  # which show and voice nobody. audio.clean's public-domain reading is an engineering fixture, NOT approved for release.
+  # The job keeps and uploads no replaced face, converted voice or cleaned take: only the
   # pass/fail summary, the numbers, the JSON reports and the sha256 sums (identity_check.py never writes the media).
   identity:
     needs: [plan, image]

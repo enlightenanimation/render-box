@@ -15,6 +15,7 @@ gcs.py
 tiers/aca.py
 tiers/batch.py
 tiers/gce.py
+tiers/azure_vm.py
 tiers/fake.py
 images/gpu_start.sh
 images/gpu_tools.sh

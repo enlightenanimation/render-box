@@ -1249,11 +1249,11 @@ def _find_bash(_cache: Path) -> Found | None:
 
 
 PAGE_OPS = ("web.capture", "web.capture.gpu", "web.capture.join", "web.snapshot", "glsl.render", "lottie.render")
-FFMPEG_OPS = ("audio.process", "audio.fx", "video.grade", "video.alpha", "video.gif", "video.stabilize", "audio.loudness", "audio.transcribe", "ffmpeg.run", "media.concat", "video.transition", "media.evidence", "media.join",
+FFMPEG_OPS = ("audio.process", "audio.fx", "video.grade", "video.alpha", "video.gif", "video.stabilize", "audio.loudness", "audio.transcribe", "ffmpeg.run", "media.concat", "video.transition", "edit.export", "media.evidence", "media.join",
               "media.probe", "media.transcode", "media.verify", "media.fetch", "video.frames", "video.segment", "video.face_replace",
               "audio.clean", "audio.measure", "audio.separate", "audio.restore", "audio.isolate_voice", "audio.watermark", *PAGE_OPS,
               # the measures that decode media (worker/measure.py), and the GPU image's NVENC rows on its LGPL build
-              "measure.cuts", "measure.visual", "measure.text_match", "measure.audio_match",
+              "measure.cuts", "measure.remake", "measure.visual", "measure.text_match", "measure.audio_match",
               "ffmpeg.nvenc", "media.transcode.gpu")
 ML_OPS = ("image.remove_background", "video.remove_background", "image.detect", "image.segment", "video.segment", "audio.voice_convert",
           # tool_run.py's verbs in the ML venv (ops_tools: _run("python.ml", ...)); audio.line_check reads whisper's
@@ -1418,6 +1418,14 @@ TOOLS: tuple[Tool, ...] = (
          _find_venv("gfx", "mujoco", "import mujoco; print(mujoco.__version__)"),
          hint={OS: "install mujoco==4.1.0 into the graphics Python that render setup made, or use the Docker image, which "
                    "carries it in /opt/tools/gfx"}),
+    Tool("poselib", "PoseLib in the graphics Python (image.camera_pose)", "2.0.5", "BSD-3-Clause", ("image.camera_pose",),
+         ("poselib",),
+         _find_venv("gfx", "poselib", "import importlib.metadata, poselib; print(importlib.metadata.version('poselib'))"),
+         hint={OS: "install poselib==2.0.5 into the graphics Python that render setup made where PyPI has a wheel for this "
+                   "host, or use the amd64 Docker image, which carries it in /opt/tools/gfx"},
+         image_arches=("amd64",),
+         image_absent=("this arm64 image carries no PoseLib 2.0.5: the release has no Linux arm64 wheel, so "
+                       "image.camera_pose needs an amd64 engine")),
     Tool("physics-libs", "mesh.collision's and measure.mesh_match's libraries in the graphics Python (CoACD, manifold3d, "
          "trimesh, rtree, SciPy, NetworkX)", "pins", "MIT / Apache-2.0 / BSD-3-Clause",
          ("mesh.collision", "mesh.collision_set", "measure.mesh_match"), ("physics-libs",),
@@ -1439,7 +1447,7 @@ TOOLS: tuple[Tool, ...] = (
     Tool("python.ml", "ML Python and its weights", "pins", "BSD-3 / Apache-2.0 / MIT", ML_OPS, ("python.ml", "models"),
          _find_ml, hint={OS: "use the Docker image, which carries PyTorch, rembg, SAM 2.1 and their weights"}),
     Tool("python.vision", "vision Python (numpy, Pillow, MediaPipe) and the Face Landmarker model", "pins",
-         "BSD-3 / HPND / Apache-2.0", ("video.face_replace", "face.readback", "video.pose_track", "face.head_fit", "video.planar_track", "video.corner_pin", "video.hand_check", "video.reframe", *SOUND_OPS,
+         "BSD-3 / HPND / Apache-2.0", ("video.face_replace", "face.readback", "video.pose_track", "face.head_fit", "video.planar_track", "video.corner_pin", "video.hand_check", "video.reframe", "measure.remake", "edit.export", *SOUND_OPS,
                                        "audio.adr", "score.from_cuts", "video.face_match", "liquid.surface",
                                        "log.read", "log.write", "dataset.read", "data.read", "filter.state", "export.fmu"),
          ("python.vision", "face-landmarker"),
@@ -1647,7 +1655,7 @@ def unavailable(table: Mapping[str, ops.OpSpec], report: Mapping[str, Any], shm_
       None where the host has no such limit: macOS, Windows);
     - on a native record (one with ``tools``), each op whose tool is missing or no longer on disk;
     - on an image's record, the tools the image adds at first use (Blender) while they are not there yet, and the
-      tools its architecture's build does not carry (``Tool.image_arches``; deep-filter, the one such tool, names no
+      tools its architecture's build does not carry (``Tool.image_arches``; deep-filter among them names no
       op, because only one method of ``audio.clean`` needs it);
     - the rows that need a GPL-only FFmpeg filter where the record shows an FFmpeg built without ``--enable-gpl``;
     - the ML set's rows (``ops.ML_SET_OPS``) on a record without its interpreter, and the GPU simulation rows
@@ -1829,6 +1837,8 @@ def main(argv: list[str] | None = None, env: Mapping[str, str] | None = None, ou
             out.write(f"render setup: optional Knowledge MCP ({KNOWLEDGE_MCP_ENV}): {kmcp}\n")
             out.write(f"render setup:   Claude Code: claude mcp add --transport http render-knowledge {kmcp}\n")
             out.write(f"render setup:   Codex:       codex mcp add render-knowledge --url {kmcp}\n")
+            out.write(f"render setup:   Privacy: your agent's searches go there, never files, renders or keys; "
+                      f"{KNOWLEDGE_MCP_ENV}=off keeps every search on this machine\n")
             out.write(f"render setup:   Replace with your own server via {KNOWLEDGE_MCP_ENV}=<url>, or set {KNOWLEDGE_MCP_ENV}=off to disable.\n")
         else:
             out.write(f"render setup: Knowledge MCP disabled ({KNOWLEDGE_MCP_ENV}=off); running 100% offline.\n")

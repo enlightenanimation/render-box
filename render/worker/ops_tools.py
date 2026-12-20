@@ -801,6 +801,14 @@ def face_match_command(call: Any) -> list[str]:
     return _run("python.vision", "face_match", call)
 
 
+def measure_remake_command(call: Any) -> list[str]:
+    """``measure.remake`` through ``tool_run.py measure_remake`` on ``python.vision`` (``worker/remake.py``)."""
+    if _suffix(call, "candidate", CAMERA_SOLVE_VIDEOS) == _suffix(call, "reference", CAMERA_SOLVE_VIDEOS):
+        raise refuse("params.candidate and params.reference are two videos: the remake and the original")
+    refuse_overwrite(call, "out/metrics.json", "out/pairs.png")
+    return _run("python.vision", "measure_remake", call)
+
+
 def reframe_command(call: Any) -> list[str]:
     """``video.reframe`` through ``tool_run.py reframe`` on ``python.vision`` (``worker/media_match.py``): a crop that
     follows the face, or an edited crop path rendered again."""
@@ -1174,6 +1182,17 @@ def video_transition_command(call: Any) -> list[str]:
 
 #: ``sprite.pack``'s pictures a call (``worker/picture_tools.PACK_FRAMES_MAX``).
 PACK_FRAMES_MAX = 512
+
+
+def edit_export_command(call: Any) -> list[str]:
+    """``edit.export`` through ``tool_run.py edit_export`` on ``python.vision``, whose OpenTimelineIO reads the file back
+    (``worker/edit_export.py``)."""
+    timeline = _suffix(call, "timeline", (".json",))
+    if "captions" in call.params and _suffix(call, "captions", (".srt", ".json")) == timeline:
+        raise refuse("params.captions is an .srt or a transcript, not the timeline")
+    tool(call, "ffprobe")
+    refuse_overwrite(call, "out/edit.zip", "out/report.json")
+    return _run("python.vision", "edit_export", call)
 
 
 def sprite_pack_command(call: Any) -> list[str]:

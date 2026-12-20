@@ -240,7 +240,7 @@ PILLOW_LUT_VERSION=1.1.0
 PMTILES_VERSION=3.8.2
 PICOSVG_VERSION=0.23.0   # svg.simplify (Apache-2.0), over skia-pathops and lxml
 ABSL_PY_VERSION=2.5.1    # picosvg's absl-py (Apache-2.0)
-POSELIB_VERSION=2.0.5   # image.camera_pose (BSD-3-Clause): minimal and robust camera pose solvers
+POSELIB_VERSION=2.0.5   # image.camera_pose (BSD-3-Clause): minimal and robust camera pose solvers; amd64 only (no Linux arm64 wheel)
 PYOXIPNG_VERSION=9.1.1   # image.png_shrink (MIT): oxipng's lossless PNG optimiser
 # The sci venv (/opt/tools/sci), adopted toolkits for scripts run by sandbox.run: OSMnx (MIT; street networks from a
 # saved OpenStreetMap file), PyVista (MIT) on VTK (BSD-3-Clause; offscreen scientific stills, VTK files read), py-dem-bones
@@ -1739,13 +1739,18 @@ if [ "$RENDER_LIGHT_SET" = 1 ]; then
     || render_fail "the robotics tools moved the gfx venv's MuJoCo off ${MUJOCO_VERSION}"
   # The toolkits in the graphics venv (pins at the top), each at its version and with --no-deps.
   light_hold /opt/tools/gfx/bin/python /tmp/light/toolkits.held
-  UV_EXCLUDE_NEWER="$TOOLKIT_PIN_TIME" uv pip install --python /opt/tools/gfx/bin/python --no-deps "py360convert==${PY360CONVERT_VERSION}" "skia-pathops==${SKIA_PATHOPS_VERSION}" "svgpathtools==${SVGPATHTOOLS_VERSION}" "svgwrite==${SVGWRITE_VERSION}" "pyroomacoustics==${PYROOMACOUSTICS_VERSION}" "noisereduce==${NOISEREDUCE_VERSION}" "tqdm==${TQDM_VERSION}" "joblib==${JOBLIB_VERSION}" "cloudpickle==${CLOUDPICKLE_VERSION}" "pillow-lut==${PILLOW_LUT_VERSION}" "pmtiles==${PMTILES_VERSION}" "picosvg==${PICOSVG_VERSION}" "absl-py==${ABSL_PY_VERSION}" "poselib==${POSELIB_VERSION}" "pyoxipng==${PYOXIPNG_VERSION}" "vtk==${VTK_VERSION}"
+  UV_EXCLUDE_NEWER="$TOOLKIT_PIN_TIME" uv pip install --python /opt/tools/gfx/bin/python --no-deps "py360convert==${PY360CONVERT_VERSION}" "skia-pathops==${SKIA_PATHOPS_VERSION}" "svgpathtools==${SVGPATHTOOLS_VERSION}" "svgwrite==${SVGWRITE_VERSION}" "pyroomacoustics==${PYROOMACOUSTICS_VERSION}" "noisereduce==${NOISEREDUCE_VERSION}" "tqdm==${TQDM_VERSION}" "joblib==${JOBLIB_VERSION}" "cloudpickle==${CLOUDPICKLE_VERSION}" "pillow-lut==${PILLOW_LUT_VERSION}" "pmtiles==${PMTILES_VERSION}" "picosvg==${PICOSVG_VERSION}" "absl-py==${ABSL_PY_VERSION}" "pyoxipng==${PYOXIPNG_VERSION}" "vtk==${VTK_VERSION}"
+  if [ "$RENDER_ARCH" = amd64 ]; then
+    UV_EXCLUDE_NEWER="$TOOLKIT_PIN_TIME" uv pip install --python /opt/tools/gfx/bin/python --no-deps "poselib==${POSELIB_VERSION}"
+    render_record_pip /opt/tools/gfx/bin/python poselib BSD-3-Clause
+  else
+    echo "no PoseLib on $RENDER_ARCH: release ${POSELIB_VERSION} has no Linux arm64 wheel and no source package, so image.camera_pose refuses NOT_IN_IMAGE here"
+  fi
   light_held /opt/tools/gfx/bin/python /tmp/light/toolkits.held
   render_record_pip /opt/tools/gfx/bin/python py360convert MIT
   render_record_pip /opt/tools/gfx/bin/python skia-pathops BSD-3-Clause
   render_record_pip /opt/tools/gfx/bin/python picosvg Apache-2.0
   render_record_pip /opt/tools/gfx/bin/python absl-py Apache-2.0
-  render_record_pip /opt/tools/gfx/bin/python poselib BSD-3-Clause
   render_record_pip /opt/tools/gfx/bin/python pyoxipng MIT
   render_record_pip /opt/tools/gfx/bin/python svgpathtools MIT
   render_record_pip /opt/tools/gfx/bin/python svgwrite MIT
@@ -2280,7 +2285,8 @@ rm -rf /tmp/toolsmoke && mkdir -p /tmp/toolsmoke && chmod 777 /tmp/toolsmoke   #
 # on, so the GPU side's own steps run in the same attempt; every real bake stops on the first failed case.
 jq -n --arg skip "$RENDER_SMOKE_SKIP ${RENDER_SMOKE_SKIP_MORE:-}" --arg video "$RENDER_FIXTURE_VIDEO" --arg gsap "$RENDER_GSAP" --arg ffmpeg "$RENDER_FFMPEG" \
   --argjson encoders "$FF_ENCODERS" --arg first "${RENDER_SMOKE_FIRST:-}" --arg record "${RENDER_SMOKE_RECORD_ONLY:-0}" \
-  '{skip: ($skip | split(" ") | map(select(length > 0))), fixture_video: $video, first: ($first | split(",") | map(select(length > 0))),
+  --argjson jobs "$(render_check_jobs)" \
+  '{jobs: $jobs, skip: ($skip | split(" ") | map(select(length > 0))), fixture_video: $video, first: ($first | split(",") | map(select(length > 0))),
     record_only: ($record == "1"),
     carries: (if $ffmpeg == "apt" then null else {gsap: ($gsap == "1"), encoders: $encoders, openh264: false} end)}' \
   > /tmp/toolsmoke/flavour.json
@@ -2656,6 +2662,12 @@ def fixture(folder):
     for name, lit in (("shade1.png", 160), ("shade2.png", 320)):
         sh(FFMPEG, "-y", "-v", "error", "-f", "lavfi", "-i", f"color=black:s=640x480,drawbox=x=0:y=0:w={lit}:h=480:color=white:t=fill", "-frames:v", "1", str(f / name))
     sh(FFMPEG, "-y", "-v", "error", "-f", "lavfi", "-i", "testsrc2=duration=1:size=320x240:rate=10", "-f", "lavfi", "-i", "sine=duration=1", "-shortest", "-c:v", FLAVOUR["fixture_video"], "-c:a", "aac", str(f / "clip.mp4"))
+    shutil.copy(f / "clip.mp4", f / "clip_again.mp4")   # measure.remake takes two videos
+    (f / "cut.json").write_text(json.dumps({"schema": "render.edit.v1", "name": "smoke", "fps": 29.97, "size": [320, 240], "tracks": [   # edit.export
+        {"kind": "video", "clips": [{"source": "clip.mp4", "in_s": 0, "out_s": 0.5005, "at_s": 0},
+                                    {"source": "clip_again.mp4", "in_s": 0.1001, "out_s": 0.6006, "at_s": 1.001}]},
+        {"kind": "audio", "clips": [{"source": "tone.wav", "in_s": 0, "out_s": 1.5015, "at_s": 0, "level_db": -6}]}]}))
+    (f / "cut.srt").write_text("1\n00:00:00,100 --> 00:00:01,200\nsmoke\n")
     sh(FFMPEG, "-y", "-v", "error", "-f", "lavfi", "-i", "sine=frequency=440:duration=2", str(f / "tone.wav"))
     (f / "mypaint.json").write_text(json.dumps({"width": 160, "height": 120, "strokes": [
         {"brush": "classic/pencil", "color": "#202020", "radius": 3, "points": [[10, 20, 0.6], [80, 60, 0.9], [150, 100, 0.4]]},
@@ -3472,6 +3484,11 @@ CASES = [
     ("measure.replay", {"record": "record.json", "rerun": "record.json"}, ["record.json"], ["metrics.json"]),
     ("measure.motion", {"motion": "motion.json"}, ["motion.json"], ["metrics.json"]),
     ("measure.cuts", {"video": "clip.mp4"}, ["clip.mp4"], ["metrics.json"]),
+    # both timeline formats, the otio file read back by the image's own OpenTimelineIO
+    ("edit.export", {"timeline": "cut.json", "captions": "cut.srt"}, ["cut.json", "cut.srt", "clip.mp4", "clip_again.mp4", "tone.wav"], ["edit.zip", "report.json"]),
+    ("edit.export", {"timeline": "cut.json", "format": "edl"}, ["cut.json", "clip.mp4", "clip_again.mp4", "tone.wav"], ["edit.zip", "report.json"]),
+    # a copy of the clip stands for the remake: the face finder, the report and the sheet all run
+    ("measure.remake", {"candidate": "clip_again.mp4", "reference": "clip.mp4", "length": "free"}, ["clip_again.mp4", "clip.mp4"], ["metrics.json", "pairs.png"]),
     ("measure.layout", {"layout": "shape.svg"}, ["shape.svg"], ["metrics.json"]),
     # every lane, the learned two included: LPIPS and DINOv2 load from the models folder and read the clip against itself
     ("measure.visual", {"candidate": ["clip.mp4"], "reference": ["clip.mp4"],
@@ -3880,7 +3897,9 @@ CASES = [
      ["pix1.png", "pix2.png"], ["tracks.json"]),
     ("svg.strokes", {"svg": "shape.svg", "rough": 1}, ["shape.svg"], ["strokes.svg", "strokes.json"]),
     ("svg.simplify", {"svg": "shape.svg"}, ["shape.svg"], ["simple.svg", "simple.json"]),
-    ("image.camera_pose", {"points": "pose.json"}, ["pose.json"], ["pose.json"]),
+    # image.camera_pose where the image carries PoseLib (amd64: the release has no Linux arm64 wheel).
+    *([("image.camera_pose", {"points": "pose.json"}, ["pose.json"], ["pose.json"])]
+      if any(pathlib.Path("/opt/tools/gfx/lib").glob("python3*/site-packages/poselib")) else []),
     ("image.png_shrink", {"image": "pix1.png"}, ["pix1.png"], ["shrunk.png", "shrunk.json"]),
     ("video.steady_style", {"source": ["pix1.png", "pix2.png"], "styled": ["pix1.png", "pix2.png"]},
      ["pix1.png", "pix2.png"], ["frames/0001.png", "frames/0002.png", "steady.json"]),
@@ -4078,6 +4097,57 @@ CASES = [
 ]
 
 
+def attempt(shared, work, op, params, names, carries, cores=None):
+    """One case's command in its own new folder, as a real call runs it: (the finished process, its seconds, the command).
+    ``cores`` keeps it to a slice of the machine when others run beside it: a program starts a thread for every core it
+    sees, and several at once that each see all of them are no faster than one at a time."""
+    # Only the case's own inputs, as a real call's folder holds: a page op reads every page file it is given (an
+    # image without GSAP refuses a folder whose index.html loads it), so no other case's fixture may sit beside.
+    shutil.rmtree(work, ignore_errors=True)
+    (work / "out").mkdir(parents=True)
+    if op == "web.capture":   # the op reads the page named index.html; its fixture is the page without GSAP
+        shutil.copyfile(shared / "plain.html", work / "index.html")
+    else:
+        for n in names:
+            (work / n).parent.mkdir(parents=True, exist_ok=True)   # measure.xray's world/ files sit in folders
+            shutil.copyfile(shared / n, work / n)
+    spec = ops.OPS[op]
+    call = types.SimpleNamespace(op=op, params=params, inputs=[{"name": n} for n in names],
+                                 slots=[{}] * spec.slot_count)
+    started = time.monotonic()
+    protocol.check_params(spec, params, set(names))  # the check every real call passes before its command is built
+    argv = spec.command(call if carries is None else protocol.CarriedCall(call, carries))
+    done = subprocess.run([*(["taskset", "-c", cores] if cores else []), "/usr/bin/time", "-f", "%M", "-o", str(work / "rss"), *argv],
+                          cwd=work, capture_output=True, text=True, timeout=900)
+    return done, round(time.monotonic() - started, 1), argv
+
+
+def left_out(op, params, names):
+    """Why this image does not run the case, or None."""
+    # A skip names a whole op, one case by its video codec (media.transcode:h264) or one by its first input
+    # (web.pdf:index.html), so an op keeps every case the image can run.
+    if {op, f"{op}:{params.get('video')}", *(f"{op}:{n}" for n in names[:1])} & set(FLAVOUR["skip"]):
+        return "not in this image"
+    if op in NEEDS_WEIGHTS:
+        return "needs weights pulled on demand: no bake holds them"
+    if params.get("engine") == "godot" and not os.path.exists(protocol.IMAGE_TOOLS["godot"]):
+        return "no Godot: the second tool wave is not in this image"
+    if params.get("molecules") and not os.path.isdir(protocol.IMAGE_TOOLS["molnodes"]):
+        return "no Molecular Nodes: only a gpu-tools bake installs it"
+    if op == "video.camera_solve" and not os.path.isdir(protocol.IMAGE_TOOLS["alicevision"]):
+        return "no AliceVision: its release is x86_64 Linux only"
+    if params.get("engine") == "web" and not (os.environ.get("CHROME")
+                                              and os.path.isdir(protocol.IMAGE_TOOLS["hyperframes"])):
+        return "no Chrome or HyperFrames puppeteer in this image"
+    return None
+
+
+def lacking(work, wanted, carries):
+    # Without H.264 an op names its container by the image's default codec (output.webm for output.mp4).
+    return [w for w in wanted if not (work / "out" / w).is_file()
+            and not (carries is not None and list((work / "out").glob(pathlib.Path(w).stem + ".*")))]
+
+
 def main():
     shared = ROOT / "fixtures"
     shared.mkdir()
@@ -4105,36 +4175,34 @@ def main():
     # case's output feeds keeps its place after it).
     first, ready = set(FLAVOUR.get("first") or []), {p.name for p in shared.iterdir()} | {"index.html"}
     early = [c for c in CASES if c[0] in first and set(c[2]) <= ready]
-    for k, (op, params, names, wanted) in enumerate(early + [c for c in CASES if not any(c is e for e in early)]):
-        # A skip names a whole op, one case by its video codec (media.transcode:h264) or one by its first input
-        # (web.pdf:index.html), so an op keeps every case the image can run.
-        if {op, f"{op}:{params.get('video')}", *(f"{op}:{n}" for n in names[:1])} & set(FLAVOUR["skip"]):
-            report.append({"op": op, "params": params, "skipped": "not in this image"})
+    cases = [(k, *c, ROOT / f"{k:02d}-{c[0]}") for k, c in enumerate(early + [c for c in CASES if not any(c is e for e in early)])]
+    # On a machine with room for several at once (render_check_jobs) every case whose inputs are all here already is
+    # started ahead, side by side, as a worker runs its calls; a case another feeds runs in its turn below. One that
+    # fails beside others is run again alone, and only that answer counts.
+    ahead, jobs = {}, FLAVOUR.get("jobs") or 1
+    if jobs > 1:
+        import queue
+        from concurrent.futures import ThreadPoolExecutor, wait
+        slices, each = queue.SimpleQueue(), os.cpu_count() // jobs
+        for n in range(jobs):
+            slices.put(f"{n * each}-{(n + 1) * each - 1}")
+
+        def beside(*case):
+            cores = slices.get()
+            try:
+                return attempt(*case, cores=cores)
+            finally:
+                slices.put(cores)
+
+        pool = ThreadPoolExecutor(jobs)
+        ahead = {k: pool.submit(beside, shared, work, op, params, ["index.html"] if op == "web.capture" else names, carries)
+                 for k, op, params, names, wanted, work in cases if not left_out(op, params, names) and set(names) <= ready}
+    for k, op, params, names, wanted, work in cases:
+        if skipped := left_out(op, params, names):
+            report.append({"op": op, "params": params, "skipped": skipped})
             continue
-        if op in NEEDS_WEIGHTS:
-            report.append({"op": op, "params": params, "skipped": "needs weights pulled on demand: no bake holds them"})
-            continue
-        if params.get("engine") == "godot" and not os.path.exists(protocol.IMAGE_TOOLS["godot"]):
-            report.append({"op": op, "params": params, "skipped": "no Godot: the second tool wave is not in this image"})
-            continue
-        if params.get("molecules") and not os.path.isdir(protocol.IMAGE_TOOLS["molnodes"]):
-            report.append({"op": op, "params": params, "skipped": "no Molecular Nodes: only a gpu-tools bake installs it"})
-            continue
-        if op == "video.camera_solve" and not os.path.isdir(protocol.IMAGE_TOOLS["alicevision"]):
-            report.append({"op": op, "params": params, "skipped": "no AliceVision: its release is x86_64 Linux only"})
-            continue
-        if params.get("engine") == "web" and not (os.environ.get("CHROME")
-                                                  and os.path.isdir(protocol.IMAGE_TOOLS["hyperframes"])):
-            report.append({"op": op, "params": params, "skipped": "no Chrome or HyperFrames puppeteer in this image"})
-            continue
-        spec = ops.OPS[op]
-        work = ROOT / f"{k:02d}-{op}"
-        # Only the case's own inputs, as a real call's folder holds: a page op reads every page file it is given (an
-        # image without GSAP refuses a folder whose index.html loads it), so no other case's fixture may sit beside.
-        (work / "out").mkdir(parents=True)
-        if op == "web.capture":   # the op reads the page named index.html; its fixture is the page without GSAP
+        if op == "web.capture":
             names = ["index.html"]
-            shutil.copyfile(shared / "plain.html", work / "index.html")
         elif op == "model.preview" and not (shared / "plate.step").is_file():
             report.append({"op": op, "params": params, "exit": None, "missing": ["cad.build made no model.step"]})
             failed.append(report[-1])
@@ -4155,27 +4223,25 @@ def main():
             failed.append(report[-1])
             print(json.dumps(report[-1]), file=sys.stderr)
             continue
-        else:
-            for n in names:
-                (work / n).parent.mkdir(parents=True, exist_ok=True)   # measure.xray's world/ files sit in folders
-                shutil.copyfile(shared / n, work / n)
-        call = types.SimpleNamespace(op=op, params=params, inputs=[{"name": n} for n in names],
-                                     slots=[{}] * spec.slot_count)
-        started = time.monotonic()
+        done = None
+        if k in ahead:
+            try:
+                done, seconds, argv = ahead[k].result()
+            except Exception as error:
+                print(f"{op} beside others: {type(error).__name__}: {error}"[:600], file=sys.stderr)
+            if done is None or done.returncode != 0 or lacking(work, wanted, carries):
+                print(f"{op} failed beside others: run again alone", file=sys.stderr)
+                wait(ahead.values())
+                done = None
         try:
-            protocol.check_params(spec, params, set(names))  # the check every real call passes before its command is built
-            argv = spec.command(call if carries is None else protocol.CarriedCall(call, carries))
-            done = subprocess.run(["/usr/bin/time", "-f", "%M", "-o", str(work / "rss"), *argv], cwd=work,
-                                  capture_output=True, text=True, timeout=900)
+            if done is None:
+                done, seconds, argv = attempt(shared, work, op, params, names, carries)
         except Exception as error:  # a refused call, an unbuildable command or a timeout fails this case only
             report.append({"op": op, "params": params, "exit": None, "error": f"{type(error).__name__}: {error}"[:600]})
             failed.append(report[-1])
             print(json.dumps(report[-1]), file=sys.stderr)
             continue
-        seconds = round(time.monotonic() - started, 1)
-        # Without H.264 an op names its container by the image's default codec (output.webm for output.mp4).
-        missing = [w for w in wanted if not (work / "out" / w).is_file()
-                   and not (carries is not None and list((work / "out").glob(pathlib.Path(w).stem + ".*")))]
+        missing = lacking(work, wanted, carries)
         rss = int((work / "rss").read_text().split()[-1]) // 1024 if (work / "rss").exists() else 0
         report.append({"op": op, "params": params, "exit": done.returncode, "seconds": seconds, "rss_mib": rss,
                        "missing": missing})
@@ -4355,6 +4421,13 @@ def main():
             report[-1]["sprite_pack"] = {k: facts.get(k) for k in ("frames", "places", "width", "height")}
             if (facts.get("frames"), facts.get("places")) != (3, 2) or facts.get("read_back") != "every frame equal":
                 missing.append(f"sprite_pack: {report[-1]['sprite_pack']}, not 3 frames in 2 places read back equal")
+        if op == "edit.export" and done.returncode == 0 and not missing:
+            facts = json.loads((work / "out" / "report.json").read_text())
+            back = facts.get("read_back") or {}
+            report[-1]["edit_export"] = {"format": facts.get("format"), "frames": facts.get("duration_frames"), **back}
+            if back.get("clips") != 3 or back.get("equal") is not True or facts.get("duration_frames") != 45 \
+                    or (facts.get("format") == "otio" and not back.get("opentimelineio")):
+                missing.append(f"edit_export: {report[-1]['edit_export']}, not 3 clips over 45 frames read back equal (otio: by OpenTimelineIO too)")
         if op == "video.transition" and done.returncode == 0 and not missing:
             facts = json.loads((work / "out" / "transition.json").read_text())
             cuts = facts.get("cuts") or [{}]
@@ -5208,13 +5281,14 @@ from picosvg.svg import SVG
 pico = SVG.fromstring('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><g transform="translate(1 1)">'
                       '<line x1="0" y1="0" x2="8" y2="0" stroke="#000" stroke-width="2"/></g></svg>').topicosvg()
 assert pico.tostring().count("<path") == 1 and "stroke" not in pico.tostring() and "<g" not in pico.tostring()
-import poselib
-_k = np.array([[800, 0, 320], [0, 800, 240], [0, 0, 1.0]])
-_x3 = np.array([[a, b, c] for a in (-1, 1) for b in (-1, 1) for c in (-0.5, 0.5)], float)
-_cam = _x3 + np.array([0.2, -0.1, 4.0])
-_x2 = (_cam @ _k.T)[:, :2] / _cam[:, 2:]
-_pose, _info = poselib.estimate_absolute_pose(_x2, _x3, {"model": "PINHOLE", "width": 640, "height": 480, "params": [800, 800, 320, 240]}, {"max_reproj_error": 2.0}, {})
-assert np.allclose(_pose.t, [0.2, -0.1, 4.0], atol=1e-6) and _info["num_inliers"] == 8
+if "poselib" in pins:   # the amd64 image alone
+    import poselib
+    _k = np.array([[800, 0, 320], [0, 800, 240], [0, 0, 1.0]])
+    _x3 = np.array([[a, b, c] for a in (-1, 1) for b in (-1, 1) for c in (-0.5, 0.5)], float)
+    _cam = _x3 + np.array([0.2, -0.1, 4.0])
+    _x2 = (_cam @ _k.T)[:, :2] / _cam[:, 2:]
+    _pose, _info = poselib.estimate_absolute_pose(_x2, _x3, {"model": "PINHOLE", "width": 640, "height": 480, "params": [800, 800, 320, 240]}, {"max_reproj_error": 2.0}, {})
+    assert np.allclose(_pose.t, [0.2, -0.1, 4.0], atol=1e-6) and _info["num_inliers"] == 8
 import io, oxipng
 from PIL import Image as PngImage
 _png = io.BytesIO(); PngImage.new("RGBA", (32, 32), (200, 40, 40, 255)).save(_png, "PNG", compress_level=0)
@@ -5524,22 +5598,50 @@ TOOLS_PINS="$(jq -cn --arg a "$SCENEDETECT_VERSION" --arg b "$MIDO_VERSION" --ar
   '{scenedetect: $a, mido: $b, pysubs2: $c, opentimelineio: $d, numpy: $e, "opencv-contrib-python": $f, trackers: $g, supervision: $h}')"
 ML_PINS="$(jq -cn --arg a "$LIBROSA_VERSION" --arg b "$BEAT_THIS_VERSION" --arg e "${TORCH_VERSION}+cpu" --arg f "$TRANSFORMERS_VERSION" \
   '{librosa: $a, "beat-this": $b, torch: $e, transformers: $f}')"
-light_run() {  # NAME COMMAND: one check as uid 1000; its last stdout line is its report
-  local name="$1" out
-  out="$(su agent -s /bin/bash -c "$LIGHT_ENV; $2" 2>/tmp/lightcheck/$name.err | tail -n 1)" \
-    || { tail -c 3000 "/tmp/lightcheck/$name.err" >&2; render_fail "the light set's $name check failed: $(tail -n 1 "/tmp/lightcheck/$name.err")"; }
-  jq -e 'type == "object"' >/dev/null 2>&1 <<<"$out" || { tail -c 3000 "/tmp/lightcheck/$name.err" >&2; render_fail "the light set's $name check printed no report"; }
-  echo "light set $name: $out"
-  LIGHT_REPORT="$(jq -c --argjson row "$out" '. + [$row]' <<<"${LIGHT_REPORT/#null/[]}")"
+# Checks run side by side where the machine has room for several (render_check_jobs). light_run NAME COMMAND starts one as
+# uid 1000; light_wait reads every one started, in order. One that failed beside others is run again alone, and only that
+# answer counts. A check's last stdout line is its report.
+LIGHT_JOBS="$(render_check_jobs)" LIGHT_CORES="$(( $(nproc) / $(render_check_jobs) ))" LIGHT_PENDING=()
+declare -A LIGHT_COMMAND=()
+light_try() {  # NAME [the command that keeps it to its slice of the cores]
+  local code=0
+  ${2:-} su agent -s /bin/bash -c "${LIGHT_COMMAND[$1]}" > "/tmp/lightcheck/$1.out" 2> "/tmp/lightcheck/$1.err" || code=$?
+  echo "$code" > "/tmp/lightcheck/$1.exit"
+}
+light_passed() { [ "$(cat "/tmp/lightcheck/$1.exit")" = 0 ] && tail -n 1 "/tmp/lightcheck/$1.out" | jq -e 'type == "object"' >/dev/null 2>&1; }
+light_run() {
+  LIGHT_COMMAND[$1]="$LIGHT_ENV; $2"
+  LIGHT_PENDING+=("$1")
+  while [ "$(jobs -rp | wc -l)" -ge "$LIGHT_JOBS" ]; do wait -n || true; done
+  light_try "$1" "taskset -c $(( ${#LIGHT_PENDING[@]} % LIGHT_JOBS * LIGHT_CORES ))-$(( ${#LIGHT_PENDING[@]} % LIGHT_JOBS * LIGHT_CORES + LIGHT_CORES - 1 ))" &
+}
+light_wait() {
+  local name out
+  while [ -n "$(jobs -rp)" ]; do wait -n || true; done
+  for name in "${LIGHT_PENDING[@]}"; do
+    if [ "$LIGHT_JOBS" -gt 1 ] && ! light_passed "$name"; then
+      echo "the light set's $name check failed beside others: run again alone" >&2
+      light_try "$name"
+    fi
+    [ "$(cat "/tmp/lightcheck/$name.exit")" = 0 ] \
+      || { tail -c 3000 "/tmp/lightcheck/$name.err" >&2; render_fail "the light set's $name check failed: $(tail -n 1 "/tmp/lightcheck/$name.err")"; }
+    light_passed "$name" || { tail -c 3000 "/tmp/lightcheck/$name.err" >&2; render_fail "the light set's $name check printed no report"; }
+    out="$(tail -n 1 "/tmp/lightcheck/$name.out")"
+    echo "light set $name: $out"
+    LIGHT_REPORT="$(jq -c --argjson row "$out" '. + [$row]' <<<"${LIGHT_REPORT/#null/[]}")"
+  done
+  LIGHT_PENDING=()
 }
 light_run gfx "/opt/tools/gfx/bin/python -I gfx.py '$GFX_PINS'"
 light_run mesh "/opt/tools/gfx/bin/python -I mesh.py '$MESH_PINS'"
 light_run robotics "/opt/tools/gfx/bin/python -I robotics.py"
 TOOLKIT_PINS="$(jq -cn --arg a "${PY360CONVERT_VERSION}" --arg b "${SKIA_PATHOPS_VERSION}" --arg c "${SVGPATHTOOLS_VERSION}" --arg d "${SVGWRITE_VERSION}" --arg e "${PYROOMACOUSTICS_VERSION}" --arg f "${NOISEREDUCE_VERSION}" --arg g "${TQDM_VERSION}" --arg h "${JOBLIB_VERSION}" --arg i "${CLOUDPICKLE_VERSION}" --arg j "${PILLOW_LUT_VERSION}" --arg k "${PMTILES_VERSION}" --arg l "${PICOSVG_VERSION}" --arg m "${ABSL_PY_VERSION}" --arg n "${PYOXIPNG_VERSION}" --arg o "${POSELIB_VERSION}" --arg p "${VTK_VERSION}" '{"py360convert": $a, "skia-pathops": $b, "svgpathtools": $c, "svgwrite": $d, "pyroomacoustics": $e, "noisereduce": $f, "tqdm": $g, "joblib": $h, "cloudpickle": $i, "pillow-lut": $j, "pmtiles": $k, "picosvg": $l, "absl-py": $m, "pyoxipng": $n, "poselib": $o, "vtk": $p}')"
+[ "$RENDER_ARCH" = amd64 ] || TOOLKIT_PINS="$(jq -c 'del(.poselib)' <<<"$TOOLKIT_PINS")"
 light_run toolkits "/opt/tools/gfx/bin/python -I toolkits.py '$TOOLKIT_PINS'"
 SCI_PINS="$(jq -cn --arg a "${OSMNX_VERSION}" --arg b "${PYVISTA_VERSION}" --arg c "${VTK_VERSION}" --arg d "${PY_DEM_BONES_VERSION}" --arg e "${BASIC_PITCH_VERSION}" '{"osmnx": $a, "pyvista": $b, "vtk": $c, "py-dem-bones": $d, "basic-pitch": $e}')"
 light_run sci "/opt/tools/sci/bin/python -I sci.py '$SCI_PINS'"
 light_run nodekit "node leonardo.mjs"
+light_wait
 # The libraries compiled into this OpenImageIO, as it reports them, beside its licence note.
 jq -er '.[] | select(.venv == "gfx") | .openimageio.library_list | gsub(";"; "\n")' <<<"$LIGHT_REPORT" \
   > /opt/tools/share/licenses/openimageio/library_list.txt || render_fail "the gfx check reported no OpenImageIO library list"
@@ -5572,6 +5674,7 @@ python3 -I -c 'import json, os; print(json.dumps({"cli": "ok", "meshopt_bytes": 
 EOF
 chmod a+r /tmp/lightcheck/cli.sh
 light_run cli "bash /tmp/lightcheck/cli.sh"
+light_wait
 if [ "$RENDER_WAVE2" = 1 ]; then
   # Wave two's checks run offline: every proxy variable points at a port nothing listens on, so a tool that would fetch
   # on a cache miss (Python's urllib, requests and httpx, curl, npm; the pages' Chrome has its own --proxy-server)
@@ -5581,6 +5684,7 @@ if [ "$RENDER_WAVE2" = 1 ]; then
   LIGHT_ENV_SET="$LIGHT_ENV"
   LIGHT_ENV="$LIGHT_ENV; export http_proxy=http://127.0.0.1:9 https_proxy=http://127.0.0.1:9 HTTP_PROXY=http://127.0.0.1:9 HTTPS_PROXY=http://127.0.0.1:9 no_proxy=127.0.0.1,localhost NO_PROXY=127.0.0.1,localhost"
   for group in $WAVE2_GROUPS; do "wave2_${group}_check"; done
+  light_wait
   LIGHT_ENV="$LIGHT_ENV_SET"
   find /work/home /work/tmp -mindepth 1 | LC_ALL=C sort | LC_ALL=C comm -13 /tmp/lightcheck/work-before.txt - | xargs -r -d '\n' rm -rf --
   # Wave two's rows (each tagged "wave2": its group) go to VERSIONS.wave2, the rest stay the light set's.

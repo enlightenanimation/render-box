@@ -49,7 +49,8 @@ In order:
    file, downloaded hash-checked into the project for the call and removed after it, and the server ends the state
    ``recycled`` once its script changed any project file or Blender's reset says to: ``session_blender.py``, Scripts), clear ``/work/scratch/<call_id>``, have Blender
    render (or run, or save)
-   it into ``out/`` there, write each file to its slot, then upload
+   it into ``out/`` there (a call with a script: into ``out/`` in the project, Blender's working directory, where a
+   one-shot render's script finds it, then moved there), write each file to its slot, then upload
    the log (the call's last slot) and ``result.json`` (``render_worker.finish``, the answer a one-shot worker gives,
    so the gateway reads a session call's result where it reads any call's) and write ``/work/run/<call_id>.exit``
    last. A call Blender refuses (a missing patch target, a frame range past the call's slots) is that call's
@@ -1075,15 +1076,39 @@ class SessionServer:
         """Blender answers the call (``message``: a checked ``patch`` to render, ``exec`` Python to run on the live
         scene or ``save``) and each file it wrote goes to its slot: the outputs, the exit code, the reason the
         session is lost when Blender's answer means its cache is unsound, and what an ``exec``'s Python raised (the
-        result's ``exec_error``; None when nothing did)."""
+        result's ``exec_error``; None when nothing did).
+
+        With a ``script`` the frames are written to ``out/`` in the project, Blender's working directory, which is
+        where a one-shot render's script finds them: it may read them, join them and add files of its own under a
+        relative ``out/``. The folder is the call's alone, moved to the call's scratch once Blender answers. A project
+        that brings an ``out/`` of its own keeps it, and its script sees no frame there."""
         scratch = self.paths.scratch / call.call_id
         shutil.rmtree(scratch, ignore_errors=True)
         out = scratch / "out"
         out.mkdir(parents=True)
-        room = len(call.slots) - 1
-        with self._gpu_slot(call, meter, log):
-            timeout = min(float(call.deadline_unix), self.clock() + call.wall_s) - self.clock()
-            outcome, answer = self.blender.ask({**message, "out": str(out), "max_frames": room}, timeout)
+        beside = self.paths.project / "out" if message.get("script") else None
+        if beside is not None and os.path.lexists(beside):
+            log.line("the project has an out/ of its own: the script's relative out/ is that one, and is not returned")
+            beside = None
+        if beside is not None:
+            beside.mkdir()
+        room, outcome = len(call.slots) - 1, None
+        try:
+            with self._gpu_slot(call, meter, log):
+                timeout = min(float(call.deadline_unix), self.clock() + call.wall_s) - self.clock()
+                outcome, answer = self.blender.ask({**message, "out": str(beside or out), "max_frames": room}, timeout)
+        finally:
+            if beside is not None:
+                try:
+                    if beside.is_symlink() or not beside.is_dir():   # the script put something else there: not outputs
+                        beside.unlink(missing_ok=True)
+                    else:
+                        shutil.rmtree(out)   # empty, unless the script wrote there by its absolute path: not outputs
+                        shutil.move(beside, out)
+                except OSError as failure:   # never in place of what happened to the render
+                    log.line(f"the script's out/ could not be taken from the project: {failure}")
+                    if outcome == "answered" and answer.get("ok"):
+                        raise
         if outcome == "timeout":
             self.blender.proc.kill()
             raise SessionLost("WALL_EXCEEDED", f"the render ran past the call's {call.wall_s} s wall; Blender "
@@ -1102,12 +1127,17 @@ class SessionServer:
             if error.startswith(SLOTS_EXCEEDED):
                 raise rw.WorkerFailure(SLOTS_EXCEEDED, error)
             return [], CALL_FAILED, None, None
-        files = sorted(p for p in out.iterdir() if p.is_file())
+        files = []
+        for file in sorted(p for p in out.rglob("*") if p.is_file() and not p.is_symlink()):
+            if protocol.output_allowed("declared", ("out/",), f"out/{file.relative_to(out).as_posix()}"):
+                files.append(file)
+            else:   # a name no tree path may have: ignored, as a one-shot render ignores it
+                log.line(f"ignored {file.name!r}: its name is not a tree path")
         if len(files) > room:
-            raise rw.WorkerFailure(SLOTS_EXCEEDED, f"Blender wrote {len(files)} frames; the call has {room} slots")
+            raise rw.WorkerFailure(SLOTS_EXCEEDED, f"Blender wrote {len(files)} files; the call has {room} slots")
         outputs = []
         for k, file in enumerate(files):
-            rel = f"out/{file.name}"
+            rel = f"out/{file.relative_to(out).as_posix()}"
             row = {"path": rel, "sha256": rw.file_sha256(file), "size_bytes": file.stat().st_size,
                    "media_type": rw.media_type(rel), "slot": k, "file": file}
             if row["size_bytes"] > int(call.slots[k]["max_bytes"]):

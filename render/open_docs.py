@@ -24,6 +24,17 @@ KNOWLEDGE_MCP_ENV = "RENDER_KNOWLEDGE_MCP_URL"
 DEFAULT_KNOWLEDGE_MCP_URL = "https://superdirector.app/mcp/knowledge"
 KNOWLEDGE_MCP_URL = DEFAULT_KNOWLEDGE_MCP_URL
 _DISABLED_VALUES = frozenset({"off", "none", "false", "0", "disabled"})
+#: What leaves the machine when an agent uses the Knowledge MCP, and how to stop it. Render Box itself never calls it:
+#: ``docs_list`` and ``render setup`` / ``render serve`` only name the address for the agent to connect.
+KNOWLEDGE_MCP_PRIVACY = (
+    "Render Box makes no call to the Knowledge MCP itself; it only names the address for your agent. When your agent "
+    "connects, each search sends its search words and the guide paths it reads to that server. Files, renders, "
+    "worlds, keys and job inputs never go there. The default free server counts requests per IP address for its rate "
+    "limits, counts each connect and call in its analytics under a daily-changing hash of the IP address (never the "
+    "search words or paths), and keeps a short in-memory sample of search words, with links, emails and keys removed, "
+    f"to improve search; none of it is tied to an account. Set {KNOWLEDGE_MCP_ENV}=off to keep every search on this "
+    "machine."
+)
 KINDS = ("doc", "skill", "example", "node")
 MEDIA_TYPES = {
     ".md": "text/markdown", ".json": "application/json", ".html": "text/html", ".css": "text/css",
@@ -53,6 +64,7 @@ def _fallback_skill_text(url: str | None) -> str:
     tail = (
         f"For the full style and method Knowledge Index,\n"
         f"connect the Knowledge MCP at {url} (override or disable with {KNOWLEDGE_MCP_ENV}).\n"
+        f"Privacy: {KNOWLEDGE_MCP_PRIVACY}\n"
         if url
         else f"Remote Knowledge MCP is disabled ({KNOWLEDGE_MCP_ENV}=off); running 100% offline.\n"
     )
@@ -222,6 +234,8 @@ class OpenDocs:
             lines.extend([
                 f"Full style, benchmark & method Knowledge Index (override via {KNOWLEDGE_MCP_ENV}): {knowledge_url}",
                 "",
+                f"Privacy: {KNOWLEDGE_MCP_PRIVACY}",
+                "",
             ])
         lines.append("## Core Skills")
         for row in self._rows:
@@ -286,6 +300,8 @@ class OpenDocs:
             "knowledge_mcp": knowledge_mcp_url(),
             "knowledge_mcp_env": KNOWLEDGE_MCP_ENV,
         }
+        if answer["knowledge_mcp"]:
+            answer["knowledge_mcp_privacy"] = KNOWLEDGE_MCP_PRIVACY
         if q and q.strip():
             query = q.strip().casefold()
             tokens = [t for t in _WORD.findall(query) if len(t) >= 2]

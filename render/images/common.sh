@@ -43,6 +43,14 @@ render_apt_swap_mirror() {
   timeout -k 10 420 apt-get update -y || echo "apt-get update on $RENDER_APT_MIRROR failed; the next pass retries" >&2
 }
 
+# How many of the recipe's checks run side by side: one for every 8 cores and every 8 GiB, each on cores of its
+# own (taskset), so a small builder runs them one at a time.
+render_check_jobs() {
+  local by_cores=$(( $(nproc) / 8 )) by_memory=$(( $(awk '/^MemTotal/ {print $2}' /proc/meminfo) / 8000000 )) jobs
+  jobs=$(( by_cores < by_memory ? by_cores : by_memory ))
+  echo $(( jobs > 1 ? jobs : 1 ))
+}
+
 # render_begin "$0": root, the architecture, the cache folders under /tmp (the image carries no cache), the recipe's own hash.
 render_begin() {
   [ "$(id -u)" = 0 ] || render_fail "must run as root"

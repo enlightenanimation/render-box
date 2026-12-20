@@ -1,31 +1,33 @@
 #!/usr/bin/env python3
-"""The identity check: video.face_replace, audio.voice_convert and audio.clean on pinned public-domain fixtures, each
-output's promise checked from the bytes it returned.
+"""The identity check: video.face_replace and audio.voice_convert refuse a call without consent, by name, and keep
+their promises on inputs that hold no person; audio.clean keeps its own on a pinned public-domain reading.
 
-The fixtures are ENGINEERING FIXTURES, NOT APPROVED FOR RELEASE. They show and voice real people (two NASA
-astronauts, the Mona Lisa's sitter, LibriVox volunteer readers). Public domain is a copyright status, not the consent
-of the people shown or heard, which the render-box-identity skill requires before any face or voice is replaced. So
-this check never keeps or uploads a replaced face, a converted voice or a cleaned take: each media output is
-downloaded, checked against its sha256 and measured in memory, and only the numbers, the JSON reports and the
-sha256 sums are written. The donor's thumbnail url is UNVERIFIED: it was written by hand from the Commons file page
-(only the bytes and sha256 were recorded when the plate was measured). If it is wrong, the face step fails closed at
-the fetch, naming the fixture; ``--fixtures`` can supply the right url with the same pin.
+Consent comes first. Both people operations read a ``render.consent.v1`` record before they do anything
+(``worker/consent_record.py``, 14 Dec 2026), so each step first sends a record that says no permission is held, and the
+engine must refuse it ``CONSENT_REQUIRED``. The same inputs then run with a true record. They are synthetic: the shot,
+its matte and the replacement plate are patterns FFmpeg draws, and the two voices are tones this file computes, so the
+record claims nothing about anybody. Never write a granting record for a real person's picture or voice to make this
+check pass. What it therefore does not check: finding and tracking a face, and how a converted voice sounds.
+
+audio.clean changes nobody's identity and asks for no consent. Its fixture is a LibriVox volunteer's reading, an
+ENGINEERING FIXTURE, NOT APPROVED FOR RELEASE, so no cleaned take is kept. Every media output is downloaded, checked
+against its sha256 and measured in memory, and only the numbers, the JSON reports and the sha256 sums are written.
 
 Run it against an engine that is already serving, as the ``identity`` job in doors.yml does:
 
     python3 ci/identity_check.py --tenants-file <data>/tenants.json --out out
 
-Standard library only, in the style of ``first_render.py``, whose engine client and walk it reuses. The fixtures are
-fetched over https when the check runs. Each is checked against its pinned sha256 and byte count before it is
+Standard library only, in the style of ``first_render.py``, whose engine client and walk it reuses. The fixture is
+fetched over https when the check runs. It is checked against its pinned sha256 and byte count before it is
 uploaded, and nothing is used that does not match. ``--fixtures`` names a JSON file that replaces any of the pins
 below, ``{name: {url, sha256, bytes}}``. ``--cache`` keeps the downloads between runs.
 
 What must hold, or the check fails:
 
-- **face**: ``outside_matte_max_abs_diff`` is 0 in the op's report, and 0 again after the lossless FFV1 encode; the
-  tracker made no track after the first frame and the faces never swapped order (zero identity switches).
-- **voice**: the converted take has exactly the source's sample count, and its global lag against the source is
-  within 2,000 samples (one 24 fps frame at 48 kHz).
+- **face**: refused ``CONSENT_REQUIRED`` without permission; with a true record, the composite of a drawn plate through
+  a drawn matte has ``outside_matte_max_abs_diff`` 0 in the op's report, and 0 again after the lossless FFV1 encode.
+- **voice**: refused ``CONSENT_REQUIRED`` without permission; with a true record, the converted take has exactly the
+  source's sample count, and its global lag against the source is within 2,000 samples (one 24 fps frame at 48 kHz).
 - **clean**: the cleaned take has the input's sample rate, channel count and sample count, read from its own header.
 
 Writes ``<out>/summary.md``, ``<out>/report.json`` (signed links removed), ``<out>/ops.json``, ``<out>/host.json``,
@@ -36,11 +38,16 @@ Exit 0 only when every step passed.
 from __future__ import annotations
 
 import argparse
+import io
 import json
+import math
+import random
 import struct
 import sys
 import time
 import urllib.request
+import wave
+from array import array
 from pathlib import Path
 from typing import Any
 
@@ -48,38 +55,64 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from first_render import RUN, Engine, Fail, Walk, first_key, redact_signed_links, sha256, write_json_receipt, write_lf  # noqa: E402
 
-#: The fixtures, all in the public domain: ``{name: {url, sha256, bytes, about}}``.
+#: The fetched fixture, in the public domain: ``{name: {url, sha256, bytes, about}}``.
 FIXTURES: dict[str, dict[str, Any]] = {
-    "face_target": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/"
-               "Astronauts_Koch_and_Meir_React_to_International_Space_Station_Mission_Updates.webm",
-        "sha256": "8700ba74038893ded1a225c48d2d0b2e3615e5acde8cf5e9e1bc4b02c1fcf6a2", "bytes": 20343444,
-        "about": "a NASA two-shot interview, 1920x1080 (public domain, US government work)"},
-    "face_donor": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/"
-               "Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/"
-               "960px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg",
-        "sha256": "5f223c31ba0a477eb7cbe5e5f959d822cbfc46081b19b96498cbd5601d9ac81d", "bytes": 517340,
-        "about": "the Mona Lisa at 960 px wide (public domain), a still donor plate"},
-    "voice_source": {
-        "url": "https://archive.org/download/spc160_1610_librivox/spc160_crossofsnow_wt_64kb.mp3",
-        "sha256": "9283fef309dddf173cfd54501f8eb877e3192aaab9cc7d2a384ab76eae4ef967", "bytes": 696320,
-        "about": "a LibriVox reading (public domain), the performance to convert"},
-    "voice_target": {
-        "url": "https://archive.org/download/spc160_1610_librivox/spc160_anticipation_ss_64kb.mp3",
-        "sha256": "a04118ff0eb8cd4e6f6caf5a55a9abc0f48e9eaae8bf760b7eec4d67a67463ca", "bytes": 465408,
-        "about": "another LibriVox reader (public domain), the reference voice"},
     "clean_take": {
         "url": "https://archive.org/download/art_of_war_librivox/art_of_war_01-02_sun_tzu_64kb.mp3",
         "sha256": "6cb289fa9a13cfc94b18e8a89159da687c60db88c2b6377311f9bc5664d5492f", "bytes": 4055167,
         "about": "a LibriVox reading (public domain) with its own room noise"},
 }
 
-#: The window of the face fixture the op measured: 8 s from 16 s, both faces on every frame.
-FACE_WINDOW = {"start": 16.0, "max_frames": 192}
+#: The synthetic shot: a moving test pattern, a white box as its matte and another pattern, with alpha, as the plate.
+FACE_FRAMES = 24
+PATTERNS = ("target.webm", "matte.webm", "plate.webm")
+#: ``sandbox.run`` draws them with the image's FFmpeg: ``ffmpeg.run`` names no VP9 encoder, and the plate must be VP9.
+DRAW = b"""set -eu
+draw() { ffmpeg -nostdin -y -v error -f lavfi -i "$1" -c:v libvpx-vp9 -pix_fmt "$2" -auto-alt-ref 0 -b:v 0 -crf "$3" "out/$4"; }
+draw "testsrc2=duration=1:size=320x240:rate=24" yuv420p 20 target.webm
+draw "color=black:s=320x240:r=24:d=1,drawbox=x=100:y=60:w=120:h=120:color=white:t=fill" yuv420p 10 matte.webm
+draw "testsrc2=duration=1:size=320x240:rate=24,hue=h=90,format=yuva420p" yuva420p 20 plate.webm
+"""
+#: What each operation's record must grant, and the input params it is bound to by sha256 (``worker/consent_record.py``).
+FACE_ROLES = ("face_rights", "target_rights", "non_deceptive")
+VOICE_ROLES = ("voice_owner", "performance_rights", "non_deceptive")
 #: How far the converted take may sit from the source: one frame at 24 fps, at 48 kHz.
 MAX_LAG_SAMPLES = 2000
 USER_AGENT = "render-identity-check/1 (Python urllib)"
+
+
+def consent_record(roles: tuple[str, ...], inputs: dict[str, dict[str, Any]], *, held: bool) -> bytes:
+    """The ``render.consent.v1`` record for ``inputs`` (``{param: upload}``). ``held`` True is for synthetic inputs only:
+    it grants every role, truthfully, since nobody is shown or heard. False grants nothing and says why."""
+    document = ("synthetic test inputs: patterns drawn by FFmpeg and computed tones; nobody is shown or heard" if held else
+                "none: this record says that no permission is held, so the engine must refuse it")
+    return json.dumps({"schema": "render.consent.v1", "project": "render-box identity check (synthetic)",
+                       "document": document, **dict.fromkeys(("disclosure", *roles), held),
+                       "inputs": {param: item["sha256"] for param, item in inputs.items()}}, sort_keys=True).encode()
+
+
+def synthetic_voice(pitch_hz: float, seed: int, seconds: float = 8.0, rate: int = 48000) -> bytes:
+    """A 16-bit mono WAV of a harmonic tone in syllable-like bursts with pauses between them: a loudness that rises and
+    falls unevenly, so a lag against it can be measured, and no person's voice."""
+    draw, total = random.Random(seed), int(seconds * rate)
+    samples = array("h", bytes(2 * total))
+    at = int(0.1 * rate)
+    while at < total:
+        length = int(draw.uniform(0.12, 0.34) * rate)
+        level, step = draw.uniform(0.35, 1.0), 2 * math.pi * pitch_hz * draw.uniform(0.92, 1.08) / rate
+        for k in range(min(length, total - at)):
+            tone = sum(math.sin(step * n * k) / n for n in (1, 2, 3, 4))
+            samples[at + k] = int(9000 * level * math.sin(math.pi * k / length) ** 2 * tone)
+        at += length + int(draw.choice((0.03, 0.06, 0.25)) * rate)
+    if sys.byteorder == "big":
+        samples.byteswap()
+    stream = io.BytesIO()
+    with wave.open(stream, "wb") as out:
+        out.setnchannels(1)
+        out.setsampwidth(2)
+        out.setframerate(rate)
+        out.writeframes(samples.tobytes())
+    return stream.getvalue()
 
 
 def fetch_fixture(name: str, pin: dict[str, Any], cache: Path) -> bytes:
@@ -177,23 +210,42 @@ class IdentityWalk(Walk):
         _, body = self.fetch(rec, ".wav")
         return self.upload(name, body), wav_facts(body)
 
+    def refused(self, op: str, inputs: dict[str, dict[str, Any]], roles: tuple[str, ...], params: dict[str, Any],
+                extra: list[dict[str, Any]], tag: str) -> None:
+        """The call with a record that grants nothing must be refused ``CONSENT_REQUIRED``, as it is sent or as it ends."""
+        record = self.upload("no_consent.json", consent_record(roles, inputs, held=False))
+        body = {"schema": "render.call.v2", "op": op, "op_version": self.ops[op]["version"],
+                "idempotency_key": f"identity-{RUN}-{tag}", "inputs": [*inputs.values(), *extra, record],
+                "params": {**params, "consent": "no_consent.json"}, "limits": {"wall_s": 300}}
+        status, rec = self.e.json("POST", "/render/calls", body)
+        deadline = time.time() + 900
+        while status < 300 and rec.get("state") in ("queued", "running") and time.time() < deadline:
+            rec = self.e.json("POST", f"/render/calls/{rec['call_id']}/wait?seconds=45")[1]
+        said = json.dumps(rec if status >= 300 else rec.get("error"))
+        if (status < 300 and rec.get("state") != "failed") or "CONSENT_REQUIRED" not in said:
+            raise Fail(f"{op} without permission was not refused CONSENT_REQUIRED: {status} {rec.get('state')} {said[:300]}")
+
     def face(self) -> None:
         def go() -> tuple[str, dict[str, Any]]:
-            video, donor = self.input("face_target", "target.webm"), self.input("face_donor", "donor.jpg")
-            rec = self.long_call("video.face_replace", [video, donor],
-                                 {"video": "target.webm", "donor": "donor.jpg", **FACE_WINDOW, "lossless": True},
-                                 "face", 3600)
+            op = "video.face_replace"
+            why = self.usable(op)
+            if why:
+                raise Fail(why)
+            made = self.call("sandbox.run", [self.upload("draw.sh", DRAW)], {"runtime": "bash", "entry": "draw.sh"}, "draw")
+            drawn = {name: self.upload(name, self.fetch(made, name)[1]) for name in PATTERNS}
+            bound = {"video": drawn["target.webm"], "replacement": drawn["plate.webm"]}
+            params = {"video": "target.webm", "replacement": "plate.webm", "edited_matte": "matte.webm", "lossless": True}
+            self.refused(op, bound, FACE_ROLES, params, [drawn["matte.webm"]], "face-refused")
+            consent = self.upload("consent.json", consent_record(FACE_ROLES, bound, held=True))
+            rec = self.long_call(op, [*drawn.values(), consent], {**params, "consent": "consent.json"}, "face", 900)
             report = json.loads(self.fetch(rec, "report.json")[1])
             outside = report.get("outside_matte_max_abs_diff")
             after = (report.get("lossless") or {}).get("outside_matte_max_abs_diff_after_ffv1")
-            tracking = report.get("tracking") or {}
-            switches = (tracking.get("created_after_start"), tracking.get("order_swaps"))
             if outside != 0 or after != 0:
                 raise Fail(f"pixels outside the matte changed: {outside} in memory, {after} after FFV1")
-            if switches != (0, 0):
-                raise Fail(f"identity switches: {switches[0]} tracks created after the first frame, {switches[1]} order swaps")
-            if report.get("replaced_frames") != FACE_WINDOW["max_frames"]:
-                raise Fail(f"{report.get('replaced_frames')} of {FACE_WINDOW['max_frames']} frames were replaced")
+            if report.get("replaced_frames") != FACE_FRAMES or not report.get("matte_pixels_touched"):
+                raise Fail(f"{report.get('replaced_frames')} of {FACE_FRAMES} frames were replaced, "
+                           f"{report.get('matte_pixels_touched')} matte pixels touched")
             # The delivery composite, in the container the report's codec names (the FFV1 one is checked by the op
             # itself); checked against its sha256 and its size, never kept.
             want = {"h264": ".mp4", "vp9": ".webm"}.get(str(report.get("codec")))
@@ -204,17 +256,25 @@ class IdentityWalk(Walk):
             name, body = self.take(composite[0])
             if not body:
                 raise Fail(f"{composite[0]['path']} is empty")
-            return (f"{report['replaced_frames']} frames, outside the matte 0 (0 after FFV1), 0 identity switches, "
-                    f"{report.get('codec')} composite of {len(body)} bytes",
+            return (f"refused CONSENT_REQUIRED without permission; synthetic plate: {report['replaced_frames']} frames, "
+                    f"outside the matte 0 (0 after FFV1), {report.get('codec')} composite of {len(body)} bytes",
                     {"composite": {"bytes": len(body), "sha256": sha256(body)}})
         self.run("face", go)
 
     def voice(self) -> None:
         def go() -> tuple[str, dict[str, Any]]:
-            source, facts = self.as_wav("voice_source", "source.wav", "voice-source", 0, 45, "24")
-            target, _ = self.as_wav("voice_target", "target.wav", "voice-target", 0, 48, "24")
-            rec = self.long_call("audio.voice_convert", [source, target], {"source": "source.wav", "target": "target.wav"},
-                                 "voice", 900)
+            op = "audio.voice_convert"
+            why = self.usable(op)
+            if why:
+                raise Fail(why)
+            take_in = synthetic_voice(140, 1)
+            facts = wav_facts(take_in)
+            bound = {"source": self.upload("source.wav", take_in),
+                     "target": self.upload("target.wav", synthetic_voice(220, 2))}
+            params = {"source": "source.wav", "target": "target.wav"}
+            self.refused(op, bound, VOICE_ROLES, params, [], "voice-refused")
+            consent = self.upload("consent.json", consent_record(VOICE_ROLES, bound, held=True))
+            rec = self.long_call(op, [*bound.values(), consent], {**params, "consent": "consent.json"}, "voice", 900)
             name, take = self.fetch(rec, "converted.wav")
             got = wav_facts(take)
             timing = json.loads(self.fetch(rec, "timing.json")[1])
@@ -223,7 +283,8 @@ class IdentityWalk(Walk):
                 raise Fail(f"the converted take has {got['samples']} samples, the source {facts['samples']}")
             if not isinstance(lag, int) or abs(lag) > MAX_LAG_SAMPLES:
                 raise Fail(f"the converted take lags the source by {lag} samples (at most {MAX_LAG_SAMPLES})")
-            return (f"{got['samples']} samples at {got['rate']} Hz, the source's count; global lag {lag} samples",
+            return (f"refused CONSENT_REQUIRED without permission; synthetic voices: {got['samples']} samples at "
+                    f"{got['rate']} Hz, the source's count; global lag {lag} samples",
                     {"bytes": len(take), "sha256": sha256(take)})
         self.run("voice", go)
 
@@ -254,9 +315,9 @@ class IdentityWalk(Walk):
                  "| Step | Result | What was checked |", "| --- | --- | --- |"]
         for s in self.steps:
             lines.append(f"| {s['step']} | {s['result']} | {str(s['detail']).replace('|', '/').replace(chr(10), ' ')} |")
-        lines += ["", "Fixtures (public domain, fetched by https and checked by sha256). They are engineering fixtures, "
-                  "not approved for release: public domain is not the consent of the people shown or heard, so no "
-                  "replaced face, converted voice or cleaned take is kept here, only numbers and sha256 sums.", ""]
+        lines += ["", "The face and voice steps run on drawn patterns and computed tones; nobody is shown or heard. The fetched "
+                  "fixture (public domain, checked by sha256) is an engineering fixture, not approved for release, so no "
+                  "cleaned take is kept here, only numbers and sha256 sums.", ""]
         lines += [f"- {k}: {v.get('about', '')} ({v['bytes']} bytes, sha256 {v['sha256'][:16]})" for k, v in self.fixtures.items()]
         write_lf(self.out / "summary.md", redact_signed_links("\n".join(lines) + "\n"))
         print("RESULT " + ("PASS" if ok else "FAIL"), flush=True)
