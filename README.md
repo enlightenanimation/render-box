@@ -244,6 +244,8 @@ For the Blender examples, run `python3 render/blender_files.py examples` from th
 
 **Project** &nbsp; [Release notes](docs/release-notes.md) · [PyPI](https://pypi.org/project/render-box-engine/) · [Glama](https://glama.ai/mcp/servers/enlightenanimation/render-box) · [Contributing](CONTRIBUTING.md)
 
+**Superdirector Cloud & Docs** &nbsp; [MCP Setup & 136-Tool Index](https://superdirector.app/docs/mcp) · [Generative Media Docs](https://superdirector.app/docs/generative) · [Cloud Render Box](https://superdirector.app/render) · [Render Box vs Remotion](https://superdirector.app/render/vs-remotion) · [Official Facts & Pricing](https://superdirector.app/facts)
+
 ## License
 
 Render Box is licensed under [Apache 2.0](LICENSE). The Blender scripts that import `bpy` live in [render-box-blender](https://github.com/enlightenanimation/render-box-blender) under GPL-3.0-or-later. Render Box verifies each script against the [pinned SHA-256 hashes](render/blender_files.json).
