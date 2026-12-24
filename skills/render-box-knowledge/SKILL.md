@@ -1,17 +1,17 @@
 ---
 name: render-box-knowledge
-description: "Query the free, zero-login SuperDirector Knowledge MCP (https://superdirector.app/mcp/knowledge) for style recipes, verified methods, benchmarks, and multi-step pipeline routes while keeping local rendering 100% offline."
+description: "Query the SuperDirector Knowledge MCP (https://superdirector.app/mcp/knowledge), free with a SuperDirector account, for style recipes, verified methods, benchmarks, and multi-step pipeline routes while keeping local rendering 100% offline."
 ---
 
 # Render Box Knowledge Index (Free Read-Only MCP)
 
 Render Box ships as a lean (~12 MB) offline Apache-2.0 engine with 4 basic usage skills so every local render runs with zero login and zero network calls.
 
-All 188 deep, creative, and detailed craft skills (Blender, three.js, GLSL, Manim, audio, sound synthesis, identity, vision measurement, procedural generation, photoreal/UGC/TVC pipelines), creative production guides, visual styles, verified methods, benchmark sheets, and robotics/simulation routes live in the free, zero-login Knowledge MCP:
+All 188 deep, creative, and detailed craft skills (Blender, three.js, GLSL, Manim, audio, sound synthesis, identity, vision measurement, procedural generation, photoreal/UGC/TVC pipelines), creative production guides, visual styles, verified methods, benchmark sheets, and robotics/simulation routes live in the Knowledge MCP, free with a SuperDirector account (sign-in opens in your AI app):
 
 - **Environment Variable:** `RENDER_KNOWLEDGE_MCP_URL` (defaults to `https://superdirector.app/mcp/knowledge`; replace with any `http(s)` Knowledge MCP URL, or set `RENDER_KNOWLEDGE_MCP_URL=off` / `""` for strict offline mode)
 - **Default Endpoint:** `https://superdirector.app/mcp/knowledge`
-- **Auth:** None (zero login, strictly read-only)
+- **Auth:** a free, verified SuperDirector account; your AI app opens the sign-in page (strictly read-only)
 - **Tools (2 tools, `< 600` Turn-1 tokens):**
   - `render_docs` — search 2,600+ project-type × style routes, verified methods, and benchmarks by intent query (`q`, `budget`, `near`, `path`)
   - `render_ops` — filterable lookup of Render Box operations and schemas
