@@ -4,7 +4,7 @@
 #   render setup        finds the tools this host needs and fetches only what is missing
 #   render serve        starts the engine (the same as python -m render.serve)
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -12,6 +12,7 @@ name = "render-box-engine"
 version = "0.2.7"
 description = "Self-hosted media rendering with Blender, FFmpeg, web capture, and Typst over HTTP, MCP, and CLI."
 readme = "README.md"
+license = "Apache-2.0"
 # 3.12 is the only version the engine has been run on (the Docker image's own). Widening it is a CI-matrix change.
 requires-python = ">=3.12"
 # Apache-2.0 (LICENSE). The Blender scripts are GPL-3.0-or-later, in render-box-blender, fetched by render setup.
@@ -33,6 +34,10 @@ render-box = "render.cli:entry"
 render-box-engine = "render.cli:entry"
 
 [project.urls]
+Homepage = "https://superdirector.app/render"
+Documentation = "https://superdirector.app/docs/mcp"
+Comparison = "https://superdirector.app/render/vs-remotion"
+Facts = "https://superdirector.app/facts"
 Repository = "https://github.com/enlightenanimation/render-box"
 
 [tool.setuptools]
