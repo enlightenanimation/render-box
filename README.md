@@ -140,7 +140,7 @@ Read its key in a second terminal with `export RENDER_KEY="$(docker exec render-
 
 ## Free Superdirector Knowledge MCP
 
-One connection gives your AI **188 production skills**. Ask it to plan a tracking shot, match the light between takes, or find a cut that fits your reference.
+One connection gives your AI **over 190 production skills**. Ask it to plan a tracking shot, match the light between takes, or find a cut that fits your reference.
 
 [Open Superdirector](https://superdirector.app/render), choose **Connect your AI**, and sign in with a verified account. The skills are free. Hosted rendering and generation are billed separately.
 
