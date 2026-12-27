@@ -44,7 +44,7 @@ checked with `initialize`, `tools/list` and one Typst render through `tools/call
 
 The lean open-source engine ships core engine skills offline. For the full style, audio, and multi-tool
 Knowledge Index, Render Box embeds `RENDER_KNOWLEDGE_MCP_URL` defaulting to `https://superdirector.app/mcp/knowledge`
-(free, zero login, read-only). Replace it with your own server via `RENDER_KNOWLEDGE_MCP_URL=<url>`, or disable with
+(free with a SuperDirector account, sign-in opens in your AI app; read-only). Replace it with your own server via `RENDER_KNOWLEDGE_MCP_URL=<url>`, or disable with
 `RENDER_KNOWLEDGE_MCP_URL=off`:
 
 ```bash
