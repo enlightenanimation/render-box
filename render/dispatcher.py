@@ -681,7 +681,15 @@ ALONE_GIB = 110.0
 #: What one core of a big VM does in a second, in seconds of a sandbox's core (19 Dec 2026, the glass scene: 144.5 s on 16
 #: cores, 50.5 s on 32). A run measured there is counted as what a sandbox would have worked, or a program that fits a VM
 #: well would read as light and go back to a sandbox.
-CORE_SPEED = {"f16ads_v7": 1.43, "f32ads_v7": 1.43, "f64ads_v7": 1.43}
+CORE_SPEED = {
+    "f16ads_v7": 1.43,
+    "f32ads_v7": 1.43,
+    "f64ads_v7": 1.43,
+    "f16als_v7": 1.43,
+    "f32als_v7": 1.43,
+    "f16alds_v7": 1.43,
+    "f32alds_v7": 1.43,
+}
 #: A previs scene larger than this is not read before its machine is chosen (``previs_work_s``).
 SCENE_READ_MAX = 1024 * 1024
 #: The window ``load()`` reports utilization over (module docstring, Meters).
@@ -5661,8 +5669,16 @@ class Dispatcher:
                                    caller_scope=caller)
         await self._check_consent_pre_vm(rec, spec, inputs=inputs)
         await self._read_scene_work(rec, spec, inputs)
+        marker = f"/{rec.call_id}/a{rec.attempt}/"
+        prior_append = any(
+            s.get("kind") == "azure_append" and marker in str(s.get("blob") or "")
+            for s in ((getattr(rec, "grants", None) or {}).get("slots") or ())
+        )
         if call.slots is not None:
             slots = [{"url": s.url, "kind": s.kind, "max_bytes": OUTPUT_MAX_BYTES, "id": s.id} for s in call.slots]
+        elif (rec.side or prior_append) and callable(getattr(self.staging, "append_output_slots", None)):
+            slots = await self.staging.append_output_slots(tenant.name, rec.call_id, rec.attempt, spec.slot_count, ttl,
+                                                           scope=caller)
         else:
             slots = await self.staging.output_slots(tenant.name, rec.call_id, rec.attempt, spec.slot_count, ttl,
                                                     scope=caller)

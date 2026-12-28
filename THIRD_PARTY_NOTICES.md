@@ -486,7 +486,7 @@ operations; each is recorded with its declared licence by `render_record_pip`:
 | --- | --- | --- | --- |
 | mujoco (MuJoCo C and its Python binding, `physics.run`, `physics.measure`, `physics.fit`) | tool or library | 4.1.0 | Apache-2.0 |
 | build123d (`cad.build`, amd64 images only) | tool or library | 0.14.0 | Apache-2.0 |
-| cadquery-ocp-novtk (OCP, Python bindings to Open CASCADE Technology) | tool or library | 8.0.1.1.0 | Apache-2.0 AND LGPL-2.1-only WITH OCCT-exception-1.0 |
+| cadquery-ocp-novtk (OCP, Python bindings to Open CASCADE Technology) | tool or library | 8.0.1.2.0 | Apache-2.0 AND LGPL-2.1-only WITH OCCT-exception-1.0 |
 | f3d (`model.preview`, amd64 images only) | tool or library | 4.0.1 | BSD-3-Clause |
 
 F3D's wheel bundles VTK (BSD-3-Clause) and its own LGPL FFmpeg built with OpenH264 as its only H.264 encoder; their

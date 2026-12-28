@@ -201,8 +201,8 @@ PYCAIRO_VERSION=1.29.2
 # bindings, OCCT LGPL-2.1 with its exception), and F3D's wheel (BSD-3-Clause; it bundles VTK and an LGPL FFmpeg with
 # OpenH264 only). F3D has no Linux arm64 wheel, so an arm64 image carries no CAD interpreter (as deep-filter).
 BUILD123D_VERSION=0.14.0
-CAD_PIN_TIME=2026-12-05T00:00:00Z
-OCP_NOVTK_VERSION=8.0.1.1.0
+CAD_PIN_TIME=2026-12-27T00:00:00Z
+OCP_NOVTK_VERSION=8.0.1.2.0
 F3D_VERSION=4.0.1
 # structure.frame, mesh.from_cad and fea.solve. PyNite (MIT) goes in the graphics venv with prettytable (BSD-3-Clause)
 # and wcwidth (MIT). Gmsh (GPL-2.0-or-later) and CalculiX (GPL-2.0-or-later) run as their own programs: Gmsh from its

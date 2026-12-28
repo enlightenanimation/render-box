@@ -232,7 +232,7 @@
    "images": [
     "render-box"
    ],
-   "note": "cad.build and model.preview: in /opt/tools/cad, resolved at CAD_PIN_TIME 2026-12-05T00:00:00Z; amd64 only (F3D has no Linux arm64 wheel); the open image records each file's sha256 in its own /opt/render/binaries.jsonl (the amd64 image only: the arm64 image skips it)"
+   "note": "cad.build and model.preview: in /opt/tools/cad, resolved at CAD_PIN_TIME 2026-12-27T00:00:00Z; amd64 only (F3D has no Linux arm64 wheel); the open image records each file's sha256 in its own /opt/render/binaries.jsonl (the amd64 image only: the arm64 image skips it)"
   },
   {
    "name": "c2pa-python",
@@ -258,10 +258,10 @@
   },
   {
    "name": "cadquery-ocp-novtk",
-   "version": "8.0.1.1.0",
+   "version": "8.0.1.2.0",
    "sha256": null,
    "spdx": "Apache-2.0 AND LGPL-2.1-only WITH OCCT-exception-1.0",
-   "source": "pypi:cadquery-ocp-novtk==8.0.1.1.0",
+   "source": "pypi:cadquery-ocp-novtk==8.0.1.2.0",
    "images": [
     "render-box"
    ],

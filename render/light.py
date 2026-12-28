@@ -23,8 +23,8 @@ CORES_SHARE = 0.5
 MEMORY_RESERVE_GB = 2.0
 #: Its op took at most this long, and at most this share of the wall the new call asks, since a small machine may be slower.
 OP_MAX_S, WALL_SHARE = 900.0, 1 / 3
-#: What it wrote, in all. Cloudflare takes at most 100 MiB in one request, and an output is one request.
-OUT_MAX_BYTES = 80_000_000
+#: What it wrote, in all. Chunked ``azure_append`` slots write 4 MiB blocks, well under Cloudflare's 100 MiB request cap.
+OUT_MAX_BYTES = 500_000_000
 
 
 @dataclass(frozen=True)

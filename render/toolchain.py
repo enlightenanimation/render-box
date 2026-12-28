@@ -996,7 +996,7 @@ GFX_PINS = ["numpy==2.5.4", "pillow==13.0.0", "matplotlib==3.11.2", "vtracer==0.
 FILMLUT_VERSION = "0.18.14"
 FILMLUT_PINS = ["numpy==2.5.4", "scipy==1.18.1", "matplotlib==3.11.2", "colour-science==0.4.7", "numba==0.68.1",
                 "llvmlite==0.50.0"]
-CAD_PINS = ["build123d==0.14.0", "cadquery-ocp-novtk==8.0.1.1.0", "f3d==4.0.1"]
+CAD_PINS = ["build123d==0.14.0", "cadquery-ocp-novtk==8.0.1.2.0", "f3d==4.0.1"]
 #: The chemistry interpreter (chem.run, chem.measure); render_cpu.sh's chem rows. tblite (GFN2-xTB) has Linux x86_64
 #: wheels only, so a native host elsewhere has no engine xtb.
 CHEM_PINS = ["rdkit==2026.9.3", "selfies==2.2.0", "ase==3.30.0", "pyscf==2.15.1", "cantera==3.2.0",

@@ -170,9 +170,9 @@ class Switch:
 
 
 #: The most units the engine's ceiling grows to while machines are shared: its pools of threads were sized for 30 machines of
-#: eight small calls each, which this many whole-machine jobs stay well inside. Held at 60 until the gateway's idle RAM
-#: plateau (3.37-3.40 GiB on 4 GiB) is resolved before raising toward 96-120.
-UNITS_MAX = 60
+#: eight small calls each, which this many whole-machine jobs stay well inside. Raised from 60 to 96 once gateway idle RAM
+#: dropped to ~1.45-1.49 GiB of 4 GiB (37%) so multi-berth packing never hits artificial unit throttling.
+UNITS_MAX = 96
 
 
 def units(machines: int, vms: int, rules: Rules) -> int:

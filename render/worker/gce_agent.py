@@ -9,9 +9,11 @@ answers 404 and is asked again.
 
 A command is ``{"kind": "exec", "cmd", "timeout_s"}`` (run as root with bash, answered ``{"exit_code", "stdout",
 "stderr"}``), ``{"kind": "put", "path", "data"}`` (base64, answered when the bytes are in place), ``{"kind": "get",
-"path"}`` (answered with base64), ``{"kind": "launch", "call_path", "call_data", "name", "script", "marker", "user"}``
-(atomically writes ``call.json`` and ``/work/run/<name>.sh``, claims ``marker`` with ``O_EXCL``, and starts detached in
-one mailbox round-trip), or ``{"kind": "idle", "idle_s"}``. Every command runs in its own thread, because a poll waits
+"path"}`` (answered with base64), ``{"kind": "launch", "call_path", "call_data", "name", "script", "marker", "user",
+"idle_s"?}`` (atomically writes ``call.json`` and ``/work/run/<name>.sh``, claims ``marker`` with ``O_EXCL``, waits for
+any concurrent ``preprobe_egress``, optionally resets ``idle_s``, and starts detached in one mailbox round-trip),
+``{"kind": "park", "cmd", "timeout_s", "idle_s"?}`` (runs cleanup ``cmd`` and, on exit 0, resets ``idle_s`` in one
+mailbox round-trip), or ``{"kind": "idle", "idle_s"}``. Every command runs in its own thread, because a poll waits
 25 s in one while others run. Answer PUTs share a keep-alive HTTPS connection pool (``WirePool``) so multi-command
 bursts avoid repeated TLS handshakes. When ``RENDER_EGRESS_EXPECTED`` is supplied at startup, the agent concurrently
 runs the real three-URL egress probe (``preprobe_egress``) and writes ``/work/.render/egress.boot`` (0600, root-owned)
@@ -39,7 +41,7 @@ import urllib.request
 ROOT_ENV = {"PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin", "HOME": "/root", "LANG": "C.UTF-8"}
 #: Tiered mailbox polling: fast right after boot/command (~100 ms median pickup), then stepped
 #: backoff so idle VMs/berths and long renders cut GetBlob polling ~10x.
-FAST_S, FAST_FOR_S = 0.2, 2.0
+FAST_S, FAST_FOR_S = 0.1, 2.0
 QUICK_S, QUICK_FOR_S = 0.75, 15.0
 MID_S, MID_FOR_S, SLOW_S = 2.0, 60.0, 5.0
 TEXT_MAX = 900_000
@@ -61,10 +63,15 @@ PROBE_URLS = (
 )
 PROBE_HEADERS = {"Metadata": "true"}
 PROBE_TIMEOUT_S = 3
+PREPROBE_WAIT_S = 3.5
 EGRESS_MARK_PATH = "/work/.render/egress.boot"
 #: ``<step> <seconds on the kernel's uptime clock>`` lines a start-up script may leave (``tiers/azure_vm.STEPS``).
 STEPS_PATH = "/run/render/steps"
 BOOT_ID_PATH = "/proc/sys/kernel/random/boot_id"
+#: Set once startup ``preprobe_egress`` completes (or immediately when no probe runs). Starts set so direct
+#: unit-test calls to ``_launch_call`` outside ``main()`` never block for ``PREPROBE_WAIT_S``.
+_PREPROBE_DONE = threading.Event()
+_PREPROBE_DONE.set()
 
 
 def poll_delay(idle_since_last):
@@ -234,15 +241,41 @@ def preprobe_egress(egress_json, *, mark_path=EGRESS_MARK_PATH, boot_id_path=BOO
         return False
 
 
+def _run_preprobe(egress_json):
+    try:
+        preprobe_egress(egress_json)
+    finally:
+        _PREPROBE_DONE.set()
+
+
+def _exec_cmd(cmd, timeout_s):
+    timeout = float(timeout_s or 300)
+    proc = subprocess.Popen(["/bin/bash", "-c", cmd], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE, env=ROOT_ENV, cwd="/", start_new_session=True)
+    try:
+        out, err = proc.communicate(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        os.killpg(proc.pid, 9)
+        out, err = proc.communicate()
+        return {"exit_code": 124, "stdout": text(out), "stderr": text(err) + f"\nstopped after {timeout:g} s"}
+    return {"exit_code": proc.returncode, "stdout": text(out), "stderr": text(err)}
+
+
 def _launch_call(command):
-    """Atomically write ``call.json`` and ``/work/run/<name>.sh``, claim ``marker`` with ``O_EXCL``, and start
-    detached in one mailbox round-trip (same semantics as ``sandbox.start``)."""
+    """Atomically write ``call.json`` and ``/work/run/<name>.sh``, claim ``marker`` with ``O_EXCL``, wait for any
+    in-flight startup egress pre-probe so ``render_worker`` reuses ``/work/.render/egress.boot`` instead of re-probing
+    for 3 s, optionally reset ``idle_s``, and start detached in one mailbox round-trip (same semantics as
+    ``sandbox.start``)."""
     user = command.get("user") or "root"
     if user not in ("root", "agent"):
         raise ValueError(f"launch runs as agent or root, not {user}")
     name = str(command["name"])
     if not _LAUNCH_NAME_RE.fullmatch(name):
         raise ValueError(f"invalid launch name {name!r}")
+    idle_s = float(command["idle_s"]) if command.get("idle_s") is not None else None
+    if idle_s is not None:
+        with LOCK:
+            STATE["idle_s"] = idle_s
     run_dir = str(command.get("run_dir") or RUN_DIR)
     marker = str(command["marker"])
     call_path = str(command["call_path"])
@@ -258,6 +291,9 @@ def _launch_call(command):
         script_path = os.path.join(run_dir, f"{name}.sh")
         _write_atomic(script_path, str(command["script"]).encode())
         _chown_agent_tree(run_dir)
+        # Wait after writing call files so those ms overlap the probe; preprobe only writes egress.boot when all
+        # three probes failed non-2xx, so any open route still leaves no mark and render_worker fails closed.
+        _PREPROBE_DONE.wait(timeout=PREPROBE_WAIT_S)
         if user == "agent":
             cmd = ["su", "agent", "-s", "/bin/bash", "-c",
                    f"nohup bash {shlex.quote(script_path)} > /dev/null 2>&1 < /dev/null &"]
@@ -278,16 +314,7 @@ def run(command):
     """One command's answer."""
     kind = command.get("kind")
     if kind == "exec":
-        timeout = float(command.get("timeout_s") or 300)
-        proc = subprocess.Popen(["/bin/bash", "-c", command["cmd"]], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                                stderr=subprocess.PIPE, env=ROOT_ENV, cwd="/", start_new_session=True)
-        try:
-            out, err = proc.communicate(timeout=timeout)
-        except subprocess.TimeoutExpired:
-            os.killpg(proc.pid, 9)
-            out, err = proc.communicate()
-            return {"exit_code": 124, "stdout": text(out), "stderr": text(err) + f"\nstopped after {timeout:g} s"}
-        return {"exit_code": proc.returncode, "stdout": text(out), "stderr": text(err)}
+        return _exec_cmd(command["cmd"], command.get("timeout_s"))
     if kind == "put":
         _write_atomic(command["path"], base64.b64decode(command["data"]))
         return {"exit_code": 0}
@@ -296,8 +323,16 @@ def run(command):
             return {"exit_code": 0, "data": base64.b64encode(f.read()).decode()}
     if kind == "launch":
         return _launch_call(command)
+    if kind == "park":
+        idle_s = float(command["idle_s"]) if command.get("idle_s") is not None else None
+        reply = _exec_cmd(command["cmd"], command.get("timeout_s"))
+        if reply["exit_code"] == 0 and idle_s is not None:
+            with LOCK:
+                STATE["idle_s"] = idle_s
+        return reply
     if kind == "idle":
-        STATE["idle_s"] = float(command["idle_s"])
+        with LOCK:
+            STATE["idle_s"] = float(command["idle_s"])
         return {"exit_code": 0}
     return {"exit_code": 127, "stderr": f"unknown command {kind!r}"}
 
@@ -363,7 +398,10 @@ def off(why):
 def main(link):
     egress_expected = os.environ.pop("RENDER_EGRESS_EXPECTED", None)
     if egress_expected:
-        threading.Thread(target=preprobe_egress, args=(egress_expected,), daemon=True).start()
+        _PREPROBE_DONE.clear()
+        threading.Thread(target=_run_preprobe, args=(egress_expected,), daemon=True).start()
+    else:
+        _PREPROBE_DONE.set()
     STATE["boot"] = boot_steps()
     wire, heard = Wire(), time.monotonic()
     print("render agent: listening", flush=True)
