@@ -84,6 +84,20 @@ KNOWN_MACHINE_VCPUS: dict[str, int] = {
     "e2-standard-8": 8,
     "e2-standard-16": 16,
     "e2-standard-32": 32,
+    "standard_f16ads_v7": 16,
+    "standard_f32ads_v7": 32,
+    "standard_f64ads_v7": 64,
+    "standard_f16alds_v7": 16,
+    "standard_f32alds_v7": 32,
+    "standard_f16als_v7": 16,
+    "standard_f32als_v7": 32,
+    "f16ads_v7": 16,
+    "f32ads_v7": 32,
+    "f64ads_v7": 64,
+    "f16alds_v7": 16,
+    "f32alds_v7": 32,
+    "f16als_v7": 16,
+    "f32als_v7": 32,
 }
 
 #: Fallback vCPU counts for engine class SKUs (used only when no cloud machine type is known).
@@ -98,7 +112,8 @@ KNOWN_SKU_VCPUS: dict[str, int] = {
 
 _CPU_FAMILY_PREFIXES = (
     "t2d-", "t2a-", "n1-", "n2-", "n2d-", "n4-", "c2-", "c2d-", "c3-", "c3d-",
-    "c4-", "e2-", "m1-", "m2-", "m3-", "h3-", "custom-",
+    "c4-", "e2-", "m1-", "m2-", "m3-", "h3-", "custom-", "standard_f",
+    "f16ads", "f32ads", "f64ads", "f16alds", "f32alds", "f16als", "f32als",
 )
 _MACHINE_FAMILY_RE = re.compile(
     r"^[a-z][a-z0-9]{1,3}-(?:standard|highcpu|highmem|megamem|ultramem|balanced)-(\d+)(?:-[a-z0-9]+)*$"
@@ -165,7 +180,7 @@ def normalize_machine_type(raw: Any) -> str | None:
     token = text.split()[0].lower() if text.split() else ""
     if not token or token in ("gpu-a10", "gpu-h100"):
         return None
-    if not _MACHINE_TOKEN_RE.fullmatch(token):
+    if not _MACHINE_TOKEN_RE.fullmatch(token) and token not in KNOWN_MACHINE_VCPUS:   # Azure's sizes use underscores
         return None
     return token
 
@@ -461,7 +476,8 @@ def build_usage_row(
     tier_name, machine_type, provisioning = extract_placed_info(
         placed=placed, ran_on=ran_on, sku=sku, tier=handle_tier
     )
-    on_s = max(0.0, deleted_at - created_at)
+    start_s = max(0.0, created_at - (_finite_float(data.get("asked_at")) or created_at))
+    on_s = max(0.0, deleted_at - created_at) + start_s   # paid from the ask: a big VM's start is on the bill too
     busy_val = _finite_float(busy_core_s)
     op_val = _finite_float(op_s)
 
@@ -484,6 +500,8 @@ def build_usage_row(
         "cpu_measured": cpu_measured,
         "tier": tier_name,
     }
+    if start_s:
+        row["start_s"] = round(start_s, 3)
     if machine_type:
         row["machine_type"] = machine_type
     if provisioning:
@@ -498,10 +516,29 @@ def build_usage_row(
         row["idle_s"] = round(max(0.0, idle_val), 3)
     if calls is not None and not isinstance(calls, bool):
         row["calls"] = max(0, int(calls))
+    mem_gib = _finite_float(data.get("memory_peak_gib"))
+    if mem_gib is not None and mem_gib > 0.0:
+        row["memory_peak_gib"] = round(mem_gib, 3)
+        row["peak_memory_gb"] = round(mem_gib * 2**30 / 1_000_000_000, 4)
     parsed_gpu = normalize_gpu_metrics(gpu_metrics)
     if parsed_gpu is not None and is_gpu_tier(tier_name):
         row["gpu_metrics"] = parsed_gpu
     return row
+
+
+def unused_machine_row(machine_id: str, machine_type: str, *, asked_at: float, ended_at: float, reason: str,
+                       provisioning: str | None = None) -> dict[str, Any] | None:
+    """The ledger's ``worker`` row of a machine that was asked for and deleted before any call reached it: Azure bills it
+    from its create all the same, and until 25 Dec 2026 no record named it (63 of 208 creates on 23 Dec never answered)."""
+    tier, mtype, prov = extract_placed_info(machine_type, tier="cpu")
+    cores = resolve_vcpus(mtype)
+    if not cores:
+        return None
+    on_s = round(max(0.0, float(ended_at) - float(asked_at)), 3)
+    return {"kind": "worker", "name": machine_id, "sandbox_id": machine_id, "created_at": asked_at, "deleted_at": ended_at,
+            "usage": {"sandbox_id": machine_id, "cores": cores, "on_s": on_s, "busy_core_s": 0.0, "cpu_measured": True,
+                      "tier": tier, "machine_type": mtype, "provisioning": provisioning or prov, "start_s": on_s,
+                      "op_s": 0.0, "calls": 0, "unused": reason}}
 
 
 #: Compact operational worker fields safe to project onto batched REST ``items[]`` rows.
@@ -760,6 +797,7 @@ class _WorkerEntry:
     op_s: float | None
     run_s: float | None
     call_id: str | None
+    start_s: float = 0.0
 
 
 @dataclass
@@ -824,6 +862,7 @@ def _empty_bucket() -> dict[str, Any]:
         "call_compute_s": 0.0,
         "wait_s": 0.0,
         "idle_s": 0.0,
+        "start_s": 0.0,
         "prov_core_s": 0.0,
         "cpu_measured_prov_core_s": 0.0,
         "busy_core_s": 0.0,
@@ -894,6 +933,7 @@ def _finalize_bucket(bucket: Mapping[str, Any], *, allow_gpu: bool) -> dict[str,
         "op_s": round(op_s, 3),
         "run_s": round(run_s, 3),
         "idle_s": round(idle_s, 3),
+        "start_s": round(float(bucket["start_s"]), 3),
         "wait_s": round(wait_s, 3),
         "boot_s_p50": _round_opt(_percentile(bucket["boot_samples"], 50.0), 3),
         "boot_s_p95": _round_opt(_percentile(bucket["boot_samples"], 95.0), 3),
@@ -926,7 +966,7 @@ def _merge_bucket(dest: dict[str, Any], src: Mapping[str, Any], *, include_gpu: 
         dest[key] += int(src[key])
     for key in (
         "on_s", "vm_op_s", "vm_run_s", "call_op_s", "call_run_s", "call_compute_s",
-        "wait_s", "idle_s", "prov_core_s", "cpu_measured_prov_core_s", "busy_core_s",
+        "wait_s", "idle_s", "start_s", "prov_core_s", "cpu_measured_prov_core_s", "busy_core_s",
         "hedge_discarded_s",
     ):
         dest[key] += float(src[key])
@@ -972,6 +1012,9 @@ class UtilizationTracker:
         self._hedges: list[_HedgeEntry] = []
         self._max_seen_ts: float = 0.0
         self._ingest_count: int = 0
+        #: Called with the row of each machine that ended before a call reached it (``record_unused_machine``): the
+        #: gateway writes it in its ledger, so a restart and the offline analyzer count it too.
+        self.on_unused: Callable[[dict[str, Any]], Any] | None = None
 
     def _note_ts(self, ts: float | None) -> None:
         if ts is not None and ts > self._max_seen_ts:
@@ -1133,6 +1176,7 @@ class UtilizationTracker:
                 op_s=max(0.0, op_s_val) if op_s_val is not None else None,
                 run_s=max(0.0, run_s_val) if run_s_val is not None else None,
                 call_id=call_id if isinstance(call_id, str) and call_id else None,
+                start_s=max(0.0, _finite_float(usage.get("start_s")) or 0.0),
             )
             self._maybe_prune()
 
@@ -1534,6 +1578,7 @@ class UtilizationTracker:
                 b["vm_op_s"] += op_s
                 b["vm_run_s"] += run_s
                 b["idle_s"] += worker.idle_s
+                b["start_s"] += worker.start_s
                 prov = worker.on_s * real_cores if real_cores else 0.0
                 b["prov_core_s"] += prov
                 if cpu_measured:
@@ -1712,6 +1757,45 @@ def record_hedge_discard(
         "zone": str(zone) if isinstance(zone, str) and zone else None,
         "reason": str(reason) if isinstance(reason, str) and reason else None,
     }
+
+
+def record_unused_machine(machine_id: str, machine_type: str, *, asked_at: float, ended_at: float, reason: str,
+                          provisioning: str | None = None) -> None:
+    """A machine that ended before any call reached it, on the active tracker and, through its ``on_unused``, in the
+    ledger. From any thread; never raises: a count must not fail a create."""
+    try:
+        target = get_active_tracker()
+        row = unused_machine_row(machine_id, machine_type, asked_at=asked_at, ended_at=ended_at, reason=reason,
+                                 provisioning=provisioning)
+        if target is None or row is None:
+            return
+        target.record_worker(row["usage"], at=ended_at, calls=0)
+        if target.on_unused is not None:
+            target.on_unused(row)
+    except Exception:  # noqa: BLE001 - diagnostic telemetry must never fail a create
+        pass
+
+
+def record_shared_machine(machine_id: str, machine_type: str, *, asked_at: float, ready_at: float, ended_at: float,
+                          busy_core_s: float | None, jobs: int, most: int, idle_s: float, provisioning: str | None = None) -> None:
+    """A machine that carried several jobs (``tiers/berths.py``), once, at its end: its whole paid time from its ask and the core
+    seconds its kernel counted, all jobs' and its own. ``most`` is how many jobs it had at once. As ``record_unused_machine``,
+    from any thread, and it never raises."""
+    try:
+        target = get_active_tracker()
+        row = unused_machine_row(machine_id, machine_type, asked_at=asked_at, ended_at=ended_at, reason="", provisioning=provisioning)
+        if target is None or row is None:
+            return
+        usage = row["usage"]
+        del usage["unused"]
+        usage.update(busy_core_s=round(float(busy_core_s or 0.0), 3), cpu_measured=busy_core_s is not None, calls=int(jobs),
+                     start_s=round(max(0.0, ready_at - asked_at), 3))
+        row["machine"] = {"calls": int(jobs), "idle_s": round(float(idle_s), 3), "jobs_at_once": int(most)}
+        target.record_worker(usage, at=ended_at, calls=int(jobs))
+        if target.on_unused is not None:
+            target.on_unused(row)
+    except Exception:  # noqa: BLE001 - as above
+        pass
 
 
 # -- Offline ledger analyzer (100% parity with live UtilizationTracker) -------------------------------------

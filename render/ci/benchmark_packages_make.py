@@ -56,6 +56,13 @@ def obj(name, shape, size, x, y, mass=0.1, rgba="0.8 0.2 0.2 1", top=None, categ
             "category": category or name.rstrip("_0123456789"), "z": z}
 
 
+def rolls(shape: str) -> str:
+    """A fruit is no perfect ball: a sphere resists rolling, or it leaves the plate it was put on. A cylinder, which fingers touch on a
+    line, carries the friction robosuite 1.5.2 gives its Panda's finger pads."""
+    held = {"sphere": 'condim="6" friction="1 0.005 0.005"', "cylinder": 'condim="4" friction="2 0.05 0.0001"'}
+    return held.get(shape, 'friction="1 0.005 0.0001"')
+
+
 def obj_xml(o: dict, base: float) -> str:
     z = o["z"] if o["z"] is not None else base + half(o["shape"], o["size"]) + 0.001
     site = ""
@@ -65,7 +72,7 @@ def obj_xml(o: dict, base: float) -> str:
                 'rgba="0 0 1 0.05"/>')
     return (f'    <body name="{o["name"]}" pos="{o["x"]} {o["y"]} {z:.4f}"><freejoint name="{o["name"]}_free"/>'
             f'<geom name="{o["name"]}_g" type="{o["shape"]}" size="{" ".join(map(str, o["size"]))}" mass="{o["mass"]}" '
-            f'rgba="{o["rgba"]}" friction="1 0.005 0.0001"/>{site}</body>\n')
+            f'rgba="{o["rgba"]}" {rolls(o["shape"])}/>{site}</body>\n')
 
 
 def region(name, x, y, sx, sy, z=TOP + 0.03, sz=0.03) -> str:
@@ -108,23 +115,29 @@ def block(name, x, y, sx, sy, sz, base=TOP, rgba="0.5 0.5 0.5 1", sites=""):
 
 #: The licence of the model a machine would fetch, bare, as the stand-in test reads it. The dVRK arm is named from
 #: SurRoL's MIT description for every surgical package, since the other two benchmarks state no licence for theirs
-#: (Bell, 14 Dec 2026). The stand-in's own "licence" line keeps what each benchmark says.
+#: (14 Dec 2026). The stand-in's own "licence" line keeps what each benchmark says.
 REAL_LICENCE = {"universal_robots_ur5e": "BSD-3-Clause", "ufactory_xarm6": "BSD-3-Clause", "dvrk_psm": "MIT", "fetch": "Apache-2.0", None: None}
 
-def arm(real, licence, ranges_note, base, pos, joints, ee, jaws=(), real_key=None, repository=None):
+def row_of(joint, rows) -> bool:
+    return any(row[0] == joint for row in rows)
+
+
+def arm(real, licence, ranges_note, base, pos, joints, ee, jaws=(), real_key=None, repository=None, lengths=None, quat="1 0 0 0", home=None, tip=0.0):
     """A generated stand-in arm: a chain of capsules with the real joint and actuator names. ``joints`` rows are
-    (joint, actuator, type, axis, lo, hi); ``jaws`` rows the same for the gripper."""
+    (joint, actuator, type, axis, lo, hi); ``jaws`` rows the same for the gripper; ``lengths`` the metres from the base
+    to the first joint, from joint to joint and on to the tool; ``home`` the joints' start, by name; ``tip`` how far past the last link the tool ends."""
+    lengths = lengths or [0.12] * (len(joints) + 1)
     head = (f"<!-- STAND-IN, not the real robot: primitive shapes that carry the joint and actuator names of {real} so the package "
             f"loads on a machine with no robot library. Joint ranges: {ranges_note}. The worker image substitutes the real model "
             f"({licence}). -->\n")
-    body = (f'<mujoco model="stand_in"><compiler angle="radian"/><worldbody><body name="{base}" pos="{pos}">'
+    body = (f'<mujoco model="stand_in"><compiler angle="radian"/><worldbody><body name="{base}" pos="{pos}" quat="{quat}">'
             '<geom type="cylinder" size="0.06 0.03" mass="1" contype="0" conaffinity="0"/>')
-    for joint, _, kind, axis, lo, hi in joints:
-        body += (f'<body name="{joint}_link" pos="0 0 0.12"><joint name="{joint}" type="{kind}" axis="{axis}" limited="true" '
-                 f'range="{lo} {hi}" damping="10" armature="0.02"/><geom type="capsule" fromto="0 0 0 0 0 0.12" size="0.025" mass="0.3" '
+    for (joint, _, kind, axis, lo, hi), before, after in zip(joints, lengths, lengths[1:]):
+        body += (f'<body name="{joint}_link" pos="0 0 {before}" gravcomp="1"><joint name="{joint}" type="{kind}" axis="{axis}" limited="true" '
+                 f'range="{lo} {hi}" damping="10" armature="0.02"/><geom type="capsule" fromto="0 0 0 0 0 {after}" size="0.025" mass="0.3" '
                  'contype="0" conaffinity="0"/>')
-    body += (f'<body name="{ee}_body" pos="0 0 0.12"><geom type="sphere" size="0.03" mass="0.1" contype="1" conaffinity="0"/>'
-             f'<site name="{ee}" size="0.01"/>')
+    body += (f'<body name="{ee}_body" pos="0 0 {lengths[-1]}" gravcomp="1"><geom type="sphere" size="0.03" mass="0.1" contype="1" conaffinity="0"/>'
+             f'<site name="{ee}" pos="0 0 {tip}" size="0.01"/>')
     for index, (joint, _, kind, axis, lo, hi) in enumerate(jaws):
         side = 0.02 if index == 0 else -0.02
         body += (f'<body name="{joint}_link" pos="0 {side} 0.05"><joint name="{joint}" type="{kind}" axis="{axis}" limited="true" '
@@ -132,41 +145,62 @@ def arm(real, licence, ranges_note, base, pos, joints, ee, jaws=(), real_key=Non
                  'conaffinity="0"/></body>')
     body += "</body>" + "</body>" * len(joints) + "</body></worldbody><actuator>"
     rows = list(joints) + list(jaws)
-    for joint, actuator, _, _, lo, hi in rows:
-        body += f'<position name="{actuator}" joint="{joint}" kp="100" ctrllimited="true" ctrlrange="{lo} {hi}"/>'
+    for joint, actuator, kind, _, lo, hi in rows:
+        body += f'<position name="{actuator}" joint="{joint}" kp="{5000 if kind == "slide" and row_of(joint, joints) else 100}" ctrllimited="true" ctrlrange="{lo} {hi}"/>'
     body += "</actuator></mujoco>\n"
     robot = {"robot": real, "base": base, "actuators": [row[1] for row in rows], "controller": {"type": "joint_position"},
              "action": {"low": [float(row[4]) for row in rows], "high": [float(row[5]) for row in rows]}, "end_effector": ee,
              "stand_in": {"real_model": real, "licence": licence, "joint_ranges": ranges_note, "note": NOTE,
                           "real": {"model": real_key, "file": None, "repository": repository, "licence": REAL_LICENCE[real_key],
                                    "why": "this model is not among those the worker image fetches yet"}}}
-    return head + body, robot, [row[0] for row in joints]
+    return head + body, robot, [row[0] for row in joints], home or {}
 
 
-def ur5e(pos):
+def ur5e():
+    """The UR5e as MuJoCo Menagerie describes it, link by link, so that the real file takes the stand-in's place; it is mounted
+    by ``attach``. The suction cup is ours: a small cylinder on the flange that the ``suction`` actuator makes sticky."""
     lim = 6.28319
     rows = [("shoulder_pan_joint", "shoulder_pan", "hinge", "0 0 1", -lim, lim), ("shoulder_lift_joint", "shoulder_lift", "hinge", "0 1 0", -lim, lim),
             ("elbow_joint", "elbow", "hinge", "0 1 0", -3.1415, 3.1415), ("wrist_1_joint", "wrist_1", "hinge", "0 1 0", -lim, lim),
             ("wrist_2_joint", "wrist_2", "hinge", "0 0 1", -lim, lim), ("wrist_3_joint", "wrist_3", "hinge", "0 1 0", -lim, lim)]
-    return arm("Universal Robots UR5e", "BSD-3-Clause (mujoco_menagerie universal_robots_ur5e)",
-               "the UR5e's published limits (two turns, the elbow one); the names follow mujoco_menagerie and are unverified here",
-               "base", pos, rows, "attachment_site", real_key="universal_robots_ur5e", repository="google-deepmind/mujoco_menagerie")
+    links = [("shoulder_link", "0 0 0.163", "1 0 0 0", "0 0 0 0 0 0.05"), ("upper_arm_link", "0 0.138 0", "1 0 1 0", "0 0 0 0 0 0.425"),
+             ("forearm_link", "0 -0.131 0.425", "1 0 0 0", "0 0 0 0 0 0.392"), ("wrist_1_link", "0 0 0.392", "1 0 1 0", "0 0 0 0 0.127 0"),
+             ("wrist_2_link", "0 0.127 0", "1 0 0 0", "0 0 0 0 0 0.1"), ("wrist_3_link", "0 0 0.1", "1 0 0 0", "0 0 0 0 0.08 0")]
+    text, robot, joints, _ = arm("Universal Robots UR5e", "BSD-3-Clause (mujoco_menagerie universal_robots_ur5e)",
+                                 "the UR5e's published limits (two turns, the elbow one); links and names follow mujoco_menagerie",
+                                 "base", "0 0 0", rows, "attachment_site", real_key="universal_robots_ur5e", repository="google-deepmind/mujoco_menagerie")
+    body = '<body name="base" quat="0 0 0 -1"><geom type="cylinder" size="0.06 0.03" mass="1" contype="0" conaffinity="0"/>'
+    for (joint, _, kind, axis, lo, hi), (link, at, turn, along) in zip(rows, links):
+        body += (f'<body name="{link}" pos="{at}" quat="{turn}" gravcomp="1"><joint name="{joint}" type="{kind}" axis="{axis}" limited="true" range="{lo} {hi}" '
+                 f'damping="10" armature="0.1"/><geom type="capsule" fromto="{along}" size="0.035" mass="1" contype="0" conaffinity="0"/>')
+    body += (f'{CUP}<site name="attachment_site" pos="0 0.1 0" quat="-1 1 0 0" size="0.01"/>' + "</body>" * len(links) + "</body>")
+    text = text[:text.index("<body")] + body + text[text.index("</worldbody>"):].replace('kp="100"', 'kp="2000" kv="400" forcerange="-150 150"')
+    robot["stand_in"]["real"].update(file="ur5e.xml", commit="c78175e250ba36b0c131b8886bdce64eb77bb22a", directory="universal_robots_ur5e")
+    robot["stand_in"]["real"].pop("why")
+    return text, robot, joints, dict(zip(joints, (-3.1416, -1.5708, 1.5708, -1.5708, -1.5708, 0.0)))
+
+
+CUP = ('<body name="suction_cup" pos="0 0.1 0"><geom name="suction_cup_g" type="cylinder" fromto="0 0 0 0 0.04 0" size="0.015" mass="0.05" rgba="0.1 0.1 0.1 1"/>'
+       '<site name="suction_tip" pos="0 0.04 0" size="0.005"/></body>')
+CUP_ACTUATOR = '  <actuator><adhesion name="suction" body="suction_cup" ctrlrange="0 1" gain="20"/></actuator>\n'
 
 
 def xarm6(pos):
     rows = [(f"joint{i}", f"act{i}", "hinge", "0 0 1" if i in (1, 4, 6) else "0 1 0", -3.14, 3.14) for i in range(1, 7)]
-    return arm("UFACTORY xArm 6", "BSD-3-Clause (xarm_ros description, unverified)", "unverified: every joint is given -3.14 to 3.14",
-               "link_base", pos, rows, "link_tcp", real_key="ufactory_xarm6", repository="xArm-Developer/xarm_ros")
+    text, *rest = arm("UFACTORY xArm 6", "BSD-3-Clause (xarm_ros description, unverified)", "unverified: every joint is given -3.14 to 3.14",
+               "link_base", pos, rows, "link_tcp", real_key="ufactory_xarm6", repository="xArm-Developer/xarm_ros",
+               lengths=[0.12, 0.147, 0.2845, 0.1, 0.2425, 0.076, 0.12], home={"joint2": 0.93, "joint3": 1.29, "joint5": 0.92})
+    return (text.replace('kp="100"', 'kp="2000"').replace('damping="10"', 'damping="200"'), *rest)
 
 
-def psm(pos, licence):
+def psm(pos, licence, quat="1 0 0 0"):
     rows = [("psm_yaw_joint", "psm_yaw", "hinge", "0 0 1", -1.57, 1.57), ("psm_pitch_end_joint", "psm_pitch", "hinge", "0 1 0", -0.78, 0.78),
             ("psm_main_insertion_joint", "psm_insertion", "slide", "0 0 1", 0.0, 0.24), ("psm_tool_roll_joint", "psm_tool_roll", "hinge", "0 0 1", -2.27, 2.27),
             ("psm_tool_pitch_joint", "psm_tool_pitch", "hinge", "0 1 0", -1.57, 1.57), ("psm_tool_yaw_joint", "psm_tool_yaw", "hinge", "1 0 0", -1.4, 1.4)]
     jaws = [("psm_tool_gripper1_joint", "psm_gripper1", "hinge", "1 0 0", -0.5, 0.5), ("psm_tool_gripper2_joint", "psm_gripper2", "hinge", "1 0 0", -0.5, 0.5)]
     return arm("da Vinci Research Kit patient side manipulator (PSM)", licence,
                "unverified: joint names follow ORBIT-Surgical's PSM, the ranges are rounded", "psm_base_link", pos, rows, "psm_tool_tip",
-               jaws, real_key="dvrk_psm", repository="med-air/SurRoL")
+               jaws, real_key="dvrk_psm", repository="med-air/SurRoL", quat=quat, tip=0.08)
 
 
 def carried(example: str, files: list[str]):
@@ -176,15 +210,16 @@ def carried(example: str, files: list[str]):
 
 
 PANDA = "assets/robots/franka_emika_panda/panda.xml"
-ARMS = {"ur5e": ur5e, "xarm6": xarm6}  # generated arm stand-ins the table family can mount, by name
+ARMS = {"xarm6": xarm6}  # generated arm stand-ins the table family includes, by name; the UR5e and the Panda are attached
 PANDA_JOINTS = [f"r_joint{i}" for i in range(1, 8)]
+PANDA_HOME = dict(zip(PANDA_JOINTS, (0.0, 0.0, 0.0, -1.5708, 0.0, 1.5708, -0.7853)))  # MuJoCo Menagerie's own home key: zero is outside joint 4's range
 
 
 # ---- families ----------------------------------------------------------------------------------------------------
 
 def table(spec: dict) -> dict:
     """A table 0.8 m square with its top at 0.8 m, an arm at its edge, objects, fixtures and regions."""
-    files, rows, parts = {}, [], ""
+    files, rows, parts, tail = {}, [], "", ""
     which = spec.get("arm", "panda")
     if which == "panda":
         robot, held = carried("robosuite", [PANDA])
@@ -192,9 +227,22 @@ def table(spec: dict) -> dict:
         files.update(held)
         head = f'  <asset><model name="robot" file="{PANDA}"/></asset>\n'
         mount = '    <body name="mount" pos="-0.56 0 0.8"><attach model="robot" body="link0" prefix="r_"/></body>\n'
-        joints, hand = PANDA_JOINTS, "body:r_hand"
+        joints, hand, home = PANDA_JOINTS, "body:r_hand", PANDA_HOME
+    elif which == "ur5e":
+        text, robot, joints, home = ur5e()
+        name = "assets/robots/universal_robots_ur5e/ur5e.xml"
+        files[name] = text
+        robot["stand_in"]["file"] = name
+        head, hand = f'  <asset><model name="robot" file="{name}"/></asset>\n', "site:attachment_site"
+        mount = '    <body name="mount" pos="-0.5 0 0.8"><attach model="robot" body="base" prefix=""/></body>\n'
+        if spec.get("suction"):
+            tail = CUP_ACTUATOR
+            robot["actuators"].append("suction")
+            robot["suction"] = {"body": "suction_cup", "site": "suction_tip", "newtons": 20, "note": "ours, by MuJoCo adhesion"}
+            robot["action"]["low"].append(0.0)
+            robot["action"]["high"].append(1.0)
     else:
-        text, robot, joints = ARMS[which]("-0.5 0 0.8") if which != "psm" else psm("-0.3 0 0.8", spec["psm_licence"])
+        text, robot, joints, home = ARMS[which]("-0.5 0 0.8") if which != "psm" else psm(*spec.get("psm_at", ("-0.3 0 0.8", spec["psm_licence"])))
         name = f"robot_{which}.xml"
         files[name] = text
         robot["stand_in"]["file"] = name
@@ -210,11 +258,11 @@ def table(spec: dict) -> dict:
     parts += spec.get("sites", "")
     files["scene.xml"] = (f'<!-- {spec["scene_note"]} Generated by ci/benchmark_packages_make.py: the table, the objects and the fixtures are '
                           'primitives of ours standing in for the benchmark\'s own meshes. -->\n'
-                          f'<mujoco model="rb_{spec["slug"].replace("-", "_")}">\n  <compiler angle="radian"/>\n  <option timestep="0.002"/>\n{head}'
+                          f'<mujoco model="rb_{spec["slug"].replace("-", "_")}">\n  <compiler angle="radian"/>\n  <option timestep="0.002" cone="elliptic" impratio="20"/>\n{head}'
                           '  <worldbody>\n    <light pos="0 0 3" dir="0 0 -1"/>\n    <geom name="floor" type="plane" size="3 3 0.1"/>\n'
                           f'{mount}    <geom name="table" type="box" pos="0 0 {TOP - 0.025}" size="0.4 0.4 0.025" rgba="0.6 0.5 0.4 1" '
                           f'friction="1 0.005 0.0001"/>\n    <camera name="front" pos="1.1 0 1.6" xyaxes="0 1 0 -0.55 0 0.84"/>\n{parts}'
-                          '  </worldbody>\n</mujoco>\n')
+                          f'  </worldbody>\n{tail}</mujoco>\n')
     keys = [{"name": "robot_joint_pos", "read": "qpos", "joints": joints, "dim": len(joints)},
             {"name": "eef_pos", "read": hand + "/pos", "dim": 3}]
     keys += [{"name": o["name"] + "_pos", "read": f'body:{o["name"]}/pos', "dim": 3} for o in spec.get("objects", [])]
@@ -224,7 +272,7 @@ def table(spec: dict) -> dict:
                  for o in spec.get("objects", []) if not o.get("fixed_start")]
     variables += spec.get("variables", [])
     return {"files": files, "robot": robot, "objects": rows, "keys": keys, "variables": variables, "settle": 50,
-            "hz": (500, 20), "cameras": ["front"]}
+            "fixed": {f"joint:{joint}/qpos": angle for joint, angle in home.items()}, "hz": (500, 20), "cameras": ["front"]}
 
 
 def mocap_hand(spec: dict) -> dict:
@@ -232,21 +280,22 @@ def mocap_hand(spec: dict) -> dict:
     o = spec["objects"][0]
     scene = (f'<!-- {spec["scene_note"]} Generated by ci/benchmark_packages_make.py: the arm is a mocap-welded gripper, which is what the '
              'task controls; the table and the object are primitives of ours. -->\n'
-             f'<mujoco model="rb_{spec["slug"].replace("-", "_")}">\n  <option timestep="0.002"/>\n  <worldbody>\n    <light pos="1.3 0.75 2" dir="0 0 -1"/>\n'
+             f'<mujoco model="rb_{spec["slug"].replace("-", "_")}">\n  <option timestep="0.002" cone="elliptic" impratio="20"/>\n  <worldbody>\n    <light pos="1.3 0.75 2" dir="0 0 -1"/>\n'
              '    <geom name="floor" type="plane" size="3 3 0.1"/>\n    <geom name="table" type="box" pos="1.3 0.75 0.2" size="0.25 0.35 0.2" friction="1 0.005 0.0001"/>\n'
              '    <body name="mocap" mocap="true" pos="1.34 0.75 0.53"/>\n    <body name="hand" pos="1.34 0.75 0.53"><freejoint name="hand_free"/>\n'
-             '      <geom name="hand_geom" type="box" size="0.02 0.03 0.02" mass="0.5"/><site name="grip" pos="0 0 -0.03" size="0.005"/>\n'
-             '      <body name="r_finger" pos="0 0.03 -0.03"><joint name="r_finger_joint" type="slide" axis="0 -1 0" range="0 0.03" damping="10"/>'
-             '<geom type="box" size="0.01 0.005 0.02" mass="0.05" friction="1 0.1 0.002"/></body>\n'
-             '      <body name="l_finger" pos="0 -0.03 -0.03"><joint name="l_finger_joint" type="slide" axis="0 1 0" range="0 0.03" damping="10"/>'
-             '<geom type="box" size="0.01 0.005 0.02" mass="0.05" friction="1 0.1 0.002"/></body>\n    </body>\n'
+             '      <geom name="hand_geom" type="box" size="0.02 0.03 0.02" mass="0.5"/><site name="grip" pos="0 0 -0.055" size="0.005"/>\n'
+             '      <body name="r_finger" pos="0 0.055 -0.045"><joint name="r_finger_joint" type="slide" axis="0 -1 0" range="0 0.05" damping="50"/>'
+             '<geom type="box" size="0.01 0.005 0.025" mass="0.05" friction="1 0.1 0.002"/></body>\n'
+             '      <body name="l_finger" pos="0 -0.055 -0.045"><joint name="l_finger_joint" type="slide" axis="0 1 0" range="0 0.05" damping="50"/>'
+             '<geom type="box" size="0.01 0.005 0.025" mass="0.05" friction="1 0.1 0.002"/></body>\n    </body>\n'
              f'{obj_xml(o, 0.4)}{spec["sites"]}  </worldbody>\n'
-             '  <actuator><position name="fingers" joint="r_finger_joint" kp="400" ctrllimited="true" ctrlrange="0 0.03"/></actuator>\n'
+             '  <tendon><fixed name="squeeze"><joint joint="r_finger_joint" coef="0.5"/><joint joint="l_finger_joint" coef="0.5"/></fixed></tendon>\n'
+             '  <actuator><position name="fingers" tendon="squeeze" kp="6000" ctrllimited="true" ctrlrange="0 0.05"/></actuator>\n'
              '  <equality><weld body1="mocap" body2="hand" solref="0.02 1"/><joint joint1="l_finger_joint" joint2="r_finger_joint"/></equality>\n</mujoco>\n')
     robot = {"robot": spec["robot_name"], "notes": spec["robot_note"], "actuators": ["fingers"],
              "controller": {"type": "mocap_weld", "mocap_body": "mocap", "mocap": "mocap", "action": "delta_xyz", "action_scale": 0.05,
                             "clip_low": [1.05, 0.4, 0.42], "clip_high": [1.55, 1.1, 0.9]},
-             "action": {"low": [-1.0, -1.0, -1.0, 0.0], "high": [1.0, 1.0, 1.0, 0.03]}, "base": "hand", "end_effector": "grip",
+             "action": {"low": [-1.0, -1.0, -1.0, 0.0], "high": [1.0, 1.0, 1.0, 0.05]}, "base": "hand", "end_effector": "grip",
              "native": spec["native_robot"]}
     keys = [{"name": "grip_pos", "read": "site:grip/pos", "dim": 3}, {"name": "fingers", "read": "joint:r_finger_joint/qpos", "dim": 1},
             {"name": "object_pos", "read": f'body:{o["name"]}/pos', "dim": 3}, {"name": "object_quat", "read": f'body:{o["name"]}/quat', "dim": 4},
@@ -378,7 +427,7 @@ WALK = [{"atom": "spin", "a": "body:trunk", "tolerance": {"lo": None, "hi": 0.0,
 FALLEN = {"atom": "up", "a": "body:trunk", "lt": 0.0}
 OSC = {"controller": "OSC_POSE, 7-D: delta position, delta axis-angle, gripper", "ours": "joint position targets, 8-D"}
 IK = {"controller": "end-effector pose through CoppeliaSim planning or IK (RLBench action modes)", "ours": "joint position targets, 8-D"}
-SUCTION = {"controller": "pick and place poses in SE(2), executed by a scripted primitive with a suction cup", "ours": "joint position targets, 6-D; no suction"}
+SUCTION = {"controller": "pick and place poses in SE(2), executed by a scripted primitive with a suction cup", "ours": "joint position targets, 6-D, and a suction cup of ours (MuJoCo adhesion, up to 20 N)"}
 CAMERAS = {"cameras": "the benchmark's RGB (and depth) cameras; the form holds no camera read"}
 STRETCH = {"note": "the stand-in carries Stretch 3's joint names; the benchmark's discrete or velocity base actions are not in the form"}
 CF2X = {"name": "Crazyflie 2.x, X layout", "mass": 0.027, "ixx": 1.4e-5, "izz": 2.17e-5, "arm": 0.0397, "thrust_to_weight": 2.25, "yaw_gear": 0.02513,
@@ -514,30 +563,30 @@ SPECS = [
     # -- table-top arm, generated stand-ins
     tabletop("ravens", "block-insertion", "Ravens block-insertion: put the L-shaped block into its fixture.", ["Put the L-shaped block in the L-shaped fixture."],
              near("body:block", "site:fixture_slot", 0.01), "the block's L shape and the 15 degree rotation check, the other nine Ravens tasks and the CLIPort language tasks",
-             arm="ur5e", native_robot=SUCTION, fixtures=[("block", ("fixture", 0.1, 0.15, 0.05, 0.05, 0.005, TOP, "0.4 0.4 0.4 1", '<site name="fixture_slot" pos="0 0 0.03" size="0.01"/>'))],
+             arm="ur5e", suction=True, native_robot=SUCTION, fixtures=[("block", ("fixture", 0.1, 0.15, 0.05, 0.05, 0.005, TOP, "0.4 0.4 0.4 1", '<site name="fixture_slot" pos="0 0 0.03" size="0.01"/>'))],
              objects=[obj("block", "box", [0.04, 0.02, 0.02], -0.05, -0.15, 0.1)], horizon=200,
              native={"success": "the block's pose is within 0.01 m and 15 degrees of the fixture's (ravens tasks/task.py)", "metric": "partial reward by matched poses"}),
     tabletop("vima-bench", "visual_manipulation", "VIMA-Bench visual_manipulation: put the object shown in the prompt into the container shown.",
              ["Put the red block into the container."], on("block", "container_inside", "in"), "the multimodal prompt (images in the instruction), the other 16 tasks and the four generalisation levels",
-             arm="ur5e", native_robot=SUCTION, fixtures=bin_walls(0.1, 0.15), objects=[cube("block", -0.05, -0.15, 0.025)],
+             arm="ur5e", suction=True, native_robot=SUCTION, fixtures=bin_walls(0.1, 0.15), objects=[cube("block", -0.05, -0.15, 0.025)],
              sites=region("container_inside", 0.1, 0.15, 0.085, 0.085, TOP + 0.04, 0.04), horizon=200, native={"success": "the dragged object is inside the base object (within its bounds)"}),
     tabletop("code-as-policies", "tabletop blocks and bowls", "Code as Policies' tabletop: coloured blocks and bowls, moved by generated code.", ["Put the red block in the red bowl."],
              on("red_block", "red_bowl_top"), "the language model programs, which are what the benchmark scores (RoboCodeGen), and the other tabletop instructions",
-             arm="ur5e", native_robot={"controller": "pick and place positions through a scripted primitive, Robotiq 2F-85", "ours": "joint position targets, 6-D; no gripper"},
+             arm="ur5e", suction=True, native_robot={"controller": "pick and place positions through a scripted primitive, Robotiq 2F-85", "ours": "joint position targets, 6-D, and a suction cup of ours in the gripper's place"},
              objects=[cube("red_block", -0.1, -0.1), cube("blue_block", -0.1, 0.1, rgba="0.2 0.2 0.8 1"),
                       obj("red_bowl", "cylinder", [0.06, 0.015], 0.1, -0.12, 0.2, "0.8 0.2 0.2 1", top="red_bowl_top"),
                       obj("blue_bowl", "cylinder", [0.06, 0.015], 0.1, 0.12, 0.2, "0.2 0.2 0.8 1", top="blue_bowl_top")], horizon=200,
              form="ours: the released notebooks hold no success check; the block on its bowl is ours", native={"success": "none in the released notebooks"}),
     tabletop("gensim", "stack-block-pyramid", "GenSim: a language model writes new tasks in the CLIPort form. This is stack-block-pyramid, a CLIPort task its library starts from, cut to two blocks.",
              ["Put the red block on the green block."], on("red_block", "green_block_top"), "the task generation, which is the benchmark, the full six-block pyramid and the 100 generated tasks",
-             arm="ur5e", native_robot=SUCTION, objects=[cube("red_block", -0.05, -0.1), cube("green_block", 0.05, 0.1, 0.025, "0.2 0.7 0.2 1", top="green_block_top")], horizon=200,
+             arm="ur5e", suction=True, native_robot=SUCTION, objects=[cube("red_block", -0.05, -0.1), cube("green_block", 0.05, 0.1, 0.025, "0.2 0.7 0.2 1", top="green_block_top")], horizon=200,
              native={"success": "each block's pose matches its target pose in the pyramid (ravens task goals)"}),
     tabletop("ogbench-manip", "cube-single-v0", "OGBench cube-single: move the cube to a goal position, goal-conditioned.", ["Move the cube to the goal."],
-             near("body:cube", "site:goal", 0.04), "the goal given as an observation, the double, triple and quadruple cube tasks, scene and puzzle, and the offline datasets",
+             {"held": {"steps": 10, "of": near("body:cube", "site:goal", 0.04)}}, "the goal given as an observation, the double, triple and quadruple cube tasks, scene and puzzle, and the offline datasets",
              arm="ur5e", native_robot={"controller": "end-effector position delta, yaw delta and gripper, 5-D (UR5e with Robotiq 2F-85)", "ours": "joint position targets, 6-D; no gripper"},
              objects=[cube("cube", 0.0, -0.1)], sites=goal("goal", 0.0, 0.1, TOP + 0.02), goal_sites=["goal"],
-             variables=[{"target": "site:goal/pos", "uniform": {"lo": [-0.15, -0.2, TOP + 0.02], "hi": [0.15, 0.2, TOP + 0.02]}}], horizon=200,
-             native={"success": "the cube is within 0.04 m of its goal position"}),
+             variables=[{"target": "site:goal/pos", "uniform": {"lo": [-0.15, -0.2, TOP + 0.02], "hi": [0.15, 0.2, TOP + 0.02]}}], horizon=200, reject=[near("body:cube", "site:goal", 0.12)],
+             native={"success": "the cube is within 0.04 m of its goal position", "stricter": "ours, because some starts were solved before the first action: the goal starts at least 0.12 m away and the cube must stay for 10 control steps"}),
     tabletop("language-table", "block2block", "Language-Table block2block: push one block next to another with a cylinder on an xArm 6.", ["Push the red moon to the blue cube."],
              near("body:red_moon", "body:blue_cube", 0.05, xy=True), "the 2-D end-effector delta action, the block shapes (boxes here), the other task families and the 600k-trajectory dataset",
              arm="xarm6", native_robot={"controller": "2-D end-effector position delta at 10 Hz", "ours": "joint position targets, 6-D"},
@@ -545,7 +594,7 @@ SPECS = [
              native={"success": "the two blocks are within a distance threshold", "threshold": "unverified: 0.05 m is ours"}),
     tabletop("surrol", "NeedleReach-v0", "SurRoL NeedleReach: move the PSM's tip to a point above the needle. The original runs in PyBullet at a 5x scene scale.",
              ["Reach the needle with the instrument tip."], near("site:psm_tool_tip", "site:goal", 0.02), "the scene scale, the other tasks (GauzeRetrieve, NeedlePick, PegTransfer, the ECM tasks) and the haptic interface",
-             arm="psm", psm_licence=PSM_SURROL, native_robot={"controller": "tip position delta and jaw, 5-D", "ours": "joint position targets, 8-D"},
+             arm="psm", psm_licence=PSM_SURROL, psm_at=("0 0.05 1.9", PSM_SURROL, "0 1 0 0"), native_robot={"controller": "tip position delta and jaw, 5-D", "ours": "joint position targets, 8-D"},
              objects=[obj("needle", "box", [0.02, 0.003, 0.003], 0.0, 0.05, 0.005, "0.7 0.7 0.7 1")], sites=goal("goal", 0.0, 0.05, TOP + 0.05), goal_sites=["goal"],
              variables=[{"target": "site:goal/pos", "uniform": {"lo": [-0.05, 0.0, TOP + 0.03], "hi": [0.05, 0.1, TOP + 0.08]}}], horizon=50,
              reward=[closer("site:psm_tool_tip", "site:goal", 0.5)], form="ours: a bounded distance term stands for the original's sparse -1 or 0",
@@ -740,6 +789,7 @@ def build(spec: dict) -> Path:
 
     row, built = CAT[spec["slug"]], FAMILIES[spec["family"]](spec)
     root = EX / spec["slug"]
+    run = (root / "run.json").read_bytes() if (root / "run.json").is_file() else None  # how the suite is run: not this script's to write
     if root.exists():
         shutil.rmtree(root)
     sim, control = built["hz"]
@@ -760,7 +810,7 @@ def build(spec: dict) -> Path:
         success.pop("not_in_the_form", None)
     docs = {"env/robot.json": built["robot"], "env/objects.json": {"objects": built["objects"]}, "env/observe.json": observe,
             "env/task.json": {"instructions": spec["instructions"]},
-            "env/reset.json": {"kind": "render.reset.v1", "fixed": {}, "variables": built["variables"], "reject": [], "settle_steps": built["settle"],
+            "env/reset.json": {"kind": "render.reset.v1", "fixed": built.get("fixed", {}), "variables": built["variables"], "reject": spec.get("reject", []), "settle_steps": built["settle"],
                                "frozen": {"count": count, "seed": 0}},
             "hidden/success.json": success, "hidden/eval.json": {"episodes": count, "seeds": [0], "metric": spec["metric"]}}
     for path, text in built["files"].items():
@@ -778,6 +828,8 @@ def build(spec: dict) -> Path:
     frozen = rbenv.episodes(root, count, 0)
     (root / "hidden/episodes.json").write_text(json.dumps({name: np.asarray(rows).round(6).tolist() for name, rows in frozen.items()}) + "\n")
     (root / "README.md").write_text(readme(spec, built, row))
+    if run is not None:
+        (root / "run.json").write_bytes(run)
     return root
 
 

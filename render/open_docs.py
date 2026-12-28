@@ -2,9 +2,9 @@
 
 Serves the kept basic usage docs, the 4 basic usage skills, and worked examples directly from the checkout (or a compact
 built-in ``skills/render-box/SKILL.md`` fallback when installed as a standalone wheel) with zero network calls and
-zero login. Issues ``skill_ops`` so MCP ``call_start`` / ``session_*`` / ``world_call`` receipts work 100% offline.
+no account. Issues ``skill_ops`` so MCP ``call_start`` / ``session_*`` / ``world_call`` receipts work 100% offline.
 For all 178 deep, creative, and detailed craft skills plus the full 2,600+ cell style, benchmark, and method Knowledge
-Index, ``RENDER_KNOWLEDGE_MCP_URL`` defaults to ``https://superdirector.app/mcp/knowledge`` (free, no login) and may be
+Index, ``RENDER_KNOWLEDGE_MCP_URL`` defaults to ``https://superdirector.app/mcp/knowledge`` (free with a SuperDirector account; sign-in opens in your AI app) and may be
 overridden with any http(s) URL or set to empty/``off`` to disable.
 """
 from __future__ import annotations
@@ -18,6 +18,7 @@ from typing import Any
 
 from . import ops
 from .protocol import RenderRefusal
+from .token_budget import compact_docs_answer
 from .verbs import Verb, arguments
 
 KNOWLEDGE_MCP_ENV = "RENDER_KNOWLEDGE_MCP_URL"
@@ -27,13 +28,20 @@ _DISABLED_VALUES = frozenset({"off", "none", "false", "0", "disabled"})
 #: What leaves the machine when an agent uses the Knowledge MCP, and how to stop it. Render Box itself never calls it:
 #: ``docs_list`` and ``render setup`` / ``render serve`` only name the address for the agent to connect.
 KNOWLEDGE_MCP_PRIVACY = (
-    "Render Box makes no call to the Knowledge MCP itself; it only names the address for your agent. When your agent "
-    "connects, each search sends its search words and the guide paths it reads to that server. Files, renders, "
-    "worlds, keys and job inputs never go there. The default free server counts requests per IP address for its rate "
-    "limits, counts each connect and call in its analytics under a daily-changing hash of the IP address (never the "
-    "search words or paths), and keeps a short in-memory sample of search words, with links, emails and keys removed, "
-    f"to improve search; none of it is tied to an account. Set {KNOWLEDGE_MCP_ENV}=off to keep every search on this "
-    "machine."
+    "Render Box makes no call to the Knowledge MCP itself; it only names the address for your agent. Your agent "
+    "signs in there with your free SuperDirector account and its verified email. After that, each search sends "
+    "its search words and the guide paths it reads to that server. Render Box never sends your files, renders, "
+    "worlds, keys or job inputs there. Kept with your account: the connection (your app's name, the access you "
+    "approved, when you connected and disconnected, and its sign-in tokens, only as one-way hashes); how many "
+    "requests it made, for the limits, for up to a day; and, on a free account, a hashed mark for each guide "
+    "opened, for two days. That you approved a connection is also counted in our analytics under your account. "
+    "Your search words are not kept with your account. The latest searches and guide reads of everybody together "
+    "stay in the server's memory to improve search, with no account name, and with the links, emails and keys it "
+    "recognizes removed; a restart clears them. The server also counts requests per IP address for its limits, "
+    "and counts connections and calls in its analytics under a hash of the IP address that changes every day, "
+    "with the kind of app, without the search words or paths. This is about the Knowledge MCP address; the full "
+    "Superdirector connection (`/mcp`) keeps more with your account, as Superdirector's privacy policy says. "
+    f"Set {KNOWLEDGE_MCP_ENV}=off to keep every search on this machine."
 )
 KINDS = ("doc", "skill", "example", "node")
 MEDIA_TYPES = {
@@ -330,16 +338,28 @@ class OpenDocs:
         return answer
 
     def answer(self, kind: str | None = None, q: str | None = None, budget: Any = None, near: str | None = None, *,
-               world_stage: str | None = None, intent: str | None = None) -> dict[str, Any]:
-        return self.listing(kind, q)
+               world_stage: str | None = None, intent: str | None = None, compact: bool = False) -> dict[str, Any]:
+        listed = self.listing(kind, q)
+        if budget not in (None, ""):
+            if isinstance(budget, bool):
+                raise RenderRefusal("BAD_REQUEST", "budget is a number of tokens, 80 to 4000")
+            try:
+                limit = max(80, min(int(budget), 4000))
+            except (TypeError, ValueError):
+                raise RenderRefusal("BAD_REQUEST", "budget is a number of tokens, 80 to 4000") from None
+            return compact_docs_answer(listed, budget_tokens=limit, mode="compact")
+        if compact:
+            return compact_docs_answer(listed, mode="compact")
+        return listed
 
 
 GUIDES = OpenDocs(Path(__file__).resolve().parent)
 
 
 async def _list(host: Any, tenant: Any, path: dict, query: Mapping[str, str], body: Any) -> Any:
+    compact_flag = str(query.get("compact", "")).strip().casefold() in ("1", "true", "yes")
     return GUIDES.answer(query.get("kind"), query.get("q"), query.get("budget"), query.get("near"),
-                         world_stage=query.get("world_stage"), intent=query.get("intent"))
+                         world_stage=query.get("world_stage"), intent=query.get("intent"), compact=compact_flag)
 
 
 async def _get(host: Any, tenant: Any, path: dict, query: Mapping[str, str], body: Any) -> Any:
@@ -355,8 +375,8 @@ VERBS = (
          "render.docs_list.v1",
          "Lists the engine's core skills, documents, and worked examples offline. Search with q for matching guides and "
          "suggested skills. Read a listed SKILL.md with docs_get before MCP compute. For the full style and method "
-         f"Knowledge Index, {KNOWLEDGE_MCP_ENV} defaults to {DEFAULT_KNOWLEDGE_MCP_URL} (free, no login; override or "
-         "set off via environment variable).",
+         f"Knowledge Index, {KNOWLEDGE_MCP_ENV} defaults to {DEFAULT_KNOWLEDGE_MCP_URL} (free with a SuperDirector "
+         "account, sign-in opens in your AI app; override or set off via environment variable).",
          "read", "none", call=_list),
     Verb("docs_get", "GET", "/render/docs/get",
          arguments(path={"type": "string", "description": "A path docs_list names; omit for a short map of core skills and docs."}),

@@ -71,7 +71,9 @@ Rules:
 - Deleting (``delete``) writes the tombstone only. The sweep (``reclaim``) runs at least
   ``retention.POLICY["deleted_world_s"]`` (an hour) after it: it drops the world's version records and each manifest
   and file of it that no kept version of the tenant and scope reaches (a fork, its source, an unrelated world holding
-  the same bytes), counting from the records themselves, and keeps the tombstone. The same pass expires the old
+  the same bytes), counting from the records themselves, and keeps the tombstone. The files of an app's job, kept
+  without being asked and used by nobody in ``retention.POLICY["unused_job_version_s"]`` (30 days), leave the same way,
+  tombstone and all (``_lapse``). The same pass expires the old
   intermediate versions of live worlds (``retention``): their records stay, their unshared manifests and files go,
   and reading one is ``WORLD_VERSION_EXPIRED``. An import that never finished is swept by the same rule from its
   ``importing.json``. ``Worlds`` starts a sweep off the loop from its own next store call, at most every
@@ -121,7 +123,7 @@ import time
 import urllib.parse
 import urllib.request
 from collections import OrderedDict
-from concurrent.futures import Executor
+from concurrent.futures import Executor, ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, Callable, Mapping, Protocol, Sequence
 
@@ -152,6 +154,18 @@ RECLAIM_FULL_S = 24 * 3600
 #: How long the store links an export names for each file's bytes last: the staging copies them while it lays the
 #: bundle out, which for a large bundle takes a while.
 EXPORT_LINK_TTL_S = 6 * 3600
+#: How often opening a version an app's job left notes that it was (``Worlds._opened``), so its time to leave is exact to
+#: the hour.
+SEEN_EVERY_S = 3600
+#: The most job versions whose file lists stay in process for the workspace's total (``Worlds._room``).
+LEFT_CACHE_MAX = 20_000
+#: Short TTL for each workspace's live world-id set used by ``Worlds._room``. Local creates, deletes, lapses,
+#: stays, imports, and sweeps update or invalidate immediately, and a potential ``WORKSPACE_FULL`` refusal always
+#: re-lists fresh from the store so multi-replica deletes never cause a false refusal.
+SCOPE_WORLDS_TTL_S = 300.0
+SCOPE_CACHE_MAX = 256
+#: How many of them are read at once, so a workspace with thousands is counted in seconds after a restart.
+LEFT_READS = 16
 _VERSION_NAME = re.compile(r"\d{8}\.json")
 #: The head hint beside a world's versions: the last version this engine wrote or found, never above the head.
 HEAD = "head.json"
@@ -572,6 +586,58 @@ def same_params(left: Any, right: Any) -> bool:
     return isinstance(left, bool) == isinstance(right, bool) and left == right
 
 
+#: A recipe's optional ``route``: the route it follows, ``{id, plan?, steps: [{ops: [op], check?}]}``. ``plan`` is the
+#: caller's short id for the plan the route came from, never a receipt. A route step with no ops is one done outside the
+#: engine (a script or rig the agent writes); ``check`` is what its result must show.
+_ROUTE_ID = re.compile(r"rt_[0-9a-f]{12}")
+_OP_NAME = re.compile(r"[a-z0-9_][a-z0-9_.-]{0,63}")
+ROUTE_STEPS_MAX, ROUTE_CHECK_MAX = 64, 1000
+
+
+def _route_shape(route: Any) -> bool:
+    if (not isinstance(route, dict) or not {"id", "steps"} <= set(route) <= {"id", "plan", "steps"}
+            or not isinstance(route["id"], str) or not _ROUTE_ID.fullmatch(route["id"])
+            or "plan" in route and not (isinstance(route["plan"], str) and TAG_RE.fullmatch(route["plan"]))
+            or not isinstance(route["steps"], list) or not 1 <= len(route["steps"]) <= ROUTE_STEPS_MAX):
+        return False
+    return all(isinstance(s, dict) and {"ops"} <= set(s) <= {"ops", "check"} and isinstance(s["ops"], list)
+               and all(isinstance(op, str) and _OP_NAME.fullmatch(op) for op in s["ops"])
+               and ("check" not in s or isinstance(s["check"], str) and s["check"].strip()
+                    and len(s["check"]) <= ROUTE_CHECK_MAX) for s in route["steps"])
+
+
+def recipe_steps(recipe: Mapping[str, Any]) -> list[Mapping[str, Any]]:
+    """The recipe's engine steps in order: its chain, or its one operation."""
+    return list(recipe["steps"]) if "steps" in recipe else [recipe]
+
+
+def route_places(recipe: Mapping[str, Any]) -> list[list[int]]:
+    """For each recipe step, every step of the recipe's route it may be, counted from 1. The recipe follows the route
+    in order and may leave route steps out (one done elsewhere, or not reached yet); several recipe steps may serve one
+    route step. A route may use one op twice, so a step can have more than one place. A recipe step with no place
+    refuses the recipe, ``ROUTE_MISMATCH``."""
+    route, steps = recipe["route"], recipe_steps(recipe)
+    ops = [set(s["ops"]) for s in route["steps"]]
+    first, at = [], 0
+    for step in steps:
+        found = next((n for n in range(at, len(ops)) if step["op"] in ops[n]), None)
+        if found is None:
+            name = f"step {step['id']} ({step['op']})" if "id" in step else step["op"]
+            why = "comes later in the recipe than in the route" if any(step["op"] in o for o in ops) else "is not in it"
+            raise RenderRefusal("ROUTE_MISMATCH", f"world.render.json names route {route['id']}, but {name} {why}. Follow "
+                                "the route's steps in order, or plan again and save the new route.",
+                                details={"route": route["id"], "op": step["op"],
+                                         **({"step": step["id"]} if "id" in step else {})})
+        first.append(found)
+        at = found
+    places, end = [], len(ops) - 1
+    for step, start in zip(reversed(steps), reversed(first)):
+        fits = [n for n in range(start, end + 1) if step["op"] in ops[n]]
+        places.append([n + 1 for n in fits])
+        end = fits[-1]
+    return places[::-1]
+
+
 def project_recipe(raw: bytes | None, files: Sequence[Mapping[str, Any]], *, complete: bool = False) -> dict[str, Any]:
     """Source declarations may precede an authenticated transfer. A render needs every declared file."""
     def words(value: Any) -> bool:
@@ -586,7 +652,7 @@ def project_recipe(raw: bytes | None, files: Sequence[Mapping[str, Any]], *, com
         raise RenderRefusal("BAD_REQUEST", "Use one UTF-8 world.render.json up to 256 KiB with unique keys") from None
     def run(step: Any) -> bool:
         return (isinstance(step.get("params"), dict) and words(step.get("op"))
-                and bool(re.fullmatch(r"[a-z0-9_][a-z0-9_.-]{0,63}", step["op"])))
+                and bool(_OP_NAME.fullmatch(step["op"])))
 
     def chain(steps: Any) -> bool:
         """An ordered chain: each step one op with its params, its extra inputs outputs of earlier steps only."""
@@ -609,7 +675,7 @@ def project_recipe(raw: bytes | None, files: Sequence[Mapping[str, Any]], *, com
             seen.append(step["id"])
         return True
     base = {"goal", "style", "checks", "sources"}
-    if (not isinstance(plan, dict) or set(plan) not in (base | {"op", "params"}, base | {"steps"})
+    if (not isinstance(plan, dict) or set(plan) - {"route"} not in (base | {"op", "params"}, base | {"steps"})
             or not words(plan["goal"]) or not words(plan["style"])
             or not isinstance(plan["checks"], list) or not plan["checks"] or not all(map(words, plan["checks"]))
             or not (chain(plan["steps"]) if "steps" in plan else run(plan))
@@ -619,6 +685,12 @@ def project_recipe(raw: bytes | None, files: Sequence[Mapping[str, Any]], *, com
                             "op, params (object) and sources (unique src/ or assets/ paths); or, in place of op "
                             "and params, steps: [{id, op, params, inputs?: [{name, step, path}]}], each input an "
                             "output of an earlier step. See docs/world-render.md.")
+    if "route" in plan:
+        if not _route_shape(plan["route"]):
+            raise RenderRefusal("BAD_REQUEST", "The route in world.render.json is {id: rt_<12 hex>, plan?: a short id, "
+                                "steps: [{ops: [op names, none for a step done outside the engine], check?: text}]}. "
+                                "See docs/world-render.md.")
+        route_places(plan)
     actual = {f["path"] for f in files if not _CONFLICT_RECORD.fullmatch(f["path"])} - {RECIPE}
     declared = set(plan["sources"])
     if actual - declared:
@@ -871,6 +943,15 @@ class Worlds:
         #: frees, so a cached manifest is one the store holds.
         self._trees: OrderedDict[tuple[str, str, str], tuple[list[list[Any]], bool]] = OrderedDict()
         self._lists: OrderedDict[tuple[str, str, str], list[dict[str, Any]]] = OrderedDict()
+        #: What each version an app's job left holds, by (tenant, scope, world): ``((sha256, bytes), ...)``, empty for a
+        #: world made on purpose. A version 0 never changes, so an entry is right for as long as the world is listed.
+        self._left: OrderedDict[tuple[str, str, str], tuple[tuple[str, int], ...]] = OrderedDict()
+        #: Cached live world-id sets per (tenant, scope) for ``_room``: ``(loaded_at, set[world_id])``.
+        #: Guarded by ``_scope_gen`` so a listing that started before a local mutation never overwrites it,
+        #: and coalesced via ``_scope_inflight`` so concurrent jobs share one listing instead of fanning out.
+        self._scope_worlds: OrderedDict[tuple[str, str], tuple[float, set[str]]] = OrderedDict()
+        self._scope_gen: dict[tuple[str, str], int] = {}
+        self._scope_inflight: dict[tuple[str, str], threading.Event] = {}
         self._cache_lock = threading.Lock()
 
     # -- blocking, over the store --------------------------------------------------------------------------------
@@ -1161,6 +1242,8 @@ class Worlds:
                            "tree": tree_summary(record["files"], root)})
         if not self.store.write_once(self._name(tenant, scope, record["world"], record["version"]), body):
             return False
+        if record["version"] == 0 and (tenant, scope, record["world"]) not in self._importing:
+            self._note_scope_world(tenant, scope, record["world"])
         self._note_head(tenant, scope, record["world"], record["version"], stored=True)
         return True
 
@@ -1301,6 +1384,32 @@ class Worlds:
         except StoreError as error:
             raise RenderRefusal("STAGING_UNAVAILABLE", f"the world store did not answer: {error}", 503) from None
 
+    def use(self, tenant: str, scope: Any, record: Mapping[str, Any]) -> None:
+        """A job, a session or a fork names this version (``record``, as ``record`` answered it): a world an app's job
+        left without being asked is marked used, so it never leaves by itself (``retention.unused``). Any other world is
+        left alone. The mark goes in before the world is looked at once more, and the sweep looks for it after its
+        tombstone, so of a use and a sweep that race one always sees the other."""
+        if record.get("actor") != retention.JOB_ACTOR or record.get("version") != 0:
+            return
+        scope, world = scope_of(scope), record["world"]
+        try:
+            self.store.write_once(f"worlds/{tenant}/{scope}/{world}/{retention.USED}", _canonical({"at": iso(self.clock())}))
+            alive = self._alive(tenant, scope, world)
+        except StoreError as error:
+            raise RenderRefusal("STAGING_UNAVAILABLE", f"the world store did not answer: {error}", 503) from None
+        if not alive:
+            raise RenderRefusal("WORLD_NOT_FOUND", f"no world {world}", 404)
+
+    def _opened(self, tenant: str, scope: str, record: dict[str, Any]) -> dict[str, Any]:
+        """``record``, which someone just opened, read or took out: a world an app's job left without being asked starts
+        its time over (``retention.unused``), as when the same files are sent again. Noted at most once in
+        ``SEEN_EVERY_S``, so reading writes little."""
+        if record.get("actor") == retention.JOB_ACTOR and record["version"] == 0:
+            seen = self._last_seen(tenant, scope, record["world"])
+            if self.clock() - max(unix_of(record["at"]) or 0, seen or 0) >= SEEN_EVERY_S:
+                self._seen(tenant, scope, record["world"])
+        return record
+
     def link(self, tenant: str, scope: Any, sha256: str, ttl_s: int) -> str:
         """A read link lasting ``ttl_s`` to the file this tenant and scope hold at ``sha256``."""
         try:
@@ -1386,10 +1495,14 @@ class Worlds:
 
         once = idempotency_key is not None or name is not None
         earlier = await self._run(lambda: keyed(write=False)) if once else None
+        if actor == retention.JOB_ACTOR and earlier is None:
+            await self._run(lambda: self._room(tenant, scope, record["files"]))
         sweeps = self._sweeps
         # A repeat still checks link ownership, including for files already held at their hash.
         skipped = await self._hold_all(tenant, scope, files)
         if earlier is not None:
+            if actor == retention.JOB_ACTOR:
+                await self._run(lambda: self._seen(tenant, scope, world))
             return earlier
         written = await self._run(lambda: self._write(tenant, scope, record) if not once else keyed(write=True))
         await self._held_still(tenant, scope, skipped, sweeps, [written])
@@ -1403,6 +1516,7 @@ class Worlds:
 
         def make() -> dict[str, Any]:
             source = self._record(tenant, scope, world, version)
+            self.use(tenant, scope, source)
             record = version_record(new_world_id(), 0, {"world": world, "version": version}, source["files"], images,
                                     iso(self.clock()), actor=actor, by={"fork": {"world": world, "version": version}})
             return self._write(tenant, scope, record)
@@ -1482,7 +1596,7 @@ class Worlds:
             raise RenderRefusal("BAD_REQUEST", "prefix is a path prefix")
 
         def read() -> dict[str, Any]:
-            record = self._record(tenant, scope, world, version)
+            record = self._opened(tenant, scope, self._record(tenant, scope, world, version))
             recipe, render_error = None, None
             if not prefix:
                 try:
@@ -1503,7 +1617,7 @@ class Worlds:
         scope = scope_of(scope)
 
         def read() -> dict[str, Any]:
-            record = self._record(tenant, scope, world, version)
+            record = self._opened(tenant, scope, self._record(tenant, scope, world, version))
             found = next((f for f in record["files"] if f["path"] == path), None)
             if found is None:
                 raise RenderRefusal("WORLD_PATH_MISSING", f"world {world} version {record['version']} holds no "
@@ -1517,7 +1631,7 @@ class Worlds:
         scope = scope_of(scope)
 
         def read() -> dict[str, Any]:
-            record = self._record(tenant, scope, world, version)
+            record = self._opened(tenant, scope, self._record(tenant, scope, world, version))
             files = [{**f, "url": self.store.link(f"blobs/{tenant}/{scope}/{f['sha256']}", LINK_TTL_S)}
                      for f in record["files"]]
             return {**record, "files": files}
@@ -1539,7 +1653,7 @@ class Worlds:
         check_world_name(pack)
 
         def read() -> dict[str, Any]:
-            record = self._record(tenant, scope, world, version)
+            record = self._opened(tenant, scope, self._record(tenant, scope, world, version))
             files = {f["path"]: f["sha256"] for f in record["files"]}
             path = f"{PACKS_DIR}/{pack}/{PACK_FILE}"
             if path not in files:
@@ -1557,7 +1671,8 @@ class Worlds:
         def read() -> dict[str, Any]:
             rows = []
             for n in self._held(tenant, scope, world):
-                r = self._raw(tenant, scope, world, n)   # counts from the record's tree summary: no manifest read
+                # counts from the record's tree summary: no manifest read
+                r = self._opened(tenant, scope, self._raw(tenant, scope, world, n))
                 files, size = ((r["tree"]["files"], r["tree"]["bytes"]) if "tree" in r
                                else (len(r["files"]), sum(f["bytes"] for f in r["files"])))
                 rows.append({"version": n, "at": r["at"], "parent": r["parent"], "files": files, "bytes": size,
@@ -1817,8 +1932,9 @@ class Worlds:
             raise RenderRefusal("BAD_REQUEST", "prefix is a path prefix")
 
         def read() -> dict[str, Any]:
-            a = self._record_raw(tenant, scope, world, version)
-            b = self._record_raw(tenant, scope, world if to_world is None else to_world, to_version)
+            a = self._opened(tenant, scope, self._record_raw(tenant, scope, world, version))
+            b = self._opened(tenant, scope, self._record_raw(tenant, scope, world if to_world is None else to_world,
+                                                              to_version))
             types = self._top(tenant, scope, b, worldmerge.TYPES_FILE)
             rules = worldmerge.types_of(self._blob(tenant, scope, types["sha256"]) if types else None)
             pairs, unchanged = self._walk(tenant, scope, self._root(tenant, scope, a), self._root(tenant, scope, b),
@@ -1866,7 +1982,7 @@ class Worlds:
             raise RenderRefusal("BAD_REQUEST", f"paths lists 1 to {READ_FILES_MAX} file paths")
 
         def read() -> dict[str, bytes]:
-            record = self._record(tenant, scope, world, version)
+            record = self._opened(tenant, scope, self._record(tenant, scope, world, version))
             files = {f["path"]: f for f in record["files"]}
             for path in paths:
                 if path not in files:
@@ -1893,7 +2009,7 @@ class Worlds:
             raise RenderRefusal("BAD_REQUEST", "timeline is the path of a studio.timeline.v1 file in the world")
 
         def run() -> dict[str, Any]:
-            record = self._record(tenant, scope, world, version)
+            record = self._opened(tenant, scope, self._record(tenant, scope, world, version))
             files = {f["path"]: f for f in record["files"]}
             held = lambda path: files.get(path) if isinstance(path, str) else None  # noqa: E731
             report = perf.check(timeline,
@@ -2388,7 +2504,10 @@ class Worlds:
             known = isinstance(world, str) and WORLD_ID_RE.fullmatch(world)
             versions, marks = self._listing(tenant, scope, world) if known else ([], set())
             if TOMBSTONE in marks:
-                return stored()
+                if not stored().get("expired") or not versions:
+                    return stored()
+                self.store.drop(name)   # it was leaving by itself, which can be taken back: its person's word is final
+                marks = marks - {TOMBSTONE}
             if not versions or marks:
                 raise RenderRefusal("WORLD_NOT_FOUND", f"no world {world}", 404)
             if if_version is not None and versions[-1] != if_version:
@@ -2399,9 +2518,29 @@ class Worlds:
                 return stored()   # a delete that raced this one wrote it first
             return {**doc, "deleted": True, "already": False}
         answer = await self._run(remove)
+        self._drop_scope_world(tenant, scope, world)
         self._touched[(tenant, scope)] = self.clock()
         self.wake(tenant, scope, world)
         return answer
+
+    async def live(self, tenant: str, scope: Any) -> tuple[list[str], int]:
+        """``(worlds, importing)``: every world of exactly this tenant and scope that is not deleted, by id, one that is
+        leaving unused included (that can be taken back), and how many more an import is still writing. For the erasure
+        of a deleted account's scope (``service.Engine.erase_scope``)."""
+        prefix = f"worlds/{tenant}/{scope_of(scope)}/"
+
+        def read() -> tuple[list[str], int]:
+            tails: dict[str, set[str]] = {}
+            for name in self.store.names(prefix):
+                world, _, tail = name[len(prefix):].partition("/")
+                if WORLD_ID_RE.fullmatch(world):
+                    tails.setdefault(world, set()).add(tail)
+            kept = {world: names for world, names in tails.items() if TOMBSTONE not in names
+                    or json.loads(self.store.read(f"{prefix}{world}/{TOMBSTONE}") or b"{}").get("expired")}
+            return (sorted(w for w, names in kept.items() if IMPORTING not in names
+                           and any(_VERSION_NAME.fullmatch(t) for t in names)),
+                    sum(IMPORTING in names for names in kept.values()))
+        return await self._run(read)
 
     def _sweep_soon(self) -> None:
         """Start a sweep off the loop when one is due (``RECLAIM_EVERY_S`` since the last) and none is running."""
@@ -2440,7 +2579,9 @@ class Worlds:
 
         A deleted world is due once its tombstone (or an unfinished import's marker) is ``retention.POLICY
         ["deleted_world_s"]`` old: its version records, head hint, branch names, tags and groups go; the tombstone
-        stays. In a live world, ``retention.expired`` names the versions whose files go: their records stay, so
+        stays. A job's own files that nobody used in time (``retention.unused``) get a tombstone of their own (``_lapse``)
+        and go the same way, that tombstone with them. In a live world, ``retention.expired`` names the versions whose
+        files go: their records stay, so
         lineage still walks, and a read of one is ``WORLD_VERSION_EXPIRED``. Freed are the manifests and files those
         reach that no kept version reaches (an unfinished import's marker keeps its files too). The walk is
         incremental: each manifest is read once a sweep, wherever many versions share it, and one that is kept is
@@ -2456,6 +2597,7 @@ class Worlds:
         tags: list[dict[str, Any]] = []
         groups: list[dict[str, Any]] = []
         waiting = 0
+        lapsed: dict[str, dict[int, dict[str, Any]]] = {}   # left unused, their hour over: freed unless someone used one since
         grace = retention.POLICY["deleted_world_s"]
         for world, names in tails.items():
             versions = sorted(int(t[:8]) for t in names if _VERSION_NAME.fullmatch(t))
@@ -2470,9 +2612,13 @@ class Worlds:
             hashes = set(mark.get("files") or ())   # an unfinished import's marker lists its files
             if (marks and (tenant, scope, world) not in self._importing
                     and now - (unix_of(mark.get("at")) or now) >= grace):
-                extras = [t for t in names if t == HEAD or t.startswith((BRANCHES, TAGS, GROUPS))]
-                due[world] = (versions, marks, list(records.values()), hashes, extras)
-                continue
+                extras = [t for t in names if t in (HEAD, retention.USED) or retention.SEEN_RE.fullmatch(t) or t.startswith((BRANCHES, TAGS, GROUPS))]
+                if mark.get("expired"):
+                    lapsed[world] = records
+                    tails[world] = [t for t in names if t != TOMBSTONE]
+                else:
+                    due[world] = (versions, marks, list(records.values()), hashes, extras)
+                    continue
             waiting += bool(marks)
             kept_blobs |= hashes
             alive[world] = records
@@ -2481,6 +2627,21 @@ class Worlds:
                     tags.append(json.loads(self.store.read(f"{prefix}{world}/{tail}") or b"{}"))
             groups.extend(self._group_heads(tenant, scope, world, names))
         keep = retention.protected(alive, tags, groups)
+
+        def unused(world: str, records: dict[int, dict[str, Any]]) -> bool:
+            return retention.unused(world, records, tails[world], keep, now)
+        for world, records in lapsed.items():
+            waiting -= 1
+            if not records or unused(world, records):
+                due[world] = (sorted(records), {TOMBSTONE}, list(records.values()), set(),
+                              [HEAD, *filter(retention.SEEN_RE.fullmatch, tails[world])])
+                del alive[world]
+            else:
+                self._stay(tenant, scope, world)   # used while it was leaving
+        for world, records in alive.items():
+            if world not in lapsed and unused(world, records):
+                self._lapse(tenant, scope, world)
+                waiting += 1
         kept_roots, freed_roots, freed_lists, expired = set(), set(), [], 0
         for world, records in alive.items():
             gone = retention.expired(world, records, keep, now)
@@ -2519,8 +2680,158 @@ class Worlds:
                 self.store.drop(f"{prefix}{world}/{tail}")   # its head hint, branch names, tags and groups
             if IMPORTING in marks:
                 self.store.drop(f"{prefix}{world}/{IMPORTING}")
+            if world in lapsed:   # nobody deleted it: the same files may be kept again
+                self.store.drop(f"{prefix}{world}/{TOMBSTONE}")
+        self._invalidate_scope(tenant, scope)
         return {"worlds": sum(1 for versions, marks, *_ in due.values() if versions or IMPORTING in marks),
                 "versions": expired, "trees": len(freed_trees), "blobs": len(freed_blobs), "waiting": waiting}
+
+    def _note_scope_world(self, tenant: str, scope: str, world: str) -> None:
+        key = (tenant, scope)
+        with self._cache_lock:
+            self._scope_gen[key] = self._scope_gen.get(key, 0) + 1
+            entry = self._scope_worlds.get(key)
+            if entry is not None:
+                entry[1].add(world)
+                self._scope_worlds.move_to_end(key)
+
+    def _drop_scope_world(self, tenant: str, scope: str, world: str) -> None:
+        key = (tenant, scope)
+        with self._cache_lock:
+            self._scope_gen[key] = self._scope_gen.get(key, 0) + 1
+            entry = self._scope_worlds.get(key)
+            if entry is not None:
+                entry[1].discard(world)
+                self._scope_worlds.move_to_end(key)
+
+    def _invalidate_scope(self, tenant: str, scope: str) -> None:
+        key = (tenant, scope)
+        with self._cache_lock:
+            self._scope_gen[key] = self._scope_gen.get(key, 0) + 1
+            self._scope_worlds.pop(key, None)
+
+    def _scope_worlds_for(self, tenant: str, scope: str, *, fresh: bool = False) -> tuple[list[str], bool]:
+        """Live world IDs in ``(tenant, scope)`` plus whether they came from cache (single-flight per scope)."""
+        key = (tenant, scope)
+        must_refresh = fresh
+        while True:
+            with self._cache_lock:
+                if not must_refresh:
+                    entry = self._scope_worlds.get(key)
+                    if entry is not None and self.clock() - entry[0] < SCOPE_WORLDS_TTL_S:
+                        self._scope_worlds.move_to_end(key)
+                        return list(entry[1]), True
+                waiter = self._scope_inflight.get(key)
+                if waiter is None:
+                    waiter = threading.Event()
+                    self._scope_inflight[key] = waiter
+                    gen = self._scope_gen.get(key, 0)
+                    owner = True
+                else:
+                    owner = False
+            if not owner:
+                waiter.wait()
+                continue
+            try:
+                must_refresh = False
+                prefix = f"worlds/{tenant}/{scope}/"
+                tails: dict[str, set[str]] = {}
+                for name in self.store.names(prefix):
+                    world, _, tail = name[len(prefix):].partition("/")
+                    tails.setdefault(world, set()).add(tail)
+                worlds = {w for w, names in tails.items()
+                          if "00000000.json" in names and not names & {TOMBSTONE, IMPORTING}}
+                loaded_at = self.clock()
+                with self._cache_lock:
+                    if self._scope_gen.get(key, 0) == gen:
+                        self._scope_worlds[key] = (loaded_at, worlds)
+                        self._scope_worlds.move_to_end(key)
+                        while len(self._scope_worlds) > SCOPE_CACHE_MAX:
+                            self._scope_worlds.popitem(last=False)
+                return list(worlds), False
+            finally:
+                with self._cache_lock:
+                    if self._scope_inflight.get(key) is waiter:
+                        del self._scope_inflight[key]
+                    waiter.set()
+
+    def _room_exceeds(self, tenant: str, scope: str, worlds: Sequence[str],
+                      files: Sequence[Mapping[str, Any]]) -> bool:
+        held = {f["sha256"]: int(f["bytes"]) for f in files}
+        with ThreadPoolExecutor(LEFT_READS) as readers:
+            for left in readers.map(lambda world: self._left_by_a_job(tenant, scope, world), worlds):
+                held.update(left)
+        return sum(held.values()) > retention.JOB_VERSIONS_MAX_BYTES
+
+    def _room(self, tenant: str, scope: str, files: Sequence[Mapping[str, Any]]) -> None:
+        """Refuse ``WORKSPACE_FULL`` when the files of every version app jobs left in this workspace, with ``files``
+        added, would pass ``retention.JOB_VERSIONS_MAX_BYTES``. A file held by several versions counts once, as it is
+        stored. Versions made on purpose are neither counted nor refused. The workspace's live world-id set is cached
+        for ``SCOPE_WORLDS_TTL_S`` (updated on local writes/deletes and invalidated on sweeps/imports/stays), and any
+        potential ``WORKSPACE_FULL`` refusal confirms against one fresh listing first. Jobs that end at the same moment
+        do not see each other, so together they may pass the limit by their own files."""
+        worlds, from_cache = self._scope_worlds_for(tenant, scope, fresh=False)
+        if self._room_exceeds(tenant, scope, worlds, files):
+            if from_cache:
+                worlds, _ = self._scope_worlds_for(tenant, scope, fresh=True)
+                if not self._room_exceeds(tenant, scope, worlds, files):
+                    return
+            raise RenderRefusal("WORKSPACE_FULL", "the versions kept by themselves in this workspace would pass "
+                                f"{retention.JOB_VERSIONS_MAX_BYTES} bytes; delete some with world_delete, or make this "
+                                "one with world_create", 409)
+
+    def _left_by_a_job(self, tenant: str, scope: str, world: str) -> tuple[tuple[str, int], ...]:
+        """``((sha256, bytes), ...)`` of a version an app's job left; empty for one made on purpose or gone meanwhile."""
+        left = self._cached(self._left, (tenant, scope, world))
+        if left is not None:
+            return left
+        try:
+            first = self._raw(tenant, scope, world, 0)
+            left = (tuple((f["sha256"], int(f["bytes"])) for f in self._load(tenant, scope, first, world, 0)["files"])
+                    if first.get("actor") == retention.JOB_ACTOR else ())
+        except RenderRefusal as refusal:
+            if refusal.code == "STAGING_UNAVAILABLE":
+                raise
+            return ()
+        self._cache(self._left, (tenant, scope, world), left, LEFT_CACHE_MAX)
+        return left
+
+    def _seen(self, tenant: str, scope: str, world: str) -> None:
+        """An app's job sent this world's files again, or someone opened it: note when. The new mark is written before
+        the older ones go, and the world is taken back if a sweep took it out meanwhile, so of an opening and a sweep that
+        race one always sees the other."""
+        prefix, mark = f"worlds/{tenant}/{scope}/{world}/", retention.seen_name(self.clock())
+        self.store.write_once(prefix + mark, b"{}")
+        for name in self.store.names(prefix + "seen-"):
+            if name < prefix + mark:
+                self.store.drop(name)
+        self._stay(tenant, scope, world)
+
+    def _last_seen(self, tenant: str, scope: str, world: str) -> int | None:
+        prefix = f"worlds/{tenant}/{scope}/{world}/"
+        return retention.seen_at(name[len(prefix):] for name in self.store.names(prefix + "seen-"))
+
+    def _lapse(self, tenant: str, scope: str, world: str) -> None:
+        """Take a job's unused files out of use: a tombstone that says ``expired``. For the hour every deleted world
+        waits it can still be taken back: a use, a change, a tag or a fork that landed meanwhile keeps the world."""
+        prefix = f"worlds/{tenant}/{scope}/{world}/"
+        doc = {"kind": DELETED_KIND, "world": world, "head": 0, "versions": 1, "at": iso(self.clock()), "actor": None,
+               "expired": True}
+        if not self.store.write_once(prefix + TOMBSTONE, _canonical(doc)):
+            return   # its person deleted it just now, for good
+        self._drop_scope_world(tenant, scope, world)
+        self._touched[(tenant, scope)] = self.clock()
+        seen = self._last_seen(tenant, scope, world)
+        if (self.store.held(prefix + retention.USED) is not None   # a job named it, or someone opened it, just now
+                or seen is not None and self.clock() - seen < retention.POLICY["unused_job_version_s"]):
+            self._stay(tenant, scope, world)
+
+    def _stay(self, tenant: str, scope: str, world: str) -> None:
+        """Take a job's files back that were leaving unused. Its person's own delete, made meanwhile, stands."""
+        name = f"worlds/{tenant}/{scope}/{world}/{TOMBSTONE}"
+        if json.loads(self.store.read(name) or b"{}").get("expired"):
+            self.store.drop(name)
+            self._invalidate_scope(tenant, scope)
 
     def _reach(self, tenant: str, scope: str, roots: set[str], trees: set[str], blobs: set[str], *,
                stop: set[str]) -> None:
@@ -2560,8 +2871,8 @@ class Worlds:
             if not picked:
                 raise RenderRefusal("WORLD_NOT_FOUND", f"world {world} holds no version from {versions['from']} to "
                                     f"{versions['to']}", 404)
-            packed = bundle.pack(world, [{k: v for k, v in self._get(tenant, scope, world, n).items() if k != "tree"}
-                                         for n in picked])
+            records = [self._opened(tenant, scope, self._get(tenant, scope, world, n)) for n in picked]
+            packed = bundle.pack(world, [{k: v for k, v in r.items() if k != "tree"} for r in records])
             parts = [part if isinstance(part, bytes) else
                      (self.store.link(f"blobs/{tenant}/{scope}/{part[0]}", EXPORT_LINK_TTL_S), part[1])
                      for part in packed.parts]
@@ -2655,6 +2966,7 @@ class Worlds:
                     if not self._put(tenant, scope, record):
                         raise RenderRefusal("WORLD_MOVED", f"world {world} version {record['version']} was taken", 409)
                 self.store.drop(marker)
+                self._invalidate_scope(tenant, scope)
                 self.store.write_once(f"{made}{world}.json", _canonical({"world": world, "at": at, "actor": actor}))
                 return answer(world, [r["version"] for r in records], False)
             written = await self._run(finish)

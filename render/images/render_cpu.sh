@@ -188,6 +188,12 @@ FILMLUT_VERSION=0.18.14
 NUMBA_VERSION=0.68.1
 LLVMLITE_VERSION=0.50.0
 QRCODE_VERSION=8.2          # image.qrcode (lincolnloop python-qrcode, BSD-3-Clause; 1 May 2025); pure Python over Pillow
+# fluid.sph's solver (SPlisHSPlasH, MIT; wheel sha256 9b4e5cab617a01971245f73a2cf3c3009b253dc7631d25975bf36c9ed62ca874, 1 Dec
+# 2026): NumPy alone beside it. amd64 only (no Linux arm64 wheel). Its own libGLdispatch clashes with Mesa's when the module
+# is imported plainly (a segmentation fault, 21 Dec 2026): worker/sph_fluid.py points the loader at one copy.
+PYSPLISHSPLASH_VERSION=3.0.0
+PYSPLISHSPLASH_SHA256=9b4e5cab617a01971245f73a2cf3c3009b253dc7631d25975bf36c9ed62ca874
+SPH_PIN_TIME=2026-12-02T00:00:00Z
 MANIM_VERSION=0.22.1
 MANIMPANGO_VERSION=0.7.1
 PYCAIRO_VERSION=1.29.2
@@ -198,6 +204,21 @@ BUILD123D_VERSION=0.14.0
 CAD_PIN_TIME=2026-12-05T00:00:00Z
 OCP_NOVTK_VERSION=8.0.1.1.0
 F3D_VERSION=4.0.1
+# structure.frame, mesh.from_cad and fea.solve. PyNite (MIT) goes in the graphics venv with prettytable (BSD-3-Clause)
+# and wcwidth (MIT). Gmsh (GPL-2.0-or-later) and CalculiX (GPL-2.0-or-later) run as their own programs: Gmsh from its
+# wheel in a venv of its own (amd64 only), CalculiX from Ubuntu 24.04's archive. Gmsh 5.0.0 (18 Dec 2026) is declared
+# AGPL-3.0-or-later: never move this pin past 4.x. Wheels, sha256:
+#   pynitefea-3.3.0-py3-none-any.whl be79ffd13a2001b6b85e663c471e9982eab34572e6613daf2b7fa0b5ee1698a5
+#   prettytable-3.19.0-py3-none-any.whl 66d0eaf75f21198e92ce09e59a12c140be76c78b8a89252e7e87ac8994f96383
+#   wcwidth-0.9.6-py3-none-any.whl a1e564ff7fc57c735e8d798048c2be7ccad6f6e8caa5e2e44979ec56b98aa85c
+#   gmsh-4.15.2-py2.py3-none-manylinux_2_24_x86_64.whl 4076a948ce22625330d1413d4982e22b5c69fc2f0f7951f5df64c778cf54108c
+#   calculix-ccx_2.21-1_amd64.deb 796f7e0c518817651c4b82d3fb14e38ceebc2b8d2cd503db9e5c2fec21ae2fd3
+STRUCTURE_PIN_TIME=2026-12-13T00:00:00Z
+PYNITE_VERSION=3.3.0
+PRETTYTABLE_VERSION=3.19.0
+WCWIDTH_VERSION=0.9.6
+GMSH_VERSION=4.15.2
+CALCULIX_VERSION=2.21
 # mesh.collision (in /opt/tools/gfx beside trimesh and MuJoCo, with the light set): CoACD (MIT), manifold3d (Apache-2.0),
 # rtree (MIT; its wheel bundles libspatialindex), SciPy and NetworkX (BSD-3-Clause; trimesh's connected bodies and hole
 # filling need them), and the schema tools the robotics exporter and its checks use: jsonschema with its four
@@ -306,6 +327,14 @@ POSEBUSTERS_VERSION=0.6.5
 SPYRMSD_VERSION=0.9.0
 MDANALYSIS_VERSION=2.11.0
 CHEM_PIN_TIME=2026-12-01T00:00:00Z
+# contact.drake: Drake (BSD-3-Clause), its wheel alone in a folder of its own (/opt/tools/drake), read by the graphics
+# Python. drake-1.60.0-cp312-abi3-manylinux_2_34_x86_64.whl sha256
+# 5d6bd127154a01f7bae2201788064062d1e09bacc75979103daae052b3c20e24, published 15 Dec 2026; it imported and ran in the
+# hosted image with NumPy 2.5.4 on 21 Dec. --no-deps leaves out Mosek (company-licensed), pydot and the rest, none of which
+# the op needs. The wheel links SNOPT, which its authors let Drake's own binaries carry: so it goes into the hosted image
+# only, never into the open image, whose contact.drake answers NOT_IN_IMAGE.
+DRAKE_PIN_TIME=2026-12-16T00:00:00Z
+DRAKE_VERSION=1.60.0
 TRANSFORMERS_VERSION=5.22.2
 REMBG_VERSION=2.0.87
 # audio.separate: Demucs (MIT) and its htdemucs weights (MIT, 84,141,911 bytes by the host's own header, 13 Dec 2026).
@@ -474,30 +503,134 @@ if [ "$RENDER_ARCH" = arm64 ]; then
   done
 fi
 
+# apt_store: the archives of one dated instant, kept from earlier bakes in a store of our own, each under its SHA-256. The
+# bake hands over two links in /root/apt-store.env (bake.py, apt_store): one that reads, one that adds and can neither
+# replace nor delete. They are this shell's own variables, their file is removed as it is read, and no log names them. The store is a convenience and never a source of trust: a file from it counts only at the size and SHA of apt's
+# signed index, and a store that is silent leaves everything to the archive.
+APT_STORE_READ='' APT_STORE_ADD=''
+if [ -f /root/apt-store.env ]; then . /root/apt-store.env; rm -f /root/apt-store.env; fi
+# apt_store_take CACHE LIST: what the store holds of apt_fetch's list, into apt's cache.
+apt_store_take() {
+  local cache="$1" list="$2" held
+  if [ -z "$APT_STORE_READ" ]; then echo "apt_store: none for this bake"; return 0; fi
+  awk '$4 ~ /^SHA256:/ {print $2, $3, substr($4, 8)}' "$list" \
+    | APT_STORE_READ="$APT_STORE_READ" timeout -k 10 300 xargs -r -n 3 -P 16 bash -c '
+      cache="$1" name="$2" size="$3" sum="$4" got="$1/partial/$2.stored"
+      [ ! -s "$cache/$name" ] || exit 0
+      if curl -fsL --connect-timeout 10 --speed-limit 100000 --speed-time 15 -H "x-ms-version: 2022-11-02" \
+          -o "$got" "${APT_STORE_READ%%\?*}/$sum?${APT_STORE_READ#*\?}" 2> /dev/null && [ "$(wc -c < "$got")" -eq "$size" ] \
+          && echo "$sum  $got" | sha256sum -c --status 2> /dev/null; then mv "$got" "$cache/$name"; echo "$sum" >> "$cache/partial/apt_store.held"
+      else rm -f "$got"; fi
+      exit 0' take "$cache" || true
+  rm -f "$cache/partial/"*.stored
+  touch "$cache/partial/apt_store.held"
+  held="$(wc -l < "$cache/partial/apt_store.held")"
+  echo "apt_store: $held archives of this bake came from our store so far (none: the archive gives them all)"
+}
+# apt_store_keep: what this bake fetched itself goes into the store, unless apt left the instant. Nothing here fails a bake.
+apt_store_keep() {
+  local cache="${RENDER_APT_CACHE:-/var/cache/apt/archives}"
+  if [ -z "$APT_STORE_ADD" ] || [ -e "$RENDER_APT_LEFT" ]; then echo "apt_store: nothing kept"; return 0; fi
+  mkdir -p "$cache/partial"; : > "$cache/partial/apt_store.added"; touch "$cache/partial/apt_store.held"
+  find "$cache" -maxdepth 1 -name '*.deb' -print0 | xargs -0 -r -n 16 -P 8 sha256sum \
+    | sed 's/^\\//' | awk 'NR == FNR {held[$1] = 1; next} !($1 in held)' <(cat "$cache/partial/apt_store.held"; echo none) - \
+    | APT_STORE_ADD="$APT_STORE_ADD" timeout -k 10 600 xargs -r -d '\n' -n 1 -P 16 bash -c '
+      sum="${1%% *}" file="${1#*  }"
+      if curl -fs --connect-timeout 10 --speed-limit 100000 --speed-time 30 -X PUT -H "x-ms-version: 2022-11-02" \
+          -H "x-ms-blob-type: BlockBlob" -H "If-None-Match: *" --upload-file "$file" -o /dev/null \
+          "${APT_STORE_ADD%%\?*}/$sum?${APT_STORE_ADD#*\?}" 2> /dev/null; then echo "$sum" >> "$0"; fi
+      exit 0' "$cache/partial/apt_store.added" || true   # one refused archive keeps no other from the store
+  echo "apt_store: $(wc -l < "$cache/partial/apt_store.added") archives added to our store"
+}
+
+# apt_fetch APT-GET-ARGUMENTS...: the archives that apt-get call would download, over sixteen connections, into apt's cache.
+# snapshot.ubuntu.com is slow for each connection (about 200 KB/s on 22 Dec 2026, eight at once 1.2 MB/s together) and
+# apt opens one for a host: a pass of seven minutes ran out three times. A file above 16 MiB is asked for in ranges of that
+# size, so one big package does not hold up a pass; a range fetched whole is kept for the next pass. A file goes into the
+# cache only when its size and its SHA are those of apt's signed index (Ubuntu 24.04's apt lists MD5 unless ForceHash names
+# another); anything else is left to apt, which checks what it finds and fetches the rest. So nothing here can fail a bake.
+# It reads the one archive apt reads, after our own store of that archive's files (apt_store below) when the bake names one.
+apt_fetch() {
+  local cache="${RENDER_APT_CACHE:-/var/cache/apt/archives}" list url name size sum check
+  command -v curl > /dev/null || return 0
+  mkdir -p "$cache/partial"
+  list="$cache/partial/apt_fetch.list"
+  apt-get -o Acquire::ForceHash=SHA256 "$@" -y --print-uris 2> /dev/null | tr -d "'" \
+    | awk -v from="$RENDER_APT_MIRROR" 'NF == 4 && index($1, from) == 1 && $2 !~ /\// && $4 ~ /^SHA(256|512):/' | sort -k3,3nr > "$list" || true
+  apt_store_take "$cache" "$list"
+  awk -v step=16777216 '{ for (at = 0; at < $3; at += step) { to = at + step < $3 ? at + step : $3
+      printf "%s %s %04d %.0f %.0f %s\n", $1, $2, at / step, at, to - 1, ($3 > step ? "range" : "whole") } }' "$list" \
+    | timeout -k 10 1500 xargs -r -n 6 -P 16 bash -c '
+      cache="$1" url="$2" name="$3" nth="$4" from="$5" to="$6" how="$7" ask=()
+      piece="$cache/partial/$name.fetch.$nth" size=$(( to - from + 1 ))
+      [ ! -s "$cache/$name" ] && [ ! -e "$piece" ] || exit 0
+      [ "$how" = whole ] || ask=(-r "$from-$to")
+      if curl -fsSL --retry 3 --speed-limit 1 --speed-time 60 ${ask[@]+"${ask[@]}"} -o "$piece.part" "$url" \
+          && [ "$(wc -c < "$piece.part")" -eq "$size" ]; then mv "$piece.part" "$piece"; else rm -f "$piece.part"; fi
+      exit 0' fetch "$cache" || true
+  while read -r url name size sum; do
+    [ ! -s "$cache/$name" ] || continue
+    case "$sum" in SHA512:*) check=sha512sum ;; *) check=sha256sum ;; esac
+    cat "$cache/partial/$name".fetch.[0-9][0-9][0-9][0-9] > "$cache/partial/$name.joined" 2> /dev/null || true
+    if [ "$(wc -c < "$cache/partial/$name.joined")" -eq "$size" ]; then
+      if echo "${sum#*:}  $cache/partial/$name.joined" | "$check" -c --status; then mv "$cache/partial/$name.joined" "$cache/$name"; fi
+      rm -f "$cache/partial/$name".fetch.*
+    fi
+    rm -f "$cache/partial/$name.joined"
+  done < "$list"
+  rm -f "$list" "$cache/partial/"*.fetch.*.part
+  echo "apt_fetch: $(find "$cache" -maxdepth 1 -name '*.deb' | wc -l) archives held"
+}
+
 echo "== apt"
 # A builder stopped in the middle of this row (the canary or a bake stop ends it at once) leaves dpkg half-configured, and
 # every apt-get after that refuses ("dpkg was interrupted"): pair 6's resume on 11 Dec failed here four times. Finishing
 # the interrupted configuration first makes the row safe to run again; on a fresh builder it does nothing.
 dpkg --configure -a
 apt-get update -y
+# The base image's own packages move to the archive's instant (common.sh, RENDER_APT_INSTANT): the VM's Ubuntu and
+# ubuntu:24.04 are both older than it, so after this both hold the instant's version of every package they share.
+# A plain `upgrade` keeps back a package whose new version needs a new package, which a base that lacks the package
+# installs fresh at the new version, so the two would differ: `--with-new-pkgs` takes those too. The kernel is held, so
+# the VM boots the kernel it was proved on (no base holds the other's kernel, so it is in no closure). What `upgrade` still
+# keeps back (a new version that needs a package removed) stops the bake by name, never quietly.
+# Only installed ones: dpkg also knows names it has merely seen (a virtual linux-headers-3.0, the azure kernel's doc and
+# source packages), which `apt-mark hold` refuses (20 Dec 2026, the VM bake of 61cfa19b46). A container holds none.
+kernel="$(dpkg-query -W -f='${db:Status-Abbrev} ${Package}\n' 'linux-image-*' 'linux-modules-*' 'linux-headers-*' \
+            'linux-tools-*' 'linux-cloud-tools-*' 'linux-azure*' 'linux-generic*' 'linux-virtual*' 2>/dev/null \
+          | awk '$1 ~ /^[ih]i$/ {print $2}' || true)"
+[ -z "$kernel" ] || apt-mark hold $kernel > /dev/null
+# The container's base has no curl, which apt_fetch needs; both are in CORE below.
+apt-get install -y --no-install-recommends ca-certificates curl || echo "no curl yet: apt fetches alone" >&2
+apt_fetch --with-new-pkgs upgrade
+timeout -k 10 1200 apt-get -y --with-new-pkgs upgrade || { render_apt_swap_mirror && apt-get -y --with-new-pkgs upgrade; } \
+  || render_fail "apt could not move the base image's packages to the archive's instant"
+kept="$(apt list --upgradable 2>/dev/null | sed -n 's#/.*##p' | grep -vxF -f <(printf '%s\n' $kernel) || true)"
+[ -z "$kept" ] || render_fail "apt kept back packages the archive's instant holds newer: $(echo $kept)"
+[ -z "$kernel" ] || apt-mark unhold $kernel > /dev/null
 # apt_install PKG...: apt's own per-file retries (common.sh) are not enough when snapshot.ubuntu.com answers 503 and 502
 # for minutes (the 22:4xZ bake on 11-11 lost 13 archives after 8 retries each; the same URLs answered 206 ten minutes
-# later). A failed install is run again, on the other mirror when there is one (render_apt_swap_mirror: archive.ubuntu.com
-# stalled on the same archives for 53 minutes on 11-29), else after a pause; apt keeps every archive it fetched, so a
-# pass fetches only the ones still missing. Four passes, then the bake fails. A mirror can also hang without failing
-# (two bakes on 11-20 sat in the download for 25 and 75 minutes), so each pass downloads first under a 7 minute limit, then installs offline.
+# later). A failed install is run again; apt keeps every archive it fetched, so a pass fetches only the ones still missing.
+# Passes 1 to 3 ask the dated archive: an image that leaves it pairs with no other (22 Dec: it was only slow, one pass ran
+# out of time at archive 394, and both images of a pair were lost). Pass 4 asks the other mirror when there is one
+# (render_apt_swap_mirror: archive.ubuntu.com stalled on the same archives for 53 minutes on 11-29). Then the bake fails.
+# A mirror can also hang without failing (two bakes on 11-20 sat in the download for 25 and 75 minutes), so each pass
+# downloads first under a 7 minute limit, then installs offline.
 apt_install() {
   local pass
+  printf '%s\n' "$@" >> "$RENDER_APT_ASKED"   # the roots of IMAGE.json's apt closure (common.sh)
   for pass in 1 2 3 4; do
+    apt_fetch install --no-install-recommends "$@"
     timeout -k 10 420 apt-get install -y --no-install-recommends --download-only "$@" \
       && apt-get install -y --no-install-recommends "$@" && return 0
     [ "$pass" = 4 ] && break
     echo "apt install pass $pass failed" >&2
-    render_apt_swap_mirror || { echo "again in $(( pass * 120 )) s" >&2; sleep $(( pass * 120 )); }
+    if [ "$pass" -lt 3 ]; then echo "again in $(( pass * 20 )) s, on the same mirror" >&2; sleep $(( pass * 20 ))
+    else render_apt_swap_mirror || { echo "again in 360 s" >&2; sleep 360; }; fi
   done
   render_fail "apt could not fetch every archive in 4 passes"
 }
-CORE="ca-certificates curl xz-utils git procps psmisc jq time util-linux fontconfig fonts-liberation fonts-dejavu-core fonts-noto-core fonts-noto-cjk fonts-league-spartan fonts-junicode tesseract-ocr tesseract-ocr-eng tesseract-ocr-chi-sim tesseract-ocr-chi-tra tesseract-ocr-jpn tesseract-ocr-spa tesseract-ocr-fra tesseract-ocr-deu tesseract-ocr-por tesseract-ocr-kor tesseract-ocr-ita tesseract-ocr-rus tesseract-ocr-ara tesseract-ocr-hin tesseract-ocr-ind tesseract-ocr-vie tesseract-ocr-tha tesseract-ocr-tur tesseract-ocr-nld tesseract-ocr-pol"
+CORE="ca-certificates openssl curl xz-utils git procps psmisc jq time util-linux fontconfig fonts-liberation fonts-dejavu-core fonts-noto-core fonts-noto-cjk fonts-league-spartan fonts-junicode tesseract-ocr tesseract-ocr-eng tesseract-ocr-chi-sim tesseract-ocr-chi-tra tesseract-ocr-jpn tesseract-ocr-spa tesseract-ocr-fra tesseract-ocr-deu tesseract-ocr-por tesseract-ocr-kor tesseract-ocr-ita tesseract-ocr-rus tesseract-ocr-ara tesseract-ocr-hin tesseract-ocr-ind tesseract-ocr-vie tesseract-ocr-tha tesseract-ocr-tur tesseract-ocr-nld tesseract-ocr-pol"
 # The catalogue's distribution tools: Graphviz, librsvg, libvips, glslang, and TeX Live for Manim's Tex and MathTex.
 TOOLS_APT="gifsicle libmypaint-dev mypaint-brushes graphviz librsvg2-bin libvips-tools glslang-tools texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-science dvisvgm"
 # pycairo and ManimPango ship no cp312 wheel at the pin, so uv builds them against cairo and pango.
@@ -897,6 +1030,8 @@ for encoder in pcm_f32le ffv1; do
   grep -Eq " $encoder " /tmp/encoders.txt || render_fail "the image's ffmpeg lacks the $encoder encoder (identity ops)"
 done
 grep -q -- '--enable-libsoxr' /tmp/ffversion.txt || render_fail "the distribution ffmpeg has no SoX resampler (audio.process)"
+/usr/bin/openssl list -signature-algorithms | grep -i ED25519 >/dev/null || render_fail "OpenSSL lacks Ed25519 signature checks"
+[ -f /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc ] || render_fail "fonts-noto-cjk lacks the font for video.character_reference labels"
 [ -f /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf ] || render_fail "fonts-dejavu-core lacks DejaVuSans-Bold.ttf, the face media.concat draws captions in"
 
 # The display faces the style pages name: League Spartan (geometric, for deco, Bauhaus, constructivist and Swiss
@@ -1064,6 +1199,22 @@ if [ "$RENDER_ARCH" = amd64 ]; then
   render_record_pip /opt/tools/cad/bin/python f3d BSD-3-Clause
 fi
 
+echo "== CalculiX and Gmsh, each its own program (fea.solve, mesh.from_cad)"
+apt_install calculix-ccx
+CCX_SAYS="$(ccx -v 2>&1 || true)"
+case "$CCX_SAYS" in *"$CALCULIX_VERSION"*) ;; *) render_fail "ccx is not CalculiX $CALCULIX_VERSION: $CCX_SAYS" ;; esac
+render_record_binary calculix-ccx "$(dpkg-query -W -f '${Version}' calculix-ccx)" GPL-2.0-or-later "apt:calculix-ccx" /usr/bin/ccx
+if [ "$RENDER_ARCH" = amd64 ]; then
+  apt_install libglu1-mesa libxinerama1 libxcursor1 libxft2 libxfixes3
+  uv venv --python "$RENDER_PYTHON" /opt/tools/gmsh
+  UV_EXCLUDE_NEWER="$STRUCTURE_PIN_TIME" uv pip install --python /opt/tools/gmsh/bin/python --no-deps "gmsh==${GMSH_VERSION}"
+  # The wheel's launcher starts `python` from PATH, which this image has not: name the venv's own.
+  sed -i '1s|^#!.*python.*$|#!/opt/tools/gmsh/bin/python|' /opt/tools/gmsh/bin/gmsh
+  GMSH_SAYS="$(/opt/tools/gmsh/bin/gmsh --version 2>&1)" || render_fail "gmsh does not start: $GMSH_SAYS"
+  case "$GMSH_SAYS" in *"$GMSH_VERSION"*) ;; *) render_fail "gmsh is not $GMSH_VERSION: $GMSH_SAYS" ;; esac
+  render_record_pip /opt/tools/gmsh/bin/python gmsh GPL-2.0-or-later
+fi
+
 echo "== the sci venv: OSMnx, PyVista on VTK, Dem Bones, Basic Pitch and imagecorruptions (sandbox.run scripts)"
 uv venv --python "$RENDER_PYTHON" /opt/tools/sci
 UV_EXCLUDE_NEWER="$SCI_PIN_TIME" uv pip install --python /opt/tools/sci/bin/python "osmnx==${OSMNX_VERSION}" "pyvista==${PYVISTA_VERSION}" "vtk==${VTK_VERSION}" "py-dem-bones==${PY_DEM_BONES_VERSION}" "onnxruntime==${SCI_ONNXRUNTIME_VERSION}" "librosa==${LIBROSA_VERSION}" "pretty-midi==${PRETTY_MIDI_VERSION}" "mir-eval==${MIR_EVAL_VERSION}" "resampy==${RESAMPY_VERSION}" "scikit-learn==${SCI_SKLEARN_VERSION}" "scikit-image==${SCI_SKIMAGE_VERSION}" "opencv-python-headless==${SCI_OPENCV_VERSION}" "numba==${SCI_NUMBA_VERSION}" "setuptools==${SCI_SETUPTOOLS_VERSION}"
@@ -1100,6 +1251,15 @@ render_record_pip /opt/tools/chem/bin/python pymatgen MIT
 render_record_pip /opt/tools/chem/bin/python posebusters BSD-3-Clause
 render_record_pip /opt/tools/chem/bin/python spyrmsd MIT
 render_record_pip /opt/tools/chem/bin/python mdanalysis LGPL-3.0-or-later
+
+if [ "$RENDER_IMAGE" != render-box ]; then
+  echo "== Drake for contact.drake, in a folder of its own"
+  UV_EXCLUDE_NEWER="$DRAKE_PIN_TIME" uv pip install --python /opt/tools/gfx/bin/python --no-deps --target /opt/tools/drake "drake==${DRAKE_VERSION}"
+  /opt/tools/gfx/bin/python -I -c 'import sys; sys.path.append("/opt/tools/drake"); from pydrake.multibody.plant import MultibodyPlant' \
+    || render_fail "the graphics Python does not import Drake"
+  [ ! -e /opt/tools/drake/mosek ] || render_fail "Mosek came with Drake: it is company-licensed and stays out"
+  render_record_binary drake "$DRAKE_VERSION" "BSD-3-Clause" "pypi:drake==${DRAKE_VERSION}" "/opt/tools/drake/drake-${DRAKE_VERSION}.dist-info/METADATA"
+fi
 
 echo "== the ml venv: PyTorch on CPU, transformers, rembg, ONNX Runtime"
 uv venv --python "$RENDER_PYTHON" /opt/tools/ml
@@ -1506,37 +1666,6 @@ while IFS="$(printf '\t')" read -r BX_ID BX_VERSION BX_BYTES BX_SHA BX_SPDX BX_U
 done < /tmp/blext.tsv
 [ "$(find /opt/tools/blext -mindepth 1 -maxdepth 1 -type d | wc -l)" = "$(wc -l < /tmp/blext.tsv)" ] \
   || render_fail "/opt/tools/blext does not hold one folder for each pinned extension"
-# The built set (blender_extension_set.BUILT): extensions whose project publishes no free build, compiled here from a
-# source tarball pinned by size and sha256 into /opt/tools/blext/<id>. FLIP Fluids 1.8.9: its add-on Python is
-# GPL-3.0-or-later, its C++ engine MIT and OpenMP-threaded; Alembic export and the paid edition's Mixbox are off. Its
-# engine builds for Linux x64 only, so an arm64 image carries no built set and a call naming it gets
-# BLENDER_EXTENSION_UNAVAILABLE. The add-on's first-run step only writes its installation_complete marker, written here
-# because the folder is read-only at run time.
-python3 -I /opt/render/render/worker/blender_extension_set.py --built > /tmp/blbuilt.tsv \
-  || render_fail "blender_extension_set.py does not list its built extensions"
-: > /tmp/blext.built
-if [ "$(dpkg --print-architecture)" = amd64 ]; then
-  apt_install libgomp1
-  while IFS=$'\t' read -r BB_ID BB_VERSION BB_BYTES BB_SHA BB_SPDX BB_URL; do
-    [ "$BB_ID" = flip_fluids_addon ] || render_fail "the recipe has no build steps for the built extension $BB_ID"
-    mpfb_fetch "$BB_URL" /tmp/blbuilt.tgz "$BB_BYTES" "$BB_SHA"
-    rm -rf /tmp/blbuilt-src /tmp/blbuilt-build && mkdir -p /tmp/blbuilt-src
-    tar -xzf /tmp/blbuilt.tgz -C /tmp/blbuilt-src --strip-components=1
-    cmake -S /tmp/blbuilt-src -B /tmp/blbuilt-build -DCMAKE_BUILD_TYPE=Release -DWITH_ALEMBIC=OFF -DWITH_MIXBOX=OFF \
-      > /tmp/blbuilt-cmake.log 2>&1 || render_fail "FLIP Fluids' cmake failed: $(tail -c 600 /tmp/blbuilt-cmake.log)"
-    cmake --build /tmp/blbuilt-build -j"$(nproc)" > /tmp/blbuilt-make.log 2>&1 \
-      || render_fail "FLIP Fluids did not build: $(tail -c 600 /tmp/blbuilt-make.log)"
-    BB_ADDON=/tmp/blbuilt-build/bl_flip_fluids/flip_fluids_addon
-    [ -f "$BB_ADDON/blender_manifest.toml" ] && ls "$BB_ADDON"/ffengine/lib/*.so > /dev/null 2>&1 \
-      || render_fail "the FLIP Fluids build made no add-on folder with its engine library"
-    mkdir -p "$BB_ADDON/resources/installation_data" && echo 1 > "$BB_ADDON/resources/installation_data/installation_complete"
-    rm -rf "/opt/tools/blext/$BB_ID" && mv "$BB_ADDON" "/opt/tools/blext/$BB_ID"
-    render_record_binary "blext-$BB_ID" "$BB_VERSION" "$BB_SPDX" "$BB_URL" /tmp/blbuilt.tgz
-    echo "$BB_ID" >> /tmp/blext.built
-    rm -rf /tmp/blbuilt.tgz /tmp/blbuilt-src /tmp/blbuilt-build /tmp/blbuilt-*.log
-  done < /tmp/blbuilt.tsv
-fi
-rm -f /tmp/blbuilt.tsv
 BLENDER_PY="$(find "$TOOLS/blender" -maxdepth 4 -path '*/python/bin/python3.[0-9]*' ! -name '*-config' -type f | sed -n 1p)"
 [ -n "$BLENDER_PY" ] || render_fail "Blender ships no Python under $TOOLS/blender"
 "$BLENDER_PY" -I -m compileall -q -j 0 /opt/tools/blext > /dev/null \
@@ -1550,11 +1679,11 @@ mkdir -p /tmp/blextsmoke && chmod 777 /tmp/blextsmoke
 # The proof runs as the worker's user with HOME=/work/home before the ownership row hands /work to it: a fresh bake
 # failed here on /work/home/.config (15 Dec 2026, g13; a resumed builder had passed on an earlier run's ownership).
 chown -R agent:agent /work/home /work/tmp
-BX_ALL="$(cat <(cut -f1 /tmp/blext.tsv) /tmp/blext.built | jq -Rsc 'split("\n") | map(select(length > 0))')"
+BX_ALL="$(cut -f1 /tmp/blext.tsv | jq -Rsc 'split("\n") | map(select(length > 0))')"
 su agent -s /bin/bash -c "cd /tmp/blextsmoke && HOME=/work/home TMPDIR=/work/tmp $BLENDER -b --factory-startup --disable-autoexec -noaudio \
   --python-exit-code 3 --python /opt/render/render/worker/blender_extensions.py -- --extensions '$BX_ALL' --prove" >/tmp/blextsmoke/prove.log 2>&1 \
   || { tail -n 20 /tmp/blextsmoke/prove.log >&2; render_fail "a pinned Blender extension did not register with its operators in background Blender"; }
-[ "$(grep -c '^BLENDER_EXTENSION ' /tmp/blextsmoke/prove.log)" = "$(( $(wc -l < /tmp/blext.tsv) + $(wc -l < /tmp/blext.built) ))" ] \
+[ "$(grep -c '^BLENDER_EXTENSION ' /tmp/blextsmoke/prove.log)" = "$(( $(wc -l < /tmp/blext.tsv) ))" ] \
   || { tail -n 20 /tmp/blextsmoke/prove.log >&2; render_fail "background Blender did not enable every pinned extension"; }
 # h_style_rbd_nodes measured, not only registered: worker/blender_rbd_proof.py fractures and bakes a 2 m cube through
 # it and exits non-zero unless the pieces keep the cube's volume within 5% and fall; its RBD_PROOF line is kept.
@@ -1564,18 +1693,7 @@ su agent -s /bin/bash -c "cd /tmp/blextsmoke && HOME=/work/home TMPDIR=/work/tmp
   && grep -q '^RBD_PROOF ' /tmp/blextsmoke/rbd.log \
   || { tail -n 20 /tmp/blextsmoke/rbd.log >&2; render_fail "h_style_rbd_nodes did not fracture and bake a cube that keeps its volume"; }
 grep '^RBD_PROOF ' /tmp/blextsmoke/rbd.log
-# flip_fluids_addon measured, not only registered: worker/blender_flip_proof.py bakes a 0.8 m cube of liquid falling in
-# a 2 m domain through the add-on's command-line bake and exits non-zero unless every frame has a surface, the liquid
-# keeps its volume within 5% while it falls, then lands and spreads; its FLIP_PROOF line is kept.
-if grep -qx flip_fluids_addon /tmp/blext.built; then
-  su agent -s /bin/bash -c "cd /tmp/blextsmoke && HOME=/work/home TMPDIR=/work/tmp $BLENDER -b --factory-startup --disable-autoexec -noaudio \
-    --python-exit-code 3 --python /opt/render/render/worker/blender_extensions.py --python /opt/render/render/worker/blender_flip_proof.py \
-    -- --extensions '[\"flip_fluids_addon\"]' --cache /tmp/blextsmoke/flip/cache" >/tmp/blextsmoke/flip.log 2>&1 \
-    && grep -q '^FLIP_PROOF ' /tmp/blextsmoke/flip.log \
-    || { tail -n 20 /tmp/blextsmoke/flip.log >&2; render_fail "flip_fluids_addon did not bake a falling block of liquid that keeps its volume"; }
-  grep '^FLIP_PROOF ' /tmp/blextsmoke/flip.log
-fi
-rm -rf /tmp/blext.tsv /tmp/blext.built /tmp/blextsmoke
+rm -rf /tmp/blext.tsv /tmp/blextsmoke
 fi
 # Each pack's image lines, as root in this shell: what its rows need of the image beyond the core tools.
 for lines in /opt/render/packs/*/image.sh; do
@@ -1644,6 +1762,58 @@ render_record_weight motion-library 1 "CC0-1.0 AND LicenseRef-CMU-Mocap" images/
 chmod -R a+rX /opt/tools/motion
 rm -rf /tmp/motion_dl
 echo "the motion library: $motion_clips clips, $(du -sh /opt/tools/motion | cut -f1)"
+
+# The people tools' Kokoro voice (21 Dec 2026; Rhubarb, which face.visemes' audio also uses, is in the light
+# set below). With the revision left empty, the image carries no Kokoro and audio.speak.cpu refuses NOT_IN_IMAGE.
+# misaki's English extra asks for phonemizer-fork and espeakng-loader, which load GPL espeak-ng into the Python process.
+# Neither is installed (an override no platform meets, checked after the install): kokoro_speak.py runs the
+# distribution's espeak-ng program on its own instead.
+echo "== Kokoro-82M (audio.speak.cpu): its own venv on the pinned CPU PyTorch, the model at a pinned commit"
+KOKORO_VERSION=0.9.4
+KOKORO_PIN_TIME=2026-12-12T00:00:00Z
+KOKORO_REVISION="f3ff3571791e39611d31c381e3a41a3af07b4987"
+KOKORO_SHA256=496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4
+KOKORO_VOICES="af_heart af_bella af_nicole af_sarah af_sky am_adam am_michael am_fenrir am_puck bf_emma bf_isabella bm_george bm_lewis bm_fable"
+if [ -n "$KOKORO_REVISION" ] && [ "$(uname -m)" = "x86_64" ]; then
+  uv venv --python "$RENDER_PYTHON" /opt/tools/kokoro
+  mkdir -p /tmp/wheels
+  curl -fsSL --retry 5 --retry-all-errors -o "/tmp/wheels/$TORCH_WHEEL" "https://download.pytorch.org/whl/cpu/${TORCH_WHEEL/+/%2B}"
+  echo "$TORCH_SHA256  /tmp/wheels/$TORCH_WHEEL" | sha256sum -c --strict --quiet - || render_fail "the PyTorch CPU wheel is not the pinned file"
+  apt_install espeak-ng
+  # kokoro imports attr without declaring it: it came with phonemizer-fork, which is left out here.
+  printf "%s ; sys_platform == 'never'\n" phonemizer-fork espeakng-loader > /tmp/kokoro_overrides.txt
+  UV_EXCLUDE_NEWER="$KOKORO_PIN_TIME" uv pip install --python /opt/tools/kokoro/bin/python --overrides /tmp/kokoro_overrides.txt "/tmp/wheels/$TORCH_WHEEL" "kokoro==${KOKORO_VERSION}" "attrs==26.1.0" "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl"
+  rm -rf /tmp/wheels /tmp/kokoro_overrides.txt
+  /opt/tools/kokoro/bin/python -I -c 'import importlib.util as u, sys; sys.exit(any(u.find_spec(m) for m in ("phonemizer", "espeakng_loader")))' \
+    || render_fail "the Kokoro venv holds phonemizer or espeakng_loader, which load GPL espeak-ng in process"
+  mkdir -p /opt/tools/kokoro/model
+  KOKORO_REVISION="$KOKORO_REVISION" KOKORO_VOICES="$KOKORO_VOICES" /opt/tools/kokoro/bin/python -I - <<'PY_KOKORO' || render_fail "the Kokoro-82M files did not download at the pinned commit"
+import os
+from huggingface_hub import hf_hub_download
+files = ["config.json", "kokoro-v1_0.pth"] + [f"voices/{v}.pt" for v in os.environ["KOKORO_VOICES"].split()]
+for name in files:
+    hf_hub_download("hexgrad/Kokoro-82M", name, revision=os.environ["KOKORO_REVISION"], local_dir="/opt/tools/kokoro/model")
+PY_KOKORO
+  echo "$KOKORO_SHA256  /opt/tools/kokoro/model/kokoro-v1_0.pth" | sha256sum -c --strict --quiet - || render_fail "the Kokoro-82M weights are not the pinned file"
+  printf '{"script": "/tmp/kokoro_smoke.json"}' > /tmp/kokoro_params.json
+  printf '{"lines": [{"text": "You can look it up on Wikipedia."}, {"text": "You can look it up on Wikipedia.", "voice": "bf_emma"}]}' > /tmp/kokoro_smoke.json
+  (cd /tmp && HF_HUB_OFFLINE=1 /opt/tools/kokoro/bin/python -I /opt/render/render/worker/kokoro_speak.py /tmp/kokoro_params.json /opt/tools/kokoro/model) \
+    || render_fail "Kokoro-82M did not speak its smoke line"
+  # Wikipedia is in neither of misaki's word lists: espeak-ng spelled it, and whisper must hear it in both accents
+  jq -e '.outside_lexicon.Wikipedia | length > 4' /tmp/out/report.json > /dev/null || render_fail "Kokoro-82M's word outside the lexicon was not spelled out by espeak-ng"
+  for n in 01 02; do
+    ffmpeg -v error -y -i "/tmp/out/line_${n}_take_01.wav" -ar 16000 "/tmp/out/heard_$n.wav" || render_fail "Kokoro-82M wrote no smoke line $n"
+    heard="$(/opt/tools/bin/whisper-cli -m /opt/tools/models/ggml-small.bin -f "/tmp/out/heard_$n.wav" -nt 2>/dev/null)"
+    grep -qi 'look it up on wikipedia' <<<"$heard" || render_fail "Kokoro-82M's smoke line $n was heard as: ${heard:0:200}"
+  done
+  rm -rf /tmp/out /tmp/kokoro_params.json /tmp/kokoro_smoke.json
+  render_record_pip /opt/tools/kokoro/bin/python kokoro Apache-2.0
+  render_record_pip /opt/tools/kokoro/bin/python misaki Apache-2.0
+  render_record_weight kokoro-82m "$KOKORO_REVISION" Apache-2.0 "https://huggingface.co/hexgrad/Kokoro-82M" /opt/tools/kokoro/model/kokoro-v1_0.pth
+  chmod -R a+rX /opt/tools/kokoro
+else
+  echo "kokoro: no pinned model commit (or not x86_64): left out"
+fi
 
 case "${RENDER_LIGHT_SET:-}" in 0|1) ;; *) render_fail "RENDER_LIGHT_SET is '${RENDER_LIGHT_SET:-}', not 0 or 1 (carries.env)" ;; esac
 # Wave two (RENDER_WAVE2=1): more tools of the same kind, one include file per group in images/open/wave2/, each defining
@@ -1715,6 +1885,13 @@ if [ "$RENDER_LIGHT_SET" = 1 ]; then
   render_record_pip /opt/tools/gfx/bin/python networkx BSD-3-Clause
   render_record_pip /opt/tools/gfx/bin/python jsonschema MIT
   render_record_pip /opt/tools/gfx/bin/python tomlkit MIT
+  light_hold /opt/tools/gfx/bin/python /tmp/light/structure.held
+  UV_EXCLUDE_NEWER="$STRUCTURE_PIN_TIME" uv pip install --python /opt/tools/gfx/bin/python --no-deps "PyNiteFEA==${PYNITE_VERSION}" "prettytable==${PRETTYTABLE_VERSION}" "wcwidth==${WCWIDTH_VERSION}"
+  light_held /opt/tools/gfx/bin/python /tmp/light/structure.held
+  /opt/tools/gfx/bin/python -I -c 'from Pynite import FEModel3D; FEModel3D()' || render_fail "PyNite does not import in the graphics venv"
+  render_record_pip /opt/tools/gfx/bin/python PyNiteFEA MIT
+  render_record_pip /opt/tools/gfx/bin/python prettytable BSD-3-Clause
+  render_record_pip /opt/tools/gfx/bin/python wcwidth MIT
   UV_EXCLUDE_NEWER="$FMU_PIN_TIME" uv pip install --python /opt/tools/gfx/bin/python --no-deps "fmpy==${FMPY_VERSION}" "lark==1.3.1" "msgpack==1.2.4" "jinja2==3.1.6" "markupsafe==3.0.4"
   render_record_pip /opt/tools/gfx/bin/python fmpy BSD-2-Clause
   render_record_pip /opt/tools/gfx/bin/python pyyaml MIT
@@ -1743,7 +1920,13 @@ if [ "$RENDER_LIGHT_SET" = 1 ]; then
   if [ "$RENDER_ARCH" = amd64 ]; then
     UV_EXCLUDE_NEWER="$TOOLKIT_PIN_TIME" uv pip install --python /opt/tools/gfx/bin/python --no-deps "poselib==${POSELIB_VERSION}"
     render_record_pip /opt/tools/gfx/bin/python poselib BSD-3-Clause
+    # The hash file is a constraint (-c): uv takes the hash from it for the package the line names, and refuses a name
+    # beside -r because that name carries no hash of its own.
+    printf 'pysplishsplash==%s --hash=sha256:%s\n' "$PYSPLISHSPLASH_VERSION" "$PYSPLISHSPLASH_SHA256" > /tmp/light/sph.txt
+    UV_EXCLUDE_NEWER="$SPH_PIN_TIME" uv pip install --python /opt/tools/gfx/bin/python --no-deps --require-hashes -c /tmp/light/sph.txt "pysplishsplash==${PYSPLISHSPLASH_VERSION}"
+    render_record_pip /opt/tools/gfx/bin/python pysplishsplash MIT
   else
+    echo "no SPlisHSPlasH on $RENDER_ARCH: ${PYSPLISHSPLASH_VERSION} has no Linux arm64 wheel, so fluid.sph refuses NOT_IN_IMAGE here"
     echo "no PoseLib on $RENDER_ARCH: release ${POSELIB_VERSION} has no Linux arm64 wheel and no source package, so image.camera_pose refuses NOT_IN_IMAGE here"
   fi
   light_held /opt/tools/gfx/bin/python /tmp/light/toolkits.held
@@ -1796,13 +1979,23 @@ trossen_wx250s google-deepmind/mujoco_menagerie c78175e250ba36b0c131b8886bdce64e
 hello_robot_stretch_3 google-deepmind/mujoco_menagerie c78175e250ba36b0c131b8886bdce64eb77bb22a hello_robot_stretch_3 Apache-2.0 hello_robot_stretch_3/LICENSE stretch.xml
 unitree_h1 google-deepmind/mujoco_menagerie c78175e250ba36b0c131b8886bdce64eb77bb22a unitree_h1 BSD-3-Clause unitree_h1/LICENSE h1.xml
 unitree_go1 google-deepmind/mujoco_menagerie c78175e250ba36b0c131b8886bdce64eb77bb22a unitree_go1 BSD-3-Clause unitree_go1/LICENSE go1.xml
+unitree_g1 google-deepmind/mujoco_menagerie c78175e250ba36b0c131b8886bdce64eb77bb22a unitree_g1 BSD-3-Clause unitree_g1/LICENSE g1_with_hands.xml
+universal_robots_ur5e google-deepmind/mujoco_menagerie c78175e250ba36b0c131b8886bdce64eb77bb22a universal_robots_ur5e BSD-3-Clause universal_robots_ur5e/LICENSE ur5e.xml
+robotiq_2f85 google-deepmind/mujoco_menagerie c78175e250ba36b0c131b8886bdce64eb77bb22a robotiq_2f85 BSD-2-Clause robotiq_2f85/LICENSE 2f85.xml
+robotstudio_so101 google-deepmind/mujoco_menagerie c78175e250ba36b0c131b8886bdce64eb77bb22a robotstudio_so101 Apache-2.0 robotstudio_so101/LICENSE so101.xml
 adroit_hand Farama-Foundation/Gymnasium-Robotics 600a0b425b5a8df64927c88feb9f8b36d9bfeeb6 gymnasium_robotics/envs/assets/adroit_hand MIT LICENSE -
+playground_policies google-deepmind/mujoco_playground 34f0cd4029b05e2d9b724d6b413b8fe653dd7604 rss2025/mujoco_playground/experimental/sim2sim/onnx Apache-2.0 LICENSE -
 nv_ant isaac-sim/IsaacGymEnvs aeed298638a1f7b5421b38f5f3cc2d1079b6d9c3 assets/mjcf BSD-3-Clause LICENSE.txt nv_ant.xml
 myo_elbow MyoHub/myo_sim 5cd36ee4d823bced6cbd7c02424458ed0fefb2b2 myo_sim/models/legacy/elbow Apache-2.0 LICENSE myoelbow_1dof6muscles.xml
 myo_models MyoHub/myo_sim 5cd36ee4d823bced6cbd7c02424458ed0fefb2b2 myo_sim/models Apache-2.0 LICENSE -
 ROBOT_MODELS
   rm -rf /tmp/robot-src
   chmod -R a+rX /opt/tools/share/robot-models
+  # Loaded as env.rollout loads them: worker/robot_model_proof.py puts the real Panda and UR5e in a package's scene, and each
+  # must keep the integrator its file asks for and hold still at home (23 Dec 2026: the Panda swung 2.5 mm without it).
+  ROBOT_PROOF="$(/opt/tools/gfx/bin/python -I /opt/render/render/worker/robot_model_proof.py 2>/tmp/robot-proof.err)" \
+    || render_fail "a real robot model does not run as its file asks: $(tail -c 600 /tmp/robot-proof.err)"
+  echo "$ROBOT_PROOF"; rm -f /tmp/robot-proof.err
   # One MuJoCo: no second simulator or renderer binding rides in with the assets.
   bad="$(uv pip freeze --python /opt/tools/gfx/bin/python | grep -Ei '^(mujoco-mjx|mujoco-python-viewer|dm-control|pybullet|numba|opencv-python)==' || true)"
   [ -z "$bad" ] || render_fail "the gfx venv holds a second simulator or robosuite's runtime: $bad"
@@ -2129,6 +2322,7 @@ VCSL
   if [ "$RENDER_FFMPEG" = source ]; then
   ENC_ROOTS="/opt/tools/venv /opt/tools/gfx /opt/tools/ml /opt/tools/manim /opt/tools/gltf"
   [ ! -d /opt/tools/cad ] || ENC_ROOTS+=" /opt/tools/cad"
+  [ ! -d /opt/tools/gmsh ] || ENC_ROOTS+=" /opt/tools/gmsh"
   [ "$RENDER_WAVE2" = 0 ] || ENC_ROOTS+=" /opt/tools/vendor /opt/tools/svgo /opt/tools/vex /opt/tools/chirp /opt/tools/mlt /opt/tools/imagemagick /opt/tools/gltfpack /opt/tools/kiln /opt/tools/mve"
   # shellcheck disable=SC2086  # one folder per word
   ENC="$(find $ENC_ROOTS -type f \( -name '*.so' -o -name '*.so.*' -o -name '*.node' \) \
@@ -2265,7 +2459,7 @@ EOF
 chmod 755 /tmp/bsmoke/run.sh
 RSS_BLENDER="$(render_peak_rss_mib su agent -s /bin/bash /tmp/bsmoke/run.sh)"
 [ -s /tmp/bsmoke/frame_0001.png ] || render_fail "blender rendered no CPU Cycles frame"
-# A world writer's render in a session reloads a changed file before it draws (Bell, 10 Dec 2026): the session's own
+# A world writer's render in a session reloads a changed file before it draws (10 Dec 2026): the session's own
 # render_one, in this Blender, as worker/session_reload_check.py drives it.
 su agent -s /bin/bash -c "cd /tmp/bsmoke && HOME=/work/home TMPDIR=/work/tmp $BLENDER -b --factory-startup --disable-autoexec -noaudio \
   --python-exit-code 3 --python /opt/render/render/worker/session_reload_check.py -- /tmp/bsmoke" >/tmp/bsmoke/reload.log 2>&1 \
@@ -2292,16 +2486,19 @@ jq -n --arg skip "$RENDER_SMOKE_SKIP ${RENDER_SMOKE_SKIP_MORE:-}" --arg video "$
   > /tmp/toolsmoke/flavour.json
 chmod a+r /tmp/toolsmoke/flavour.json
 cat > /tmp/toolsmoke/smoke.py <<'PY'
-import hashlib, json, math, os, pathlib, shutil, struct, subprocess, sys, time, types, zipfile
+import hashlib, json, math, os, pathlib, re, shutil, struct, subprocess, sys, time, types, zipfile
 sys.path.insert(0, "/opt/render")
 from render import ops, protocol
 
 ROOT = pathlib.Path("/tmp/toolsmoke")
 FFMPEG = "/usr/bin/ffmpeg"
 FLAVOUR = json.loads((ROOT / "flavour.json").read_text())
-# Ops whose weights are in no image (images/weights/*.json name them): pulled on a machine's first call, so no bake
-# runs their cases; a live call proves them once the set is mirrored (docs/weights-on-demand.md).
+# Ops whose weights are in no image (images/weights/*.json name them): pulled on a machine's first call. The bake runs
+# the cases of the sets it fetched for this smoke (SMOKE_WEIGHTS below); a live call proves the others once their set is
+# mirrored (docs/weights-on-demand.md).
+WEIGHTS_ROOT = os.environ.get("RENDER_WEIGHTS_DIR", "/opt/render/weights")
 NEEDS_WEIGHTS = {op for m in sorted((pathlib.Path(ops.__file__).parent / "images" / "weights").rglob("*.json"))
+                 if not os.path.isdir(os.path.join(WEIGHTS_ROOT, m.stem))
                  for op in json.loads(m.read_text()).get("operations", [])}
 # The Real2Sim cases' room (robo-real2sim, 10 Dec 2026), drawn by the tool venv (NumPy, OpenCV, OpenEXR): a 0.4 m box on a
 # floor from three cameras with known truth. r2s_cameras.json and r2s_points.ply are a camera solve at half the metric
@@ -2744,6 +2941,17 @@ def fixture(folder):
     sh(FFMPEG, "-y", "-v", "error", "-f", "lavfi", "-i", "testsrc2=duration=1:size=320x240:rate=10,format=yuva420p",
        "-c:v", "libvpx-vp9", "-pix_fmt", "yuva420p", "-auto-alt-ref", "0", "-b:v", "0", "-crf", "20", str(f / "plate.webm"))
     (f / "pose.json").write_text('{"camera":{"model":"PINHOLE","width":640,"height":480,"params":[800,800,320,240]},"points2d":[[130.763,9.504],[218.168,55.637],[130.763,428.588],[218.168,390.843],[569.801,-32.715],[569.268,29.582],[569.801,463.13],[569.268,412.16]],"points3d":[[-1.0,-1.0,-0.5],[-1.0,-1.0,0.5],[-1.0,1.0,-0.5],[-1.0,1.0,0.5],[1.0,-1.0,-0.5],[1.0,-1.0,0.5],[1.0,1.0,-0.5],[1.0,1.0,0.5]]}')
+    # structure.collapse's plain-concrete frame, two storeys on one bay, with a corner column gone at the start
+    (f / "collapse.json").write_text(json.dumps({"frame": {"storeys": 2, "bays": [1, 1], "material": "concrete", "floor_load_kpa": 3},
+                                                 "triggers": {"remove": {"names": ["column_0_0_0"]}}}))
+    # ... and a small brick wall a ball breaks in the first quarter second: its dust is the late-starting smoke case below
+    (f / "wall.json").write_text(json.dumps({"wall": {"length_m": 1.6, "height_m": 1.2}, "triggers": {"impact": {
+        "radius_m": 0.2, "mass_kg": 150, "pos": [0, -0.9, 0.8], "vel": [0, 7, 0]}}}))
+    # volume.vdb's grids: a plume over two frames, its densest cell 1 on the second
+    sh(protocol.IMAGE_TOOLS["python.gfx"], "-I", "-c",
+       "import numpy as np, sys; g = np.linspace(-1, 1, 33); x, y, z = np.meshgrid(g, g, g, indexing='ij'); "
+       "d = np.exp(-6 * (x * x + y * y)) * (z < 0.5); np.savez(sys.argv[1], density=np.stack([d / 2, d]).astype('f4'), "
+       "temperature=np.stack([d, d]).astype('f4') * 900)", str(f / "plume.npz"))
     # blender.rigid_drop's pieces: two 10 cm cubes, one object each, side by side.
     (f / "piece.obj").write_text("".join(f"o cube{k}\n" + "".join(f"v {x + 0.3 * k} {y} {z}\n" for x in (0, .1) for y in (0, .1) for z in (0, .1))
                                          + "".join(f"f {' '.join(str(8 * k + i) for i in face)}\n" for face in ((1, 3, 4, 2), (5, 6, 8, 7), (1, 2, 6, 5), (3, 7, 8, 4), (1, 5, 7, 3), (2, 4, 8, 6))) for k in range(2)))
@@ -2774,6 +2982,7 @@ def fixture(folder):
             "schema": "render.consent.v1", "project": "image smoke", "document": "the image's own check files",
             "disclosure": True, **dict.fromkeys(roles, True),
             "inputs": {k: hashlib.sha256((f / v).read_bytes()).hexdigest() for k, v in inputs.items()}}))
+    consent("reference_consent.json", ("face_rights", "performance_rights", "non_deceptive"), video="clip.mp4", recording="speech.wav")
     consent("clone_consent.json", ("voice_owner", "script_rights", "non_deceptive"), voice="speech.wav", text="speech.txt")
     # The older people operations take the same record, bound to their own inputs.
     consent("replace_consent.json", ("face_rights", "target_rights", "non_deceptive"), video="clip.mp4", replacement="plate.webm")
@@ -2905,6 +3114,25 @@ def fixture(folder):
         "walls": [{"box": [0.3, 0, 0.32, 0.355]}, {"box": [0.3, 0.395, 0.32, 0.605]}, {"box": [0.3, 0.645, 0.32, 1]}],
         "sources": [{"line": [0.12, 0, 0.12, 1], "frequency": 20}], "screen": {"x": 0.87},
         "check": {"kind": "double_slit", "d": 0.25, "L": 0.56}}))
+    # fluid.sph: a 150 ml cup tipped over a bowl in 3 s by a recorded MuJoCo motion (a slide and a hinge). Hosted, 23 Dec 2026:
+    # 142 ml land in the bowl; tipped in 0.8 s from 8 cm higher, half of the liquid flies past it.
+    (f / "pour.xml").write_text('<mujoco><worldbody><body name="hand" pos="0.035 0 0.184"><joint name="lift" type="slide" '
+        'axis="0 0 1"/><joint name="tilt" type="hinge" axis="0 1 0"/><geom type="box" size=".02 .02 .02"/>'
+        '<body name="mug" pos="-0.035 0 -0.104"><geom type="cylinder" size=".039 .052" pos="0 0 .052"/></body>'
+        '</body></worldbody></mujoco>')
+    sh(protocol.IMAGE_TOOLS["python.gfx"], "-I", "-c",
+       "import sys, numpy as np; t = np.arange(0, 4.01, 0.02); a = np.radians(110) * np.clip((t - 0.1) / 3, 0, 1)\n"
+       "np.savez(sys.argv[1], t=t, qpos=np.c_[np.zeros(len(t)), a][None], qvel=np.zeros((1, len(t), 2)))", str(f / "pour.npz"))
+    (f / "pour.fluid.json").write_text(json.dumps({"schema": "render.fluid_scene.v1", "domain": [-0.1, -0.1, 0, 0.22, 0.1, 0.42],
+        "bodies": [{"name": "mug", "shape": "cup", "radius": 0.035, "height": 0.1, "body": "mug"},
+                   {"name": "bowl", "shape": "bowl", "radius": 0.08, "height": 0.07, "pos": [0.09, 0, 0]}],
+        "fluid": [{"in": "mug", "volume_ml": 150}]}))
+    # softbody.mpm: a knife through a block of soft fruit, off its middle
+    (f / "slice.soft.json").write_text(json.dumps({"schema": "render.soft_scene.v1", "domain": [-0.05, -0.05, 0, 0.05, 0.05, 0.08],
+        "objects": [{"name": "fruit", "shape": "box", "size": [0.05, 0.04, 0.03], "material": "fruit"}],
+        "tools": [{"name": "knife", "shape": "box", "size": [0.002, 0.08, 0.05], "friction": 0.05, "cuts": True,
+                   "path": [{"t": 0, "pos": [0.005, 0, 0.035]}, {"t": 0.25, "pos": [0.005, 0, 0]}, {"t": 0.27, "pos": [0.005, 0, 0]},
+                            {"t": 0.4, "pos": [0.005, 0, 0.045]}]}]}))
     # points.grid: a two-step stair as an ascii .ply, binned into a heightfield
     (f / "stairs.ply").write_text("ply\nformat ascii 1.0\nelement vertex 400\nproperty float x\nproperty float y\n"
         "property float z\nend_header\n" + "".join(f"{x * 0.05:.3f} {y * 0.05:.3f} {0.15 if x >= 10 else 0.0:.3f}\n"
@@ -3112,6 +3340,17 @@ def fixture(folder):
     (f / "plate.py").write_text("from build123d import *\nwith BuildPart() as p:\n    Box(40, 20, 10)\n"
                                 "    with Locations((10, 0, 0)):\n        Hole(2)\n"
                                 "    fillet(p.edges().filter_by(Axis.Z), 2)\nresult = p\n")
+    # structure.frame's cantilever (a 2 m steel bar, 20 x 40 mm, 100 N at its tip: PL^3/3EI = 12.5 mm), and fea.solve's
+    # problem on cad.build's plate: clamped at one end, pulled at the other with 10 MPa.
+    (f / "cantilever.json").write_text(json.dumps({
+        "nodes": {"A": [0, 0, 0], "B": [2, 0, 0]}, "supports": {"A": "fixed"}, "gravity": 0,
+        "materials": {"steel": {"young": 200e9, "poisson": 0.3, "density": 7850, "yield": 250e6}},
+        "sections": {"bar": {"shape": "rect", "b": 0.02, "h": 0.04}},
+        "members": [{"name": "beam", "i": "A", "j": "B", "section": "bar", "material": "steel"}],
+        "loads": [{"node": "B", "force": [0, 0, -100]}]}))
+    (f / "pull.json").write_text(json.dumps({
+        "kind": "static", "material": {"young": 200e9, "poisson": 0.3, "density": 7850, "yield": 250e6},
+        "fixes": [{"where": {"x": -0.02}}], "loads": [{"where": {"x": 0.02}, "pressure": -1e7}]}))
     # mesh.collision's mesh: an L bracket as two overlapping boxes in one OBJ (3 x 1 x 1 and 1 x 1 x 3 units, sharing a
     # 1 x 1 x 1 corner), which the op unites into one solid of 5 cubic units and splits into at least two convex hulls.
     corners = [(0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0), (0, 0, 1), (1, 0, 1), (1, 1, 1), (0, 1, 1)]
@@ -3418,6 +3657,36 @@ def fixture(folder):
                                '<geom name="tip" type="capsule" fromto="0 0 0 0.3 0 0" size="0.02" mass="1"/>'
                                '</body></body></worldbody><actuator><motor name="m" joint="shoulder" '
                                'ctrlrange="-1 1" gear="20"/></actuator></mujoco>\n')
+    # that arm put into a room by robot.place, then moved there by robot.move; its range read in radians, since
+    # MuJoCo's degrees leave the joint above 2.5 degrees of travel and both cases outside it
+    (f / "arm_rad.xml").write_text((f / "arm.xml").read_text().replace('<worldbody>', '<compiler angle="radian"/><worldbody>'))
+    (f / "room.xml").write_text('<mujoco model="room"><worldbody><geom name="floor" type="plane" size="2 2 0.1"/>'
+                                '<body name="shelf" pos="0.4 0 0.1"><geom type="box" size="0.1 0.2 0.1"/></body></worldbody></mujoco>')
+    (f / "arm_place.json").write_text(json.dumps({"tool": {"body": "upper", "pos": [0.3, 0, 0]}, "base": {"x": [-1, 0]},
+                                                  "targets": [{"name": "low", "pos": [0.3866, 0, 0.4613]}]}))
+    (f / "arm_moves.json").write_text(json.dumps({"tool": {"site": "tip_site"}, "steps": [
+        {"name": "down", "joints": {"shoulder": 0.5}}]}))
+    (f / "arm_site.xml").write_text((f / "arm_rad.xml").read_text().replace('size="0.02" mass="1"/>', 'size="0.02" mass="1"/><site name="tip_site" pos="0.3 0 0"/>'))
+    # robot.walk's G1: the pinned model without its meshes, since its masses are written out and its soles are spheres
+    g1 = pathlib.Path("/opt/tools/share/robot-models/unitree_g1/g1.xml")
+    if g1.is_file():
+        (f / "g1_plain.xml").write_text(re.sub(r'<(?:geom|mesh)\b[^>]*\b(?:mesh|file)="[^>]*/>', "", g1.read_text()))
+    (f / "g1_walk.json").write_text(json.dumps({"steps": 5, "forward": 0.5}))
+    (f / "g1_pose.json").write_text(json.dumps({"poses": [{"id": "stand", "clip": "cmu.82_08", "at_s": 0.5}]}))
+    # a kitchen for physics.compose, a held cup for task.check, and a box on a ramp for contact.drake
+    (f / "kitchen_scene.json").write_text(json.dumps({"drive_joints": True, "fixtures": [
+        {"kind": "counter", "name": "counter"}, {"kind": "fridge", "name": "fridge", "pos": [1.1, 0]},
+        {"kind": "microwave", "name": "oven", "on": "counter.top"}], "objects": [{"kind": "mug", "name": "mug", "on": "fridge.level1"}]}))
+    (f / "held.xml").write_text('<mujoco><worldbody><body name="left" pos="-0.05 0 0.5"><geom type="box" size="0.01 0.02 0.03"/></body>'
+                                '<body name="right" pos="0.05 0 0.5"><geom type="box" size="0.01 0.02 0.03"/></body>'
+                                '<body name="cup"><freejoint/><geom type="box" size="0.0401 0.03 0.05"/></body></worldbody></mujoco>')
+    (f / "held.json").write_text(json.dumps({"time": 0, "qpos": [0, 0, 0.5, 1, 0, 0, 0]}))
+    (f / "held_goal.json").write_text(json.dumps({"goal": {"and": [{"is": "grasped", "a": "cup", "fingers": ["left", "right"]},
+                                                                   {"is": "upright", "a": "cup"}]}}))
+    (f / "ramp.xml").write_text('<mujoco><worldbody><body name="ramp" pos="0 0 -0.05"><geom type="box" size="1 0.5 0.05"/></body>'
+                                '<body name="box" pos="0 0 0.02"><freejoint/><geom type="box" size="0.05 0.05 0.02" mass="0.5"/></body>'
+                                '</worldbody></mujoco>')
+    (f / "ramp_scene.json").write_text(json.dumps({"surface": {"friction": 0.5}, "slide": {"body": "box", "on": "ramp"}}))
     (f / "arm_limits.json").write_text(json.dumps({"clearance": [{"a": "tip", "b": "base_box", "min_m": 0.01}],
                                                    "motors": [{"joint": "shoulder", "stall_torque": 1.0,
                                                                "no_load_speed": 50, "ratio": 20}]}))
@@ -3449,6 +3718,12 @@ def fixture(folder):
     said = [{"word": "hello", "start": 0.0, "end": 0.4}, {"word": "big", "start": 0.45, "end": 0.7},
             {"word": "world", "start": 0.9, "end": 1.4}]
     (f / "words.json").write_text(json.dumps({"words": said, "segments": [{"text": "hello big world", "words": said}]}))
+    # motion.gesture's cues and face.expression's keys (the people tools, on step.bvh's figure)
+    (f / "gesture_cues.json").write_text(json.dumps({"cues": [{"at_s": 0.0, "gesture": "wave_right"}]}))
+    # one line for audio.speak.cpu
+    (f / "kokoro_lines.json").write_text(json.dumps({"lines": [{"text": "The kettle is on the stove."}]}))
+    (f / "expression_keys.json").write_text(json.dumps({"seconds": 2.0, "keys": [{"at_s": 0.0, "expression": "neutral"},
+                                                                               {"at_s": 0.5, "expression": "joy"}]}))
 
 
 #: interactive.play's engines that only an image's own bake proves (the worker's tool_run.BAKE_PROVEN_ENGINES, their one
@@ -3460,7 +3735,11 @@ from render.worker.tool_run import BAKE_PROVEN_ENGINES
 
 # NEEDS_WEIGHTS: a case whose weight set (images/weights/<set>.json) is pulled on demand runs only on a machine that
 # already holds the set, and is skipped until the set is mirrored. No image carries these weights.
-WEIGHTS_ROOT = os.environ.get("RENDER_WEIGHTS_DIR", "/opt/render/weights")
+def installed(path):
+    """Whether this image holds a program or package (a glob under /opt/tools): its case runs only there. Imported away
+    from an image (preflight.smoke_scope, which writes images/proven/), every case counts: else the record of a proven
+    image leaves out what the bake ran (cad.build and mesh.collision, 21 Dec 2026)."""
+    return __name__ != "__main__" or any(pathlib.Path("/").glob(path.lstrip("/")))
 
 
 def mirrored(name):
@@ -3548,6 +3827,12 @@ CASES = [
     ("points.grid", {"points": "stairs.ply", "cell_m": 0.05}, ["stairs.ply"],
      ["rows.npz", "measures.json", "report.json", "hfield.bin", "hfield.png", "hfield.xml"]),
     ("tactile.patch", {"contacts": "press.contacts.json"}, ["press.contacts.json"], ["rows.npz", "measures.json", "report.json"]),
+    ("softbody.mpm", {"scene": "slice.soft.json", "seconds": 0.5, "cell": 0.005}, ["slice.soft.json"],
+     ["particles.npz", "measures.json", "report.json", "tools/knife.obj"]),
+    # fluid.sph where the image carries SPlisHSPlasH (amd64: the release has no Linux arm64 wheel).
+    *([("fluid.sph", {"scene": "pour.fluid.json", "seconds": 4, "trace": "pour.npz", "model": "pour.xml"},
+        ["pour.fluid.json", "pour.npz", "pour.xml"], ["particles.npz", "measures.json", "report.json", "bodies/mug.obj"])]
+      if installed("/opt/tools/gfx/lib/python3*/site-packages/pysplishsplash*.so") else []),
 
     ("vehicle.run", {"vehicle": "vehicle.json", "steps": 500, "count": 2, "export_row": 0},
      ["vehicle.json"], ["rows.npz", "measures.json", "report.json", "cache/tracks.json"]),
@@ -3562,11 +3847,20 @@ CASES = [
                        "impactor_mass": 2, "impactor_pos": [0.8, 0, 0.1], "impactor_vel": [-5, 0, 0]},
      [], ["fracture.xml", "pieces.json", "report.json", "pieces/piece_000.obj"]),
     ("mesh.fracture", {"mesh": "tetra.obj", "pieces": 6}, ["tetra.obj"], ["fracture.xml", "pieces.json", "report.json"]),
+    ("structure.collapse", {"structure": "collapse.json", "frames": 48}, ["collapse.json"],
+     ["collapse.glb", "tracks.json", "breaks.json", "dust.json", "scene.py", "model.xml", "rows.npz", "report.json"]),
+    # ... and the wall, whose own scene then renders with its dust: smoke that starts after frame 1, and crumbs
+    ("structure.collapse", {"structure": "wall.json", "frames": 24, "crumbs": 40}, ["wall.json"],
+     ["collapse.glb", "tracks.json", "breaks.json", "dust.json", "scene.py", "model.xml", "rows.npz", "report.json"]),
+    ("blender.render", {"script": "collapse_scene.py", "smoke": True, "frame_start": 24, "frame_end": 24, "samples": 4,
+                        "resolution_x": 160, "resolution_y": 90},
+     ["collapse_scene.py", "collapse.glb", "tracks.json", "dust.json"], ["frame_0024.png", "smoke.json"]),
     # heat.grid sweeps a chip's power on an aluminium plate and draws frames; line.flow runs a two-station shift
     ("heat.grid", {"heat": "heat.json", "duration": 60, "samples": 10, "vary": "power", "target": "0", "values": [0.5, 1.0],
                    "frames": True}, ["heat.json"], ["rows.npz", "measures.json", "report.json", "frames/frame_000.png"]),
     ("line.flow", {"line": "line.json", "count": 2, "export_row": 0}, ["line.json"],
      ["rows.npz", "measures.json", "report.json", "events.json"]),
+    ("line.flow", {"line": "line.json"}, ["line.json"], ["rows.npz", "measures.json", "report.json"]),
     # orbit.transfer plans a sat-to-station transfer; orbit.tle seeds a run from a TLE; mjcf.conveyor writes a belt;
     # measure.clearance checks an arm against a fence and an operator zone
     ("orbit.transfer", {"orbit": "orbit2.json", "body": "sat", "target": "station", "tof_values": [1500, 2500, 3500],
@@ -3621,6 +3915,10 @@ CASES = [
     # image.depth_layers with a given depth (mask.png: the left half near) and the edge-carried plate: no model needed.
     ("image.depth_layers", {"image": "still.png", "depth": "mask.png", "layers": 2, "plate_fill": "edge", "reveal": 8},
      ["still.png", "mask.png"], ["layer_00.png", "layer_01.png", "depth.png", "report.json"]),
+    # image.camera_move slides past still.png with mask.png as its depth, the fill carried: a ten-frame clip, no LaMa needed
+    ("image.camera_move", {"image": "still.png", "depth": "mask.png", "move": "slide_left", "seconds": 0.5, "fps": 20,
+                           "width": 320, "height": 256, "fill": "carry", "keep_layers": True},
+     ["still.png", "mask.png"], ["move.mp4", "depth.png", "behind.png", "report.json"]),
     # image.pixel_clean recovers both frames' 32 x 24 grid as one grid and one palette (checked below)
     ("image.pixel_clean", {"frames": ["pix1.png", "pix2.png"]}, ["pix1.png", "pix2.png"],
      ["frames/0001.png", "frames/0002.png", "preview.png", "pixel.json"]),
@@ -3734,6 +4032,7 @@ CASES = [
     ("music.render", {}, ["s.region.json", "lead.surge.json"], ["render.wav", "score.mid", "report.json"]),
     ("sound.resample", {"audio": "tone.wav", "semitones": 12, "slice": "grid", "bpm": 120, "grid_beats": "1/4"}, ["tone.wav"],
      ["resampled.wav", "instrument.sfz", "slices.json"]),
+    ("sound.resample", {"audio": "tone.wav", "slice": "none"}, ["tone.wav"], ["resampled.wav", "slices.json"]),
     ("sound.measure", {"audio": "tone.wav", "target_lufs": -16, "tolerance_lu": 20}, ["tone.wav"], ["metrics.json"]),
     # music.beats reads the 120 beats a minute of song.wav; music.sections finds its one boundary at 16 s (checked below)
     ("music.beats", {"audio": "song.wav", "fps": 24}, ["song.wav"], ["beats.json", "click.wav"]),
@@ -3745,7 +4044,7 @@ CASES = [
     # NEEDS_WEIGHTS talkinghead: LivePortrait's check face speaking the speech sample (only where that still exists)
     *([("video.portrait_speak", {"source": "speak_face.png", "audio": "speech.wav", "consent": "speak_consent.json"},
         ["speak_face.png", "speech.wav", "speak_consent.json"], ["speaking.mp4", "report.json"])]
-      if mirrored("talkinghead") and os.path.isfile("/opt/tools/liveportrait/check_face.png") else []),
+      if mirrored("talkinghead") and installed("/opt/tools/liveportrait/check_face.png") else []),
     # NEEDS_WEIGHTS trustmark-q: an invisible mark in a test card, read back by the call itself (as written, JPEG 75,
     # half size; a mark that does not read back fails it), and the unmarked card read as not found
     *([("image.watermark", {"image": "busy.png", "payload": "smoke"}, ["busy.png"], ["marked.png", "watermark.json"]),
@@ -3793,11 +4092,11 @@ CASES = [
     # video.remove_background: the clip's matte drawn and steadied with rembg, where the models folder holds it (the
     # models image.remove_background reads); a skipped case proves nothing.
     *([("video.remove_background", {"video": "clip.mp4", "max_frames": 12, "model": "u2net"}, ["clip.mp4"],
-        ["matte.mp4", "cutout.mp4", "report.json"])] if os.path.isdir("/opt/tools/models/rembg") else []),
+        ["matte.mp4", "cutout.mp4", "report.json"])] if installed("/opt/tools/models/rembg") else []),
     # video.inpaint: the matte's white box removed through the clip with LaMa, where the models folder holds it (the
     # model image.inpaint reads); a skipped case proves nothing.
     *([("video.inpaint", {"video": "clip.mp4", "mask": "matte_in.webm", "max_frames": 12}, ["clip.mp4", "matte_in.webm"],
-        ["removed.mp4", "report.json"])] if os.path.isfile("/opt/tools/models/lama/lama_fp32.onnx") else []),
+        ["removed.mp4", "report.json"])] if installed("/opt/tools/models/lama/lama_fp32.onnx") else []),
     # face.readback on a clip with no face: it is measured, not refused (its report says no_face).
     ("face.readback", {"video": "clip.mp4", "max_frames": 24}, ["clip.mp4"], ["readback.json", "report.json"]),
     # video.lip_sync.sharp needs weights (NEEDS_WEIGHTS below): skipped until the bake names its set as mirrored. Its
@@ -3827,8 +4126,15 @@ CASES = [
     ("face.shapes_from_template", {"target": "head.obj", "template": "smoke.blend"}, ["head.obj", "smoke.blend"],
      ["report.json"]),
     ("cloth.drape", {"blend": "smoke.blend", "cloth": "smoke", "quality": 1, "self_collision": False, "frame_start": 1,
-                     "frame_end": 3}, ["smoke.blend"], ["measures.json"]),
+                     "frame_end": 3}, ["smoke.blend"], ["measures.json", "smoke.blend"]),
     ("face.visemes", {"transcript": "words.json"}, ["words.json"], ["cues.json", "frames.json", "face.json", "report.json"]),
+    *([("audio.speak.cpu", {"script": "kokoro_lines.json"}, ["kokoro_lines.json"], ["line_01_take_01.wav", "report.json"])]
+      if installed("/opt/tools/kokoro/model/config.json") else []),
+    ("face.expression", {"keys": "expression_keys.json"}, ["expression_keys.json"], ["face.json", "report.json"]),
+    ("motion.layer", {"base": "step.bvh", "gesture": "wave_right"}, ["step.bvh"], ["layered.bvh", "motion.json", "report.json"]),
+    ("motion.gesture", {"base": "step.bvh", "cues": "gesture_cues.json"}, ["step.bvh", "gesture_cues.json"],
+     ["gestured.bvh", "motion.json", "plan.json", "report.json"]),
+    ("measure.gesture", {"motion": "step.bvh"}, ["step.bvh"], ["metrics.json"]),
     # 14 Dec 2026 Blender rows, unrun until this bake: the bracket drawn in a side view at 32 px a metre (its 3 units
     # of height must measure 96 px, else SPRITE_SCALE), the kit at its defaults, a scripted arm on the bracket, two
     # node trees built and read back, and the figure draped with its top tenth pinned against no collider.
@@ -3840,7 +4146,7 @@ CASES = [
      ["rigged.blend", "spring_chains.json"], ["rigged.blend", "rigged.glb", "report.json"]),
     ("nodes.build", {"spec": "nodes_spec.json"}, ["nodes_spec.json"], ["nodes.py", "nodes.json", "report.json"]),
     ("cloth.drape", {"blend": "smoke.blend", "cloth": "smoke", "quality": 1, "self_collision": False, "frame_start": 1,
-                     "frame_end": 3, "pin_top": 0.1, "pin_stiffness": 2.0}, ["smoke.blend"], ["measures.json"]),
+                     "frame_end": 3, "pin_top": 0.1, "pin_stiffness": 2.0}, ["smoke.blend"], ["measures.json", "smoke.blend"]),
     ("audio.separate", {"audio": "song.wav", "stems": "vocals"}, ["song.wav"],
      ["stems/vocals.wav", "stems/instrumental.wav", "separate.json"]),
     # NEEDS_WEIGHTS inworld-voice-isolator: the whisper sample's speech pulled out from under the smoke song
@@ -3899,7 +4205,7 @@ CASES = [
     ("svg.simplify", {"svg": "shape.svg"}, ["shape.svg"], ["simple.svg", "simple.json"]),
     # image.camera_pose where the image carries PoseLib (amd64: the release has no Linux arm64 wheel).
     *([("image.camera_pose", {"points": "pose.json"}, ["pose.json"], ["pose.json"])]
-      if any(pathlib.Path("/opt/tools/gfx/lib").glob("python3*/site-packages/poselib")) else []),
+      if installed("/opt/tools/gfx/lib/python3*/site-packages/poselib") else []),
     ("image.png_shrink", {"image": "pix1.png"}, ["pix1.png"], ["shrunk.png", "shrunk.json"]),
     ("video.steady_style", {"source": ["pix1.png", "pix2.png"], "styled": ["pix1.png", "pix2.png"]},
      ["pix1.png", "pix2.png"], ["frames/0001.png", "frames/0002.png", "steady.json"]),
@@ -3924,12 +4230,25 @@ CASES = [
      ["humanoid.xml", "trace.npz"], ["keys.gltf", "keys.json"]),
     ("measure.odometry", {"log": "odom.csv", "wheel_radius": 0.05, "track_width": 0.3}, ["odom.csv"], ["odometry.json"]),
     ("physics.compose", {"scene": "task_scene.json", "resets": 5}, ["task_scene.json"], ["scene.xml", "resets.json", "scene.json"]),
+    ("physics.compose", {"scene": "kitchen_scene.json", "resets": 5}, ["kitchen_scene.json"], ["scene.xml", "resets.json", "scene.json"]),
+    ("task.check", {"model": "held.xml", "trace": "held.json", "goal": "held_goal.json"}, ["held.xml", "held.json", "held_goal.json"],
+     ["task.json", "samples.csv"]),
+    # contact.drake where the image carries Drake (the hosted image only): friction 0.5 slides at 26.57 degrees (checked below)
+    *([("contact.drake", {"model": "ramp.xml", "scene": "ramp_scene.json"}, ["ramp.xml", "ramp_scene.json"],
+        ["contact.json", "contact.csv"])] if pathlib.Path("/opt/tools/drake/pydrake").is_dir() else []),
     ("measure.tokens", {"tokens": "tokens.json", "styles": ["tokens.css"]}, ["tokens.json", "tokens.css"], ["tokens.json"]),
     ("measure.printability", {"mesh": "box.stl"}, ["box.stl"], ["printability.json"]),
     ("cad.drawing", {"mesh": "box.stl"}, ["box.stl"], ["drawing.svg", "drawing.json"]),
     ("robot.fetch", {"robot": "unitree_go1"}, [], ["fetch.json"]),
     ("robot.check", {"model": "arm.xml", "hold_s": 0.2}, ["arm.xml"], ["robot.json"]),
     ("robot.convert", {"model": "arm.xml"}, ["arm.xml"], ["model.urdf", "convert.json"]),
+    ("robot.place", {"scene": "room.xml", "robot": "arm_rad.xml", "place": "arm_place.json"}, ["room.xml", "arm_rad.xml", "arm_place.json"],
+     ["scene.xml", "place.json"]),
+    ("robot.move", {"model": "arm_site.xml", "moves": "arm_moves.json"}, ["arm_site.xml", "arm_moves.json"],
+     ["rows.npz", "move.json", "state.json"]),
+    # the pinned G1 stands, takes five steps on the pinned policy and stops
+    ("robot.walk", {"model": "g1_plain.xml", "walk": "g1_walk.json"}, ["g1_plain.xml", "g1_walk.json"], ["rows.npz", "walk.json"]),
+    ("robot.pose", {"model": "g1_plain.xml", "pose": "g1_pose.json"}, ["g1_plain.xml", "g1_pose.json"], ["rows.npz", "pose.json"]),
     ("export.ros2", {"model": "arm.xml"}, ["arm.xml"], ["ros2.json", "ros2/arm_description/package.xml"]),
     ("measure.mechanism", {"model": "arm.xml", "limits": "arm_limits.json"}, ["arm.xml", "arm_limits.json"],
      ["mechanism.json"]),
@@ -3943,7 +4262,7 @@ CASES = [
     ("mesh.skin_transfer", {"source": "arm_skin.json", "target": "sleeve.json"}, ["arm_skin.json", "sleeve.json"],
      ["weights.json", "transfer.json"]),
     *([("terminal.record", {"tape": "demo.tape", "files": ["note.txt"]}, ["demo.tape", "note.txt"], ["terminal.mp4", "terminal.json"])]
-      if os.path.exists("/opt/tools/bin/vhs") else []),
+      if installed("/opt/tools/bin/vhs") else []),
     ("measure.slides", {"deck": "deck.pptx"}, ["deck.pptx"], ["slides.json"]),
     # Directed dialogue: a line heard back (its word error rate is checked below), two turns placed with an
     # interruption, one voice across two takes, and a line replaced in a clip with no face (lips not applicable).
@@ -3959,10 +4278,14 @@ CASES = [
      ["dump.json", "previs.blend", "metrics.json"]),
     ("matte.render", {"scene": "smoke_matte.json", "samples": 4}, ["smoke_matte.json", "still.png"],
      ["matte.png", "dump.json", "matte.blend", "metrics.json"]),
+    ("matte.render", {"scene": "smoke_matte.json", "render": "none"}, ["smoke_matte.json", "still.png"],
+     ["dump.json", "matte.blend", "metrics.json"]),
     # blender.lineart_svg draws matte.render's scene from its camera (copied in when that case passes; human.build's
     # figure has no camera, which the op refuses NO_CAMERA)
     ("blender.lineart_svg", {"blend": "matte.blend"}, ["matte.blend"], ["report.json", "lines.svg"]),
     ("blender.rigid_drop", {"pieces": ["piece.obj"], "frames": 48}, ["piece.obj"], ["report.json", "drop.glb", "tracks.json"]),
+    # volume.vdb writes two frames of a plume, each read back equal, and the .blend that shows them
+    ("volume.vdb", {"grids": "plume.npz", "voxel_m": 0.05}, ["plume.npz"], ["volume_0001.vdb", "volume_0002.vdb", "volume.blend", "report.json"]),
     ("board.from_previs", {"panels": "smoke_panels.json", "scene": "smoke_previs.json", "previs": "smoke_dump.json",
                            "frames": ["S01_0000.png"]},
      ["smoke_panels.json", "smoke_previs.json", "smoke_dump.json", "S01_0000.png"],
@@ -3995,6 +4318,9 @@ CASES = [
     # video.pose_track and face.head_fit on a clip with nobody in it: their models load and read every frame; their
     # reports say no_body / no_face (checked below). puppet.render draws the puppet over curves, the BVH and the face
     # (checked below).
+    ("video.character_reference", {"mode": "prepare", "video": "clip.mp4", "recording": "speech.wav",
+                                    "consent": "reference_consent.json"},
+     ["clip.mp4", "speech.wav", "reference_consent.json"], ["report.json"]),
     ("video.pose_track", {"video": "clip.mp4", "max_seconds": 1}, ["clip.mp4"], ["report.json"]),
     ("face.head_fit", {"video": "clip.mp4", "max_seconds": 1}, ["clip.mp4"], ["fit.json"]),
     ("video.hand_check", {"subject": "clip.mp4", "max_stills": 2}, ["clip.mp4"], ["report.json"]),
@@ -4040,22 +4366,34 @@ CASES = [
         ["model.step", "model.stl", "preview.png", "facts.json", "metrics.json"]),
        ("model.preview", {"model": "plate.step", "view": "top", "width": 320, "height": 240}, ["plate.step"],
         ["preview.png", "preview.json"])]
-      if os.access("/opt/tools/cad/bin/python", os.X_OK) else []),
+      if installed("/opt/tools/cad/bin/python") else []),
+    # structure.frame: the cantilever's tip against PL^3/3EI. mesh.from_cad fills cad.build's plate with a hole,
+    # fea.solve pulls it and fea.view draws it, each reading what the one before wrote (all read back below).
+    ("structure.frame", {"model": "cantilever.json"}, ["cantilever.json"],
+     ["results.json", "failure.json", "frame.png", "metrics.json"]),
+    *([("mesh.from_cad", {"part": "plate.step", "size": 0.004}, ["plate.step"],
+        ["mesh.npz", "mesh.vtu", "faces.json", "faces.png", "metrics.json"]),
+       ("fea.solve", {"mesh": "plate_mesh.npz", "problem": "pull.json"}, ["plate_mesh.npz", "pull.json"],
+        ["result.npz", "result.vtu", "model.inp", "metrics.json"]),
+       ("fea.view", {"result": "plate_result.npz", "width": 800, "height": 500}, ["plate_result.npz"],
+        ["view.png", "metrics.json"])]
+      if installed("/opt/tools/gmsh/bin/gmsh") else []),
     # mesh.collision: the bracket in centimetres (scale 0.01) united, split into convex hulls, written as MJCF and dropped
     # in MuJoCo, every blocker passing (read back below). Where the light set carries the mesh preparation set.
     *([("mesh.collision", {"mesh": "bracket.obj", "scale": 0.01, "density": 2700, "primitives": True}, ["bracket.obj"],
-        ["repaired.obj", "collision.xml", "primitives.xml", "facts.json", "metrics.json", "hulls/hull_000.obj", "hulls/hull_001.obj"])]
-      if any(pathlib.Path("/opt/tools/gfx/lib").glob("python3*/site-packages/coacd")) else []),
+        ["repaired.obj", "collision.xml", "primitives.xml", "facts.json", "metrics.json", "hulls/hull_000.obj", "hulls/hull_001.obj"]),
+        ("mesh.collision", {"mesh": "bracket.obj"}, ["bracket.obj"], ["repaired.obj", "collision.xml", "facts.json", "metrics.json"])]
+      if installed("/opt/tools/gfx/lib/python3*/site-packages/coacd") else []),
     # mesh.collision_set: the bracket twice from a manifest, one free and one fixed, in one scene (read back below).
     *([("mesh.collision_set", {"manifest": "set.json"}, ["set.json", "bracket.obj"],
         ["scene.xml", "parts.json", "metrics.json", "parts/left/visual.obj", "parts/right/hulls/hull_000.obj"])]
-      if any(pathlib.Path("/opt/tools/gfx/lib").glob("python3*/site-packages/coacd")) else []),
+      if installed("/opt/tools/gfx/lib/python3*/site-packages/coacd") else []),
     # measure.mesh_match: the shifted bracket against the bracket, six views and Chamfer (read back below). trimesh,
     # SciPy and Pillow are in the graphics venv wherever the light set's mesh set is.
     *([("measure.mesh_match", {"candidate": "bracket_shift.obj", "reference": "bracket.obj"},
         ["bracket_shift.obj", "bracket.obj"], ["views.png", "views/front.png", "views/bottom.png", "facts.json",
                                                "metrics.json"])]
-      if any(pathlib.Path("/opt/tools/gfx/lib").glob("python3*/site-packages/scipy")) else []),
+      if installed("/opt/tools/gfx/lib/python3*/site-packages/scipy") else []),
     # chem.run: ethanol and benzene from SMILES, MMFF94-relaxed and moved 2000 Langevin steps at 10/ps (every row converged,
     # read back below), then the interpreter's own probes as a script; chem.measure grades ethanol's run (its
     # molecule against itself as reference: every blocker passes) and the probe's NaCl (space group 225).
@@ -4073,7 +4411,7 @@ CASES = [
     ("audio.clean", {"audio": "tone.wav", "method": "ffmpeg_afftdn"}, ["tone.wav"], ["cleaned.wav", "report.json"]),
     ("audio.clean", {"audio": "tone.wav", "method": "ffmpeg_afftdn", "bit_depth": 24, "highpass_hz": 0}, ["tone.wav"], ["cleaned.wav", "report.json"]),
     *([("audio.clean", {"audio": "tone.wav"}, ["tone.wav"], ["cleaned.wav", "report.json"])]
-      if os.access("/opt/tools/bin/deep-filter", os.X_OK) else []),
+      if installed("/opt/tools/bin/deep-filter") else []),
     # Final Blender frames on the CPU through the shared scene rule: a script on the startup scene, denoised PNGs over
     # two frames, then one EXR frame.
     ("blender.render", {"script": "startup.py", "frame_start": 1, "frame_end": 2, "samples": 8, "denoise": True,
@@ -4129,7 +4467,7 @@ def left_out(op, params, names):
     if {op, f"{op}:{params.get('video')}", *(f"{op}:{n}" for n in names[:1])} & set(FLAVOUR["skip"]):
         return "not in this image"
     if op in NEEDS_WEIGHTS:
-        return "needs weights pulled on demand: no bake holds them"
+        return "needs weights pulled on demand: this bake does not hold them"
     if params.get("engine") == "godot" and not os.path.exists(protocol.IMAGE_TOOLS["godot"]):
         return "no Godot: the second tool wave is not in this image"
     if params.get("molecules") and not os.path.isdir(protocol.IMAGE_TOOLS["molnodes"]):
@@ -4142,10 +4480,24 @@ def left_out(op, params, names):
     return None
 
 
+#: The cases that read what an earlier case of the CAD chain wrote: the shared file each needs, and what to say without it.
+CAD_CHAIN = {"model.preview": ("plate.step", "cad.build made no model.step"),
+             "mesh.from_cad": ("plate.step", "cad.build made no model.step"),
+             "fea.solve": ("plate_mesh.npz", "mesh.from_cad made no mesh.npz"),
+             "fea.view": ("plate_result.npz", "fea.solve made no result.npz")}
+
+
 def lacking(work, wanted, carries):
     # Without H.264 an op names its container by the image's default codec (output.webm for output.mp4).
     return [w for w in wanted if not (work / "out" / w).is_file()
             and not (carries is not None and list((work / "out").glob(pathlib.Path(w).stem + ".*")))]
+
+
+def promised(work, op, params):
+    """The files the row holds this call to that are not there: a real call without one of them fails OUTPUT_MISSING. Without H.264 a
+    film's own extension changes, so films are left to the case's list."""
+    return [p.removeprefix("out/") for p in ops.OPS[op].declared(params) if ops.OPS[op].output_rule == "declared" and not p.endswith(("/", ".mp4", ".webm"))
+            and not (work / p).is_file()]
 
 
 def main():
@@ -4203,8 +4555,8 @@ def main():
             continue
         if op == "web.capture":
             names = ["index.html"]
-        elif op == "model.preview" and not (shared / "plate.step").is_file():
-            report.append({"op": op, "params": params, "exit": None, "missing": ["cad.build made no model.step"]})
+        elif op in CAD_CHAIN and not (shared / CAD_CHAIN[op][0]).is_file():
+            report.append({"op": op, "params": params, "exit": None, "missing": [CAD_CHAIN[op][1]]})
             failed.append(report[-1])
             print(json.dumps(report[-1]), file=sys.stderr)
             continue
@@ -4242,7 +4594,13 @@ def main():
             print(json.dumps(report[-1]), file=sys.stderr)
             continue
         missing = lacking(work, wanted, carries)
+        if done.returncode == 0:
+            missing += [f"promised by the row and not written: {p}" for p in promised(work, op, params)]
         rss = int((work / "rss").read_text().split()[-1]) // 1024 if (work / "rss").exists() else 0
+        if op == "matte.render" and params.get("render") != "none" and done.returncode == 0:
+            kept = [c["status"] for c in json.loads((work / "out" / "metrics.json").read_text())["checks"]
+                    if c["id"] == "X08_painting_kept"]      # 23 Dec 2026: every ground was black and no check said so
+            missing += [] if kept == ["pass"] else [f"the painting in out/matte.png: X08_painting_kept is {kept}"]
         report.append({"op": op, "params": params, "exit": done.returncode, "seconds": seconds, "rss_mib": rss,
                        "missing": missing})
         if op == "slides.write" and done.returncode == 0 and not missing:
@@ -4292,9 +4650,25 @@ def main():
             facts = json.loads((work / "out" / "smoke.json").read_text())
             domains = facts.get("domains") or []
             report[-1]["smoke"] = [{"domain": d.get("domain"), "frames": len(d.get("frames") or []), "ok": d.get("ok"),
-                                    "bake_s": d.get("bake_s")} for d in domains]
+                                    "first": d.get("first_smoke_frame"), "bake_s": d.get("bake_s")} for d in domains]
             if len(domains) != 1 or not domains[0].get("ok") or len(domains[0].get("frames") or []) != 24:
                 missing.append(f"smoke: {report[-1]['smoke']}, not one checked gas domain of 24 frames")
+            elif params["script"] == "collapse_scene.py" and not 1 < (domains[0].get("first_smoke_frame") or 0) < 24:
+                missing.append(f"smoke: {report[-1]['smoke']}, dust that does not start after the hit")
+        if op == "video.character_reference" and done.returncode == 0 and not missing:
+            facts = json.loads((work / "out" / "report.json").read_text())
+            if facts.get("passed") is not False or "duration" not in facts.get("issueCodes", []):
+                missing.append("the short test clip should ask for another recording")
+            # No real identities in the image. Still prove its exact model files and font can be loaded.
+            probe = subprocess.run([protocol.IMAGE_TOOLS["python.vision"], "-I", "-c",
+                                    "import sys; sys.path.insert(0, '/opt/render/render/worker'); "
+                                    "import reference_footage as ref; from PIL import ImageFont; "
+                                    "detector = ref.Vision({'models': '/opt/tools/models'}); "
+                                    "detector.mesh.close(); detector.bodies.close(); "
+                                    "assert ImageFont.truetype(ref.LABEL_FONT, 24).getlength('AI video') > 0"],
+                                   capture_output=True, text=True, timeout=90)
+            if probe.returncode:
+                missing.append("character reference models and font: " + probe.stderr[-300:])
         if op == "video.pose_track" and done.returncode == 0 and not missing:
             facts = json.loads((work / "out" / "report.json").read_text())
             report[-1]["pose_track"] = {k: facts.get(k) for k in ("frames", "frames_with_body", "frames_with_face")}
@@ -4366,6 +4740,19 @@ def main():
             report[-1]["pixel_clean"] = {k: facts.get(k) for k in ("cols", "rows", "frames")}
             if (facts.get("cols"), facts.get("rows"), facts.get("frames")) != (32, 24, 2):
                 missing.append(f"pixel_clean: {report[-1]['pixel_clean']}, not 32 x 24 cells in 2 frames")
+        if op in ("robot.place", "robot.move") and done.returncode == 0 and not missing:
+            facts = json.loads((work / "out" / ("place.json" if op == "robot.place" else "move.json")).read_text())
+            if facts["verdict"] != "pass" or (op == "robot.place" and facts["base"]["x"] != 0):
+                missing.append(f"{op}: {json.dumps(facts)[:300]}")
+        if op == "task.check" and done.returncode == 0 and not missing:
+            facts = json.loads((work / "out" / "task.json").read_text())
+            if not facts.get("success"):
+                missing.append(f"task_check: {facts.get('failing')} fail on a cup held between two fingers")
+        if op == "contact.drake" and done.returncode == 0 and not missing:
+            angle = json.loads((work / "out" / "contact.json").read_text())["slide"]["degrees"]
+            report[-1]["contact_drake"] = {"slide_degrees": angle}
+            if abs(angle - 26.565) > 1:
+                missing.append(f"contact_drake: the box slides at {angle} degrees, not within 1 of 26.57")
         if op == "env.rollout" and done.returncode == 0 and not missing:
             facts = json.loads((work / "out" / "metrics.json").read_text())
             report[-1]["env_rollout"] = {k: facts.get(k) for k in ("episodes", "success_rate", "diverged")}
@@ -4421,6 +4808,21 @@ def main():
             report[-1]["sprite_pack"] = {k: facts.get(k) for k in ("frames", "places", "width", "height")}
             if (facts.get("frames"), facts.get("places")) != (3, 2) or facts.get("read_back") != "every frame equal":
                 missing.append(f"sprite_pack: {report[-1]['sprite_pack']}, not 3 frames in 2 places read back equal")
+        if op == "structure.collapse" and done.returncode == 0 and not missing:
+            # The frame stood, its joints broke near the lost column, and the ledger never climbed.
+            facts = json.loads((work / "out" / "report.json").read_text())
+            report[-1]["collapse"] = {k: facts.get(k) for k in ("rest_utilisation_max", "broken", "collapse_start_s", "energy_rise_rel", "lowest_point_m")}
+            if not facts["stands_at_rest"] or not facts["broken"] or (facts["collapse_start_s"] or 9) > 0.5 \
+                    or facts["energy_rise_rel"] > 0.02 or facts["lowest_point_m"] < -0.02:
+                missing.append(f"structure.collapse of a frame without its corner column: {report[-1]['collapse']}")
+        if op == "structure.collapse" and params["structure"] == "wall.json" and done.returncode == 0 and not missing:
+            for name, made in (("collapse_scene.py", "scene.py"), *((n, n) for n in ("collapse.glb", "tracks.json", "dust.json"))):
+                shutil.copyfile(work / "out" / made, shared / name)
+        if op == "volume.vdb" and done.returncode == 0 and not missing:
+            facts = json.loads((work / "out" / "report.json").read_text())
+            report[-1]["volume"] = {"frames": facts["frames"], "max": facts["frame_facts"][1]["density"]["max"]}
+            if facts["frames"] != 2 or abs(facts["frame_facts"][1]["density"]["max"] - 1) > 1e-6:
+                missing.append(f"volume.vdb of a two-frame plume: {report[-1]['volume']}")
         if op == "edit.export" and done.returncode == 0 and not missing:
             facts = json.loads((work / "out" / "report.json").read_text())
             back = facts.get("read_back") or {}
@@ -4480,6 +4882,28 @@ def main():
             if not meshes or not any(m.get("checked") for m in meshes) or ("active_camera" in metrics.get(
                     "blockers_failed", [])) == bool(facts.get("camera")) or metrics.get("schema") != "studio.report.v1":
                 missing.append(f"check: {report[-1]['check']}")
+        if op in ("structure.frame", "mesh.from_cad", "fea.solve", "fea.view") and done.returncode == 0 and not missing:
+            scored = json.loads((work / "out" / "metrics.json").read_text())
+            facts = scored.get("mesh") or scored.get("solution") or scored.get("view") or {}
+            row = report[-1]["structure"] = {"verdict": scored.get("verdict")}
+            if op == "structure.frame":
+                tip = json.loads((work / "out" / "results.json").read_text())["combos"]["service"]["displacements_m"]["B"][2]
+                row["tip_over_theory"] = tip / -0.0125
+                wrong = abs(row["tip_over_theory"] - 1) > 0.01
+            elif op == "mesh.from_cad":
+                shutil.copyfile(work / "out" / "mesh.npz", shared / "plate_mesh.npz")
+                row.update({k: facts.get(k) for k in ("nodes", "volume_error", "dihedral_min_deg", "size_m")})
+                wrong = facts["dihedral_min_deg"] < 10 or abs(facts["size_m"][0] - 0.04) > 1e-6
+            elif op == "fea.solve":
+                shutil.copyfile(work / "out" / "result.npz", shared / "plate_result.npz")
+                # 1,600 N over the 20 x 10 mm plate is 8 MPa; beside its 4 mm hole 3 to 4 times that (28.8 measured)
+                row["peak_mpa"] = facts["peak_von_mises_pa"]["value"] / 1e6
+                wrong = not 24 < row["peak_mpa"] < 32
+            else:
+                row["legend"] = facts.get("legend")
+                wrong = facts.get("label") != "von Mises stress (MPa)"
+            if wrong or scored.get("verdict") != "pass":
+                missing.append(f"{op}: {row}")
         if op == "cad.build" and done.returncode == 0 and not missing:
             # The part is read back: one valid, watertight solid within its spec, and a preview F3D drew offscreen.
             shutil.copyfile(work / "out" / "model.step", shared / "plate.step")   # model.preview's model
@@ -4490,7 +4914,7 @@ def main():
                                  "build_s": facts.get("build_s"), "measure_s": facts.get("measure_s")}
             if metrics.get("verdict") != "pass" or metrics.get("schema") != "studio.report.v1":
                 missing.append(f"cad: {report[-1]['cad']}")
-        if op == "mesh.collision" and done.returncode == 0 and not missing:
+        if op == "mesh.collision" and "scale" in params and done.returncode == 0 and not missing:
             # The bracket is read back: one closed solid of 5 cm^3 united from its two boxes, at least two convex hulls,
             # MuJoCo loaded them and the drop stayed on the floor, and every blocker passed.
             facts = json.loads((work / "out" / "facts.json").read_text())
@@ -4807,6 +5231,21 @@ def main():
             report[-1]["crowd"] = {"tracks": len(tracks.get("tracks") or {}), "collisions": [r["collisions"] for r in rows]}
             if len(tracks.get("tracks") or {}) != 40 or any(r["diverged"] for r in rows):
                 missing.append(f"crowd.run: {report[-1]['crowd']}")
+        if op == "fluid.sph" and done.returncode == 0 and not missing:
+            # The mug emptied, most of it landed in the bowl, and every millilitre is accounted for.
+            row = json.loads((work / "out" / "measures.json").read_text())["rows"][0]
+            held = row["container_ml"]
+            books = sum(held.values()) + row["spilled_ml"] + row["airborne_ml"]
+            report[-1]["fluid"] = {"held_ml": held, "spilled_ml": row["spilled_ml"], "verdict": row["verdict"]}
+            if row["verdict"] != "pass" or held["mug"] > 12 or held["bowl"] < 130 or abs(books - row["volume_ml"]) > 0.1:
+                missing.append(f"fluid.sph: {report[-1]['fluid']}")
+        if op == "softbody.mpm" and done.returncode == 0 and not missing:
+            # The knife left two pieces whose volumes add up to the block's.
+            row = json.loads((work / "out" / "measures.json").read_text())["rows"][0]
+            fruit = row["objects"]["fruit"]
+            report[-1]["soft"] = {"pieces_ml": fruit["pieces_ml"], "verdict": row["verdict"]}
+            if row["verdict"] != "pass" or len(fruit["pieces_ml"]) != 2 or abs(sum(fruit["pieces_ml"]) - 60) > 1.8:
+                missing.append(f"softbody.mpm: {report[-1]['soft']}")
         if op in ("cloth.sim", "particles.cpu", "waves.solve", "tactile.patch", "points.grid", "assembly.mjcf", "terrain.track",
                   "fit.actuator", "ik.coupled") and done.returncode == 0 and not missing:
             # Each media engine's own verdict passes on its smoke scene.
@@ -4859,14 +5298,26 @@ def main():
 sys.exit(main())
 PY
 chmod a+r /tmp/toolsmoke/smoke.py
+# The small sets of two CPU ops (0.35 GB together), from their publishers by size and hash, as a worker's first call
+# keeps them: held for this smoke, so the bake proves audio.isolate_voice and audio.watermark, and removed after it.
+SMOKE_WEIGHTS=/tmp/toolsmoke/weights
+python3 - "$SMOKE_WEIGHTS" inworld-voice-isolator audioseal-16bits <<'PY' || render_fail "a weight set of the smoke did not arrive whole"
+import json, pathlib, sys
+sys.path.insert(0, "/opt/render")
+from render.worker import weights
+for name in sys.argv[2:]:
+    files = json.loads(pathlib.Path(f"/opt/render/render/images/weights/{name}.json").read_text())["files"]
+    weights.ensure(name, files, root=sys.argv[1])
+PY
 # The op's environment is env.sh's with the worker's HOME and TMPDIR, as IMAGE.json gives it.
-TOOL_SMOKE="$(su agent -s /bin/bash -c '. /opt/tools/env.sh; export HOME=/work/home TMPDIR=/work/tmp; cd /tmp/toolsmoke && python3 /tmp/toolsmoke/smoke.py' 2>/tmp/toolsmoke.err | tail -n 1)" \
+TOOL_SMOKE="$(su agent -s /bin/bash -c '. /opt/tools/env.sh; export HOME=/work/home TMPDIR=/work/tmp RENDER_WEIGHTS_DIR=/tmp/toolsmoke/weights; cd /tmp/toolsmoke && python3 /tmp/toolsmoke/smoke.py' 2>/tmp/toolsmoke.err | tail -n 1)" \
   || { tail -c 30000 /tmp/toolsmoke.err >&2; render_fail "a tool op failed on its fixture: $(tail -n 1 /tmp/toolsmoke.err)"; }
 jq -e 'type == "array" and length > 0' >/dev/null <<<"$TOOL_SMOKE" || render_fail "the tool ops' smoke printed no report"
 if grep -q '^REHEARSAL: ' /tmp/toolsmoke.err; then   # a rehearsal's failed cases, kept in the log and on the builder
   grep -E '^(FAILED CASES|REHEARSAL)' /tmp/toolsmoke.err | tee /root/smoke-failures.txt >&2
 fi
 echo "tool ops: $TOOL_SMOKE"
+rm -rf "$SMOKE_WEIGHTS"   # no image carries these weights
 
 LIGHT_REPORT=null WAVE2_REPORT=null
 if [ "$RENDER_LIGHT_SET" = 1 ]; then
@@ -5858,6 +6309,7 @@ if [ "$RENDER_FFMPEG" = source ]; then
 fi
 du -sh /opt/harness /opt/render /opt/render/blender/ /opt/tools /opt/tools/hfhome /opt/tools/models /opt/tools/venv /opt/tools/ml /opt/tools/manim /opt/tools/gfx || true
 df -h / /dev/shm
+apt_store_keep
 render_cleanup
 render_write_image_json "$RENDER_IMAGE" /opt/tools/env.sh "$STARTUP_RSS_MIB" "$VERSIONS" \
   PATH HF CHROME HYPERFRAMES_BROWSER_PATH PRODUCER_HEADLESS_SHELL_PATH PUPPETEER_EXECUTABLE_PATH PUPPETEER_SKIP_DOWNLOAD \

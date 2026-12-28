@@ -27,6 +27,11 @@ Public API (used by the dispatcher, the service routes, the tiers, the worker, `
 - ``WorkerCall.build(...)`` (``render.worker_call.v2``), ``WorkerCall.from_json``; ``WorkerResult.parse``;
   ``WorkerSession`` (``render.worker_session.v1``, a session worker's one file).
 - ``RenderResult`` (``render.result.v2``) and ``SessionRecord`` (``render.session.v1``), each with ``to_json``/``from_json``.
+- The engine's identity on the wire: ``package_version()`` (the package version this code ships as: the installed
+  ``render-box-engine`` distribution's, else the Studio tree's ``packaging/pyproject.toml``; None where neither says,
+  as in a checkout of the public repository that is not installed, never a guess) and ``engine_facts(verbs_text, rows)``
+  (``{version, contract, verbs_sha256, ops_sha256}``, which ``/health`` and ``ops_list`` carry as ``engine``, so a
+  caller such as the SuperDirector MCP can tell whether a self-hosted engine runs the ops a route needs).
 - Times: ``iso(unix)`` and ``unix_of(stamp)`` (an ISO 8601 stamp, with any fractional digits, or a finite number of
   unix seconds; None otherwise), the parser shared by the dispatcher, tiers and connectors.
 - What an image carries (the open image flavour): ``image_carries(report, root)`` (``{gsap, encoders, openh264}`` from
@@ -48,10 +53,12 @@ Protocol hashes use canonical JSON with sorted keys, compact separators and ASCI
 """
 from __future__ import annotations
 
+import base64
 import functools
 import hashlib
 import json
 import math
+import os
 import re
 import ssl
 import urllib.parse
@@ -69,6 +76,43 @@ SESSION_SCHEMA = "render.session.v1"
 SESSION_CALL_SCHEMA = "render.session_call.v1"
 WORKER_SESSION_SCHEMA = "render.worker_session.v1"
 CONTRACT = 2
+#: The distribution the open package is published as on PyPI (``packaging/pyproject.toml``).
+DISTRIBUTION = "render-box-engine"
+#: The Studio tree's copy of the package's own ``pyproject.toml`` (an installed package answers from its metadata).
+_PYPROJECT = Path(__file__).resolve().parent / "packaging" / "pyproject.toml"
+_VERSION_LINE = re.compile(r'^version = "([^"]+)"', re.M)
+
+
+@functools.lru_cache(maxsize=1)
+def package_version() -> str | None:
+    """The package version this engine ships as, or None where nothing says it."""
+    import importlib.metadata  # noqa: PLC0415 - read once, only by the callers that report the version
+
+    try:
+        return importlib.metadata.version(DISTRIBUTION)
+    except importlib.metadata.PackageNotFoundError:
+        pass
+    try:
+        text = _PYPROJECT.read_text(encoding="utf-8")
+    except OSError:
+        return None
+    found = _VERSION_LINE.search(text)
+    return found.group(1) if found and DISTRIBUTION in text else None
+
+
+def engine_facts(verbs_text: str, rows: Iterable[Mapping[str, Any]]) -> dict[str, Any]:
+    """``{version, contract, verbs_sha256, ops_sha256}``: ``verbs_sha256`` is the sha256 of the manifest text
+    (``verbs.manifest_text``, the bytes of ``VERBS.json``); ``ops_sha256`` the sha256 of the canonical JSON of the
+    sorted ``name@version`` of every row ``rows`` lists available, then the sorted names of the rest, so it changes
+    when an op is added, takes a new version, or this host cannot run it."""
+    rows = list(rows)
+    available = sorted(f"{row['name']}@{row['version']}" for row in rows if row.get("available"))
+    unavailable = sorted(str(row["name"]) for row in rows if not row.get("available"))
+    listed = json.dumps({"available": available, "unavailable": unavailable}, sort_keys=True,
+                        separators=(",", ":"), ensure_ascii=True)
+    return {"version": package_version(), "contract": CONTRACT,
+            "verbs_sha256": hashlib.sha256(verbs_text.encode("utf-8")).hexdigest(),
+            "ops_sha256": hashlib.sha256(listed.encode("ascii")).hexdigest()}
 
 STATES = ("queued", "running", "succeeded", "failed", "cancelled")
 TERMINAL_STATES = frozenset({"succeeded", "failed", "cancelled"})
@@ -196,8 +240,9 @@ SHEET_SIDE_MAX = 4096
 HOLD_MAX_S = 900
 #: ``limits.keep_warm_s``: how long the warm state a call of a warm row (``ops.OpSpec.warm``) runs on is kept for the
 #: same tenant and scope's next call after this call settles; 0 makes and keeps no state for the call. A state is kept
-#: until the latest moment any of its calls asked for. The default is 60 s and the maximum is 900 s.
-KEEP_WARM_S = 60
+#: until the latest moment any of its calls asked for. The default is 15 s (60 s until 21 Dec 2026: 166 of 178 reuses
+#: came within 15 s of the state's previous piece) and the maximum is 900 s.
+KEEP_WARM_S = 15
 KEEP_WARM_MAX_S = 900
 #: ``limits.deadline_s``: the most seconds a call will wait in the engine's line for its machine, 1 to ``LINE_MAX_S``.
 #: A call whose measured expected wait is longer is refused at once (``RENDER_DEADLINE_UNREACHABLE``, with
@@ -319,6 +364,7 @@ IMAGE_TOOLS = {
     "python.manim": "/opt/tools/manim/bin/python", "python.ml": "/opt/tools/ml/bin/python",
     "python.cad": "/opt/tools/cad/bin/python", "python.chem": "/opt/tools/chem/bin/python",
     "python.filmlut": "/opt/tools/filmlut/bin/python",
+    "gmsh": "/opt/tools/gmsh/bin/gmsh", "ccx": "/usr/bin/ccx", "pynite": "/opt/tools/gfx/bin/python",
     "python.matchering": "/opt/tools/matchering/bin/python", "marp": "/opt/tools/marp/node_modules/.bin/marp",
     "vhs": "/opt/tools/bin/vhs", "ttyd": "/usr/bin/ttyd",
     "tony-lut": "/opt/tools/luts/tony_mc_mapface.dds", "mypaint-strokes": "/opt/tools/bin/mypaint-strokes",
@@ -502,6 +548,16 @@ def valid_path(path: Any) -> bool:
 def log_path(call_id: str) -> str:
     """Every call's full log, always its last slot."""
     return f"run/calls/{call_id}.log"
+
+
+#: The folder whose files a script calls finished: what a call past its wall, or one whose script failed, still
+#: hands back beside its log (``render_worker.keep_finished``). Everything else it wrote stays out.
+KEEP_DIR = "out/keep/"
+
+
+def finished_file(out: Any) -> bool:
+    """Whether an output row is a file its script had finished (``KEEP_DIR``)."""
+    return isinstance(out, Mapping) and str(out.get("path")).startswith(KEEP_DIR)
 
 
 def output_allowed(rule: str, declared: Sequence[str], path: str) -> bool:
@@ -710,13 +766,16 @@ class Param:
     256 strings, which the op's own command builder checks further), and three lists of 1 to ``max_items`` members
     whose numbers lie in ``[minimum, maximum]``: ``numbers`` (seconds, say), ``windows`` (``[from, to]`` pairs with
     ``from < to``) and ``clips`` (``{input, in_s?, out_s?, caption?, cta?}``: one of the call's inputs, the seconds it
-    starts and ends at, ``in_s < out_s``, and at most ``CLIP_TEXT_MAX`` characters of text to draw on it)."""
+    starts and ends at, ``in_s < out_s``, and at most ``CLIP_TEXT_MAX`` characters of text to draw on it).
+    ``withheld``: (name, sentence) pairs, the names an ``argv`` may not hold though an image may carry them; the
+    sentence is the refusal, before a quote or a machine, and says what to use instead."""
     kind: str
     required: bool = False
     choices: tuple = ()
     minimum: float | None = None
     maximum: float | None = None
     max_items: int | None = None
+    withheld: tuple[tuple[str, str], ...] = ()
 
 
 #: The list kinds and the longest text a clip may carry.
@@ -766,6 +825,8 @@ def _param_error(name: str, rule: Param, value: Any, input_names: set[str]) -> s
         ok = isinstance(value, str) and value in input_names
     elif rule.kind == "argv":
         ok = isinstance(value, list) and len(value) <= MAX_ARGV and all(isinstance(v, str) for v in value)
+        if ok and (why := next((why for word, why in rule.withheld if word in value), None)):
+            return why
     elif rule.kind in LIST_KINDS:
         ok = _list_ok(rule, value, input_names)
     else:
@@ -1394,7 +1455,7 @@ def request_sha256(body: Mapping[str, Any]) -> str:
 #:   scene with a patch of the ``patch`` keys, naming no inputs. ``blender`` holds ``blender.preview``'s scene (16
 #:   samples at most); ``blender.render`` holds the final renderer's, whose patch adds ``denoise`` and ``format``, and
 #:   names the kept, unoffered ``blender.render.gpu`` as its GPU row;
-#: - ``model`` (the ML ops and ``audio.transcribe``): the session opens on no inputs and loads its op's models once
+#: - ``model`` (the ML ops, ``audio.transcribe`` and ``audio.speaker_match``): the session opens on no inputs and loads its op's models once
 #:   (BiRefNet, Grounding DINO, SAM 2.1, or whisper.cpp's small model held by one ``whisper-server``); each call names
 #:   its own inputs and the op's own params, as a one-shot call would, and runs on the models already in memory. The
 #:   family is the op's own name.
@@ -1405,11 +1466,11 @@ SESSION_FAMILIES: dict[str, dict[str, Any]] = {
                 "patch": _SCENE_PATCH},
     "blender.render": {"kind": "scene", "ops": {"cpu": "blender.render", "gpu": "blender.render.gpu"},
                        "idle_s": {"cpu": 300, "gpu": 180}, "input": "blend",
-                       "patch": (*_SCENE_PATCH, "denoise", "format")},
+                       "patch": (*_SCENE_PATCH, "denoise", "noise_limit", "format")},
     "work": {"kind": "world", "ops": {"cpu": "sandbox.run"}, "idle_s": {"cpu": 300}, "max_s": 1800},
     **{op: {"kind": "model", "ops": {"cpu": op}, "idle_s": {"cpu": 300}}
        for op in ("image.remove_background", "image.detect", "image.segment", "video.segment", "audio.transcribe",
-                  "physics.control")},
+                  "audio.speaker_match", "physics.control")},
 }
 SESSION_MAX_S = 3600
 #: A Blender session call's two scene actions, each alone in ``params``: ``exec`` runs its Python text against the live
@@ -1467,6 +1528,8 @@ def check_patch(spec: Any, family: Mapping[str, Any], params: Mapping[str, Any])
         raise _bad("params.camera is an object name")
     if "denoise" in params and not isinstance(params["denoise"], bool):
         raise _bad("params.denoise is true or false")
+    if "noise_limit" in params and not (_finite(params["noise_limit"]) and 0.001 <= params["noise_limit"] <= 0.5):
+        raise _bad("params.noise_limit is a number from 0.001 to 0.5")
     if "format" in params and params["format"] not in ("PNG", "OPEN_EXR"):
         raise _bad("params.format is PNG or OPEN_EXR")
     for name, change in (params.get("transforms") or {}).items():
@@ -1705,6 +1768,15 @@ def validate_session_call(body: Any, op_table: Mapping[str, Any], tenant: Tenant
 
 # -- render.worker_call.v2 ---------------------------------------------------------------------------------
 
+def character_self_public_key() -> str | None:
+    """The gateway's public verification key. Never read it from a caller's files or params."""
+    key = os.environ.get("CHARACTER_SELF_PUBLIC_KEY", "")
+    if not re.fullmatch(r"[A-Za-z0-9_-]{43}", key):
+        return None
+    raw = base64.urlsafe_b64decode(key + "=")
+    return key if any(raw) and base64.urlsafe_b64encode(raw).decode().rstrip("=") == key else None
+
+
 @dataclass(frozen=True)
 class WorkerCall:
     """The one file a worker receives. Every link is signed for this attempt; the worker holds no credential."""
@@ -1734,6 +1806,8 @@ class WorkerCall:
     #: each file, the link signed for this attempt. The driver puts them on the machine's disk before the op starts
     #: (``worker/weights.py``). Left out of the file when empty.
     weights: tuple[Mapping[str, Any], ...] = ()
+    #: Verification metadata minted by the gateway, outside the caller's render.call.v2.
+    character_self_public_key: str | None = None
 
     @classmethod
     def build(cls, *, call_id: str, attempt: int, op: str, op_version: int, spec: Any, params: Mapping[str, Any],
@@ -1765,7 +1839,10 @@ class WorkerCall:
                         for k, s in enumerate(slots)),
             result_slot={"url": result_slot["url"], "kind": "azure_append", "max_bytes": RESULT_MAX_BYTES},
             egress_expected=egress, log_path=log_path(call_id), session_id=session_id, removed=tuple(removed),
-            weights=tuple(dict(w) for w in weights))
+            weights=tuple(dict(w) for w in weights),
+            character_self_public_key=(character_self_public_key() if
+                (op == "video.character_reference" and "recording" not in params)
+                or (op == "audio.voice_convert" and params.get("method") == "chatterbox") else None))
 
     def to_json(self) -> dict[str, Any]:
         doc = asdict(self)
@@ -1779,6 +1856,8 @@ class WorkerCall:
             doc["weights"] = [dict(w) for w in self.weights]
         else:
             doc.pop("weights")
+        if not self.character_self_public_key:
+            doc.pop("character_self_public_key")
         return {"schema": WORKER_CALL_SCHEMA, **doc}
 
     @classmethod
@@ -1863,6 +1942,10 @@ class WorkerResult:
     stderr_tail: str | None = None
     #: The CPU seconds the op's own processes used (user and system), from the driver's children rusage around the op.
     cpu_s: float | None = None
+    #: Peak memory observed for the op in bytes (exact) and decimal GB (``peak_memory_bytes / 1e9``), from cgroup v2
+    #: ``memory.peak`` when it rose during the op, else ``RUSAGE_CHILDREN.ru_maxrss`` when not masked by an earlier run.
+    peak_memory_bytes: int | None = None
+    peak_memory_gb: float | None = None
     #: How the op ran, as the op said (``op_notes``): which timeline drove a page (``timeline``), which encoder wrote a
     #: video (``video_encoder``). None when it said nothing. It never changes an output.
     notes: Mapping[str, Any] | None = None
@@ -1943,6 +2026,8 @@ class WorkerResult:
                 502,
             )
         nonce = doc.get("nonce")
+        raw_peak_bytes = doc.get("peak_memory_bytes")
+        peak_memory_bytes = raw_peak_bytes if _whole(raw_peak_bytes) and raw_peak_bytes >= 0 else None
         return cls(call_id=call.call_id, attempt=call.attempt, exit_code=exit_code, code_sha256=doc.get("code_sha256"),
                    outputs=tuple(outputs), ignored=tuple(ignored), nonce=nonce if isinstance(nonce, str) else None,
                    error=error, clock_skew_s=doc.get("clock_skew_s"), inputs_verified=doc.get("inputs_verified"),
@@ -1951,7 +2036,8 @@ class WorkerResult:
                    op_started_at=doc.get("op_started_at"), op_finished_at=doc.get("op_finished_at"), lscpu=doc.get("lscpu"),
                    image=doc.get("image"),
                    stderr_tail=doc["stderr_tail"] if isinstance(doc.get("stderr_tail"), str) else None,
-                   cpu_s=_seconds(doc.get("cpu_s")), notes=op_notes(doc.get("notes")),
+                   cpu_s=_seconds(doc.get("cpu_s")), peak_memory_bytes=peak_memory_bytes,
+                   peak_memory_gb=_seconds(doc.get("peak_memory_gb")), notes=op_notes(doc.get("notes")),
                    exec_error=exec_error_text(doc.get("exec_error")), run_record=run_record_copy(doc.get("run_record")))
 
 
@@ -2087,6 +2173,10 @@ class RenderResult:
     #: or ``lost``; ``charged`` is always false, since a call's meters are its last attempt's. Left out when every
     #: attempt was the call's.
     attempts: tuple[Mapping[str, Any], ...] = ()
+    #: Where the call stands on the route its project's recipe names: ``{id, plan?, steps: [{n, of, check?}]}``, one row
+    #: for every route step the call may be (a route can use one op twice). Read from the world version when a caller
+    #: reads the call (``service``), never stored; left out when the recipe names no route.
+    route: Mapping[str, Any] | None = None
 
     def __post_init__(self) -> None:
         if self.state not in STATES:
@@ -2103,7 +2193,7 @@ class RenderResult:
         doc["outputs"], doc["ignored"] = [dict(o) for o in self.outputs], list(self.ignored)
         doc["items"] = [dict(i) for i in self.items]
         doc["library"] = [dict(r) for r in self.library]
-        for key in ("world", "internal", "exec_error", "run_record"):
+        for key in ("world", "internal", "exec_error", "run_record", "route"):
             if doc[key] is None:
                 del doc[key]
         if self.attempts:

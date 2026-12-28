@@ -1,0 +1,30 @@
+{
+ "name": "resemble-enhance",
+ "publisher": "Resemble AI",
+ "licence": "MIT",
+ "licence_url": "https://huggingface.co/ResembleAI/resemble-enhance",
+ "operations": [
+  "audio.voice_convert"
+ ],
+ "total_bytes": 713176949,
+ "files": [
+  {
+   "path": "enhancer_stage2/ds/G/default/mp_rank_00_model_states.pt",
+   "url": "https://huggingface.co/ResembleAI/resemble-enhance/resolve/4e3510ce4a8391159f665903544c5150bee7b2cb/enhancer_stage2/ds/G/default/mp_rank_00_model_states.pt",
+   "sha256": "f9d035f318de3e6d919bc70cf7ad7d32b4fe92ec5cbe0b30029a27f5db07d9d6",
+   "bytes": 713176232
+  },
+  {
+   "path": "enhancer_stage2/hparams.yaml",
+   "url": "https://huggingface.co/ResembleAI/resemble-enhance/resolve/4e3510ce4a8391159f665903544c5150bee7b2cb/enhancer_stage2/hparams.yaml",
+   "sha256": "80c3f15bc5a5b2cacf2c698699a0f6599d62911c0d53e1d6dee895c0d7cbaeac",
+   "bytes": 717
+  }
+ ],
+ "published": {
+  "first_published": "2023-12-11",
+  "precision": "day",
+  "basis": "model repository creation date",
+  "source": "https://huggingface.co/ResembleAI/resemble-enhance/commits/main"
+ }
+}

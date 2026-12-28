@@ -32,7 +32,7 @@ one-shot render equals a ``blender.render`` session's render of the same patch. 
 (OpenImageDenoise on the CPU), ``format`` (``PNG``, the default, or ``OPEN_EXR``), ``resolution_x``, ``resolution_y``
 and ``resolution_percentage``.
 Cycles renders on any machine. EEVEE renders on a GPU machine only (``scene_rule``'s CPU rule; the engine binds such a
-call to one, ``ops.gpu_bound``), takes no ``denoise``, ``passes`` or ``splats`` (``CYCLES_ONLY``), and fails
+call to one, ``ops.gpu_bound``), takes no ``denoise``, ``noise_limit``, ``passes`` or ``splats`` (``CYCLES_ONLY``), and fails
 ``EEVEE_UNAVAILABLE`` rather than draw a Cycles frame. One image a frame, ``out/frame_NNNN.png`` or ``.exr``.
 """
 from __future__ import annotations
@@ -54,11 +54,12 @@ RENDER_SAMPLES = 4096
 #: Workbench is not offered.
 CALL_ENGINES = ("CYCLES", scene_rule.EEVEE)
 #: What an EEVEE ``blender.render`` call may not ask, with why: each is Cycles' own.
-CYCLES_ONLY = {"denoise": "OpenImageDenoise runs on Cycles' frames", "passes": "the depth and object-id passes are "
+CYCLES_ONLY = {"denoise": "OpenImageDenoise runs on Cycles' frames",
+               "noise_limit": "only Cycles stops at a noise limit", "passes": "the depth and object-id passes are "
                "Cycles'", "splats": "Cycles draws the splats"}
 #: ``blender.render``'s params that are the scene patch (the rest name its inputs).
-RENDER_PATCH = ("samples", "frame_start", "frame_end", "denoise", "format", "resolution_x", "resolution_y",
-                "resolution_percentage")
+RENDER_PATCH = ("samples", "frame_start", "frame_end", "denoise", "noise_limit", "format", "resolution_x",
+                "resolution_y", "resolution_percentage")
 
 #: Codecs that need the GPU node: NVENC encoders and CUVID decoders.
 GPU_CODECS = frozenset({"h264_nvenc", "hevc_nvenc", "av1_nvenc", "h264_cuvid", "hevc_cuvid", "av1_cuvid",

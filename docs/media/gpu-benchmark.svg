@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 352" width="720" height="352" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
 <title id="t">Render Box speed on Google machines, beside the L4</title>
-<desc id="d">Geometric mean speed over 5 operations, L4 = 1.0: CPU only (t2d-standard-16) 0.19; NVIDIA T4 0.66; NVIDIA L4 (today) 1.00; NVIDIA A100 40 GB 1.10; NVIDIA H100 80 GB 1.75; NVIDIA RTX PRO 6000 2.64</desc>
+<desc id="d">Geometric mean speed over 5 operations, L4 = 1.0: CPU only (t2d-standard-16) 0.19; NVIDIA T4 0.66; NVIDIA L4 (baseline) 1.00; NVIDIA A100 40 GB 1.10; NVIDIA H100 80 GB 1.75; NVIDIA RTX PRO 6000 2.64</desc>
 <style>.s{fill:#ffffff}.p{fill:#191919}.q{fill:#666666}.g{stroke:#e6e6e6}.r{stroke:#9c9c9c}.b{fill:#257de0}@media (prefers-color-scheme: dark){.s{fill:#191919}.p{fill:#efefef}.q{fill:#9c9c9c}.g{stroke:#333333}.r{stroke:#666666}.b{fill:#338ced}}</style>
 <rect class="s" width="720" height="352"/>
-<text class="p" x="16" y="26" font-size="16" font-weight="600">Speed beside today's L4 (L4 = 1.0, higher is faster)</text>
+<text class="p" x="16" y="26" font-size="16" font-weight="600">Speed beside the L4 (L4 = 1.0, higher is faster)</text>
 <text class="q" x="16" y="46" font-size="12">Geometric mean of the warm runs of the 5 operations every machine finished:</text>
 <text class="q" x="16" y="62" font-size="12">Blender Cycles, voice, lip sync, interpolation, tracking.</text>
 <text class="q" x="16" y="78" font-size="12">The CPU machine runs voice and lip sync in 32-bit floats, as the service does there; the GPUs run them in 16-bit.</text>
@@ -28,8 +28,8 @@
 <text class="p" x="200" y="145.0" font-size="13" text-anchor="end">NVIDIA T4</text>
 <path class="b" d="M210,132 h92.1 a4.0,4.0 0 0 1 4.0,4.0 v10.0 a4.0,4.0 0 0 1 -4.0,4.0 h-92.1 z"><title>NVIDIA T4: 0.66× the L4</title></path>
 <text class="p" x="312.1" y="145.0" font-size="12">0.66×</text>
-<text class="p" x="200" y="177.0" font-size="13" text-anchor="end" font-weight="600">NVIDIA L4 (today)</text>
-<path class="b" d="M210,164 h142.7 a4.0,4.0 0 0 1 4.0,4.0 v10.0 a4.0,4.0 0 0 1 -4.0,4.0 h-142.7 z"><title>NVIDIA L4 (today): 1.00× the L4</title></path>
+<text class="p" x="200" y="177.0" font-size="13" text-anchor="end" font-weight="600">NVIDIA L4 (baseline)</text>
+<path class="b" d="M210,164 h142.7 a4.0,4.0 0 0 1 4.0,4.0 v10.0 a4.0,4.0 0 0 1 -4.0,4.0 h-142.7 z"><title>NVIDIA L4 (baseline): 1.00× the L4</title></path>
 <text class="p" x="362.7" y="177.0" font-size="12">1.00×</text>
 <text class="p" x="200" y="209.0" font-size="13" text-anchor="end">NVIDIA A100 40 GB</text>
 <path class="b" d="M210,196 h157.6 a4.0,4.0 0 0 1 4.0,4.0 v10.0 a4.0,4.0 0 0 1 -4.0,4.0 h-157.6 z"><title>NVIDIA A100 40 GB: 1.10× the L4</title></path>

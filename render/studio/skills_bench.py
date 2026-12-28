@@ -220,5 +220,5 @@ def summarise(evals: Mapping[str, Any], texts: Mapping[str, str | None], rows: S
 
 
 def runs_needed(evals: Mapping[str, Any], *, previous: bool) -> int:
-    """How many runs a bench makes: what to put before Bell when a bench spends model calls."""
+    """How many runs a bench makes: what to put before a person when a bench spends model calls."""
     return len(evals["briefs"]) * evals["repeats"] * (3 if previous else 2)

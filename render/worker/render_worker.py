@@ -184,6 +184,8 @@ ISOLATION_ENV = "RENDER_OP_ISOLATION"
 STDERR_TAIL_BYTES = 8192
 #: cgroup v2's counters for the box: ``oom_kill`` rises when the kernel kills a process for memory.
 MEMORY_EVENTS = Path("/sys/fs/cgroup/memory.events")
+#: cgroup v2's high-water mark for the box (bytes); absent on cgroup v1, macOS, or hosts without cgroup v2.
+MEMORY_PEAK = Path("/sys/fs/cgroup/memory.peak")
 #: A failed op whose working disk has less than this free ran out of disk.
 DISK_FULL_BYTES = 64 * 1024 * 1024
 #: ``result.json`` names at most this many ignored files; ``ignored_total`` counts them all.
@@ -1300,6 +1302,75 @@ def collect(call: WorkerCall, paths: Paths, before: Mapping[str, Mapping[str, An
     return outputs, sorted(ignored)
 
 
+#: The longest a failed call spends handing back its finished files. The engine waits ``dispatcher.WALL_GRACE_S``
+#: (120 s) past the wall for the exit, and the log and the result still follow these files.
+KEEP_S = 30.0
+
+
+def keep_finished(call: WorkerCall, paths: Paths, before: Mapping[str, Mapping[str, Any]], meter: Meter,
+                  log: Any) -> list[dict]:
+    """The files a stopped or failed script had moved into ``protocol.KEEP_DIR``, uploaded: ``collect``'s rows for that
+    folder alone, as many as have a slot and fit it. Read as ``collect`` reads: by descriptor, a link passed over,
+    copied into the driver's own folder and hashed from that copy. What has not landed after ``KEEP_S`` is left out
+    and the log says so. It never raises: the call's own failure is what its caller hears."""
+    ends, landed, said, guard = time.monotonic() + KEEP_S, [], [], threading.Lock()
+    given = {item["sha256"]: item["name"] for item in call.inputs}
+    tree = paths.project if call.output_rule == "tree" else paths.scratch
+    allowed = (frozenset() if call.output_rule == "tree" or private_inputs(call) else
+               frozenset(_inode(paths.store / item["sha256"]) for item in call.inputs) - {None})
+    slots = call.slots[:-1]   # the last is the log's
+
+    def hand_back() -> None:
+        filed, used = paths.run / "kept", 0
+        shutil.rmtree(filed, ignore_errors=True)
+        filed.mkdir(parents=True)
+        for rel, stream, found in tree_files(tree, allowed):
+            with stream:
+                if (not rel.startswith(protocol.KEEP_DIR) or time.monotonic() >= ends
+                        or not protocol.output_allowed(call.output_rule, call.declared_outputs, rel)):
+                    continue
+                try:
+                    digest, copy = _copy_out(stream, filed, rel, limit=found.st_size)
+                    with copy:
+                        row = {"path": rel, "sha256": digest, "size_bytes": os.fstat(copy.fileno()).st_size,
+                               "media_type": media_type(rel)}
+                        if (before.get(rel) or {}).get("sha256") == digest:
+                            continue   # an input the call was given there and left as it was
+                        if digest in given:
+                            row["ref"] = given[digest]
+                        elif used >= len(slots) or row["size_bytes"] > int(slots[used]["max_bytes"]):
+                            said.append(f"{rel} has no slot it fits")
+                            continue
+                        else:
+                            row["slot"], used = used, used + 1   # spent whether or not the upload lands
+                            write_slot(slots[row["slot"]], copy, meter)
+                except (WorkerFailure, OSError) as error:
+                    said.append(f"{rel}: {error}")
+                    continue
+                finally:
+                    (filed / rel).unlink(missing_ok=True)
+            with guard:
+                landed.append(row)
+
+    def work() -> None:
+        try:
+            hand_back()
+        except Exception as error:  # noqa: BLE001 - keeping never replaces the failure it follows
+            said.append(f"{type(error).__name__}: {error}")
+
+    # A thread the exit does not wait for: a transfer that hangs ends with this process, not with the grace.
+    thread = threading.Thread(target=work, daemon=True)
+    thread.start()
+    thread.join(max(0.0, ends - time.monotonic()))
+    if thread.is_alive():
+        said.append(f"stopped after {KEEP_S:.0f} s")
+    with guard:
+        rows = sorted(landed, key=lambda row: row["path"])
+    if rows or said:
+        log.line(f"{len(rows)} finished files kept from {protocol.KEEP_DIR}" + "".join(f"; {s}" for s in list(said)[:8]))
+    return rows
+
+
 def _inode(path: Path) -> tuple[int, int] | None:
     try:
         found = os.lstat(path)
@@ -1567,6 +1638,8 @@ def op_environment(call: WorkerCall, paths: Paths) -> dict[str, str]:
         env.update(pack.env)
         if media is not None and pack.media_env:
             env[pack.media_env] = media
+    if getattr(call, "character_self_public_key", None):
+        env["CHARACTER_SELF_PUBLIC_KEY"] = call.character_self_public_key
     for key, val in _load_gpu_env(paths.root).items():
         env.setdefault(key, val)
     if call.weights:   # the op's own weights.ensure reads the cache the driver filled (worker/weights.py)
@@ -1902,6 +1975,31 @@ def _oom_kills() -> int | None:
     return None
 
 
+def _memory_peak_bytes() -> int | None:
+    """Read cgroup v2 ``memory.peak`` in bytes; None when absent, empty, or unreadable.
+    Never writes to reset ``memory.peak``, so sibling jobs sharing a cgroup are never disturbed."""
+    try:
+        value = int(MEMORY_PEAK.read_text().strip())
+    except (OSError, ValueError):
+        return None
+    return value if value >= 0 else None
+
+
+def _children_maxrss_bytes() -> int | None:
+    """Cumulative peak RSS across waited-for children (bytes): Linux reports KiB, macOS reports bytes.
+    None on Windows where ``resource`` is unavailable. Because POSIX ``ru_maxrss`` is cumulative over the
+    driver process lifetime and cannot be reset, ``OpRun.peak_memory_bytes()`` reports it only when the
+    driver had no prior child peak (fresh driver) or when the reading rose during this op."""
+    if processes.WINDOWS:
+        return None
+    import resource  # noqa: PLC0415
+
+    raw = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
+    if raw <= 0:
+        return None
+    return int(raw) if sys.platform == "darwin" else int(raw) * 1024
+
+
 class OpRun:
     """What one run of the op left behind: its seconds from ``op.started`` to ``op.exit``, its exit, the tail of its
     output and the box's memory and disk evidence. ``failure()`` names memory or disk exhaustion only from evidence: a
@@ -1916,6 +2014,10 @@ class OpRun:
         self.tail = bytearray()
         self.oom_before: int | None = None
         self.oom_after: int | None = None
+        self.memory_peak_before: int | None = None
+        self.memory_peak_after: int | None = None
+        self.rusage_maxrss_before: int | None = None
+        self.rusage_maxrss_after: int | None = None
         self.disk_free_bytes: int | None = None
         self.cpu_s: float | None = None
         self.notes: dict[str, Any] | None = None
@@ -1927,11 +2029,28 @@ class OpRun:
         self.tail += chunk
         del self.tail[:-STDERR_TAIL_BYTES]
 
+    def peak_memory_bytes(self) -> int | None:
+        """Best per-op peak memory reading in bytes, avoiding stale highs in reused drivers/cgroups.
+        Prefers cgroup v2 ``memory.peak`` when it rose during this op (or had no prior baseline);
+        otherwise falls back to ``RUSAGE_CHILDREN.ru_maxrss`` only when this driver had no prior
+        child high-water mark (fresh worker process) or when ``ru_maxrss`` rose during this op."""
+        if self.memory_peak_after is not None and (
+            self.memory_peak_before is None or self.memory_peak_after > self.memory_peak_before
+        ):
+            return self.memory_peak_after
+        if self.rusage_maxrss_after is not None and (
+            self.rusage_maxrss_before in (None, 0) or self.rusage_maxrss_after > self.rusage_maxrss_before
+        ):
+            return self.rusage_maxrss_after
+        return None
+
     def evidence(self) -> dict[str, Any]:
         oom = (None if self.oom_before is None or self.oom_after is None else self.oom_after - self.oom_before)
+        peak_bytes = self.peak_memory_bytes()
+        peak_gb = None if peak_bytes is None else round(peak_bytes / 1_000_000_000, 6)
         doc = {"op_s": self.op_s, "op_started_at": self.started_at, "op_finished_at": self.finished_at,
                "op_exit_code": self.exit_code, "oom_kills": oom, "disk_free_bytes": self.disk_free_bytes,
-               "cpu_s": self.cpu_s}
+               "cpu_s": self.cpu_s, "peak_memory_bytes": peak_bytes, "peak_memory_gb": peak_gb}
         if self.notes:
             doc["notes"] = dict(self.notes)
         return doc
@@ -2000,6 +2119,8 @@ def run_op(call: WorkerCall, tree: Path, env: Mapping[str, str], deadline: float
         hand_to_op(paths, tree, tuple(item["name"] for item in call.inputs))
         argv = [*op_wrapper(), *argv]
     record.oom_before = _oom_kills()
+    record.memory_peak_before = _memory_peak_bytes()
+    record.rusage_maxrss_before = _children_maxrss_bytes()
     record.started_at = now_iso()
     paths.run.mkdir(parents=True, exist_ok=True)
     paths.tmp.mkdir(parents=True, exist_ok=True)
@@ -2024,6 +2145,8 @@ def run_op(call: WorkerCall, tree: Path, env: Mapping[str, str], deadline: float
             record.cpu_s = None if cpu_before is None or cpu_after is None else round(max(0.0, cpu_after - cpu_before), 3)
             record.finished_at, record.exit_code = now_iso(), code
             record.oom_after = _oom_kills()
+            record.memory_peak_after = _memory_peak_bytes()
+            record.rusage_maxrss_after = _children_maxrss_bytes()
             notes = read_op_notes(paths)
             gpu_notes = _stop_gpu_sampler(sampler)
             sampler = None
@@ -2326,6 +2449,8 @@ def run_call(paths: Paths) -> int:
             failure = error
             outputs, ignored = [], []
             log.line(f"{error.code}: {error.message}")
+            if op_run.exit_code is not None and (op_run.exit_code != 0 or error.code == "WALL_EXCEEDED"):
+                outputs = keep_finished(call, paths, before, meter, log)   # the script ran and did not end well
         finish(call.to_json(), paths, meter, log, exit_code=WORKER_FAILED if op_code is None else op_code,
                started_at=started, outputs=outputs, ignored=ignored, error=failure, code_sha256=code_sha,
                clock_skew_s=clock_skew_s, inputs_verified=verified, op_run=op_run, steps=steps)

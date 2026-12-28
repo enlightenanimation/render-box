@@ -9,23 +9,35 @@
 # recipe_sha256 is the sha256 of this file followed by the recipe, so a change to either is a new recipe.
 #
 # Reproducible: everything a recipe fetches resolves as it stood at one instant, so the same recipe and the same uploads
-# (bake.py's inputs_sha256) bake the same tree again. apt reads Ubuntu's own archive (RENDER_APT_MIRROR; a
-# failed pass asks the other mirror, render_apt_swap_mirror, so IMAGE.json's apt_mirror is the one last used), uv resolves PyPI with --exclude-newer and npm with --before, CPython is one patch release, and every other download is pinned by
-# version and checked by sha256 or size in the recipe. Moving a pin below is a new recipe. apt is the exception: the
-# mirror serves the archive as of the bake's day, so IMAGE.json names every installed package and version
-# (pins.apt_packages_sha256 over /opt/render/apt-packages.txt) and two bakes can be compared package by package.
-# snapshot.ubuntu.com answered 503 to every archive and index on 11-12 and two render-cpu bakes lost 25 and 75 minutes
-# to it; RENDER_APT_SNAPSHOT stays the instant gpu_tools.sh's node repository is built from.
+# (bake.py's inputs_sha256) bake the same tree again. uv resolves PyPI with --exclude-newer and npm with --before at
+# RENDER_PIN_TIME, CPython is one patch release, and every other download is pinned by version and checked by sha256 or
+# size in the recipe. apt reads Ubuntu's dated archive at RENDER_APT_INSTANT (snapshot.ubuntu.com, back on 20 Dec 2026:
+# a VM image and a sandbox image pair only when their packages are the same, and only one instant makes them so), and
+# the recipe moves the base image's own packages to it (render_cpu.sh's apt row), so two bases older than the instant
+# hold the same versions. Moving a pin below is a new recipe, and moving the apt instant is a tools change.
+# When the snapshot fails mid-bake, a pass reads Ubuntu's live archive (render_apt_swap_mirror) and the bake goes on, but
+# the packages are then as of the bake's day: IMAGE.json's pins.apt_snapshot is null, bake.py says so in its result and
+# names no apt_sha256, and that image pairs with no other. IMAGE.json still names every installed package and version
+# (pins.apt_packages_sha256 over /opt/render/apt-packages.txt), and the packages the recipe asked for with everything
+# they depend on (pins.apt_closure_sha256 over /opt/render/apt-closure.txt): the part two bases share, the one a pair
+# compares. snapshot.ubuntu.com answered 503 to every archive on 11-12 and two render-cpu bakes lost 25 and 75 minutes to
+# it, which is why the live archive stays the second mirror; it answered 200 in 2 s on 20 Dec. RENDER_APT_SNAPSHOT is
+# the instant gpu_tools.sh's node repository is built from.
 RENDER_PIN_TIME=2026-11-10T23:00:00Z
 RENDER_APT_SNAPSHOT=20261110T230000Z
-RENDER_APT_MIRROR=http://archive.ubuntu.com/ubuntu/
-# The second mirror a failed apt pass asks (amd64 only). Azure's was second because it gave large archives at 0.1 MB/s on 11-20;
-# on 11-29 archive.ubuntu.com stalled on the same few archives for 53 minutes, so a pass that failed there tries this one.
-# Packages are signed, so a mirror is only transport.
-RENDER_APT_MIRROR_ALT=http://azure.archive.ubuntu.com/ubuntu/
-# arm64 packages are not on archive.ubuntu.com: Ubuntu keeps them on its ports archive, which has no dated pin here (apt takes its
-# current index; IMAGE.json names every installed package and version, as for amd64).
+# After both base images' own builds (the VM's Ubuntu 24.04.202612110 of 11 Dec, the newest Azure serves, and ubuntu:24.04),
+# so that moving their packages to it never needs a downgrade.
+RENDER_APT_INSTANT=20261220T000000Z
+RENDER_APT_MIRROR=https://snapshot.ubuntu.com/ubuntu/$RENDER_APT_INSTANT/
+# The second mirror a failed apt pass asks (amd64 only): Ubuntu's live archive. Reading it leaves the instant
+# (render_apt_swap_mirror marks the bake), so it is a way to finish a bake, never a way to a pair.
+RENDER_APT_MIRROR_ALT=http://archive.ubuntu.com/ubuntu/
+# arm64 packages are not on archive.ubuntu.com: Ubuntu keeps them on its ports archive, read live here (pins.apt_snapshot
+# null; the open image's arm64 build pairs with nothing).
 RENDER_APT_MIRROR_ARM64=http://ports.ubuntu.com/ubuntu-ports/
+# Where the recipe notes, while it runs, that apt left the instant, and every package it asked apt for.
+RENDER_APT_LEFT=/etc/apt/render-left-instant
+RENDER_APT_ASKED=/etc/apt/render-asked
 RENDER_PYTHON=3.12.12
 
 RENDER_APT_SOURCES="/etc/apt/sources.list.d/*.sources /etc/apt/sources.list"
@@ -34,8 +46,10 @@ render_fail() { echo "FAIL: $*" >&2; exit 1; }
 
 # render_apt_swap_mirror: point every apt source at the other mirror and refresh the index; false when there is no other
 # (arm64). The two trade places, so a third failed pass asks the first again, and IMAGE.json names the mirror last used.
+# Once a pass has read the live archive the bake is off the instant for good (RENDER_APT_LEFT), whichever it reads next.
 render_apt_swap_mirror() {
   [ -n "$RENDER_APT_MIRROR_ALT" ] || return 1
+  echo "$RENDER_APT_MIRROR_ALT" >> "$RENDER_APT_LEFT"   # any pass off the instant: this image pairs with nothing
   sed -i "s#$RENDER_APT_MIRROR#$RENDER_APT_MIRROR_ALT#g" $RENDER_APT_SOURCES 2>/dev/null || true
   local was="$RENDER_APT_MIRROR"
   RENDER_APT_MIRROR="$RENDER_APT_MIRROR_ALT" RENDER_APT_MIRROR_ALT="$was"
@@ -76,16 +90,37 @@ render_begin() {
   esac
   [ "$(uname -m)" = "$RENDER_UNAME" ] || render_fail "RENDER_ARCH=$RENDER_ARCH on a $(uname -m) machine: build each architecture natively"
   export RENDER_ARCH RENDER_UNAME RENDER_NODE_ARCH
+  # A VM's base runs needrestart after every apt call, which would restart the services whose libraries moved (the
+  # machine's own mailbox among them), and ucf asks about a conffile its cloud set-up changed: neither may act in a bake.
+  export NEEDRESTART_SUSPEND=1 NEEDRESTART_MODE=l UCF_FORCE_CONFFOLD=1
   export DEBIAN_FRONTEND=noninteractive TZ=UTC UV_CACHE_DIR=/tmp/uv-cache npm_config_cache=/tmp/npm-cache
   export UV_EXCLUDE_NEWER="$RENDER_PIN_TIME" npm_config_before="$RENDER_PIN_TIME"
   [ -f /root/common.sh ] || render_fail "/root/common.sh missing: bake.py uploads it"
-  # Every Ubuntu source the base image names (archive and security) reads the one mirror above: Ubuntu's own archive. The Azure
-  # mirror gave large archives at 0.1 MB/s on 11-20 (three bakes hung) while this one gave 85 to 100 MB/s from the same box.
+  # Every Ubuntu source the base image names (archive and security) reads the one mirror above: Ubuntu's dated archive at
+  # the instant (amd64), whose noble-security pocket is the security archive's. ubuntu:24.04 holds no CA bundle until the
+  # recipe installs ca-certificates, and the snapshot answers https only: until then apt reads it unverified, as it reads
+  # http://archive.ubuntu.com, which costs nothing, since apt checks every index against Ubuntu's signing key and every
+  # package against its index. render_cleanup removes the setting.
+  [ -s /etc/ssl/certs/ca-certificates.crt ] \
+    || printf 'Acquire::https::snapshot.ubuntu.com::Verify-Peer "false";\nAcquire::https::snapshot.ubuntu.com::Verify-Host "false";\n' \
+         > /etc/apt/apt.conf.d/52render-snapshot-transport
   sed -i -E "s#https?://([a-z]+\.)?(archive|security|ports)\.ubuntu\.com/ubuntu(-ports)?/?#$RENDER_APT_MIRROR#g" \
     $RENDER_APT_SOURCES 2>/dev/null || true
   grep -qs "$RENDER_APT_MIRROR" $RENDER_APT_SOURCES || render_fail "no apt source reads $RENDER_APT_MIRROR"
   # A mirror can still answer 5xx for a moment: apt retries each fetch, with its own backoff, before the bake fails.
   printf 'Acquire::Retries "8";\nAcquire::Retries::Delay::Maximum "60";\n' > /etc/apt/apt.conf.d/51render-retries
+  # Phased updates go to a share of machines chosen by machine id, which a VM has and a container may not: two builders
+  # reading one instant would then hold different versions. Every builder takes every phased update.
+  printf 'APT::Get::Always-Include-Phased-Updates "true";\n' > /etc/apt/apt.conf.d/53render-phased
+  # A VM boots with apt's daily timers, which have never run there and so start at once (Persistent): they would hold
+  # dpkg's lock, or upgrade beside the recipe. They stop for the bake (the seal masks them for good), apt waits for a lock
+  # rather than failing (a failed upgrade would leave the instant), and a conffile the base's set-up edited keeps its edit,
+  # never a prompt. A container has none of these and is unchanged.
+  if [ -d /run/systemd/system ]; then
+    systemctl stop apt-daily.timer apt-daily-upgrade.timer apt-daily.service apt-daily-upgrade.service \
+      unattended-upgrades.service 2>/dev/null || true
+  fi
+  printf 'DPkg::Lock::Timeout "900";\nDpkg::Options { "--force-confdef"; "--force-confold"; };\n' > /etc/apt/apt.conf.d/54render-dpkg
   RENDER_RECIPE_SHA256="$(cat /root/common.sh "$1" | sha256sum | cut -d' ' -f1)"
   mkdir -p /opt/render
   : > /opt/render/binaries.jsonl
@@ -204,6 +239,7 @@ render_peak_rss_mib() {
 # render_cleanup: nothing a build leaves behind goes into the image.
 render_cleanup() {
   apt-get clean
+  rm -f /etc/apt/apt.conf.d/52render-snapshot-transport
   rm -rf /var/lib/apt/lists/* /tmp/* /root/.cache /root/.npm /root/.local/share/uv
 }
 
@@ -213,7 +249,7 @@ render_cleanup() {
 # what a worker gives the op's process. STARTUP_RSS_MIB is the largest resident size of the heaviest process the recipe
 # started to prove the image: bake.py checks it against the class the image runs on.
 render_write_image_json() {
-  local name="$1" envfile="$2" rss="$3" versions="$4" entry key value env_json='{}' disk_used_mib
+  local name="$1" envfile="$2" rss="$3" versions="$4" entry key value env_json='{}' disk_used_mib apt_snapshot apt_closure
   shift 4
   for entry in "$@"; do
     case "$entry" in
@@ -229,14 +265,33 @@ render_write_image_json() {
   sync
   dpkg-query -W -f='${Package}=${Version}\n' | LC_ALL=C sort > /opt/render/apt-packages.txt
   chmod 644 /opt/render/apt-packages.txt
+  # The packages the recipe asked for (RENDER_APT_ASKED) and every installed package they depend on, as dpkg's own records
+  # name them: the part of the list two bases share. A package one base holds and the other does not (the VM's kernel,
+  # cloud-init) is outside it; one the closure names that a base holds at another version is inside it.
+  : > /opt/render/apt-closure.txt
+  if [ -s "$RENDER_APT_ASKED" ]; then
+    apt-cache depends --recurse --no-recommends --no-suggests --no-conflicts --no-breaks --no-replaces --no-enhances \
+        $(LC_ALL=C sort -u "$RENDER_APT_ASKED") 2>/dev/null | grep -v '^[ <]' | LC_ALL=C sort -u > /tmp/apt-closure-names || true
+    dpkg-query -W -f='${db:Status-Abbrev} ${Package}=${Version}\n' $(cat /tmp/apt-closure-names) 2>/dev/null \
+      | awk '$1 == "ii" {print $2}' | LC_ALL=C sort -u > /opt/render/apt-closure.txt || true
+    [ -s /opt/render/apt-closure.txt ] || render_fail "the asked packages' closure is empty"
+  fi
+  chmod 644 /opt/render/apt-closure.txt
+  apt_snapshot="$RENDER_APT_INSTANT"
+  case "$RENDER_APT_MIRROR$RENDER_APT_MIRROR_ALT" in *snapshot.ubuntu.com*) ;; *) apt_snapshot= ;; esac   # arm64: the live ports archive
+  [ ! -s "$RENDER_APT_LEFT" ] || apt_snapshot=
+  apt_closure=; [ ! -s /opt/render/apt-closure.txt ] || apt_closure="$(sha256sum /opt/render/apt-closure.txt | cut -d' ' -f1)"
+  rm -f "$RENDER_APT_LEFT" "$RENDER_APT_ASKED" /tmp/apt-closure-names
   disk_used_mib="$(df -BM --output=used / | tail -n 1 | tr -dc '0-9')"
   jq -n --arg name "$name" --arg recipe "$RENDER_RECIPE_SHA256" --arg built_at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
     --arg arch "$RENDER_ARCH" --arg os "$(. /etc/os-release; echo "$PRETTY_NAME")" --arg lscpu "$(lscpu | sed -n 's/^Model name: *//p')" \
     --argjson env "$env_json" --argjson versions "$versions" --argjson rss "$rss" --argjson disk "$disk_used_mib" \
     --slurpfile binaries /opt/render/binaries.jsonl --slurpfile weights /opt/render/weights.jsonl \
-    --arg pin_time "$RENDER_PIN_TIME" --arg apt_mirror "$RENDER_APT_MIRROR" --arg apt_packages "$(sha256sum /opt/render/apt-packages.txt | cut -d' ' -f1)" --arg inputs "$(cat /root/inputs.sha256 2>/dev/null)" \
+    --arg pin_time "$RENDER_PIN_TIME" --arg apt_mirror "$RENDER_APT_MIRROR" --arg apt_packages "$(sha256sum /opt/render/apt-packages.txt | cut -d' ' -f1)" \
+    --arg apt_snapshot "$apt_snapshot" --arg apt_closure "$apt_closure" --arg inputs "$(cat /root/inputs.sha256 2>/dev/null)" \
     '{name: $name, arch: $arch, recipe_sha256: $recipe, inputs_sha256: $inputs, built_at: $built_at, os: $os, builder_lscpu: $lscpu,
-      pins: {resolved_at: $pin_time, apt_mirror: $apt_mirror, apt_packages_sha256: $apt_packages}, env: $env, versions: $versions,
+      pins: {resolved_at: $pin_time, apt_snapshot: ($apt_snapshot | select(. != "") // null), apt_mirror: $apt_mirror,
+            apt_packages_sha256: $apt_packages, apt_closure_sha256: ($apt_closure | select(. != "") // null)}, env: $env, versions: $versions,
       binaries: $binaries, weights: $weights, disk_used_mib: $disk, startup_peak_rss_mib: $rss}' > /opt/render/IMAGE.json
   rm -f /opt/render/binaries.jsonl /opt/render/weights.jsonl
   chmod 644 /opt/render/IMAGE.json

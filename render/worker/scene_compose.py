@@ -1,11 +1,13 @@
 """``physics.compose``: a task scene for a robot from a fixture library. The call's scene file places fixtures (tables,
 shelves, bins, a conveyor, a pallet rack, guard panels, and articulated furniture: a cabinet with a hinged door, a
-drawer unit, a door in a frame, a box with a lid) and terrain height fields (rough, steps, slope, stairs), loose objects that stand on the fixtures' support surfaces, cameras
-that look at a point and, if named, a robot file to include. It writes the MuJoCo scene (MJCF), a reset distribution
+drawer unit, a door in a frame, a box with a lid), the kitchen of ``kitchen.py`` (counter, sink, stove, oven, microwave,
+fridge, dishwasher, drawers, wall cabinet) and terrain height fields (rough, steps, slope, stairs), loose objects
+(shapes, or hollow kitchenware) that stand on the fixtures' support surfaces, cameras that look at a point and, if named, a robot file to include. It writes the MuJoCo scene (MJCF), a reset distribution
 of object poses that do not overlap, and a report of every fixture's surfaces and joints. Settling and the success
 test are physics.run's and physics.control's: this file writes the scene and samples it. Standard library only."""
 from __future__ import annotations
 
+import importlib.util
 import json
 import math
 import random
@@ -26,6 +28,17 @@ class Refusal(Exception):
 
 class Failure(Exception):
     """The scene gave no result worth using."""
+
+
+def _kitchen() -> Any:
+    """``kitchen.py`` beside this file, loaded by path (the tool runner keeps this folder off ``sys.path``)."""
+    spec = importlib.util.spec_from_file_location("kitchen_beside_scene_compose", Path(__file__).with_name("kitchen.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+kitchen = _kitchen()
 
 
 def _box(name: str, center: tuple[float, float, float], half: tuple[float, float, float]) -> dict[str, Any]:
@@ -173,7 +186,7 @@ def _terrain(d: Mapping[str, float]) -> dict[str, Any]:
 #: The fixture library: kind -> builder from the fixture's own sizes (metres), each with defaults.
 FIXTURES = {"table": _table, "shelf": _shelf, "bin": _bin, "conveyor": _conveyor, "pallet_rack": _rack, "guard": _guard,
             "cabinet": _cabinet, "drawer_unit": _drawers, "door": _door, "lidded_box": _lidded, "pallet": _pallet,
-            "terrain": _terrain}
+            "terrain": _terrain, **kitchen.KITCHEN}
 SHAPES = ("box", "cylinder", "sphere")
 
 
@@ -207,6 +220,8 @@ def _overlap(a: list, b: list) -> bool:
 
 
 def _footprint(obj: Mapping[str, Any]) -> tuple[float, float]:
+    if "ware" in obj:
+        return obj["ware"]["extent"][:2]
     size = obj["size"]
     if obj["shape"] == "box":
         return size[0], size[1]
@@ -214,6 +229,8 @@ def _footprint(obj: Mapping[str, Any]) -> tuple[float, float]:
 
 
 def _height(obj: Mapping[str, Any]) -> float:
+    if "ware" in obj:
+        return obj["ware"]["extent"][2]
     size = obj["size"]
     return size[2] if obj["shape"] == "box" else size[1] if obj["shape"] == "cylinder" else size[0]
 
@@ -228,14 +245,33 @@ def _read(params: Mapping[str, Any]) -> dict[str, Any]:
     return scene
 
 
+def _sized(name: Any, build: Any, size: Any) -> dict[str, Any]:
+    """``build`` with the caller's sizes; a size it cannot use is the caller's to mend."""
+    if size is not None and not isinstance(size, dict):
+        raise Refusal(f"{name!r}: size is an object of named sizes in metres")
+    try:
+        return build({k: float(v) for k, v in (size or {}).items()})
+    except kitchen.BadSize as bad:
+        raise Refusal(f"{name!r}: {bad}") from None
+    except (TypeError, ValueError):
+        raise Refusal(f"{name!r}: every size is a number") from None
+
+
 def _objects(scene: Mapping[str, Any], fixtures: Mapping[str, Any]) -> list[dict[str, Any]]:
     out = []
     for obj in scene.get("objects", []):
         shape, size = obj.get("shape"), obj.get("size")
-        if shape not in SHAPES:
+        friction = obj.get("friction")
+        if friction is not None and not (isinstance(friction, (int, float)) and 0 <= friction <= 5):
+            raise Refusal(f"object {obj.get('name')!r}: friction is its sliding coefficient, 0 to 5")
+        if "kind" in obj:
+            if obj["kind"] not in kitchen.WARE:
+                raise Refusal(f"object {obj.get('name')!r}: kind is one of {', '.join(sorted(kitchen.WARE))}; or give a shape")
+            obj = {**obj, "shape": obj["kind"], "ware": _sized(obj.get("name"), lambda d, k=obj["kind"]: kitchen.ware(k, d), size)}
+        elif shape not in SHAPES:
             raise Refusal(f"object {obj.get('name')!r}: shape is one of {', '.join(SHAPES)}")
-        need = 3 if shape == "box" else 2 if shape == "cylinder" else 1
-        if not isinstance(size, list) or len(size) != need or not all(isinstance(s, (int, float)) and 0 < s <= 2 for s in size):
+        need = 0 if "ware" in obj else 3 if shape == "box" else 2 if shape == "cylinder" else 1
+        if need and (not isinstance(size, list) or len(size) != need or not all(isinstance(s, (int, float)) and 0 < s <= 2 for s in size)):
             raise Refusal(f"object {obj.get('name')!r}: a {shape} has {need} half-sizes in metres, each over 0 and at most 2")
         on = obj.get("on", "floor")
         if on != "floor" and on.split(".")[0] not in fixtures:
@@ -256,13 +292,17 @@ def _surfaces(fixture: Mapping[str, Any]) -> list[dict[str, Any]]:
     for s in fixture["built"]["supports"]:
         ox, oy = _rot(*s["center"], yaw)
         out.append({"fixture": fixture["name"], "name": s["name"], "x": cx + ox, "y": cy + oy, "hx": s["half"][0],
-                    "hy": s["half"][1], "z": s["z"], "yaw": yaw})
+                    "hy": s["half"][1], "z": round(fixture["z"] + s["z"], 5), "yaw": yaw,
+                    **{k: s[k] for k in ("clear", "hang") if k in s}, **({"whole": True} if fixture["built"].get("quiet") else {})})
     return out
 
 
-def _sample(rng: random.Random, objects: list, surfaces: Mapping[str, list], floor: tuple, clearance: float):
-    """One reset: a pose for every object, or None when some object found no free place in TRIES draws."""
-    placed: list[tuple[str, list]] = []
+def _sample(rng: random.Random, objects: list, surfaces: Mapping[str, list], floor: tuple, clearance: float,
+            standing: list | None = None):
+    """One reset: a pose for every object, or None when some object found no free place in TRIES draws. ``standing`` is
+    the ground the fixtures placed on a surface take, by surface. A surface that ``hang``s (a burner) holds an object
+    wider than itself at its middle; one with a ``clear`` height takes only what stands under its ceiling."""
+    placed: list[tuple[str, list]] = list(standing or [])
     poses = {}
     for obj in objects:
         on = obj["on"]
@@ -274,6 +314,17 @@ def _sample(rng: random.Random, objects: list, surfaces: Mapping[str, list], flo
         fx, fy = _footprint(obj)
         for _ in range(TRIES):
             s = rng.choice(choices)
+            if 2 * _height(obj) > s.get("clear", math.inf):
+                continue
+            if s.get("hang"):
+                x, y, yaw = s["x"], s["y"], rng.uniform(-math.pi, math.pi)
+                key, quad = s["fixture"], _corners(x, y, fx + clearance / 2, fy + clearance / 2, yaw)
+                if any(k == key and _overlap(quad, q) for k, q in placed):
+                    continue
+                placed.append((key, quad))
+                poses[obj["name"]] = {"pos": [round(x, 5), round(y, 5), round(s["z"] + _height(obj) + 0.001, 5)],
+                                      "yaw": round(yaw, 5), "on": f"{s['fixture']}.{s['name']}"}
+                break
             room_x, room_y = s["hx"] - fx - clearance, s["hy"] - fy - clearance
             if room_x < 0 or room_y < 0:
                 break
@@ -281,6 +332,8 @@ def _sample(rng: random.Random, objects: list, surfaces: Mapping[str, list], flo
             ox, oy = _rot(lx, ly, s["yaw"])
             x, y, yaw = s["x"] + ox, s["y"] + oy, rng.uniform(-math.pi, math.pi) if obj["shape"] != "sphere" else 0.0
             quad = _corners(x, y, fx + clearance / 2, fy + clearance / 2, yaw)
+            if s.get("whole") and any(abs(a) > s["hx"] or abs(b) > s["hy"] for a, b in _corners(lx, ly, fx, fy, yaw - s["yaw"])):
+                continue                                       # a turned box's corner would stand in the wall round it
             key = f"{s['fixture']}.{s['name']}"
             if any(k == key and _overlap(quad, q) for k, q in placed):
                 continue
@@ -313,27 +366,87 @@ def _xyaxes(pos, at) -> str:
     return _v(right + up)
 
 
-def _geom_xml(prefix: str, g: Mapping[str, Any], rgba: str) -> str:
+def _geom_xml(prefix: str, g: Mapping[str, Any], rgba: str, extra: str = "") -> str:
+    rgba = g.get("rgba", rgba)
+    if "density" in g:
+        extra += f' density="{_f(g["density"])}"'
+    if g.get("type") == "cylinder":
+        return (f'<geom name="{prefix}_{g["name"]}" type="cylinder" pos="{_v(g["pos"])}" zaxis="{_v(g["zaxis"])}" '
+                f'size="{_v(g["half"])}" rgba="{rgba}"{extra}/>')
+    if g.get("yaw"):
+        extra += f' euler="0 0 {_f(g["yaw"])}"'
     if g.get("type") == "hfield":
         return f'<geom name="{prefix}_{g["name"]}" type="hfield" hfield="{prefix}_field" pos="{_v(g["pos"])}" rgba="0.5 0.55 0.45 1"/>'
-    return f'<geom name="{prefix}_{g["name"]}" type="box" pos="{_v(g["pos"])}" size="{_v(g["half"])}" rgba="{rgba}"/>'
+    return f'<geom name="{prefix}_{g["name"]}" type="box" pos="{_v(g["pos"])}" size="{_v(g["half"])}" rgba="{rgba}"{extra}/>'
+
+
+def _region_xml(name: str, r: Mapping[str, Any]) -> str:
+    return f'<site name="{name}" type="box" pos="{_v(r["center"])}" size="{_v(r["half"])}" rgba="0.2 0.8 0.3 0.15" group="4"/>'
+
+
+def _ware_xml(obj: Mapping[str, Any]) -> list[str]:
+    """A piece of kitchenware's shapes, its mass shared by volume, and its hollow as the site ``<name>_inside``."""
+    ware = obj["ware"]
+    mass = float(obj.get("mass", ware["mass"]))
+    whole = sum(kitchen.volume(g) for g in ware["geoms"])
+    lines = [_geom_xml(obj["name"], g, obj.get("rgba", ware["rgba"]),
+                       f' mass="{_f(mass * kitchen.volume(g) / whole)}"{_friction(obj.get("friction", ware["friction"]))}')
+             for g in ware["geoms"]]
+    if "region" in ware:
+        r = ware["region"]
+        lines.append(f'<site name="{obj["name"]}_inside" type="cylinder" pos="0 0 {_f(r["z"])}" '
+                     f'size="{_f(r["radius"])} {_f(r["half"])}" rgba="0.2 0.8 0.3 0.15" group="4"/>')
+    return lines
+
+
+def _friction(value: float | None) -> str:
+    """An object's own friction. MuJoCo takes the larger friction of two touching shapes, so a slippery cup on a
+    default table would grip like the table: ``priority`` makes the object's value the pair's."""
+    return "" if value is None else f' friction="{_f(value)} 0.005 0.0001" priority="1"'
+
+
+#: The scene's light is a ceiling lamp, never a directional light straight down: MuJoCo's shadow map rounds that one's
+#: depth over the camera's whole range, so flat tops shadow themselves in dark specks (22 Dec 2026, hosted: 394, 805 and
+#: 965 false shadow samples in three scenes, 36, 90 and 37 with the lamp, those along the edges of true shadows).
+LAMP_CUTOFF = 75
+
+
+def _lamp(floor: tuple) -> float:
+    """The lamp's height, so that its cone reaches past the corners of the floor (its half sizes)."""
+    return max(6.0, 0.3 * math.hypot(float(floor[0]), float(floor[1])))
 
 
 def _mjcf(scene: Mapping[str, Any], fixtures: list, objects: list, first: Mapping[str, Any], resets: list, cameras: list,
           floor: tuple) -> tuple[str, list[str]]:
     lines = ['<mujoco model="{}">'.format(str(scene.get("name", "scene")).replace('"', "")),
-             '  <option timestep="0.002" gravity="0 0 -9.81"/>', '  <compiler angle="radian"/>', "  <worldbody>",
-             '    <light pos="0 0 4" dir="0 0 -1" directional="true"/>',
+             '  <option timestep="0.002" gravity="0 0 -9.81"/>', '  <visual><global offwidth="1920" offheight="1080"/></visual>', '  <compiler angle="radian"/>', "  <worldbody>",
+             f'    <light pos="0 0 {_f(_lamp(floor))}" dir="0 0 -1" cutoff="{LAMP_CUTOFF}" exponent="0"/>',
              f'    <geom name="floor" type="plane" size="{_f(floor[0])} {_f(floor[1])} 0.1" rgba="0.8 0.8 0.8 1"/>']
     robot = scene.get("robot")
-    joints, actuators = [], []
+    joints, actuators, quiet = [], [], []
     for fx in fixtures:
-        lines.append(f'    <body name="{fx["name"]}" pos="{_f(fx["x"])} {_f(fx["y"])} 0" euler="0 0 {_f(fx["yaw"])}">')
+        lines.append(f'    <body name="{fx["name"]}" pos="{_f(fx["x"])} {_f(fx["y"])} {_f(fx["z"])}" euler="0 0 {_f(fx["yaw"])}">')
         lines += ["      " + _geom_xml(fx["name"], g, "0.6 0.5 0.4 1") for g in fx["built"]["geoms"]]
+        regions = fx["built"].get("regions", [])
+        lines += ["      " + _region_xml(f'{fx["name"]}_{r["name"]}', r) for r in regions if "part" not in r]
         for part in fx["built"]["parts"]:
             j = part["joint"]
             jname = f'{fx["name"]}_{part["name"]}_joint'
             joints.append({"name": jname, "fixture": fx["name"], "type": j["type"], "range": list(j["range"])})
+            if fx["built"].get("quiet"):
+                feel = kitchen.joint_feel(part)
+                quiet.append((fx["name"], f'{fx["name"]}_{part["name"]}'))
+                carried = ' gravcomp="1"' if part.get("carried") else ""
+                lines.append(f'      <body name="{fx["name"]}_{part["name"]}" pos="{_v(part["pos"])}"{carried}>')
+                lines.append(f'        <joint name="{jname}" type="{j["type"]}" axis="{_v(j["axis"])}" range="{_v(j["range"])}" limited="true" '
+                             + " ".join(f'{k}="{_f(feel[k])}"' for k in ("damping", "armature", "frictionloss")) + "/>")
+                if scene.get("drive_joints"):
+                    actuators.append(f'    <position name="{jname}_drive" joint="{jname}" kp="{_f(feel["kp"])}" kv="{_f(feel["kv"])}" '
+                                     f'ctrlrange="{_v(j["range"])}" ctrllimited="true"/>')
+                lines += ["        " + _region_xml(f'{fx["name"]}_{r["name"]}', r) for r in regions if r.get("part") == part["name"]]
+                lines += ["        " + _geom_xml(f'{fx["name"]}_{part["name"]}', g, "0.45 0.45 0.5 1") for g in part["geoms"]]
+                lines.append("      </body>")
+                continue
             lines.append(f'      <body name="{fx["name"]}_{part["name"]}" pos="{_v(part["pos"])}">')
             lines.append(f'        <joint name="{jname}" type="{j["type"]}" axis="{_v(j["axis"])}" range="{_v(j["range"])}" '
                          f'limited="true" damping="{"50" if part.get("actuator") else "0.5"}"/>')
@@ -344,11 +457,14 @@ def _mjcf(scene: Mapping[str, Any], fixtures: list, objects: list, first: Mappin
         lines.append("    </body>")
     for obj in objects:
         pose = first[obj["name"]]
-        size = _v(obj["size"])
         mass = float(obj.get("mass", 0.1))
         lines.append(f'    <body name="{obj["name"]}" pos="{_v(pose["pos"])}" quat="{_v(_quat(pose["yaw"]))}">')
         lines.append(f'      <freejoint name="{obj["name"]}_free"/>')
-        lines.append(f'      <geom name="{obj["name"]}" type="{obj["shape"]}" size="{size}" mass="{_f(mass)}" rgba="0.2 0.5 0.8 1"/>')
+        if "ware" in obj:
+            lines += ["      " + line for line in _ware_xml(obj)]
+        else:
+            lines.append(f'      <geom name="{obj["name"]}" type="{obj["shape"]}" size="{_v(obj["size"])}" mass="{_f(mass)}" '
+                         f'rgba="0.2 0.5 0.8 1"{_friction(obj.get("friction"))}/>')
         lines.append("    </body>")
     for cam in cameras:
         lines.append(f'    <camera name="{cam["name"]}" pos="{_v(cam["pos"])}" xyaxes="{_xyaxes(cam["pos"], cam["look_at"])}" '
@@ -362,6 +478,8 @@ def _mjcf(scene: Mapping[str, Any], fixtures: list, objects: list, first: Mappin
                                         f'elevation="{_v(f["built"]["hfield"]["elevation"])}"/>' for f in fields] + ["  </asset>"]
     if robot:
         lines.insert(lines.index("  <worldbody>"), f'  <include file="{robot["file"]}"/>')
+    if quiet:
+        lines += ["  <contact>", *(f'    <exclude body1="{a}" body2="{b}"/>' for a, b in quiet), "  </contact>"]
     if actuators:
         lines += ["  <actuator>", *actuators, "  </actuator>"]
     notes = []
@@ -382,6 +500,35 @@ def _mjcf(scene: Mapping[str, Any], fixtures: list, objects: list, first: Mappin
     return "\n".join(lines) + "\n", notes, joints
 
 
+def _reach(fx: Mapping[str, Any]) -> tuple[float, float]:
+    """The heights a fixture fills, so a wall cabinet hangs over a counter; a kind that gives none fills them all."""
+    built = fx["built"]
+    if "height" not in built:
+        return -math.inf, math.inf
+    return fx["z"] + built.get("base", 0.0), fx["z"] + built["height"]
+
+
+def _stand(fx: dict[str, Any], by_name: Mapping[str, Any], standing: list) -> None:
+    """A fixture ``on`` another's surface (a microwave on counter.top): its pos and yaw are measured from the surface's
+    middle, it must fit there, and the ground it takes is closed to loose objects."""
+    name, _, surface = str(fx["on"]).partition(".")
+    if name not in by_name:
+        raise Refusal(f"fixture {fx['name']} stands on {fx['on']}, which no fixture before it is: list the lower fixture first")
+    spots = [s for s in _surfaces(by_name[name]) if not surface or s["name"] == surface]
+    if not spots:
+        raise Refusal(f"fixture {fx['name']} stands on {fx['on']}, which has no support surface "
+                      f"({', '.join(s['name'] for s in _surfaces(by_name[name])) or 'none'})")
+    if "height" not in fx["built"]:
+        raise Refusal(f"fixture {fx['name']}: a {fx['kind']} stands on the floor; a microwave stands on another fixture")
+    s = spots[0]
+    corners = _corners(fx["x"], fx["y"], *fx["built"]["footprint"], fx["yaw"])
+    if any(abs(x) > s["hx"] + 1e-9 or abs(y) > s["hy"] + 1e-9 for x, y in corners):
+        raise Refusal(f"fixture {fx['name']} does not fit on {fx['on']}: that surface is {_f(2 * s['hx'])} x {_f(2 * s['hy'])} m")
+    dx, dy = _rot(fx["x"], fx["y"], s["yaw"])
+    fx.update(x=s["x"] + dx, y=s["y"] + dy, z=s["z"], yaw=fx["yaw"] + s["yaw"])
+    standing.append((f"{s['fixture']}.{s['name']}", _corners(fx["x"], fx["y"], *fx["built"]["footprint"], fx["yaw"])))
+
+
 def compose(params: Mapping[str, Any], tools: Mapping[str, str]) -> dict[str, Any]:
     unknown = set(params) - {"scene", "seed", "resets", "clearance"}
     if unknown:
@@ -394,7 +541,7 @@ def compose(params: Mapping[str, Any], tools: Mapping[str, str]) -> dict[str, An
     raw = scene.get("fixtures", [])
     if len(raw) > FIXTURES_MAX:
         raise Refusal(f"the scene has {len(raw)} fixtures; at most {FIXTURES_MAX}")
-    fixtures, by_name = [], {}
+    fixtures, by_name, standing = [], {}, []
     for f in raw:
         kind, name = f.get("kind"), f.get("name")
         if kind not in FIXTURES:
@@ -402,16 +549,20 @@ def compose(params: Mapping[str, Any], tools: Mapping[str, str]) -> dict[str, An
         if not isinstance(name, str) or not name.replace("_", "").isalnum() or name in by_name:
             raise Refusal("every fixture has its own name of letters, digits and underscores")
         pos = f.get("pos", [0, 0])
-        built = FIXTURES[kind]({k: float(v) for k, v in (f.get("size") or {}).items()})
-        fx = {"name": name, "kind": kind, "x": float(pos[0]), "y": float(pos[1]), "yaw": math.radians(float(f.get("yaw", 0))),
-              "built": built}
+        built = _sized(name, FIXTURES[kind], f.get("size"))
+        fx = {"name": name, "kind": kind, "x": float(pos[0]), "y": float(pos[1]), "z": 0.0,
+              "yaw": math.radians(float(f.get("yaw", 0))), "on": f.get("on", "floor"), "built": built}
+        if fx["on"] != "floor":
+            _stand(fx, by_name, standing)
         fixtures.append(fx)
         by_name[name] = fx
     for i, a in enumerate(fixtures):
         qa = _corners(a["x"], a["y"], *a["built"]["footprint"], a["yaw"])
         for b in fixtures[i + 1:]:
-            if _overlap(qa, _corners(b["x"], b["y"], *b["built"]["footprint"], b["yaw"])):
-                raise Refusal(f"fixtures {a['name']} and {b['name']} overlap on the floor")
+            apart = _reach(a)[0] >= _reach(b)[1] - 1e-6 or _reach(b)[0] >= _reach(a)[1] - 1e-6     # one above the other
+            if not apart and _overlap(qa, _corners(b["x"], b["y"], *b["built"]["footprint"], b["yaw"])):
+                raise Refusal(f"fixtures {a['name']} and {b['name']} overlap on the floor" if a["on"] == b["on"] == "floor" else
+                              f"fixtures {a['name']} and {b['name']} overlap")
     for cam in scene.get("cameras", []):
         if not (isinstance(cam.get("name"), str) and len(cam.get("pos", [])) == 3 and len(cam.get("look_at", [])) == 3):
             raise Refusal("every camera has a name, a pos and a look_at, each of three numbers")
@@ -427,7 +578,7 @@ def compose(params: Mapping[str, Any], tools: Mapping[str, str]) -> dict[str, An
     rng = random.Random(int(params.get("seed", 0)))
     resets, missed = [], 0
     for _ in range(resets_n):
-        poses = _sample(rng, objects, surfaces, floor, clearance)
+        poses = _sample(rng, objects, surfaces, floor, clearance, standing)
         if poses is None:
             missed += 1
         else:
@@ -440,11 +591,13 @@ def compose(params: Mapping[str, Any], tools: Mapping[str, str]) -> dict[str, An
     (OUT / "scene.xml").write_text(xml)
     (OUT / "resets.json").write_text(json.dumps({"seed": int(params.get("seed", 0)), "clearance": clearance,
                                                  "resets": resets}, indent=1) + "\n")
-    report = {"op": "physics.compose", "fixtures": [{"name": f["name"], "kind": f["kind"], "pos": [f["x"], f["y"]],
+    report = {"op": "physics.compose", "fixtures": [{"name": f["name"], "kind": f["kind"], "pos": [f["x"], f["y"], *([f["z"]] if f["z"] else [])],
                                                    "yaw": round(f["yaw"], 5), "surfaces": surfaces[f["name"]]} for f in fixtures],
               "joints": joints, "objects": len(objects), "cameras": [c["name"] for c in scene.get("cameras", [])],
               "robot": (scene.get("robot") or {}).get("file"), "resets_asked": resets_n, "resets_valid": len(resets),
-              "valid_share": round(len(resets) / resets_n, 4), "library": sorted(FIXTURES), "notes": notes,
+              "valid_share": round(len(resets) / resets_n, 4), "library": sorted(FIXTURES), "kitchenware": sorted(kitchen.WARE),
+              "regions": [f"{f['name']}_{r['name']}" for f in fixtures for r in f["built"].get("regions", [])]
+              + [f"{o['name']}_inside" for o in objects if "region" in o.get("ware", {})], "notes": notes,
               "next": "physics.run settles the scene (kinetic energy and penetration); physics.control proves the success test"}
     (OUT / "scene.json").write_text(json.dumps(report, indent=1) + "\n")
     return {"fixtures": len(fixtures), "joints": len(joints), "objects": len(objects), "resets_valid": len(resets),

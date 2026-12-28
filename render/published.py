@@ -99,7 +99,7 @@ def newest_first(model_keys: list[str]) -> list[str]:
 
 
 BOUNDARIES = HERE / "docs" / "index" / "model-boundaries.json"
-#: The most words a model's one line may hold wherever a model is listed (Bell, 14 Dec: clear boundaries).
+#: The most words a model's one line may hold wherever a model is listed (14 Dec 2026: clear boundaries).
 LINE_WORDS = 25
 
 

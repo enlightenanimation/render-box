@@ -42,6 +42,22 @@ Use `if_version` to guard edits against a stale copy. If the world has moved, th
 
 </details>
 
+## Simulate it, then film it
+
+*“Pour the honey into the bowl.” “Bring the building down.” “Have the arm put the mug in the sink.”*
+
+New in v0.2.8: 18 operations for things that fall, flow, bend and grip. Each one saves its numbers next to its motion, so your agent can check the result before it spends time on a render.
+
+| Ask for | Operations |
+| --- | --- |
+| A structure that breaks and comes down, with volumes for its dust | `structure.collapse`, `volume.vdb` |
+| Liquid, dough or grain that is poured, pressed or cut | `fluid.sph`, `softbody.mpm` |
+| A robot arm that does a job, and a check that the job is done | `robot.place`, `robot.move`, `task.check`, `contact.drake` |
+| A part or a frame under load, up to the first failure | `structure.frame`, `mesh.from_cad`, `fea.solve`, `fea.view` |
+| A person who waves while walking, gestures with speech, and speaks | `motion.layer`, `motion.gesture`, `face.expression`, `audio.speak.cpu` |
+
+They run on a CPU. Some need only the Python tools that `render setup` installs. Others need the full Docker image. [See what each one needs](docs/release-notes.md#what-each-new-operation-needs).
+
 ## Quick start
 
 Your first render is a poster made with Typst. You need [uv](https://docs.astral.sh/uv/getting-started/installation/), Python 3.12 or newer, and a Bash-compatible shell. A CPU is enough. Local rendering works without a Superdirector account.
@@ -140,7 +156,7 @@ Read its key in a second terminal with `export RENDER_KEY="$(docker exec render-
 
 ## Free Superdirector Knowledge MCP
 
-One connection gives your AI **over 190 production skills**. Ask it to plan a tracking shot, match the light between takes, or find a cut that fits your reference.
+One connection gives your AI **more than 190 production skills**. Ask it to plan a tracking shot, match the light between takes, or find a cut that fits your reference.
 
 [Open Superdirector](https://superdirector.app/render), choose **Connect your AI**, and sign in with a verified account. The skills are free. Hosted rendering and generation are billed separately.
 
@@ -150,7 +166,7 @@ For a read-only connection, use this server address in an MCP client that suppor
 https://superdirector.app/mcp/knowledge
 ```
 
-Sign in when prompted. This endpoint exposes `render_docs` for guides and `render_ops` for operation details. Use your local Render Box key only with your own server.
+Sign in when prompted. Self-hosting needs no account; the hosted index does. This endpoint exposes `render_docs` for guides and `render_ops` for operation details. Use your local Render Box key only with your own server.
 
 <details>
 <summary><strong>Local skills, offline use, and privacy</strong></summary>
@@ -171,6 +187,32 @@ Render Box advertises the Knowledge MCP address to your agent. The engine does n
 Set `RENDER_KNOWLEDGE_MCP_URL` to your own guide server or set it to `off` before launching Render Box to hide the suggestion. For local-only use, also disconnect any hosted MCP server configured in your agent.
 
 </details>
+
+## Plan on Superdirector, render on your own machine
+
+Your agent can plan with the Superdirector MCP and still run every job on your Render Box. Keep the `render`
+connection above, and add Superdirector beside it: [open Superdirector](https://superdirector.app/render), choose
+**Connect your AI**, and sign in. Then tell your agent once, in plain words: "Set my Render Box machine to
+http://127.0.0.1:8080." It saves that address on your Superdirector workspace with `render_machine`. Only a workspace
+owner or admin can change it.
+
+From then on, Superdirector answers each render with the route, the receipts and the exact `call_start` to make, at
+0 credits. Your agent sends that call to your own server over its `render` connection. Superdirector's servers never
+connect to your machine, and your key stays in your MCP client. On a team server behind TLS, use its public address
+(the `RENDER_PUBLIC_URL` your server prints), which must start with `https://`.
+
+| Stays on your machine | Stays on Superdirector |
+| --- | --- |
+| Compute, tools and images | The Knowledge Index, routes and receipts |
+| Worlds and their versions | Generation providers and their keys |
+| Your server key | Films, which need Superdirector's verified final check |
+| Outputs, unless you upload them | Your Superdirector files |
+
+Your server says its version and what it can run in `/health` and `ops_list` (`engine`). Superdirector uses this to
+mark any route step your machine cannot run yet. The results report is off by default, and your server sends nothing
+by itself. With `RENDER_REPORT=on`, your agent may send Superdirector each call's operation, version, seconds, machine
+type, and output sizes and hashes. It never sends files, links, parameters or keys.
+See [Use it with the Superdirector MCP](docs/self-hosting.md#use-it-with-the-superdirector-mcp).
 
 ## Films
 
@@ -243,8 +285,6 @@ For the Blender examples, run `python3 render/blender_files.py examples` from th
 **Run your own server** &nbsp; [Self-hosting](docs/self-hosting.md) · [Tools and models](docs/ml-models.md) · [GPU benchmarks](docs/gpu-benchmark.md) · [Security](SECURITY.md)
 
 **Project** &nbsp; [Release notes](docs/release-notes.md) · [PyPI](https://pypi.org/project/render-box-engine/) · [Glama](https://glama.ai/mcp/servers/enlightenanimation/render-box) · [Contributing](CONTRIBUTING.md)
-
-**Superdirector Cloud & Docs** &nbsp; [MCP Setup & 136-Tool Index](https://superdirector.app/docs/mcp) · [Generative Media Docs](https://superdirector.app/docs/generative) · [Cloud Render Box](https://superdirector.app/render) · [Render Box vs Remotion](https://superdirector.app/render/vs-remotion) · [Official Facts & Pricing](https://superdirector.app/facts)
 
 ## License
 

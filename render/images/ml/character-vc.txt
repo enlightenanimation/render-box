@@ -1,0 +1,6 @@
+# Isolated inference overlays only. The GPU image already pins the tensor and audio stack.
+# PyPI universal wheels, both MIT. No model weights in either package.
+chatterbox-tts==0.1.7 \
+    --hash=sha256:83782500e3ad4e7c919132e9d7eb8755f29f57c5bde5ec48c655ca23a4eb113c
+resemble-enhance==0.0.1 \
+    --hash=sha256:9aa565cba75b93e2f82603d72c19aadaf4fc5237ca0babca7dd0853b5bf3432a

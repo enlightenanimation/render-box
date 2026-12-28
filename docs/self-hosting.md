@@ -8,6 +8,22 @@ with its own tools, limits and price, described in its own documentation.
 
 <img src="media/self-hosting-how.webp" width="880" alt="Your agent sends a call with its key to Render Box, which hands it to a free worker; the worker writes outputs and a receipt to the data folder, and the agent gets a signed link per file">
 
+## Quickstart
+
+Install tools and start the v0.2.8 open engine locally (Python 3.12+ and [uv](https://docs.astral.sh/uv/getting-started/installation/); no GPU required):
+
+```bash
+# 1. Fetch Typst and fonts, then start the server on 127.0.0.1:8080
+uvx render-box-engine setup --only typst fonts
+uvx render-box-engine serve
+
+# 2. In a second terminal, read your key and check engine health
+export RENDER_KEY="$(uvx render-box-engine key)"
+curl -fsS -H "Authorization: Bearer $RENDER_KEY" http://127.0.0.1:8080/health
+```
+
+For Docker setup and your first rendered poster, see [First render](first-render.md).
+
 ## How it works
 
 Your agent sends a call through one door, over HTTP or MCP, with its key. The engine checks the call against the
@@ -28,7 +44,8 @@ hours), worlds (kept until you delete them) and a ledger of calls (kept two days
 | `RENDER_BIND` | The listen address. `127.0.0.1` on a native install, `0.0.0.0` inside the container. |
 | `RENDER_PUBLIC_URL` | The address put in signed links. Default `http://127.0.0.1:<port>`; behind a proxy, the address callers use. |
 | `RENDER_MACHINES` | How many worker shares. Default one per four cores, at least one and at most four. |
-| `RENDER_KNOWLEDGE_MCP_URL` | Suggested Knowledge MCP endpoint. Default `https://superdirector.app/mcp/knowledge` (free, zero login); set any `http(s)` URL to use your own Knowledge MCP server, or `off` / `""` to disable. Render Box never calls it; an agent that connects sends its search words and read paths there, never files, renders or keys. |
+| `RENDER_KNOWLEDGE_MCP_URL` | Suggested Knowledge MCP endpoint. Default `https://superdirector.app/mcp/knowledge` (free with a verified SuperDirector account); set any `http(s)` URL to use your own Knowledge MCP server, or `off` / `""` to disable. Render Box never calls it; an agent that connects sends its search words and read paths there, never files, renders or keys. |
+| `RENDER_REPORT` | `off` by default. `on` lets your agent send the Superdirector MCP a summary of each call (its operation, version, seconds, machine type, and output sizes and hashes; never files, links, parameters or keys). The engine itself sends nothing either way and reports the choice as `host.report`. |
 
 ## Size the host
 
@@ -128,6 +145,78 @@ A native engine accepts one tenant only (`NATIVE_ONE_TENANT`). The Docker image 
 as the same user, so tenants are not a security boundary against a tenant who can run code.
 
 </details>
+
+## Use it with the Superdirector MCP
+
+Your agent can plan on the Superdirector MCP (the Knowledge Index, routes, receipts) and run every job here. The
+person's agent makes each call to this engine itself. Superdirector stores only the address you give it and never
+connects to it, so no request from Superdirector's servers reaches your machine or your network.
+
+1. Start the engine and check it. The start block prints the address to use (`set your machine there to ...`).
+
+   ```bash
+   uvx render-box-engine serve
+   ```
+
+   ```bash
+   curl -s -H "Authorization: Bearer $(uvx render-box-engine key)" http://127.0.0.1:8080/health
+   ```
+
+   The answer's `engine` block gives `version`, `contract` (2), `verbs_sha256` and `ops_sha256`. `ops_list` carries
+   the same block.
+
+2. Connect both servers to your agent. This engine, in Claude Code:
+
+   ```bash
+   claude mcp add --transport http render http://127.0.0.1:8080/render/mcp --header "Authorization: Bearer $(uvx render-box-engine key)"
+   ```
+
+   or, for a client that reads a JSON file:
+
+   ```json
+   {
+     "mcpServers": {
+       "render": {"type": "http", "url": "http://127.0.0.1:8080/render/mcp",
+                  "headers": {"Authorization": "Bearer ${RENDER_KEY}"}}
+     }
+   }
+   ```
+
+   Then Superdirector beside it: open [Superdirector](https://superdirector.app/render), choose **Connect your AI**,
+   and follow the steps for your client. It signs you in; no Render Box key goes there.
+
+3. Tell your agent once: "Set my Render Box machine to http://127.0.0.1:8080, label laptop." It calls
+   `render_machine` on Superdirector, which saves the address on your workspace. Only a workspace owner or admin may
+   change it, and every render answer names the machine first, so nobody in the workspace sends inputs to another
+   machine without seeing it. Superdirector accepts `https://` with a host name, or `http://` only for `127.0.0.1`,
+   `[::1]` or `localhost`. A team server goes behind the TLS proxy above, with `RENDER_PUBLIC_URL` set to its public
+   address.
+
+From then on a render works like this:
+
+- Superdirector's `render_quote` answers with 0 credits, the route, a plan receipt, read links for any Superdirector
+  files the call uses (one hour, one per file), and the exact `call_start` arguments. `render_start` there refuses with
+  `RENDER_MACHINE_OWN` and says to run the call on your engine.
+- Your agent sends the call to this engine. Its worlds, outputs and keys stay here.
+- To keep an output on Superdirector, your agent uploads it with `fs_upload`. Superdirector never fetches from your
+  engine.
+- A hosted world moves here with `world_export` on Superdirector and `world_import` on this engine.
+
+What stays where:
+
+| Your machine | Superdirector |
+| --- | --- |
+| Compute, tools and images | The Knowledge Index, routes, skill and plan receipts |
+| Worlds and their versions | Generation providers and their keys (`gen_start` is hosted and priced) |
+| The engine key | Films: they need the hosted verified replay to publish |
+| Outputs and the ledger of your calls | Your Superdirector files |
+
+Your agent passes the engine's `engine` block to Superdirector, which compares it with each published release. A route
+step this machine cannot run (an operation it lacks, an older version, or one listed unavailable) is marked, and
+another route is offered. A different `contract` is refused with the upgrade command. A build Superdirector does not
+know is matched by the operations your agent lists, never guessed.
+
+The results report is off unless you set `RENDER_REPORT=on`; the start block says which, and what it would send.
 
 ## Capacity, disk and upgrades
 

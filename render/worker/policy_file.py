@@ -87,6 +87,10 @@ def load(np: Any, path: Path, weights: Path | None, keys: Sequence[Mapping[str, 
     scale = np.asarray(doc.get("act_scale", []), dtype=float)
     if scale.shape != (action_size,) or not np.isfinite(scale).all():
         raise Unreadable(f"policy.json act_scale is not {action_size} numbers")
+    offset = (np.asarray(doc["act_offset"], dtype=float)
+              if "act_offset" in doc and doc["act_offset"] is not None else np.zeros(action_size, dtype=float))
+    if offset.shape != (action_size,) or not np.isfinite(offset).all():
+        raise Unreadable(f"policy.json act_offset is not {action_size} numbers")
     norm = doc.get("obs_norm")
     mean = np.asarray(norm["mean"], dtype=float) if norm else np.zeros(size)
     std = np.asarray(norm["std"], dtype=float) if norm else np.ones(size)
@@ -95,5 +99,5 @@ def load(np: Any, path: Path, weights: Path | None, keys: Sequence[Mapping[str, 
 
     def act(step: int, obs: Mapping[str, Any]) -> Any:
         x = np.concatenate([np.asarray(obs[name], dtype=float).reshape(width[name]) for name in names])
-        return forward(np, layers, (x - mean) / std) * scale
+        return forward(np, layers, (x - mean) / std) * scale + offset
     return act

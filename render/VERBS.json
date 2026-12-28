@@ -635,7 +635,7 @@
       "world": false
     },
     {
-      "description": "For creative work, read the worlds skill and start with world.render.json and declared sources only. Makes a new world and answers its version 0. Send exactly one of files (at most 2048, each by link and hash, or inline as content_base64 or as text in content) and fork ({world, version}), which copies no bytes and leaves its source alone. Only a creation from files accepts idempotency_key, or a name (not both), which world_named finds it by later. The same key or name, actor, paths, hashes and sizes return the original version 0 even with fresh links. A change conflicts and a deleted world stays deleted. A world is read and changed only in the scope it was made in.",
+      "description": "For creative work, read the worlds skill and start with world.render.json and declared sources only. Makes a new world and answers its version 0. A route's start is laid down by its name: send start, and in files only what you change or add. Otherwise send exactly one of files (at most 2048, each by link and hash, or inline as content_base64 or as text in content) and fork ({world, version}), which copies no bytes and leaves its source alone. Only a creation from files accepts idempotency_key, or a name (not both), which world_named finds it by later. The same key or name, actor, paths, hashes and sizes return the original version 0 even with fresh links. A change conflicts and a deleted world stays deleted. A world is read and changed only in the scope it was made in.",
       "destructive": false,
       "grant": "write",
       "input": {
@@ -700,6 +700,37 @@
           "scope": {
             "description": "The partition of this key's storage; absent is the default one.",
             "type": "string"
+          },
+          "start": {
+            "description": "A route's start by its name, in place of its files.",
+            "properties": {
+              "checks": {
+                "description": "What must hold for it to be right.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "goal": {
+                "description": "What the person asked for, in one line.",
+                "type": "string"
+              },
+              "name": {
+                "description": "start.name of render_routes, with its @hash.",
+                "type": "string"
+              },
+              "style": {
+                "description": "How it must look, in one line.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "goal",
+              "style",
+              "checks"
+            ],
+            "type": "object"
           }
         },
         "required": [],

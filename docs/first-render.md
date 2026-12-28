@@ -208,6 +208,8 @@ export and import.
 <summary>Optional: hand the world to someone as a file</summary>
 
 ```bash
+# "render" is there when you installed the package; from a checkout, run these in its folder and write
+# "python3 -m render.cli" in place of "render"
 render_api --data '{"versions": "all"}' "$RENDER_URL/render/worlds/$world/export" > export.json
 curl -fsS "$(jq -er '.url' export.json)" -o poster.rwb
 render world pack poster.rwb          # writes poster.rwb.gz and poster.rwb.gz.json
@@ -218,7 +220,7 @@ render world pack poster.rwb          # writes poster.rwb.gz and poster.rwb.gz.j
 
 `pack` compresses the bundle and writes a manifest with both files' sizes and SHA-256; `fetch` checks the file against
 it before importing anything. Packing has been run on a hosted export of The Iris (147,456 bytes down to 38,945).
-These exact commands, and a fetch into a second self-hosted engine, are not yet verified.
+On 23 December 2026 these commands, and the fetch into a second self-hosted engine, ran on Ubuntu 24.04 (x86_64).
 
 </details>
 
@@ -235,7 +237,8 @@ give your agent:
 ## What it runs on
 
 On 4 December 2026 every block on this page ran as written on a Mac (arm64, Python 3.12, from the checkout), and the
-pictures are from that run: the poster was 29,512 bytes and matched its receipt. The install workflow also runs its
+pictures are from that run: the poster was 29,512 bytes and matched its receipt. On 23 December 2026 they ran on
+Ubuntu 24.04 (x86_64, Python 3.13, from the checkout), and the poster had the same 29,512 bytes. The install workflow also runs its
 own version of these steps on each install route ([`render/ci/first_render.py`](../render/ci/first_render.py)).
 
 <details>

@@ -52,6 +52,7 @@ from dataclasses import dataclass
 from typing import Any, Awaitable, Callable, Iterable, Mapping, Sequence
 
 from .protocol import CONTRACT, RenderRefusal
+from .token_budget import compact_dumps
 
 METHODS = ("GET", "POST")
 GRANTS = ("read", "write", "compute")
@@ -166,8 +167,8 @@ def add_verb_routes(router: Any, table: Sequence[Verb], tenant_of: Callable[[Any
                 answer = await call(host, tenant, path_args, dict(request.query), body)
             except RenderRefusal as refusal:
                 status, doc, headers = refusal_parts(refusal)
-                return web.json_response(doc, status=status, headers=dict(headers) or None)
-            return web.json_response(answer, dumps=lambda doc: json.dumps(doc, default=str))
+                return web.json_response(doc, status=status, headers=dict(headers) or None, dumps=compact_dumps)
+            return web.json_response(answer, dumps=compact_dumps)
         return handler
 
     for row in table:

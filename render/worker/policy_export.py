@@ -95,7 +95,7 @@ def node(op: str, inputs: Sequence[str], outputs: Sequence[str], name: str) -> b
 
 
 def model_bytes(layers: Sequence[tuple[np.ndarray, np.ndarray]], mean: np.ndarray, std: np.ndarray,
-                scale: np.ndarray) -> bytes:
+                scale: np.ndarray, offset: np.ndarray | Sequence[float] | None = None) -> bytes:
     """The policy as an ONNX ModelProto."""
     inits = [tensor("obs_mean", mean), tensor("obs_std", std), tensor("act_scale", scale)]
     nodes = [node("Sub", ["obs", "obs_mean"], ["x_c"], "centre"), node("Div", ["x_c", "obs_std"], ["h0"], "normalise")]
@@ -104,7 +104,13 @@ def model_bytes(layers: Sequence[tuple[np.ndarray, np.ndarray]], mean: np.ndarra
         nodes += [node("MatMul", [f"h{k}", f"W{k}"], [f"m{k}"], f"matmul{k}"),
                   node("Add", [f"m{k}", f"b{k}"], [f"z{k}"], f"add{k}"),
                   node("Tanh", [f"z{k}"], [f"h{k + 1}"], f"tanh{k}")]
-    nodes.append(node("Mul", [f"h{len(layers)}", "act_scale"], ["action"], "scale"))
+    offset_arr = np.asarray(offset, dtype=np.float64) if offset is not None else None
+    if offset_arr is not None and np.any(offset_arr != 0):
+        inits.append(tensor("act_offset", offset_arr))
+        nodes.append(node("Mul", [f"h{len(layers)}", "act_scale"], ["scaled"], "scale"))
+        nodes.append(node("Add", ["scaled", "act_offset"], ["action"], "offset"))
+    else:
+        nodes.append(node("Mul", [f"h{len(layers)}", "act_scale"], ["action"], "scale"))
     graph = (b"".join(_bytes(1, n) for n in nodes) + _str(2, "render_box_policy")
              + b"".join(_bytes(5, t) for t in inits)
              + _bytes(11, value_info("obs", ["batch", int(len(mean))]))
@@ -144,20 +150,24 @@ def load_policy(doc_path: str, weights_path: str | None) -> dict[str, Any]:
     scale = np.asarray(doc.get("act_scale", []), dtype=np.float64)
     if scale.shape != (act,) or not np.isfinite(scale).all():
         P.fail(f"policy.json act_scale is {act} numbers")
+    offset = (np.asarray(doc["act_offset"], dtype=np.float64)
+              if "act_offset" in doc and doc["act_offset"] is not None else np.zeros(act, dtype=np.float64))
+    if offset.shape != (act,) or not np.isfinite(offset).all():
+        P.fail(f"policy.json act_offset is {act} numbers")
     norm = doc.get("obs_norm")
     mean = np.asarray(norm["mean"], dtype=np.float64) if norm else np.zeros(size)
     std = np.asarray(norm["std"], dtype=np.float64) if norm else np.ones(size)
     if mean.shape != (size,) or std.shape != (size,) or not (std > 0).all():
         P.fail(f"policy.json obs_norm is {size} means and {size} positive std")
-    return {"doc": doc, "layers": layers, "mean": mean, "std": std, "scale": scale, "size": size, "act": act,
-            "weights": weights}
+    return {"doc": doc, "layers": layers, "mean": mean, "std": std, "scale": scale, "offset": offset, "size": size,
+            "act": act, "weights": weights}
 
 
 def forward(pol: Mapping[str, Any], obs: np.ndarray) -> np.ndarray:
     h = (obs - pol["mean"]) / pol["std"]
     for w, b in pol["layers"]:
         h = np.tanh(h @ w + b)
-    return h * pol["scale"]
+    return h * pol["scale"] + pol.get("offset", 0.0)
 
 
 def observations(pol: Mapping[str, Any], params: Mapping[str, Any]) -> np.ndarray:
@@ -218,7 +228,7 @@ def export(spec: Mapping[str, Any]) -> dict[str, Any]:
     calls = int(params.get("timing_calls", 1000))
     if not (0 < tol_rel <= 1 and 0 < hz <= 100_000 and 1 <= calls <= 100_000):
         P.fail("params.tolerance is above 0 and at most 1, control_hz above 0, timing_calls 1 to 100,000")
-    blob = model_bytes(pol["layers"], pol["mean"], pol["std"], pol["scale"])
+    blob = model_bytes(pol["layers"], pol["mean"], pol["std"], pol["scale"], pol["offset"])
     P.OUT.mkdir(exist_ok=True)
     (P.OUT / "policy.onnx").write_bytes(blob)
     ort = _ort()
@@ -245,7 +255,7 @@ def export(spec: Mapping[str, Any]) -> dict[str, Any]:
              "max_abs_diff": float(diff.max()), "mean_abs_diff": float(diff.mean()),
              "worst_action": int(np.unravel_index(int(np.argmax(diff)), diff.shape)[1]),
              "finite": bool(np.isfinite(got).all()),
-             "within_scale": bool((np.abs(got) <= np.abs(pol["scale"]) * (1 + 1e-6) + 1e-7).all()),
+             "within_scale": bool((np.abs(got - pol["offset"]) <= np.abs(pol["scale"]) * (1 + 1e-6) + 1e-7).all()),
              "repeatable": bool(np.array_equal(got, again)),
              "p50_us": float(np.median(times)), "p99_us": float(np.percentile(times, 99)), "control_hz": hz}
     period_us = 1e6 / hz
@@ -258,7 +268,8 @@ def export(spec: Mapping[str, Any]) -> dict[str, Any]:
         (Path(folder) / "metrics.json").write_text(text)
     doc = {"kind": KIND, "onnx": "policy.onnx", "opset": OPSET, "input": {"name": "obs", "shape": ["batch", pol["size"]],
                                                                           "names": pol["doc"].get("obs")},
-           "output": {"name": "action", "shape": ["batch", pol["act"]], "scale": pol["scale"].tolist()},
+           "output": {"name": "action", "shape": ["batch", pol["act"]], "scale": pol["scale"].tolist(),
+                      "offset": pol["offset"].tolist()},
            "layers": [list(w.shape) for w, _ in pol["layers"]], "bytes": len(blob),
            "sha256": hashlib.sha256(blob).hexdigest(), **facts}
     (P.OUT / "export.json").write_text(json.dumps(doc, sort_keys=True, indent=1))

@@ -1,0 +1,1 @@
+{"seconds":5,"keys":[{"at_s":0,"expression":"neutral"},{"at_s":1.05,"expression":"joy","strength":0.9,"ease_s":0.5},{"at_s":3.7,"expression":"smile","strength":0.9,"ease_s":0.6}],"gaze":[{"at_s":0,"yaw_deg":0,"pitch_deg":-5},{"at_s":0.5,"yaw_deg":18,"pitch_deg":0},{"at_s":1.0,"yaw_deg":4,"pitch_deg":0}]}

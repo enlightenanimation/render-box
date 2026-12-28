@@ -44,7 +44,8 @@ and ``contacts``) and reduces it per row (``MEASURES``):
 - ``energy``: potential plus kinetic energy at each sample (MuJoCo's own ``energy``), its drift end minus start, as a
   share of the start's magnitude, and the largest deviation; actuators, damping and contacts move it on purpose;
 - ``penetration``: the deepest contact (negative distance) over the samples and the time it was seen;
-- ``contacts``: one event a contact pair begins at a sample: time, the two bodies and geoms, the normal force (N) and
+- ``contacts``: one event a contact pair begins at a sample: time, the two bodies and geoms (a cloth's own name for both, as it
+  touches with no geom), the normal force (N) and
   its impulse over one step (force times the model's timestep, N s), and the point, at most ``EVENTS_PER_ROW`` a row.
   Events are at the sample resolution (``stride`` steps); a sound driven by them (Foley) wants ``stride`` 1;
 - ``limits``: every limited hinge or slide joint's overshoot past its range (radians or metres) over the samples: the
@@ -162,6 +163,10 @@ EVENTS_PER_ROW = 64
 #: ``explode_above``), a flex edge stretched past its rest length by this share (``strain_tolerance``).
 LIMIT_TOLERANCE = 0.02    # the stock humanoid presses a knee 0.017 rad past its stop as it falls
 PENETRATION_TOLERANCE = 0.02
+#: What to change when a contact sank past it. MuJoCo's own contact gives way over 0.02 s, so a thing landing at v sinks
+#: about v x 0.02 / e: 37 mm at 5 m/s, and past the tolerance from 2.7 m/s, a drop of 0.4 m.
+STIFFER = ('contacts are too soft for that speed: add <default><geom solref="0.004 1"/></default> and a timestep of 0.002 or '
+           "less, and check that nothing starts inside something else")
 EXPLODE_ABOVE = 100.0
 STRAIN_TOLERANCE = 0.1    # woven cloth stretches a few per cent; 10 % past rest reads as rubber
 LIMITS_PER_ROW = 16
@@ -530,7 +535,7 @@ def stability(names: Sequence[str], ids: Sequence[str], rows: Sequence[Mapping[s
             why.append(f"joint {row['limit_violations'][0]['joint']} past its limit by "
                        f"{row['limit_violations'][0]['past_m_or_rad']}")
         if "penetration" in names and (row.get("penetration_max_m") or 0.0) > tolerance:
-            why.append(f"penetration {row['penetration_max_m']} m")
+            why.append(f"penetration {row['penetration_max_m']} m; {STIFFER}")
         if "strain" in names and (row.get("strain_max") or 0.0) > strain_tolerance:
             why.append(f"stretched: strain {row['strain_max']} past {strain_tolerance}")
         if why:
@@ -572,6 +577,8 @@ at most ``strain_tolerance`` past rest, its value the stretch, so of two stretch
             if value > limit:   # which measure broke, so the next take knows what to change
                 over.append(f"{measure} {value:.4g} over {limit:.4g}")
     why = f"{n - stable} of {n} rows unstable" + (f": worst {', '.join(over)}" if over else "")
+    if any(o.startswith("penetration") for o in over):
+        why += f"; {STIFFER}"
     checks = [rr.check("P01", "blocker", "pass" if stable == n else "fail", stable, n, tool="mujoco",
                        reason=None if stable == n else why)]
     quality = {"P01": round(sum(margins) / len(margins), 4) if margins else 1.0}
@@ -587,6 +594,14 @@ at most ``strain_tolerance`` past rest, its value the stretch, so of two stretch
     return rr.metrics_doc(JUDGE_OP, inputs=inputs, thresholds=dict(tol), checks=checks,
                           code_digest=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(), quality=quality,
                           extra={"stable_rows": stable, "rows": n})
+
+
+def contact_side(names: Mapping[str, Sequence[str]], geom_body: Sequence[int], geom: Any, flex: Any) -> tuple[str, str]:
+    """(body, geom) names of one side of a contact. A cloth or soft body touches with no geom: MuJoCo gives geom -1 and the
+    flex's id, and the flex's own name stands for both. Pure."""
+    if int(geom) < 0:
+        return (names["flex"][int(flex)],) * 2
+    return names["body"][int(geom_body[int(geom)])], names["geom"][int(geom)]
 
 
 def contact_onsets(t: np.ndarray, samples: Sequence[Mapping[tuple[str, str, str, str], Mapping[str, Any]]],
@@ -810,12 +825,11 @@ class MujocoC:
                     force = np.zeros(6)
                     for c in range(int(data.ncon)):
                         contact = data.contact[c]
-                        g1, g2 = (int(g) for g in contact.geom)
                         deepest = min(deepest, float(contact.dist))
                         if "contacts" in names and contact.dist <= 0:
                             self.mj.mj_contactForce(model, data, c, force)
-                            key = (names_of["body"][int(model.geom_bodyid[g1])], names_of["body"][int(model.geom_bodyid[g2])],
-                                   names_of["geom"][g1], names_of["geom"][g2])
+                            sides = [contact_side(names_of, model.geom_bodyid, contact.geom[s], contact.flex[s]) for s in (0, 1)]
+                            key = (sides[0][0], sides[1][0], sides[0][1], sides[1][1])
                             touching[key] = {"force_n": float(force[0]), "pos": [float(v) for v in contact.pos]}
                 out["min_dist"][i, k] = deepest
                 pairs[i].append(touching)
@@ -959,7 +973,8 @@ class MujocoC:
     def _names(self, model: Any) -> dict[str, list[str]]:
         obj = self.mj.mjtObj
         return {"body": [self.mj.mj_id2name(model, obj.mjOBJ_BODY, i) or f"body{i}" for i in range(model.nbody)],
-                "geom": [self.mj.mj_id2name(model, obj.mjOBJ_GEOM, i) or f"geom{i}" for i in range(model.ngeom)]}
+                "geom": [self.mj.mj_id2name(model, obj.mjOBJ_GEOM, i) or f"geom{i}" for i in range(model.ngeom)],
+                "flex": [self.mj.mj_id2name(model, obj.mjOBJ_FLEX, i) or f"flex{i}" for i in range(model.nflex)]}
 
 
 class FilamentFrames:
@@ -1237,15 +1252,19 @@ def batch_policy(policy: Path, weights: Path, nq: int, nv: int, nu: int) -> Any:
     norm = doc.get("obs_norm") or {"mean": [0.0] * sizes[0], "std": [1.0] * sizes[0]}
     mean, std = np.asarray(norm["mean"], float), np.asarray(norm["std"], float)
     scale = np.asarray(doc.get("act_scale", [1.0] * nu), float)
-    if mean.shape != (sizes[0],) or std.shape != (sizes[0],) or not np.all(std > 0) or scale.shape != (nu,):
-        fail(f"params.policy obs_norm mean and std hold {sizes[0]} numbers (std above 0) and act_scale {nu}")
+    raw_offset = doc.get("act_offset")
+    offset = np.asarray(raw_offset, float) if raw_offset is not None else np.zeros(nu, float)
+    if (mean.shape != (sizes[0],) or std.shape != (sizes[0],) or not np.all(std > 0)
+            or scale.shape != (nu,) or not np.isfinite(scale).all()
+            or offset.shape != (nu,) or not np.isfinite(offset).all()):
+        fail(f"params.policy obs_norm mean and std hold {sizes[0]} numbers (std above 0), act_scale {nu}, and optional act_offset {nu}")
 
     def act(qpos: np.ndarray, qvel: np.ndarray) -> np.ndarray:
         parts = {"qpos": np.asarray(qpos, float).reshape(len(qpos), -1), "qvel": np.asarray(qvel, float).reshape(len(qvel), -1)}
         x = (np.concatenate([parts[name] for name in names], axis=1) - mean) / std
         for w, b in layers[:-1]:
             x = np.tanh(x @ w + b)
-        return np.tanh(x @ layers[-1][0] + layers[-1][1]) * scale
+        return np.tanh(x @ layers[-1][0] + layers[-1][1]) * scale + offset
     return act
 
 

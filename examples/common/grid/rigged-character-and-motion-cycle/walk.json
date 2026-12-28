@@ -1,0 +1,2 @@
+{"schema": "render.motion_strips.v1", "fps": 24, "strips": [
+ {"clip": "cmu.136_21", "in": 0, "out": 150, "heading_deg": 180, "at": [0, 0]}]}

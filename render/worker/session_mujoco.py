@@ -488,6 +488,15 @@ def answer_request(verb: str, request: Any) -> dict[str, Any]:
     return answer
 
 
+def mark_answered(answer: dict) -> None:
+    """Said on the log stream just before a call's answer: everything the call printed is before this line, and the
+    server closes the call's log once it has read it (``session_server.ANSWERED``)."""
+    if isinstance(answer.get("seq"), int):
+        sys.stdout.flush()
+        sys.stderr.flush()
+        os.write(2, b"render_session: answered %d\n" % answer["seq"])
+
+
 def serve(verb: str) -> int:
     """``physics.control``'s session process (module docstring)."""
     if verb not in VERBS:
@@ -511,7 +520,9 @@ def serve(verb: str) -> int:
             request = None
         if isinstance(request, dict) and request.get("quit"):
             break
-        answers.write(json.dumps(answer_request(verb, request)) + "\n")
+        answer = answer_request(verb, request)
+        mark_answered(answer)
+        answers.write(json.dumps(answer) + "\n")
     return 0
 
 

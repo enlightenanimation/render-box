@@ -216,13 +216,49 @@ def _cpu_video_args(p: Mapping[str, Any], video: str, container: str,
     raise refuse(f"video {video} is not a CPU codec")
 
 
-def _command(binary: str, call: Any, video_args: list[str], audio_args: list[str], container: str) -> list[str]:
-    source = one_input(call, "input")
+#: A numbered picture: what stands before its number, the number, and the ending.
+FRAME_NAME = re.compile(r"(.*?)([0-9]+)(\.(?:png|jpe?g|webp|tiff?|exr))", re.IGNORECASE)
+FRAMES_FPS = 24
+
+
+def frame_run(call: Any, source: str) -> list[str] | None:
+    """The reader of a film whose ``input`` is its first frame: ``source`` and every picture numbered after it among
+    the call's inputs, at ``params.fps`` (24 when unnamed). None when no picture follows ``source``; a missing number is refused."""
+    first = FRAME_NAME.fullmatch(source)
+    if not first:
+        return None
+    before, digits, ending = first.groups()
+    numbers = {int(m[2]) for m in map(FRAME_NAME.fullmatch, input_names(call))
+               if m and m[1] == before and m[3] == ending and (len(m[2]) == len(digits) or len(m[2]) > len(digits) and m[2][0] != "0")}
+    start = int(digits)
+    last = max(numbers, default=start)
+    if last <= start:
+        return None
+    gap = next((n for n in range(start, last) if n not in numbers), None)
+    if gap is not None:
+        raise refuse(f"the frames from {source} stop before {before}{gap:0{len(digits)}d}{ending}, which is not among the call's "
+                     "inputs: send every frame, or make one call for each unbroken run")
+    if "%" in before:
+        raise refuse(f"{source}: a frame's name holds no % sign")
+    return ["-framerate", _number(call.params.get("fps", FRAMES_FPS)), "-start_number", str(start),
+            "-i", f"{before}%0{len(digits)}d{ending}"]
+
+
+def _film_params(call: Any) -> tuple[list[str] | None, Mapping[str, Any]]:
+    """The reader of a numbered run of frames and the call's params without ``fps``, which that reader took; a file of
+    its own keeps both (None, the params as they came)."""
+    reader = frame_run(call, one_input(call, "input"))
+    return reader, call.params if reader is None else {k: v for k, v in call.params.items() if k != "fps"}
+
+
+def _command(binary: str, call: Any, video_args: list[str], audio_args: list[str], container: str,
+             reader: list[str] | None = None) -> list[str]:
+    reader = reader or ["-i", one_input(call, "input")]
     before, after = _trim(call.params)
     mux = ["-movflags", "+faststart"] if container in ("mp4", "mov", "m4a") else []
     maps = ["-map", "0:v:0?", "-map", "0:a:0?"] if container != "gif" else ["-map", "0:v:0"]
     refuse_overwrite(call, f"out/output.{container}")
-    return guard_inputs([binary, *PREFIX, *before, "-i", source, *after, *maps, *video_args, *audio_args, *mux,
+    return guard_inputs([binary, *PREFIX, *before, *reader, *after, *maps, *video_args, *audio_args, *mux,
                          f"out/output.{container}"])
 
 
@@ -234,8 +270,9 @@ def transcode_command(call: Any) -> list[str]:
     # DXV runs on the image's LGPL FFmpeg (``ffmpeg.lgpl``, FFmpeg 7.0 or later): the hosted image's distribution
     # FFmpeg 6.1 has no DXV encoder. On the open image both names are the one LGPL build.
     binary = tool(call, "ffmpeg.lgpl" if video == "dxv" else "ffmpeg")
-    return _command(binary, call, _cpu_video_args(call.params, video, container, carries),
-                    _audio_args(call.params, audio), container)
+    reader, params = _film_params(call)
+    return _command(binary, call, _cpu_video_args(params, video, container, carries),
+                    _audio_args(params, audio), container, reader)
 
 
 def transcode_gpu_command(call: Any) -> list[str]:

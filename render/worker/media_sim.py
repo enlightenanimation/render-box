@@ -2,11 +2,14 @@
 
     python media_sim.py cloth|particles|waves|tactile <spec json>
 
-Four ops share this file (NumPy only, one thread, so the same call repeats to the bit):
+Four ops share this file (NumPy only; the same call repeats to the bit whatever the number of threads):
 
 - ``cloth.sim``: a cloth sheet or a rope as particles joined by stretch, shear and bend constraints, solved with
   extended position-based dynamics (XPBD, Jacobi passes averaged per particle), with pins, scripted anchor paths,
-  a floor, spheres and boxes with friction, wind on each triangle and self-collision through a uniform grid.
+  a floor, spheres, boxes, capsules and closed meshes with friction, grips that close on a patch and let it go, wind on
+  each triangle and self-collision through a uniform grid. Rows run side by side. ``solver`` gauss_seidel is
+  the compiled one (``cloth_swept.py``): it stretches far less and runs on threads. A long run of the default solver
+  runs compiled too (``cloth_averaged.py``: the same passes and sums as the NumPy loop, on threads).
 - ``particles.cpu``: a 2D box of particles. ``water`` and ``honey`` are position-based fluids (a density
   constraint a particle, XSPH viscosity); ``sand`` and ``powder`` are position-based granular contacts with static
   and kinetic Coulomb friction (``powder`` adds cohesion). Containers are boxes and circles; gates move along a
@@ -31,10 +34,14 @@ from __future__ import annotations
 import json
 import math
 import os
+import shutil
 import struct
+import subprocess
 import sys
+import tempfile
 import time
 import zlib
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, Callable, Mapping, Sequence
 
@@ -56,6 +63,9 @@ TAXELS_MAX = 4096
 #: Particle (or grid cell, or taxel) steps a call over every row and fit run.
 WORK_MAX = 400_000_000
 FRAMES_MAX = 300
+THREADS_MAX = 16
+#: The interpreter that holds numba, for cloth.sim's compiled solver: the command's last word.
+KERNEL_PYTHON: list[str] = []
 
 #: Cloth presets: area density kg/m² (rope: kg/m), stretch and bend compliance m/N, damping 1/s.
 CLOTH_PRESETS = {"silk": (0.08, 2e-6, 2e-2, 0.3), "cotton": (0.15, 5e-7, 2e-3, 0.5),
@@ -289,11 +299,46 @@ def drive(spec: Mapping[str, Any], kind: str, simulate_rows: Callable[[list[dict
     final = np.asarray(result["final"], dtype=np.float64)
     report = {"op": op, "engine": result["engine"], "versions": {"numpy": np.__version__},
               "rows": len(rows), "verdicts": [m["verdict"] for m in measured], "fit": fit_doc,
-              "determinism": "NumPy on one thread: the same call repeats to the bit",
+              "determinism": "NumPy, whatever the number of threads: the same call repeats to the bit",
               "s_call": round(time.perf_counter() - started, 4), **result.get("report", {}),
               "state_hash": P.state_hash(final, np.zeros(1)), "output_hash": output.hexdigest()}
     (P.OUT / "report.json").write_text(json.dumps(report, sort_keys=True, indent=1, default=str))
     return report
+
+
+def side_by_side(run: Callable[[Any, int], Any], rows: Sequence[Any]) -> list[Any]:
+    """Every row's result in order, each row in a process of its own when there is more than one."""
+    cores = len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else 1
+    if len(rows) == 1 or cores == 1:
+        return [run(r, min(cores, THREADS_MAX)) for r in rows]
+    import multiprocessing  # noqa: PLC0415
+    made = {}
+    with ThreadPoolExecutor(min(cores, len(rows))) as crew:
+        context = multiprocessing.get_context("fork")
+
+        def one(k: int) -> None:
+            near, far = context.Pipe(duplex=False)
+
+            def work() -> None:
+                try:
+                    far.send((True, run(rows[k], max(1, min(cores // len(rows), THREADS_MAX)))))
+                except P.PhysicsFailure as e:
+                    far.send((False, (str(e), e.code)))
+                finally:
+                    far.close()
+            child = context.Process(target=work)
+            child.start()
+            far.close()
+            try:
+                made[k] = near.recv()
+            except EOFError:
+                made[k] = (False, (f"row {k} stopped without a result (exit {child.exitcode}): it may have run out of memory", None))
+            child.join()
+        list(crew.map(one, range(len(rows))))
+    for k in range(len(rows)):
+        if not made[k][0]:
+            P.fail(*made[k][1])
+    return [made[k][1] for k in range(len(rows))]
 
 
 def work_check(rows: int, points: int, steps: int, params: Mapping[str, Any]) -> None:
@@ -304,6 +349,80 @@ def work_check(rows: int, points: int, steps: int, params: Mapping[str, Any]) ->
 
 
 # -- cloth.sim -----------------------------------------------------------------------------------------------------
+
+def _parse_point(value: Any, nx: int, total: int, message: str) -> int:
+    try:
+        if isinstance(value, list):
+            if len(value) != 2:
+                raise ValueError
+            p = int(value[1]) * nx + int(value[0])
+        elif isinstance(value, bool):
+            raise ValueError
+        else:
+            p = int(value)
+    except (TypeError, ValueError):
+        P.fail(message)
+    if not 0 <= p < total:
+        P.fail(message)
+    return p
+
+
+def _parse_point_list(values: Any, nx: int, total: int, where: str) -> np.ndarray:
+    if not isinstance(values, (list, tuple)) or not values:
+        P.fail(f"{where}: points is a non-empty list of point indices (or [column, row])")
+    msg = f"{where}: each entry in points is a valid point index (or [column, row])"
+    return np.asarray(sorted({_parse_point(v, nx, total, msg) for v in values}), dtype=np.int64)
+
+
+def _pad_compliance(value: Any, where: str) -> float:
+    try:
+        comp = float(value)
+    except (TypeError, ValueError):
+        P.fail(f"{where}: pad_compliance is a finite number >= 0 (m/N)")
+    if not math.isfinite(comp) or comp < 0.0:
+        P.fail(f"{where}: pad_compliance is a finite number >= 0 (m/N)")
+    return comp
+
+
+def _pad_weights(coords: np.ndarray, ref: np.ndarray) -> np.ndarray:
+    """Radial coupling weights in [0.5, 1.0]: strongest at pad centre, smoothly shared to the rim."""
+    dists = np.linalg.norm(coords - ref, axis=1)
+    dmax = float(np.max(dists, initial=0.0))
+    if dmax <= 1e-12:
+        return np.ones(len(coords), dtype=np.float64)
+    return 1.0 - 0.5 * (dists / dmax) ** 2
+
+
+def _resolve_pad_patch(x: np.ndarray, doc: Mapping[str, Any], nx: int, where: str) -> tuple[np.ndarray, np.ndarray, float | None]:
+    has_pad_r = doc.get("pad_radius_m") is not None
+    has_pts = doc.get("points") is not None
+    if has_pad_r and has_pts:
+        P.fail(f"{where}: set points or pad_radius_m, not both")
+    if has_pts:
+        patch = _parse_point_list(doc["points"], nx, len(x), where)
+        if "point" in doc and doc["point"] is not None:
+            ref_pt = _parse_point(doc["point"], nx, len(x), f"{where}: point is a valid index (or [column, row])")
+            ref = x[ref_pt].copy()
+        else:
+            ref = np.mean(x[patch], axis=0)
+        return patch, ref, None
+    if "point" not in doc or doc["point"] is None:
+        P.fail(f"{where}: name point (with optional pad_radius_m) or points")
+    center = _parse_point(doc["point"], nx, len(x), f"{where}: point is a valid index (or [column, row])")
+    ref = x[center].copy()
+    if not has_pad_r:
+        return np.asarray([center], dtype=np.int64), ref, None
+    try:
+        pad_r = float(doc["pad_radius_m"])
+    except (TypeError, ValueError):
+        P.fail(f"{where}: pad_radius_m is a finite number >= 0 (m)")
+    if not math.isfinite(pad_r) or pad_r < 0.0:
+        P.fail(f"{where}: pad_radius_m is a finite number >= 0 (m)")
+    patch = np.flatnonzero(np.linalg.norm(x - ref, axis=1) <= pad_r + 1e-12)
+    if not len(patch):
+        patch = np.asarray([center], dtype=np.int64)
+    return patch.astype(np.int64), ref, pad_r
+
 
 def cloth_setup(scene: Mapping[str, Any], params: Mapping[str, Any]) -> dict[str, Any]:
     c = scene.get("cloth") or {}
@@ -350,13 +469,40 @@ def cloth_setup(scene: Mapping[str, Any], params: Mapping[str, Any]) -> dict[str
     if pins is None:
         P.fail("scene cloth.pins is none, start or ends for a rope; none, top, corners or four_corners for a sheet")
     anchors = []
-    for a in scene.get("anchors") or []:
-        p = int(a["point"]) if not isinstance(a["point"], list) else int(a["point"][1]) * nx + int(a["point"][0])
-        if not 0 <= p < len(x) or len(a.get("path") or []) < 1:
+    pad_anchors = []
+    pad_anchor_meta = []
+    for k, a in enumerate(scene.get("anchors") or []):
+        where = f"scene anchors[{k}]"
+        if not isinstance(a, Mapping) or len(a.get("path") or []) < 1:
             P.fail("scene anchors[].point is a point index (or [column, row]) and path [[t, x, y, z], ...]")
-        anchors.append((p, np.asarray(a["path"], dtype=np.float64)))
+        path = np.asarray(a["path"], dtype=np.float64)
+        if path.ndim != 2 or path.shape[1] != 4 or not np.isfinite(path).all():
+            P.fail("scene anchors[].point is a point index (or [column, row]) and path [[t, x, y, z], ...]")
+        coupling = a.get("coupling", "rigid")
+        if coupling not in ("rigid", "distributed"):
+            P.fail(f"{where}: coupling is rigid or distributed")
+        has_pad_r = a.get("pad_radius_m") is not None
+        has_pts = a.get("points") is not None
+        if not has_pad_r and not has_pts and coupling == "rigid":
+            if "point" not in a:
+                P.fail("scene anchors[].point is a point index (or [column, row]) and path [[t, x, y, z], ...]")
+            p = _parse_point(a["point"], nx, len(x), "scene anchors[].point is a point index (or [column, row]) and path [[t, x, y, z], ...]")
+            anchors.append((p, path))
+            continue
+        patch, ref, pad_r = _resolve_pad_patch(x, a, nx, where)
+        pad_anchor_meta.append({"points": patch.tolist(), "coupling": coupling, "pad_radius_m": pad_r})
+        if coupling == "rigid":
+            for q in patch.tolist():
+                shifted = path.copy()
+                shifted[:, 1:4] += x[q] - ref
+                anchors.append((q, shifted))
+        else:
+            pad_comp = _pad_compliance(a.get("pad_compliance", 5e-2), where)
+            pad_anchors.append({"patch": patch, "offsets": x[patch] - ref, "weights": _pad_weights(x[patch], ref),
+                                "path": path, "pad_compliance": pad_comp, "pad_radius_m": pad_r})
     return {"shape": shape, "x": x, "mass": mass, "stretch_e": stretch_e, "bend_e": bend_e, "tris": tris,
             "pins": sorted(set(int(p) for p in pins) | {p for p, _ in anchors}), "anchors": anchors,
+            "pad_anchors": pad_anchors, "pad_anchor_meta": pad_anchor_meta,
             "spacing": spacing, "nx": nx, "ny": ny, "preset": preset,
             "defaults": {"density": density, "stretch_compliance": stretch, "bend_compliance": bend,
                          "damping": damping}}
@@ -392,8 +538,14 @@ def capsule_gaps(x: np.ndarray, a: np.ndarray, b: np.ndarray) -> tuple[np.ndarra
     return d, np.linalg.norm(d, axis=1)
 
 
+def grip_at(g: Mapping[str, Any], t: float) -> tuple[np.ndarray, np.ndarray]:
+    import sph_fluid as F  # noqa: PLC0415
+    pos, quat = g["body"].pose(t)
+    return pos, F.matrix(quat)
+
+
 def cloth_collide(x: np.ndarray, prev: np.ndarray, scene: Mapping[str, Any], friction: float, thick: float,
-                  t: float = 0.0) -> None:
+                  t: float = 0.0, solids: Sequence[Mapping[str, Any]] = (), h: float = 0.0) -> None:
     def contact(mask: np.ndarray, normal: np.ndarray, depth: np.ndarray) -> None:
         if not mask.any():
             return
@@ -427,10 +579,28 @@ def cloth_collide(x: np.ndarray, prev: np.ndarray, scene: Mapping[str, Any], fri
         d, dist = capsule_gaps(x, a, b)
         r += thick * 0.5
         contact(dist < r, d / np.maximum(dist, 1e-12)[:, None], r - dist)
+    for s in solids:
+        pos, turned = grip_at(s, t)
+        local = (x - pos) @ turned
+        gap, normal = s["solid"].at(local)
+        hit = np.flatnonzero(gap < thick * 0.5)
+        if not len(hit):
+            continue
+        # rub against the solid where it is now: what it moved this substep carries the cloth along
+        before, was = grip_at(s, max(t - h, 0.0))
+        base = prev[hit] + (local[hit] @ turned.T + pos) - (local[hit] @ was.T + before)
+        n = normal[hit] @ turned.T
+        x[hit] += n * (thick * 0.5 - gap[hit])[:, None]
+        d = x[hit] - base
+        dn = np.einsum("ij,ij->i", d, n)[:, None] * n
+        x[hit] = base + dn + (1 - (friction if s["friction"] is None else s["friction"])) * (d - dn)
 
 
-def cloth_penetration(x: np.ndarray, scene: Mapping[str, Any], t: float = 0.0) -> float:
+def cloth_penetration(x: np.ndarray, scene: Mapping[str, Any], t: float = 0.0, solids: Sequence[Mapping[str, Any]] = ()) -> float:
     worst = 0.0
+    for s in solids:
+        pos, turned = grip_at(s, t)
+        worst = max(worst, float(np.max(-s["solid"].at((x - pos) @ turned)[0], initial=0)))
     if scene.get("floor") is not None:
         worst = max(worst, float(np.max(float(scene["floor"]) - x[:, 2], initial=0)))
     for s in scene.get("spheres") or []:
@@ -444,7 +614,132 @@ def cloth_penetration(x: np.ndarray, scene: Mapping[str, Any], t: float = 0.0) -
     return worst
 
 
-def cloth_row(scene: Mapping[str, Any], setup: Mapping[str, Any], p: Mapping[str, Any]) -> dict[str, Any]:
+def grips(scene: Mapping[str, Any], params: Mapping[str, Any], inputs: Sequence[str],
+          setup: Mapping[str, Any] | None = None) -> tuple[list, list]:
+    """The scene's grips and mesh colliders. Both move like a container of ``fluid.sph``: ``path`` is a schedule of
+    {t, pos, euler_deg or quat} about ``pivot``, or ``body`` names a body of params.trace."""
+    held, solids = scene.get("grasps") or [], scene.get("meshes") or []
+    if not (held or solids):
+        if params.get("trace"):
+            P.fail("params.trace moves nothing: name its body in scene grasps[].body or meshes[].body")
+        return [], []
+    import sph_fluid as F  # noqa: PLC0415 - its motion code; it imports this file
+    from mesh_solid import Solid  # noqa: PLC0415
+    move = ("pos", "euler_deg", "quat", "path", "pivot", "body")
+    out: tuple[list, list] = ([], [])
+    for kind, docs, own in ((0, held, {"radius", "pad_radius_m", "points", "coupling", "pad_compliance", "start", "stop"}),
+                            (1, solids, {"mesh", "friction"})):
+        for k, doc in enumerate(docs):
+            where = f"scene {('grasps', 'meshes')[kind]}[{k}]"
+            if not isinstance(doc, Mapping) or set(doc) - own - set(move):
+                P.fail(f"{where} takes {', '.join((*sorted(own), *move))}")
+            body = F.Body({"shape": "cup", "name": where, **{key: doc[key] for key in move if key in doc}}, k, [])
+            if kind == 0:
+                if "radius" in doc and "pad_radius_m" in doc:
+                    P.fail(f"{where}: set radius or pad_radius_m, not both")
+                if "points" in doc and ("radius" in doc or "pad_radius_m" in doc):
+                    P.fail(f"{where}: set points or radius/pad_radius_m, not both")
+                coupling = doc.get("coupling", "rigid")
+                if coupling not in ("rigid", "distributed"):
+                    P.fail(f"{where}: coupling is rigid or distributed")
+                pad_comp = _pad_compliance(doc.get("pad_compliance", 5e-2), where)
+                start, stop = float(doc.get("start", 0)), float(doc.get("stop", math.inf))
+                if not (0 <= start < stop):
+                    P.fail(f"{where}: radius (m) of the patch it closes on, and start before stop (s)")
+                if "points" in doc:
+                    if setup is None:
+                        P.fail(f"{where}: explicit grasp points need cloth setup")
+                    pts = _parse_point_list(doc["points"], setup["nx"], len(setup["x"]), where)
+                    out[0].append({"where": where, "body": body, "radius": None, "points": pts,
+                                   "coupling": coupling, "pad_compliance": pad_comp, "start": start, "stop": stop})
+                else:
+                    r_raw = doc["pad_radius_m"] if "pad_radius_m" in doc else doc.get("radius", 0)
+                    r = float(r_raw)
+                    if not (math.isfinite(r) and r > 0):
+                        P.fail(f"{where}: radius (m) of the patch it closes on, and start before stop (s)")
+                    out[0].append({"where": where, "body": body, "radius": r, "points": None,
+                                   "coupling": coupling, "pad_compliance": pad_comp, "start": start, "stop": stop})
+            else:
+                if doc.get("mesh") not in inputs:
+                    P.fail(f"{where}: mesh names a .obj or .stl among the call's inputs")
+                friction = doc.get("friction")
+                out[1].append({"body": body, "solid": Solid(*F.read_mesh(doc["mesh"]), where),
+                               "friction": None if friction is None else float(friction)})
+    F.follow_trace([g["body"] for side in out for g in side], params)
+    return out
+
+
+#: From this many passes times points on, a default run goes to ``cloth_averaged.py``: below it numba's compiling costs
+#: more than NumPy's own loop. A pass costs NumPy about as much as 1,000 points do, however few points there are.
+AVERAGED_WORK = 40_000_000
+
+
+ENGINES = {None: "numpy XPBD (Jacobi, averaged)", "cloth_averaged.py": "numba XPBD (Jacobi, averaged)",
+           "cloth_swept.py": "numba XPBD (Gauss-Seidel, coloured)"}
+
+
+def compiled_solver(scene: Mapping[str, Any], setup: Mapping[str, Any], swept: bool, passes: int) -> str | None:
+    """The compiled file one row runs in, or None for the NumPy loop."""
+    has_dist = bool(setup.get("pad_anchors")) or any(g.get("coupling") == "distributed" for g in setup["grasps"])
+    has_pts_grasp = any(g.get("points") is not None for g in setup["grasps"])
+    if swept:
+        if has_dist or has_pts_grasp:
+            P.fail("distributed pad coupling and explicit grasp point groups use the default jacobi solver")
+        return "cloth_swept.py"
+    worth = KERNEL_PYTHON and not setup["grasps"] and not setup["solids"] and not has_dist
+    return "cloth_averaged.py" if worth and passes * (1000 + len(setup["x"])) >= AVERAGED_WORK else None
+
+
+def sweep(scene: Mapping[str, Any], setup: Mapping[str, Any], held: dict[str, Any], solver: str) -> dict[str, np.ndarray]:
+    """One row by a compiled solver: every moving part's place at every substep, then ``solver``."""
+    if not KERNEL_PYTHON:
+        P.fail("solver gauss_seidel needs the interpreter that holds numba: this command names none", "TOOL_MISSING")
+    times = np.arange(held["steps"] * held["substeps"] + 1) * held["h"]
+
+    def tracks(movers: Sequence[Mapping[str, Any]]) -> tuple[np.ndarray, np.ndarray]:
+        poses = [[grip_at(g, float(t)) for t in (times if g["body"].moving else times[:1])] for g in movers]
+        pos, turned = np.zeros((len(times), len(movers), 3)), np.zeros((len(times), len(movers), 3, 3))
+        for k, track in enumerate(poses):
+            pos[:, k], turned[:, k] = np.array([p for p, _ in track]), np.array([r for _, r in track])
+        return pos, turned
+
+    grips_pos, grips_R = tracks(setup["grasps"])
+    solids_pos, solids_R = tracks(setup["solids"])
+    gaps = [s["solid"].gap for s in setup["solids"]]
+    starts = np.cumsum([0] + [g.size for g in gaps])
+    capsules = [capsules_at(scene, float(t)) for t in (times if scene.get("capsules") else times[:0])]
+    caps = len(scene.get("capsules") or [])
+    folder = Path(tempfile.mkdtemp(prefix="cloth"))
+    np.savez(folder / "scene.npz", **held, anchors=np.array([p for p, _ in setup["anchors"]], np.int64),
+             anchor_at=np.array([[path_at(path, float(t)) for _, path in setup["anchors"]] for t in times[1:]]).reshape(len(times) - 1, -1, 3),
+             floor=-1e30 if scene.get("floor") is None else float(scene["floor"]),
+             spheres=np.asarray(scene.get("spheres") or [], float).reshape(-1, 4),
+             boxes=np.asarray(scene.get("boxes") or [], float).reshape(-1, 6),
+             cap_a=np.array([[c[0] for c in at] for at in capsules]).reshape(-1, caps, 3) if caps else np.zeros((len(times), 0, 3)),
+             cap_b=np.array([[c[1] for c in at] for at in capsules]).reshape(-1, caps, 3) if caps else np.zeros((len(times), 0, 3)),
+             cap_r=np.array([c[2] for c in capsules[0]], float) if caps else np.zeros(0),
+             gaps=np.concatenate([g.ravel() for g in gaps]) if gaps else np.zeros(0),
+             gap_meta=np.array([[a, *g.shape] for a, g in zip(starts, gaps)], np.int64).reshape(-1, 4),
+             gap_low=np.array([s["solid"].lo for s in setup["solids"]], float).reshape(-1, 3),
+             gap_cell=np.array([s["solid"].h for s in setup["solids"]], float),
+             solid_pos=solids_pos, solid_R=solids_R,
+             solid_friction=np.array([held["friction"] if s["friction"] is None else s["friction"] for s in setup["solids"]], float),
+             grip_pos=grips_pos, grip_R=grips_R, **{f"grip_{k}": np.array([g[k] for g in setup["grasps"]], float)
+                                                   for k in ("radius", "start", "stop")})
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), solver)
+    done = subprocess.run([KERNEL_PYTHON[0], "-I", here, str(folder)], capture_output=True, text=True)
+    refused = folder / "refused.json"
+    if refused.exists():
+        P.fail(json.loads(refused.read_text()))
+    if done.returncode or not (folder / "result.npz").exists():
+        P.fail(f"the compiled cloth solver stopped (exit {done.returncode}): {done.stderr.strip()[-300:]}")
+    with np.load(folder / "result.npz") as z:
+        made = {k: z[k] for k in z.files}
+    shutil.rmtree(folder, ignore_errors=True)
+    return made
+
+
+def cloth_row(scene: Mapping[str, Any], setup: Mapping[str, Any], p: Mapping[str, Any], threads: int = 1) -> dict[str, Any]:
     d = setup["defaults"]
     density = float(p.get("density", d["density"]))
     stretch_c = float(p.get("stretch_compliance", d["stretch_compliance"]))
@@ -452,7 +747,8 @@ def cloth_row(scene: Mapping[str, Any], setup: Mapping[str, Any], p: Mapping[str
     damping = float(p.get("damping", d["damping"]))
     friction = float(p.get("friction", scene.get("friction", 0.5)))
     steps, dt = int(p["steps"]), float(p.get("dt", 1 / 60))
-    subs, iters = int(p.get("substeps", 8)), int(p.get("iterations", 4))
+    swept = p.get("solver") == "gauss_seidel"
+    subs, iters = int(p.get("substeps", 64 if swept else 8)), int(p.get("iterations", 1 if swept else 4))
     stride = int(p.get("stride", max(1, steps // 100)))
     gravity = numbers(p.get("gravity", [0, 0, -9.81]), 3, "params.gravity")
     wind = numbers(p.get("wind", [0, 0, 0]), 3, "params.wind")
@@ -473,13 +769,53 @@ def cloth_row(scene: Mapping[str, Any], setup: Mapping[str, Any], p: Mapping[str
     degree = np.maximum(np.bincount(edges.ravel(), minlength=len(x)), 1)[:, None]
     h = dt / subs
     alpha = comp / (h * h)
+    free = w.copy()
+    grasps, solids = setup["grasps"], setup["solids"]
+    pad_anchors = setup.get("pad_anchors") or ()
+    holds: dict[int, tuple[np.ndarray, np.ndarray, str, np.ndarray | None, float]] = {}
+    held_by: list[int] = [0] * len(grasps)
     tris = setup["tris"]
     static = np.asarray(sorted(set(setup["pins"]) - {pt for pt, _ in setup["anchors"]}), np.int64)
     samples, strain_max = [x.copy()], 0.0
     ns = len(setup["stretch_e"])
-    for step in range(steps):
+    solver = compiled_solver(scene, setup, swept, steps * subs * iters)
+    if solver:
+        made = sweep(scene, setup, {"x": x, "mass": mass, "w": w, "edges": edges, "rest": rest, "alpha": alpha, "tris": tris,
+                                    "static": static, "stretch": ns, "steps": steps, "substeps": subs, "iterations": iters,
+                                    "stride": stride, "h": h, "thick": thick, "friction": friction, "damping": damping,
+                                    "gravity": gravity, "wind": wind, "self": self_col, "threads": threads}, solver)
+        samples, x, v, strain_max = list(made["pos"]), made["x"], made["v"], float(made["strain_max"])
+        held_by = made["grasped"].tolist()
+    for step in range(0 if solver else steps):
         for s in range(subs):
             t = (step * subs + s + 1) * h
+            for k, g in enumerate(grasps):
+                if k not in holds and not held_by[k] and g["start"] < t <= g["stop"]:
+                    place, turned = grip_at(g, t - h)
+                    local = (x - place) @ turned
+                    if g.get("points") is not None:
+                        patch = g["points"][w[g["points"]] > 0]
+                        if not len(patch):
+                            P.fail(f"{g['where']} closes at {g['start']} s on no free points: all named points are pinned or already held")
+                    else:
+                        dists = np.linalg.norm(local, axis=1)
+                        patch = np.flatnonzero((dists <= g["radius"]) & (w > 0))
+                        if not len(patch):
+                            near = float(np.min(dists))
+                            P.fail(f"{g['where']} closes at {g['start']} s on nothing: the nearest point is {near:.3f} m from it, "
+                                   f"and its radius is {g['radius']} m")
+                    coupling = g.get("coupling", "rigid")
+                    if coupling == "distributed":
+                        ref_local = np.mean(local[patch], axis=0)
+                        holds[k] = (patch, local[patch], coupling, _pad_weights(local[patch], ref_local), g["pad_compliance"])
+                    else:
+                        holds[k] = (patch, local[patch], "rigid", None, 0.0)
+                        w[patch] = 0.0
+                    held_by[k] = len(patch)
+                elif k in holds and t > g["stop"]:
+                    patch, _, coupling, _, _ = holds.pop(k)
+                    if coupling == "rigid":
+                        w[patch] = free[patch]
             f = np.zeros_like(x)
             if len(tris) and wind.any():
                 a, b, c3 = x[tris[:, 0]], x[tris[:, 1]], x[tris[:, 2]]
@@ -496,7 +832,21 @@ def cloth_row(scene: Mapping[str, Any], setup: Mapping[str, Any], p: Mapping[str
             x = x + v * h
             for pt, path in setup["anchors"]:
                 x[pt] = path_at(path, t)
+            carried = []
+            dist_tethers = []
+            for k, (patch, local, coupling, weights, pad_comp) in holds.items():
+                pos_g, rot_g = grip_at(grasps[k], t)
+                where_g = local @ rot_g.T + pos_g
+                if coupling == "distributed":
+                    dist_tethers.append((patch, where_g, pad_comp / (h * h * weights)))
+                else:
+                    carried.append((patch, where_g))
+                    x[patch] = where_g
+            for pa in pad_anchors:
+                target = path_at(pa["path"], t) + pa["offsets"]
+                dist_tethers.append((pa["patch"], target, pa["pad_compliance"] / (h * h * pa["weights"])))
             lam = np.zeros(len(edges))
+            pad_lams = [np.zeros_like(x[patch]) for patch, _, _ in dist_tethers]
             for _ in range(iters):
                 dvec = x[edges[:, 0]] - x[edges[:, 1]]
                 ln = np.linalg.norm(dvec, axis=1)
@@ -508,8 +858,16 @@ def cloth_row(scene: Mapping[str, Any], setup: Mapping[str, Any], p: Mapping[str
                 np.add.at(corr, edges[:, 0], (w[edges[:, 0]] * dl)[:, None] * n_hat)
                 np.add.at(corr, edges[:, 1], -(w[edges[:, 1]] * dl)[:, None] * n_hat)
                 x += 1.5 * corr / degree
-                cloth_collide(x, prev, scene, friction, thick, t)
+                for k_t, (patch, target, pad_alpha) in enumerate(dist_tethers):
+                    wp = w[patch, None]
+                    ap = pad_alpha[:, None]
+                    dl_t = (-(x[patch] - target) - ap * pad_lams[k_t]) / np.maximum(wp + ap, 1e-30)
+                    pad_lams[k_t] += dl_t
+                    x[patch] += wp * dl_t
+                cloth_collide(x, prev, scene, friction, thick, t, solids, h)
                 x[static] = prev[static]
+                for patch, where in carried:
+                    x[patch] = where
             if self_col:
                 i, j = grid_pairs(x, thick)
                 if len(i):
@@ -522,10 +880,12 @@ def cloth_row(scene: Mapping[str, Any], setup: Mapping[str, Any], p: Mapping[str
                     np.add.at(c2, i, push * (w[i] / ws)[:, None])
                     np.add.at(c2, j, -push * (w[j] / ws)[:, None])
                     x += c2
-            cloth_collide(x, prev, scene, friction, thick, t)
+            cloth_collide(x, prev, scene, friction, thick, t, solids, h)
             x[static] = prev[static]
             for pt, path in setup["anchors"]:
                 x[pt] = path_at(path, t)
+            for patch, where in carried:
+                x[patch] = where
             v = (x - prev) / h
         if (step + 1) % stride == 0:
             samples.append(x.copy())
@@ -537,7 +897,7 @@ def cloth_row(scene: Mapping[str, Any], setup: Mapping[str, Any], p: Mapping[str
     speed = float(np.mean(np.linalg.norm(v, axis=1))) if finite else math.inf
     ln = np.linalg.norm(x[edges[:ns, 0]] - x[edges[:ns, 1]], axis=1)
     strain = np.abs(ln / rest[:ns] - 1)
-    pen = cloth_penetration(x, scene, steps * dt) if finite else math.inf
+    pen = cloth_penetration(x, scene, steps * dt, solids) if finite else math.inf
     hits = 0
     if self_col and finite:
         i, j = grid_pairs(x, 0.5 * thick)
@@ -554,21 +914,30 @@ def cloth_row(scene: Mapping[str, Any], setup: Mapping[str, Any], p: Mapping[str
          "settled": bool(speed <= settle), "sag_m": rnd(pin_z - float(np.min(x[:, 2]))) if finite else None,
          "kinetic_j": rnd(0.5 * float(np.sum(mass * np.sum(v * v, axis=1)))) if finite else None,
          "diverged": not finite, **verdict(checks)}
-    return {"pos": pos.astype(np.float32), "measures": m, "final": x}
+    if grasps:
+        m["grasped_points"] = held_by
+    if setup.get("pad_anchor_meta"):
+        m["pad_anchor_points"] = [len(meta["points"]) for meta in setup["pad_anchor_meta"]]
+        m["pad_anchor_coupling"] = [meta["coupling"] for meta in setup["pad_anchor_meta"]]
+    if any(g.get("coupling") == "distributed" for g in grasps):
+        m["grasp_coupling"] = [g.get("coupling", "rigid") for g in grasps]
+    return {"pos": pos.astype(np.float32), "measures": m, "final": x, "solver": solver}
 
 
 def cloth_simulate(spec: Mapping[str, Any]) -> dict[str, Any]:
     params = spec["params"]
     scene = read_json(params.get("scene"), SCENE, "scene")
     setup = cloth_setup(scene, params)
+    setup["grasps"], setup["solids"] = grips(scene, params, spec.get("inputs") or [], setup=setup)
     steps = int(params["steps"])
     if not 1 <= steps <= STEPS_MAX:
         P.fail(f"params.steps is 1 to {STEPS_MAX:,}")
     work_check(len(rows_of(params, "cloth")) if not params.get("fit") else 1, len(setup["x"]),
-               steps * int(params.get("substeps", 8)) * int(params.get("iterations", 4)), params)
+               steps * (int(params.get("substeps", 64)) * int(params.get("iterations", 1)) if params.get("solver") == "gauss_seidel"
+                        else int(params.get("substeps", 8)) * int(params.get("iterations", 4))), params)
 
     def rows(rs: list[dict[str, Any]]) -> dict[str, Any]:
-        runs = [cloth_row(scene, setup, r) for r in rs]
+        runs = side_by_side(lambda r, threads: cloth_row(scene, setup, r, threads), rs)
 
         def export() -> None:
             row = params.get("export_row")
@@ -593,7 +962,7 @@ def cloth_simulate(spec: Mapping[str, Any]) -> dict[str, Any]:
                 "arrays": {"positions": np.stack([r["pos"] for r in runs]), "tris": setup["tris"].astype(np.int32),
                            "pins": np.asarray(setup["pins"], np.int32)},
                 "final": np.stack([r["final"] for r in runs]), "writers": [export],
-                "engine": "numpy XPBD (Jacobi, averaged)",
+                "engine": ENGINES[runs[0]["solver"]],
                 "report": {"shape": setup["shape"], "points": len(setup["x"]), "preset": setup["preset"],
                            "steps": steps, "units": {"length": "m", "time": "s"}}}
 
@@ -870,8 +1239,8 @@ def particles_simulate(spec: Mapping[str, Any]) -> dict[str, Any]:
         work_check(len(rs) if not params.get("fit") else 1, max(len(r["final"]) for r in runs),
                    steps * int(params.get("iterations", 4)), params)
         width = max(r["pos"].shape[1] for r in runs)
-        pad = lambda a, fill: np.pad(a, [(0, 0), (0, width - a.shape[1])] + [(0, 0)] * (a.ndim - 2),
-                                     constant_values=fill)
+        def pad(a: np.ndarray, fill: Any) -> np.ndarray:
+            return np.pad(a, [(0, 0), (0, width - a.shape[1])] + [(0, 0)] * (a.ndim - 2), constant_values=fill)
         return {"names": ["particles"], "measures": [r["measures"] for r in runs],
                 "arrays": {"positions": np.stack([pad(r["pos"], 0) for r in runs]),
                            "alive": np.stack([pad(r["alive"], False) for r in runs]),
@@ -1320,9 +1689,10 @@ VERBS = {"cloth": cloth_simulate, "particles": particles_simulate, "waves": wave
 
 
 def main(argv: list[str]) -> int:
-    if len(argv) != 2 or argv[0] not in VERBS:
-        print(f"usage: media_sim.py {'|'.join(VERBS)} <spec json>", file=sys.stderr)
+    if len(argv) not in (2, 3) or argv[0] not in VERBS:
+        print(f"usage: media_sim.py {'|'.join(VERBS)} <spec json> [<kernel python>]", file=sys.stderr)
         return 2
+    KERNEL_PYTHON[:] = argv[2:]
     spec = json.loads(argv[1])
     return P.run_verb(lambda: VERBS[argv[0]](spec))
 

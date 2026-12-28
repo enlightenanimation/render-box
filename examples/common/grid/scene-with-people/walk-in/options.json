@@ -1,0 +1,1 @@
+{"schema":"render.motion_retarget.v1","bone_map":"game_engine","cleanup":{"jitter_hz":8,"drift":"keep","ground":true,"posture":true,"shift_weight":3.5,"restep":true,"relax_arms":true}}

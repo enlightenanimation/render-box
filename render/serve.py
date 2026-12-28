@@ -20,7 +20,10 @@ network until the person says so), ``RENDER_PUBLIC_URL`` (``http://127.0.0.1:<po
 signs, so a caller elsewhere needs the address it reaches the engine at), ``RENDER_MACHINES`` (default
 ``max(1, min(4, cores // 4))``; a full host queues), ``RENDER_KNOWLEDGE_MCP_URL`` (default
 ``https://superdirector.app/mcp/knowledge``; replaceable with any http(s) Knowledge MCP URL, or set to empty/``off``
-to disable), and the keys: ``RENDER_TENANTS`` (JSON, as the hosted engine's),
+to disable), ``RENDER_REPORT`` (``off`` by default, or ``on``: whether the person allows their agent to send the
+SuperDirector MCP's ``render_report`` a summary of each call, its op, version, seconds, machine type and output sizes
+and hashes, never files, links, params or keys; the engine itself sends nothing either way, and says the choice as
+``host.report`` so the agent reads it; ``build_engine``'s ``report_allowed``), and the keys: ``RENDER_TENANTS`` (JSON, as the hosted engine's),
 or ``RENDER_TENANTS_FILE`` (a file holding it); with neither, the first start writes ``<data>/tenants.json`` (0600)
 with one tenant ``local`` that may call every op, and prints its path, never the key. A key is always required.
 
@@ -29,7 +32,7 @@ this package (``ROOT``); on a native host, ``<RENDER_DATA>/IMAGE.json`` and the 
 the record written once from what is installed (``toolchain.resolve``, read only) when ``render setup`` has not
 written it. The table is the worker's own (``render_worker.OPS``: the image's packs, then ``ops.CORE``) written for
 what the record carries (``ops.for_image``), and the dispatcher reads that one ``carries``. ``/health`` and ``GET
-/render/ops`` carry ``host``: ``{adapter: local, vcpu, gib, arch, machines, shm_mib, isolation, note, tools}``, each
+/render/ops`` carry ``host``: ``{adapter: local, vcpu, gib, arch, machines, shm_mib, isolation, note, tools, report}``, each
 machine a share of the host, ``tools`` the native record's (name, version, path, origin; None in the image).
 ``isolation`` is what ``render_worker.probe_isolation`` found at start: ``pidns`` (each op in its own PID namespace as
 uid 1000), ``user`` (the container forbids ``unshare``, as Docker's default profile does: each op a plain child of uid
@@ -51,7 +54,8 @@ which streams them. The data folder is the engine's alone (``local.private_folde
 ``worlds/`` and ``state/`` 0700.
 
 Public API: ``build_engine(data, table, report, *, public_url, tenants, machines, worker_dir, python_path, shm_mib,
-isolation="engine-user", session_wrapper=(), op_uid=None) -> service.Engine``; ``one_tenant(tenants, isolation)``;
+isolation="engine-user", session_wrapper=(), op_uid=None, report_allowed=False) -> service.Engine``; ``one_tenant(tenants,
+isolation)``; ``report_of(env)``;
 ``mount(router, engine)``; ``build_app(...)`` (the aiohttp application of the two); ``BODY_MAX_BYTES``;
 ``tenants_of(data, env, table, out)``; ``machines_of(env)``; ``shm_of()``; ``key_source(data, env)``;
 ``started(engine, bind, port, keys)`` (the start block ``main`` prints and flushes); ``host_files(data)``;
@@ -95,6 +99,11 @@ ISOLATION_NOTES = {
 WORKER_DIR = Path(__file__).resolve().parent / "worker"
 #: The largest request body (JSON) the engine reads, as the hosted gateway's; uploads stream to the blob route.
 BODY_MAX_BYTES = 4 * 1024 * 1024
+#: ``RENDER_REPORT``'s words: allowed, and not allowed (the default).
+REPORT_ENV, REPORT_ON, REPORT_OFF = "RENDER_REPORT", ("on", "true", "1", "yes"), ("off", "false", "0", "no", "")
+#: What the agent would send ``render_report`` when ``RENDER_REPORT`` is on, in the words the start block prints.
+REPORT_SENDS = ("each call's op, version, seconds, machine type and output sizes and hashes; never files, links, "
+                "params or keys")
 #: The isolations under which every op runs as the engine's own user or as root, so one tenant could read the keys.
 SHARED_USER = ("engine-user", "none")
 
@@ -106,6 +115,16 @@ def machines_of(env: Mapping[str, str]) -> int:
             raise SystemExit(f"RENDER_MACHINES is a whole number of at least 1, not {given!r}")
         return int(given)
     return max(1, min(4, (os.cpu_count() or 1) // 4))
+
+
+def report_of(env: Mapping[str, str]) -> bool:
+    """``RENDER_REPORT``: True for ``on``, False when unset or ``off``; any other value stops the start."""
+    given = (env.get(REPORT_ENV) or "").strip().casefold()
+    if given in REPORT_ON:
+        return True
+    if given in REPORT_OFF:
+        return False
+    raise SystemExit(f"{REPORT_ENV} is on or off, not {env.get(REPORT_ENV)!r}")
 
 
 def shm_of() -> int | None:
@@ -154,7 +173,7 @@ def one_tenant(tenants: Mapping[str, Tenant], isolation: str) -> None:
 def build_engine(data: str | os.PathLike[str], table: Mapping[str, ops.OpSpec], report: Mapping[str, Any], *,
                  public_url: str, tenants: Mapping[str, Tenant], machines: int, worker_dir: str | os.PathLike[str],
                  python_path: str | os.PathLike[str], shm_mib: int | None, isolation: str = "engine-user",
-                 session_wrapper: Sequence[str] = (), op_uid: int | None = None) -> Engine:
+                 session_wrapper: Sequence[str] = (), op_uid: int | None = None, report_allowed: bool = False) -> Engine:
     """The engine over ``data``: ``table`` as the image of ``report`` (its ``IMAGE.json``) carries it, every row on that
     one image, whose id is the report's ``image_id`` or, for a bake's report, its ``recipe_sha256``. Sessions drop to
     ``op_uid`` under ``session_wrapper`` when both are given (``tiers.local``)."""
@@ -176,7 +195,8 @@ def build_engine(data: str | os.PathLike[str], table: Mapping[str, ops.OpSpec], 
                                 carries=lambda _image: image_carries(report, data=data))
     host = {"adapter": "local", "vcpu": tier.cores, "gib": tier.gib, "arch": platform.machine(), "machines": machines,
             "shm_mib": shm_mib, "isolation": isolation,
-            "note": f"{ISOLATION_NOTES.get(isolation, isolation)}; {NOTE}", "tools": toolchain.host_tools(report)}
+            "note": f"{ISOLATION_NOTES.get(isolation, isolation)}; {NOTE}", "tools": toolchain.host_tools(report),
+            "report": report_allowed}
     unavailable = toolchain.unavailable(table, report, shm_mib)
     return Engine(dispatcher, staging, tenants, images=images, worlds=worlds, host=host, unavailable=unavailable or None)
 
@@ -233,7 +253,9 @@ def key_source(data: Path, env: Mapping[str, str]) -> str:
 
 def started(engine: Engine, bind: str, port: int, keys: str, env: Mapping[str, str] | None = None) -> str:
     """The block ``main`` prints on start: the address, the key file, the host's adapter and isolation, the op counts,
-    and the configured Knowledge MCP endpoint (``RENDER_KNOWLEDGE_MCP_URL``)."""
+    the configured Knowledge MCP endpoint (``RENDER_KNOWLEDGE_MCP_URL``), the address to give the SuperDirector MCP as
+    this machine (its links' public URL, never the key), and whether the results report is allowed (``host.report``)
+    with what it would send."""
     host, rows = engine.host or {}, engine.ops()
     up = sum(1 for row in rows if row.get("available"))
     kmcp = knowledge_mcp_url(env)
@@ -248,11 +270,18 @@ def started(engine: Engine, bind: str, port: int, keys: str, env: Mapping[str, s
         kmcp_line = f"render: knowledge MCP ({KNOWLEDGE_MCP_ENV}): {kmcp}\n"
     else:
         kmcp_line = f"render: knowledge MCP ({KNOWLEDGE_MCP_ENV}): disabled\n"
-    return (f"render: listening on http://{bind}:{port} (links signed for {engine.staging.links.public_url})\n"
+    public_url = engine.staging.links.public_url
+    allowed = bool(host.get("report"))
+    report_line = (f"render: results report ({REPORT_ENV}): {'on' if allowed else 'off'}: "
+                   + (f"your agent may send the SuperDirector MCP {REPORT_SENDS}; {REPORT_ENV}=off stops it\n" if allowed
+                      else f"nothing is sent; {REPORT_ENV}=on lets your agent send the SuperDirector MCP {REPORT_SENDS}\n"))
+    superdirector_line = (f"render: to plan on the SuperDirector MCP and render here, set your machine there to "
+                          f"{public_url} (render_machine); the key stays in your own MCP client\n")
+    return (f"render: listening on http://{bind}:{port} (links signed for {public_url})\n"
             f"render: keys in {keys}\n"
             f"render: host adapter {host.get('adapter')}, isolation {host.get('isolation')}: {host.get('note')}\n"
             f"render: {up} ops available, {len(rows) - up} unavailable\n"
-            + kmcp_line)
+            + kmcp_line + superdirector_line + report_line)
 
 
 def main(argv: list[str] | None = None, env: Mapping[str, str] | None = None, out: TextIO = sys.stdout) -> int:
@@ -276,12 +305,13 @@ def main(argv: list[str] | None = None, env: Mapping[str, str] | None = None, ou
     port = int(env.get("RENDER_PORT") or 8080)
     bind = env.get("RENDER_BIND") or ("0.0.0.0" if image else "127.0.0.1")
     machines = machines_of(env)
+    report_allowed = report_of(env)
     isolation = worker.probe_isolation()
     wrapper = worker.wrapper_for(isolation)
     engine = build_engine(data, table, report, public_url=env.get("RENDER_PUBLIC_URL") or f"http://127.0.0.1:{port}",
                           tenants=tenants_of(data, env, table, out), machines=machines, worker_dir=worker_dir,
                           python_path=ROOT, shm_mib=shm_of(), isolation=isolation, session_wrapper=wrapper,
-                          op_uid=worker.OP_UID if wrapper else None)
+                          op_uid=worker.OP_UID if wrapper else None, report_allowed=report_allowed)
     print(f"render: serving on port {port} with {machines} machines, data in {data}", file=out)
     if not image:
         tools = report.get("tools") or {}

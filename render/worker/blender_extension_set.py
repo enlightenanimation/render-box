@@ -124,25 +124,6 @@ EXTENSIONS: dict[str, Extension] = {
         ('sequence.load', 'bseq.set_start_end_frames', 'bseq.refreshall')),
 }
 
-#: Extensions the image compiles from a pinned source archive because their project publishes no free build of it:
-#: ``url``, ``size`` and ``sha256`` name the source tarball, and ``images/render_cpu.sh`` builds each into
-#: ``ROOT/<id>`` after the downloaded set. ``flip_fluids_addon``: FLIP Fluids 1.8.9 from its GitHub tag (the add-on's
-#: Python is GPL-3.0-or-later and its C++ simulation engine MIT, read 14 Dec 2026; the paid edition's royalty-free
-#: presets and Mixbox are not in the source and are not built). Built from the tag it names itself "1.8.9 Demo Release"
-#: in its tagline; the source holds no mesh watermark code (the watermark the README lists belongs to the separately
-#: built demo zip), which the image's volume proof would also catch as stray surface. Its engine compiles for Linux x64
-#: only, so only the GPU-tools image on amd64 carries it.
-BUILT: dict[str, Extension] = {
-    "flip_fluids_addon": Extension("FLIP Fluids", "1.8.9", 28077027,
-        "7919d8aa2856a5f3c27bc927bb649e57d068c7448bfcfdda9cbe9caeaa5b5205",
-        "https://github.com/rlguy/Blender-FLIP-Fluids/archive/refs/tags/v1.8.9.tar.gz",
-        "GPL-3.0-or-later AND MIT", "FLIP liquid simulation with whitewater (foam, bubbles, spray), baked to a mesh "
-        "cache",
-        ('flip_fluid_operators.flip_fluid_add', 'flip_fluid_operators.bake_fluid_simulation_cmd')),
-}
-#: Every id a call may name: the downloaded set and the built one.
-ALL: dict[str, Extension] = {**EXTENSIONS, **BUILT}
-
 
 class ExtensionError(ValueError):
     """A call's ``extensions`` the set cannot serve."""
@@ -157,9 +138,9 @@ def checked(value: Any) -> list[str]:
     if len(value) > MAX_EXTENSIONS or len(set(value)) != len(value):
         raise ExtensionError(f"params.extensions lists at most {MAX_EXTENSIONS} different extension ids")
     for item in value:
-        if item not in ALL:
-            raise ExtensionError(f"params.extensions names {item!r}, which the image does not carry: it is one of "
-                                 f"{', '.join(sorted(ALL))}")
+        if item not in EXTENSIONS:
+            raise ExtensionError(f"params.extensions names {item!r}, which is not offered: it is one of "
+                                 f"{', '.join(sorted(EXTENSIONS))}")
     return list(value)
 
 
@@ -169,13 +150,7 @@ def pins() -> str:
                    for key, e in sorted(EXTENSIONS.items()))
 
 
-def built_pins() -> str:
-    """The same line for each extension the image compiles: id, version, size, sha256, licence and source URL."""
-    return "".join("\t".join((key, e.version, str(e.size), e.sha256, e.spdx, e.url)) + "\n"
-                   for key, e in sorted(BUILT.items()))
-
-
 if __name__ == "__main__":
-    if sys.argv[1:] not in (["--pins"], ["--built"]):
-        raise SystemExit("usage: blender_extension_set.py --pins|--built")
-    sys.stdout.write(pins() if sys.argv[1] == "--pins" else built_pins())
+    if sys.argv[1:] != ["--pins"]:
+        raise SystemExit("usage: blender_extension_set.py --pins")
+    sys.stdout.write(pins())

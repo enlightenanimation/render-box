@@ -46,6 +46,12 @@ SEED = 0
 DEFAULT_EFFORT, DEFAULT_VELOCITY = 100.0, 10.0
 BETWEEN_MASS = 1e-9
 INTERFACES = ("position", "velocity", "effort")
+DAMPING_ARMATURE_MIN = 0.02
+DAMPING_TIMESTEP_MAX = 0.002
+INERTIA_MIN = 5e-6
+INERTIA_ANISOTROPY_MAX = 100.0
+MAX_QVEL_LIMIT = 1e4
+_INTEGRATOR_NAMES = {0: "Euler", 1: "RK4", 2: "implicit", 3: "implicitfast"}
 
 
 class Absent(Exception):
@@ -162,12 +168,149 @@ def describe(mj: Any, m: Any) -> dict[str, Any]:
 
 # -- robot.check ------------------------------------------------------------------------------------------------------
 
-def judge(mj: Any, m: Any, hold_s: float, max_penetration: float) -> dict[str, Any]:
-    facts = describe(mj, m)
+def servo_seats(mj: Any, m: Any, d: Any) -> dict[str, float]:
+    """A keyframe that gives ctrl and no qpos leaves the joints at zero while their servos pull elsewhere (Stretch 3's lift
+    starts inside its own base): each such position servo's joint and the place its control asks for."""
+    if not m.nkey or np.abs(d.qpos - m.qpos0).max(initial=0) > 1e-9:
+        return {}
+    seats = {}
+    for a in range(m.nu):
+        if int(m.actuator_trntype[a]) != int(mj.mjtTrn.mjTRN_JOINT) or not m.actuator_gear[a, 0]:
+            continue
+        name = mj.mj_id2name(m, mj.mjtObj.mjOBJ_JOINT, int(m.actuator_trnid[a, 0]))
+        if name and m.actuator_biasprm[a, 1] < 0 and abs(m.actuator_gainprm[a, 0] + m.actuator_biasprm[a, 1]) < 1e-9:
+            seats[name] = float(d.ctrl[a] / m.actuator_gear[a, 0])
+    return seats
+
+
+def floating_root(mj: Any, m: Any) -> int | None:
+    """The first body that floats free of the world, a legged robot's trunk; None for a robot bolted down."""
+    return next((int(m.jnt_bodyid[j]) for j in range(m.njnt) if int(m.jnt_type[j]) == int(mj.mjtJoint.mjJNT_FREE)
+                 and int(m.body_parentid[int(m.jnt_bodyid[j])]) == 0), None)
+
+
+def on_floor(mj: Any, m: Any, path: str) -> tuple[Any, bool]:
+    """A robot file alone has no ground, so one that floats would only fall: it is judged on a plane at z = 0."""
+    ground = (int(mj.mjtGeom.mjGEOM_PLANE), int(mj.mjtGeom.mjGEOM_HFIELD))
+    if floating_root(mj, m) is None or any(int(m.geom_type[g]) in ground for g in range(m.ngeom)):
+        return m, False
+    spec = mj.MjSpec.from_file(str(path))
+    spec.worldbody.add_geom(name="check_floor", type=mj.mjtGeom.mjGEOM_PLANE, size=[5, 5, 0.1])
+    return spec.compile(), True
+
+
+def holds(mj: Any, m: Any, d: Any, start: np.ndarray, hold_s: float, finite: bool) -> dict[str, Any]:
+    """Does the robot keep its pose with every control at the start's value? A fixed one: no driven joint moves over
+    0.05 rad (or m). A floating one: its centre of mass keeps 90 % of its height and leans under 15 degrees more."""
+    root = floating_root(mj, m)
+    if not finite:
+        return _check("holds", "warning", False, None, None, "the state did not stay finite")
+    if root is None:
+        moved = [(abs(float(d.qpos[int(m.jnt_qposadr[j])] - start[int(m.jnt_qposadr[j])])), j)
+                 for j in {int(m.actuator_trnid[a, 0]) for a in range(m.nu) if int(m.actuator_trntype[a]) == int(mj.mjtTrn.mjTRN_JOINT)}]
+        worst, j = max(moved, default=(0.0, 0))
+        return _check("holds", "warning", worst <= 0.05, round(worst, 6), 0.05,
+                      f"the farthest a driven joint moved in {hold_s} s at the start's controls"
+                      + (f": {mj.mj_id2name(m, mj.mjtObj.mjOBJ_JOINT, j)}" if moved else ""))
+    at = int(m.jnt_qposadr[int(m.body_jntadr[root])])
+    def lean(q: np.ndarray) -> float:
+        mat = np.zeros(9)
+        mj.mju_quat2Mat(mat, q[at + 3:at + 7] / np.linalg.norm(q[at + 3:at + 7]))
+        return math.degrees(math.acos(max(-1.0, min(1.0, float(mat[8])))))
+    def tall(q: np.ndarray) -> float:                                         # the centre of mass: a trunk's own origin may lie on the floor
+        was = mj.MjData(m)
+        was.qpos[:] = q
+        mj.mj_kinematics(m, was)
+        mj.mj_comPos(m, was)
+        return float(was.subtree_com[root][2])
+    height, tilt = tall(d.qpos) / max(tall(start), 1e-9), lean(d.qpos) - lean(start)
+    note = (f"the height of its centre of mass after {hold_s} s on a floor, as a share of its start, at the start's controls; it leans {tilt:.1f} degrees "
+            "more (15 allowed)")
+    if height < 0.9 or tilt > 15:
+        note += "; it falls: a robot driven by motors, or with no standing keyframe, needs a balance controller"
+    return _check("holds", "warning", height >= 0.9 and tilt <= 15, round(height, 4), 0.9, note)
+
+
+def stability_checks(mj: Any, m: Any, names: Mapping[str, list[str]] | None = None) -> list[dict[str, Any]]:
+    """Advisory MuJoCo stability checks for explicit velocity damping and extreme body inertia anisotropy."""
+    names = names or _names(mj, m)
+    damping_risks: list[dict[str, Any]] = []
+    dt = float(m.opt.timestep)
+    if dt <= DAMPING_TIMESTEP_MAX:
+        joint_trn = (int(mj.mjtTrn.mjTRN_JOINT), int(mj.mjtTrn.mjTRN_JOINTINPARENT))
+        affine = int(mj.mjtBias.mjBIAS_AFFINE)
+        moving_types = (int(mj.mjtJoint.mjJNT_HINGE), int(mj.mjtJoint.mjJNT_SLIDE))
+        integrator_id = int(m.opt.integrator)
+        integrator = _INTEGRATOR_NAMES.get(integrator_id, str(integrator_id))
+        for a in range(m.nu):
+            if int(m.actuator_trntype[a]) not in joint_trn or int(m.actuator_biastype[a]) != affine:
+                continue
+            bias2 = float(m.actuator_biasprm[a, 2])
+            if bias2 >= 0.0:
+                continue
+            j = int(m.actuator_trnid[a, 0])
+            if not (0 <= j < m.njnt) or int(m.jnt_type[j]) not in moving_types:
+                continue
+            armature = float(m.dof_armature[int(m.jnt_dofadr[j])])
+            if armature < DAMPING_ARMATURE_MIN:
+                damping_risks.append({
+                    "actuator": names["actuator"][a],
+                    "joint": names["joint"][j],
+                    "biasprm_2": bias2,
+                    "armature": armature,
+                    "timestep": dt,
+                    "integrator": integrator,
+                })
+    inertia_risks: list[dict[str, Any]] = []
+    for b in range(1, m.nbody):
+        if int(m.body_weldid[b]) == 0 or float(m.body_mass[b]) <= 0.0:
+            continue
+        inertia = np.asarray(m.body_inertia[b], dtype=float)
+        i_min = float(inertia.min())
+        i_max = float(inertia.max())
+        ratio = math.inf if i_min <= 0.0 else i_max / i_min
+        reasons: list[str] = []
+        if i_min < INERTIA_MIN:
+            reasons.append("min_inertia_below_5e-6")
+        if ratio > INERTIA_ANISOTROPY_MAX:
+            reasons.append("anisotropy_above_100")
+        if reasons:
+            inertia_risks.append({
+                "body": names["body"][b],
+                "min_inertia": i_min,
+                "max_inertia": i_max,
+                "ratio": None if not math.isfinite(ratio) else round(ratio, 3),
+                "reasons": reasons,
+            })
+    return [
+        _check(
+            "explicit_velocity_damping",
+            "advisory",
+            not damping_risks,
+            damping_risks[:16],
+            {"biasprm_2_lt": 0.0, "armature_lt": DAMPING_ARMATURE_MIN, "timestep_le": DAMPING_TIMESTEP_MAX},
+            "actuators with negative explicit velocity damping (biasprm[2] < 0) on joints with armature < 0.02 "
+            "at dt <= 0.002 can trigger bang-bang gripper instability; raise armature, use implicitfast, or lengthen dt",
+        ),
+        _check(
+            "inertia_anisotropy",
+            "advisory",
+            not inertia_risks,
+            inertia_risks[:16],
+            {"min_inertia_kg_m2": INERTIA_MIN, "max_ratio": INERTIA_ANISOTROPY_MAX},
+            "movable bodies with min(I) < 5e-6 kg*m^2 or max(I)/min(I) > 100 risk silent MuJoCo QACC=NaN resets",
+        ),
+    ]
+
+
+def judge(mj: Any, m: Any, hold_s: float, max_penetration: float, facts: dict[str, Any] | None = None) -> dict[str, Any]:
+    facts = facts or describe(mj, m)
     names = _names(mj, m)
     d = mj.MjData(m)
     if m.nkey:
         mj.mj_resetDataKeyframe(m, d, 0)
+        for name, value in servo_seats(mj, m, d).items():
+            d.qpos[int(m.jnt_qposadr[mj.mj_name2id(m, mj.mjtObj.mjOBJ_JOINT, name)])] = value
     mj.mj_forward(m, d)
     deepest, where = 0.0, None
     for i in range(d.ncon):
@@ -179,13 +322,21 @@ def judge(mj: Any, m: Any, hold_s: float, max_penetration: float) -> dict[str, A
             deepest, where = -float(c.dist), [names["geom"][c.geom1], names["geom"][c.geom2]]
     steps = max(1, int(round(hold_s / m.opt.timestep)))
     start = d.qpos.copy()
+    bad_warnings = (mj.mjtWarning.mjWARN_BADQPOS, mj.mjtWarning.mjWARN_BADQVEL, mj.mjtWarning.mjWARN_BADQACC)
     finite, fastest = True, 0.0
     for _ in range(steps):
         mj.mj_step(m, d)
-        if not (np.isfinite(d.qpos).all() and np.isfinite(d.qvel).all()) or d.warning[mj.mjtWarning.mjWARN_BADQACC].number:
+        if (
+            not (np.isfinite(d.qpos).all() and np.isfinite(d.qvel).all() and np.isfinite(d.qacc).all())
+            or any(d.warning[w].number > 0 for w in bad_warnings)
+        ):
             finite = False
             break
-        fastest = max(fastest, float(np.abs(d.qvel).max()) if m.nv else 0.0)
+        step_qvel = float(np.abs(d.qvel).max()) if m.nv else 0.0
+        fastest = max(fastest, step_qvel)
+        if step_qvel > MAX_QVEL_LIMIT:
+            finite = False
+            break
     moving = [j for j in facts["joints"] if j["type"] in ("hinge", "slide")]
     unnamed = [j["name"] for j in facts["joints"] if not j["named"]]
     unlimited = [j["name"] for j in moving if not j["limited"]]
@@ -198,20 +349,27 @@ def judge(mj: Any, m: Any, hold_s: float, max_penetration: float) -> dict[str, A
         _check("hold", "blocker", finite, round(fastest, 6), "finite",
                f"{steps} steps ({hold_s} s) with every control at the start's value: the state stays a number; the "
                "value is the fastest coordinate speed seen"),
+        holds(mj, m, d, start, hold_s, finite),
         _check("named", "warning", not unnamed, unnamed[:16], [], "every joint has a name, which an export needs"),
         _check("limited", "warning", not unlimited, unlimited[:16], [], "every hinge and slide joint states its range"),
         _check("bounded", "warning", not unbounded, unbounded[:16], [],
                "every actuator states a control or force range"),
+        *stability_checks(mj, m, names),
     ]
-    return {"schema": "render.robot_check.v1", **_verdict(checks), "hold": {"seconds": hold_s, "steps": steps,
-                                                                            "drift_max": drift}, "facts": facts}
+    return {"schema": "render.robot_check.v1", "mujoco": str(mj.__version__), **_verdict(checks),
+            "stability_warnings": [c["id"] for c in checks if c["kind"] == "advisory" and not c["ok"]],
+            "hold": {"seconds": hold_s, "steps": steps, "drift_max": drift, "max_qvel": round(fastest, 6)},
+            "facts": facts}
 
 
 def check(params: Mapping[str, Any], tools: Mapping[str, str]) -> dict[str, Any]:
     _only(params, "model", "hold_s", "max_penetration_m")
     mj = _mj()
     m = _compile(mj, params["model"])
-    report = judge(mj, m, float(params.get("hold_s", 2.0)), float(params.get("max_penetration_m", 0.001)))
+    facts = describe(mj, m)
+    m, floored = on_floor(mj, m, str(params["model"]))
+    report = judge(mj, m, float(params.get("hold_s", 2.0)), float(params.get("max_penetration_m", 0.001)), facts)
+    report["floor_added"] = floored
     report["file"] = Path(str(params["model"])).name
     _write("robot.json", report)
     return {"verdict": report["verdict"], "failed": report["failed"], "joints": len(report["facts"]["joints"]),
@@ -460,9 +618,9 @@ def convert(params: Mapping[str, Any], tools: Mapping[str, str]) -> dict[str, An
         back = _compile(mj, str(OUT / "model.xml")) if not m.nmesh else m   # meshes stay where the source names them
         names = _names(mj, m)
         root = names["body"][1] if m.nbody > 1 else "world"
-        report = {"schema": "render.robot_convert.v1", "to": "mjcf", "file": "model.xml", "notes": (
-            ["the meshes stay the source's files: keep them beside out/model.xml under the names it gives"]
-            if m.nmesh else []), **_verdict(compare(mj, m, back, root))}
+        report = {"schema": "render.robot_convert.v1", "mujoco": str(mj.__version__), "to": "mjcf", "file": "model.xml",
+                  "notes": (["the meshes stay the source's files: keep them beside out/model.xml under the names it gives"]
+                            if m.nmesh else []), **_verdict(compare(mj, m, back, root))}
     else:
         made = urdf(mj, m, _slug(Path(source).stem, "robot"), effort=float(params.get("effort", DEFAULT_EFFORT)),
                     velocity=float(params.get("velocity", DEFAULT_VELOCITY)))
@@ -470,8 +628,8 @@ def convert(params: Mapping[str, Any], tools: Mapping[str, str]) -> dict[str, An
         for file, data in made["meshes"].items():
             (OUT / "meshes").mkdir(exist_ok=True)
             (OUT / "meshes" / file).write_bytes(data)
-        report = {"schema": "render.robot_convert.v1", "to": "urdf", "file": "model.urdf", "root": made["root"],
-                  "meshes": sorted(made["meshes"]), "joints": made["joints"], "notes": made["notes"],
+        report = {"schema": "render.robot_convert.v1", "mujoco": str(mj.__version__), "to": "urdf", "file": "model.urdf",
+                  "root": made["root"], "meshes": sorted(made["meshes"]), "joints": made["joints"], "notes": made["notes"],
                   **_verdict(compare(mj, m, _read_back(mj, made), made["root"]))}
     _write("convert.json", report)
     return {"verdict": report["verdict"], "failed": report["failed"], "to": to}
@@ -738,7 +896,7 @@ def ros2(params: Mapping[str, Any], tools: Mapping[str, str]) -> dict[str, Any]:
         (base / file).parent.mkdir(parents=True, exist_ok=True)
         (base / file).write_bytes(data)
     made = built["made"]
-    report = {"schema": "render.ros2_export.v1", "package": built["package"], "interface": interface,
+    report = {"schema": "render.ros2_export.v1", "mujoco": str(mj.__version__), "package": built["package"], "interface": interface,
               "files": sorted(f"ros2/{built['package']}/{f}" for f in built["files"]), "root": made["root"],
               "controlled": built["driven"], "joints": made["joints"],
               "fieldbus": None if bus is None else {"protocol": "modbus_tcp", "registers": len(bus["registers"]),
@@ -893,7 +1051,7 @@ def mechanism_report(mj: Any, m: Any, t: np.ndarray, qpos: np.ndarray, qvel: np.
             checks.append(_check(f"motor_{row['joint']}_continuous", "blocker", rms <= float(row["continuous_torque"]),
                                  round(rms, 9), float(row["continuous_torque"]),
                                  "the motor's root-mean-square torque over the samples against its continuous rating"))
-    return {"schema": "render.mechanism_check.v1", **_verdict(checks), "samples": samples,
+    return {"schema": "render.mechanism_check.v1", "mujoco": str(mj.__version__), **_verdict(checks), "samples": samples,
             "duration_s": float(t[-1] - t[0]) if samples > 1 else 0.0, "motors": rows}
 
 

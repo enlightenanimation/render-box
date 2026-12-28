@@ -26,6 +26,11 @@ formulas as ``measure.motion``):
 - ``foot_lock``: while a foot is planted (within ``contact_height`` of the ground and slower than ``contact_speed``),
   its contact joint is held where the contact began (the mean of the plant), the leg reaching it by two-bone IK with the
   knee kept in its own plane, eased over ``lock_blend`` frames at each end;
+- ``soles``: where the figure's shoes or bare soles are known (``Posed.soles``), each standing sole is put on the ground,
+  rolls from heel to toe without sliding, and clears the floor between stands (``plant_soles``);
+- ``posture``: the slow forward lean of a slouching performer's torso and head is taken out;
+- ``shift_weight``: a stander's hips move over one foot and then the other, by that many centimetres;
+- ``restep``: every resting foot holds one place, and one that would glide to the next steps there (in place of ``foot_lock``);
 - ``limits``: each named bone's pose basis, as Blender's XYZ Euler angles in degrees, is clamped to ``[low, high]``.
 """
 from __future__ import annotations
@@ -426,6 +431,7 @@ class Posed:
     root: int
     mapped: dict[str, str]
     scale: float
+    soles: dict[str, "Sole"] = field(default_factory=dict)      # "l" and "r": what each foot stands on, when the figure has it
 
     @property
     def frames(self) -> int:
@@ -450,24 +456,47 @@ def _triad(u: np.ndarray, v: np.ndarray) -> np.ndarray:
     return np.column_stack([a, c, np.cross(c, a)])
 
 
+def _hips_aim(src: Motion, skel: Skeleton, t_idx: Mapping[int, int], b: int, s: int) -> tuple[np.ndarray, np.ndarray] | None:
+    """The hips' rest aim, on the figure and on the source: from the middle of the two thighs to the neck, or None for
+    another bone. The first spine bone is no guide: on a human.build figure it sits 7 cm above the hips and 4 cm behind
+    them, on the library's skeleton in front of them, and laying one line on the other tipped the pelvis by 37 degrees,
+    again at each retarget: a layered or gestured clip came out with one hip 8 cm over the other and a pushed-out belly."""
+    names = ("thigh_l", "thigh_r", "neck_01")
+    if skel.parents[b] in t_idx or not all(n in skel.names and skel.index(n) in t_idx for n in names):
+        return None
+    left, right, neck = (skel.index(n) for n in names)
+    if skel.parents[left] != b:
+        return None
+    heads, at = skel.heads(), src.rest_pos
+    aim_t = heads[neck] - (heads[left] + heads[right]) / 2
+    aim_s = at[t_idx[neck]] - (at[t_idx[left]] + at[t_idx[right]]) / 2
+    return (aim_t, aim_s) if min(np.linalg.norm(aim_t), np.linalg.norm(aim_s)) > 1e-6 else None
+
+
 def _aims(src: Motion, skel: Skeleton, t_idx: Mapping[int, int], b: int, s: int):
     """A mapped bone's rest aim on each skeleton: towards its first mapped child, else along its tail and the source
     joint's child or end, else (a glTF head with neither) along the line from each one's parent."""
     heads = skel.heads()
+    spine = _hips_aim(src, skel, t_idx, b, s)
+    if spine is not None:
+        return spine
     along = skel.tails[b] - heads[b]
-    level = list(skel.children(b))
-    while level:                    # the nearest mapped bones below that sit apart from it on both skeletons
-        found = []
-        for c in level:
-            if c in t_idx:
-                aim_t, aim_s = heads[c] - heads[b], src.rest_pos[t_idx[c]] - src.rest_pos[s]
-                if np.linalg.norm(aim_t) > 1e-6 and np.linalg.norm(aim_s) > 1e-6:
-                    found.append((aim_t, aim_s))
-        if found:
-            # Of several (a chest's neck and clavicles, the hips' spine and thighs), the one the bone points at: the
-            # chain it continues. Aiming a chest at a clavicle tipped the neck 38 degrees forward on a standing idle.
-            return max(found, key=lambda pair: float(np.dot(pair[0], along)) / float(np.linalg.norm(pair[0])))
-        level = [k for c in level for k in skel.children(c)]
+    found = []
+    for c in skel.children(b):      # down each chain, its nearest mapped bone that sits apart from b on both skeletons
+        level = [c]
+        while level:
+            apart = [(heads[k] - heads[b], src.rest_pos[t_idx[k]] - src.rest_pos[s]) for k in level if k in t_idx]
+            apart = [pair for pair in apart if min(np.linalg.norm(pair[0]), np.linalg.norm(pair[1])) > 1e-6]
+            if apart:
+                found += apart
+                break
+            level = [k for one in level for k in skel.children(one)]
+    if found:
+        # Of several (a chest's neck and clavicles, the hips' spine and thighs), the one the bone points at: the chain
+        # it continues. Aiming a chest at a clavicle tipped the neck 38 degrees forward on a standing idle; CMU's
+        # LowerBack sits on its Hips, and passing over that whole chain aimed the hips at one thigh, which tilted them
+        # 6 cm and held the right foot 10 cm off the ground in every CMU walk.
+        return max(found, key=lambda pair: float(np.dot(pair[0], along)) / float(np.linalg.norm(pair[0])))
     kids = src.children(s)
     end = src.rest_pos[kids[0]] if kids else src.ends.get(s)
     aim_t = skel.tails[b] - heads[b]
@@ -478,6 +507,30 @@ def _aims(src: Motion, skel: Skeleton, t_idx: Mapping[int, int], b: int, s: int)
             return heads[b] - heads[pt], src.rest_pos[s] - src.rest_pos[ps]
         return None, None
     return aim_t, aim_s
+
+
+def _hand_frames(src: Motion, skel: Skeleton, t_idx: Mapping[int, int], b: int) -> tuple[np.ndarray, np.ndarray] | None:
+    """A hand's rest frame (along the fingers, out of the palm) on the figure and on the source, or None where the
+    figure has no game_engine knuckles. A source without knuckles (CMU's, the library's) rests in a T, palms down."""
+    side = _plain(skel.names[b])[-1]
+    knuckles = [f"{n}_{side}" for n in ("index_01", "middle_01", "pinky_01")]
+    if _plain(skel.names[b]) != f"hand_{side}" or not all(n in skel.names for n in knuckles):
+        return None
+
+    def frame(hand: np.ndarray, index: np.ndarray, middle: np.ndarray, pinky: np.ndarray) -> np.ndarray:
+        palm = np.cross(index - pinky, middle - hand) * (1.0 if side == "r" else -1.0)
+        return _triad(middle - hand, palm)
+
+    heads, at = skel.heads(), [skel.index(n) for n in knuckles]
+    figure = frame(heads[b], *(heads[k] for k in at))
+    s = t_idx[b]
+    if all(k in t_idx for k in at):
+        return figure, frame(src.rest_pos[s], *(src.rest_pos[t_idx[k]] for k in at))
+    along = src.rest_pos[s] - src.rest_pos[src.parents[s]] if src.parents[s] >= 0 else np.zeros(3)
+    length = float(np.linalg.norm(along))
+    if length < 1e-9 or abs(along[2]) > 0.5 * length:
+        return None
+    return figure, _triad(along, np.array([0.0, 0.0, -1.0]))
 
 
 def retarget(src: Motion, skel: Skeleton, bone_map: Mapping[str, str]) -> Posed:
@@ -505,10 +558,25 @@ def retarget(src: Motion, skel: Skeleton, bone_map: Mapping[str, str]) -> Posed:
                 across_s = src.rest_pos[t_idx[side[0]]] - src.rest_pos[t_idx[side[1]]]
                 align[b] = _triad(aim_s, across_s) @ _triad(aim_t, across_t).T
                 continue
-        ok = aim_s is not None and aim_t is not None and np.linalg.norm(aim_s) > 1e-9 and np.linalg.norm(aim_t) > 1e-9
+        # A collarbone takes no aim of its own: CMU's starts at the chest's middle and slopes up 14 degrees, and laying a
+        # figure's flat one on that line shrugged its shoulders through every clip. It turns as the source's turns.
+        ok = not _plain(skel.names[b]).startswith("clavicle") and aim_s is not None and aim_t is not None and np.linalg.norm(aim_s) > 1e-9 and np.linalg.norm(aim_t) > 1e-9
         # Each bone first takes its parent's alignment (so a turn of the whole body carries down), then the least
         # rotation that lays its own aim on the source's.
         align[b] = rot_between(base @ aim_t, aim_s) @ base if ok else base
+        frames = _hand_frames(src, skel, t_idx, b)
+        if frames is not None:
+            # A figure that rests with its palms turned in (MakeHuman's, 45 degrees) and a source that rests with them
+            # down differ by a roll no aim shows. The forearm takes half of it, so the wrist does not wring.
+            whole = frames[1] @ frames[0].T
+            q = mat_to_quat((whole @ align[b].T)[None])[0]
+            half = q + np.array([1.0 if q[0] >= 0 else -1.0, 0.0, 0.0, 0.0])
+            axis = frames[1][:, 0]
+            half[1:] = axis * float(half[1:] @ axis)        # its roll about the arm alone
+            up = skel.parents[b]
+            if up in align:
+                align[up] = quat_to_mat((half / np.linalg.norm(half))[None])[0] @ align[up]
+            align[b] = whole
     scale = skel.hip_height(root) / src.hip_height()
     f = src.frames
     world = np.zeros((f, len(skel.names), 4, 4))
@@ -739,6 +807,51 @@ def two_bone(hip: np.ndarray, knee: np.ndarray, ankle: np.ndarray, target: np.nd
     return r1, r2
 
 
+def move_foot(posed: Posed, side: str, delta: np.ndarray) -> None:
+    """Moves one ankle by ``delta`` (F x 3, metres, world) with two-bone IK on its leg; the foot keeps its own turn."""
+    skel, w = posed.skel, posed.world
+    th, ca, fo = (skel.index(f"{n}_{side}") for n in ("thigh", "calf", "foot"))
+    world = w.copy()
+    for i in np.nonzero(np.abs(delta).max(axis=1) > 0)[0]:
+        hip, knee, ankle = w[i, th, :3, 3], w[i, ca, :3, 3], w[i, fo, :3, 3]
+        r1, r2 = two_bone(hip, knee, ankle, ankle + delta[i])
+        world[i, th, :3, :3] = r1 @ w[i, th, :3, :3]
+        world[i, ca, :3, :3] = r2 @ r1 @ w[i, ca, :3, :3]
+        world[i, ca, :3, 3] = hip + r1 @ (knee - hip)
+        world[i, fo, :3, 3] = world[i, ca, :3, 3] + r2 @ r1 @ (ankle - knee)
+    basis = basis_from_world(skel, world)
+    for b in (th, ca, fo):
+        posed.basis[:, b] = basis[:, b]
+    posed.world = fk(skel, posed.basis)
+
+
+#: ``level_feet``: a foot is standing while its ball moves under STAND_SPEED (m/s) for STAND_FRAMES; both feet need
+#: STAND_SPELLS of them, and a difference past LEVEL_MOST (m) is a step or a stool, not a leg-length error.
+STAND_SPEED, STAND_FRAMES, STAND_SPELLS, LEVEL_MOST = 0.6, 3, 2, 0.12
+
+
+def level_feet(posed: Posed) -> float:
+    """Puts both feet's stances at one height; the difference removed (m). A performer whose legs differ in length, put
+    on a figure whose legs do not, stands on one foot and floats on the other through a whole walk. Each foot takes half
+    the difference, by leg IK; a clip where a foot does not step twice, or the feet stand on different levels, stays."""
+    skel, stance = posed.skel, {}
+    for side in ("l", "r"):
+        contact = f"ball_{side}" if f"ball_{side}" in skel.names else f"foot_{side}"
+        if not all(n in skel.names for n in (f"thigh_{side}", f"calf_{side}", f"foot_{side}")):
+            return 0.0
+        at = posed.world[:, skel.index(contact), :3, 3]
+        runs = [r for r in plants(at[:, 2], at[:, :2], posed.fps, 0.0, math.inf, STAND_SPEED) if r[1] - r[0] >= STAND_FRAMES]
+        if len(runs) < STAND_SPELLS:
+            return 0.0
+        stance[side] = float(np.median([np.median(at[a:b, 2]) for a, b in runs]))
+    gap = stance["r"] - stance["l"]
+    if not 0.005 < abs(gap) <= LEVEL_MOST:
+        return 0.0
+    for side, share in (("l", 0.5), ("r", -0.5)):
+        move_foot(posed, side, np.tile([0.0, 0.0, share * gap], (posed.frames, 1)))
+    return abs(gap)
+
+
 def foot_lock(posed: Posed, ground: float, height: float, speed: float, ease: int) -> dict[str, int]:
     """``height`` (m) and ``speed`` (m/s) find the plants (``plants``); ``ease`` frames blend each lock in and out."""
     """Holds each planted contact joint where its plant is, by two-bone IK on the leg (module docstring)."""
@@ -748,7 +861,7 @@ def foot_lock(posed: Posed, ground: float, height: float, speed: float, ease: in
         if not all(n in skel.names for n in names):
             continue
         contact = f"ball_{side}" if f"ball_{side}" in skel.names else f"foot_{side}"
-        th, ca, fo, co = (skel.index(n) for n in (*names, contact))
+        co = skel.index(contact)
         w = posed.world
         runs = plants(w[:, co, 2, 3], w[:, co, :2, 3], posed.fps, ground, height, speed)
         weight, lock = np.zeros(posed.frames), np.zeros((posed.frames, 3))
@@ -758,20 +871,680 @@ def foot_lock(posed: Posed, ground: float, height: float, speed: float, ease: in
                 k = 1.0 if a <= i < b else (1 - (a - i) / (ease + 1) if i < a else 1 - (i - b + 1) / (ease + 1))
                 if k > weight[i]:
                     weight[i], lock[i] = k, target
-        world = w.copy()
-        for i in np.nonzero(weight > 0)[0]:
-            delta = (lock[i] - w[i, co, :3, 3]) * weight[i]
-            hip, knee, ankle = w[i, th, :3, 3], w[i, ca, :3, 3], w[i, fo, :3, 3]
-            r1, r2 = two_bone(hip, knee, ankle, ankle + delta)
-            world[i, th, :3, :3] = r1 @ w[i, th, :3, :3]
-            world[i, ca, :3, :3] = r2 @ r1 @ w[i, ca, :3, :3]
-            world[i, ca, :3, 3] = hip + r1 @ (knee - hip)
-            world[i, fo, :3, 3] = world[i, ca, :3, 3] + r2 @ r1 @ (ankle - knee)
-        basis = basis_from_world(skel, world)
-        for b in (th, ca, fo):
-            posed.basis[:, b] = basis[:, b]
-        posed.world = fk(skel, posed.basis)
+        move_foot(posed, side, (lock - w[:, co, :3, 3]) * weight[:, None])
         done[side] = len(runs)
+    return done
+
+
+def turn_bone(posed: Posed, b: int, axis: np.ndarray, degrees: np.ndarray) -> None:
+    """Turns bone ``b`` and all it carries about a world axis (F x 3, unit), an angle a frame."""
+    world, a = posed.world.copy(), np.radians(degrees)[:, None, None]
+    k = np.zeros((posed.frames, 3, 3))
+    k[:, 0, 1], k[:, 0, 2], k[:, 1, 2] = -axis[:, 2], axis[:, 1], -axis[:, 0]
+    k[:, 1, 0], k[:, 2, 0], k[:, 2, 1] = axis[:, 2], -axis[:, 1], axis[:, 0]
+    world[:, b, :3, :3] = (np.eye(3) + np.sin(a) * k + (1 - np.cos(a)) * k @ k) @ world[:, b, :3, :3]
+    posed.basis[:, b] = basis_from_world(posed.skel, world)[:, b]
+    posed.world = fk(posed.skel, posed.basis)
+
+
+#: ``shift_weight``: a stander leans on one leg for SHIFT_EVERY seconds in turn, takes SHIFT_S to change, and the hip over
+#: the standing leg rises by HIP_DEG at the full shift of 4 cm.
+SHIFT_EVERY, SHIFT_S, HIP_DEG = (2.1, 3.0, 2.5), 0.9, 3.0
+
+
+def shift_weight(posed: Posed, ground: float, cm: float) -> dict[str, int]:
+    """Moves the hips over one foot and then the other wherever both feet rest: a captured idle that never leaves its middle
+    looks like a mannequin once the feet are held. ``restep`` puts the feet back where they stood."""
+    skel, fps = posed.skel, posed.fps
+    need = ("ball_l", "ball_r", "spine_01", "pelvis")
+    if not all(n in skel.names for n in need):
+        return {"spells": 0}
+    balls = [posed.world[:, skel.index(n), :3, 3] for n in need[:2]]
+    on = np.ones(posed.frames, bool)
+    for at in balls:
+        mine = np.zeros(posed.frames, bool)
+        for a, b, _place in _rests(at, fps, ground):
+            mine[a:b] = True
+        on &= mine
+    way = np.zeros(posed.frames)
+    spells, start = 0, None
+    for i, flag in enumerate([*on, False]):
+        if flag and start is None:
+            start = i
+        elif not flag and start is not None:
+            if i - start >= 1.5 * fps:
+                spells += 1
+                a, side, k = start, 1.0 if spells % 2 else -1.0, 0
+                while a < i:
+                    b = a + int(SHIFT_EVERY[k % 3] * fps)
+                    way[a:min(b, i)] = side * (1.0, 0.7, 0.9)[k % 3]
+                    a, side, k = b, -side, k + 1
+                edge = int(0.4 * fps)
+                way[start:start + edge] = 0.0
+                if i < posed.frames:
+                    way[max(start, i - edge):i] = 0.0
+            start = None
+    way = _soft(way, fps, SHIFT_S / 2)
+    across = balls[0] - balls[1]
+    across[:, 2] = 0.0
+    across = _soft(across / np.maximum(np.linalg.norm(across, axis=1, keepdims=True), 1e-9), fps, 0.4)
+    across /= np.maximum(np.linalg.norm(across, axis=1, keepdims=True), 1e-9)
+    move_root(posed, across * (way * cm / 100.0)[:, None] - np.array([0.0, 0.0, 1.0]) * (np.abs(way) * cm / 100.0 * 0.12)[:, None])
+    front = np.cross(across, np.array([0.0, 0.0, 1.0]))
+    roll = HIP_DEG * cm / 4.0 * way                                  # over the left foot, the left hip goes up
+    turn_bone(posed, skel.index("pelvis"), front, roll)
+    turn_bone(posed, skel.index("spine_01"), front, -1.25 * roll)     # and the shoulders tip the other way, a little
+    return {"spells": spells}
+
+
+#: ``posture``: what a torso and a head keep of the forward lean their performer had, slower than POSTURE_S seconds: the
+#: figure's own rest plus TORSO_DEG (standing, at a walk of 1.2 m/s or faster) and HEAD_DEG.
+POSTURE_S, TORSO_DEG, HEAD_DEG, POSTURE_MOST = 0.9, (1.0, 4.0), 3.0, 40.0
+
+
+def posture(posed: Posed) -> dict[str, float]:
+    """Stands a slouching performer up: the slow part of the torso's and then the head's forward lean is set to the figure's
+    own, over three spine bones and the neck and head; what is quicker (a step's nod, a bow of a second) stays. Captured
+    performers lean, and look at the floor before them, which reads as sad on a figure of another build."""
+    skel, w = posed.skel, posed.world
+    names = ("pelvis", "spine_01", "spine_02", "spine_03", "neck_01", "head", "upperarm_l", "upperarm_r")
+    if not all(n in skel.names for n in names):
+        return {}
+    at = {n: skel.index(n) for n in names}
+    rest, up = skel.heads(), np.array([0.0, 0.0, 1.0])
+
+    def bend(b: int, degrees: np.ndarray) -> None:
+        turn_bone(posed, b, left, degrees)
+
+    left = w[:, at["upperarm_l"], :3, 3] - w[:, at["upperarm_r"], :3, 3]
+    left[:, 2] = 0.0
+    left /= np.maximum(np.linalg.norm(left, axis=1, keepdims=True), 1e-9)
+    front = np.cross(left, up)
+    rest_front = np.cross((rest[at["upperarm_l"]] - rest[at["upperarm_r"]]) * np.array([1.0, 1.0, 0.0]), up)
+    rest_front /= np.linalg.norm(rest_front)
+
+    def lean(a: str, b: str) -> np.ndarray:
+        """Forward lean of the line from ``a`` to ``b`` beyond the figure's rest (degrees, F)."""
+        v, r = posed.world[:, at[b], :3, 3] - posed.world[:, at[a], :3, 3], rest[at[b]] - rest[at[a]]
+        return np.degrees(np.arctan2(np.einsum("fi,fi->f", v, front), v[:, 2]) - math.atan2(float(r @ rest_front), float(r[2])))
+
+    root = posed.world[:, posed.root, :2, 3]
+    pace = np.linalg.norm(np.gradient(root, axis=0), axis=1) * posed.fps if posed.frames > 2 else np.zeros(posed.frames)
+    want = TORSO_DEG[0] + (TORSO_DEG[1] - TORSO_DEG[0]) * np.clip(_soft(pace, posed.fps, POSTURE_S) / 1.2, 0, 1)
+    before = lean("pelvis", "neck_01")
+    back = np.clip(_soft(before, posed.fps, POSTURE_S) - want, -POSTURE_MOST, POSTURE_MOST)
+    # the line from the hips turns less than its bones do, the higher they sit: turned until it stands
+    for _ in range(4):
+        for b in ("spine_01", "spine_02", "spine_03"):
+            bend(at[b], -back / 3)
+        back = np.clip(_soft(lean("pelvis", "neck_01"), posed.fps, POSTURE_S) - want, -POSTURE_MOST, POSTURE_MOST)
+    face = np.einsum("fij,j->fi", posed.world[:, at["head"], :3, :3], skel.rest[at["head"], :3, :3].T @ rest_front)
+    down = -np.degrees(np.arcsin(np.clip(face[:, 2], -1, 1)))
+    nod = np.clip(_soft(down, posed.fps, POSTURE_S) - HEAD_DEG, -POSTURE_MOST, POSTURE_MOST)
+    bend(at["neck_01"], -0.45 * nod)
+    bend(at["head"], -0.55 * nod)
+    return {"torso_deg": round(float(np.median(before)), 1), "torso_now_deg": round(float(np.median(lean("pelvis", "neck_01"))), 1),
+            "head_down_deg": round(float(np.median(down)), 1)}
+
+
+#: ``knees``. A stander's knee bends KNEE_DEG at least; hips rise by what the straighter standing leg has over that, up to
+#: CROUCH_M[0] (m), and by nothing from CROUCH_M[1] on: that is a crouch somebody meant. A knee points at most KNEE_OUT_DEG beside its toes.
+KNEE_DEG, CROUCH_M, KNEE_OUT_DEG = 9.0, (0.075, 0.12), 8.0
+
+
+def knee_facts(posed: Posed, on: Mapping[str, np.ndarray]) -> dict[str, float]:
+    """The bend of the straighter standing leg (median over the frames both feet stand) and how far a standing knee points
+    beside its toes (degrees)."""
+    bends, outs = [], []
+    for s in "lr":
+        bend, out, _axis, _off = _knee(posed, s)
+        bends.append(bend)
+        outs.append(np.abs(out[on[s]]).max(initial=0))
+    both = on["l"] & on["r"]
+    return {"stand_bend_deg": round(float(np.median(np.minimum(*bends)[both])), 1) if both.any() else None,
+            "knee_beside_toes_deg_most": round(float(max(outs)), 1)}
+
+
+def _knee(posed: Posed, side: str) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """One knee every frame: its bend, the way it points beside the toes about the line from hip to ankle (degrees, positive
+    turns it that way about the axis), that axis, and its distance from it (m)."""
+    skel = posed.skel
+    hip, knee, ankle, ball = (posed.world[:, skel.index(f"{n}_{side}"), :3, 3] for n in ("thigh", "calf", "foot", "ball"))
+    unit = lambda v: v / np.maximum(np.linalg.norm(v, axis=1, keepdims=True), 1e-9)      # noqa: E731
+    axis = unit(ankle - hip)
+    bend = np.degrees(np.arccos(np.clip((unit(knee - hip) * unit(ankle - knee)).sum(axis=1), -1, 1)))
+    off = (knee - hip) - ((knee - hip) * axis).sum(axis=1, keepdims=True) * axis
+    toes = ball - ankle
+    toes[:, 2] = 0.0
+    toes = toes - (toes * axis).sum(axis=1, keepdims=True) * axis
+    out = np.degrees(np.arctan2((np.cross(toes, off) * axis).sum(axis=1), (toes * off).sum(axis=1)))
+    return bend, out, axis, np.linalg.norm(off, axis=1)
+
+
+def knees(posed: Posed) -> dict[str, Any]:
+    """Takes out the crouch and the bow that a captured stand brings to other legs: the hips rise until the straighter
+    standing leg is nearly straight, and each knee turns to point over its toes. The feet stay where they are."""
+    skel = posed.skel
+    if any(f"{n}_{s}" not in skel.names for n in ("thigh", "calf", "foot", "ball") for s in "lr") or posed.frames < 4:
+        return {"why": "the figure has no named legs"}
+    on = {}
+    for s in "lr":
+        ankle = posed.world[:, skel.index(f"foot_{s}"), :3, 3]
+        speed = np.linalg.norm(np.gradient(ankle, axis=0), axis=1) * posed.fps
+        on[s] = (speed < 0.3) & (ankle[:, 2] < np.percentile(ankle[:, 2], 20) + 0.05)
+    before = knee_facts(posed, on)
+    room = np.full(posed.frames, np.inf)
+    for s in "lr":
+        hip, knee, ankle = (posed.world[:, skel.index(f"{n}_{s}"), :3, 3] for n in ("thigh", "calf", "foot"))
+        long = (np.linalg.norm(knee[0] - hip[0]) + np.linalg.norm(ankle[0] - knee[0])) * math.cos(math.radians(KNEE_DEG / 2))
+        flat = np.linalg.norm((ankle - hip)[:, :2], axis=1)
+        up = np.sqrt(np.maximum(long ** 2 - flat ** 2, 0.0)) - (hip - ankle)[:, 2]
+        room = np.where(on[s], np.minimum(room, up), room)
+    room = np.where(np.isinf(room), np.nan, np.maximum(room, 0.0))
+    known = np.nonzero(~np.isnan(room))[0]
+    lift = np.zeros(posed.frames)
+    if len(known):
+        room = np.interp(np.arange(posed.frames), known, room[known])
+        room = room * np.clip((CROUCH_M[1] - room) / (CROUCH_M[1] - CROUCH_M[0]), 0.0, 1.0)
+        r = max(1, int(round(0.15 * posed.fps)))
+        low = np.array([room[max(0, i - r):i + r + 1].min() for i in range(posed.frames)])
+        lift = _soft(low, posed.fps, 0.15)
+        move_root(posed, np.column_stack([np.zeros((posed.frames, 2)), lift]))
+        for s in "lr":
+            move_foot(posed, s, np.column_stack([np.zeros((posed.frames, 2)), -lift]))
+    turned = 0.0
+    for s in "lr":
+        _bend, out, axis, off = _knee(posed, s)
+        excess = (np.clip(out, -KNEE_OUT_DEG, KNEE_OUT_DEG) - out) * np.clip((off - 0.01) / 0.02, 0.0, 1.0)
+        turn = _soft(_between({int(i): [excess[i]] for i in np.nonzero(on[s])[0]}, posed.frames, 1)[:, 0], posed.fps, 0.1)
+        if np.abs(turn).max(initial=0) > 0.1:
+            turn_bone(posed, skel.index(f"thigh_{s}"), axis, turn)
+            turn_bone(posed, skel.index(f"foot_{s}"), axis, -turn)
+            turned = max(turned, float(np.abs(turn).max()))
+    return {"before": before, "after": knee_facts(posed, on), "hips_up_mm_most": round(1000 * float(lift.max()), 1),
+            "knee_turned_deg_most": round(turned, 1)}
+
+
+#: ``restep``: a foot rests while its ball is under REST_HEIGHT (m) and slower than REST_SPEED (m/s) for REST_S; two rests
+#: closer than SAME_PLACE (m) are one; a way between rests that never rises LIFTED (m) over them is a slide, and becomes a
+#: step of STEP_S seconds (shortest, longest).
+REST_HEIGHT, REST_SPEED, REST_S, SAME_PLACE, LIFTED, STEP_S = 0.08, 0.18, 0.12, 0.025, 0.03, (0.30, 0.50)
+#: ``stand_flat`` takes out at most this tilt (degrees): more is a foot on its toes or on its side.
+FLAT_MOST = 25.0
+
+
+def _rests(at: np.ndarray, fps: float, ground: float) -> list[list[Any]]:
+    """``[first, past the last, place]`` of each rest of one ball (F x 3)."""
+    runs = [r for r in plants(at[:, 2], at[:, :2], fps, ground, REST_HEIGHT, REST_SPEED) if r[1] - r[0] >= REST_S * fps]
+    rests: list[list[Any]] = []
+    for a, b in runs:
+        place = np.median(at[a:b], axis=0)
+        if rests and np.linalg.norm(place[:2] - rests[-1][2][:2]) < SAME_PLACE and at[rests[-1][1]:a + 1, 2].max() < place[2] + LIFTED:
+            n, m = rests[-1][1] - rests[-1][0], b - a
+            rests[-1] = [rests[-1][0], b, (rests[-1][2] * n + place * m) / (n + m)]
+        else:
+            rests.append([a, b, place])
+    return rests
+
+
+def stand_flat(posed: Posed, side: str, rests: Sequence[Sequence[Any]]) -> None:
+    """Lays a foot, and then its toes, level where it rests: what either is tipped by in the flattest third of a rest is
+    taken out of all of it, and the turn passes over to the next rest's in the swing between. A heel that rises while
+    the ball stays down keeps its rise."""
+    skel = posed.skel
+    for name in (f"foot_{side}", f"ball_{side}"):
+        if name not in skel.names or not rests:
+            continue
+        b = skel.index(name)
+        up = posed.world[:, b, :3, :3] @ skel.rest[b, :3, :3].T[:, 2]          # where the foot's rest "up" points now
+        at, turns = [], []
+        for first, past, _place in rests:
+            mine = up[first:past]
+            flat = mine[np.argsort(-mine[:, 2])[:max(1, len(mine) // 3)]].mean(axis=0)
+            flat /= np.linalg.norm(flat)
+            axis = np.array([flat[1], -flat[0], 0.0])                          # flat x up: turning about it stands it up
+            size = float(np.linalg.norm(axis))
+            angle = min(FLAT_MOST, math.degrees(math.atan2(size, float(flat[2]))))
+            at += [first, max(first, past - 1)]
+            turns += [axis / max(size, 1e-9) * angle] * 2
+        frames = np.arange(posed.frames)
+        turn = np.stack([np.interp(frames, at, np.array(turns)[:, k]) for k in range(3)], axis=1)
+        size = np.linalg.norm(turn, axis=1)
+        turn_bone(posed, b, turn / np.maximum(size, 1e-9)[:, None], size)
+
+
+def restep(posed: Posed, ground: float, ease: int) -> dict[str, Any]:
+    """Every resting foot is held to one place, and a foot that slides from one rest to the next lifts and steps there
+    instead, one foot after the other. A crossfade between two clips slides both feet at once, and a performer's small
+    shuffles, put on other legs, slide too: ``foot_lock`` alone holds such a foot where it is on average."""
+    skel, fps = posed.skel, posed.fps
+    balls = {s: skel.index(f"ball_{s}" if f"ball_{s}" in skel.names else f"foot_{s}") for s in ("l", "r")
+             if f"foot_{s}" in skel.names and f"thigh_{s}" in skel.names and f"calf_{s}" in skel.names}
+    at = {s: posed.world[:, k, :3, 3].copy() for s, k in balls.items()}
+    rests = {s: _rests(p, fps, ground) for s, p in at.items()}
+    slides = []                              # [side, which rest it leaves, first frame, past the last]
+    for s, rs in rests.items():
+        for k, (one, two) in enumerate(zip(rs, rs[1:])):
+            a, b = one[1], two[0]
+            if at[s][a:b + 1, 2].max() - max(one[2][2], two[2][2]) >= LIFTED:
+                continue                     # it lifts: a real step, kept
+            reach = float(np.linalg.norm(two[2][:2] - one[2][:2]))
+            long = int(round(fps * min(STEP_S[1], max(STEP_S[0], 0.25 + 0.5 * reach))))
+            mid = (a + b) // 2
+            slides.append([s, k, mid - long // 2, mid - long // 2 + long])
+    low = min(float(skel.heads()[:, 2].min()), float(skel.tails[:, 2].min()))
+    floor = ground - (0.0 if 0.0 <= low <= 0.08 else low)                      # a figure is built standing on zero
+    for s, rs in rests.items():
+        stand_flat(posed, s, rs)
+        for one in rs:                                                         # a ball rests as high as it is built, shoe and all
+            one[2] = np.array([one[2][0], one[2][1], floor + float(skel.heads()[balls[s], 2])])
+    slides.sort(key=lambda x: x[2])
+    for one, two in zip(slides, slides[1:]):       # a body stands on one foot while the other steps
+        if two[0] != one[0] and two[2] < one[3]:
+            over = one[3] - two[2]
+            one[2], one[3] = one[2] - over // 2, one[3] - over // 2
+            two[2], two[3] = two[2] + over - over // 2, two[3] + over - over // 2
+    for s, k, a, b in slides:
+        one, two = rests[s][k], rests[s][k + 1]
+        one[1], two[0] = max(one[0] + 1, a), min(two[1] - 1, b)
+    for s in balls:
+        goal, weight = posed.world[:, balls[s], :3, 3].copy(), np.zeros(posed.frames)
+        for a, b, place in rests[s]:
+            for i in range(max(0, a - ease), min(posed.frames, b + ease)):
+                w = 1.0 if a <= i < b else 1 - ((a - i) if i < a else (i - b + 1)) / (ease + 1)
+                if w > weight[i]:
+                    weight[i], goal[i] = w, place
+        for side, k, _a, _b in slides:
+            if side != s:
+                continue
+            one, two = rests[s][k], rests[s][k + 1]
+            a, b = one[1], two[0]
+            rise = min(0.07, 0.025 + 0.15 * float(np.linalg.norm(two[2][:2] - one[2][:2])))
+            for i in range(a, b):
+                u = (i - a + 1) / (b - a + 1)
+                goal[i] = one[2] + (two[2] - one[2]) * (u * u * (3 - 2 * u)) + np.array([0.0, 0.0, rise * math.sin(math.pi * u) ** 1.5])
+                weight[i] = 1.0
+        move_foot(posed, s, (goal - posed.world[:, balls[s], :3, 3]) * weight[:, None])
+    worst = [float(np.linalg.norm(posed.world[a:b, balls[s], :2, 3] - p[:2], axis=1).max()) for s, rs in rests.items() for a, b, p in rs]
+    return {"rests": {s: len(r) for s, r in rests.items()}, "slides_made_steps": len(slides),
+            "slide_mm_most": round(1000 * max(worst), 2) if worst else None,
+            "slide_mm_mean": round(1000 * float(np.mean(worst)), 2) if worst else None}
+
+
+# -- the soles ------------------------------------------------------------------------------------------------------------
+
+@dataclass
+class Sole:
+    """The underside of one foot as it is worn, shoe or skin: points at rest (P x 3, world metres) and the share of each
+    bone that carries them (``weights``, P x len(``bones``), each row 1)."""
+
+    bones: list[int]
+    points: np.ndarray
+    weights: np.ndarray
+
+
+#: ``sole_from``: a foot's points up to SOLE_BAND (m) over its lowest are its underside; one a cell of SOLE_CELL (m) is kept, and
+#: the outermost ones for every tilt, so that a foot on its heel or its toes still has its lowest point.
+SOLE_BAND, SOLE_CELL = 0.035, 0.01
+#: ``sole_facts``: a point within TOUCH (m) of the ground touches it. ``plant_soles``: a sole stands while it is within
+#: STAND_NEAR of the clip's own floor and its lowest part moves slower than STAND_SLOW (m/s) for STAND_LEAST seconds; a
+#: swinging sole clears the floor by CLEAR; a leg reaches REACH of its length.
+TOUCH, STAND_NEAR, STAND_SLOW, STAND_LEAST, CLEAR, REACH = 0.005, 0.03, 0.5, 0.1, (0.008, 0.015), 0.997
+#: A gap in a stand shorter than MEND_S seconds in which the sole never rises MEND_UP (m) is no step. A standing foot whose heading
+#: wanders less than PIVOT_REAL degrees in all is held within PIVOT_LEFT of its place; a wider turn is a pivot, and stays.
+MEND_S, MEND_UP, PIVOT_LEFT, PIVOT_REAL = 0.3, 0.015, 12.0, 60.0
+#: A longer clip's soles are not written to its measure file.
+MOST_SOLE_FRAMES = 3000
+
+
+def sole_from(points: np.ndarray, weights: np.ndarray, bones: Sequence[int]) -> Sole | None:
+    """The ``Sole`` of one foot's vertices at rest (all of the shoe, sock and skin the picture shows)."""
+    if len(points) < 3:
+        return None
+    low = points[:, 2].min()
+    cells: dict[tuple[int, int], int] = {}
+    for k in np.flatnonzero(points[:, 2] <= low + 0.6 * SOLE_BAND):
+        cell = (int(math.floor(points[k, 0] / SOLE_CELL)), int(math.floor(points[k, 1] / SOLE_CELL)))
+        if cell not in cells or points[k, 2] < points[cells[cell], 2]:
+            cells[cell] = int(k)
+    keep = set(cells.values())
+    # What a tipped foot stands on: the front of a thick toe cap is far over the sole at rest and lowest at toe-off, and the
+    # toes tip further than the foot does, so each bone's own vertices are asked, over their whole height.
+    leads = np.argmax(weights, axis=1)
+    for bone in np.unique(leads):
+        own = np.flatnonzero(leads == bone)
+        for pitch in range(-90, 91, 6):
+            for roll in (-30, -15, 0, 15, 30):
+                a, b = math.radians(pitch), math.radians(roll)
+                way = np.array([math.sin(b), math.sin(a) * math.cos(b), math.cos(a) * math.cos(b)])
+                keep.add(int(own[np.argmin(points[own] @ way)]))
+    rows = sorted(keep)
+    w = weights[rows]
+    return Sole(bones=list(bones), points=points[rows], weights=w / np.maximum(w.sum(axis=1, keepdims=True), 1e-9))
+
+
+def sole_world(posed: Posed, side: str) -> np.ndarray:
+    """One sole's points every frame (F x P x 3), carried by its bones as the mesh is."""
+    sole, out = posed.soles[side], 0.0
+    homo = np.column_stack([sole.points, np.ones(len(sole.points))])
+    for n, b in enumerate(sole.bones):
+        at = np.einsum("fij,pj->fpi", posed.world[:, b] @ np.linalg.inv(posed.skel.rest[b]), homo)[..., :3]
+        out = out + sole.weights[None, :, n, None] * at
+    return out
+
+
+def sole_facts(soles: Mapping[str, np.ndarray], fps: float, ground: float = 0.0) -> dict[str, Any]:
+    """How feet stand, from the points under each (F x P x 3 a foot, Z up, metres): how deep the deepest point goes under
+    the ground; how far a foot slides over one stand (the way its touching points go together, summed from frame to
+    frame: a foot that rolls from heel to toe, or lifts and steps, slides nothing), how far it turns on the spot, and the
+    frames with no foot on the ground. Millimetres and degrees; frames from 0."""
+    out: dict[str, Any] = {"depth_mm_most": 0.0, "depth_at": None, "slide_mm_most": 0.0, "slide_at": None, "turn_deg_most": 0.0,
+                           "stands": 0}
+    held = None
+    for side, p in soles.items():
+        z = p[..., 2] - ground
+        f = int(np.argmin(z.min(axis=1)))
+        if -z[f].min() * 1000 > out["depth_mm_most"]:
+            out["depth_mm_most"], out["depth_at"] = round(float(-z[f].min() * 1000), 2), [side, f]
+        touch = z <= TOUCH
+        any_touch = touch.any(axis=1)
+        held = any_touch if held is None else held | any_touch
+        way, turn, start = [np.zeros(2)], 0.0, 0
+        for i in range(len(p)):
+            both = touch[i] & touch[i + 1] if i + 1 < len(p) else np.zeros(p.shape[1], bool)
+            if both.any():
+                a, b = p[i, both, :2], p[i + 1, both, :2]
+                way.append(way[-1] + (b - a).mean(axis=0))
+                r, d = a - a.mean(axis=0), b - b.mean(axis=0)
+                if (r ** 2).sum() > 1e-4:           # over more than a centimetre of sole
+                    turn += math.degrees(math.atan2(float((r[:, 0] * d[:, 1] - r[:, 1] * d[:, 0]).sum()), float((r * d).sum())))
+                    out["turn_deg_most"] = max(out["turn_deg_most"], round(abs(turn), 2))
+                continue
+            if len(way) > 1:
+                w = np.array(way)
+                slid = float(np.linalg.norm(w[:, None] - w[None], axis=-1).max()) * 1000
+                out["stands"] += 1
+                if slid > out["slide_mm_most"]:
+                    out["slide_mm_most"], out["slide_at"] = round(slid, 2), [side, start, i]
+            way, turn, start = [np.zeros(2)], 0.0, i + 1
+    out["frames_off_ground"] = int((~held).sum()) if held is not None else None
+    return out
+
+
+def _stands(p: np.ndarray, fps: float, floor: float | None) -> tuple[np.ndarray, np.ndarray, list[tuple[int, int]]]:
+    """One sole's lowest height each frame, the way its lowest part goes to the next frame (F-1 x 2), and its stands."""
+    low = p[..., 2].min(axis=1)
+    c = (p[..., 2] - low[:, None] <= TOUCH).astype(float)    # what touches, as ``sole_facts`` counts it
+    c = c[:-1] * c[1:] + 1e-6 * np.exp(-(p[1:, :, 2] - low[1:, None]) / 0.003)    # and where nothing touches in both frames, the lowest
+    way = (c[..., None] * (p[1:, :, :2] - p[:-1, :, :2])).sum(axis=1) / np.maximum(c.sum(axis=1), 1e-12)[:, None]
+    speed = np.linalg.norm(way, axis=1) * fps
+    slow = np.minimum(np.concatenate([speed[:1], speed]), np.concatenate([speed, speed[-1:]]))
+    if floor is None:
+        return low, way, [(0, 0)] if not (slow < STAND_SLOW / 2).any() else [(int(i), int(i) + 1) for i in np.nonzero(slow < STAND_SLOW / 2)[0]]
+    on = (np.abs(low - floor) < STAND_NEAR) & (slow < STAND_SLOW)
+    runs: list[tuple[int, int]] = []
+    for i in np.nonzero(on)[0]:
+        if runs and i - runs[-1][1] <= 1 and np.abs(low[runs[-1][1]:i] - floor).max(initial=0) < STAND_NEAR:
+            runs[-1] = (runs[-1][0], int(i) + 1)
+        else:
+            runs.append((int(i), int(i) + 1))
+    return low, way, [r for r in runs if r[1] - r[0] >= max(2, STAND_LEAST * fps)]
+
+
+def _mend(posed: Posed, floor: float, stands: dict[str, list[tuple[int, int]]], lows: Mapping[str, np.ndarray]) -> None:
+    """``stands`` in place: a flicker inside one stand closed, and a foot that leaves before the other lands kept down until
+    it does, when the wait is a few frames (a walk always has a foot on the floor; a jump waits longer)."""
+    for s, runs in stands.items():
+        out: list[tuple[int, int]] = []
+        for a, b in runs:
+            if out and a - out[-1][1] < MEND_S * posed.fps and lows[s][out[-1][1]:a].max(initial=floor) < floor + MEND_UP:
+                out[-1] = (out[-1][0], b)
+            else:
+                out.append((a, b))
+        stands[s] = out
+    held = np.zeros(posed.frames, bool)
+    for runs in stands.values():
+        for a, b in runs:
+            held[a:b] = True
+    for s, runs in stands.items():
+        for k, (a, b) in enumerate(runs):
+            free = np.nonzero(held[b:])[0]
+            wait = int(free[0]) if len(free) else 0
+            if 0 < wait <= max(1, round(0.12 * posed.fps)) and lows[s][b:b + wait].max() < floor + 2 * STAND_NEAR \
+                    and (k + 1 == len(runs) or runs[k + 1][0] > b + wait):
+                runs[k] = (a, b + wait)
+                held[b:b + wait] = True
+
+
+def _between(values: Mapping[int, Any], frames: int, wide: int) -> np.ndarray:
+    """One row a frame: ``values`` where a frame has one, eased between them, held outside them."""
+    at, out = sorted(values), np.zeros((frames, wide))
+    for i in range(frames if at else 0):
+        k = int(np.searchsorted(at, i))
+        if k == len(at) or at[k] == i or k == 0:
+            out[i] = values[at[min(k, len(at) - 1)]]
+        else:
+            u = (i - at[k - 1]) / (at[k] - at[k - 1])
+            out[i] = np.asarray(values[at[k - 1]]) + (np.asarray(values[at[k]]) - np.asarray(values[at[k - 1]])) * u * u * (3 - 2 * u)
+    return out
+
+
+def _hold_headings(posed: Posed, side: str, runs: Sequence[tuple[int, int]]) -> float:
+    """A crossfade turns a standing foot on the spot; the turn goes into the swing beside it. The most taken out (degrees)."""
+    skel = posed.skel
+    if f"ball_{side}" not in skel.names:
+        return 0.0
+    foot, ball = skel.index(f"foot_{side}"), skel.index(f"ball_{side}")
+    way = posed.world[:, ball, :2, 3] - posed.world[:, foot, :2, 3]
+    yaw = np.degrees(np.unwrap(np.arctan2(way[:, 1], way[:, 0])))
+    want = {}
+    for a, b in runs:
+        mid = float(np.median(yaw[a:b]))
+        if yaw[a:b].max() - yaw[a:b].min() <= PIVOT_REAL:
+            want.update({i: [np.clip(yaw[i], mid - PIVOT_LEFT, mid + PIVOT_LEFT) - yaw[i]] for i in range(a, b)})
+        else:
+            want.update({i: [0.0] for i in range(a, b)})
+    turn = _between(want, posed.frames, 1)[:, 0]
+    if np.abs(turn).max(initial=0) > 0.1:
+        turn_bone(posed, foot, np.tile([0.0, 0.0, 1.0], (posed.frames, 1)), turn)
+    return float(np.abs(turn).max(initial=0))
+
+
+def plant_soles(posed: Posed, ground: float) -> dict[str, Any]:
+    """Stands the figure on its soles. The passes before this one know the ankle and the ball; what a viewer sees is the
+    shoe, thicker than the foot and rolling from heel to toe. While a sole stands, its lowest part is put on the ground
+    and kept where it is as the foot rolls over it; between stands it clears the floor. The hips rise by what the soles
+    are thick, and sink where a leg would not reach."""
+    before = sole_facts({s: sole_world(posed, s) for s in posed.soles}, posed.fps, ground)
+    skel, sides = posed.skel, list(posed.soles)
+    first = {s: _stands(sole_world(posed, s), posed.fps, None) for s in sides}
+    still = [first[s][0][a] for s in sides for a, b in first[s][2] if b > a]
+    if not still or posed.frames < 4:
+        return {"before": before, "after": before, "why": "no foot stands still in this clip"}
+    floor = float(np.percentile(still, 30))
+    found = {s: _stands(sole_world(posed, s), posed.fps, floor) for s in sides}
+    stands = {s: f[2] for s, f in found.items()}
+    _mend(posed, floor, stands, {s: f[0] for s, f in found.items()})
+    if not any(stands.values()):
+        return {"before": before, "after": before, "why": "no foot stands long enough in this clip"}
+    lifted, sunk, turned = 0.0, 0.0, max(_hold_headings(posed, s, stands[s]) for s in sides)
+    for turn in range(3):
+        off = {}
+        for s in sides:
+            low, way, _none = _stands(sole_world(posed, s), posed.fps, floor)
+            keep, known = {}, np.zeros(posed.frames, bool)
+            for a, b in stands[s]:
+                gone = np.concatenate([np.zeros((1, 2)), np.cumsum(way[a:b - 1], axis=0)])
+                xy, known[a:b] = np.median(gone, axis=0) - gone, True
+                keep.update({a + i: [*xy[i], ground - low[a + i]] for i in range(b - a)})
+            d = _between(keep, posed.frames, 3)
+            near = known.copy()                              # the first and last frame of a swing clear the floor by less
+            near[1:] |= known[:-1]
+            near[:-1] |= known[1:]
+            clear = np.where(near, CLEAR[0], CLEAR[1])
+            d[:, 2] = np.where(known, d[:, 2], np.maximum(d[:, 2], ground + clear - low))
+            off[s] = d
+        if turn == 0:                                       # shoes are thicker than feet: the whole body stands higher
+            lifted = float(np.median(np.concatenate([off[s][a:b, 2] for s in sides for a, b in stands[s]])))
+            move_root(posed, np.array([0.0, 0.0, lifted]))
+            for s in sides:
+                off[s][:, 2] -= lifted
+        need = np.zeros(posed.frames)
+        for s in sides:
+            th, ca, fo = (skel.index(f"{n}_{s}") for n in ("thigh", "calf", "foot"))
+            hip, goal = posed.world[:, th, :3, 3], posed.world[:, fo, :3, 3] + off[s]
+            long = REACH * (np.linalg.norm(skel.heads()[ca] - skel.heads()[th]) + np.linalg.norm(skel.heads()[fo] - skel.heads()[ca]))
+            flat = np.linalg.norm((goal - hip)[:, :2], axis=1)
+            need = np.maximum(need, hip[:, 2] - goal[:, 2] - np.sqrt(np.maximum(long ** 2 - flat ** 2, 0.0)))
+        if need.max() > 1e-4:                               # eased over a fifth of a second, never less than needed
+            r = max(1, int(round(0.2 * posed.fps)))
+            wide = np.array([need[max(0, i - r):i + r + 1].max() for i in range(posed.frames)])
+            k = np.hanning(2 * r + 3)[1:-1]
+            drop = np.convolve(np.pad(wide, r, mode="edge"), k / k.sum(), mode="valid")
+            sunk = max(sunk, float(drop.max()))
+            move_root(posed, np.column_stack([np.zeros((posed.frames, 2)), -drop]))
+            for s in sides:
+                off[s][:, 2] += drop
+        for s in sides:
+            move_foot(posed, s, off[s])
+        floor = ground
+    return {"before": before, "after": sole_facts({s: sole_world(posed, s) for s in sides}, posed.fps, ground),
+            "hips_up_mm": round(1000 * lifted, 1), "hips_sink_mm_most": round(1000 * sunk, 1), "turn_taken_out_deg_most": round(turned, 1)}
+
+
+#: ``relax_arms``. A hanging arm stands ABDUCT degrees off the body, the hand trails the forearm by DRAG_S seconds, and
+#: the fingers curl (degrees at the middle joint of each; the first and last take the shares in FINGER_SHARE).
+ABDUCT_DEG, DRAG_S, DRAG_MOST_DEG = 9.0, 0.08, 14.0
+#: A figure is built with its arms out and so with its shoulders up. As an arm comes down the shoulder sinks with it, by this share
+#: of the way (the shoulder's part of an arm's first 40 degrees), DROP_MOST_DEG at most: else a hanging arm looks padded.
+DROP_SHARE, DROP_MOST_DEG = 0.25, 9.0
+FINGER_DEG = {"index": 20.0, "middle": 26.0, "ring": 31.0, "pinky": 34.0}
+FINGER_SHARE = (0.6, 1.0, 0.65)
+#: How far each finger's first joint closes sideways on the middle finger (degrees), and what a raised hand keeps of all.
+GATHER_DEG, RAISED_SHARE = {"index": 3.0, "middle": 0.0, "ring": 3.0, "pinky": 7.0}, 0.22
+
+
+def _about(axis: np.ndarray, degrees: np.ndarray) -> np.ndarray:
+    """Rotations by ``degrees`` (F) about ``axis`` (F x 3 or 3), as matrices."""
+    half = np.radians(np.asarray(degrees, float)) / 2.0
+    axis = np.broadcast_to(axis, (len(half), 3))
+    axis = axis / np.maximum(np.linalg.norm(axis, axis=1, keepdims=True), 1e-9)
+    return quat_to_mat(np.concatenate([np.cos(half)[:, None], axis * np.sin(half)[:, None]], axis=1))
+
+
+def _soft(x: np.ndarray, fps: float, seconds: float) -> np.ndarray:
+    """``x`` (F or F x n) averaged over a moving window with soft edges."""
+    n = max(1, int(round(seconds * fps)))
+    k = np.hanning(2 * n + 3)[1:-1]
+    pad = np.pad(x, [(n, n)] + [(0, 0)] * (x.ndim - 1), mode="edge")
+    return np.apply_along_axis(lambda c: np.convolve(c, k / k.sum(), "valid"), 0, pad)
+
+
+def relax_arms(posed: Posed) -> dict[str, float]:
+    """Gives a figure's arms the rest a body capture does not record (its markers end at the wrist): a hanging arm stands
+    a little off the body from a shoulder that sank with it, the palm turns to the thigh, the hand trails the forearm's
+    swing, and the fingers curl, more at the little finger. A raised arm keeps its own palm and wrist, and its fingers open but not flat. The share of each
+    side's frames that hang. A figure without finger bones keeps the arm part alone."""
+    skel, done = posed.skel, {}
+    rest = skel.rest[:, :3, :3]
+    heads = skel.rest[:, :3, 3]
+    for side in ("l", "r"):
+        chain = [f"{b}_{side}" for b in ("upperarm", "lowerarm", "hand")]
+        if not all(n in skel.names for n in (*chain, "upperarm_l", "upperarm_r")):
+            continue
+        ua, fa, ha = (skel.index(n) for n in chain)
+        w = posed.world
+        left = w[:, skel.index("upperarm_l"), :3, 3] - w[:, skel.index("upperarm_r"), :3, 3]
+        left[:, 2] = 0.0
+        left = _soft(left, posed.fps, 0.25)
+        left /= np.maximum(np.linalg.norm(left, axis=1, keepdims=True), 1e-9)
+        front = np.cross(left, [0.0, 0.0, 1.0])
+        out = left if side == "l" else -left
+        upper = w[:, fa, :3, 3] - w[:, ua, :3, 3]
+        lower = w[:, ha, :3, 3] - w[:, fa, :3, 3]
+        upper /= np.linalg.norm(upper, axis=1, keepdims=True)
+        lower /= np.linalg.norm(lower, axis=1, keepdims=True)
+        ease = lambda x: np.clip(x, 0, 1) ** 2 * (3 - 2 * np.clip(x, 0, 1))  # noqa: E731
+        hang = _soft(ease((-upper[:, 2] - 0.55) / 0.3) * ease((-lower[:, 2] - 0.2) / 0.45), posed.fps, 0.12)
+        done[side] = round(float((hang > 0.5).mean()), 3)
+        # off the body: about the front axis, only as far as the arm is not there already
+        off = np.degrees(np.arctan2(np.einsum("fi,fi->f", upper, out), -upper[:, 2]))
+        turn = _about(np.cross(out, [0.0, 0.0, 1.0]), _soft(np.clip(ABDUCT_DEG - off, 0, 20), posed.fps, 0.2) * hang)
+        rot = {b: turn @ w[:, b, :3, :3] for b in (ua, fa, ha)}
+        lower = np.einsum("fij,fj->fi", turn, lower)
+        clavicle = skel.parents[ua]
+        if clavicle >= 0 and skel.names[clavicle].startswith("clavicle"):
+            built = heads[fa] - heads[ua]
+            wide = np.degrees(np.arccos(np.clip(-built[2] / np.linalg.norm(built), -1, 1)))
+            now = np.degrees(np.arccos(np.clip(-np.einsum("fij,fj->fi", turn, upper)[:, 2], -1, 1)))
+            sink = np.clip(DROP_SHARE * (wide - now), 0, DROP_MOST_DEG) * hang
+            rot[clavicle] = _about(np.cross(out, [0.0, 0.0, 1.0]), -_soft(sink, posed.fps, 0.2)) @ w[:, clavicle, :3, :3]
+        knuckles = [f"{n}_01_{side}" for n in ("index", "middle", "pinky")]
+        if all(n in skel.names for n in knuckles):
+            ix, mi, pi = (skel.index(n) for n in knuckles)
+            along0 = heads[mi] - heads[ha]
+            along0 /= np.linalg.norm(along0)
+            across0 = heads[ix] - heads[pi]
+            across0 -= along0 * float(across0 @ along0)
+            across0 /= np.linalg.norm(across0)
+            palm0 = np.cross(across0, along0)
+            if palm0[2] > 0:                    # palms face down on a figure at rest
+                palm0 = -palm0
+            change = rot[ha] @ rest[ha].T
+            palm = np.einsum("fij,j->fi", change, palm0)
+            # the palm to the thigh and a little back: a turn about the forearm, half of it in the forearm itself
+            want = -out - 0.35 * front
+            flat = lambda v: v - lower * np.einsum("fi,fi->f", v, lower)[:, None]  # noqa: E731
+            a, b = flat(palm), flat(want)
+            roll = np.degrees(np.arctan2(np.einsum("fi,fi->f", np.cross(a, b), lower), np.einsum("fi,fi->f", a, b)))
+            if (hang > 0.5).any():              # one side of the half turn for the whole clip, so the hand never spins
+                rad = np.radians(roll)
+                usual = np.degrees(np.arctan2((np.sin(rad) * hang).sum(), (np.cos(rad) * hang).sum()))
+                roll = usual + (roll - usual + 180.0) % 360.0 - 180.0
+            roll = _soft(roll, posed.fps, 0.12) * hang
+            rot[fa] = _about(lower, 0.5 * roll) @ rot[fa]
+            rot[ha] = _about(lower, roll) @ rot[ha]
+            # the hand trails: it points where the forearm did DRAG_S ago
+            lag = DRAG_S * posed.fps
+            t = np.clip(np.arange(posed.frames) - lag, 0, posed.frames - 1)
+            i = np.floor(t).astype(int)
+            j = np.minimum(i + 1, posed.frames - 1)
+            before = lower[i] + (lower[j] - lower[i]) * (t - i)[:, None]
+            before /= np.linalg.norm(before, axis=1, keepdims=True)
+            axis = np.cross(lower, before)
+            angle = np.degrees(np.arcsin(np.clip(np.linalg.norm(axis, axis=1), 0, 1)))
+            rot[ha] = _about(axis + 1e-9, np.minimum(angle, DRAG_MOST_DEG)) @ rot[ha]
+            keep = hang + (1 - hang) * RAISED_SHARE
+            sway = 1 + 0.12 * np.sin(2 * math.pi * 0.31 * np.arange(posed.frames) / posed.fps + (0 if side == "l" else 1.7))
+            curl0 = across0 if float(np.cross(across0, along0) @ palm0) > 0 else -across0      # along turns to the palm
+            for finger, deg in FINGER_DEG.items():
+                for n, share in enumerate(FINGER_SHARE):
+                    name = f"{finger}_0{n + 1}_{side}"
+                    if name not in skel.names:
+                        continue
+                    k = skel.index(name)
+                    r = _about(rest[k].T @ curl0, deg * share * keep * sway)
+                    if n == 0 and GATHER_DEG[finger]:
+                        to_middle = 1.0 if finger == "index" else -1.0
+                        axis = rest[k].T @ np.cross(across0, along0) * to_middle
+                        r = r @ _about(axis, GATHER_DEG[finger] * keep)
+                    posed.basis[:, k, :3, :3] = r
+            thumb = f"thumb_01_{side}"
+            if thumb in skel.names:             # the thumb comes in towards the palm and lies along the index finger
+                k = skel.index(thumb)
+                own = heads[skel.index(f"thumb_02_{side}")] - heads[k] if f"thumb_02_{side}" in skel.names else along0
+                own = own / np.linalg.norm(own)
+                axis = np.cross(own, along0 + 0.5 * palm0)
+                posed.basis[:, k, :3, :3] = _about(rest[k].T @ axis, 16.0 * keep)
+        parent = {ua: skel.parents[ua], fa: ua, ha: fa}
+        if clavicle in rot:
+            parent = {clavicle: skel.parents[clavicle], **parent}
+        for b in parent:
+            p = parent[b]
+            above = rot[p] if p in rot else w[:, p, :3, :3] if p >= 0 else np.broadcast_to(np.eye(3), rot[b].shape)
+            local = (rest[p].T if p >= 0 else np.eye(3)) @ rest[b]
+            posed.basis[:, b, :3, :3] = local.T @ np.swapaxes(above, -1, -2) @ rot[b]
+        posed.world = fk(skel, posed.basis)
     return done
 
 
@@ -811,13 +1584,13 @@ def check_limits(skel_names: Sequence[str], limits: Any) -> dict[str, dict[str, 
     return out
 
 
-CLEANUP_DEFAULTS = {"jitter_hz": 0.0, "drift": "keep", "ground": True, "foot_lock": True, "contact_height": 0.05,
+CLEANUP_DEFAULTS = {"jitter_hz": 0.0, "drift": "keep", "ground": True, "foot_lock": True, "soles": True, "restep": False, "posture": False, "relax_arms": False, "contact_height": 0.05,
                     "contact_speed": 0.1, "plant_height": 0.08, "plant_speed": 0.6, "lock_blend": 3, "limits": {},
-                    "exaggerate": 1.0, "hold_every": 1}
+                    "exaggerate": 1.0, "hold_every": 1, "shift_weight": 0.0}
 #: Each option's kind and range: ``contact_*`` are measure.motion's planted test (scores), ``plant_*`` the lock's.
 CLEANUP_RANGES = {"jitter_hz": (0.0, 30.0), "contact_height": (0.0, 0.5), "contact_speed": (0.0, 5.0),
                   "plant_height": (0.0, 0.5), "plant_speed": (0.0, 5.0), "lock_blend": (0, 30),
-                  "exaggerate": (0.25, 3.0), "hold_every": (1, 12)}
+                  "exaggerate": (0.25, 3.0), "hold_every": (1, 12), "shift_weight": (0.0, 8.0)}
 
 
 def check_cleanup(opts: Any) -> dict[str, Any]:
@@ -833,9 +1606,11 @@ def check_cleanup(opts: Any) -> dict[str, Any]:
         if isinstance(v, bool) or not isinstance(v, (int, float)) or not lo <= v <= hi \
                 or (key in ("lock_blend", "hold_every") and v != int(v)):
             raise MotionError(f"cleanup.{key} is a number from {lo} to {hi}")
-    for key in ("ground", "foot_lock"):
+    for key in ("ground", "foot_lock", "soles", "restep", "posture", "relax_arms"):
         if not isinstance(o[key], bool):
             raise MotionError(f"cleanup.{key} is true or false")
+    if o["shift_weight"] and not o["restep"]:
+        raise MotionError("cleanup.shift_weight moves the hips over the feet: it needs restep true to hold them")
     if o["drift"] not in ("keep", "in_place", "detrend"):
         raise MotionError("cleanup.drift is keep, in_place or detrend")
     return o
@@ -894,10 +1669,22 @@ def cleanup(posed: Posed, opts: Mapping[str, Any], ground: float = 0.0) -> dict[
     if o["drift"] != "keep":
         step("drift", lambda: drift(posed, o["drift"]))
     if o["ground"]:
-        step("ground", lambda: {"shift_m": round(to_ground(posed, ground), 4)})
-    if o["foot_lock"]:
+        step("ground", lambda: {"levelled_m": round(level_feet(posed), 4), "shift_m": round(to_ground(posed, ground), 4)})
+    if o["posture"]:
+        step("posture", lambda: posture(posed))
+    if o["shift_weight"]:
+        step("shift_weight", lambda: shift_weight(posed, ground, float(o["shift_weight"])))
+    if o["restep"]:
+        step("restep", lambda: restep(posed, ground, int(o["lock_blend"])))
+    elif o["foot_lock"]:
         step("foot_lock", lambda: {"plants": foot_lock(posed, ground, o["plant_height"], o["plant_speed"],
                                                        int(o["lock_blend"]))})
+    if o["posture"]:
+        step("knees", lambda: knees(posed))
+    if o["soles"] and posed.soles:
+        step("soles", lambda: plant_soles(posed, ground))
+    if o["relax_arms"]:
+        step("relax_arms", lambda: {"hanging": relax_arms(posed)})
     if limits:
         step("limits", lambda: {"samples_clamped": clamp_limits(posed, limits)})
     if o["hold_every"] > 1:
@@ -923,8 +1710,13 @@ def motion_doc(posed: Posed, limits: Mapping[str, Any] | None = None, ground: fl
                 key = f"{name}.{axis}"
                 curves[key] = np.round(e[:, k], 4).tolist()
                 lims[key] = [float(axes[axis][0]), float(axes[axis][1])]
+    soles = {}
+    for s in posed.soles if posed.frames <= MOST_SOLE_FRAMES else ():
+        p = sole_world(posed, s)                             # every point that is ever near the lowest, and a third of the rest
+        near = (p[..., 2] <= p[..., 2].min(axis=1)[:, None] + 0.0015).any(axis=0)
+        soles[s] = np.round(p[:, near | (np.arange(p.shape[1]) % 3 == 0)], 4).tolist()
     return {"schema": MOTION_SCHEMA, "fps": posed.fps, "up": "z", "ground": ground, "joints": joints,
-            "feet": contact_joints(posed.skel), "curves": curves, "limits": lims}
+            "feet": contact_joints(posed.skel), "curves": curves, "limits": lims, **({"soles": soles} if soles else {})}
 
 
 def curve_rows(posed: Posed) -> list[dict[str, Any]]:

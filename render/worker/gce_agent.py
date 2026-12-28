@@ -37,10 +37,11 @@ import urllib.parse
 import urllib.request
 
 ROOT_ENV = {"PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin", "HOME": "/root", "LANG": "C.UTF-8"}
-#: Tiered mailbox polling: fast immediately after boot/command (catches handshake + launch in ~25 ms median),
-#: then steady quick polling, then low-overhead slow polling when quiet.
-FAST_S, FAST_FOR_S = 0.05, 10.0
-QUICK_S, QUICK_FOR_S, SLOW_S = 0.15, 60.0, 0.5
+#: Tiered mailbox polling: fast right after boot/command (~100 ms median pickup), then stepped
+#: backoff so idle VMs/berths and long renders cut GetBlob polling ~10x.
+FAST_S, FAST_FOR_S = 0.2, 2.0
+QUICK_S, QUICK_FOR_S = 0.75, 15.0
+MID_S, MID_FOR_S, SLOW_S = 2.0, 60.0, 5.0
 TEXT_MAX = 900_000
 #: The storage did not answer for this long: the machine can no longer be told anything, so it ends.
 DEAF_S = 1800.0
@@ -72,6 +73,8 @@ def poll_delay(idle_since_last):
         return FAST_S
     if idle_since_last < QUICK_FOR_S:
         return QUICK_S
+    if idle_since_last < MID_FOR_S:
+        return MID_S
     return SLOW_S
 
 

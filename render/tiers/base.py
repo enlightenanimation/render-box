@@ -59,7 +59,7 @@ Public API:
 """
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass, field, fields
+from dataclasses import asdict, dataclass, field, fields, replace
 from typing import Any, Callable, Mapping, Protocol, Sequence
 
 from ..ops import OpSpec, shares
@@ -290,6 +290,14 @@ def worker_spec(op_spec: OpSpec, call_id: str, *, tenant: str, tag: str | None, 
                       hold_s=hold_s, labels=labels, sandbox_id=sandbox_id, shared=shared)
 
 
+def made_ahead(worker: WorkerSpec, shared: bool, labels: Mapping[str, str] | None) -> WorkerSpec:
+    """The worker ``prepare`` makes: with ``shared`` a machine any item of its call may run on, though its row has one
+    seat, and with the policy ``labels`` its create is placed by (``work_s``)."""
+    if shared and not worker.shared:
+        worker = replace(worker, shared=True, one_use=False, auto_delete_s=SHARED_DELETE_S)
+    return replace(worker, labels={**worker.labels, **labels}) if labels else worker
+
+
 def node_total(placements: Sequence[Mapping[str, Any]]) -> float | None:
     parts = [p.get("node_s") for p in placements]
     return None if any(p is None for p in parts) else round(sum(parts), 3)
@@ -351,7 +359,8 @@ class CpuTier(Tier, Protocol):
     on_refused: Callable[[], None] | None
 
     async def prepare(self, op_spec: OpSpec, name: str, *, tenant: str, tag: str | None, image_id: str | None,
-                      hosts: tuple[str, ...], stop: Callable[[], bool] | None = None) -> TierHandle: ...
+                      hosts: tuple[str, ...], stop: Callable[[], bool] | None = None, shared: bool = False,
+                      labels: Mapping[str, str] | None = None) -> TierHandle: ...
 
     async def list_workers(self, labels: Mapping[str, str]) -> list[dict[str, Any]]: ...
 

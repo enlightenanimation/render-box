@@ -102,7 +102,7 @@ retry_after_s?}``; a route with no body below reads none, whatever is sent):
 | ``session_get`` | ``GET /render/sessions/{id}?scope=`` | The session record. |
 | ``session_call`` | ``POST /render/sessions/{id}/calls?scope=&wait_s=`` | ``render.session_call.v1`` -> ``render.result.v2``. |
 | ``session_close`` | ``POST /render/sessions/{id}/close?scope=`` | Ends the session; answers its record. |
-| ``world_create`` | ``POST /render/worlds`` | ``{scope?, actor?, idempotency_key?, files: [{path, url, sha256, bytes}, {path, content_base64} or {path, content}]}`` or ``{scope?, fork: {world, version}}`` -> the new world's version 0; ``content`` is text, written as UTF-8. |
+| ``world_create`` | ``POST /render/worlds`` | ``{scope?, actor?, idempotency_key?, files: [{path, url, sha256, bytes}, {path, content_base64} or {path, content}]}`` or ``{scope?, fork: {world, version}}`` -> the new world's version 0; with ``start: {name, goal, style, checks}`` the engine writes a route's start (``Guides.started``) and ``files`` holds only the caller's own; ``content`` is text, written as UTF-8. |
 | ``world_history`` | ``GET /render/worlds/{id}?scope=`` | ``{world, head, versions: [...]}``, each with ``actor`` and ``by``. |
 | ``world_files`` | ``GET /render/worlds/{id}/files?scope=&version=&prefix=`` | ``{world, version, files: [{path, sha256, bytes}]}`` (``version`` a number or ``head``, the default). |
 | ``world_files`` | ``GET /render/worlds/{id}/files?scope=&version=&path=`` | ``{world, version, path, sha256, bytes, url}``, a read link for an hour. |
@@ -129,9 +129,12 @@ retry_after_s?}``; a route with no body below reads none, whatever is sent):
 from __future__ import annotations
 
 import asyncio
+import functools
 import math
 import hashlib
+import re
 import time
+from collections import OrderedDict
 from typing import Any, Callable, Mapping, Sequence
 
 from dataclasses import replace as dc_replace
@@ -154,14 +157,15 @@ from .weightsets import NotMirrored, WeightStore
 from .protocol import (CALL_SCHEMA, CONTRACT, LIBRARY_REF_MAX, MAX_ITEMS, PRIORITIES, RESULT_SCHEMA,
                        SESSION_CALL_SCHEMA, SESSION_OPEN_SCHEMA, SESSION_SCHEMA, TAG_RE, WORLD_MAX_FILES, Input,
                        RenderCall, RenderRefusal, RenderResult, SessionRecord, Tenant, WorldLoad, key_sha256,
-                       request_sha256, sent_world, validate_call, validate_session_call, validate_session_open)
-from .verbs import Verb, add_verb_routes, arguments, build_verbs, manifest
+                       engine_facts, request_sha256, sent_world, validate_call, validate_session_call,
+                       validate_session_open)
+from .verbs import Verb, add_verb_routes, arguments, build_verbs, manifest, manifest_text
 from . import measure_verbs, worldqueue
 from .world import KIND as WORLD_VERSION_SCHEMA
 from .world import READ_FILE_MAX_BYTES
-from .world import (GROUP_ADD_MAX, GROUP_LEVELS_MAX, GROUP_MEMBERS_MAX, RECIPE, StoreError, Worlds, same_params, unreadable,
-                    version_number)
-from .protocol import output_blob, upload_scope
+from .world import (GROUP_ADD_MAX, GROUP_LEVELS_MAX, GROUP_MEMBERS_MAX, RECIPE, StoreError, Worlds, recipe_steps,
+                    route_places, same_params, unreadable, version_number)
+from .protocol import character_self_public_key, output_blob, upload_scope
 
 #: Public landing page for Superdirector Cloud Render Box, surfaced on local hosts for unavailable GPU/hosted ops.
 HOSTED_RENDER_URL = "https://superdirector.app/render"
@@ -170,9 +174,16 @@ LIBRARY_LINK_MARGIN_S = 600
 #: How long a group's ``admission`` read from the world store (``Worlds.admission``) answers a session open before it is
 #: read again, and the most worlds the cache keeps.
 ADMISSION_CACHE_S = 30.0
-ADMISSION_CACHE_MAX = 4096
+ADMISSION_CACHE_MAX = 512
+#: The most world versions whose route (or its absence) is kept in memory (``Engine._routed``).
+ROUTES_KEPT = 256
 #: How long a staging link signed again for a world's copy lasts, and an export's read link.
 WORLD_LINK_S = 3600
+#: A workspace's own scope, as the Runtime names it (``_render_engine.render_scope``): all ``erase_scope`` takes.
+ERASE_SCOPE_RE = re.compile(r"ws-[0-9a-f]{24}")
+#: The worlds one ``erase_scope`` deletes at most; the rest wait for the next call.
+ERASE_WORLDS_MAX = 200
+ERASE_ACTOR = "account-deletion"
 #: The HTTP status of each way a library ref is refused at acceptance.
 LIBRARY_REF_STATUS = {"LIBRARY_ADDRESS_INVALID": 400, "LIBRARY_NOT_FOUND": 404, "LIBRARY_REF_CHANGED": 409,
                       "LIBRARY_TAKEN_DOWN": 410}
@@ -198,6 +209,9 @@ class Engine:
         #: Each world's group admission as last read, ``(tenant, scope, world) -> (read at, answer)``
         #: (``admission``); a monotonic clock, since it only ages entries.
         self._admissions: dict[tuple[str, Any, str], tuple[float, Any]] = {}
+        #: The recipes that name a route, by ``(tenant, scope, world, version)``, None for a version with no route. A
+        #: version never changes, so a poll reads the store once (``_routed``).
+        self._routes: OrderedDict[tuple[str, str, str, int], dict[str, Any] | None] = OrderedDict()
         # ``unavailable`` is kept as given: a hosted gateway's is read lazily from its image (``gce.ImageGate``)
         #: The weights store (``weightsets``): the sets no image carries, mirrored under a prefix of the world store.
         #: None on an engine with no world store, or when no manifest names an operation.
@@ -268,7 +282,7 @@ class Engine:
         for spec in self.offered.values():
             if tenant is not None and not tenant.allows(spec.name):
                 continue
-            why = self.unavailable.get(spec.name)
+            why = self._why_not(spec.name, spec)
             keys = getattr(self.dispatcher.tiers.get(spec.tier), "rate_keys", None)
             machines = tuple(getattr(spec, "machines", ()) or ())
             gpu_or_hosted = (
@@ -276,7 +290,7 @@ class Engine:
                 or spec.name in ops.GPU_SET_OPS
                 or (any(m in ops.GPU_MACHINES for m in machines) and "cpu" not in machines)
             )
-            upsell = is_local and why is not None and gpu_or_hosted
+            upsell = is_local and why is not None and gpu_or_hosted and not getattr(spec, "withheld", None)
             unavailable_msg = (
                 f"{why} See which ops Superdirector Cloud Render Box runs now: {HOSTED_RENDER_URL}"
                 if upsell else why
@@ -286,6 +300,19 @@ class Engine:
                          "available": spec.tier in self.dispatcher.tiers and why is None,
                          **({"unavailable": unavailable_msg} if why is not None else {}),
                          **({"hosted_url": HOSTED_RENDER_URL} if upsell else {})})
+            if spec.name == "video.character_reference" and not character_self_public_key():
+                rows[-1]["params"]["recording"]["required"] = True
+            if spec.name == "audio.voice_convert":
+                row = rows[-1]
+                # A CPU OpenVoice worker says nothing about the optional GPU method. Do not
+                # quote paid source footage on the strength of its method schema alone.
+                facts = row.get("weights") or {}
+                gpu = {self.boots[m] for m in ops.GPU_MACHINES if m in machines and m in self.boots}
+                ready = (row["available"] and gpu and gpu <= getattr(self.unavailable, "character_vc_images", set())
+                         and facts.get("mirrored") is True
+                         and {"chatterbox-vc", "resemble-enhance"} <= {s["name"] for s in facts.get("sets", [])})
+                if not ready:
+                    row["params"]["method"]["choices"] = ["openvoice"]
         return rows
 
     def runs_on(self, spec: Any) -> dict[str, Any]:
@@ -313,10 +340,14 @@ class Engine:
         except NotMirrored as error:
             raise RenderRefusal("OP_NOT_ALLOWED", str(error), 503, details={"weights": error.name}) from None
 
+    def _why_not(self, op: str, spec: Any) -> str | None:
+        """Why this engine runs no call of ``op``: the row is withheld everywhere, or this engine cannot run it."""
+        return getattr(spec, "withheld", None) or self.unavailable.get(op)
+
     def _runnable(self, op: Any) -> None:
         """An op this engine does not offer is refused here, before any machine starts, and for good (400): asking again
         gets the same answer until the next deploy. Only a reason nobody could read yet (``NotReadYet``) is a 503."""
-        why = self.unavailable.get(op) if isinstance(op, str) else None
+        why = self._why_not(op, ops.OPS.get(op)) if isinstance(op, str) else None
         if why is not None:
             raise RenderRefusal("OP_NOT_ALLOWED", f"{op}: {why}", 503 if isinstance(why, NotReadYet) else 400)
 
@@ -327,6 +358,8 @@ class Engine:
         if not gpu_bound(spec, call.params):
             return
         if not any(kind in self.boots for kind in spec.machines if kind != "cpu"):
+            if call.op == "audio.voice_convert":
+                raise RenderRefusal(ENGINE_NEEDS_GPU, "ChatterboxVC requires a hosted GPU worker.", 400)
             raise RenderRefusal(ENGINE_NEEDS_GPU, f"{call.op}: engine {call.params.get('engine')} renders on a GPU "
                                 "machine only, and this engine offers none: send engine CYCLES, which renders "
                                 "on CPU, or choose an engine whose listing shows a GPU machine", 400)
@@ -338,8 +371,11 @@ class Engine:
                              images=self.held_images, world=world, world_inputs=files, issued=self.issued)
         if isinstance(call, RenderRefusal):
             raise call
+        if call.op == "video.character_reference" and "recording" not in call.params and not character_self_public_key():
+            raise RenderRefusal("OP_NOT_ALLOWED", "Tracked self verification is unavailable on this gateway.", 503)
         self._gpu_offered(call)
-        self._mirrored(call.op)
+        if weightsets.uses_mirrored_weights(call.op, call.params):
+            self._mirrored(call.op)
         self._own_links(tenant, call.inputs, call.scope)
         rsha = request_sha256(call.request_json())   # an unnamed wall hashes as the ceiling (protocol)
         named = any(i.ref is not None for i in call.inputs)
@@ -404,11 +440,42 @@ class Engine:
 
     async def view(self, tenant: Tenant, call_id: str, *, scope: Any) -> RenderResult:
         self._own(tenant, call_id, scope)
-        return await self.dispatcher.view(call_id)
+        return await self._routed(tenant, scope, await self.dispatcher.view(call_id))
 
     async def wait(self, tenant: Tenant, call_id: str, seconds: float = WAIT_MAX_S, *, scope: Any) -> RenderResult:
         self._own(tenant, call_id, scope)
-        return await self.dispatcher.wait(call_id, seconds)
+        return await self._routed(tenant, scope, await self.dispatcher.wait(call_id, seconds))
+
+    async def _routed(self, tenant: Tenant, scope: Any, result: RenderResult) -> RenderResult:
+        """The result with its ``route`` when the call rendered a project whose recipe names one: every route step the
+        call may be, each with its stored check. A world that is gone or unreadable leaves the result as it was."""
+        if result.world is None or result.session_id is not None or self.worlds is None:
+            return result
+        world, version = result.world["id"], result.world["version"]
+        key, store = (tenant.name, upload_scope(scope), world, version), self.worlds
+        if key not in self._routes:
+            def read() -> dict[str, Any] | None:
+                recipe = store.recipe(tenant.name, scope, store.record(tenant.name, scope, world, version)["files"])
+                return recipe if recipe is not None and "route" in recipe else None
+            try:
+                self._routes[key] = await asyncio.get_running_loop().run_in_executor(None, read)
+            except (RenderRefusal, StoreError):
+                return result
+            while len(self._routes) > ROUTES_KEPT:
+                self._routes.popitem(last=False)
+        recipe = self._routes.get(key)
+        if recipe is None:
+            return result
+        places = {n for step, at in zip(recipe_steps(recipe), route_places(recipe))
+                  if any(r.call_id == result.call_id for r in self.dispatcher.world_renders(
+                      tenant.name, scope, world, version, match=self._ran(step))) for n in at}
+        if not places:
+            return result
+        route = recipe["route"]
+        return dc_replace(result, route={
+            **{k: route[k] for k in ("id", "plan") if k in route},
+            "steps": [{"n": n, "of": len(route["steps"]),
+                       **{k: v for k, v in route["steps"][n - 1].items() if k == "check"}} for n in sorted(places)]})
 
     async def cancel(self, tenant: Tenant, call_id: str, *, scope: Any) -> RenderResult:
         self._own(tenant, call_id, scope)
@@ -467,11 +534,14 @@ class Engine:
         now = time.monotonic()
         cached = self._admissions.get(key)
         if cached is not None and now - cached[0] < ADMISSION_CACHE_S:
+            self._admissions[key] = self._admissions.pop(key)
             return cached[1]
         answer = await asyncio.get_running_loop().run_in_executor(
             None, lambda: self.worlds.admission(tenant.name, key[1], key[2]))
         if len(self._admissions) >= ADMISSION_CACHE_MAX:
             self._admissions = {k: v for k, v in self._admissions.items() if now - v[0] < ADMISSION_CACHE_S}
+            while len(self._admissions) >= ADMISSION_CACHE_MAX:
+                self._admissions.pop(next(iter(self._admissions)))
         self._admissions[key] = (now, answer)
         return answer
 
@@ -482,6 +552,7 @@ class Engine:
         return self.dispatcher.sessions(tenant.name, upload_scope(scope), tag)
 
     def session_call(self, tenant: Tenant, session_id: str, body: Any, *, scope: Any) -> RenderResult:
+        self._runnable(body.get("op") if isinstance(body, dict) else None)   # a work session names any op of its image
         record = self._own_session(tenant, session_id, scope)
         call = validate_session_call(body, self.offered, tenant, record, staging_host=self.staging.host,
                                      issued=self.issued, world_paths=self.dispatcher.session_world_paths(record))
@@ -506,7 +577,9 @@ class Engine:
 
     async def load(self, tenant: Tenant, body: Any, *, session: bool) -> Any:
         """``_world`` off the loop, for the routes: the store read (one listing and one read) never holds every other
-        caller. The answer goes to ``submit`` or ``open_session`` as ``loaded``."""
+        caller. The answer goes to ``submit`` or ``open_session`` as ``loaded``. An op this engine does not offer is
+        refused first: a saved chain would else run its earlier steps before ``submit`` refused the call itself."""
+        self._runnable(body.get("op") if isinstance(body, dict) else None)
         accepted = self.dispatcher.accepted_session if session else self.dispatcher.accepted
         if not isinstance(body, dict) or "world" not in body:
             return None
@@ -532,12 +605,23 @@ class Engine:
         each step is a call of its own under a key made from the caller's, so the same call sent again finds the
         steps already running or done. A chain still rendering after ``CHAIN_WAIT_S`` answers ``STEP_RUNNING``."""
         scope, by_id, views, inputs = body.get("scope"), {s["id"]: s for s in steps}, {}, []
+
+        def rendered(step_id: str) -> list[RenderResult]:
+            return [r for r in self.dispatcher.world_renders(tenant.name, scope, world, version, match=self._ran(by_id[step_id]))
+                    if r.state == "succeeded"]
+
+        # Every step still to run is one this engine offers, or none of them starts.
+        todo, seen = [wire["step"] for wire in step["inputs"]], set()
+        while todo:
+            step_id = todo.pop()
+            if step_id not in seen and not rendered(step_id):
+                self._runnable(by_id[step_id]["op"])
+                todo.extend(wire["step"] for wire in by_id[step_id].get("inputs") or ())
+            seen.add(step_id)
         until = time.monotonic() + self.CHAIN_WAIT_S
         for wire in step["inputs"]:
             if wire["step"] not in views:
-                done = [r for r in self.dispatcher.world_renders(tenant.name, scope, world, version,
-                                                                 match=self._ran(by_id[wire["step"]]))
-                        if r.state == "succeeded"]
+                done = rendered(wire["step"])
                 call_id = done[0].call_id if done else await self._run_step(
                     tenant, body, world, version, by_id[wire["step"]], max(until - time.monotonic(), 0.0))
                 views[wire["step"]] = await self.dispatcher.view(call_id)
@@ -591,6 +675,7 @@ class Engine:
                 and all(i.name in prior.world.paths for i in prior.inputs)):
             return prior.world, tuple(prior.inputs)
         record = store.record(tenant.name, body.get("scope"), sent["id"], sent["version"])
+        store.use(tenant.name, body.get("scope"), record)
         sources = record["files"]
         recipe = store.recipe(tenant.name, body.get("scope"), sources, complete=True)
         if recipe is not None:
@@ -626,6 +711,15 @@ class Engine:
     async def world_create(self, tenant: Tenant, body: Any) -> dict[str, Any]:
         """A new world from ``files``, or a fork of ``{world, version}``."""
         store = self._world_store()
+        if isinstance(body, dict) and "start" in body:
+            if "fork" in body:
+                raise RenderRefusal("BAD_REQUEST", "a world begins from a start or a fork, not both")
+            try:
+                from .guides import GUIDES  # noqa: PLC0415 - an install without the documents holds no start
+            except ImportError:
+                raise RenderRefusal("DOCS_NOT_FOUND", "this engine holds no starts: send the files", 404) from None
+            body = {**{key: value for key, value in body.items() if key != "start"},
+                    "files": GUIDES.started(body["start"], body.get("files"))}
         keys = set(body) - {"scope", "actor"} if isinstance(body, dict) else None
         if keys in ({"files"}, {"files", "idempotency_key"}, {"files", "name"}, {"files", "idempotency_key", "name"}):
             if "idempotency_key" in body and body["idempotency_key"] is None:
@@ -1063,6 +1157,30 @@ class Engine:
         finally:
             self.dispatcher.unmark_deleting(mark)
 
+    async def erase_scope(self, tenant: Tenant, body: Any) -> dict[str, Any]:
+        """Delete every world of one workspace's scope: a deleted account's saved versions. Behind the gateway's admin
+        token (``POST /admin/worlds/erase``), so it is no verb and no app is ever offered it. ``body`` is ``{scope}`` and
+        nothing else, and the scope is a workspace's own (``ERASE_SCOPE_RE``), so no call can name the default scope, a
+        prefix or two scopes. Each world goes by ``world_delete``, which refuses one still held. Answers ``{scope,
+        deleted, held, left}``: ``held`` are in use or being imported and ``left`` wait for the next call; the scope is
+        empty only when all three are 0. The bytes go with the store's own sweep, an hour later."""
+        if not isinstance(body, dict) or set(body) != {"scope"} or not isinstance(body["scope"], str) \
+                or not ERASE_SCOPE_RE.fullmatch(body["scope"]):
+            raise RenderRefusal("BAD_REQUEST", "the body is {scope}, one workspace's scope")
+        scope = body["scope"]
+        worlds, held = await self._world_store().live(tenant.name, scope)
+        deleted = 0
+        for world_id in worlds[:ERASE_WORLDS_MAX]:
+            try:
+                await self.world_delete(tenant, world_id, {"scope": scope, "actor": ERASE_ACTOR})
+                deleted += 1
+            except RenderRefusal as refusal:
+                if refusal.code == "WORLD_HELD":
+                    held += 1
+                elif refusal.code != "WORLD_NOT_FOUND":
+                    raise
+        return {"scope": scope, "deleted": deleted, "held": held, "left": max(0, len(worlds) - ERASE_WORLDS_MAX)}
+
     async def world_export(self, tenant: Tenant, world_id: str, body: Any) -> dict[str, Any]:
         """The world's bundle laid out in staging, and a read link to it for an hour: ``{world, bundle, content,
         versions, files, bytes, url, expires_at}``. The same versions make the same file, laid out once."""
@@ -1090,6 +1208,7 @@ class Engine:
         off before the session-call validator, which checks the rest against the session it goes to."""
         if not isinstance(body, dict):
             raise RenderRefusal("BAD_REQUEST", "the body is {scope?, if_version?, ...a render.session_call.v1 body}")
+        self._runnable(body.get("op"))
         scope, if_version = body.get("scope"), body.get("if_version")
         if if_version is not None and not version_number(if_version):
             raise RenderRefusal("BAD_REQUEST", "if_version is a version number from 0")
@@ -1108,9 +1227,14 @@ class Engine:
         """Admit no new call or session for ``seconds`` (0 lifts it; ``Dispatcher.drain``), before a gateway deploy."""
         return {"draining_s": self.dispatcher.drain(seconds)}
 
+    def engine(self) -> dict[str, Any]:
+        """Which engine this is, as ``/health`` and ``ops_list`` carry it: ``protocol.engine_facts`` of the committed
+        manifest and every offered row (``{version, contract, verbs_sha256, ops_sha256}``)."""
+        return engine_facts(verbs_text(), self.ops())
+
     def health(self) -> dict[str, Any]:
         self.library.refresh_if_due()
-        return {"contract": CONTRACT, "mode": self.mode if self.images else "off", "images": dict(self.images),
+        return {"contract": CONTRACT, "engine": self.engine(), "mode": self.mode if self.images else "off", "images": dict(self.images),
                 "images_kept": {k: v[1:] for k, v in self.held_images.items() if len(v) > 1},
                 "staging_host": self.staging.host, "tiers": sorted(self.dispatcher.tiers),
                 "tenants": sorted(self.by_name), "library": self.library.library.health(),
@@ -1186,6 +1310,12 @@ _WORLD_FILES = {"type": "array",
                 "items": {"type": "object", "properties": {"path": _STR, "url": _STR, "sha256": _STR, "bytes": _INT,
                                                            "content_base64": _STR, "content": _STR},
                           "required": ["path"]}}
+_WORLD_START = {"type": "object", "description": "A route's start by its name, in place of its files.",
+                "properties": {"name": {**_STR, "description": "start.name of render_routes, with its @hash."},
+                               "goal": {**_STR, "description": "What the person asked for, in one line."},
+                               "style": {**_STR, "description": "How it must look, in one line."},
+                               "checks": {"type": "array", "items": _STR, "description": "What must hold for it to be right."}},
+                "required": ["name", "goal", "style", "checks"]}
 _PRIORITY = {"type": "string", "enum": list(PRIORITIES)}
 _WORLD_NAME = {"type": "string", "description": "1-64 of [A-Za-z0-9_.:-], starting with a letter or digit; one world "
                "per name in a scope, its id derived from the name."}
@@ -1197,7 +1327,7 @@ _ACTOR = {"type": "string", "description": "1-63 of [A-Za-z0-9_.-]: a label for 
 
 async def _ops_list(host: Any, tenant: Tenant, path: dict, query: dict, body: Any) -> Any:
     facts = {"host": dict(host.host)} if getattr(host, "host", None) is not None else {}
-    return {"contract": CONTRACT, **facts, "ops": host.ops(tenant)}
+    return {"contract": CONTRACT, "engine": host.engine(), **facts, "ops": host.ops(tenant)}
 
 
 async def _upload_slots(host: Any, tenant: Tenant, path: dict, query: dict, body: Any) -> Any:
@@ -1505,12 +1635,13 @@ VERBS = (
          "was opened in.",
          "compute", "files", query=("scope",), call=_session_close),
     Verb("world_create", "POST", "/render/worlds",
-         arguments(scope=_SCOPE, actor=_ACTOR, files=_WORLD_FILES, idempotency_key=_KEY, name=_WORLD_NAME,
+         arguments(scope=_SCOPE, actor=_ACTOR, files=_WORLD_FILES, start=_WORLD_START, idempotency_key=_KEY, name=_WORLD_NAME,
                    fork={"type": "object", "properties": {"world": _STR, "version": _INT},
                          "required": ["world", "version"]}),
          WORLD_VERSION_SCHEMA,
          "For creative work, read the worlds skill and start with world.render.json and declared sources only. "
-         "Makes a new world and answers its version 0. Send exactly one of files (at most {WORLD_MAX_FILES}, each by "
+         "Makes a new world and answers its version 0. A route's start is laid down by its name: send start, and in files "
+         "only what you change or add. Otherwise send exactly one of files (at most {WORLD_MAX_FILES}, each by "
          "link and hash, or inline as content_base64 or as text in content) and fork ({world, version}), which copies no bytes and leaves "
          "its source alone. Only a creation from files accepts idempotency_key, or a name (not both), which "
          "world_named finds it by later. The same key or name, actor, paths, "
@@ -1916,6 +2047,12 @@ INSTRUCTIONS = (
 def table() -> tuple[Verb, ...]:
     """Every verb of the engine: its own rows, then the render library's and the guides'."""
     return build_verbs((VERBS, LIBRARY_VERBS, GUIDE_VERBS))
+
+
+@functools.lru_cache(maxsize=1)
+def verbs_text() -> str:
+    """The manifest's text, ``VERBS.json``'s bytes (``verbs.manifest_text`` of ``table()`` and ``FACTS``), made once."""
+    return manifest_text(table(), FACTS)
 
 
 def add_routes(router: Any, engine: Any) -> None:

@@ -2,19 +2,19 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "app.superdirector/render-box",
   "title": "Render Box",
-  "description": "Headless render server for AI agents: films, images, 3D, audio and docs with Blender and FFmpeg.",
+  "description": "Render and simulation server for AI agents: films, 3D, audio, physics and robots on your machine.",
   "websiteUrl": "https://superdirector.app/render",
   "repository": {
     "url": "https://github.com/enlightenanimation/render-box",
     "source": "github"
   },
-  "version": "0.2.7",
+  "version": "0.2.8",
   "packages": [
     {
       "registryType": "pypi",
       "registryBaseUrl": "https://pypi.org",
       "identifier": "render-box-engine",
-      "version": "0.2.7",
+      "version": "0.2.8",
       "runtimeHint": "uvx",
       "packageArguments": [
         {

@@ -1,7 +1,7 @@
 """World diff and file-level three-way merge: pure functions over file lists and bytes. ``world`` stores; this module
 decides.
 
-The merge rule (Bell, 8 Dec 2026): merge the source, then rebuild what derives from it. Per path, with ``b``, ``o`` and
+The merge rule (8 Dec 2026): merge the source, then rebuild what derives from it. Per path, with ``b``, ``o`` and
 ``t`` the hashes at the merge base, ours and theirs (absent is None):
 
 - ``o == t``: taken (``same``). ``o == b``: theirs taken. ``t == b``: ours taken. A one-sided change, a deletion

@@ -450,7 +450,7 @@ def finish(job: Mapping[str, Any], p: Mapping[str, Any], plate: Mapping[str, Any
                                     "width": plate["width"], "height": plate["height"],
                                     "camera": blender_camera(lens, plate["width"]), "keys": keys,
                                     "points": [xyz for xyz, _ in points]}))
-        job["execute"]([job["blender"], "-b", "--factory-startup", "-noaudio", "--python-exit-code", "3", "--python",
+        job["execute"]([job["blender"], "-b", "--factory-startup", "--disable-autoexec", "-noaudio", "--python-exit-code", "3", "--python",
                     str(job["blend_script"]), "--", str(spec.resolve())])
         if not (out / "camera.blend").is_file():
             raise SolveFailure("Blender wrote no out/camera.blend")

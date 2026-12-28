@@ -1,0 +1,1 @@
+{"schema":"render.human_cast.v1","name":"mara","body":{"gender":0.08,"age":0.5,"muscle":0.5,"weight":0.45,"height":0.55,"proportions":0.7,"african":0.15,"asian":0.45,"caucasian":0.4},"skin":"young_asian_female.mhmat","hair":"ponytail01.mhclo","eyes":"high-poly.mhclo","eyebrows":"eyebrow010.mhclo","clothes":["female_casualsuit01.mhclo","shoes01.mhclo"],"rig":"game_engine"}

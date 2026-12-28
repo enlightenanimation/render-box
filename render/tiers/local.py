@@ -60,7 +60,7 @@ from typing import Any, Callable, Mapping, Sequence
 from .. import processes
 from ..ops import OpSpec, gpu_bound
 from ..protocol import ID_RE, RenderCall, RenderRefusal
-from .base import Meters, TierHandle, TierState, WorkerSpec, settle_action, worker_spec
+from .base import Meters, TierHandle, TierState, WorkerSpec, made_ahead, settle_action, worker_spec
 
 NAME = "local"
 LONG_POLL_S = 25
@@ -336,9 +336,11 @@ class LocalTier:
                            image_id=image_id, hosts=hosts, hold_s=0, session=True)
 
     async def prepare(self, op_spec: OpSpec, name: str, *, tenant: str, tag: str | None, image_id: str | None,
-                      hosts: tuple[str, ...], stop: Callable[[], bool] | None = None) -> TierHandle:
+                      hosts: tuple[str, ...], stop: Callable[[], bool] | None = None, shared: bool = False,
+                      labels: Mapping[str, str] | None = None) -> TierHandle:
         """A warm worker or a shared machine made before the call that will run on it."""
-        worker = worker_spec(op_spec, name, tenant=tenant, tag=tag, name=name, image_id=image_id, hosts=hosts, hold_s=0)
+        worker = made_ahead(worker_spec(op_spec, name, tenant=tenant, tag=tag, name=name, image_id=image_id, hosts=hosts,
+                                        hold_s=0), shared, labels)
         handle = self._handle(name, 1, worker, self.clock())
         self._open(worker, handle)
         return handle

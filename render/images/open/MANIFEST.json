@@ -268,6 +268,17 @@
    "note": "cad.build and model.preview: OCP's no-VTK wheel, build123d's OCCT bindings (Apache-2.0) with OCCT itself (LGPL-2.1 with its exception), in /opt/tools/cad; amd64 only; the open image records each file's sha256 in its own /opt/render/binaries.jsonl (the amd64 image only: the arm64 image skips it)"
   },
   {
+   "name": "calculix-ccx",
+   "version": "2.21-1",
+   "sha256": "796f7e0c518817651c4b82d3fb14e38ceebc2b8d2cd503db9e5c2fec21ae2fd3",
+   "spdx": "GPL-2.0-or-later",
+   "source": "apt:calculix-ccx",
+   "images": [
+    "render-box"
+   ],
+   "note": "fea.solve: /usr/bin/ccx from Ubuntu 24.04's archive, run as its own program on one thread and never linked; sha256 is the amd64 package's"
+  },
+  {
    "name": "cantera",
    "version": "3.2.0",
    "sha256": null,
@@ -658,6 +669,17 @@
    ]
   },
   {
+   "name": "gmsh",
+   "version": "4.15.2",
+   "sha256": "4076a948ce22625330d1413d4982e22b5c69fc2f0f7951f5df64c778cf54108c",
+   "spdx": "GPL-2.0-or-later",
+   "source": "pypi:gmsh==4.15.2",
+   "images": [
+    "render-box"
+   ],
+   "note": "mesh.from_cad: in a venv of its own, /opt/tools/gmsh, run as its own program and never imported; amd64 only (no Linux arm64 wheel); Gmsh 5 is declared AGPL-3.0-or-later, so the pin stays at 4.x; sha256 is the wheel's"
+  },
+  {
    "name": "godot",
    "version": "4.7.2-stable",
    "sha256": "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4",
@@ -890,6 +912,16 @@
     "render-gpu"
    ],
    "note": "wave3 (v0.2.6 GPU): markerless multi-person 3D motion capture from monocular video at /opt/tools/kinesia (CC0-1.0)"
+  },
+  {
+   "name": "kokoro",
+   "version": "0.9.4",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "pypi:kokoro==0.9.4",
+   "images": [
+    "render-box"
+   ]
   },
   {
    "name": "kornia",
@@ -1187,6 +1219,16 @@
    "note": "the light set (robotics): in /opt/tools/gfx with --no-deps beside the image's one MuJoCo; differential inverse kinematics on MuJoCo models; with qpsolvers 4.13.0 (LGPL-3.0-or-later, an unmodified separate package) and daqp 0.12.0 (MIT)",
    "licence_files": [
     "/opt/tools/share/licenses/robotics/NOTICE.txt"
+   ]
+  },
+  {
+   "name": "misaki",
+   "version": "0.9.4",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "pypi:misaki (kokoro 0.9.4's dependency)",
+   "images": [
+    "render-box"
    ]
   },
   {
@@ -1736,6 +1778,17 @@
    "note": "image.camera_pose in /opt/tools/gfx; amd64 only, as it has no Linux arm64 wheel (the arm64 image skips it)"
   },
   {
+   "name": "pysplishsplash",
+   "version": "3.0.0",
+   "sha256": "9b4e5cab617a01971245f73a2cf3c3009b253dc7631d25975bf36c9ed62ca874",
+   "spdx": "MIT",
+   "source": "pypi:pysplishsplash==3.0.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "fluid.sph's solver (SPlisHSPlasH) in /opt/tools/gfx; amd64 only, as it has no Linux arm64 wheel (the arm64 image skips it); sha256 is the amd64 wheel's"
+  },
+  {
    "name": "postprocessing",
    "version": "6.39.6",
    "sha256": null,
@@ -1760,6 +1813,17 @@
     "render-box"
    ],
    "note": "wave two (python_media): in the image for sandbox.run, no engine operation of its own; in /opt/tools/ml with mido 1.3.3 (MIT), six 1.17.0 (MIT) and importlib-resources 7.1.0 (Apache-2.0); the wheel's bundled TimGM6mb.sf2 (GPL-2.0) is deleted at build and the build checks it is gone; pyfluidsynth is never installed, so it renders through the fluidsynth program only"
+  },
+  {
+   "name": "prettytable",
+   "version": "3.19.0",
+   "sha256": "66d0eaf75f21198e92ce09e59a12c140be76c78b8a89252e7e87ac8994f96383",
+   "spdx": "BSD-3-Clause",
+   "source": "pypi:prettytable==3.19.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "PyNiteFEA's dependency (structure.frame): in the graphics Python /opt/tools/gfx, installed with --no-deps at STRUCTURE_PIN_TIME 2026-12-13T00:00:00Z; sha256 is the wheel's"
   },
   {
    "name": "py-dem-bones",
@@ -1822,6 +1886,17 @@
     "render-box"
    ],
    "note": "chem.run and chem.measure: in /opt/tools/chem; the open image records each file's sha256 in its own /opt/render/binaries.jsonl"
+  },
+  {
+   "name": "PyNiteFEA",
+   "version": "3.3.0",
+   "sha256": "be79ffd13a2001b6b85e663c471e9982eab34572e6613daf2b7fa0b5ee1698a5",
+   "spdx": "MIT",
+   "source": "pypi:PyNiteFEA==3.3.0",
+   "images": [
+    "render-box"
+   ],
+   "note": "structure.frame: in the graphics Python /opt/tools/gfx, installed with --no-deps at STRUCTURE_PIN_TIME 2026-12-13T00:00:00Z; sha256 is the wheel's"
   },
   {
    "name": "pyoxipng",
@@ -2971,6 +3046,17 @@
    "note": "wave3 (v0.2.6): headless JavaScript/WASM programmatic audio and film-score synthesis engine at /opt/tools/walzer (MIT)"
   },
   {
+   "name": "wcwidth",
+   "version": "0.9.6",
+   "sha256": "a1e564ff7fc57c735e8d798048c2be7ccad6f6e8caa5e2e44979ec56b98aa85c",
+   "spdx": "MIT",
+   "source": "pypi:wcwidth==0.9.6",
+   "images": [
+    "render-box"
+   ],
+   "note": "prettytable's dependency (structure.frame): in the graphics Python /opt/tools/gfx, installed with --no-deps at STRUCTURE_PIN_TIME 2026-12-13T00:00:00Z; sha256 is the wheel's"
+  },
+  {
    "name": "whisper.cpp",
    "version": "v1.9.5",
    "sha256": null,
@@ -3662,6 +3748,16 @@
    "sha256": "20556014835fe3ac4a2976a844ed12fc2a3aca79f92b89a4ad9991b8de15aed9",
    "spdx": "Apache-2.0",
    "source": "https://huggingface.co/YatharthS/LavaSR/resolve/b98dc8be472da45ab7b6346ad7997e1dfeb5911d/denoiser/denoiser.bin",
+   "images": [
+    "render-box"
+   ]
+  },
+  {
+   "name": "kokoro-82m",
+   "version": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+   "sha256": null,
+   "spdx": "Apache-2.0",
+   "source": "https://huggingface.co/hexgrad/Kokoro-82M",
    "images": [
     "render-box"
    ]
