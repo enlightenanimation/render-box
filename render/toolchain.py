@@ -803,6 +803,13 @@ def _find_single(name: str, key: str, pattern: str) -> Callable[[Path], Found | 
     return find
 
 
+def _find_ccx(_cache: Path) -> Found | None:
+    """CalculiX's solver, which says its version to ``-v`` alone."""
+    path = _which(("ccx",))
+    version = path and _version([path, "-v"], r"[Vv]ersion (\S+)")
+    return Found(version, {"ccx": path}) if version else None
+
+
 def _find_vhs(cache: Path) -> Found | None:
     """VHS records through ttyd, so the row is found only with both (``worker/vhs_tape.py`` asks for each by name)."""
     found = _find_single("vhs", "vhs", r"vhs version v(\S+)")(cache)
@@ -989,7 +996,7 @@ GFX_PINS = ["numpy==2.5.4", "pillow==13.0.0", "matplotlib==3.11.2", "vtracer==0.
 FILMLUT_VERSION = "0.18.14"
 FILMLUT_PINS = ["numpy==2.5.4", "scipy==1.18.1", "matplotlib==3.11.2", "colour-science==0.4.7", "numba==0.68.1",
                 "llvmlite==0.50.0"]
-CAD_PINS = ["build123d==0.14.0", "cadquery-ocp-novtk==8.0.1.1.0", "f3d==4.0.1"]
+CAD_PINS = ["build123d==0.14.0", "cadquery-ocp-novtk==8.0.1.2.0", "f3d==4.0.1"]
 #: The chemistry interpreter (chem.run, chem.measure); render_cpu.sh's chem rows. tblite (GFN2-xTB) has Linux x86_64
 #: wheels only, so a native host elsewhere has no engine xtb.
 CHEM_PINS = ["rdkit==2026.9.3", "selfies==2.2.0", "ase==3.30.0", "pyscf==2.15.1", "cantera==3.2.0",
@@ -1249,16 +1256,16 @@ def _find_bash(_cache: Path) -> Found | None:
 
 
 PAGE_OPS = ("web.capture", "web.capture.gpu", "web.capture.join", "web.snapshot", "glsl.render", "lottie.render")
-FFMPEG_OPS = ("audio.process", "audio.fx", "video.grade", "video.alpha", "video.gif", "video.stabilize", "audio.loudness", "audio.transcribe", "ffmpeg.run", "media.concat", "video.transition", "edit.export", "media.evidence", "media.join",
+FFMPEG_OPS = ("video.character_reference", "audio.process", "audio.fx", "video.grade", "video.alpha", "video.gif", "video.stabilize", "audio.loudness", "audio.transcribe", "ffmpeg.run", "media.concat", "video.transition", "edit.export", "media.evidence", "media.join",
               "media.probe", "media.transcode", "media.verify", "media.fetch", "video.frames", "video.segment", "video.face_replace",
               "audio.clean", "audio.measure", "audio.separate", "audio.restore", "audio.isolate_voice", "audio.watermark", *PAGE_OPS,
               # the measures that decode media (worker/measure.py), and the GPU image's NVENC rows on its LGPL build
               "measure.cuts", "measure.remake", "measure.visual", "measure.text_match", "measure.audio_match",
               "ffmpeg.nvenc", "media.transcode.gpu")
-ML_OPS = ("image.remove_background", "video.remove_background", "image.detect", "image.segment", "video.segment", "audio.voice_convert",
+ML_OPS = ("video.character_reference", "image.remove_background", "video.remove_background", "image.detect", "image.segment", "video.segment", "audio.voice_convert",
           # tool_run.py's verbs in the ML venv (ops_tools: _run("python.ml", ...)); audio.line_check reads whisper's
           # ggml-small.bin from the models folder this row provides
-          "audio.dialogue_time", "audio.speaker_match", "audio.voice_consistency", "image.inpaint", "image.depth_layers", "video.inpaint", "video.depth",
+          "audio.dialogue_time", "audio.speaker_match", "audio.voice_consistency", "image.inpaint", "image.depth_layers", "image.camera_move", "video.inpaint", "video.depth",
           "measure.text_match", "measure.audio_match", "audio.line_check",
           # worker/watermark.py runs TrustMark's ONNX models on this venv's onnxruntime (weights pulled on demand)
           "image.watermark", "image.watermark_read",
@@ -1290,18 +1297,18 @@ ML_OPS = ("image.remove_background", "video.remove_background", "image.detect", 
 BLENDER_OPS = ("blender.preview", "blender.render", "human.build", "previs.render", "matte.render", "motion.retarget",
                "blender.check", "blender.render.gpu",
                "rig.auto", "model.bake", "blender.lineart_svg", "face.shapes_from_template", "face.visemes", "cloth.drape",
-               "model.sprite_sheet", "kit.isometric", "rig.build", "nodes.build", "rig.spring", "blender.rigid_drop")
+               "model.sprite_sheet", "kit.isometric", "rig.build", "nodes.build", "rig.spring", "blender.rigid_drop", "volume.vdb")
 
 
 def _hosted_only(_cache: Path) -> Found | None:
-    """A row only the hosted Render Box image carries (the ML set, the GPU image's simulators and Brush): no native host
+    """A row only the hosted Render Box's GPU image carries (the ML set, the simulators and Brush): no native host
     has it, so render setup lists it missing and its ops unavailable, never fetched."""
     return None
 
 
 #: Where a hosted-only row's tools are, for its hint.
-HOSTED_ONLY = ("only the hosted Render Box's Google GPU image carries it ({recipe}, grown from the CPU image); use the "
-               "hosted engine for these ops")
+HOSTED_ONLY = ("it needs a GPU machine with its own image ({recipe}): this engine offers none, and the hosted Render Box "
+               "has none today")
 #: The one step that puts Blender on the open image (images/open/blender.sh), the reason its rows are unavailable on an
 #: image whose Blender is not there yet.
 BLENDER_ENABLE = ("this image carries no Blender yet: run {script} enable-blender (docker exec <container> {script} "
@@ -1310,7 +1317,7 @@ BLENDER_ENABLE = ("this image carries no Blender yet: run {script} enable-blende
 TOOLS: tuple[Tool, ...] = (
     # The engine's own Python runs tool_run.py's standard-library verbs: the line check (with whisper.cpp), the story
     # compiler and the player (with Node).
-    Tool("python", "Python", "3.12", "PSF-2.0", ("audio.line_check", "story.compile", "interactive.play"), ("python",),
+    Tool("python", "Python", "3.12", "PSF-2.0", ("audio.line_check", "story.compile", "interactive.play", "audio.speak.cpu"), ("python",),
          _find_python),
     Tool("ffmpeg", "FFmpeg", "9.0", "LGPL-2.1+ (fetched on Linux and Windows; on macOS a GPL-3.0 build, on the "
          "person's yes); the person's own build otherwise", FFMPEG_OPS,
@@ -1358,18 +1365,18 @@ TOOLS: tuple[Tool, ...] = (
                "windows": "winget install Graphviz.Graphviz"}),
     Tool("vips", "libvips", "8", "LGPL-2.1+", ("image.convert", "web.pdf"), ("vips", "vipsthumbnail"), _find_vips,
          _fetch_vips, {"macos": "brew install vips", "linux": "sudo apt install libvips-tools"}),
-    Tool("whisper", "whisper.cpp", "v1.9.5", "MIT", ("audio.transcribe", "audio.line_check"), ("whisper", "whisper-server"),
+    Tool("whisper", "whisper.cpp", "v1.9.5", "MIT", ("audio.transcribe", "audio.line_check", "video.character_reference"), ("whisper", "whisper-server"),
          _find_whisper, hint={"macos": "brew install whisper-cpp",
                               "linux": "build whisper.cpp v1.9.5 (no release binaries) or use the Docker image",
                               "windows": "build whisper.cpp v1.9.5 (no release binaries) or use the Docker image"}),
-    Tool("whisper-model", "whisper model ggml-small.bin", "5359861c", "MIT", ("audio.transcribe",), ("whisper-model",),
+    Tool("whisper-model", "whisper model ggml-small.bin", "5359861c", "MIT", ("audio.transcribe", "video.character_reference"), ("whisper-model",),
          _find_whisper_model, _fetch_whisper_model),
     Tool("python.gfx", "graphics Python (numpy, Pillow, matplotlib, vtracer, sgp4, qrcode)", "pins", "BSD-3 / HPND / Matplotlib / MIT",
-         ("image.sheet", "image.qrcode", "image.edit", "image.cutout", "image.pixel_clean", "image.print_export", "image.print_sheet", "image.die_cut", "comic.balloons", "image.watercolour", "image.cel_ink", "image.perspective", "motion.spring", "puppet.from_layers", "image.dither", "image.palette_lut", "sprite.pack", "font.bitmap", "font.msdf", "sprite.tilemap", "sprite.slices", "procgen.room", "procgen.terrain", "procgen.blocks", "measure.grain", "image.streamlines", "image.torn_edge", "puppet.export", "measure.printability", "robot.fetch", "robot.check", "robot.convert", "export.ros2", "measure.mechanism", "cad.drawing", "sprite.flipbook", "measure.chart_truth", "measure.playtest", "measure.tokens", "measure.slides", "image.palette_lock", "splat.camera_path", "splat.animate", "splat.proxy", "image.paint", "svg.trace", "media.evidence", "sandbox.run", "color.ocio_lut", "interactive.bots", "slides.write", "image.film_look", "image.hatch", "image.boil", "image.datamosh", "measure.grade", "report.build", "notebook.grade", "physics.compose", "physics.assemble", "measure.odometry", "fmu.run", "physics.keys", "media.credentials", "audio.stretch",
-          "audio.clean", "audio.measure", "motion.match", "puppet.render", "crowd.run", "orbit.run", "mesh.fracture", "heat.grid", "line.flow", "measure.dynamics", "track.ground", "orbit.transfer", "orbit.tle", "mjcf.conveyor", "measure.clearance", "fracture.crack", "mesh.explode", "thermal.register", "cloth.sim", "particles.cpu", "waves.solve", "tactile.patch", "points.grid", "board.from_previs",
+         ("image.sheet", "image.qrcode", "image.edit", "image.cutout", "image.pixel_clean", "image.print_export", "image.print_sheet", "image.die_cut", "comic.balloons", "image.watercolour", "image.cel_ink", "image.perspective", "motion.spring", "puppet.from_layers", "image.dither", "image.palette_lut", "sprite.pack", "font.bitmap", "font.msdf", "sprite.tilemap", "sprite.slices", "procgen.room", "procgen.terrain", "procgen.blocks", "measure.grain", "image.streamlines", "image.torn_edge", "puppet.export", "measure.printability", "robot.fetch", "robot.check", "robot.convert", "export.ros2", "measure.mechanism", "cad.drawing", "sprite.flipbook", "measure.chart_truth", "measure.playtest", "measure.tokens", "measure.slides", "image.palette_lock", "splat.camera_path", "splat.animate", "splat.proxy", "image.paint", "svg.trace", "media.evidence", "sandbox.run", "color.ocio_lut", "interactive.bots", "slides.write", "image.film_look", "image.hatch", "image.boil", "image.datamosh", "measure.grade", "report.build", "notebook.grade", "physics.compose", "task.check", "contact.drake", "robot.place", "robot.move", "robot.walk", "robot.pose", "physics.assemble", "measure.odometry", "fmu.run", "physics.keys", "media.credentials", "audio.stretch",
+          "audio.clean", "audio.measure", "motion.match", "motion.layer", "motion.gesture", "measure.gesture", "face.expression", "puppet.render", "crowd.run", "orbit.run", "mesh.fracture", "structure.collapse", "heat.grid", "line.flow", "measure.dynamics", "track.ground", "orbit.transfer", "orbit.tle", "mjcf.conveyor", "measure.clearance", "fracture.crack", "mesh.explode", "thermal.register", "cloth.sim", "particles.cpu", "waves.solve", "tactile.patch", "fluid.sph", "softbody.mpm", "points.grid", "board.from_previs",
           "material.synth", "measure.replay", "measure.motion", "measure.cuts", "measure.layout",
           "measure.trace", "image.shadow_threshold", "motion.step", "video.point_track", "svg.strokes", "svg.simplify", "image.camera_pose", "image.png_shrink",
-          "video.steady_style", "image.ink_flow", "image.anime_fx", "mesh.volume", "fem.solve", "flow.lbm", "mesh.flex", "mesh.from_depth",
+          "video.steady_style", "image.ink_flow", "image.anime_fx", "mesh.volume", "fem.solve", "flow.lbm", "structure.frame", "mesh.from_cad", "fea.solve", "fea.view", "mesh.flex", "mesh.from_depth",
           "crowd.flow", "dataset.render", "demo.generate", "labels.points", "nav.map", "plan.motion", "policy.chunks",
           "rl.train", "vehicle.run", "svg.morph", "mesh.skin_transfer", "assembly.mjcf", "terrain.track", "fit.actuator", "ik.coupled"), ("python.gfx",),
          _find_venv("gfx", "python.gfx", "import numpy, PIL, matplotlib, vtracer; print(numpy.__version__)"),
@@ -1396,8 +1403,22 @@ TOOLS: tuple[Tool, ...] = (
          _find_venv("cad", "python.cad", "import build123d, f3d; print(build123d.__version__)"), _fetch_cad,
          {"linux": "F3D's wheel needs Linux x86_64 with OpenSSL 3.2 or later (Ubuntu 24.04 has 3.0): use the Docker "
                    "image, which carries the CAD Python at /opt/tools/cad"}),
-    Tool("python.filmlut", "film LUT Python (spectral_film_lut on numba)", FILMLUT_VERSION, "MIT / BSD-2-Clause",
-         ("color.film_lut",), ("python.filmlut",),
+    Tool("pynite", "PyNite frame solver in the graphics Python (structure.frame)", "3.3.0", "MIT", ("structure.frame",),
+         ("pynite",),
+         _find_venv("gfx", "pynite", "import importlib.metadata, Pynite; print(importlib.metadata.version('PyNiteFEA'))"),
+         hint={OS: "install PyNiteFEA==3.3.0 into the graphics Python that render setup made, or use the Docker image, "
+                   "which carries it in /opt/tools/gfx"}),
+    Tool("gmsh", "Gmsh mesher (mesh.from_cad, run as its own program)", "4.15.2", "GPL-2.0-or-later", ("mesh.from_cad",),
+         ("gmsh",), _find_single("gmsh", "gmsh", r"(4\.\d+\.\d+)"),
+         hint={OS: "pip install gmsh==4.15.2 in an environment of its own (Gmsh 5 is declared AGPL), or use the amd64 "
+                   "Docker image"},
+         image_arches=("amd64",), image_absent="Gmsh 4.15.2 has no Linux arm64 wheel"),
+    Tool("ccx", "CalculiX solver (fea.solve, run as its own program)", "2.21", "GPL-2.0-or-later", ("fea.solve",),
+         ("ccx",), _find_ccx,
+         hint={"linux": "sudo apt install calculix-ccx", "macos": "use the Docker image, which carries CalculiX",
+               "windows": "use the Docker image, which carries CalculiX"}),
+    Tool("python.filmlut", "film LUT and numba Python (spectral_film_lut, softbody.mpm)", FILMLUT_VERSION, "MIT / BSD-2-Clause",
+         ("color.film_lut", "softbody.mpm"), ("python.filmlut",),
          _find_venv("filmlut", "python.filmlut", "import spectral_film_lut, numba; print('0.18.14')"),
          hint={OS: "use the Docker image, which carries spectral_film_lut at /opt/tools/filmlut (installed without its "
                    "GUI requirements)"}),
@@ -1413,7 +1434,8 @@ TOOLS: tuple[Tool, ...] = (
     Tool("mujoco", "MuJoCo C's Python bindings in the graphics Python", "4.1.0", "Apache-2.0",
          ("physics.run", "physics.measure", "physics.control", "physics.fit", "measure.trajectory", "env.rollout", "policy.train",
           "sensor.simulate", "dataset.labels", "physics.optimize", "measure.convergence",
-          "demo.generate", "rl.train", "dataset.render", "policy.chunks", "labels.points"),
+          "demo.generate", "rl.train", "dataset.render", "policy.chunks", "labels.points", "task.check", "robot.place",
+          "robot.move", "structure.collapse"),
          ("mujoco",),
          _find_venv("gfx", "mujoco", "import mujoco; print(mujoco.__version__)"),
          hint={OS: "install mujoco==4.1.0 into the graphics Python that render setup made, or use the Docker image, which "
@@ -1426,6 +1448,13 @@ TOOLS: tuple[Tool, ...] = (
          image_arches=("amd64",),
          image_absent=("this arm64 image carries no PoseLib 2.0.5: the release has no Linux arm64 wheel, so "
                        "image.camera_pose needs an amd64 engine")),
+    Tool("splishsplash", "SPlisHSPlasH in the graphics Python (fluid.sph)", "3.0.0", "MIT", ("fluid.sph",), ("splishsplash",),
+         _find_venv("gfx", "splishsplash", "import importlib.metadata as m; print(m.version('pysplishsplash'))"),
+         hint={OS: "install pysplishsplash==3.0.0 into the graphics Python that render setup made where PyPI has a wheel for "
+                   "this host, or use the amd64 Docker image, which carries it in /opt/tools/gfx"},
+         image_arches=("amd64",),
+         image_absent=("this arm64 image carries no SPlisHSPlasH 3.0.0: the release has no Linux arm64 wheel, so "
+                       "fluid.sph needs an amd64 engine")),
     Tool("physics-libs", "mesh.collision's and measure.mesh_match's libraries in the graphics Python (CoACD, manifold3d, "
          "trimesh, rtree, SciPy, NetworkX)", "pins", "MIT / Apache-2.0 / BSD-3-Clause",
          ("mesh.collision", "mesh.collision_set", "measure.mesh_match"), ("physics-libs",),
@@ -1447,7 +1476,7 @@ TOOLS: tuple[Tool, ...] = (
     Tool("python.ml", "ML Python and its weights", "pins", "BSD-3 / Apache-2.0 / MIT", ML_OPS, ("python.ml", "models"),
          _find_ml, hint={OS: "use the Docker image, which carries PyTorch, rembg, SAM 2.1 and their weights"}),
     Tool("python.vision", "vision Python (numpy, Pillow, MediaPipe) and the Face Landmarker model", "pins",
-         "BSD-3 / HPND / Apache-2.0", ("video.face_replace", "face.readback", "video.pose_track", "face.head_fit", "video.planar_track", "video.corner_pin", "video.hand_check", "video.reframe", "measure.remake", "edit.export", *SOUND_OPS,
+         "BSD-3 / HPND / Apache-2.0", ("video.face_replace", "face.readback", "video.character_reference", "video.pose_track", "face.head_fit", "video.planar_track", "video.corner_pin", "video.hand_check", "video.reframe", "measure.remake", "edit.export", *SOUND_OPS,
                                        "audio.adr", "score.from_cuts", "video.face_match", "liquid.surface",
                                        "log.read", "log.write", "dataset.read", "data.read", "filter.state", "export.fmu"),
          ("python.vision", "face-landmarker"),

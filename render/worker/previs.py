@@ -27,6 +27,23 @@ Standard library only: Blender's own Python imports it, ``tool_run.py`` runs the
                            "lens_keys": [{"f": 0, "focal_mm": 35}], "focus_keys": [{"f": 30, "focus_m": 2.0}],
                            "shake": {"amplitude_deg": 0.3, "hz": 1.2, "seed": 7}}}]}
 
+A set piece may name a ``role`` (``ROLES``), which gives it its fixed colour, and a ``shape`` (``SHAPES``) it is drawn as
+inside its ``size``, with ``color_2`` for its second part (what is in a bowl, cup, pan, basket or open box, which have
+no top). ``shots[].hidden`` leaves pieces out of a shot; ``shots[].places``
+moves them for one shot (``location``, ``rotation_deg``, or a thin piece ``from`` one point ``to`` another).
+``shots[].people`` says in few words what each figure does in a shot (``POSTURES``, ``HAND_DOES``, ``HAND_PLACES``,
+where it looks, what a hand holds), ``figures[].hair`` is one of ``HAIR``, and
+``figures[].top`` and ``bottom`` are the linear colours of their clothes. They are for the quick clay drawing without
+Blender and for tier ``built``, which pose people by the same ``worker/set_pose.py``; the other tiers read only the
+colour a ``role`` gives.
+
+For tier ``built`` a set piece may bring its own ``model`` (a .glb fitted into the piece's box) and its own ``surface``
+({"color": a picture, "roughness"? or "arm"?, "normal"?, "size_m": how wide one picture is on the thing, "turn_deg"?:
+which way its grain runs}) and a ``surface_2`` for its second part (a counter's top, an island's side); the engine's
+library holds such pictures. The ``world`` an
+``hdri`` (.hdr or .exr) with ``turn_deg``, and a shot its approved ``picture``, which the run's report compares with the
+built frame (``worker/set_match.py``).
+
 Lens language: ``focal_mm`` and ``sensor_mm`` (horizontal fit; 36 is full frame, 24.89 Super 35), ``f_stop``, the
 focus as ``focus_m`` or ``focus_on`` a figure (its eyes) or a set piece, ``shutter_deg`` (0 is no motion blur, 180
 the usual), the move as position keys looking at points, or ``aim_on`` a figure: each frame the camera turns to put
@@ -53,15 +70,18 @@ of x, y, z, qw, qx, qy, qz) drives a set piece, its time mapped to frames at ``f
                 {"id": "city", "image": "city.png", "depth_m": 300, "horizon_y": 540, "seams": ["left"],
                  "vanishing_points": [{"px": [1700, 540], "direction": [1, 0.2, 0]}], "key_azimuth_deg": 220}],
      "figures": [{"id": "walker", "figure": "walker.blend", "height_m": 1.75, "location": [1, 4, 0],
-                  "facing_deg": 180, "stands_on": "city"}],
+                  "facing_deg": 180, "stands_on": "city", "pose": {"posture": "walk", "look": [30, 90, 5]},
+                  "top": [0.6, 0.1, 0.1], "bottom": [0.05, 0.05, 0.08]}],
      "key": {"azimuth_deg": 225, "elevation_deg": 30, "energy": 3},
      "atmosphere": {"color": [0.7, 0.75, 0.8], "density": 0.002}}
 
 Each layer is a card filling the projection camera's view at ``depth_m`` (its picture projected from that camera, so
 a pan or tilt about the lens shows no seam); ``horizon_y`` (pixels at this resolution, one number or ``[left,
 right]``) and ``vanishing_points`` are what the painting itself shows, ``seams`` the card edges that must blend
-into the layer behind, ``key_azimuth_deg`` the sun the painting was lit by. Figures stand on the ground plane with a
-shadow catcher.
+into the layer behind, ``key_azimuth_deg`` the sun the painting was lit by. Figures stand on the ground plane, whose
+shadow alone darkens the painting. A figure's ``pose`` is a previs scene's ``people`` row without ``who``, ``location``
+and ``facing_deg``, worked out by the same ``worker/set_pose.py`` (its hands hold nothing, for a matte has no set
+pieces); ``top`` and ``bottom`` then recolour its clothes. Without a ``pose`` it stands as its file poses it.
 
 **The dump** (``render.previs_dump.v1``, written by ``previs_build.py``)::
 
@@ -100,14 +120,35 @@ from typing import Any, Callable, Mapping, Sequence
 SCENE_SCHEMA = "render.previs_scene.v1"
 MATTE_SCHEMA = "render.matte.v1"
 DUMP_SCHEMA = "render.previs_dump.v1"
-#: Render tiers: grey clay in Cycles at 8 samples, EEVEE for the fast lit pass, Cycles with denoise for the lit one.
-TIERS = ("clay", "fast", "lit")
+#: Render tiers: grey clay in Cycles at 8 samples, EEVEE for the fast lit pass, Cycles with denoise for the lit one, and
+#: ``built``: the lit one with every set piece built out by its role (``worker/blender_set.py``).
+TIERS = ("clay", "fast", "lit", "built")
 TOOL = "render-box previs v1"
 ID_RE = re.compile(r"[A-Za-z0-9_-]{1,64}")
 SET_KINDS = ("plane", "box", "cylinder", "sphere", "card")
 LIGHT_KINDS = ("sun", "area", "point", "spot")
 SIZES = ("EWS", "WS", "MWS", "MS", "MCU", "CU", "ECU")
 EASES = ("linear", "smooth")
+#: What a set piece may be, its fixed colour (sRGB) and its glow: the picture model learns one colour a thing.
+ROLES: dict[str, tuple[str, float]] = {
+    "floor": ("A79C8E", 0), "ground": ("8C8A86", 0), "road": ("5E6064", 0), "wall": ("CFC8BC", 0),
+    "ceiling": ("E2DED6", 0), "window": ("DDEBFA", 2.0), "door": ("8A6B52", 0), "table": ("B5835A", 0),
+    "counter": ("93A3AD", 0), "cabinet": ("6F8796", 0), "seat": ("7A6A9B", 0), "appliance": ("B9C0C4", 0),
+    "product": ("D8402F", 0), "prop": ("3E8E8A", 0), "prop_2": ("D9A441", 0), "screen": ("2B3038", 0),
+    "phone": ("1F2226", 0), "plant": ("5F8F4E", 0), "lamp": ("FFE2B0", 2.0), "vehicle": ("4F6FA8", 0),
+    "building": ("A88F7E", 0), "sign": ("E0C34C", 0), "bed": ("9FA8C9", 0), "textile": ("C58B95", 0)}
+#: What a piece looks like inside its ``size``, and the colour of its second part (food, lid, pot, screen). Its front is -Y.
+SHAPES: dict[str, str] = {
+    "bowl": "8A5A34", "plate": "EDE7DC", "pan": "2F3133", "cup": "3B2518", "jar": "C9A15A", "bottle": "E9E4D8",
+    "spoon": "", "plant": "B0683F", "tree": "6B4C35", "table": "", "chair": "", "laptop": "9FC3E8", "lamp": "4A4A4A",
+    "car": "22252A", "open_box": "", "basket": "", "sink": "4A4F52"}
+HAIR = ("short", "bob", "long", "bun", "none")
+POSTURES = ("stand", "walk", "sit", "lean", "crouch")
+MOUTHS = ("closed", "open", "smile")
+HAND_DOES = ("rest", "open", "point", "hold", "fist")
+HAND_PLACES = ("side", "hip", "lap", "belly", "chest", "chin", "cheek", "mouth", "head", "front", "up", "camera")
+#: The joints a ``people`` row may place itself, in the world; the words place every other one.
+PLACED_JOINTS = ("hips", "head", "elbow_l", "elbow_r", "hand_l", "hand_r", "knee_l", "knee_r", "ankle_l", "ankle_r")
 #: Bounds on one call: shots, frames across all shots, figures, set pieces, lights, layers.
 MAX_SHOTS, MAX_FRAMES, MAX_FIGURES, MAX_SET, MAX_LIGHTS, MAX_LAYERS = 16, 2400, 8, 256, 16, 16
 #: A proxy figure's height when the scene names none.
@@ -123,8 +164,15 @@ THRESHOLDS: dict[str, Any] = {
     "headroom": {"EWS": [0.0, 0.6], "WS": [0.03, 0.30], "MWS": [0.04, 0.20], "MS": [0.05, 0.15],
                  "MCU": [0.05, 0.10], "CU": [0.0, 0.06], "ECU": None},
     "horizon_px": 2.0, "vp_share": 0.01, "figure_scale": 0.03, "feet_share": 0.03, "seam_delta_e": 6.0,
+    "painting_delta_e": 10.0, "painting_off_share": 0.01,
     "key_deg": 15.0, "projection_grazing": 0.25, "projection_in_view": 0.9,
 }
+
+#: How much of a painted ground's light a figure's full shadow takes: the open sky still lights it (a design figure).
+SHADOW_DEPTH = 0.65
+
+#: The cells, across and down, on which a matte's picture is compared with its painting (``X08_painting_kept``).
+GRID = (160, 90)
 
 #: The files a matte layer's ``geometry`` may be: the painting is projected from the camera onto these meshes.
 GEOMETRY_SUFFIXES = (".glb", ".gltf", ".obj", ".blend")
@@ -252,6 +300,119 @@ def _camera(cam: Any, field: str, ids: set[str]) -> dict[str, Any]:
     return out
 
 
+def linear_rgb(srgb_hex: str) -> list[float]:
+    """An sRGB hex colour as linear [r, g, b], the form's ``color``."""
+    parts = [int(srgb_hex[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    return [round(c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4, 5) for c in parts]
+
+
+def _model(name: Any, field: str) -> str | None:
+    """A set piece's own model, a .glb, or none."""
+    if name is None:
+        return None
+    _need(_file(name, field).lower().endswith(".glb"), field, "is a .glb")
+    return name
+
+
+#: A surface's pictures: ``arm`` is shadow, roughness and metal in one, as Poly Haven and glTF pack them.
+SURFACE_PICTURES = ("color", "roughness", "arm", "normal")
+
+
+def _surface(row: Any, field: str) -> dict[str, Any] | None:
+    """The pictures a set piece's surface is made of, or none."""
+    if row is None:
+        return None
+    _need(isinstance(row, dict) and not set(row) - {*SURFACE_PICTURES, "size_m", "turn_deg"} and row.get("color"),
+          field, "is {color: a picture, roughness? or arm?, normal?, size_m?, turn_deg?}")
+    _need(not (row.get("arm") and row.get("roughness")), field, "has arm or roughness: arm holds the roughness too")
+    _need(_num(row.get("turn_deg", 0)), f"{field}.turn_deg", "is degrees")
+    _need(_num(row.get("size_m", 1.0)) and 0.01 <= row.get("size_m", 1.0) <= 50, f"{field}.size_m", "is 0.01 to 50 m")
+    return {**{k: _file(row[k], f"{field}.{k}") for k in SURFACE_PICTURES if row.get(k) is not None},
+            "size_m": row.get("size_m", 1.0), "turn_deg": row.get("turn_deg", 0)}
+
+
+def _people(rows: Any, field: str, figures: set[str], pieces: set[str]) -> list[dict[str, Any]]:
+    """What the figures do in one shot, with only the fields the row gives."""
+    _need(isinstance(rows, list), field, "is a list")
+    known = {"who", "location", "facing_deg", "posture", "seat_m", "lean_deg", "turn_deg", "look", "face", "mouth",
+             "left", "right", "joints", "head_tilt_deg"}
+    out = []
+    for i, row in enumerate(rows):
+        where = f"{field}[{i}]"
+        _need(isinstance(row, dict), where, "is an object")
+        _need(not set(row) - known, where, f"has no field {sorted(set(row) - known)[:1]}")
+        row = {k: v for k, v in row.items() if v is not None}
+        who = row.get("who")
+        _need(isinstance(who, str) and who in figures, f"{where}.who", "names a figure")
+        _need(who not in {r["who"] for r in out}, f"{where}.who", "has one row a shot")
+        _need(_vec(row.get("location", [0, 0, 0])), f"{where}.location", "is [x, y, z]")
+        _need(row.get("posture", "stand") in POSTURES, f"{where}.posture", f"is one of {', '.join(POSTURES)}")
+        mouth = row.get("mouth", "closed")
+        _need(mouth in MOUTHS if isinstance(mouth, str) else _num(mouth) and 0 <= mouth <= 1, f"{where}.mouth",
+              f"is one of {', '.join(MOUTHS)}, or how far it is open, 0 to 1")
+        for name, lo, hi in (("facing_deg", -3600, 3600), ("seat_m", 0.1, 1.5), ("lean_deg", -30, 60),
+                             ("turn_deg", -60, 60), ("head_tilt_deg", -45, 45)):
+            _need(_num(row.get(name, lo)) and lo <= row.get(name, lo) <= hi, f"{where}.{name}", f"is {lo} to {hi}")
+
+        def target(v, w, words):
+            _need(_vec(v) or (isinstance(v, str) and v != who and (v in words or v in figures or v in pieces)), w,
+                  f"is {', '.join(words)}, the id of a set piece or another figure, or [x, y, z]")
+        for name in ("look", "face"):
+            if name in row:
+                target(row[name], f"{where}.{name}", ("camera",))
+        for name in ("left", "right"):
+            if name not in row:
+                continue
+            hand, w = row[name], f"{where}.{name}"
+            _need(isinstance(hand, dict) and not set(hand) - {"do", "to", "item"}, w, "is {do, to, item}")
+            hand = {k: v for k, v in hand.items() if v is not None}
+            item = hand.get("item")
+            _need(item is None or (isinstance(item, str) and item in pieces), f"{w}.item", "names a set piece")
+            hand.setdefault("do", "hold" if item else "rest")
+            _need(hand["do"] in HAND_DOES, f"{w}.do", f"is one of {', '.join(HAND_DOES)}")
+            _need(item is None or hand["do"] == "hold", f"{w}.do", "is hold when the hand has an item")
+            if "to" in hand:
+                target(hand["to"], f"{w}.to", HAND_PLACES)
+                _need(item is None or hand["to"] != item, f"{w}.to", "is a place, not the item the hand holds")
+            row[name] = hand
+        joints = row.get("joints", {})
+        _need(isinstance(joints, dict) and all(k in PLACED_JOINTS and _vec(v) for k, v in joints.items()),
+              f"{where}.joints", f"places some of {', '.join(PLACED_JOINTS)} at [x, y, z]")
+        out.append(row)
+    held: dict[str, str] = {}
+    for i, row in enumerate(out):
+        for name in ("left", "right"):
+            item = row.get(name, {}).get("item")
+            if item:
+                _need(held.setdefault(item, row["who"]) == row["who"], f"{field}[{i}].{name}.item",
+                      "is held by one person a shot")
+    return out
+
+
+def _staging(row: Mapping[str, Any], people: Sequence[Mapping[str, Any]], where: str, pieces: set[str],
+             ids: set[str]) -> tuple[list[str], dict[str, Any]]:
+    """A shot's ``hidden`` pieces, and its ``places``: where pieces stand in this shot only."""
+    hidden, places = row.get("hidden") or [], row.get("places") or {}
+    held = {hand["item"] for person in people for hand in (person.get("left"), person.get("right")) if hand and "item" in hand}
+    _need(isinstance(hidden, list) and all(isinstance(h, str) and h in pieces for h in hidden), f"{where}.hidden", "names set pieces")
+    _need(not held & set(hidden), f"{where}.hidden", f"has {sorted(held & set(hidden))[:1]}, which a hand holds")
+    _need(isinstance(places, dict), f"{where}.places", "is an object of set piece ids")
+    out = {}
+    for name, place in places.items():
+        w = f"{where}.places.{name}"
+        _need(name in pieces, w, "names a set piece")
+        _need(isinstance(place, dict) and bool(place) and not set(place) - {"location", "rotation_deg", "from", "to"}, w,
+              "is {location, rotation_deg}, or {from, to} for a thin piece")
+        _need(all(_vec(place[k]) for k in ("location", "rotation_deg") if k in place), w, "has location and rotation_deg as [x, y, z]")
+        for end in ("from", "to"):
+            _need(end not in place or _vec(place[end]) or (isinstance(place[end], str) and place[end] in ids - {name}),
+                  f"{w}.{end}", "is [x, y, z] or the id of another piece or a figure")
+        _need("from" not in place or "to" in place, w, "has a to when it has a from")
+        _need("to" not in place or "from" in place or name in held, w, "has a from, unless a hand holds the piece")
+        out[name] = dict(place)
+    return list(hidden), out
+
+
 def _dist(a, b) -> float:
     return math.sqrt(sum((x - y) ** 2 for x, y in zip(a, b)))
 
@@ -274,15 +435,25 @@ def validate_scene(doc: Any) -> dict[str, Any]:
         _need(_vec(row.get("location")) and _vec(row.get("size", [1, 1, 1])) and _vec(row.get("rotation_deg", [0, 0, 0])),
               where, "has location, size and rotation_deg as [x, y, z]")
         _need(all(s >= 0 for s in row.get("size", [1, 1, 1])), f"{where}.size", "is not negative")
-        color = row.get("color", [0.4, 0.4, 0.4])
+        role = row.get("role")
+        _need(role is None or (isinstance(role, str) and role in ROLES), f"{where}.role", f"is one of {', '.join(ROLES)}")
+        shape = row.get("shape")
+        _need(shape is None or (isinstance(shape, str) and shape in SHAPES), f"{where}.shape", f"is one of {', '.join(SHAPES)}")
+        second = row.get("color_2", linear_rgb(SHAPES[shape]) if shape and SHAPES[shape] else None)
+        _need(second is None or (_vec(second) and all(0 <= c <= 1 for c in second)), f"{where}.color_2", "is linear [r, g, b], 0 to 1")
+        color = row.get("color", linear_rgb(ROLES[role][0]) if role else [0.4, 0.4, 0.4])
+        glow = row.get("emission", ROLES[role][1] if role else 0)
         _need(_vec(color) and all(0 <= c <= 1 for c in color), f"{where}.color", "is linear [r, g, b], 0 to 1")
         _need(_num(row.get("roughness", 0.6)) and 0 <= row.get("roughness", 0.6) <= 1, f"{where}.roughness", "is 0 to 1")
-        _need(_num(row.get("emission", 0)) and 0 <= row.get("emission", 0) <= 1000, f"{where}.emission", "is 0 to 1000")
+        _need(_num(glow) and 0 <= glow <= 1000, f"{where}.emission", "is 0 to 1000")
         image = _file(row["image"], f"{where}.image") if row.get("image") is not None else None
         _need(image is None or row["kind"] == "card", f"{where}.image", "goes on a card")
         pieces.append({"id": row["id"], "kind": row["kind"], "location": row["location"], "size": row.get("size", [1, 1, 1]),
                        "rotation_deg": row.get("rotation_deg", [0, 0, 0]), "color": color,
-                       "roughness": row.get("roughness", 0.6), "emission": row.get("emission", 0), "image": image})
+                       "roughness": row.get("roughness", 0.6), "emission": glow, "image": image, "role": role,
+                       "shape": shape, "color_2": second, "model": _model(row.get("model"), f"{where}.model"),
+                       "surface": _surface(row.get("surface"), f"{where}.surface"),
+                       "surface_2": _surface(row.get("surface_2"), f"{where}.surface_2")})
     _need(len(pieces) <= MAX_SET, "set", f"has at most {MAX_SET} pieces")
     _unique(pieces, "set")
     out["set"] = pieces
@@ -310,7 +481,12 @@ def validate_scene(doc: Any) -> dict[str, Any]:
                   f"{where}.face", "is face-layers' face_track.json or {src, offset}")
             _need(bool(row.get("figure")), f"{where}.face", "needs the figure's human.build .blend (a proxy has no face)")
             face = {"src": _file(face["src"], f"{where}.face.src"), "offset": face.get("offset", 0)}
-        figures.append({"id": row["id"], "figure": _file(row["figure"], f"{where}.figure") if row.get("figure") else None,
+        _need(row.get("hair", "short") in HAIR, f"{where}.hair", f"is one of {', '.join(HAIR)}")
+        for part in ("top", "bottom"):
+            worn = row.get(part)
+            _need(worn is None or (_vec(worn) and all(0 <= c <= 1 for c in worn)), f"{where}.{part}", "is linear [r, g, b], 0 to 1")
+        figures.append({"id": row["id"], "hair": row.get("hair", "short"), "top": row.get("top"), "bottom": row.get("bottom"),
+                        "figure": _file(row["figure"], f"{where}.figure") if row.get("figure") else None,
                         "height_m": row.get("height_m", PROXY_HEIGHT_M), "keys": _keys(row.get("keys"), f"{where}.keys", fkey),
                         "body": body, "face": face})
         _need(figures[-1]["figure"] is None or figures[-1]["figure"].endswith(".blend"), f"{where}.figure",
@@ -355,7 +531,11 @@ def validate_scene(doc: Any) -> dict[str, Any]:
     _need(isinstance(world, dict) and _vec(world.get("color", [0.05, 0.05, 0.05]))
           and _num(world.get("strength", 0.3)) and 0 <= world.get("strength", 0.3) <= 100, "world",
           "is {color: [r, g, b], strength}")
-    out["world"] = {"color": world.get("color", [0.05, 0.05, 0.05]), "strength": world.get("strength", 0.3)}
+    hdri = _file(world["hdri"], "world.hdri") if world.get("hdri") is not None else None
+    _need(hdri is None or hdri.lower().endswith((".hdr", ".exr")), "world.hdri", "is a .hdr or .exr")
+    _need(_num(world.get("turn_deg", 0)), "world.turn_deg", "is a number")
+    out["world"] = {"color": world.get("color", [0.05, 0.05, 0.05]), "strength": world.get("strength", 0.3),
+                    "hdri": hdri, "turn_deg": world.get("turn_deg", 0)}
     scenes = doc.get("scenes") or {}
     _need(isinstance(scenes, dict), "scenes", "is an object of scene ids")
     out["scenes"] = {}
@@ -387,6 +567,11 @@ def validate_scene(doc: Any) -> dict[str, Any]:
         _need(isinstance(looks, list) and all(isinstance(lk, dict) and lk.get("who") in {f["id"] for f in figures}
                                               and lk.get("at") in ids and lk["at"] != lk["who"] for lk in looks),
               f"{where}.looks", "is [{who: a figure, at: another figure or a set piece}]")
+        people = _people(row.get("people") or [], f"{where}.people", {f["id"] for f in figures}, {p["id"] for p in pieces})
+        hidden, places = _staging(row, people, where, {p["id"] for p in pieces}, ids)
+        picture = _file(row["picture"], f"{where}.picture") if row.get("picture") is not None else None
+        _need(picture is None or picture.lower().endswith((".png", ".jpg", ".jpeg", ".webp")), f"{where}.picture",
+              "is a .png, .jpg or .webp")
         cam = _camera(row.get("camera"), f"{where}.camera", ids)
         _need(all(row["frame_in"] <= k["f"] <= row["frame_out"] for k in
                   (*cam["keys"], *cam["lens_keys"], *cam["focus_keys"])), f"{where}.camera", "keys its own frames")
@@ -394,7 +579,7 @@ def validate_scene(doc: Any) -> dict[str, Any]:
                       "frame_out": row["frame_out"], "size": row.get("size", "MS"), "axis_side": row.get("axis_side"),
                       "crosses_axis": bool(row.get("crosses_axis", False)), "centered": bool(row.get("centered", False)),
                       "subjects": list(subjects), "looks": [{"who": lk["who"], "at": lk["at"]} for lk in looks],
-                      "camera": cam})
+                      "people": people, "hidden": hidden, "places": places, "picture": picture, "camera": cam})
     _need(total <= MAX_FRAMES, "shots", f"cover at most {MAX_FRAMES} frames in all")
     _unique(shots, "shots")
     out["shots"] = shots
@@ -468,9 +653,20 @@ def validate_matte(doc: Any) -> dict[str, Any]:
         _need(figure is None or figure.endswith(".blend"), f"{where}.figure", "is human.build's .blend")
         figures.append({"id": row["id"], "figure": figure, "height_m": row.get("height_m", PROXY_HEIGHT_M),
                         "location": row["location"], "facing_deg": row.get("facing_deg", 0),
-                        "stands_on": row.get("stands_on")})
+                        "stands_on": row.get("stands_on"), "pose": row.get("pose")})
+        for part in ("top", "bottom"):
+            _need(row.get(part) is None or _vec(row[part]) and all(0 <= c <= 1 for c in row[part]), f"{where}.{part}",
+                  "is a linear colour, [r, g, b] of 0 to 1")
+            _need(row.get(part) is None or row.get("pose") is not None, f"{where}.{part}", "goes with a pose")
+            figures[-1][part] = row.get(part)
     _need(len(figures) <= MAX_FIGURES, "figures", f"has at most {MAX_FIGURES}")
     _unique(figures, "figures")
+    for i, fig in enumerate(figures):
+        if fig["pose"] is not None:
+            where = f"figures[{i}].pose"
+            _need(isinstance(fig["pose"], dict) and not set(fig["pose"]) & {"who", "location", "facing_deg"}, where,
+                  "says what a previs scene's people row does, without who, location and facing_deg: the figure has them")
+            fig["pose"] = _people([{**fig["pose"], "who": fig["id"]}], where, {f["id"] for f in figures}, set())[0]
     out["figures"] = figures
     key = doc.get("key") or {}
     _need(isinstance(key, dict) and _num(key.get("azimuth_deg", 225)) and _num(key.get("elevation_deg", 35))
@@ -485,6 +681,21 @@ def validate_matte(doc: Any) -> dict[str, Any]:
     return out
 
 
+def matte_staging(matte: Mapping[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+    """``(scene, shot)`` of a validated matte as ``set_pose.stage`` reads them: its people by the words of their poses, in
+    one shot of one frame before the painting's camera, in a set without pieces."""
+    cam = matte["camera"]
+    key = {"f": 1, "location": cam["location"], "look_at": cam["look_at"], "roll_deg": cam["roll_deg"]}
+    scene = {"fps": 24, "floor_z": matte["ground_z"], "set": [], "figures": [
+        {**f, "hair": "short", "keys": [{"f": 1, "location": f["location"], "facing_deg": f["facing_deg"]}]}
+        for f in matte["figures"]]}
+    shot = {"id": "matte", "frame_in": 1, "frame_out": 1, "places": {}, "hidden": [], "looks": [],
+            "people": [f["pose"] for f in matte["figures"] if f["pose"]],
+            "camera": {"focal_mm": cam["focal_mm"], "sensor_mm": cam["sensor_mm"], "f_stop": None, "focus_m": None, "ease": "linear",
+                       "keys": [key], "lens_keys": [], "focus_keys": [], "aim_on": None}}
+    return scene, shot
+
+
 def scene_files(doc: Mapping[str, Any]) -> list[str]:
     """Every file a validated scene or matte names: each must be one of the call's inputs."""
     names: list[str] = []
@@ -492,7 +703,11 @@ def scene_files(doc: Mapping[str, Any]) -> list[str]:
         names += [la["image"] for la in doc["layers"]]
         names += [la["geometry"] for la in doc["layers"] if la.get("geometry")]
     else:
-        names += [p["image"] for p in doc["set"] if p.get("image")]
+        names += [p[k] for p in doc["set"] for k in ("image", "model") if p.get(k)]
+        names += [v for p in doc["set"] for k, v in (*(p.get("surface") or {}).items(), *(p.get("surface_2") or {}).items())
+                  if k in SURFACE_PICTURES]
+        names += [s["picture"] for s in doc["shots"] if s.get("picture")]
+        names += [doc["world"]["hdri"]] if doc["world"].get("hdri") else []
         names += [b["src"] for f in doc["figures"] for b in f["body"]]
         names += [f["face"]["src"] for f in doc["figures"] if f.get("face")]
         if doc.get("physics"):
@@ -720,6 +935,71 @@ def _percentile(values: Sequence[float], p: float) -> float:
     return s[lo] + (s[hi] - s[lo]) * (k - lo)
 
 
+def closed_room(doc: Mapping[str, Any]) -> tuple[list[dict[str, Any]], set[str]]:
+    """The set of an indoor scene with its room closed for every shot: walls that reach the corners and the ceiling, the
+    walls nobody named, a ceiling and a floor under all of it. A wall that has an eye or a person beyond it is a partition,
+    keeps its size and closes nothing. Returns the pieces and the ids of the added ones. A scene without an upright wall, or
+    with a street in it, is left as it is."""
+    pieces = [dict(p) for p in doc["set"]]
+
+    def square(p):
+        return all(abs(a) < 1e-6 for a in p["rotation_deg"][:2]) and abs(p["rotation_deg"][2] % 90) < 1e-6
+
+    def spread(p, i):
+        return p["size"][1 - i] if p["rotation_deg"][2] % 180 else p["size"][i]
+    walls = [p for p in pieces if p.get("role") == "wall" and p["kind"] == "box" and square(p)]
+    if not walls or any(p.get("role") in ("ground", "road", "building", "vehicle") for p in pieces):
+        return pieces, set()
+    eyes = [k["location"] for s in doc["shots"] for k in s["camera"]["keys"]]
+    people = [r["location"] for s in doc["shots"] for r in s["people"] if r.get("location")]
+    people += [k["location"] for f in doc["figures"] for k in f["keys"]]
+    things = [p for p in pieces if p.get("role") not in ("wall", "floor", "ceiling", "window", "door")]
+    middle = [sum(p[i] for p in (people or [p["location"] for p in things] or eyes)) / len(people or things or eyes) for i in range(2)]
+    lit = [spec["location"] for spec in doc["lights"] if spec.get("location")]
+    bound: dict[tuple[int, int], float] = {}
+    owner: dict[tuple[int, int], list[dict[str, Any]]] = {}
+    for p in walls:
+        i = 0 if spread(p, 0) < spread(p, 1) else 1
+        way = 1 if p["location"][i] > middle[i] else -1
+        if all(way * v[i] < way * p["location"][i] for v in (*eyes, *people)):
+            owner.setdefault((i, way), []).append(p)
+    for i in (0, 1):
+        for way in (-1, 1):
+            if (i, way) in owner:       # the widest wall of a side is the room's; a nearer one is a partition and stays
+                bound[i, way] = max(owner[i, way], key=lambda p: p["size"][2] * max(p["size"][:2]))["location"][i]
+                continue
+            far = [way * v[i] for v in (*eyes, *people, *lit)] + [way * p["location"][i] + spread(p, i) / 2 for p in things]
+            bound[i, way] = way * (max(far) + 0.6)
+    top = max([2.4, *(p["location"][2] + p["size"][2] / 2 for p in walls), *(e[2] + 0.35 for e in eyes)])
+    ground = doc.get("floor_z", 0.0)
+    span = [bound[i, 1] - bound[i, -1] for i in (0, 1)]
+    centre = [(bound[i, 1] + bound[i, -1]) / 2 for i in (0, 1)]
+    added = set()
+    model = walls[0]
+    for (i, way), at in bound.items():
+        thick = 0.1
+        if (i, way) in owner:
+            wall = max(owner[i, way], key=lambda p: p["size"][2] * max(p["size"][:2]))
+            thick = min(wall["size"][:2])
+        else:
+            wall = {**model, "id": f"room_wall_{'xy'[i]}{'+' if way > 0 else '-'}", "image": None, "surface": model.get("surface"), "surface_2": None}
+            pieces.append(wall)
+            added.add(wall["id"])
+        size = [0.0, 0.0, top - ground]
+        size[i], size[1 - i] = thick, span[1 - i] + 0.2
+        place = [0.0, 0.0, (top + ground) / 2]
+        place[i], place[1 - i] = at, centre[1 - i]
+        wall.update(kind="box", location=place, size=size, rotation_deg=[0, 0, 0])
+    if not any(p.get("role") == "ceiling" for p in pieces):
+        pieces.append({**model, "id": "room_ceiling", "role": "ceiling", "kind": "box", "color": [0.80, 0.80, 0.78], "image": None,
+                       "surface": None, "surface_2": None, "rotation_deg": [0, 0, 0], "location": [*centre, top + 0.05], "size": [span[0] + 0.2, span[1] + 0.2, 0.1]})
+        added.add("room_ceiling")
+    for p in pieces:
+        if p.get("role") == "floor" and square(p):
+            p.update(location=[*centre, p["location"][2]], size=[span[0] + 0.2, span[1] + 0.2, p["size"][2]], rotation_deg=[0, 0, 0])
+    return pieces, added
+
+
 class Checks:
     def __init__(self, fps: int) -> None:
         self.rr = run_record_module()
@@ -811,8 +1091,35 @@ def _motion(frame: Mapping[str, Any], who: str, aspect: float, speed_min: float)
     return screen_dir(frame, s["head_world"], [v[0], v[1], 0.0], aspect) if math.hypot(v[0], v[1]) > 1e-6 else 0.0
 
 
+def hair_check(out: Checks, dump: Mapping[str, Any]) -> None:
+    """The hair a figure's file brings against the word the scene gives it: Blender cannot change a file's hair, and a
+    person whose hair is another in the drawing is another person."""
+    rows = {who: hair for shot in dump["shots"] for who, hair in (shot.get("hair") or {}).items()}
+    if rows:
+        bad = [{"who": who, **hair} for who, hair in rows.items() if hair["given"] != hair["asked"]]
+        out.add("M06_hair", "warning", not bad, len(bad), 0, bad)
+
+
+def picture_checks(out: Checks, scene: Mapping[str, Any], match: Mapping[str, Any] | None) -> None:
+    """The built frames against the storyboard's approved pictures (``worker/set_match.py``'s ``match.json``): warnings,
+    because the limits are design figures."""
+    if not any(s.get("picture") for s in scene["shots"]):
+        return
+    limits = (match or {}).get("limits") or {}
+    rows = [{"shot": s["id"], "frame": s.get("frame"), **row} for s in (match or {}).get("shots") or [] for row in s["people"]]
+    counts = [{"shot": s["id"], "in_picture": s["in_picture"], "in_scene": s["in_scene"]}
+              for s in (match or {}).get("shots") or [] if s["in_picture"] != s["in_scene"]]
+    out.add("M01_people", "warning", None if match is None else not counts, len(counts) if match else None, 0, counts,
+            reason=None if match else "the pictures were not read")
+    for cid, key in (("M02_place", "place"), ("M03_size", "size"), ("M04_gaze", "gaze"), ("M05_light", "light")):
+        read = [r for r in rows if r.get(key) is not None]
+        bad = [{"shot": r["shot"], "frame": r["frame"], "who": r["who"], key: r[key]} for r in read if key in r["off"]]
+        out.add(cid, "warning", None if not read else not bad, len(bad) if read else None, limits.get(key), bad,
+                reason=None if read else "no person could be read for this in both")
+
+
 def previs_checks(scene: Mapping[str, Any], dump: Mapping[str, Any], stats: Mapping[str, Mapping[str, float]],
-                  thresholds: Mapping[str, Any] | None = None):
+                  thresholds: Mapping[str, Any] | None = None, match: Mapping[str, Any] | None = None):
     """``(checks, quality, thresholds, extra, events)`` for a validated scene against its dump; ``stats`` maps each
     rendered frame's path to ``pixel_stats``."""
     th = {**THRESHOLDS, **(thresholds or {})}
@@ -976,6 +1283,8 @@ def previs_checks(scene: Mapping[str, Any], dump: Mapping[str, Any], stats: Mapp
     out.add("P14_screen_direction", "blocker", None if not counts["direction"] else not dir_cut,
             len(dir_cut) if counts["direction"] else None, "same side", dir_cut,
             reason=None if counts["direction"] else "no subject moves across a cut of one scene")
+    picture_checks(out, scene, match)
+    hair_check(out, dump)
     for shot, dumped in views:
         out.events.append(out.rr.event(shot["frame_in"] / fps, "shot.measured", shot["id"],
                                        {"frames": len(dumped["frames"]), "renders": len(dumped.get("renders") or {})},
@@ -996,9 +1305,10 @@ def _horizon_at(line: tuple[float, float], u: float) -> float:
 
 
 def matte_checks(matte: Mapping[str, Any], dump: Mapping[str, Any], sample: Callable[[float, float], Sequence[float]] | None,
-                 thresholds: Mapping[str, Any] | None = None):
+                 thresholds: Mapping[str, Any] | None = None, cells: Sequence[Mapping[str, Any]] | None = None):
     """``(checks, quality, thresholds, extra, events)`` for a validated matte against its dump; ``sample(u, v)`` reads
-    the rendered picture's sRGB colour (0..1) at a point of the frame (None when nothing was rendered)."""
+    the rendered picture's sRGB colour (0..1) at a point of the frame (None when nothing was rendered); ``cells`` are
+    the picture and its painting side by side (``painting_cells``)."""
     th = {**THRESHOLDS, **(thresholds or {})}
     w, h, aspect = _dims(dump)
     out = Checks(24)
@@ -1108,9 +1418,59 @@ def matte_checks(matte: Mapping[str, Any], dump: Mapping[str, Any], sample: Call
             stretched.append({"layer": layer["id"], "grazing": facts.get("grazing"), "in_view": facts.get("in_view")})
     out.add("X07_projection", "warning", None if not projected else not stretched, len(stretched) if projected else None,
             th["projection_grazing"], stretched, reason=None if projected else "no layer is projected on geometry")
-    extra = {"matte": {"layers": len(matte["layers"]), "figures": len(matte["figures"]), "seams_measured": measured_edges,
+    off, compared = painting_lost(cells or [], dump, th["painting_delta_e"])
+    share = len(off) / compared if compared else None
+    out.add("X08_painting_kept", "blocker", None if share is None else share <= th["painting_off_share"],
+            None if share is None else round(share, 4), th["painting_off_share"],
+            [] if share is None or share <= th["painting_off_share"] else
+            [{"off_px": [round(min(c[0] for c in off) / GRID[0] * w), round(min(c[1] for c in off) / GRID[1] * h),
+                         round((max(c[0] for c in off) + 1) / GRID[0] * w), round((max(c[1] for c in off) + 1) / GRID[1] * h)],
+              "cells": len(off), "of": compared}],
+            reason=None if compared else "no picture was compared with the painting")
+    for row in out.rows:        # one still: whatever a check names is there at second 0
+        row["where"] = [{"t0": 0.0, "t1": 0.0, **spot} for spot in row["where"]]
+    stood = [f["id"] for f in matte["figures"] if _shadow_seen(frame, matte, f, aspect)]
+    lit = cells is not None and stood and matte["key"]["energy"] > 0 and matte["key"]["elevation_deg"] > 0
+    out.add("X09_shadow", "warning", bool(dump.get("shade")) if lit else None, len(dump.get("shade") or []) if lit else None, 1,
+            [] if not lit or dump.get("shade") else [{"figures": stood}],
+            reason=None if lit else "no figure stands on ground in view under a sun")
+    extra = {"matte": {"painting_compared": compared, "layers": len(matte["layers"]), "figures": len(matte["figures"]), "seams_measured": measured_edges,
                        "horizon": None if line is None else [round(line[0] * h, 2), round(line[1] * h, 2)]}}
     return out.rows, out.quality, th, extra, out.events
+
+
+def _shadow_seen(frame: Mapping[str, Any], matte: Mapping[str, Any], fig: Mapping[str, Any], aspect: float) -> bool:
+    """Whether the ground just behind a figure, away from the sun, is in view: there its shadow must be."""
+    az, el = (math.radians(matte["key"][k]) for k in ("azimuth_deg", "elevation_deg"))
+    far = 0.4 * fig["height_m"] / max(0.05, math.tan(max(0.01, el)))
+    spot = project(frame, [fig["location"][0] - math.cos(az) * far, fig["location"][1] - math.sin(az) * far, matte["ground_z"]], aspect)
+    return spot is not None and 0.02 < spot[0] < 0.98 and 0.02 < spot[1] < 0.98
+
+
+def painting_lost(cells: Sequence[Mapping[str, Any]], dump: Mapping[str, Any], limit: float):
+    """``(cells that are not the painting, how many were compared)``. A cell inside a figure's box on screen is left out.
+    Where a figure's shadow lies the painting may be darker, down to what a full shadow leaves, in its own colour."""
+    across, down = GRID
+    boxes = [f["box"] for f in (dump.get("figures") or {}).values() if f.get("box")]
+    shade = {(x, y) for y, first, last in dump.get("shade") or [] for x in range(first - 1, last + 2)}
+    shade |= {(x, y + step) for x, y in shade for step in (-1, 1)}
+    off, compared = [], 0
+    for cell in cells:
+        x, y = cell["at"]
+        if any(b[0] * across - 2 <= x <= b[2] * across + 1 and b[1] * down - 2 <= y <= b[3] * down + 1 for b in boxes):
+            continue
+        compared += 1
+        floor = 1 - SHADOW_DEPTH if (x, y) in shade else 1.0
+        for painted, low, high in cell["painted"]:
+            full = sum(_light(painted))
+            left = min(1.0, max(floor, sum(_light(cell["got"])) / full)) if full > 1e-6 else 1.0
+            if delta_e(cell["got"], _screen([c * left for c in _light(painted)])) <= limit:
+                break
+            if all(a * floor - 0.02 <= g <= b + 0.02 for a, g, b in zip(low, cell["got"], high)):   # an edge in the painting
+                break
+        else:
+            off.append((x, y))
+    return off, compared
 
 
 def _edge_delta_e(quad: Sequence[Sequence[float]], side: str, sample: Callable, w: int, h: int) -> float | None:
@@ -1136,10 +1496,18 @@ def _edge_delta_e(quad: Sequence[Sequence[float]], side: str, sample: Callable, 
     return _median(values) if values else None
 
 
+def _light(rgb: Sequence[float]) -> list[float]:
+    """An sRGB colour as amounts of light, 0..1."""
+    return [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in (max(0.0, min(1.0, c)) for c in rgb[:3])]
+
+
+def _screen(light: Sequence[float]) -> list[float]:
+    """Amounts of light as the sRGB colour a screen shows."""
+    return [12.92 * c if c <= 0.0031308 else 1.055 * c ** (1 / 2.4) - 0.055 for c in light]
+
+
 def _lab(rgb: Sequence[float]) -> tuple[float, float, float]:
-    def lin(c):
-        return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
-    r, g, b = (lin(max(0.0, min(1.0, c))) for c in rgb[:3])
+    r, g, b = _light(rgb)
     x, y, z = (0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.95047, 0.2126 * r + 0.7152 * g + 0.0722 * b, \
         (0.0193 * r + 0.1192 * g + 0.9505 * b) / 1.08883
 
@@ -1170,6 +1538,8 @@ OPS = ("previs.render", "matte.render")
 RENDERS = ("keys", "all", "none")
 #: The most frames one previs.render call renders (every frame is still dumped and checked).
 MAX_RENDERS = 64
+#: The most frames of guiding video one call renders over all its shots; frames in which nothing moves are drawn once.
+MAX_GUIDE_FRAMES = 480
 
 
 class PrevisFailure(Exception):
@@ -1207,10 +1577,18 @@ def prepare(op: str, params: Mapping[str, Any], inputs: Sequence[str]) -> dict[s
         len(({*range(s["frame_in"], s["frame_out"] + 1)} if render == "all" else
              {s["frame_in"], (s["frame_in"] + s["frame_out"]) // 2, s["frame_out"]} if render == "keys" else set())
             | {f for f in extra if s["frame_in"] <= f <= s["frame_out"]}) for s in doc["shots"])
+    guides = bool(params.get("guides"))
+    if guides and op == "matte.render":
+        raise PrevisFailure("SCENE_INVALID a matte has no shots: params.guides is for previs.render")
+    covered = sum(s["frame_out"] - s["frame_in"] + 1 for s in doc.get("shots") or [])
+    if guides and covered > MAX_GUIDE_FRAMES:
+        raise PrevisFailure(f"RENDER_LIMIT the shots cover {covered} frames, past the {MAX_GUIDE_FRAMES} of guiding video "
+                            "a call renders: split the shots across calls")
     if planned > MAX_RENDERS:
         raise PrevisFailure(f"RENDER_LIMIT the call would render {planned} frames, past {MAX_RENDERS}: render keys "
                             "and name the frames you need, or split the shots across calls")
-    return {"doc": doc, "tier": tier, "render": render, "samples": int(params.get("samples") or 0), "frames": extra}
+    return {"doc": doc, "tier": tier, "render": render, "samples": int(params.get("samples") or 0), "frames": extra,
+            "guides": guides}
 
 
 def _pixels(path: str, size: tuple[int, int] = (160, 90)) -> list[tuple[float, float, float]]:
@@ -1218,6 +1596,46 @@ def _pixels(path: str, size: tuple[int, int] = (160, 90)) -> list[tuple[float, f
     with Image.open(path) as image:
         small = image.convert("RGB").resize(size)
         return [(r / 255, g / 255, b / 255) for r, g, b in small.getdata()]
+
+
+def painting_cells(matte: Mapping[str, Any], picture: str) -> list[dict[str, Any]]:
+    """The rendered matte beside its painting on ``GRID``, the painting laid together here from the layers' own files:
+    ``{"at": [x, y], "got": sRGB, "painted": [[colour, darkest and lightest channel values of the cells around it], ...]}``.
+    A layer projected on geometry covers only what its geometry covers, so a cell may show the painting with it or
+    without it. Cells on a layer's soft edge are left out."""
+    from PIL import Image  # noqa: PLC0415
+    haze, (across, down) = matte.get("atmosphere"), GRID
+    layers = sorted(matte["layers"], key=lambda la: -la["depth_m"])
+    ways = [layers] + ([[la for la in layers if not la.get("geometry")]] if any(la.get("geometry") for la in layers) else [])
+    small = {}
+    for layer in layers:
+        with Image.open(layer["image"]) as image:
+            rows = image.convert("RGBA").resize(GRID, Image.Resampling.BOX).getdata()
+        k = 1 - math.exp(-haze["density"] * layer["depth_m"]) if haze else 0.0
+        small[layer["id"]] = [(a, _screen([c + (t - c) * k for c, t in zip(_light([r / 255, g / 255, b / 255]), haze["color"])])
+                               if k else [r / 255, g / 255, b / 255]) for r, g, b, a in rows]
+    paintings = []
+    for way in ways:
+        laid: list[Any] = [None] * (across * down)
+        for layer in way:
+            for i, (alpha, colour) in enumerate(small[layer["id"]]):
+                if alpha > 5:
+                    laid[i] = colour if alpha >= 250 else None
+        paintings.append(laid)
+    with Image.open(picture) as image:
+        got = list(image.convert("RGB").resize(GRID, Image.Resampling.BOX).getdata())
+    cells = []
+    for i, rgb in enumerate(got):
+        x, y = i % across, i // across
+        painted = []
+        for laid in paintings:
+            if laid[i] is not None:
+                near = [c for v in range(max(0, y - 1), min(down, y + 2)) for u in range(max(0, x - 1), min(across, x + 2))
+                        if (c := laid[v * across + u]) is not None]
+                painted.append([laid[i], [min(c) for c in zip(*near)], [max(c) for c in zip(*near)]])
+        if painted:
+            cells.append({"at": [x, y], "got": [c / 255 for c in rgb], "painted": painted})
+    return cells
 
 
 def _sampler(path: str) -> Callable[[float, float], tuple[float, float, float]]:
@@ -1247,14 +1665,17 @@ def score(op: str, prepared: Mapping[str, Any], out: str, scene_input: str, op_f
     doc = prepared["doc"]
     if op == "matte.render":
         picture = Path(out) / "matte.png"
-        checks, quality, th, extra, events = matte_checks(doc, dump, _sampler(str(picture)) if picture.is_file() else None)
+        checks, quality, th, extra, events = matte_checks(doc, dump, _sampler(str(picture)) if picture.is_file() else None,
+                                                           cells=painting_cells(doc, str(picture)) if picture.is_file() else None)
     else:
         stats = {}
         for shot in dump["shots"]:
             for name in (shot.get("renders") or {}).values():
                 if (Path(out) / name).is_file():
                     stats[name] = pixel_stats(_pixels(str(Path(out) / name)))
-        checks, quality, th, extra, events = previs_checks(doc, dump, stats)
+        compared = Path(out) / "match.json"
+        match = json.loads(compared.read_text(encoding="utf-8")) if compared.is_file() else None
+        checks, quality, th, extra, events = previs_checks(doc, dump, stats, match=match)
     inputs = {scene_input: hashlib.sha256(Path(scene_input).read_bytes()).hexdigest()}
     for name in scene_files(doc):
         inputs[name] = hashlib.sha256(Path(name).read_bytes()).hexdigest()

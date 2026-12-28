@@ -91,7 +91,7 @@ has none. A plain shared call in line takes a seat that frees on its scope's bus
 unit of its own, as at its submit). Fair share: while a call of another tenant and scope that could take a unit (its
 tenant under its ``max_running``) waits in line, no tenant and scope takes a unit that would make it hold more than its
 priority's machines less one (``MACHINES`` - 1 when nothing is reserved), and a call with items that already holds more
-gives one back as an item ends (a shared call drains one machine, ``_share_machines``), so one workspace's burst or
+gives one back as an item ends (a shared call the first of its machines to empty, ``_share_machines``), so one workspace's burst or
 bench leaves a machine for another waiting call. When a call of the same tenant and scope waits without a unit
 at the same or higher priority, a batch holding more than one unit gives one back as an item ends (``_yields``).
 It keeps at least one and can take more in normal queue order once the newcomer runs. While a reserve is held a ``low`` batch may give a
@@ -119,7 +119,14 @@ batch progresses. As a long call's piece ends while no machine of its pool is fr
 known to be long may take the last machine. A long batch may take its first machine when only one unit is
 available to its priority. The rule is off at ``EXPRESS_BELOW`` (6) machines or more. A held-back long batch
 reports the reason in ``waiting`` only while exactly one machine of its pool is free
-(``_express_waits``), and it still stands in the line, so others' ``ahead`` counts it. Every unit or seat the line gives wakes everyone waiting on room. A queued call is cancelled at once; its ledger row is written at accept, so a restart puts it back in line with
+(``_express_waits``), and it still stands in the line, so others' ``ahead`` counts it.
+Why a call waited (21 Dec 2026). The ledger kept only a call's final row, so a study of 19-21 Dec could not say why
+172 pieces waited over 30 s while machines were free. Each serve of the line now notes, for every call still in it,
+why it took no unit (``_line_hold``, one of ``HOLD_REASONS``: ``AZURE_BACKOFF``, ``POOL_FULL``, ``RENDER_TENANT_BUSY``,
+another ``REFUSED``, ``FAIR_SHARE``, ``EXPRESS``, ``AHEAD_IN_LINE``), and the seconds until the next serve go to that
+reason; a call that leaves the line (a unit, a seat, its settle) closes its last one. Its rows carry the totals as
+``held`` (seconds by reason, left out when it never waited); they are kept in memory only, so a restart starts them
+again. A batch stands in line for each further unit, so its ``held`` is the time it waited for at least one more. Every unit or seat the line gives wakes everyone waiting on room. A queued call is cancelled at once; its ledger row is written at accept, so a restart puts it back in line with
 its place (its arrival and ``line.since``) and never starts it twice; ``wait`` and ``view`` return it with its
 ``waiting``; a repeat of its key is answered before admission and returns it. A call still in line ``LINE_MAX_S`` (one
 hour, in ``protocol``, so callers sign links that outlive it) after it was accepted settles failed
@@ -162,7 +169,7 @@ one-shot render does, then loads the file again, and the state ends itself (clea
 without a ``fallback``) after ``session_blender.RECYCLE_CALLS`` scripted calls, past ``RECYCLE_GROWTH_BYTES`` of
 memory growth, or when a script changed a project file (``worker/session_blender.py``, Scripts). A state is shared
 only by its tenant's calls in one scope, who could already run any script on their own scene. A state is kept after its call settles until the latest moment any of its calls asked for: each call's
-``limits.keep_warm_s`` (``protocol.KEEP_WARM_S`` = 60 s unless the call sets 0 to ``KEEP_WARM_MAX_S`` = 900 s; 0 makes
+``limits.keep_warm_s`` (``protocol.KEEP_WARM_S`` = 15 s unless the call sets 0 to ``KEEP_WARM_MAX_S`` = 900 s; 0 makes
 and keeps no state for that call, which runs on a one-use worker and says ``warm.keep_warm_s`` 0). A state kept past
 ``STATE_HEARTBEAT_S`` is read that often while idle, which keeps its sandbox from its 300 s suspend, and its server
 exits ``STATE_SERVER_IDLE_S`` (past the longest keep) after its last call should the engine's delete not come; at most
@@ -201,7 +208,7 @@ staging slots and result slot minted for that attempt, so nothing the lost attem
 is written twice. A worker lost on the last attempt settles ``WORKER_LOST``; a call resumed after a restart polls its
 attempt to its end with no further one, unless its machine is reclaimed (below).
 
-Takeover (Bell, 11 Dec 2026: "the Spot machine is good but we need mechanics to handle takeover"). A machine the provider
+Takeover (11 Dec 2026: Spot machines need a way to be taken over). A machine the provider
 takes back mid-call (a Google Spot CPU or L4 machine preempted) is noticed by the tier within one alive check, about
 15 s, from Google's own word (``tiers/gce.py`` ``GceBox.reclaim_signal``: the zone's ``compute.instances.preempted``
 operation on it, else a Spot machine Google lists stopping or no more that this process never deleted), and the
@@ -237,13 +244,29 @@ until it holds one per item. While any item is not yet on a machine, the open ca
 machines for the call, ``RENDER_MACHINES_BUSY`` while no machine is coming (a shared op's items wait for a seat to
 free; any other op's for a unit).
 
+Side pool. A host may give the engine a second pool of small machines (``side``; Cloudflare's, ``tiers/cloudflare.py``),
+off unless the deploy names how many may run at once. A plain call that fits it (``_side_room``: no hold, world, session
+or warm state, a CPU op whose declared share and inputs fit the pool's machine and whose image proved it) starts there
+first while it has a machine free, on a machine of its own, holding no unit, so it never counts against ``C``. A start
+the pool refuses made nothing: the call takes its usual place in the line and runs on the usual machines, and the pool
+rests. After a start whose outcome is unknown, or one that failed once its machine was up, the pool rests too and the call
+goes on on the usual machines as after a lost attempt (``_side_start_failed``). A film's
+steps, and sessions never go there. An item of a shared CPU batch (``_assign_side_items``) may go there too when it fits
+the pool's machine and cap; if its attempt there fails or is refused, it returns to its parent call's Azure seats
+(``_rejoin_parent_or_line``). A caller's own script (``light.MEASURED_OPS``) declares a whole
+machine, so it goes there only once the same file has run for the same caller (tenant and scope) and was measured small each time
+(``_scripts``, 25 Dec 2026). An attempt there that is lost, taken back or does not succeed, for whatever reason,
+is recorded on the call and never charged, since the small machine may be the cause; the call stands
+in line in its old place, its hour there counted from then, and goes on on the usual machines with their full number of
+attempts, each under slots of its own. A restart changes none of this. A script that ended so never goes there again.
+
 Machines. A shared op's call runs on machines it holds, never one machine an item. For a call with items, the
 machines it needs are decided from seats before any is asked for, ceil(open items / ``seats``) and never more than
 the units it holds, and all of them are asked for at the same instant in the background (``tier.prepare``), an idle
 machine of the same tenant, scope, image and class (below) taken first. An item takes a seat on the least loaded
 machine of its call that is up (then the oldest), up to the op's ``seats``, as soon as one is up: no machine beyond
 those is coming, so nothing waits for one (11-13: four machines were started for eight encodes that fit on two,
-and the items waited for them). When an item ends, its
+and the items waited for them). On Azure a one-seat row's batch does the same (``_uses_lazy_maker``). When an item ends, its
 machine takes the call's next waiting item at once, so a machine is never deleted and made again while its call has
 items waiting. Once no item waits, creates Azure is still refusing are given up (``prepare``'s ``stop``), and a
 machine that arrives, or frees, with no item waiting leaves the call at once. A plain call of a shared op first takes an
@@ -265,7 +288,10 @@ its create and the 3 s egress probe every time, since the machine had been delet
 else): it holds no unit and is billed to no call (its idle seconds
 and calls are on its ``worker`` ledger row, ``machine``), at most ``MACHINE_IDLE_MAX`` idle per tenant and scope, and
 it is the first thing deleted when Azure refuses any caller a create (one idle machine, else one idle state, at a time while refusals go on; never a tree op's warm worker; and a
-machine that frees within ``REFUSED_RECENT_S`` of a refusal is deleted, not kept) or when ``C`` runs short. The
+machine that frees within ``REFUSED_RECENT_S`` of a refusal is deleted, not kept) or when ``C`` runs short. A machine
+a call in line could run on is not deleted for a refusal, nor when a batch gives it up for the line: the first such call
+granted a unit takes it in that same step (``_claim_idle``, 21 Dec 2026), and it goes only when ``C`` needs its room for
+another scope's call. The
 sandbox's own 300 s suspend and 300 s auto-delete are the backstop for an engine that restarted or scaled to zero.
 Provider capacity refusals. A create the tier refuses for capacity
 or rate (``tiers.base.CreateRefused``, given up by the tier at once) is never a job failure and counts no attempt. A
@@ -291,10 +317,15 @@ holds its unit, and the sweep deletes the rest.
 Meters. The ledger records machine utilization and compute as a share of caller wait time. Every ACA machine's
 ``worker`` ledger row, written when the engine deletes it, carries
 ``usage {sandbox_id, cores, on_s, busy_core_s}``: its cores, the seconds from its create to its delete, and the CPU
-seconds its calls measured (their ``cpu_s``, from the worker's children rusage). For any window, utilization = the
+seconds its calls measured (their ``cpu_s``, from the worker's children rusage). A big VM is paid from the moment it is
+asked for, so its start is in ``on_s`` and named beside it (``start_s``), and one that never took a call has a row of
+its own (``unused``, why). A warm state's resident process
+outlives its calls, so no call measures it: its ``busy_core_s`` is its machine's processor seconds read as its last call
+ended, its load included. For any window, utilization = the
 sum of ``busy_core_s`` over the sum of ``cores x on_s`` of the machines that ended in it; ``load()`` (``/health``)
 reports it for the last ``UTILIZATION_WINDOW_S``. Per job: a settled call's ``meters`` add ``op_s``, ``cores``
-(``cpu_s / op_s``), ``machine_share`` (``cores`` over its machine's), ``compute_s`` (the seconds at least one of its
+(``cpu_s / op_s``), ``machine_share`` (``cores`` over those of the machine it ran on), ``held_cores`` and ``core_share`` (the
+cores its seat sets aside, and how much of them it used), ``memory_peak_gib`` and ``cores_peak`` (the most at once, over ten seconds) where the machine could say, ``compute_s`` (the seconds at least one of its
 ops ran), ``wait_s`` (accept to settle in the engine) and ``compute_share_of_wall`` (``compute_s / wait_s``). They pull
 against each other when calls share cores, so both are shown side by side.
 
@@ -421,15 +452,17 @@ from typing import Any, Callable, Iterator, Mapping, Sequence
 
 from .ops import (CPU_SEAT_UNITS, GPU_MACHINES, MACHINE_TYPES, OPS, PUBLIC_VIDEO, RUNS_CALLER_CODE, OpSpec, check_consent_bytes,
                   consent_requirement, cpu_seat_units, effective_cpu_seats, egress_hosts, gpu_bound, gpu_seat_vram_gib,
-                  image_carries_of, reuses, shares)
-from .weightsets import NotMirrored
-from .protocol import (KEEP_WARM_MAX_S, KEEP_WARM_S, LINE_MAX_S, OUTPUT_MAX_BYTES, PRIORITIES, TRAINING, SCENE_ACTIONS, SESSION_FAMILIES, BLENDER_SESSION_DEFAULT_MEMORY_GIB, CarriedCall, Input, RenderCall, RenderRefusal, RenderResult,
+                  image_carries_of, reuses, shares, takes_whole)
+from .weightsets import NotMirrored, uses_mirrored_weights
+from .protocol import (KEEP_DIR, finished_file, KEEP_WARM_MAX_S, KEEP_WARM_S, LINE_MAX_S, OUTPUT_MAX_BYTES, PRIORITIES, TRAINING, SCENE_ACTIONS, SESSION_FAMILIES, BLENDER_SESSION_DEFAULT_MEMORY_GIB, CarriedCall, Input, RenderCall, RenderRefusal, RenderResult,
                        SHA256_RE, SessionOpen, SessionRecord, Tenant, WorkerCall, WorkerResult, WorkerSession, WorldLoad,
                        TERMINAL_STATES, UPLOAD_DEFAULT_SCOPE, canonical_sha256, egress_triple, inputs_sha256, is_error_code, iso, joined,
                        request_sha256, unix_of, upload_scope)
-from .tiers.base import SHARED_DELETE_S, CreateRefused, Slot, TierHandle, batch_job_record
+from .utilization import resolve_vcpus_from_handle
+from .tiers.pool import ASKS, LARGE_CORES, is_berth
+from .tiers.base import SHARED_DELETE_S, CreateRefused, Slot, TierHandle, TierState, batch_job_record
 from .lease import LedgerFenced, SKEW_S
-from . import run_record
+from . import light, run_record
 from .world import scope_of, touched
 
 #: A call's polls start at most this often. On ACA each poll is the worker's heartbeat, a 25 s long-poll exec that
@@ -437,8 +470,9 @@ from .world import scope_of, touched
 #: (it was up to about 20 s late with a 5 s exec and this pause); a poll that returns sooner (a Batch REST read, a
 #: failed exec) waits out the rest of the interval.
 POLL_INTERVAL_S = 15
-#: Default worker-unit cap when an adapter supplies none.
-MACHINES = 3
+#: The 16-core sandboxes run at once on Azure, and the default cap when an adapter supplies none: six (approved 17 Nov 2026; three
+#: until 22 Dec 2026). On 20 Dec 2026 eight ran at once. A create Azure refuses puts its call back in line (``CreateRefused``).
+MACHINES = 6
 #: Maximum session slots per host by host memory class (standard < 128 GiB, large >= 128 GiB) and the memory
 #: reserved for the host itself.
 SLOTS_MAX = 8
@@ -453,6 +487,13 @@ SESSION_PRESSURE_IDLE_S = 45
 CALLS_AT_ONCE = MACHINES * max(4, *(spec.seats for spec in OPS.values()))
 #: A batch whose completed pieces average more than this many seconds is long for the express rule.
 EXPRESS_PIECE_S = 120
+#: Why a call in line took no unit at a serve of the line (``_line_hold``), the keys of a row's ``held``: Azure
+#: refused its create and it waits out the pause; no unit of the pool is free (``_grant``'s ``RENDER_CAPACITY_FULL``,
+#: or none left over); its tenant's ``max_running`` is reached; another refusal of ``_grant``; another workspace waits
+#: and this one holds its fair share; the express rule keeps the last free machine for a short job; or it could take
+#: one but stands behind a call ahead of it in line.
+HOLD_REASONS = ("AZURE_BACKOFF", "POOL_FULL", "RENDER_TENANT_BUSY", "REFUSED", "FAIR_SHARE", "EXPRESS",
+                "AHEAD_IN_LINE")
 #: The rule is off from this many machines up: with six, fair share alone keeps a machine near for short work.
 EXPRESS_BELOW = 6
 #: Suggested wait before the caller retries a capacity refusal.
@@ -483,12 +524,36 @@ REFUSAL_WINDOW_S = 300
 #: The worker kills its op at the wall and still uploads the log and ``result.json``; the dispatcher cancels a worker
 #: that has shown no exit this long after the wall.
 WALL_GRACE_S = 120
+#: A poll or a session's state read that has not answered in this long is left behind and asked again. An honest one
+#: answers within 330 s (a mailbox exec's own limit, ``tiers/gce.py``), and a machine no command reaches for 600 s turns
+#: itself off (``WORKER_SUSPEND_S + SHARED_DELETE_S``), so this stands between the two.
+POLL_ANSWER_S = 420
+#: How long a start may take to answer (``_submit_answered``): on a machine that is already up ``POLL_ANSWER_S``, on one it
+#: makes this or the tier's ``lead_s``, whichever is longer. A cancelled call waits only ``START_CANCEL_S`` more for it,
+#: so a machine about to come up is taken down by the usual path. 22 Dec 2026: a start whose first command was never sent
+#: held its call ``running`` with no machine; the wall and the cancel are read only once a call has its handle.
+START_ANSWER_S = 900
+START_CANCEL_S = 30
+#: A cancelled call that is still open after this long is ended from outside its own run (``_end_cancelled``): past the
+#: ``POLL_ANSWER_S`` an honest answer may take. 24 Dec 2026: a call was cancelled five minutes in, its machine was deleted, and
+#: it stayed ``running`` for 39 hours, until a restart; no engine update can begin while a call is open.
+CANCEL_ENDS_S = 600
+#: What a settling call gives its tier to let the machine go and to read its meters, each: then it settles without them.
+SETTLE_ANSWER_S = 180
+#: The least time a poll gets when the call's wall is near or past.
+POLL_LEAST_S = 30
 #: ``UNKNOWN_OUTCOME``: started, no readable result by ``wall_s + 300``.
 RESULT_GRACE_S = 300
 #: Links and slots outlive the tier's lead and the op's wall by this margin.
 LINK_MARGIN_S = 300
 WAIT_MAX_S = 180
 MAX_ATTEMPTS = 2
+#: How many callers' scripts the engine remembers at once (``Dispatcher._scripts``).
+SCRIPTS_MAX = 20_000
+#: Reads of an exited side attempt's result, a poll apart, before it counts as one that left none.
+SIDE_RESULT_READS = 3
+#: Side-pool refusal codes indicating transient/infra failures worth resting the pool; caller errors never rest it.
+SIDE_REST_CODES = frozenset({"WORKER_CREATE_FAILED", "UNKNOWN_OUTCOME", "EGRESS_POLICY_UNVERIFIED"})
 #: A call whose machine the provider took back (``reclaimed``: a Google Spot machine preempted) is taken over on a new
 #: machine up to this many attempts in all (module docstring, Attempts); a lost one keeps ``MAX_ATTEMPTS``.
 RECLAIM_ATTEMPTS = 3
@@ -501,7 +566,7 @@ WARM_IDLE_MAX = 4
 WARM_TTL_S = 1500
 #: A warm state (module docstring, Warm states) is offered to a new call this long after its last call settled, then
 #: deleted, unless a call set its own ``limits.keep_warm_s`` (0 to ``protocol.KEEP_WARM_MAX_S``): the default keep,
-#: 60 s (360 s until 1 Dec 2026), so a default state is deleted before it is ever read while idle.
+#: 15 s (60 s until 21 Dec 2026, 360 s until 1 Dec 2026), so a default state is deleted before it is ever read while idle.
 STATE_TTL_S = KEEP_WARM_S
 #: An idle state kept longer than this is read (one ``session_state`` exec, which also resets the sandbox's 300 s
 #: suspend clock) this often while it waits, so a kept state is never resumed from a suspend, and one that stopped
@@ -524,10 +589,12 @@ STATE_LOAD_POLL_S = 1.0
 #: 42.4% of the core time paid with every machine held 45 s (5 runs, 14 Nov) and 80.2% when the machines were deleted
 #: as they freed (1 run, 17 Nov) (measured in our own render experiments, Nov 2026). From 17 to 21 Nov a machine was
 #: held only while its scope ran another call, and every sequential call paid a create and the 3 s egress probe (21 Nov,
-#: 10 of 10 calls 2 s apart on new machines), so the hold was kept short instead. 8 s since 19 Dec: that day 391 held
-#: sandboxes were taken again 58 times, 43 of them within 8 s; each saved about 5.3 s, and the misses idled 3,059 s at Google's
-#: 12 to 35 s, which Azure's machines had taken over, against 2,194 s at 8 s. An idle machine holds no unit and is the first thing deleted when a create needs its room (``_trim_warm``).
-MACHINE_IDLE_S = 8
+#: 10 of 10 calls 2 s apart on new machines), so the hold was kept short instead. 8 s since 19 Dec (391 held sandboxes taken
+#: again 58 times, 43 within 8 s). 5 s since 27 Dec 2026: over 48 h of live ``ACA 3XL`` sandboxes (1,920 machines, 815 reuses)
+#: reusing saved ~3.0 s of egress probe while 8 s idled 17,572 s (~$179/mo), so 5 s keeps ~82% of reuses (nearly all
+#: Blender/physics <= 5 s) while cutting idle linger by ~34% (~$58/mo net; pooled big VMs use ``pool.Rules.hold_s`` instead).
+#: An idle machine holds no unit and is the first thing deleted when a create needs its room (``_trim_warm``).
+MACHINE_IDLE_S = 5
 #: Wave-aware asymmetric idle hold for cold-boot machines (GCE): keep an unproven first-shot VM briefly
 #: (``GCE_IDLE_FIRST_S``), scale one proven multi-call wave survivor's hold proportionally to its measured active op
 #: time between ``GCE_IDLE_TAIL_MIN_S`` and ``GCE_IDLE_TAIL_S`` (``GCE_IDLE_WORK_RATIO``), and drain excess idle burst
@@ -575,6 +642,58 @@ AZURE_FULL_FRESH_S = 60
 SESSION_FULL_TRIES = 2
 #: The programs whose last measured work is remembered (``_note_work``).
 WORK_SEEN_MAX = 2000
+#: A program is edited between runs, and each edit was a program the engine had never seen: 29 long renders of a sample of 305
+#: (21 to 25 Dec 2026) ran on sandboxes, a quarter of its cost, and a sandbox does the same work for about 2.5 times the
+#: money of a big VM. So a program with no measure of its own goes by its series: the caller's (tenant and scope) last
+#: runs of a file of that name, how each came out against the row's own estimate. The middle one of the last
+#: ``SERIES_KEPT`` speaks, once there are ``SERIES_LEAST``.
+SERIES_KEPT, SERIES_LEAST = 5, 2
+#: A program with neither a measure nor a series is guessed at this share of the time its caller allows it, and never under the
+#: row's figure. Of 4,413 sandbox.run machines (21 to 26 Dec 2026) those allowed 600 s worked 16 s at the median, 900 s
+#: included 73 calls >= 150 s ($32.36/4.55d on sandboxes), 1,800 s 155, 2,400 s 575 and 3,600 s 1,075. At 0.17, wall >= 900 s
+#: clears HEAVY_S (150 s) while wall 600 s stays at 102 s on sandboxes (only 3.3% ran >= 150 s).
+LIMIT_WORK_SHARE = 0.17
+#: What a job needs of a shared big VM (``_need``) is said by the last ``NEED_KEPT`` runs of its program, else of its series, else, for an
+#: op of our own code, of the op, once ``NEED_OP_LEAST`` have run. Its memory gets a quarter and ``NEED_SPARE_GIB`` on top. One that took over
+#: ``NEED_NEAR_WALL`` of its time limit alone **and** used at least ``NEED_NEAR_WALL_CORES`` (half a machine), or over ``NEED_CLOSE_WALL``
+#: of its limit using at least half that, is said to need every core, which is the most weight against its neighbours; low-CPU I/O or
+#: single-thread runs near their wall keep their measured core count instead of locking 30 idle cores alone (27 Dec 2026).
+NEED_KEPT, NEED_OP_LEAST, NEED_SPARE_GIB, NEED_NEAR_WALL = 3, 3, 1.0, 0.5
+NEED_NEAR_WALL_CORES, NEED_CLOSE_WALL = 16.0, 0.85
+#: A machine several small calls share, as one job beside others: cores, GiB.
+SEATS_NEED = (8.0, 24.0)
+#: Default memory reservation (GiB) for unseen whole-machine jobs before any run is measured; ``sandbox.run`` and unprofiled
+#: ops inherit ``Rules.gib`` (e.g. 34 GiB under Stage 1) so unseen ``sandbox.run`` stays OOM-free while lighter ops pack.
+OP_DEFAULT_GIB: dict[str, float] = {
+    "blender.render": 6.0,
+    "physics.run": 6.0,
+    "fluid.sph": 4.0,
+    "video.frames": 4.0,
+    "media.evidence": 4.0,
+    "audio.process": 4.0,
+    "robot.move": 4.0,
+    "env.rollout": 4.0,
+    "structure.collapse": 4.0,
+}
+#: A job that ran out of memory beside others is run again alone, once, when it ended inside this part of its time limit: its
+#: caller stops waiting one limit after the start.
+RERUN_ALONE = 0.5
+#: The memory a job surely has on a big VM of its own: a job that ran out below it beside others would not have alone.
+ALONE_GIB = 110.0
+#: What one core of a big VM does in a second, in seconds of a sandbox's core (19 Dec 2026, the glass scene: 144.5 s on 16
+#: cores, 50.5 s on 32). A run measured there is counted as what a sandbox would have worked, or a program that fits a VM
+#: well would read as light and go back to a sandbox.
+CORE_SPEED = {
+    "f16ads_v7": 1.43,
+    "f32ads_v7": 1.43,
+    "f64ads_v7": 1.43,
+    "f16als_v7": 1.43,
+    "f32als_v7": 1.43,
+    "f16alds_v7": 1.43,
+    "f32alds_v7": 1.43,
+}
+#: A previs scene larger than this is not read before its machine is chosen (``previs_work_s``).
+SCENE_READ_MAX = 1024 * 1024
 #: The window ``load()`` reports utilization over (module docstring, Meters).
 UTILIZATION_WINDOW_S = 3600
 #: A worker made ahead of a call (``prepare_worker``) that no call took this long after it was asked for is deleted:
@@ -689,6 +808,11 @@ class CapacityRefusal(RenderRefusal):
     def answer(self) -> dict[str, Any]:
         return {"error": self.doc(), "retry_after_s": self.retry_after_s, "running": self.running,
                 "capacity": self.capacity}
+
+
+class NoUnitFree(RenderRefusal):
+    """An accepted call lost the machine it rode, held no unit of its own and found none free (``_take_unit``): never
+    its end, it stands in line again."""
 
 
 class BusyRefusal(RenderRefusal):
@@ -993,6 +1117,10 @@ class LedgerFiles:
         """A ``concurrent.futures.Future`` done once append ``seq`` (every append so far, by default) is on disk,
         failed with the write's error when it could not be written."""
         future: Future = Future()
+        # Nobody can cancel it: a request whose client had gone cancelled its own waiter here (``settled``), the commit
+        # stopped at that one, and the acts behind it in the same commit were never released (21 Dec 2026: the polls of
+        # four running calls never came back, and one call read ``running`` 36 minutes after its machine was gone).
+        future.set_running_or_notify_cancel()
         with self._queue:
             seq = self._written if seq is None else seq
             if seq <= self._durable:
@@ -1041,6 +1169,29 @@ class _Unwritten(Exception):
     def __init__(self, durable: int | None, written: int, error: BaseException) -> None:
         super().__init__(str(error))
         self.durable, self.written, self.error = durable, written, error
+
+
+def previs_work_s(doc: Mapping[str, Any], params: Mapping[str, Any]) -> float:
+    """The seconds a ``previs.render`` call works on one 3XL sandbox: 6 to begin, then each frame it draws by its pixels
+    and samples. Measured 23 Dec 2026 on tier ``built``, a kitchen at 1080x1920: 25 s for one frame at 24 samples and 19.1
+    for each further one; 12 samples took 0.68 of that on a big VM. ``lit`` agrees (film 3: 240 frames at 960x540 in 954 to
+    1,011 s, 1,150 by this); ``clay`` and ``fast`` are not measured and are counted by their samples alike. The frames are
+    ``worker/previs.py``'s ``prepare``'s: every one, or each shot's first, middle and last, and those the call names.
+    ``guides`` draws every frame of every shot once more at the same size and samples; a shot that stands still draws
+    fewer, which is not looked for here: it counts too much, never too little."""
+    wide, high = doc.get("resolution") or (960, 540)
+    render, named, count = params.get("render") or "keys", {int(f) for f in params.get("frames") or ()}, 0
+    for shot in doc["shots"]:
+        first, last = int(shot["frame_in"]), int(shot["frame_out"])
+        inside = {f for f in named if first <= f <= last}
+        if render == "all":
+            count += max(0, last - first + 1)
+        else:
+            count += len(inside | ({first, (first + last) // 2, last} if render == "keys" else set()))
+        if params.get("guides"):
+            count += max(0, last - first + 1)
+    samples = params.get("samples") or {"clay": 8, "fast": 16}.get(str(params.get("tier") or "clay"), 24)
+    return round(6 + count * wide * high / 1e6 * (3.35 + 0.244 * samples), 1)
 
 
 class AfterLedger(ThreadPoolExecutor):
@@ -1315,6 +1466,8 @@ class _Call:
     #: last create that failed outright, and how many did.
     machine: str | None = None
     machine_ref: str | None = None
+    #: The seconds its scene file says it will work, where the row's params cannot tell (``_read_scene_work``).
+    scene_work: float | None = None
     machines_made: int = 0
     create_error: dict[str, Any] | None = None
     create_failures: int = 0
@@ -1327,6 +1480,11 @@ class _Call:
     retry_at: float | None = None
     full_since: float | None = None
     cancel_requested: bool = False
+    #: The side pool (module docstring, Side pool): this plain call starts on a machine of its own there, holding no
+    #: unit; a start the side pool refuses clears it, and the call takes its place in the line for the usual machines.
+    side: bool = False
+    #: True while this child holds one unit from its non-shared parent's ``on_units`` count (memory only).
+    holds_parent_unit: bool = False
     #: The line (module docstring, Admission): whether the call waits there for its first unit, since when, and its
     #: place in arrival order (every accepted call has one, so a running call wanting another unit is ordered too);
     #: and how many of a batch's items wait for a unit now (``_run_items``).
@@ -1334,6 +1492,10 @@ class _Call:
     line_since: float | None = None
     seq: int = 0
     unit_waiters: int = 0
+    #: Why the call has stood in line for a unit, in seconds by reason (``HOLD_REASONS``), and the reason found at the
+    #: line's last serve with since when (module docstring, Why a call waited). Memory only, written on its rows.
+    held: dict[str, float] = field(default_factory=dict)
+    hold: tuple[str, float] | None = None
     links: dict[str, tuple[str, str]] = field(default_factory=dict)
     done: asyncio.Event = field(default_factory=asyncio.Event)
     wake: asyncio.Event = field(default_factory=asyncio.Event)
@@ -1467,8 +1629,9 @@ class _Warm:
     #: Its call gives it back once its items on it end, and seats no new one there (fair share, module docstring,
     #: Admission): its tenant and scope hold more than their share while another waits in line.
     draining: bool = False
-    #: The CPU seconds its calls measured (their ``cpu_s``), which its ledger row keeps as ``usage.busy_core_s``.
-    busy_core_s: float = 0.0
+    #: The CPU seconds its calls measured (their ``cpu_s``), which its ledger row keeps as ``usage.busy_core_s``; for a
+    #: state, its machine's processor seconds as its last call ended, None while none was read (``_settle_warm``).
+    busy_core_s: float | None = 0.0
 
     @property
     def ttl(self) -> float:
@@ -1662,6 +1825,15 @@ def failure_with_reason(op: str, error: Mapping[str, Any] | None) -> dict[str, A
     message = str(error.get("message") or "").strip()
     return {**error, "code": code, "message": message or f"{op} stopped {code} and its worker named no reason"}
 
+def _ended_cleanly(state: dict[str, Any] | None) -> bool:
+    """Whether a session's server ended by itself, not lost: exit 0, or its own ``{state: ended, reason}``
+    (``session_server._end``), which it writes a moment before its process, and so its exit code, is gone."""
+    if state is None or state.get("state") != "ended" or state.get("error"):
+        return False
+    code = state.get("exit_code")
+    return str(code) == "0" if code is not None else bool(state.get("reason"))
+
+
 class Dispatcher:
     def __init__(self, tiers: Mapping[str, Any], staging: Any, ledger: Ledger, ops: Mapping[str, OpSpec], *,
                  tenants: Mapping[str, Tenant], images: Mapping[str, str], max_workers: int = MACHINES,
@@ -1670,8 +1842,15 @@ class Dispatcher:
                  poll_interval_s: float = POLL_INTERVAL_S, library: Any = None, worlds: Any = None,
                  carries: Callable[[str], Mapping[str, Any]] = image_carries_of, leases: Any = None,
                  peers: Any = None, training_usd_h: float | None = None,
-                 unit_usd_h: Callable[[str], float | None] | None = None, weights: Any = None) -> None:
+                 unit_usd_h: Callable[[str], float | None] | None = None, weights: Any = None,
+                 side: Any = None) -> None:
         self.tiers, self.staging, self.ledger, self.ops = dict(tiers), staging, ledger, dict(ops)
+        #: The side pool (module docstring, Side pool), or None: ``machines`` (how many may run at once), ``fits(spec,
+        #: call, hosts, gib, past)``, ``resting()`` and ``label``, the worker labels that send a machine there.
+        self.side = side
+        #: The most each caller's own script has used (``light.Past``), by the caller and the script's sha256, over the
+        #: finished calls this engine still holds when it started and every one since.
+        self._scripts: dict[tuple[str, str], light.Past] = {}
         #: The engine's weights store (``weightsets.WeightStore``), or None: ``links(op, ttl_s)`` gives the worker's
         #: call a fresh read link for each file of the sets the op needs. The engine sets it when it was not given.
         self.weights = weights
@@ -1704,6 +1883,11 @@ class Dispatcher:
         self._gone_over: dict[str, str] = {}
         #: The bound on a resumed start (``_resumed_start_s``); None reads it from the tier.
         self.resume_start_s: float | None = None
+        self.poll_answer_s: float = POLL_ANSWER_S
+        self.start_answer_s: float = START_ANSWER_S
+        self.start_cancel_s: float = START_CANCEL_S
+        self.cancel_ends_s: float = CANCEL_ENDS_S
+        self.settle_answer_s: float = SETTLE_ANSWER_S
         self.tenants = {t.name: t for t in tenants.values()}
         self.images, self.clock, self.poll_interval_s = dict(images), clock, poll_interval_s
         self.max_workers = max_workers
@@ -1764,6 +1948,11 @@ class Dispatcher:
         self._usage: list[tuple[float, dict[str, Any]]] = []
         #: What the last measured run of a program took (``_note_work``), by tenant, op and the program's bytes.
         self._work_seen: dict[tuple[str, ...], float] = {}
+        self._series_seen: dict[tuple[str, ...], tuple[float, ...]] = {}   # ``SERIES_KEPT``
+        #: The shared big VMs' rules (``tiers/pool.Rules``), read at each start: None where the engine has none. Set by the gateway.
+        self.pool_rules: Callable[[], Any] | None = None
+        #: What each program, series or op used alone: (cores of a big VM, GiB or None, seconds) of its last runs (``NEED_KEPT``).
+        self._needs_seen: dict[tuple[str, ...], tuple[tuple[float, float | None, float], ...]] = {}
         if "aca" in self.tiers:
             self.tiers["aca"].on_refused = self._refused_from_tier
 
@@ -1829,13 +2018,17 @@ class Dispatcher:
         """A deleted ACA machine's ``usage`` (module docstring, Meters): its cores, the seconds from create to delete,
         and the CPU seconds its calls measured; noted for ``utilization``. None while it is not deleted."""
         tier = self._tier_of(handle)
-        cores = tier.size(spec_cls).get("vcpu") if tier is not None else None
+        cores = resolve_vcpus_from_handle(handle, tier.size(spec_cls).get("vcpu") if tier is not None else None)
         if handle.tier == "batch" or handle.deleted_at is None or handle.created_at is None or not cores:
             return None
         if any(noted.get("sandbox_id") == handle.ref for _, noted in self._usage):
             return None   # this machine's end is counted once
-        row = {"sandbox_id": handle.ref, "cores": cores, "on_s": round(max(0.0, handle.deleted_at - handle.created_at), 3),
-               "busy_core_s": round(busy_core_s or 0.0, 3)}
+        if is_berth(str(handle.ref)):
+            return None   # one of several jobs on its machine, whose one row says it all (``berths.PooledVms``)
+        start_s = max(0.0, handle.created_at - float(handle.data.get("asked_at") or handle.created_at))
+        row = {"sandbox_id": handle.ref, "cores": cores,
+               "on_s": round(max(0.0, handle.deleted_at - handle.created_at) + start_s, 3),
+               "busy_core_s": round(busy_core_s or 0.0, 3), **({"start_s": round(start_s, 3)} if start_s else {})}
         self._usage.append((handle.deleted_at, row))
         return row
 
@@ -1896,7 +2089,11 @@ class Dispatcher:
         rec = self._read(call_id)
         result = rec.result
         if not result.terminal:
-            return _replace(result, waiting=self._waiting(rec)) if call_id in self._calls else result
+            if call_id not in self._calls:
+                return result
+            # the item rows are kept as items settle; between settles the rest are read as they are now
+            items = self._item_rows(rec) if rec.children else result.items
+            return _replace(result, waiting=self._waiting(rec), items=items)
         if not (rec.grants or rec.children):   # a CPU batch's parent holds no grants itself
             return result
         children = [self._read_or_none(item.get("call_id")) for item in result.items]
@@ -2272,7 +2469,7 @@ class Dispatcher:
         if self._shares(rec):
             if rec.create_failures >= MACHINE_CREATE_TRIES or not self._waiting_items(rec):
                 return False
-            open_items = sum(1 for c in rec.children if not self._calls[c].result.terminal)
+            open_items = sum(1 for c in rec.children if not self._calls[c].result.terminal and not self._calls[c].side)
             needed = self._batch_machines_needed(self.ops[rec.call.op], rec.call, open_items)
             return len(self._call_machines(rec)) >= rec.units and rec.units < needed
         return rec.unit_waiters > rec.units - rec.on_units and rec.units < self._units_wanted(rec)
@@ -2283,7 +2480,7 @@ class Dispatcher:
         more machines than the shared call did."""
         spec = self.ops[rec.call.op]
         if shares(spec, rec.call.hold_s) and self._on_states(rec):
-            open_items = sum(1 for c in rec.children if not self._calls[c].result.terminal)
+            open_items = sum(1 for c in rec.children if not self._calls[c].result.terminal and not self._calls[c].side)
             return self._machines_needed(spec, open_items)
         return len(rec.children)
 
@@ -2335,26 +2532,89 @@ class Dispatcher:
                     lined: Mapping[tuple[str, str | None], int]) -> bool:
         """One unit for this call now if the pool and its fair share allow it, with its ledger row (a call leaving the
         line says so on the row, so a restart never puts it back). A call waiting out Azure's refusal of its create
-        (``_backing_off``) takes none yet and keeps its place. A session host in line takes its unit by
+        (``_backing_off``) takes none yet and keeps its place, unless an idle machine it can run on is up, which it then
+        takes with the unit (``_claim_idle``). A session host in line takes its unit by
         ``_host_grant``."""
         if isinstance(rec, _Host):
             return self._host_grant(rec, units, lined)
-        if self._backing_off(rec):
-            return False
-        try:
-            free = self._grant(self._tenant(rec.tenant), self.ops[rec.call.op], rec.call.priority, 1, record=False)
-        except RenderRefusal:
-            return False
-        key = self._scope_key(rec)
-        if free < 1 or (self._others_in(lined, key) and units.get(key, 0) + 1 > self._share_cap(rec.call.priority)):
-            return False
-        if self._express_holds(rec):
+        if self._line_hold(rec, units, lined) is not None:
             return False
         rec.units += 1
         rec.lined = False
+        self._claim_idle(rec)
+        self._held_until_now(rec)
         self._hold(rec.call_id, rec.call.priority, rec.tenant, rec.units, rec.gpu)
         self.ledger.append({**self._call_row(rec), "units": rec.units})
         return True
+
+    def _may_claim(self, rec: _Call) -> bool:
+        """Whether a call in line would run on an idle machine if one fits: a plain shared call on no machine yet, or a
+        shared call with items waiting; never one whose worker must be its own (training, reclaimed too often)."""
+        return (self._shares(rec) and rec.machine is None and rec.call.priority != TRAINING
+                and self._reclaims(rec) < RECLAIMS_TO_ON_DEMAND and (not rec.children or bool(self._waiting_items(rec))))
+
+    def _claim_idle(self, rec: _Call) -> None:
+        """A call that leaves the line with a unit takes an idle machine it can run on in the same step, as a call that
+        never stood in line does at its submit: until it started, the machine counted beside its unit, over ``C``, and
+        the next trim deleted it (21 Dec 2026: all 85 machines freed in 20 minutes of a full line were deleted, nearly
+        all within 12 ms, and 21 calls of the same workspace then waited 817 s for new ones)."""
+        if not self._may_claim(rec) or (rec.children and len(self._call_machines(rec)) >= rec.units):
+            return
+        spec = self.ops[rec.call.op]
+        warm = self._take_idle_machine(rec, spec, owner=rec.call_id)
+        if warm is not None and not rec.children:   # a batch's waiting items take its seats themselves (``_seat``)
+            self._add_rider(warm, rec, spec)
+            rec.machine = warm.name
+            rec.result = _replace(rec.result, worker={**rec.result.worker, "reused": True})
+
+    def _line_wants(self, warm: _Warm, *, but: _Call | None = None) -> bool:
+        """Whether a call in line, other than ``but``, could run on this idle machine."""
+        return any(rec is not but and self._wants_unit(rec) and self._may_claim(rec)
+                   and self._fits_idle(warm, rec.tenant, rec.call, self.ops[rec.call.op], rec=rec) for rec in self._open_calls())
+
+    def _line_hold(self, rec: _Call, units: Mapping[tuple[str, str | None], int],
+                   lined: Mapping[tuple[str, str | None], int]) -> str | None:
+        """Why this call in line may not take a unit now (one of ``HOLD_REASONS``), or None when it may. The one
+        decision ``_line_grant`` follows; it reads and changes nothing."""
+        if self._backing_off(rec) and not (   # an idle machine needs no create, so its wait does not hold it
+                self._may_claim(rec) and self._idle_machine(rec.tenant, rec.call, self.ops[rec.call.op], rec=rec) is not None):
+            return "AZURE_BACKOFF"
+        try:
+            free = self._grant(self._tenant(rec.tenant), self.ops[rec.call.op], rec.call.priority, 1, record=False)
+        except RenderRefusal as refusal:
+            code = getattr(refusal, "code", None)
+            return {"RENDER_CAPACITY_FULL": "POOL_FULL", "RENDER_TENANT_BUSY": "RENDER_TENANT_BUSY"}.get(code, "REFUSED")
+        key = self._scope_key(rec)
+        if free < 1:
+            return "POOL_FULL"
+        if self._others_in(lined, key) and units.get(key, 0) + 1 > self._share_cap(rec.call.priority):
+            return "FAIR_SHARE"
+        if self._express_holds(rec):
+            return "EXPRESS"
+        return None
+
+    def _held_until_now(self, rec: _Call) -> None:
+        """Add the seconds since the line's last serve to the reason it found then (``_note_holds``), and clear it."""
+        if rec.hold is not None:
+            reason, since = rec.hold
+            rec.held[reason] = round(rec.held.get(reason, 0.0) + max(0.0, self.clock() - since), 1)
+            rec.hold = None
+
+    def _note_holds(self, line: Sequence[_Call | _Host], units: Mapping[tuple[str, str | None], int],
+                    lined: Mapping[tuple[str, str | None], int]) -> None:
+        """After a serve of the line, each call still in it notes why it took no unit: the seconds since the last serve
+        go to the reason found then, and the reason found now holds until the next. A call that could take one but
+        stands behind another in line is ``AHEAD_IN_LINE``."""
+        now = self.clock()
+        standing = {rec.call_id for rec in line if isinstance(rec, _Call)}
+        for rec in self._open_calls():
+            if rec.hold is not None and rec.call_id not in standing:   # left the line some other way
+                self._held_until_now(rec)
+        for rec in line:
+            if isinstance(rec, _Host) or rec.result.terminal:
+                continue
+            self._held_until_now(rec)
+            rec.hold = (self._line_hold(rec, units, lined) or "AHEAD_IN_LINE", now)
 
     def _line_seat(self, rec: _Call | _Host) -> bool:
         """A plain shared call in line takes a free seat on its scope's busy machine, as at its submit (``_busy_seat``:
@@ -2370,6 +2630,7 @@ class Dispatcher:
         self._add_rider(seat, rec, spec)
         rec.machine = seat.name
         rec.lined = False
+        self._held_until_now(rec)
         rec.result = _replace(rec.result, worker={**rec.result.worker, "reused": True})
         self.ledger.append(self._call_row(rec))
         return True
@@ -2389,6 +2650,7 @@ class Dispatcher:
             if not any(self._line_grant(rec, units, lined) for rec in line):
                 break
             given = True
+        self._note_holds(line, units, lined)
         self._release_idle_states(line)
         self._reclaim_idle_sessions(line)
         if given and notify:
@@ -2574,6 +2836,8 @@ class Dispatcher:
                 await self._settle(rec, "cancelled", None)
             else:
                 error = self._line_expired() if rec.call.deadline_s is None else self._deadline_passed(rec)
+                if rec.result.attempts:   # it did run once, on a machine that was lost or too small
+                    error["message"] = error["message"].replace("nothing ran and nothing", "nothing")
                 await self._settle_open_items(rec, "failed", error)
                 await self._settle(rec, "failed", error)
             self._room_changed()
@@ -2611,6 +2875,23 @@ class Dispatcher:
                                 f"{expected} s, past its deadline of {call.deadline_s} s; nothing was accepted",
                                 503, details={"expected_wait_s": expected, "ahead": ahead})
 
+    async def _stand_in_line(self, rec: _Call) -> bool:
+        """An accepted plain call without a unit stands in line again in its old place: its arrival, with ``LINE_MAX_S``
+        still counted from its accept. It leaves the machine it was to share and forgets it, on its row too: that one's
+        maker may ask again under the same name, and only a call seated on it anew may run there. True once it holds a
+        unit or a seat; False once it settled."""
+        seated = self._warm.get(rec.machine) if rec.machine is not None else None
+        if seated is not None and seated.shared and rec.call_id in seated.riders:   # cancelled while it still starts
+            self._leave_machine(rec, seated)
+        rec.handle, rec.dispatched_at = None, None
+        rec.machine = rec.machine_ref = None
+        rec.lined = True
+        rec.line_since = rec.line_since or unix_of(rec.result.created_at) or self.clock()
+        rec.result = _replace(rec.result, state="queued", started_at=None,
+                              worker={k: v for k, v in rec.result.worker.items() if k != "reused"})
+        self.ledger.append({**self._call_row(rec), "units": 0})
+        return await self._wait_in_line(rec)
+
     async def _back_in_line(self, rec: _Call, refusal: CreateRefused | None = None) -> bool:
         """Azure refused the call's create for room or rate (``CreateRefused``; module docstring, Machines): nothing
         was made and no attempt is counted. A plain call gives its unit back and stands in line again in its place
@@ -2619,17 +2900,18 @@ class Dispatcher:
         pool counts one machine fewer. True once it holds a unit again; False once it settled (cancelled, or failed
         ``RENDER_CAPACITY_FULL`` after ``LINE_MAX_S``)."""
         parent = self._calls.get(rec.parent) if rec.parent is not None else None
-        self._azure_full(parent or rec, refusal)
+        was_side = rec.side
+        if was_side:   # the side pool made nothing: Azure did not refuse, so its pool counts no machine fewer
+            rec.side = False
+        else:
+            self._azure_full(parent or rec, refusal)
         rec.handle, rec.dispatched_at = None, None
         rec.result = _replace(rec.result, state="queued", started_at=None)
         if parent is None:
-            rec.lined = True
-            rec.line_since = rec.line_since or unix_of(rec.result.created_at) or self.clock()
             if rec.units:
                 rec.units = 0
                 self._free(rec.call_id)
-            self.ledger.append({**self._call_row(rec), "units": 0})
-            return await self._wait_in_line(rec)
+            return await self._stand_in_line(rec)
         rec.full_since = rec.full_since or self.clock()
         self._record(rec)
         if self._shares(parent):
@@ -2650,24 +2932,36 @@ class Dispatcher:
             else:
                 await self._settle(rec, "failed", dict(parent.create_error or self._line_expired()))
             return False
+        return await self._wait_for_parent_unit(parent, rec, since=rec.full_since, give_back_unit=not was_side)
+
+    async def _wait_for_parent_unit(self, parent: _Call, rec: _Call, *, since: float,
+                                    give_back_unit: bool) -> bool:
+        """Wait until ``rec`` holds one Azure pool unit on its non-shared ``parent`` batch (settling ``rec`` if
+        cancelled or ``LINE_MAX_S`` expires). If ``rec.holds_parent_unit`` is True, release that unit first (and return
+        it to the pool when ``give_back_unit`` is True). On True, ``parent.on_units`` was incremented and
+        ``rec.holds_parent_unit`` is True; on False, neither is held."""
         expired = False
+        acquired = False
         async with self._room:
-            parent.on_units -= 1   # ``_run_items`` counts it again when this returns, however it ends
-            if parent.units > parent.on_units:
-                parent.units -= 1
-                if parent.units:
-                    self._hold(parent.call_id, parent.call.priority, parent.tenant, parent.units, parent.gpu)
-                else:
-                    self._held.pop(parent.call_id, None)
-                self.ledger.append({**self._call_row(parent), "units": parent.units})
+            if rec.holds_parent_unit:
+                rec.holds_parent_unit = False
+                parent.on_units -= 1
+                if give_back_unit and parent.units > parent.on_units:
+                    parent.units -= 1
+                    if parent.units:
+                        self._hold(parent.call_id, parent.call.priority, parent.tenant, parent.units, parent.gpu)
+                    else:
+                        self._free(parent.call_id)
+                    self.ledger.append({**self._call_row(parent), "units": parent.units})
             self._room_changed()
             parent.unit_waiters += 1
             try:
                 while not parent.cancel_requested:
                     self._serve_line()
                     if self._item_room(parent):
+                        acquired = not parent.cancel_requested
                         break
-                    if self.clock() - rec.full_since >= LINE_MAX_S:
+                    if self.clock() - since >= LINE_MAX_S:
                         expired = True
                         break
                     try:
@@ -2676,7 +2970,9 @@ class Dispatcher:
                         pass
             finally:
                 parent.unit_waiters -= 1
-                parent.on_units += 1
+                if acquired:
+                    parent.on_units += 1
+                    rec.holds_parent_unit = True
         if parent.cancel_requested:
             await self._settle(rec, "cancelled", None)
             return False
@@ -2685,15 +2981,33 @@ class Dispatcher:
             return False
         return True
 
-    def _give_back(self, rec: _Call) -> None:
+    def _give_back(self, rec: _Call, *, yield_share: bool = True) -> None:
         """Fair share: a call with items whose tenant and scope hold more than their share while another waits in line,
         or that holds more than one unit while a call of its own scope waits holding none, or that is long while no
         machine of its pool is free (``_yields``), gives back a unit its items no longer use (an item just ended), so
-        the first in line, or a short job yet to come, can take it."""
-        if rec.units > rec.on_units and self._yields(rec):
+        the first in line, or a short job yet to come, can take it.
+
+        Whatever the share, a call never holds more units than it has open non-side items (at least one when a non-side
+        item remains, for a session call, or for a joined split capture's join step): a unit whose item ended and has
+        no item left to take it goes back at once. A unit kept for its parked state alone was held after the state's
+        idle keep deleted it (20 Dec 2026: a 9-piece render kept 9 units for 4 minutes after 7 pieces ended and their
+        machines were gone, and two calls of another workspace waited 155 s and 107 s behind it)."""
+        open_items = sum(1 for c in rec.children
+                         if c in self._calls and not self._calls[c].result.terminal and not self._calls[c].side)
+        need_min = (0 if (not open_items and not rec.call.session_id
+                          and not joined(self.ops[rec.call.op], rec.call.items)) else 1)
+        keep = max(need_min, rec.on_units, open_items)
+        if rec.units > keep:
+            rec.units = keep
+        elif yield_share and rec.units > rec.on_units and self._yields(rec):
             rec.units -= 1
+        else:
+            return
+        if rec.units:
             self._hold(rec.call_id, rec.call.priority, rec.tenant, rec.units, rec.gpu)
-            self.ledger.append({**self._call_row(rec), "units": rec.units})
+        else:
+            self._free(rec.call_id)
+        self.ledger.append({**self._call_row(rec), "units": rec.units})
 
     # -- the call lifecycle -------------------------------------------------------------------------------------
 
@@ -2849,11 +3163,12 @@ class Dispatcher:
         plain = (not call.items and reuses(spec, call.hold_s) and not call.session_id
                  and (not gpu_bound(spec, call.params) or self._cold_boot(spec)))
         lineable = self._lineable(spec, call)
+        side = plain and self._side_room(tenant, spec, call)
         # others already in line go first: a new call joins the line behind them (it may still be served at once)
-        line_busy = lineable and bool(self._in_line())
+        line_busy = lineable and bool(self._in_line()) and not side
         # idle first: a plain shared call takes an up, idle machine of its tenant, scope, image and class, any op, with a
         # unit of its own; a refused grant falls back to today's busy seat, so this never adds a refusal (Machines)
-        idle = self._idle_machine(tenant.name, call, spec) if plain and not line_busy else None
+        idle = self._idle_machine(tenant.name, call, spec) if plain and not line_busy and not side else None
         units = 0
         if idle is not None:
             try:
@@ -2861,9 +3176,9 @@ class Dispatcher:
             except CapacityRefusal:
                 idle = None
         # a busy seat holds no unit of its own, so it is taken even while others wait in line
-        seat = self._busy_seat(tenant.name, call, spec) if plain and idle is None else None
+        seat = self._busy_seat(tenant.name, call, spec) if plain and idle is None and not side else None
         lined = False
-        if idle is None and seat is None:
+        if idle is None and seat is None and not side:
             try:
                 self._tenant_room(tenant)
                 if line_busy:
@@ -2884,6 +3199,7 @@ class Dispatcher:
         rec.seq = self._seq
         if lined:
             rec.lined, rec.line_since = True, self.clock()
+        rec.side = side
         if idle is not None:   # claimed now, so a sibling submitted next cannot take it before this call's worker pick
             idle.end_idle(self.clock())
             idle.idle_ttl_s = None
@@ -2915,6 +3231,73 @@ class Dispatcher:
         if running + lined >= tenant.max_running:
             self._refusal("RENDER_TENANT_BUSY", f"tenant {tenant.name} holds {running} render workers and has {lined} "
                           f"calls or session hosts in line, its cap", RETRY_AFTER_S, running + lined, tenant.max_running)
+
+    def _side_running(self) -> int:
+        """Open calls and open batch children currently placed in the side pool (counted against ``side.machines``)."""
+        total = 0
+        for rec in self._open.values():
+            if rec.side:
+                total += 1
+            for child_id in rec.children:
+                child = self._calls.get(child_id)
+                if child is not None and child.side and not child.result.terminal:
+                    total += 1
+        return total
+
+    def _side_room(self, tenant: Tenant, spec: OpSpec, call: RenderCall) -> bool:
+        """Whether a plain call or batch item starts in the side pool (module docstring, Side pool): the pool is named, rests from no
+        refusal and has a machine free, and the call holds nothing a machine keeps (no hold, world, session or warm
+        state), brings no slots of its own (they can be written once, so it could not go on elsewhere), pins no image, runs on a CPU machine and fits the pool's machine and image (``side.fits``)."""
+        side = self.side
+        if side is None or not side.machines or spec.tier != "aca" or call.hold_s or call.world is not None \
+                or call.session_id or call.slots is not None or call.image_id or self._keeps_states(spec, call) or side.resting():
+            return False
+        if self._side_running() >= side.machines:
+            return False
+        try:
+            return bool(side.fits(spec, call, self._hosts(tenant, spec), self._cpu_gib(spec),
+                                  self._scripts.get(self._script_key(tenant.name, call) or ("", ""))))
+        except Exception:  # noqa: BLE001 - a pool that cannot judge takes nothing; the call goes the usual way
+            return False
+
+    @staticmethod
+    def _script_key(tenant: str, call: RenderCall) -> tuple[str, str] | None:
+        """The caller's own script (``light``) or Blender scene+settings signature a call runs, or None. The Runtime
+        sends every workspace's calls as one tenant, so the caller is the tenant and the call's scope."""
+        hashes = {i.name: i.sha256 for i in call.inputs}
+        if call.op in ("blender.render", "blender.preview"):
+            params = call.params or {}
+            scene = {k: hashes[params[k]] for k in ("blend", "script") if isinstance(params.get(k), str) and params[k] in hashes}
+            if not scene:
+                return None
+            fs, fe = params.get("frame_start"), params.get("frame_end")
+            start = fs if isinstance(fs, int) and not isinstance(fs, bool) else 1
+            end = fe if isinstance(fe, int) and not isinstance(fe, bool) else start
+            sig = {"op": call.op, "scene": scene, "engine": str(params.get("engine") or ""),
+                   "samples": params.get("samples"), "w": params.get("resolution_x"), "h": params.get("resolution_y"),
+                   "frames": max(1, end - start + 1), "denoise": bool(params.get("denoise")),
+                   "noise_limit": params.get("noise_limit"), "liquid": bool(params.get("liquid")),
+                   "smoke": bool(params.get("smoke"))}
+            code = hashlib.sha256(json.dumps(sig, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+            return (f"{tenant}/{call.scope or call.tag or ''}", code)
+        code = light.code_sha256(call.op, call.params, hashes)
+        return (f"{tenant}/{call.scope or call.tag or ''}", code) if code else None
+
+    def _note_script(self, rec: _Call) -> None:
+        """What a finished call's own script used, kept for its next call (module docstring, Side pool)."""
+        if rec.children or rec.call.op not in (*light.MEASURED_OPS, "blender.render", "blender.preview"):
+            return
+        key = self._script_key(rec.tenant, rec.call)
+        if key is None:
+            return
+        run = light.past_of(rec.result.meters) if rec.result.state == "succeeded" else None
+        if any(row.get("side") for row in rec.result.attempts) or rec.side and rec.result.state == "failed":
+            # it did not succeed there, for whatever reason: not again
+            run = light.TOO_LARGE
+        if run is not None:
+            self._scripts[key] = run.with_run(self._scripts.pop(key, None))   # the newest last, so the oldest goes first
+            if len(self._scripts) > SCRIPTS_MAX:
+                del self._scripts[next(iter(self._scripts))]
 
     def _count_refusal(self) -> None:
         now = self.clock()
@@ -2963,7 +3346,15 @@ class Dispatcher:
                 "outputs": [dict(o) for o in r.outputs], "exit_code": r.exit_code, "meters": dict(r.meters)}
 
     def _item_rows(self, parent: _Call) -> tuple[dict[str, Any], ...]:
-        return tuple(self._item_row(self._calls[c], parent.call.items[self._calls[c].index]) for c in parent.children)
+        """Each item's row. An item is ``running`` from the moment its worker call is minted, and its machine can come
+        minutes later: until it has one (its handle) its row says ``queued``. A session's or a GPU call's items have
+        no machine of their own to wait for."""
+        rows = [self._item_row(self._calls[c], parent.call.items[self._calls[c].index]) for c in parent.children]
+        if not parent.call.session_id and not parent.gpu:
+            for row, child in zip(rows, parent.children):
+                if row["state"] == "running" and self._calls[child].handle is None:
+                    row["state"] = "queued"
+        return tuple(rows)
 
     async def cancel(self, call_id: str) -> RenderResult:
         """Asks an open call to stop and returns its record at once (K11): the call's own task sees the request in
@@ -2985,6 +3376,8 @@ class Dispatcher:
                 self._record_worker(rec)
                 self._record(rec)
             return rec.result
+        if not rec.cancel_requested and rec.parent is None and rec.task is not None:
+            self._spawn_free(self._end_cancelled(rec))
         rec.cancel_requested = True
         for child_id in [*rec.children, *([rec.joiner] if rec.joiner else [])]:
             self._calls[child_id].cancel_requested = True
@@ -3000,6 +3393,61 @@ class Dispatcher:
             await self._settle(rec, "cancelled", None)
         self._room_changed()   # items waiting for a unit or a seat, and the line, see the cancel at once
         return rec.result
+
+    async def _end_cancelled(self, rec: _Call) -> None:
+        """Whatever its run waits for, a cancelled call is over ``CANCEL_ENDS_S`` later: its machines are given up, the run is
+        stopped, and it settles ``cancelled`` with its items. A run that ended by itself and left its call open gets as long
+        again, for whoever stopped it to settle it, and is then settled here unless another gateway has it (``_elsewhere``)."""
+        await asyncio.wait({rec.task}, timeout=self.cancel_ends_s)
+        while rec.task.done() and not rec.result.terminal:
+            await asyncio.sleep(self.cancel_ends_s)
+            elsewhere = await self._elsewhere(rec)
+            if elsewhere:
+                return
+            if elsewhere is False:
+                break
+        if rec.result.terminal:
+            return
+        # Before the run is stopped: a batch's run, as it ends, leaves its machines idle for the workspace's next call, and on
+        # these its work may still run. One still being made is given up by that same end.
+        for warm in self._call_machines(rec):
+            if warm.sandbox_id is not None and not set(warm.riders) - {rec.call_id, *rec.children}:
+                self._retire_machine(warm)
+        rec.task.cancel()
+        await asyncio.gather(rec.task, return_exceptions=True)
+        for part in [*(self._calls[c] for c in rec.children if c in self._calls), rec]:
+            if part.handle is not None and part.handle.deleted_at is None and not part.result.terminal:
+                self._spawn_free(self._let_go(self._tier(part), part.handle))
+        await self._settle_open_items(rec, "cancelled", None)
+        await self._settle(rec, "cancelled", None, cancel_error=f"its run had not ended {self.cancel_ends_s:g} s after the cancel")
+
+    async def _elsewhere(self, rec: _Call) -> bool | None:
+        """Whether an open call whose run ended here is another gateway's to settle: one holds its lease, or a newer process
+        of this gateway has the ledger. None while the store does not say."""
+        try:
+            await self._off(self._check_ledger_fence)
+            lease = await self._off(self.leases.current, "call", rec.call_id) if self.leases is not None else None
+        except LedgerFenced:
+            return True
+        except Exception:  # noqa: BLE001 - asked again
+            return None
+        return lease is not None and lease.holder != self.leases.holder
+
+    @staticmethod
+    async def _let_go(tier: Any, handle: TierHandle) -> None:
+        try:
+            await tier.cancel(handle)
+        except Exception:  # noqa: BLE001, S110 - the next sweep deletes what this could not
+            pass
+
+    async def _in_time(self, answer: Any) -> Any:
+        """A tier's answer to a settling call, or ``TimeoutError`` after ``SETTLE_ANSWER_S``; a late one is left to itself."""
+        asked = asyncio.ensure_future(answer)
+        done, _ = await asyncio.wait({asked}, timeout=self.settle_answer_s)
+        if done:
+            return asked.result()
+        asked.add_done_callback(lambda late: late.cancelled() or late.exception())
+        raise TimeoutError(f"the tier did not answer in {self.settle_answer_s:g} s")
 
     async def cancel_tag(self, tenant: str, scope: str, tag: str) -> dict[str, Any]:
         """The tenant's open calls in ``scope`` (``upload_scope``) with this tag cancelled, its sessions of that scope
@@ -3037,22 +3485,106 @@ class Dispatcher:
         return {"calls_cancelled": cancelled, "workers_deleted": sorted(set(deleted)), "batch_jobs": batch_jobs,
                 "sessions_closed": closed}
 
+    async def _read_scene_work(self, rec: _Call, spec: OpSpec, inputs: Sequence[Mapping[str, Any]] | None = None) -> None:
+        """What a ``previs.render`` call will work, read from its own scene file: the row's params name neither its shots
+        nor its picture size, and its flat estimate sent one still to a big VM. A scene that cannot be read here leaves
+        the row's estimate; the worker refuses a bad one in its own words."""
+        if spec.name != "previs.render" or rec.scene_work is not None or rec.children:
+            return
+        name = str(rec.call.params.get("scene"))
+        urls = {str(i.get("name")): i.get("url") for i in inputs} if inputs is not None else {i.name: i.url for i in rec.call.inputs}
+        try:
+            blob = self.staging.blob_of(str(urls[name]), rec.tenant, rec.scope)
+            raw = await self.staging.read(blob) if blob is not None else None
+            if raw is not None and len(raw) <= SCENE_READ_MAX:
+                work = previs_work_s(json.loads(raw), rec.call.params)
+                if math.isfinite(work) and work > 0:   # a size of NaN or 1e400 reads as JSON and is no number of seconds
+                    rec.scene_work = work
+        except Exception:  # noqa: BLE001, S110 - only the choice of a machine rests on it: the row's estimate stands
+            pass
+
     def _work_label(self, rec: _Call, spec: OpSpec) -> dict[str, str]:
         """``{"work_s": seconds}``: what a new machine is estimated to run for this call, which chooses between Azure's
         sandboxes and its big VMs (``tiers/azure_vm.py``). An item's machine runs its batch's items one after another, so
         it counts its share of the batch. A row's estimate allows ``start_s`` for a machine's start, which is no work and is
         left out (45 s: a batch of 31 quick frames counted 127 s and took a VM for 14 s of drawing, 19 Dec 2026). A caller's
-        own program goes by what it last measured (``_note_work``), and by the row's flat guess until it has run. Empty
-        where the row cannot estimate these params."""
+        own program goes by what it last measured (``_note_work``), an edited one by its series (``_series``), and by a guess until either has run (``_measured_work``); a previs
+        goes by its scene (``_read_scene_work``). Empty where the row cannot estimate these params."""
         batch = self._calls.get(rec.parent) if rec.parent else None
-        calls = [self._calls[c].call for c in batch.children if c in self._calls] if batch is not None else [rec.call]
+        recs = [self._calls[c] for c in batch.children if c in self._calls] if batch is not None else [rec]
+        calls = [r.call for r in recs]
         seconds = [spec.estimate_s(call.params) for call in calls]
         seconds = [None if s is None else max(0.0, s - spec.estimate.start_s) for s in seconds]
-        if self._flat_guess(spec):
-            seconds = [self._work_seen.get(self._program(rec.tenant, call), s) for s, call in zip(seconds, calls)]
+        seconds = [s if (read := getattr(r, "scene_work", None)) is None else read for s, r in zip(seconds, recs)]
+        seconds = [s if s is None or getattr(r, "scene_work", None) is not None else self._measured_work(rec.tenant, r.call, spec, s)
+                   for s, r in zip(seconds, recs)]
         if not seconds or None in seconds:
             return {}
         return {"work_s": str(round(sum(seconds) / min(len(seconds), self.max_workers)))}
+
+    def _need_keys(self, tenant: str, call: RenderCall, spec: OpSpec) -> list[tuple[tuple[str, ...], int]]:
+        """Under which names a call's use is kept and looked up, the closest first, each with the runs it takes to speak."""
+        program, series = self._program(tenant, call), self._series(tenant, call, spec)
+        keys = [(program, 1)] if len(program) >= 3 else []
+        if series is not None:
+            keys.append((("series", *series), 1))
+        if spec.name not in RUNS_CALLER_CODE:
+            keys.append((("op", tenant, call.op), NEED_OP_LEAST))
+        return keys
+
+    def busy_scopes(self, most: int = 10) -> dict[str, int]:
+        """The workspaces with the most calls this process remembers, and how many each."""
+        seen: dict[str, int] = {}
+        for rec in self._calls.values():
+            if rec.parent is None and rec.scope:
+                seen[rec.scope] = seen.get(rec.scope, 0) + 1
+        return dict(sorted(seen.items(), key=lambda item: -item[1])[:most])
+
+    def _berth_labels(self, rec: _Call, spec: OpSpec) -> dict[str, str]:
+        """What a new machine's create asks of the shared big VMs (``tiers/pool.ASKS``): the cores and memory this call is expected
+        to use, whether it must be alone, and its scope. Empty while sharing is off or leaves the scope out. A call whose
+        attempt ran out of memory beside others (``too_small``) is alone from then on."""
+        rules = self.pool_rules() if self.pool_rules is not None else None
+        if rules is None or not rules.serves(rec.scope) or rec.call.session_id or rec.gpu:
+            return {}
+        cores, gib = SEATS_NEED
+        if cpu_seat_units(spec, self._cpu_gib(spec), rec.call.params) >= CPU_SEAT_UNITS:
+            default_gib = OP_DEFAULT_GIB.get(spec.name, rules.gib)
+            cores, gib = float(CPU_SEAT_UNITS), default_gib
+            for key, least in self._need_keys(rec.tenant, rec.call, spec):
+                runs = self._needs_seen.get(key, ())
+                if len(runs) >= least:
+                    cores = sum(run[0] for run in runs) / len(runs)
+                    known = [run[1] for run in runs if run[1] is not None]
+                    gib = max(known) * 1.25 + NEED_SPARE_GIB if known else default_gib
+                    wall_s = float(rec.call.wall_s or math.inf)
+                    max_alone, max_cores = max(run[2] for run in runs), max(run[0] for run in runs)
+                    if ((max_alone > NEED_NEAR_WALL * wall_s and max_cores >= NEED_NEAR_WALL_CORES)
+                            or (max_alone > NEED_CLOSE_WALL * wall_s and max_cores >= NEED_NEAR_WALL_CORES / 2)):
+                        cores = LARGE_CORES
+                    break
+        alone = any(row.get("outcome") == "too_small" for row in rec.result.attempts)
+        return dict(zip(ASKS, (f"{min(LARGE_CORES, max(0.5, cores)):.1f}", f"{max(2.0, gib):.1f}", "1" if alone else "0", str(rec.scope))))
+
+    def _note_need(self, rec: _Call, spec: OpSpec, *, cut: bool = False) -> None:
+        """A call that succeeded leaves what it used for the next of its program, series and op. Cores are its average as a big VM
+        would show it: a program that filled a sandbox uses a wider machine by its serial part. What neighbours cost it
+        (``lost_s``) is taken off its time first. One its wall ended is said to need every core for all of its time."""
+        meters = rec.result.meters or {}
+        cpu_s, op_s = meters.get("cpu_s"), meters.get("op_s")
+        if cut:
+            cores, alone_s = float(LARGE_CORES), float(rec.call.wall_s)
+        elif cpu_s and op_s:
+            alone_s = max(1.0, float(op_s) - float(meters.get("lost_s") or 0))
+            cores, had = float(cpu_s) / alone_s, float(self._cores_held(rec)[0] or CPU_SEAT_UNITS)
+            if 10 < cores and had < LARGE_CORES:
+                serial = max(0.0, (had / cores - 1) / (had - 1))
+                cores = 1 / (serial + (1 - serial) / LARGE_CORES)
+        else:
+            return
+        run = (min(float(LARGE_CORES), max(0.1, cores)), meters.get("memory_peak_gib"), alone_s)
+        for key, _ in self._need_keys(rec.tenant, rec.call, spec):
+            self._remember(self._needs_seen, key, (*self._needs_seen.get(key, ())[1 - NEED_KEPT:], run))
 
     @staticmethod
     def _flat_guess(spec: OpSpec) -> bool:
@@ -3067,22 +3599,66 @@ class Dispatcher:
                  if rule.kind == "input" and rule.required]
         return (tenant, call.op, *(sha for sha in named if sha))
 
+    def _series(self, tenant: str, call: RenderCall, spec: OpSpec) -> tuple[str, ...] | None:
+        """The series a caller's program belongs to: its tenant, scope and op, the names of the files its params give as
+        inputs (a script's ``entry``, a scene's ``blend`` or ``script``), and a digest of any extra input names so unrelated
+        workloads sharing a generic entrypoint (e.g. ``run.sh``, ``go.sh``) never poison one another's work or berth
+        estimates. None for a row that runs none, or shares its machine."""
+        if spec.name not in RUNS_CALLER_CODE or cpu_seat_units(spec) < CPU_SEAT_UNITS:
+            return None
+        named = [str(call.params[key]) for key, rule in sorted(spec.params.items())
+                 if rule.kind == "input" and call.params.get(key)]
+        if not named:
+            return None
+        extras = sorted({inp.name for inp in (getattr(call, "inputs", ()) or ()) if inp.name and inp.name not in named})
+        if not extras:
+            return (tenant, str(self._scope(call) or ""), call.op, *named)
+        sig = hashlib.sha256("\n".join(extras).encode()).hexdigest()[:12]
+        return (tenant, str(self._scope(call) or ""), call.op, *named, sig)
+
+    def _measured_work(self, tenant: str, call: RenderCall, spec: OpSpec, guess: float) -> float:
+        """The seconds of sandbox work a call is expected to be: what the same program last measured, where the row's own
+        figure is a flat guess; else the row's estimate, corrected by how its series came out (``SERIES_KEPT``). A program
+        with neither, of a row that leaves its time to the caller, is guessed from that time (``LIMIT_WORK_SHARE``)."""
+        if self._flat_guess(spec) and (seen := self._work_seen.get(self._program(tenant, call))) is not None:
+            return seen
+        came_out = self._series_seen.get(self._series(tenant, call, spec) or (), ())
+        if len(came_out) >= SERIES_LEAST:
+            return guess * sorted(came_out)[len(came_out) // 2]
+        by_limit = self._flat_guess(spec) and spec.default_wall_s is None
+        return max(guess, call.wall_s * LIMIT_WORK_SHARE) if by_limit else guess
+
     def _note_work(self, rec: _Call) -> None:
-        """A call that succeeded leaves its measured work for the next call of the same program: its CPU seconds over a
-        machine's cores, the time it would take with every core busy. So a long program that uses one core stays light.
-        Kept only where the row's own figure is a flat guess; a restart reads it back from the ledger (``resume``)."""
-        spec, cpu_s = self.ops.get(rec.call.op), (rec.result.meters or {}).get("cpu_s")
-        if spec is None or not self._flat_guess(spec) or rec.children or rec.result.state != "succeeded" or not cpu_s:
+        """A call that succeeded leaves its measured work for the next call of the same program and of its series: its CPU
+        seconds over a sandbox's cores, the time it would take there with every core busy (a big VM's core counts for more,
+        ``CORE_SPEED``). So a long program that uses one core stays light. A call its wall ended says nothing of its cores, only that the work
+        is more than the wall: it counts as that much, or the next try goes to the same small machine and ends the same way
+        (17 of 99 such calls came within two hours of one alike, 21 to 26 Dec 2026). A restart reads it back from the ledger (``resume``)."""
+        spec, meters = self.ops.get(rec.call.op), rec.result.meters or {}
+        cpu_s, cut = meters.get("cpu_s"), (getattr(rec.result, "error", None) or {}).get("code") == "WALL_EXCEEDED"
+        if spec is None or rec.children or not (cut or rec.result.state == "succeeded" and cpu_s):
             return
+        self._note_need(rec, spec, cut=cut)
         tier = self.tiers.get(spec.tier)
         cores = tier.size(spec.cls).get("vcpu") if tier is not None else None
-        key = self._program(rec.tenant, rec.call)
-        if not cores or len(key) < 3:
+        if not cores:
             return
-        self._work_seen.pop(key, None)   # the newest is last, and the oldest is forgotten first
-        self._work_seen[key] = float(cpu_s) / float(cores)
-        if len(self._work_seen) > WORK_SEEN_MAX:
-            del self._work_seen[next(iter(self._work_seen))]
+        work = float(rec.call.wall_s) if cut else float(cpu_s) * CORE_SPEED.get(str(meters.get("sku") or "").partition(" ")[0], 1.0) / float(cores)
+        key, series = self._program(rec.tenant, rec.call), self._series(rec.tenant, rec.call, spec)
+        if self._flat_guess(spec) and len(key) >= 3:
+            self._remember(self._work_seen, key, work)
+        guess = spec.estimate_s(rec.call.params) if series is not None else None
+        if guess is not None and guess > spec.estimate.start_s:
+            self._remember(self._series_seen, series, (*self._series_seen.get(series, ())[1 - SERIES_KEPT:],
+                                                       work / (guess - spec.estimate.start_s)))
+
+    @staticmethod
+    def _remember(seen: dict, key: tuple[str, ...], value: Any) -> None:
+        """The newest is last, and the oldest is forgotten first."""
+        seen.pop(key, None)
+        seen[key] = value
+        if len(seen) > WORK_SEEN_MAX:
+            del seen[next(iter(seen))]
 
     @staticmethod
     def _scoped(worker: Any, scope: str) -> Any:
@@ -3132,15 +3708,30 @@ class Dispatcher:
         if loop is not None and not loop.is_closed():
             loop.call_soon_threadsafe(self._create_refused)
 
+    def _creating_wants(self, warm: _Warm) -> bool:
+        """Whether an open non-cancelled shared call currently creating a machine could fall back to this idle machine."""
+        for rec in self._open_calls():
+            if rec.cancel_requested or not self._shares(rec) or rec.parent is not None or rec.side:
+                continue
+            if rec.call.priority == TRAINING or self._reclaims(rec) >= RECLAIMS_TO_ON_DEMAND:
+                continue
+            creating = self._warm.get(rec.machine) if rec.machine else None
+            if creating is None or creating.sandbox_id is not None:
+                continue
+            if self._fits_idle(warm, rec.tenant, rec.call, self.ops[rec.call.op], rec=rec, prefer_vm=False):
+                return True
+        return False
+
     def _create_refused(self) -> None:
-        """Azure refused one of our creates: Azure, not ``C``, is the limit now, so one idle machine (else one idle
-        warm state) is deleted to make room, one at a time while refusals go on. A ``tree`` warm worker is never
-        deleted for it: it holds its caller's tree."""
+        """Azure refused one of our creates: Azure, not ``C``, is the limit now, so one idle machine no call in line can
+        run on (else one idle warm state) is deleted to make room, one at a time while refusals go on. A ``tree`` warm
+        worker is never deleted for it: it holds its caller's tree."""
         self._refused_at = self.clock()
         if self._refusal_drop is not None and not self._refusal_drop.done():
             return
         idle = [w for w in self._warm.values()
-                if w.busy is None and w.sandbox_id is not None and w.kind in ("machine", "state")]
+                if w.busy is None and w.sandbox_id is not None and w.kind in ("machine", "state")
+                and not self._line_wants(w) and not self._creating_wants(w)]
         for warm in sorted(idle, key=lambda w: (w.kind != "machine", w.idle_since or 0)):
             if self._claim_drop(warm):
                 self._refusal_drop = self._spawn_free(self._delete_warm(warm))
@@ -3498,14 +4089,17 @@ class Dispatcher:
                 await self._after_wall(rec, tier)
             elif resumed:
                 await self._continue(rec, tier)
-            else:
-                await self._attempts(rec, tier)
+            else:   # one that stood in line again after an attempt was lost goes on after it, never under its number
+                await self._attempts(rec, tier, first=self._next_attempt(rec))
         except asyncio.CancelledError:
             cancelled = True
             raise
         except LedgerFenced:
             raise
         except RenderRefusal as refusal:
+            if (rec.side and self.side is not None and not rec.cancel_requested
+                    and self._should_rest_side(refusal)):
+                self.side.rest()   # transient/infra failure: the next calls go the usual way
             if rec.cancel_requested and rec.handle is None:
                 await self._settle_open_items(rec, "cancelled", None)
                 await self._settle(rec, "cancelled", None)
@@ -3513,6 +4107,8 @@ class Dispatcher:
                 await self._settle_open_items(rec, "failed", self._failure(refusal))
                 await self._settle(rec, "failed", self._failure(refusal))
         except Exception as error:  # noqa: BLE001 - a bug settles the call so nobody waits on it forever
+            if rec.side and self.side is not None:
+                self.side.rest()
             code = "UNKNOWN_OUTCOME" if rec.handle is not None else "WORKER_CREATE_FAILED"
             doc = {"code": code, "message": f"{type(error).__name__}: {str(error)[:200]}"}
             await self._settle_open_items(rec, "failed", doc)
@@ -3522,6 +4118,13 @@ class Dispatcher:
                 rec.done.set()
 
     @staticmethod
+    def _should_rest_side(error: BaseException) -> bool:
+        """Rest the side pool only on transient/infra failures; deterministic caller errors never rest it."""
+        if isinstance(error, RenderRefusal):
+            return error.code in SIDE_REST_CODES
+        return True
+
+    @staticmethod
     def _failure(refusal: RenderRefusal) -> dict[str, str]:
         doc = refusal.doc()
         if not is_error_code(doc["code"]):
@@ -3529,25 +4132,45 @@ class Dispatcher:
         return doc
 
     async def _run_items(self, rec: _Call) -> None:
-        """The children over the units the call holds, then the call settles from theirs. A session call holds none
-        (the session holds the worker), so its items run one at a time."""
+        """The children over the side pool (when eligible, without holding parent Azure units) or the units the call
+        holds, then the call settles from theirs. A session call holds none (the session holds the worker), so its
+        items run one at a time."""
         if rec.result.state == "queued":
             rec.result = _replace(rec.result, state="running", started_at=iso(self.clock()))
             self._record(rec)
-        await self._precheck_batch_consent(rec, self.ops[rec.call.op])
+        spec = self.ops[rec.call.op]
+        await self._precheck_batch_consent(rec, spec)
+        allow_side = not rec.call.session_id and not joined(spec, rec.call.items)
+        if allow_side and not rec.cancel_requested:
+            self._assign_side_items(rec, spec)
+            if any(self._calls[c].side for c in rec.children):
+                self._give_back(rec, yield_share=False)
+                self._trim_parked(rec)
+                self._room_changed()
 
         async def one(child_id: str) -> None:
             child = self._calls[child_id]
             if child.result.terminal:
                 return
-            async with self._room:
-                rec.unit_waiters += 1
-                try:
-                    self._serve_line()   # this item may stand in line for one more unit (module docstring, Admission)
-                    await self._room.wait_for(lambda: self._item_room(rec))
-                finally:
-                    rec.unit_waiters -= 1
-                rec.on_units += 1
+            if (not child.side and child.handle is None and child.machine is None and allow_side
+                    and not rec.cancel_requested and child.result.state == "queued"
+                    and not any(row.get("side") for row in child.result.attempts)):
+                if self._side_room(self._tenant(rec.tenant), spec, child.call):
+                    child.side = True
+                    self._record(child)
+                    self._give_back(rec, yield_share=False)
+                    self._trim_parked(rec)
+                    self._room_changed()
+            if not child.side:
+                async with self._room:
+                    rec.unit_waiters += 1
+                    try:
+                        self._serve_line()   # this item may stand in line for one more unit (module docstring, Admission)
+                        await self._room.wait_for(lambda: self._item_room(rec))
+                    finally:
+                        rec.unit_waiters -= 1
+                    rec.on_units += 1
+                    child.holds_parent_unit = True
             try:
                 if rec.cancel_requested and not child.result.terminal:
                     await self._settle(child, "cancelled", None)
@@ -3560,8 +4183,11 @@ class Dispatcher:
                                 past_wall=resumed and child.wall_deadline is not None
                                 and self.clock() >= child.wall_deadline + WALL_GRACE_S)
             finally:
-                rec.on_units -= 1
-                self._give_back(rec)
+                had_unit = child.holds_parent_unit
+                if had_unit:
+                    child.holds_parent_unit = False
+                    rec.on_units -= 1
+                self._give_back(rec, yield_share=had_unit)
                 self._trim_parked(rec)   # a unit given back takes the state parked on it with it
                 self._room_changed()
         await asyncio.gather(*(one(c) for c in rec.children))
@@ -3779,8 +4405,8 @@ class Dispatcher:
                           if mt is not None and mt.vram_gib > 0 else 1)
             return max(1, min(self._gpu_pack_limit(kind), vram_slots))
         if kind == "cpu" and self._packs(spec):
-            return effective_cpu_seats(spec, self._cpu_gib(spec))
-        return max(1, warm.seats)
+            return effective_cpu_seats(spec, self._cpu_gib(spec), call.params)
+        return 1 if takes_whole(spec, call.params) else max(1, warm.seats)
 
     def _batch_overflow_wait_s(
         self, rec: _Call, spec: OpSpec, machines: Sequence[_Warm], open_items: int
@@ -3855,6 +4481,8 @@ class Dispatcher:
         return any(gpu_bound(spec, rec.call.item_params(i)) for i in range(len(rec.call.items)))
 
     def _expected_batch_slots(self, spec: OpSpec, call: RenderCall) -> int:
+        if takes_whole(spec, call.params) or any(takes_whole(spec, call.item_params(i)) for i in range(len(call.items))):
+            return 1
         if not self._packs(spec):
             return max(1, spec.seats)
         if gpu_bound(spec, call.params) or any(gpu_bound(spec, call.item_params(i)) for i in range(len(call.items))):
@@ -3876,7 +4504,7 @@ class Dispatcher:
     def _add_rider(self, warm: _Warm, rec: _Call, spec: OpSpec) -> None:
         warm.riders.add(rec.call_id)
         warm.rider_ops[rec.call_id] = spec.name
-        warm.rider_units[rec.call_id] = cpu_seat_units(spec, self._cpu_gib(spec))
+        warm.rider_units[rec.call_id] = cpu_seat_units(spec, self._cpu_gib(spec), rec.call.params)
         warm.rider_vram[rec.call_id] = gpu_seat_vram_gib(spec)
         if gpu_bound(spec, rec.call.params):
             warm.rider_gpu_bound.add(rec.call_id)
@@ -3942,7 +4570,10 @@ class Dispatcher:
         if warm.placed_kind == "cpu" or (self._cold_boot(spec) and warm.machines == ("cpu",)):
             if not warm.riders:
                 return True
-            return sum(warm.rider_units.values()) + cpu_seat_units(spec, self._cpu_gib(spec)) <= CPU_SEAT_UNITS
+            return sum(warm.rider_units.values()) + cpu_seat_units(spec, self._cpu_gib(spec), call.params) <= CPU_SEAT_UNITS
+        if warm.riders and (takes_whole(spec, call.params) or any(
+                takes_whole(self.ops[self._calls[r].call.op], self._calls[r].call.params) for r in warm.riders if r in self._calls)):
+            return False
         if len(warm.riders) >= warm.seats:
             return False
         if not cross_op:
@@ -3970,14 +4601,16 @@ class Dispatcher:
 
     def _uses_lazy_maker(self, rec: _Call, spec: OpSpec) -> bool:
         """Whether a shared batch allocates lazy-maker machines (booted by the first seated child via ``tier.submit``)
-        instead of ``tier.prepare`` (which only sets ``shared=True`` for ``seats > 1`` and carries no policy labels)."""
-        return not (shares(spec, rec.call.hold_s) and rec.call.provisioning != "spot" and rec.call.max_gpu is None
+        instead of ``tier.prepare``. On Azure (``only_kind``) a one-seat row's batch is prepared too: an item tied to the
+        machine it boots waited for it while another machine of its batch stood empty (22 Dec 2026: one sandbox drew 19
+        of 24 pages in 30 s, and the batch then waited 43 s for five VMs with one page each)."""
+        return not ((shares(spec, rec.call.hold_s) or self._only_kind(spec) is not None) and rec.call.provisioning != "spot" and rec.call.max_gpu is None
                     and rec.call.priority != TRAINING and not self._batch_has_gpu_bound(rec, spec))
 
     def _shares(self, rec: _Call) -> bool:
         """Whether the call runs on shared/reusable machines: plain calls and reusable batches (including 1-seat GPU
         and CPU batches), excluding sessions, warm states, joined split captures, and non-cold-boot EEVEE calls."""
-        if rec.call.session_id or self._on_states(rec):
+        if rec.side or rec.call.session_id or self._on_states(rec):
             return False
         spec = self.ops[rec.call.op]
         top = self._calls.get(rec.parent) if rec.parent is not None else rec
@@ -4034,14 +4667,14 @@ class Dispatcher:
         return [w for w in self._warm.values() if w.shared and w.busy == rec.call_id]
 
     def _waiting_items(self, rec: _Call) -> list[_Call]:
-        """The call's open items on no machine yet."""
+        """The call's open items on no machine or side-pool container yet."""
         return [c for c in (self._calls[i] for i in rec.children)
-                if not c.result.terminal and c.machine is None and c.handle is None]
+                if not c.result.terminal and c.machine is None and c.handle is None and not c.side]
 
     def _waiting_for_seats(self, rec: _Call, items: list[_Call]) -> dict[str, Any] | None:
         """``waiting`` for a shared call: its items not yet on a machine, or seated on machines still starting."""
         open_items = [c for c in items if not c.result.terminal]
-        waiting = [c for c in open_items if c.machine is None and c.handle is None]
+        waiting = [c for c in open_items if c.machine is None and c.handle is None and not c.side]
         if not waiting:
             starting_items = [c for c in open_items if c.handle is None and c.dispatched_at is not None]
             if not starting_items:
@@ -4074,17 +4707,42 @@ class Dispatcher:
         return {"code": code, "message": message, "items": len(items), "running": running, "waiting": len(waiting),
                 "starting": len(starting), "since": iso(since) if since is not None else None}
 
+    def _assign_side_items(self, rec: _Call, spec: OpSpec) -> None:
+        """Assign unplaced CPU-batch children that fit the side pool synchronously before asking Azure VMs."""
+        side = self.side
+        if side is None or not side.machines or rec.call.session_id or joined(spec, rec.call.items):
+            return
+        tenant = self._tenant(rec.tenant)
+        for child_id in rec.children:
+            child = self._calls[child_id]
+            if (child.result.terminal or child.handle is not None or child.machine is not None or child.side
+                    or any(row.get("side") for row in child.result.attempts)):
+                continue
+            if side.resting() or self._side_running() >= side.machines:
+                break
+            if not self._side_room(tenant, spec, child.call):
+                continue
+            child.side = True
+            self._record(child)
+
     async def _run_shared_items(self, rec: _Call) -> None:
         """A shared op's items on the call's machines (module docstring, Machines), then the call settles from them.
         Every machine the call needs is asked for here, at once, before any item waits; however the items end, every
-        machine the call still holds leaves it."""
+        machine the call still holds leaves it. Items that fit the side pool start there without asking Azure VMs."""
         if rec.result.state == "queued":
             rec.result = _replace(rec.result, state="running", started_at=iso(self.clock()))
             self._record(rec)
         await self._precheck_batch_consent(rec, self.ops[rec.call.op])
         spec = self.ops[rec.call.op]
         if not rec.cancel_requested:
-            self._ask_machines(rec, spec)
+            if not rec.call.session_id and not self._on_states(rec):
+                self._assign_side_items(rec, spec)
+                if not self._waiting_items(rec):
+                    self._units_to_machines(rec)
+                else:
+                    self._ask_machines(rec, spec)
+            else:
+                self._ask_machines(rec, spec)
         fenced = False
         tasks = [asyncio.create_task(self._shared_item(rec, child_id, spec)) for child_id in rec.children]
         try:
@@ -4103,12 +4761,18 @@ class Dispatcher:
         await self._finish_items(rec)
 
     async def _shared_item(self, rec: _Call, child_id: str, spec: OpSpec) -> None:
-        """One item: a seat on a machine of its call, then its run. An item a restart found already placed (its handle,
-        or the machine its ledger row names) runs on there, so its start is never sent to a second machine."""
+        """One item: a seat on a machine of its call (or its side-pool container), then its run. An item a restart found
+        already placed (its handle, its side flag, or the machine its ledger row names) runs on there, so its start is
+        never sent to a second machine."""
         child = self._calls[child_id]
         if child.result.terminal:
             return
-        placed = child.handle is not None or child.machine is not None
+        placed = child.handle is not None or child.machine is not None or child.side
+        if not placed and not rec.call.session_id and not self._on_states(rec):
+            if self._side_room(self._tenant(rec.tenant), spec, child.call):
+                child.side = True
+                self._record(child)
+                placed = True
         if not placed:
             placed = await self._seat(rec, child, spec) is not None
         fenced = False
@@ -4139,22 +4803,23 @@ class Dispatcher:
 
     def _share_machines(self, rec: _Call) -> None:
         """Fair share for a shared call (module docstring, Admission): while it yields (``_yields``: its tenant and scope
-        hold more than their share and another waits in line, or a call of its own scope waits holding no unit), one of
-        its machines takes no new item and leaves the call once its items on it end, giving its unit back
-        (``_units_to_machines``); once it no longer yields, nothing drains."""
+        hold more than their share and another waits in line, or a call of its own scope waits holding no unit), the
+        first of its machines with no item left on it leaves the call, giving its unit back (``_units_to_machines``).
+        While every machine has items, one takes no new item, so a machine of several seats empties too; that choice
+        holds no other machine back, since nobody knows which piece ends first (20 Dec 2026: the one chosen was on a
+        43-minute piece, and a job of one minute waited for it while 18 pieces ended on the other machines). Once the
+        call no longer yields, nothing drains."""
         machines = [w for w in self._call_machines(rec) if w.sandbox_id is not None]
-        if not self._yields(rec):
+        yields = self._yields(rec)
+        empty = next((w for w in machines if not w.riders and (w.draining or len(machines) > 1)), None) if yields else None
+        if not yields or empty is not None:
             for warm in machines:
                 warm.draining = False
-            return
-        draining = [w for w in machines if w.draining]
-        if not draining and len(machines) > 1:
-            draining = [min(machines, key=lambda w: (len(w.riders), -(w.asked_at or 0.0)))]
-            draining[0].draining = True
-        for warm in draining:
-            if not warm.riders:
-                warm.abandoned = True   # deleted, not kept idle: its unit is for the call waiting in line
-                self._release_machine(warm)
+        if empty is not None:
+            empty.abandoned = True   # not kept idle for this call: its unit, and itself where it fits, go to the line
+            self._release_machine(empty)
+        elif yields and len(machines) > 1 and not any(w.draining for w in machines):
+            min(machines, key=lambda w: (len(w.riders), -(w.asked_at or 0.0))).draining = True
 
     async def _seat(self, rec: _Call, child: _Call, spec: OpSpec) -> _Warm | None:
         """A seat for the item: the least loaded machine of its call that is up and has a free seat, waiting for one
@@ -4191,7 +4856,7 @@ class Dispatcher:
                     except asyncio.TimeoutError:
                         pass
                     continue
-                open_items = sum(1 for c in rec.children if not self._calls[c].result.terminal)
+                open_items = sum(1 for c in rec.children if not self._calls[c].result.terminal and not self._calls[c].side)
                 grace_rem = self._batch_overflow_wait_s(rec, spec, self._call_machines(rec), open_items)
                 if grace_rem > 0:
                     try:
@@ -4229,7 +4894,7 @@ class Dispatcher:
         all failed): its items then wait for a seat."""
         machines = self._call_machines(rec)
         while self._waiting_items(rec):
-            open_items = sum(1 for c in rec.children if not self._calls[c].result.terminal)
+            open_items = sum(1 for c in rec.children if not self._calls[c].result.terminal and not self._calls[c].side)
             needed = self._batch_machines_needed(spec, rec.call, open_items)
             while len(machines) < min(rec.units, needed) and rec.create_failures < MACHINE_CREATE_TRIES:
                 machine = self._take_idle_machine(rec, spec, owner=rec.call_id)
@@ -4245,20 +4910,103 @@ class Dispatcher:
             self._serve_line()
             if rec.units == held:
                 break
+            machines = self._call_machines(rec)   # the grant may have claimed an idle machine (``_claim_idle``)
         return bool(machines) or rec.create_failures < MACHINE_CREATE_TRIES
 
-    def _idle_machine(self, tenant: str, call: RenderCall, spec: OpSpec) -> _Warm | None:
+    def _refused_idle_fallback(self, rec: _Call | None) -> bool:
+        """True when a refused/failed create or active refusal window should let calls fall back to idle sandboxes."""
+        now = self.clock()
+        if self._full_at is not None and now - self._full_at < AZURE_FULL_FRESH_S:
+            return True
+        if self._refused_at is not None and now - self._refused_at < REFUSED_RECENT_S:
+            return True
+        parent = self._calls.get(rec.parent) if rec is not None and rec.parent is not None else None
+        for target in (rec, parent):
+            if target is not None and (target.full_tries > 0 or target.full_since is not None or target.create_failures > 0):
+                return True
+        return False
+
+    def _prefers_vm_over_idle(
+        self,
+        warm: _Warm,
+        tenant: str,
+        call: RenderCall,
+        spec: OpSpec,
+        *,
+        rec: _Call | None = None,
+        prefer_vm: bool = True,
+    ) -> bool:
+        """True when a heavy eligible call should bypass an idle sandbox so the tier's VM router places it on a big VM.
+        Explicitly keeps films, interactive sessions, warm/held sandboxes, and non-walled/unproved ops on sandboxes."""
+        if not prefer_vm or self._refused_idle_fallback(rec):
+            return False
+        router = getattr(self.tiers.get(spec.tier), "_group", None)
+        ask = getattr(router, "prefers_vm_over_idle", None)
+        if not callable(ask) or call.hold_s or call.session_id:
+            return False
+        tenant_obj = self.tenants.get(tenant)
+        if tenant_obj is None:
+            return False
+        scope = self._scope(call)
+        if rec is None:
+            from types import SimpleNamespace  # noqa: PLC0415
+
+            probe = SimpleNamespace(call=call, tenant=tenant, scope=scope, parent=None, scene_work=None)
+        else:
+            probe = rec
+        labels: dict[str, Any] = {
+            "op": call.op,
+            "sandbox": warm.name,
+            "scope": scope or "",
+            **self._work_label(probe, spec),
+            **(self._berth_labels(rec, spec) if rec is not None else {}),
+        }
+        if call.priority == TRAINING or call.provisioning == "spot":
+            labels["provisioning"] = "spot"
+        work_s = float(labels.get("work_s") or 0)
+        return bool(ask(
+            op=call.op,
+            image_id=warm.image_id,
+            hosts=self._hosts(tenant_obj, spec),
+            labels=labels,
+            work_s=work_s,
+            tenant=tenant,
+            sandbox_id=str(warm.sandbox_id or ""),
+        ))
+
+    def _fits_idle(
+        self,
+        warm: _Warm,
+        tenant: str,
+        call: RenderCall,
+        spec: OpSpec,
+        *,
+        rec: _Call | None = None,
+        prefer_vm: bool = True,
+    ) -> bool:
+        """The one rule by which an idle machine may serve a call (``_idle_machine``)."""
+        return (warm.shared and warm.busy is None and warm.sandbox_id is not None and not warm.abandoned
+                and warm.tenant == tenant and warm.tag == self._scope(call) and warm.image_id == self._image(call, spec)
+                and warm.cls == spec.cls and warm.idle_since is not None and self.clock() - warm.idle_since <= warm.ttl
+                and warm.runs(spec) and self._kind_compatible(warm, call, spec) and warm.matches_policy(call)
+                and not self._prefers_vm_over_idle(warm, tenant, call, spec, rec=rec, prefer_vm=prefer_vm))
+
+    def _idle_machine(
+        self,
+        tenant: str,
+        call: RenderCall,
+        spec: OpSpec,
+        *,
+        rec: _Call | None = None,
+        prefer_vm: bool = True,
+    ) -> _Warm | None:
         """An up, idle machine of the call's tenant, scope, image and class inside its idle hold, any op whose machine
         kinds cover every kind it could be (``_Warm.machines``), or None. Prefers ``spec.machines`` priority order
         (e.g. ``g4`` before ``l4``) and the freshest tail survivor.
         Claiming nothing: ``_take_idle_machine`` and ``submit``'s idle-first both match through this one rule."""
-        now, scope, image = self.clock(), self._scope(call), self._image(call, spec)
         matches = [
             warm for warm in self._warm.values()
-            if (warm.shared and warm.busy is None and warm.sandbox_id is not None and not warm.abandoned
-                and warm.tenant == tenant and warm.tag == scope and warm.image_id == image
-                and warm.cls == spec.cls and warm.idle_since is not None and now - warm.idle_since <= warm.ttl
-                and warm.runs(spec) and self._kind_compatible(warm, call, spec) and warm.matches_policy(call))
+            if self._fits_idle(warm, tenant, call, spec, rec=rec, prefer_vm=prefer_vm)
         ]
         if not matches:
             return None
@@ -4270,9 +5018,9 @@ class Dispatcher:
 
         return min(matches, key=rank)
 
-    def _take_idle_machine(self, rec: _Call, spec: OpSpec, *, owner: str) -> _Warm | None:
+    def _take_idle_machine(self, rec: _Call, spec: OpSpec, *, owner: str, prefer_vm: bool = True) -> _Warm | None:
         """An idle machine of the call's tenant, scope, image and class inside its idle hold, now held by ``owner``."""
-        warm = self._idle_machine(rec.tenant, rec.call, spec)
+        warm = self._idle_machine(rec.tenant, rec.call, spec, rec=rec, prefer_vm=prefer_vm)
         if warm is not None:
             warm.end_idle(self.clock())
             warm.idle_ttl_s = None
@@ -4300,9 +5048,12 @@ class Dispatcher:
         return min(found, key=lambda w: (len(w.riders), w.asked_at or 0.0)) if found else None
 
     def _take_unit(self, rec: _Call, spec: OpSpec) -> None:
-        """A plain call that holds no unit (it was seated on another call's machine, ``_busy_seat``) takes one, or is
-        refused ``RENDER_CAPACITY_FULL``."""
-        rec.units = self._grant(self._tenant(rec.tenant), spec, rec.call.priority, 1, record=False)
+        """A plain call that holds no unit (it was seated on another call's machine, ``_busy_seat``) takes one. None
+        free is ``NoUnitFree``: the call was accepted, so it waits in line for one (``_stand_in_line``)."""
+        try:
+            rec.units = self._grant(self._tenant(rec.tenant), spec, rec.call.priority, 1, record=False)
+        except CapacityRefusal as refusal:
+            raise NoUnitFree(refusal.code, refusal.message, refusal.http) from None
         self._hold(rec.call_id, rec.call.priority, rec.tenant, rec.units, rec.gpu)
         self.ledger.append({**self._call_row(rec), "units": rec.units})
 
@@ -4342,7 +5093,7 @@ class Dispatcher:
         return warm
 
     def _ask_machine(self, rec: _Call, spec: OpSpec) -> _Warm:
-        """A new machine for the call: ``tier.prepare`` for unlabelled multi-seat batches, or a lazy-maker ``_Warm``
+        """A new machine for the call: ``tier.prepare`` (its items take whichever machine is up first), or a lazy-maker ``_Warm``
         booted by its first seated child through ``tier.submit`` (preserving policy labels and 1-seat/GPU reuse)."""
         rec.machines_made += 1
         warm = self._machine(rec, spec, f"{spec.worker_name(rec.call_id)}-m{rec.machines_made}", owner=rec.call_id)
@@ -4363,9 +5114,12 @@ class Dispatcher:
         try:
             tenant = self._tenant(rec.tenant)
             await self._trimmed()
+            item = self._calls[rec.children[0]]
+            asked = {**({} if shares(spec, rec.call.hold_s) else self._work_label(item, spec)), **self._berth_labels(item, spec)}
+            own = {**({} if shares(spec, rec.call.hold_s) else {"shared": True}), **({"labels": asked} if asked else {})}
             handle = await self.tiers[spec.tier].prepare(spec, warm.name, tenant=tenant.name, tag=warm.tag,
                                                          image_id=warm.image_id, hosts=self._hosts(tenant, spec),
-                                                         stop=lambda: warm.abandoned)
+                                                         stop=lambda: warm.abandoned, **own)
         except Exception as error:  # noqa: BLE001 - the call's waiting items ask again or fail with this error
             if self._warm.get(warm.name) is warm:
                 del self._warm[warm.name]
@@ -4397,8 +5151,10 @@ class Dispatcher:
         self._units_to_machines(rec)
 
     def _release_machine(self, warm: _Warm) -> None:
-        """The machine leaves its call: kept idle for its tenant and scope's next shared call, or deleted at once when
-        Azure refused a create within ``REFUSED_RECENT_S`` or its call gave it up (``abandoned``). On cold-boot tiers,
+        """The machine leaves its call: a part of a shared big VM (``tiers/berths.py``) is given back at once, since the next job
+        gets one of its own size; any other is kept idle for its tenant and scope's next shared call, or deleted at once when
+        Azure refused a create within ``REFUSED_RECENT_S`` or its call gave it up (``abandoned``), unless another call
+        in line can run on it (``_line_wants``: that call takes it with its unit, ``_claim_idle``). On cold-boot tiers,
         the newest surviving tail VM gets ``GCE_IDLE_TAIL_S`` while excess burst VMs drain in ``GCE_IDLE_EXCESS_S``,
         always returning to 0 VMs at rest. A machine on Azure (``only_kind``) is held ``MACHINE_IDLE_S``."""
         if self._warm.get(warm.name) is not warm:
@@ -4414,8 +5170,11 @@ class Dispatcher:
                 del self._warm[warm.name]
             return
         now = self.clock()
-        warm.idle_since = now
-        if warm.abandoned or (self._refused_at is not None and now - self._refused_at < REFUSED_RECENT_S):
+        warm.idle_since, warm.idle_ttl_s = now, None
+        unwanted = warm.abandoned or (self._refused_at is not None and now - self._refused_at < REFUSED_RECENT_S)
+        warm.abandoned = False
+        if is_berth(str(warm.sandbox_id)) or unwanted and not self._line_wants(warm, but=owner):
+            warm.abandoned = True
             self._spawn_free(self._drop_warm(warm))
             return
         if warm.placed_kind is not None or self._cold_boot_tier(warm.tier):
@@ -4446,7 +5205,10 @@ class Dispatcher:
         held = len(self._call_machines(rec))
         if held < rec.units:
             rec.units = held
-            self._hold(rec.call_id, rec.call.priority, rec.tenant, rec.units, rec.gpu)
+            if rec.units:
+                self._hold(rec.call_id, rec.call.priority, rec.tenant, rec.units, rec.gpu)
+            else:
+                self._free(rec.call_id)
             self.ledger.append({**self._call_row(rec), "units": rec.units})
             self._room_changed()
 
@@ -4629,7 +5391,8 @@ class Dispatcher:
             if rec.cancel_requested:
                 await tier.cancel(handle)
                 break
-            await tier.poll(handle)
+            if await self._poll_once(rec, tier, handle) is None:   # a cancel arrived: the loop's top ends the job
+                continue
             states = tier.item_states(handle)
             for child_id, item in zip(ids, states):
                 child = self._calls[child_id]
@@ -4669,7 +5432,7 @@ class Dispatcher:
         spec = self.ops[rec.call.op]
         # A caller's own slots can be written once, so a call that brings them has one attempt; its caller sends
         # the next one under ``:a2`` with fresh slots.
-        attempts = 1 if rec.call.slots is not None or rec.call.session_id else MAX_ATTEMPTS
+        most = 1 if rec.call.slots is not None or rec.call.session_id else MAX_ATTEMPTS
         attempt = first
         while True:
             rec.attempt = attempt
@@ -4684,7 +5447,22 @@ class Dispatcher:
                 except CreateRefused as refusal:
                     if not await self._back_in_line(rec, refusal):
                         return
+                except NoUnitFree:
+                    if not await self._stand_in_line(rec):
+                        return
+                except LedgerFenced:
+                    raise
+                except Exception as error:  # noqa: BLE001 - a start in the side pool never decides a call
+                    if not rec.side or rec.cancel_requested:
+                        raise
+                    if not await self._side_start_failed(rec, tier, error):
+                        return
+                    attempt += 1
+                    rec.attempt = attempt
+            attempts = most + self._side_attempts(rec)
             outcome = await self._poll_loop(rec, tier, retry_lost=attempt < attempts)
+            if outcome == "exited" and rec.side and attempt < attempts and await self._outgrew(rec, tier):
+                outcome = "lost"
             if outcome in ("lost", "reclaimed"):
                 if not await self._leave_lost(rec, spec):
                     return
@@ -4701,6 +5479,71 @@ class Dispatcher:
         if outcome == "exited":
             await self._collect(rec, spec, tier)
 
+    async def _outgrew(self, rec: _Call, tier: Any) -> bool:
+        """Whether an attempt that exited in the side pool did not succeed. Whatever it ended for, the small machine may be
+        the cause (a program killed for memory says only that it exited), so the usual machines decide: the attempt is
+        recorded, its machine deleted, and the call goes on there (one cancelled meanwhile settles so in the line)."""
+        doc = await self._result_doc(rec)
+        for _ in range(SIDE_RESULT_READS):
+            if doc is not None or rec.cancel_requested:
+                break
+            await self._pause(rec, self.poll_interval_s)
+            doc = await self._result_doc(rec)
+        error = doc.get("error") if isinstance(doc, Mapping) else {"code": "UNKNOWN_OUTCOME"}
+        code = (error or {}).get("code") or f"exit {doc.get('exit_code') if isinstance(doc, Mapping) else None}"
+        if error is None and isinstance(doc, Mapping) and doc.get("exit_code") == 0:
+            try:   # a program may lose a child to the memory limit and still exit 0 without the file it named
+                WorkerResult.parse(doc, WorkerCall.from_json(rec.worker_call))
+                return False
+            except RenderRefusal as refusal:
+                code = refusal.code
+        await self._leave_side(rec, tier, str(code))
+        return True
+
+    async def _leave_side(self, rec: _Call, tier: Any, why: str) -> None:
+        """A side attempt that did not succeed: its machine deleted, then its row."""
+        self._note_attempt(rec, "outgrown", why + await self._stop_attempt(rec, tier))
+
+    async def _rejoin_parent_or_line(self, rec: _Call, spec: OpSpec, why: str) -> bool:
+        """Route a call that left the side pool back to its shared parent's ``_seat`` or non-shared parent's unit
+        (batch items), else to the line."""
+        rec.side, rec.line_since = False, self.clock()
+        parent = self._calls.get(rec.parent) if rec.parent is not None else None
+        if parent is not None and self._shares(parent):
+            if await self._seat(parent, rec, spec) is not None:
+                return True
+            if parent.cancel_requested:
+                await self._settle(rec, "cancelled", None)
+            else:
+                await self._settle(rec, "failed", dict(parent.create_error or {"code": "WORKER_LOST", "message": why}))
+            return False
+        if parent is not None and not parent.call.session_id:
+            self._record(rec)
+            return await self._wait_for_parent_unit(parent, rec, since=rec.line_since, give_back_unit=False)
+        return await self._stand_in_line(rec)
+
+    async def _side_start_failed(self, rec: _Call, tier: Any, error: Exception | None) -> bool:
+        """A side attempt whose start failed after it was asked for, or that a restart found not started with the pool switched off or its limit past:
+        nobody can say whether it made a machine. The pool rests on transient/infra errors, the attempt is on the record as lost, and the call goes on on the
+        usual machines, under a number and slots of its own (batch items via ``_seat`` or parent unit, plain calls via ``_stand_in_line``)."""
+        if error is not None and self.side is not None and self._should_rest_side(error):
+            self.side.rest()
+        why = str(getattr(error, "code", None) or type(error).__name__) if error is not None else "its start was never confirmed"
+        self._note_attempt(rec, "lost", why + (await self._stop_attempt(rec, tier) if rec.handle is not None else ""))
+        return await self._rejoin_parent_or_line(
+            rec, self.ops[rec.call.op], "the small machine failed to start and no machine of its call took the item again")
+
+    @staticmethod
+    def _next_attempt(rec: _Call) -> int:
+        """The number after every attempt on the call's record: a call that stood in line again goes on after them, since
+        an attempt's result slot still holds what that attempt wrote."""
+        return 1 + max((int(row.get("attempt") or 0) for row in rec.result.attempts), default=0)
+
+    @staticmethod
+    def _side_attempts(rec: _Call) -> int:
+        """The attempts a call had in the side pool, the one it is on included: beside the usual machines' own number."""
+        return len({row.get("attempt") for row in rec.result.attempts if row.get("side")} | ({rec.attempt} if rec.side else set()))
+
     def _reclaims(self, rec: _Call) -> int:
         """How many of the call's attempts the provider took back."""
         return sum(1 for row in rec.result.attempts if row.get("outcome") == "reclaimed")
@@ -4709,7 +5552,7 @@ class Dispatcher:
         """Whether a reclaimed attempt goes to a next one: never for a cancelled call, one with its own slots or one in
         a session, and at most ``RECLAIM_ATTEMPTS`` attempts in all."""
         return (not rec.cancel_requested and rec.call.slots is None and not rec.call.session_id
-                and rec.attempt < RECLAIM_ATTEMPTS)
+                and rec.attempt < RECLAIM_ATTEMPTS + self._side_attempts(rec))
 
     def _note_attempt(self, rec: _Call, outcome: str, signal: str | None = None) -> None:
         """An attempt that ended without its call (``reclaimed`` or ``lost``) on the call's record and its ledger row:
@@ -4722,7 +5565,7 @@ class Dispatcher:
                "provisioning": placed.get("provisioning"),
                "started_at": iso(handle.started_at) if handle is not None and handle.started_at else None,
                "ended_at": iso(handle.finished_at if handle is not None and handle.finished_at else self.clock()),
-               "charged": False}
+               "charged": False, **({"side": True} if rec.side else {})}
         rec.result = _replace(rec.result, attempts=(*rec.result.attempts, row))
         self.ledger.append(self._call_row(rec))
 
@@ -4750,6 +5593,9 @@ class Dispatcher:
             if handle.deleted_at is None:
                 self._spawn_free(self._delete_warm(warm))
         rec.handle, rec.dispatched_at = None, None
+        if rec.side:   # it held no unit there: batch items return to their parent's seats; plain calls stand in line
+            return await self._rejoin_parent_or_line(
+                rec, spec, "the worker was lost and no machine of its call took the item again")
         parent = self._calls.get(rec.parent) if rec.parent is not None else None
         if parent is not None and self._shares(parent):
             if await self._seat(parent, rec, spec) is not None:
@@ -4761,11 +5607,7 @@ class Dispatcher:
                     "code": "WORKER_LOST", "message": "the worker was lost and no machine of its call took the item again"}))
             return False
         if parent is None and handle.data.get("shared") and not rec.units:
-            rec.lined = True
-            rec.line_since = rec.line_since or unix_of(rec.result.created_at) or self.clock()
-            rec.result = _replace(rec.result, state="queued", started_at=None)
-            self.ledger.append({**self._call_row(rec), "units": 0})
-            return await self._wait_in_line(rec)
+            return await self._stand_in_line(rec)
         return True
 
     @staticmethod
@@ -4791,23 +5633,43 @@ class Dispatcher:
             return
         if rec.handle is None:
             if rec.worker_call is None:
-                await self._attempts(rec, tier)
+                await self._attempts(rec, tier, first=self._next_attempt(rec))
+                return
+            if rec.side and (self.side is None or not self.side.machines):
+                if await self._side_start_failed(rec, tier, None):
+                    await self._attempts(rec, tier, first=self._next_attempt(rec))
                 return
             try:
-                await asyncio.wait_for(self._start(rec, spec, tier), self._resumed_start_s(tier))
+                await asyncio.wait_for(self._start(rec, spec, tier, resumed=True), self._resumed_start_s(tier))
             except CreateRefused as refusal:   # nothing was made: back to the line, then a fresh start
                 if await self._back_in_line(rec, refusal):
-                    await self._attempts(rec, tier)
+                    await self._attempts(rec, tier, first=self._next_attempt(rec))
                 return
-            except asyncio.TimeoutError:
+            except NoUnitFree:
+                if await self._stand_in_line(rec):
+                    await self._attempts(rec, tier, first=self._next_attempt(rec))
+                return
+            except LedgerFenced:
+                raise
+            except Exception as error:  # noqa: BLE001 - a start in the side pool never decides a call
+                if rec.side and not rec.cancel_requested:
+                    if await self._side_start_failed(rec, tier, error):
+                        await self._attempts(rec, tier, first=self._next_attempt(rec))
+                    return
+                if not isinstance(error, asyncio.TimeoutError):
+                    raise
                 await self._settle(rec, "failed", {"code": "WORKER_LOST", "message": (
                     "the worker did not start again after the gateway restarted")})
                 return
-        outcome = await self._poll_loop(rec, tier)
+        # An attempt in the side pool goes on to the usual machines after a restart as it would have before it.
+        again = rec.side and rec.call.slots is None and rec.attempt < MAX_ATTEMPTS + self._side_attempts(rec)
+        outcome = await self._poll_loop(rec, tier, retry_lost=again)
+        if outcome == "exited" and again and await self._outgrew(rec, tier):
+            outcome = "lost"
         if outcome == "preempted":
             self._record_batch_job(rec)
             await self._settle(rec, "failed", {"code": "GPU_PREEMPTED", "message": "preempted after a restart"})
-        elif outcome == "reclaimed":   # taken over as before the restart (module docstring, Takeover)
+        elif outcome in ("lost", "reclaimed"):   # taken over as before the restart (module docstring, Takeover)
             if await self._leave_lost(rec, spec):
                 await self._attempts(rec, tier, first=rec.attempt + 1)
         elif outcome == "exited":
@@ -4822,7 +5684,14 @@ class Dispatcher:
 
     async def _after_wall(self, rec: _Call, tier: Any) -> None:
         """A resumed call whose wall has passed: the result is read once, and a result the worker left is collected;
-        with none, the worker is removed and the call settles ``WALL_EXCEEDED``."""
+        with none, the worker is removed and the call settles ``WALL_EXCEEDED``. An attempt in the side pool goes on
+        as it would have before the restart."""
+        if rec.side and not rec.cancel_requested:
+            if rec.handle is not None:
+                await self._continue(rec, tier)
+            elif await self._side_start_failed(rec, tier, None):   # the engine stopped in the middle of its start
+                await self._attempts(rec, tier, first=self._next_attempt(rec))
+            return
         spec = self.ops[rec.call.op]
         if rec.handle is not None and rec.grants and await self._result_doc(rec) is not None:
             await self._collect(rec, spec, tier)
@@ -4862,14 +5731,24 @@ class Dispatcher:
         inputs = await self._stage(tenant, signed, minted, ttl, scope=rec.call_id, deadline_s=call.wall_s,
                                    caller_scope=caller)
         await self._check_consent_pre_vm(rec, spec, inputs=inputs)
+        await self._read_scene_work(rec, spec, inputs)
+        marker = f"/{rec.call_id}/a{rec.attempt}/"
+        prior_append = any(
+            s.get("kind") == "azure_append" and marker in str(s.get("blob") or "")
+            for s in ((getattr(rec, "grants", None) or {}).get("slots") or ())
+        )
         if call.slots is not None:
             slots = [{"url": s.url, "kind": s.kind, "max_bytes": OUTPUT_MAX_BYTES, "id": s.id} for s in call.slots]
+        elif (rec.side or prior_append) and callable(getattr(self.staging, "append_output_slots", None)):
+            slots = await self.staging.append_output_slots(tenant.name, rec.call_id, rec.attempt, spec.slot_count, ttl,
+                                                           scope=caller)
         else:
             slots = await self.staging.output_slots(tenant.name, rec.call_id, rec.attempt, spec.slot_count, ttl,
                                                     scope=caller)
         result_slot = await self.staging.result_slot(rec.call_id, rec.attempt, ttl)
         try:   # an op that needs weights no image carries: their links, or a refusal that costs no worker
-            weights = await asyncio.to_thread(self.weights.links, call.op, ttl) if self.weights is not None else ()
+            weights = (await asyncio.to_thread(self.weights.links, call.op, ttl)
+                       if self.weights is not None and uses_mirrored_weights(call.op, call.params) else ())
         except NotMirrored as error:
             raise RenderRefusal("OP_NOT_ALLOWED", str(error), 503) from None
         now = self.clock()
@@ -4903,7 +5782,7 @@ class Dispatcher:
 
     async def _world_push(self, rec: _Call, ttl: int) -> tuple[tuple[Input, ...], tuple[str, ...],
                                                                 dict[str, str] | None, int | None]:
-        """A world writer's ``exec`` or render (every call but a ``save``; Bell, 10 Dec 2026: a render loads the head's
+        """A world writer's ``exec`` or render (every call but a ``save``; since 10 Dec 2026 a render loads the head's
         changed files by itself), or any ``work`` session call, brings the live session the world's files it does
         not hold (R5, S5): the head now beside what the session holds, the scene's own path left out. Each changed and
         added file is an input signed by its hash, each removed path is named for the worker to delete, the third value
@@ -5025,7 +5904,9 @@ class Dispatcher:
             raise RenderRefusal("BAD_REQUEST", f"{code}: {reason}", 400)
 
     async def _precheck_batch_consent(self, rec: _Call, spec: OpSpec) -> None:
-        """Pre-check staged consent records across batch children before booting any VM."""
+        """Pre-check staged consent records across batch children before booting any VM, and read their previs scenes."""
+        if spec.name == "previs.render":
+            await asyncio.gather(*(self._read_scene_work(self._calls[c], spec) for c in rec.children if c in self._calls))
         if not rec.children or consent_requirement(spec.name, rec.call.params) is None:
             return
         for child_id in rec.children:
@@ -5067,7 +5948,7 @@ class Dispatcher:
         """Whether a compatible same-tenant/scope/image/class shared VM is active or booting and could free a slot."""
         return self._handoff_candidates(rec, spec)[0]
 
-    async def _wait_for_handoff(self, rec: _Call, spec: OpSpec) -> tuple[str, str] | None:
+    async def _wait_for_handoff(self, rec: _Call, spec: OpSpec, *, prefer_vm: bool = True) -> tuple[str, str] | None:
         """Before cold-booting a VM on a cold-boot tier, claim any live idle/busy seat or wait briefly for an
         active/booting same-scope VM to free a slot, waking immediately on ``_room_changed()``.
 
@@ -5097,7 +5978,7 @@ class Dispatcher:
         try:
             async with self._room:
                 while not rec.cancel_requested:
-                    idle_cand = self._idle_machine(rec.tenant, rec.call, spec)
+                    idle_cand = self._idle_machine(rec.tenant, rec.call, spec, rec=rec, prefer_vm=prefer_vm)
                     if idle_cand is not None:
                         if not rec.units:
                             try:
@@ -5105,7 +5986,7 @@ class Dispatcher:
                             except RenderRefusal:
                                 idle_cand = None
                         if idle_cand is not None:
-                            idle = self._take_idle_machine(rec, spec, owner=rec.call_id)
+                            idle = self._take_idle_machine(rec, spec, owner=rec.call_id, prefer_vm=prefer_vm)
                             if idle is not None:
                                 self._add_rider(idle, rec, spec)
                                 rec.machine = idle.name
@@ -5114,15 +5995,7 @@ class Dispatcher:
                                 return idle.name, idle.sandbox_id
                     seat = self._busy_seat(rec.tenant, rec.call, spec)
                     if seat is not None and seat.sandbox_id is not None:
-                        self._add_rider(seat, rec, spec)
-                        rec.machine = seat.name
-                        rec.result = _replace(rec.result, worker={**rec.result.worker, "reused": True})
-                        if rec.units:
-                            self._held.pop(rec.call_id, None)
-                            self._held_since.pop(rec.call_id, None)
-                            rec.units = 0
-                            self._room_changed()
-                        self._record(rec)
+                        self._ride(seat, rec, spec)
                         return seat.name, seat.sandbox_id
                     up, booting = self._handoff_snapshot(rec, spec)
                     if not up and not booting:
@@ -5155,7 +6028,9 @@ class Dispatcher:
             self._handoff_waiters.pop(rec.call_id, None)
         return None
 
-    async def _start(self, rec: _Call, spec: OpSpec, tier: Any) -> None:
+    async def _start(self, rec: _Call, spec: OpSpec, tier: Any, *, resumed: bool = False) -> None:
+        """``resumed``: a start cut by a restart. A call that holds a unit may have its own machine made already, with
+        its work on it and no row that says so: it goes to that machine by name and shares no other."""
         if rec.call.session_id:
             sess = self._sessions.get(rec.call.session_id)
             if sess is None or sess.handle is None or not sess.rec.open:
@@ -5167,21 +6042,24 @@ class Dispatcher:
             training = rec.call.priority == TRAINING
             spot_only = training or rec.call.provisioning == "spot"
             on_demand = self._reclaims(rec) >= RECLAIMS_TO_ON_DEMAND and not spot_only
-            reuse = not on_demand and not training   # spot_only checks warm.matches_policy(call) before reusing
+            reuse = not on_demand and not training and not (resumed and rec.units)   # spot_only checks matches_policy
+            prefer_vm = True
             while True:
                 await self._machine_up(rec)
+                if reuse and self._ride_a_start(rec, spec, prefer_vm=prefer_vm):
+                    continue
                 if (reuse and rec.parent is None and rec.machine is None and self._shares(rec)
-                        and self._idle_machine(rec.tenant, rec.call, spec) is None
+                        and self._idle_machine(rec.tenant, rec.call, spec, rec=rec, prefer_vm=prefer_vm) is None
                         and self._has_handoff_candidate(rec, spec)):
-                    handoff = await self._wait_for_handoff(rec, spec)
+                    handoff = await self._wait_for_handoff(rec, spec, prefer_vm=prefer_vm)
                     if rec.cancel_requested:
                         raise RenderRefusal("WORKER_CREATE_FAILED", "the call was cancelled while waiting for a warm machine", 409)
                     if handoff is not None:
                         name, sandbox_id = handoff
                     else:
-                        name, sandbox_id = self._pick_worker(rec, spec, reuse=reuse)
+                        name, sandbox_id = self._pick_worker(rec, spec, reuse=reuse, prefer_vm=prefer_vm)
                 else:
-                    name, sandbox_id = self._pick_worker(rec, spec, reuse=reuse)
+                    name, sandbox_id = self._pick_worker(rec, spec, reuse=reuse, prefer_vm=prefer_vm)
                 taken = self._warm.get(name)
                 if taken is not None and taken.creating is not None and not taken.creating.done():
                     await asyncio.shield(taken.creating)
@@ -5195,22 +6073,42 @@ class Dispatcher:
                         rec.call, spec, rec.call_id, tenant=tenant.name, name=name, image_id=self._image(rec.call, spec),
                         hosts=self._hosts(tenant, spec), hold_s=rec.call.hold_s, sandbox_id=sandbox_id), warm=taken), rec.scope)
                     if sandbox_id is None:
-                        policy_labels: dict[str, str] = self._work_label(rec, spec)
+                        policy_labels: dict[str, str] = {**self._work_label(rec, spec), **self._berth_labels(rec, spec)}
                         if on_demand:
                             policy_labels["provisioning"] = "standard"
                         elif spot_only:
                             policy_labels["provisioning"] = "spot"
                         if rec.call.max_gpu == "l4":
                             policy_labels["max_gpu"] = "l4"
+                        if rec.side and self.side is not None:
+                            labels_for = getattr(self.side, "labels_for", None)
+                            policy_labels.update(
+                                labels_for(spec, rec.call, self._hosts(tenant, spec), self._cpu_gib(spec),
+                                           self._scripts.get(self._script_key(tenant.name, rec.call) or ("", "")))
+                                if callable(labels_for) else self.side.label
+                            )
+                            if worker.shared or not worker.one_use:
+                                # Side containers run one call each; non-one_use skips settle()->delete()->_try_park() and leaks the box.
+                                worker = dc_replace(worker, shared=False, one_use=True)
                         if policy_labels:
                             worker = dc_replace(worker, labels={**worker.labels, **policy_labels})
-                    rec.handle = await tier.submit(rec.call, worker, dict(rec.worker_call or {}))
+                    await self._submit_answered(rec, tier, worker, "standard" if on_demand else "spot" if spot_only else None)
                     break
                 except ValueError as error:
                     self._drop_failed_start(name, rec, worker_gone=False)
                     raise RenderRefusal("WORKER_CREATE_FAILED", str(error), 503) from None
                 except RenderRefusal as refusal:
-                    dropped = self._drop_failed_start(name, rec, worker_gone=True)
+                    # a cancelled call never takes down a machine other calls still run on
+                    others = taken is not None and rec.cancel_requested and bool(set(taken.riders) - {rec.call_id})
+                    dropped = self._drop_failed_start(name, rec, worker_gone=not others)
+                    if (sandbox_id is None and not rec.cancel_requested and not rec.side and rec.parent is None
+                            and reuse and self._shares(rec)
+                            and (isinstance(refusal, CreateRefused) or refusal.code == "WORKER_CREATE_FAILED")
+                            and self._idle_machine(rec.tenant, rec.call, spec, rec=rec, prefer_vm=False) is not None):
+                        if isinstance(refusal, CreateRefused):
+                            self._azure_full(rec, refusal)
+                        prefer_vm = False
+                        continue
                     if isinstance(refusal, CreateRefused):
                         raise   # Azure has no room now: ``_attempts`` puts the call back in line
                     if sandbox_id is not None and refusal.code == "WORKER_CREATE_FAILED":
@@ -5220,6 +6118,8 @@ class Dispatcher:
                         # result
                         if dropped is not None and dropped.handle:
                             self._spawn_free(self._delete_warm(dropped))
+                        if rec.cancel_requested:
+                            raise   # settled ``cancelled`` (``_run_held``): no other machine is made for it
                         reuse = False
                         rec.result = _replace(rec.result, worker={k: v for k, v in rec.result.worker.items()
                                                                   if k != "reused"})
@@ -5234,21 +6134,6 @@ class Dispatcher:
                 except BaseException:
                     self._drop_failed_start(name, rec, worker_gone=False)
                     raise
-            warm = self._warm.get(name)
-            if warm is not None and rec.handle is not None:
-                if not spec.one_use or (warm.shared and not warm.handle):
-                    warm.sandbox_id, warm.handle = rec.handle.ref, rec.handle.to_json()
-                    warm.maker = None
-                self._note_placed(warm, rec.handle)
-                if warm.provisioning is None:
-                    if on_demand:
-                        warm.provisioning = "standard"
-                    elif spot_only:
-                        warm.provisioning = "spot"
-                if rec.call.max_gpu is not None:
-                    warm.max_gpu = rec.call.max_gpu
-                if warm.shared:
-                    self._room_changed()   # plain calls and batch siblings seated/waiting wake now
         elif rec.parent is None and rec.machine is not None:
             # it runs on a state, not on the machine it was seated on: it leaves that machine now, or it would inherit
             # it once settled and nothing would ever release it (19 Dec 2026: a machine left on 11 min for the sweeper)
@@ -5262,10 +6147,107 @@ class Dispatcher:
         self._record_worker(rec)
         self._record(rec)
 
+    def _note_started(self, rec: _Call, spec: OpSpec, name: str, provisioning: str | None) -> None:
+        """The machine a call just started on, as the engine keeps it: its id, its kind and how it was bought."""
+        warm = self._warm.get(name)
+        if warm is None or rec.handle is None:
+            return
+        if not spec.one_use or (warm.shared and not warm.handle):
+            warm.sandbox_id, warm.handle = rec.handle.ref, rec.handle.to_json()
+            warm.maker = None
+        self._note_placed(warm, rec.handle)
+        warm.provisioning = warm.provisioning or provisioning
+        if rec.call.max_gpu is not None:
+            warm.max_gpu = rec.call.max_gpu
+        if warm.shared:
+            self._room_changed()   # plain calls and batch siblings seated/waiting wake now
+
+    async def _submit_answered(self, rec: _Call, tier: Any, worker: Any, provisioning: str | None) -> None:
+        """The tier's ``submit``, waited for no longer than ``START_ANSWER_S`` says and, once the call is cancelled, only
+        ``START_CANCEL_S`` more: a start that never answers is refused ``WORKER_CREATE_FAILED``, as one that failed. A
+        start given up that answers after all is undone (``_undo_late_start``)."""
+        loop = asyncio.get_running_loop()
+        limit = self.poll_answer_s if worker.sandbox_id is not None else max(self.start_answer_s, float(tier.lead_s or 0))
+        ends, cancelled, given_up = loop.time() + limit, False, False
+
+        async def submit() -> TierHandle:
+            handle = await tier.submit(rec.call, worker, dict(rec.worker_call or {}))
+            if not given_up:
+                rec.handle = handle   # with its machine, in the step the start answers: no reader sees one without the other
+                self._note_started(rec, self.ops[rec.call.op], worker.name, provisioning)
+            return handle
+        start = asyncio.ensure_future(submit())
+        try:
+            while not start.done():
+                if rec.cancel_requested and not cancelled:
+                    cancelled, ends = True, min(ends, loop.time() + self.start_cancel_s)
+                left = ends - loop.time()
+                if left <= 0:
+                    break
+                woken = asyncio.ensure_future(rec.wake.wait())
+                await asyncio.wait({start, woken}, timeout=left, return_when=asyncio.FIRST_COMPLETED)
+                woken.cancel()
+                if not start.done():
+                    rec.wake.clear()
+        except asyncio.CancelledError:
+            start.cancel()
+            raise
+        if start.done():
+            start.result()   # its handle is on the call; its refusal is raised
+            return
+        given_up = True
+        start.add_done_callback(lambda late: self._undo_late_start(tier, late))
+        raise RenderRefusal("WORKER_CREATE_FAILED", f"{worker.name}: the start did not answer" + (
+            " and the call was cancelled" if cancelled else f" in {limit:g} s"), 504)
+
+    def _undo_late_start(self, tier: Any, late: asyncio.Future) -> None:
+        """A start its call had given up came back: the run is stopped on a machine other calls still hold, and any other
+        machine is deleted, so nothing runs that no call names."""
+        if late.cancelled() or late.exception() is not None:
+            return
+        handle = late.result()
+
+        async def undo() -> None:
+            try:
+                await (tier.cancel(handle) if handle.worker in self._warm else tier.delete(handle))
+            except Exception:  # noqa: BLE001 - its own auto-delete, or the next sweep, removes it
+                return
+            self.ledger.append({"kind": "worker", **handle.worker_record()})
+        self._spawn_free(undo())
+
+    def _ride(self, seat: _Warm, rec: _Call, spec: OpSpec) -> None:
+        """A plain call takes a seat on its scope's busy machine and gives back the unit it held."""
+        self._add_rider(seat, rec, spec)
+        rec.machine = seat.name
+        rec.result = _replace(rec.result, worker={**rec.result.worker, "reused": True})
+        if rec.units:
+            self._held.pop(rec.call_id, None)
+            self._held_since.pop(rec.call_id, None)
+            rec.units = 0
+            self._room_changed()
+        self.ledger.append({**self._call_row(rec), "units": 0})   # said, or a restart counts the unit it gave back
+
+    def _ride_a_start(self, rec: _Call, spec: OpSpec, *, prefer_vm: bool = True) -> bool:
+        """A plain call without a machine takes a seat on one that another call of its scope is starting, as at its submit.
+        Calls sent at the same moment each get a unit before any of them has a machine, so each made its own: a new
+        customer's watch sends three, and a big machine's start took 153 s (23 Dec 2026). On Google ``_wait_for_handoff``
+        does this."""
+        if (rec.parent is not None or rec.machine is not None or not self._shares(rec) or not self._packs(spec)
+                or self._cold_boot(spec)
+                or self._idle_machine(rec.tenant, rec.call, spec, rec=rec, prefer_vm=prefer_vm) is not None):
+            return False
+        seat = self._busy_seat(rec.tenant, rec.call, spec)
+        if seat is None or seat.sandbox_id is not None:
+            return False
+        self._ride(seat, rec, spec)
+        return True
+
     async def _machine_up(self, rec: _Call) -> None:
         """A plain call seated on a machine another call is still starting (``_busy_seat``) waits here until the
-        machine is up, is gone, or is its own to make. 14 Nov 2026: of twelve separate calls sent at once, those that
-        arrived while the first machines started were refused and came back 30 s later."""
+        machine is up, is gone, or is its own to make. Cancelled meanwhile, it goes no further: it would take a unit or
+        another machine and stay listed on this one, which could then be handed to it after its end. 14 Nov 2026: of
+        twelve separate calls sent at once, those that arrived while the first machines started were refused and came
+        back 30 s later."""
         if rec.parent is not None or rec.machine is None:
             return
         async with self._room:
@@ -5274,6 +6256,7 @@ class Dispatcher:
                 if seated is None or seated.sandbox_id is not None or seated.busy == rec.call_id:
                     return
                 await self._room.wait()
+        raise RenderRefusal("WORKER_CREATE_FAILED", "the call was cancelled while its machine started", 409)
 
     def _drop_failed_start(self, name: str, rec: _Call, *, worker_gone: bool) -> _Warm | None:
         """The worker a start failed on. A warm or one-use worker leaves the warm set and is returned. A shared machine
@@ -5312,7 +6295,7 @@ class Dispatcher:
         every input's name and sha256 but its script's: never a link, so a re-signed input still finds its state, and
         calls with different scripts on one scene share it (each script is delivered with its call, ``_start_on_state``)."""
         call = rec.call
-        if (spec.warm is None or spec.tier != "aca" or call.session_id or rec.children or call.hold_s
+        if (rec.side or spec.warm is None or spec.tier != "aca" or call.session_id or rec.children or call.hold_s
                 or call.keep_warm_s <= 0 or (rec.parent is not None and not self._on_states(rec))):
             return None
         family = next(((name, row["kind"]) for name, row in SESSION_FAMILIES.items()
@@ -5361,7 +6344,8 @@ class Dispatcher:
         """How many of a call's items still wait to start and have taken no state: those a parked state is for."""
         taking = {w.busy for w in self._warm.values() if w.state_key and w.busy}
         return sum(1 for c in (self._calls.get(i) for i in rec.children)
-                   if c is not None and c.result.state == "queued" and c.handle is None and c.call_id not in taking)
+                   if c is not None and c.result.state == "queued" and c.handle is None
+                   and not c.side and c.call_id not in taking)
 
     def _parks(self, rec: _Call) -> bool:
         """Whether a state its item just left stays with this call: the call is open and more of its items wait than
@@ -5414,11 +6398,11 @@ class Dispatcher:
             if warm is None and parent is not None:
                 self._trim_parked(parent)   # a new state needs the box a parked state of another key holds
             if warm is not None:
-                ready = await tier.session_state(TierHandle.from_json(warm.handle))
+                ready = await self._session_state(tier, TierHandle.from_json(warm.handle))
                 if (ready or {}).get("state") != "ready":   # lost, ended or silent: deleted, never reused
                     self._forget_state(warm)
-                    if (ready or {}).get("state") == "ended" and str((ready or {}).get("exit_code")) == "0":
-                        continue   # it ended cleanly (idle, or recycled after scripts): not a loss; another or a new one
+                    if _ended_cleanly(ready):
+                        continue   # idle, or recycled after scripts: not a loss; another or a new one
                     doc["fallback"], reuse = "STATE_LOST", False
                     continue
                 warm.scripts = bool(((ready or {}).get("versions") or {}).get("scripts"))
@@ -5486,7 +6470,7 @@ class Dispatcher:
                             created_at=now, egress_expected=egress_triple(hosts) if tier.egress_wall else None)
         warm = _Warm(name=worker.name, tenant=tenant.name, image_id=image_id, cls=spec.cls, sandbox_id=None, handle={},
                      tier=spec.tier, busy=rec.call_id, tag=scope, state_key=key, state_id=state_id,
-                     deadline=now + STATE_MAX_S, **self._made_as(spec),
+                     deadline=now + STATE_MAX_S, busy_core_s=None, **self._made_as(spec),
                      provisioning=state_labels.get("provisioning"), max_gpu=rec.call.max_gpu)
         self._warm[warm.name] = warm
         self._trim_for_create()
@@ -5495,7 +6479,7 @@ class Dispatcher:
             session = await tier.open_session(worker, doc.to_json(), state_id)
             warm.sandbox_id, warm.handle = session.ref, session.to_json()
             while True:
-                state = await tier.session_state(session) or {}
+                state = await self._session_state(tier, session) or {}
                 if state.get("state") == "ready":
                     load = state.get("load_s")
                     warm.load_s = round(float(load), 3) if isinstance(load, (int, float)) and not isinstance(load, bool) else None
@@ -5575,7 +6559,7 @@ class Dispatcher:
                     await self._drop_warm(warm)
                     return
                 try:
-                    ready = await self.tiers[warm.tier].session_state(TierHandle.from_json(warm.handle))
+                    ready = await self._session_state(self.tiers[warm.tier], TierHandle.from_json(warm.handle))
                 except Exception:   # noqa: BLE001 - an unread beat is a missed beat, never the end of this loop
                     ready = None
                 if warm.busy is not None or warm.idle_since != since or self._warm.get(warm.name) is not warm:
@@ -5593,7 +6577,7 @@ class Dispatcher:
             if cur is not None and warm.expire_task is cur:
                 warm.expire_task = None
 
-    def _pick_worker(self, rec: _Call, spec: OpSpec, *, reuse: bool = True) -> tuple[str, str | None]:
+    def _pick_worker(self, rec: _Call, spec: OpSpec, *, reuse: bool = True, prefer_vm: bool = True) -> tuple[str, str | None]:
         """A one-use op's own worker; a ``tree`` op's idle warm worker of the same tenant and tag (the run: a box that
         held one run's files is never handed to another) holding at least half its input bytes, or a new warm worker
         (always, with ``reuse`` false). The chosen warm worker is busy until the call settles. A shared op's call runs on
@@ -5615,22 +6599,20 @@ class Dispatcher:
                     rec.result = _replace(rec.result, worker={**rec.result.worker, "reused": True})
                     self._record(rec)
                     return existing.name, existing.sandbox_id
-            if reuse and rec.parent is None and self._idle_machine(rec.tenant, rec.call, spec) is None and self._packs(spec):
+            if (reuse and rec.parent is None
+                    and self._idle_machine(rec.tenant, rec.call, spec, rec=rec, prefer_vm=prefer_vm) is None
+                    and self._packs(spec)):
                 seat = self._busy_seat(rec.tenant, rec.call, spec)
                 if seat is not None and seat.sandbox_id is not None:
-                    self._add_rider(seat, rec, spec)
-                    rec.machine = seat.name
-                    rec.result = _replace(rec.result, worker={**rec.result.worker, "reused": True})
-                    if rec.units:
-                        self._held.pop(rec.call_id, None)
-                        self._held_since.pop(rec.call_id, None)
-                        rec.units = 0
-                        self._room_changed()
-                    self._record(rec)
+                    self._ride(seat, rec, spec)
                     return seat.name, seat.sandbox_id
             if rec.parent is None and not rec.units:
                 self._take_unit(rec, spec)   # it rode a busy machine that is gone: any other machine needs a unit
-            idle = self._take_idle_machine(rec, spec, owner=rec.call_id) if reuse and rec.parent is None else None
+            idle = (
+                self._take_idle_machine(rec, spec, owner=rec.call_id, prefer_vm=prefer_vm)
+                if reuse and rec.parent is None
+                else None
+            )
             if idle is not None:
                 self._add_rider(idle, rec, spec)
                 rec.machine = idle.name
@@ -5679,15 +6661,55 @@ class Dispatcher:
         self._trim_for_create()
         return name, None
 
+    async def _outgrew_berth(self, rec: _Call) -> bool:
+        """Whether an attempt ran out of memory beside others on a big VM, early enough to run again alone."""
+        placed = rec.handle.data.get("placed") or {}
+        if not placed.get("berth") or placed.get("berth_alone") or rec.cancel_requested:
+            return False
+        if self.clock() - (rec.dispatched_at or self.clock()) > RERUN_ALONE * float(rec.call.wall_s or math.inf):
+            return False
+        doc = await self._result_doc(rec)
+        if not isinstance(doc, Mapping) or not (doc.get("error") or doc.get("exit_code")):
+            return False
+        # a script whose child was killed for memory often ends by its own exit code: the kernel's count says it all the same
+        return (doc.get("error") or {}).get("code") == "OP_OUT_OF_MEMORY" or int(doc.get("oom_kills") or 0) > 0
+
+    @staticmethod
+    def _cut_short(rec: _Call, error: Mapping[str, Any] | None, meters: Mapping[str, Any]) -> bool:
+        """Whether a call beside others failed for what they took and not for what it asked: its time limit ended it though, without the
+        seconds they cost it, it had not had its own limit yet; or it ran out of memory below what it would have had alone. Its caller
+        does not pay for that (``meters.cut_short``)."""
+        placed = (rec.handle.data.get("placed") or {}) if rec.handle is not None else {}
+        if not error or not placed.get("berth") or placed.get("berth_alone"):
+            return False
+        if error.get("code") == "WALL_EXCEEDED":
+            lost, ran = float(meters.get("lost_s") or 0), meters.get("running_s")
+            return lost > 0 and ran is not None and float(ran) - lost < float(rec.call.wall_s or 0)
+        peak = meters.get("memory_peak_gib")
+        return error.get("code") == "OP_OUT_OF_MEMORY" and peak is not None and float(peak) < ALONE_GIB
+
+    async def _stop_attempt(self, rec: _Call, tier: Any) -> str:
+        """The attempt's worker deleted. In the side pool a delete nobody confirmed never decides the call: the machine ends by its own
+        life, and what it still writes goes to its own attempt's slots. What went wrong with the delete, or nothing."""
+        try:
+            await tier.cancel(rec.handle)
+        except Exception as error:  # noqa: BLE001 - the next hygiene pass asks again
+            if not rec.side:
+                raise
+            return f"; its machine's delete was not confirmed ({type(error).__name__})"
+        return ""
+
     async def _poll_loop(self, rec: _Call, tier: Any, *, retry_lost: bool = False) -> str:
         """``exited`` when the tier reports the attempt done; ``preempted`` for the next attempt, ``lost`` for it too
         when ``retry_lost`` (a lost worker that left no result, its worker cancelled), and ``reclaimed`` when the
         provider took the machine back and the call may be taken over (``_takes_over``); the other ends (lost on the
         last attempt, a reclaim with no attempt left, failed, the wall, a cancel) settle here."""
         handle = rec.handle
+        if retry_lost:
+            handle.data["reruns"] = True   # a tier may call a new machine lost sooner (``aca.NEVER_ANSWERED_S``)
         while True:
             if rec.cancel_requested:
-                await tier.cancel(handle)
+                await self._stop_attempt(rec, tier)
                 await self._settle(rec, "cancelled", None)
                 return "settled"
             started = self.clock()
@@ -5695,20 +6717,27 @@ class Dispatcher:
             if state is None:   # a cancel arrived during a long poll: the loop's top deletes the worker now
                 continue
             if state.kind == "exited":
+                if retry_lost and await self._outgrew_berth(rec):
+                    await self._stop_attempt(rec, tier)
+                    self._note_attempt(rec, "too_small")   # we put it beside others: alone next, and one bill
+                    return "lost"
                 return "exited"
             if state.kind == "lost":
                 if rec.grants and await self._result_doc(rec) is not None:
                     return "exited"   # the worker left its result before it went silent: that is its outcome
-                await tier.cancel(handle)
+                await self._stop_attempt(rec, tier)
                 if retry_lost and not rec.cancel_requested:
                     self._note_attempt(rec, "lost")
                     return "lost"
+                if rec.side and rec.cancel_requested:
+                    await self._settle(rec, "cancelled", None)
+                    return "settled"
                 await self._settle(rec, "failed", {"code": "WORKER_LOST", "message": "the worker answered no poll"})
                 return "settled"
             if state.kind == "reclaimed":   # module docstring, Takeover
                 if rec.grants and await self._result_doc(rec) is not None:
                     return "exited"   # the worker left its result before its machine was taken: that is its outcome
-                await tier.cancel(handle)
+                await self._stop_attempt(rec, tier)
                 self._note_attempt(rec, "reclaimed", state.error)
                 if self._takes_over(rec):
                     return "reclaimed"
@@ -5721,12 +6750,15 @@ class Dispatcher:
                     f"{why}")})
                 return "settled"
             if state.kind == "failed":
-                await tier.cancel(handle)
+                if retry_lost and rec.side:
+                    await self._leave_side(rec, tier, str(state.error))
+                    return "lost"
+                await self._stop_attempt(rec, tier)
                 await self._settle(rec, "failed", {"code": state.error,
                                                    "message": f"the {tier.name} tier failed the attempt"})
                 return "settled"
             if state.kind == "preempted":
-                await tier.cancel(handle)
+                await self._stop_attempt(rec, tier)
                 if rec.call.slots is not None:
                     await self._settle(rec, "failed", {"code": "GPU_PREEMPTED", "message": "the attempt was "
                                                        "preempted; a call with its own slots has one attempt"})
@@ -5734,28 +6766,52 @@ class Dispatcher:
                 return "preempted"
             deadline = rec.wall_deadline
             if deadline is not None and self.clock() >= deadline + WALL_GRACE_S:
-                await tier.cancel(handle)
+                if rec.grants and await self._result_doc(rec) is not None:
+                    return "exited"   # it finished and no poll said so: its result is its outcome
+                if retry_lost and rec.side:
+                    await self._leave_side(rec, tier, "WALL_EXCEEDED")
+                    return "lost"
+                await self._stop_attempt(rec, tier)
                 await self._settle(rec, "failed", {"code": "WALL_EXCEEDED", "message": f"no exit {WALL_GRACE_S} s after the wall"})
                 return "settled"
             await self._pause(rec, self.poll_interval_s - (self.clock() - started))
 
-    @staticmethod
-    async def _poll_once(rec: _Call, tier: Any, handle: TierHandle) -> Any:
+    async def _poll_once(self, rec: _Call, tier: Any, handle: TierHandle) -> Any:
         """One poll of the tier, or ``None`` when a cancel arrived before it answered: a long poll holds its exec up to
-        25 s, and a cancel is acted on at once (K11). The abandoned poll ends on its own and changes nothing on the
-        handle once the worker is deleted (``tiers/aca.py``)."""
+        25 s, and a cancel is acted on at once (K11). A poll that does not answer never holds the loop: after
+        ``poll_answer_s``, or at the call's wall and its grace when that comes first, it reads as ``running``, so the
+        loop checks the wall and asks again, and the new poll finds a machine that is gone. The abandoned poll ends on
+        its own and changes nothing on the handle once the worker is deleted (``tiers/aca.py``)."""
+        loop, limit, deadline = asyncio.get_running_loop(), self.poll_answer_s, rec.wall_deadline
+        if deadline is not None:
+            limit = min(limit, max(POLL_LEAST_S, deadline + WALL_GRACE_S - self.clock()))
+        ends = loop.time() + limit
         poll = asyncio.ensure_future(tier.poll(handle))
         while not poll.done():
             woken = asyncio.ensure_future(rec.wake.wait())
-            await asyncio.wait({poll, woken}, return_when=asyncio.FIRST_COMPLETED)
+            await asyncio.wait({poll, woken}, timeout=max(0.0, ends - loop.time()), return_when=asyncio.FIRST_COMPLETED)
             woken.cancel()
             if poll.done():
                 break
             rec.wake.clear()
-            if rec.cancel_requested:
+            if rec.cancel_requested or loop.time() >= ends:
                 poll.add_done_callback(lambda done: done.cancelled() or done.exception())
-                return None
+                return None if rec.cancel_requested else TierState.running()
         return poll.result()
+
+    async def _session_state(self, tier: Any, handle: TierHandle) -> dict[str, Any] | None:
+        """The tier's ``session_state``, or None (a read that went unanswered) after ``poll_answer_s``, so a read that
+        never comes back holds neither a session's loop nor a state's."""
+        read = asyncio.ensure_future(tier.session_state(handle))
+        try:
+            done, _ = await asyncio.wait({read}, timeout=self.poll_answer_s)
+        except asyncio.CancelledError:
+            read.cancel()
+            raise
+        if done:
+            return read.result()
+        read.add_done_callback(lambda late: late.cancelled() or late.exception())
+        return None
 
     async def _collect(self, rec: _Call, spec: OpSpec, tier: Any) -> None:
         """Read ``result.json`` from staging, list the outputs (a staging output with its read link, a caller's slot
@@ -5800,15 +6856,18 @@ class Dispatcher:
         rec.grants["output_blobs"] = blobs
         error: dict | None = None
         tail = output_tail(parsed.stderr_tail)
+        count = sum(map(finished_file, outputs))
+        finished = f"; kept {count} file{'s' * (count > 1)} from {KEEP_DIR[:-1]}" if count else ""
         if parsed.error is not None:
             said = str(parsed.error.get("message") or "").strip()[:400] or f"{rec.call.op} stopped {parsed.error['code']}"
+            said += finished
             error = {"code": parsed.error["code"], "message": f"{said}; its output ended: {tail}" if tail else said}
             if isinstance(parsed.error.get("input"), str):
                 error["input"] = parsed.error["input"]
             if error["code"] == "INPUT_HASH_MISMATCH" and error.get("input") in rec.grants.get("staged", {}):
                 await self.staging.drop(rec.grants["staged"][error["input"]])   # a bad upload never poisons the name
         elif parsed.exit_code != 0:
-            said = f"{rec.call.op} exited {parsed.exit_code}"
+            said = f"{rec.call.op} exited {parsed.exit_code}{finished}"
             error = {"code": "OP_FAILED", "message": f"{said}; its output ended: {tail}" if tail else
                      f"{said} and printed nothing"}
         rec.result = _replace(rec.result, outputs=tuple(outputs), ignored=tuple(parsed.ignored),
@@ -5845,6 +6904,7 @@ class Dispatcher:
         if rec.result.terminal:
             return
         rec.lined = False   # however it ends, a settled call is out of the line
+        self._held_until_now(rec)
         self._open.pop(rec.call_id, None)
         if state == "failed":
             error = failure_with_reason(rec.call.op, error)
@@ -5861,7 +6921,7 @@ class Dispatcher:
                 handle.finished_at = finished
             was_deleted = handle.deleted_at is not None
             try:
-                await tier.settle(handle)
+                await self._in_time(tier.settle(handle))
             except Exception as settle_error:  # noqa: BLE001 - retention is recorded, never a second failure
                 worker["settle_error"] = f"{type(settle_error).__name__}: {str(settle_error)[:200]}"
             if handle.deleted_at is not None and not was_deleted and parsed is not None:
@@ -5869,12 +6929,20 @@ class Dispatcher:
             if handle.held_until is not None and parsed is not None:
                 handle.held_until = finished + handle.hold_s
             try:
-                meters = (await tier.meters(handle)).to_json()
+                meters = (await self._in_time(tier.meters(handle))).to_json()
             except Exception:  # noqa: BLE001
                 meters = {"tier": handle.tier, "sku": handle.cls, "wall_s": None, "running_s": None}
             if parsed is not None:
                 meters.update(transfer_in_bytes=parsed.transfer_in_bytes, transfer_out_bytes=parsed.transfer_out_bytes,
                               cpu_s=parsed.cpu_s)
+            if not rec.call.session_id:
+                meters.update({key: handle.data[key] for key in ("memory_peak_gib", "cores_peak", "lost_s") if handle.data.get(key) is not None})
+                if meters.get("memory_peak_gib") is not None:
+                    meters["peak_memory_gb"] = round(float(meters["memory_peak_gib"]) * 2**30 / 1_000_000_000, 4)
+                if meters.get("lost_s") and meters.get("wall_s"):   # its wall, had it been alone on the machine
+                    meters["alone_s"] = round(max(0.0, float(meters["wall_s"]) - float(meters["lost_s"])), 3)
+                if self._cut_short(rec, error, meters):
+                    meters["cut_short"] = True
             for key, value in ((rec.grants or {}).get("earlier") or {}).items() if rec.children else ():
                 if meters.get(key) is not None:   # a GPU call's earlier jobs (``_gpu_job_submit``)
                     meters[key] = round(float(meters[key]) + float(value), 3)
@@ -5898,6 +6966,7 @@ class Dispatcher:
         # The terminal state is set: whatever the ledger does next, the parent's rows, the session's busy flag and the
         # call's units follow it (a failed write must never leave capacity held by a call that is over, K3).
         try:
+            self._note_script(rec)
             self._settle_warm(rec, parsed)
             self.ledger.append_many([row for row in (self._worker_row(rec), self._job_row(rec), self._call_row(rec))
                                      if row is not None])   # one fsync for the settle
@@ -5945,18 +7014,22 @@ class Dispatcher:
     def _job_meters(self, rec: _Call, finished: float) -> dict[str, Any]:
         """The settled call's meters with how its compute filled the wait (module docstring, Meters): ``op_s`` (the
         seconds its ops ran, summed over items, from the workers' own moments), ``cores`` (``cpu_s / op_s``, the cores
-        it used while computing), ``machine_share`` (those cores over its machine's), ``compute_s`` (the seconds at
+        it used while computing), ``machine_share`` (those cores over those of the machine it really ran on),
+        ``held_cores`` (the cores of that machine set aside for it: all of them, or its seat's share) and ``core_share``
+        (used over held: 1 is a call that fills what it is paid for), ``compute_s`` (the seconds at
         least one of its ops was running), ``wait_s`` (accept to settle) and ``compute_share_of_wall`` (``compute_s /
         wait_s``). Added only when a worker reported its op's moments."""
         meters = dict(rec.result.meters)
         runs = [self._calls[c] for c in [*rec.children, *([rec.joiner] if rec.joiner else [])] if c in self._calls] \
             if rec.children else [rec]
-        spans = []
+        spans, had_core_s, held_core_s = [], 0.0, 0.0
         for run in runs:
             phases = run.result.worker.get("phases") or {}
             began, ended = unix_of(phases.get("op_started_at")), unix_of(phases.get("op_finished_at"))
             if began is not None and ended is not None and ended >= began:
                 spans.append((began, ended))
+                had, held = self._cores_held(run)
+                had_core_s, held_core_s = had_core_s + (ended - began) * had, held_core_s + (ended - began) * held
         if not spans:
             return meters
         op_s = sum(ended - began for began, ended in spans)
@@ -5968,14 +7041,34 @@ class Dispatcher:
                 compute_s, reach = compute_s + ended - reach, ended
         cpu = meters.get("cpu_s")
         cores = round(float(cpu) / op_s, 3) if cpu is not None and op_s > 0 else None
-        machine = self._tier(rec).size(self.ops[rec.call.op].cls).get("vcpu")
+        machine, held = (had_core_s / op_s, held_core_s / op_s) if op_s > 0 else (0.0, 0.0)
         accepted = unix_of(rec.result.created_at)
         wait_s = round(max(0.0, finished - accepted), 3) if accepted is not None else None
+        held = 0.0 if rec.call.session_id else held   # a session's slot holds a share the machine's meters don't name
         meters.update(op_s=round(op_s, 3), cores=cores,
                       machine_share=round(cores / machine, 4) if cores is not None and machine else None,
+                      held_cores=round(held, 3) if held else None,
+                      core_share=round(cores / held, 4) if cores is not None and held else None,
                       compute_s=round(compute_s, 3), wait_s=wait_s,
                       compute_share_of_wall=round(min(1.0, compute_s / wait_s), 4) if wait_s else None)
         return meters
+
+    def _cores_held(self, run: _Call) -> tuple[float, float]:
+        """The cores of the machine a call ran on, by its own meters (a big VM's 32, not the class's 16: until 25 Dec 2026
+        a script that used 15.5 of 32 read as 97 % busy), and the part of them its seat sets aside. Zero where unknown."""
+        spec, meters = self.ops[run.call.op], run.result.meters
+        if meters.get("vcpu_s") and meters.get("running_s"):   # the tier's own word for the machine it ran on
+            cores = float(meters["vcpu_s"]) / float(meters["running_s"])
+        else:
+            cores = float(self._tier(run).size(spec.cls).get("vcpu") or 0)
+        if not cores:
+            return 0.0, 0.0
+        handle = getattr(run, "handle", None)
+        placed = (handle.data.get("placed") or {}) if handle is not None else {}
+        if placed.get("berth_cores"):
+            return cores, float(placed["berth_cores"])
+        seat = cpu_seat_units(spec, self._cpu_gib(spec), run.call.params) if spec.tier == "aca" and self._shares(run) else CPU_SEAT_UNITS
+        return cores, cores * seat / CPU_SEAT_UNITS
 
     def _items_meters(self, rec: _Call) -> dict[str, Any]:
         """A call whose items ran on workers of their own (it holds no handle): each measured quantity is the sum of
@@ -5998,6 +7091,13 @@ class Dispatcher:
             if key not in first and all(v is None for v in values):
                 continue
             meters[key] = None if any(v is None for v in values) else round(sum(float(v) for v in values), 3)
+        if lost := sum(float(m.get("lost_s") or 0) for m in ran):   # what the items' neighbours cost them (``alone_s``)
+            meters["lost_s"] = round(lost, 3)
+            if meters.get("wall_s"):
+                meters["alone_s"] = round(max(0.0, float(meters["wall_s"]) - lost), 3)
+        for key in ("memory_peak_gib", "cores_peak"):   # one item's, the largest: items need not run at the same moment
+            if peaks := [float(m[key]) for m in ran if m.get(key) is not None]:
+                meters[key] = max(peaks)
         return meters
 
     async def _release_gpu(self, rec: _Call, tier: Any) -> None:
@@ -6015,12 +7115,16 @@ class Dispatcher:
         self._note_work(rec)
         if rec.children:
             self._unpark(rec)   # the states its items left between them go idle for their keep
+            for warm in self._call_machines(rec):   # claimed as it left the line, and it settled before its items ran
+                self._release_machine(warm)
         seated = self._warm.get(rec.machine) if rec.machine and rec.parent is None else None
         if handle is None and seated is not None and seated.shared and rec.call_id in seated.riders:
             self._leave_machine(rec, seated)   # a plain call seated on a machine that settled before it started
         kept = self._warm.get(handle.worker) if handle is not None else None
         if kept is not None:
-            if rec.result.meters.get("cpu_s"):
+            if kept.state_key:   # its resident process outlives its calls: the machine's own total, never a sum of calls
+                kept.busy_core_s = handle.data.get("machine_cpu_s", kept.busy_core_s)
+            elif rec.result.meters.get("cpu_s"):
                 kept.busy_core_s += float(rec.result.meters["cpu_s"])   # the kept machine's measured work (Meters)
             op_s = rec.result.meters.get("op_s")
             if op_s is None and parsed is not None:
@@ -6090,7 +7194,10 @@ class Dispatcher:
     async def _trim_warm(self) -> None:
         """No tenant keeps more than four idle warm workers, nor more than two idle states or three idle machines under
         one scope, and idle ones are deleted while the ACA workers alive would pass ``C``: idle machines first, then
-        states, then warm workers, oldest first in each."""
+        states, then warm workers, oldest first in each. The line is served first: machines that free at once are
+        counted idle only once the calls waiting for them have taken theirs (21 Dec 2026: four freed in one step passed
+        the cap of three, and one was deleted while a call in line was then given a new one)."""
+        self._serve_line()
         idle = sorted((w for w in self._warm.values() if w.busy is None and w.sandbox_id is not None),
                       key=lambda w: w.idle_since or 0)
         now = self.clock()
@@ -7066,7 +8173,7 @@ class Dispatcher:
                 **({"stale": stale} if stale else {})}
 
     def _world_rendered(self, rec: _Call) -> dict[str, Any] | None:
-        """For a render the worker answered in a world's writing session (Bell, 10 Dec 2026: a render loads the head's
+        """For a render the worker answered in a world's writing session (since 10 Dec 2026 a render loads the head's
         changed files by itself): the session now holds what the render brought, and the result's ``world`` names the
         head version it drew and, under ``brought``, the files it loaded first. None outside a writer, once detached,
         or when nothing was synced (a render after a restart, whose sync is unknown, names none)."""
@@ -7345,7 +8452,9 @@ class Dispatcher:
                                      egress=dict(sess.handle.egress))
                 self._record_session(sess)
             while sess.rec.state == "starting":
-                state = await tier.session_state(sess.handle)
+                state = await self._session_state(tier, sess.handle)
+                if not sess.rec.open:   # closed while its state was read: a late "ready" never opens it again
+                    return
                 kind = (state or {}).get("state")
                 if kind == "ready":
                     sess.rec = dc_replace(sess.rec, state="ready", ready_at=iso(self.clock()),
@@ -7376,7 +8485,7 @@ class Dispatcher:
                     await self._end_session(sess, "closed", "idle", None)
                     return
                 if sess.rec.busy is None:
-                    state = await tier.session_state(sess.handle)
+                    state = await self._session_state(tier, sess.handle)
                     self._snapshot_taken(sess, state)
                     if sess.host is not None:   # an unanswered read of a ready slot keeps new slots off its host
                         (sess.host.quiet.add if state is None else sess.host.quiet.discard)(sess.session_id)
@@ -7436,6 +8545,8 @@ class Dispatcher:
         self._seq = max([self._seq, *(rec.seq for rec in recs.values())])
         for rec in sorted(recs.values(), key=lambda rec: str(rec.result.finished_at or "")):
             self._note_work(rec)
+            if rec.result.terminal:
+                self._note_script(rec)
         for rec in recs.values():
             rec.children.sort(key=lambda c: recs[c].index if c in recs else 0)
             self._calls.setdefault(rec.call_id, rec)
@@ -7517,8 +8628,8 @@ class Dispatcher:
         overlapped). Also auto-settles handleless pre-restart ``WORKER_STARTING`` calls older than ``DEAD_AFTER_S``
         when no live cloud VM carries the call or its items, so orphaned pre-restart calls never leak capacity slots or
         block deploy drains. When every gone-machine part can run a next attempt (``_retakes``) each is marked to be
-        taken over by its resumed run (module docstring, Takeover); otherwise the call settles ``WORKER_LOST``, its
-        open items with it. A call with a live machine, one that exited, one on a GPU Batch pool or in a session, and
+        taken over by its resumed run (module docstring, Takeover); a call that only rode the gone machine and had not
+        started there starts elsewhere; otherwise the call settles ``WORKER_LOST``, its open items with it. A call with a live machine, one that exited, one on a GPU Batch pool or in a session, and
         one whose machine changed since the ledger was read are left to run; an unread listing settles only what the
         ledger proves. Returns how many calls settled."""
         listed: set[str] | None = None
@@ -7563,6 +8674,8 @@ class Dispatcher:
             ``running``/``queued`` children.
             """
             if rec.result.state != "running" or rec.lined or rec.result.exit_code is not None:
+                return None
+            if rec.side:   # started in the side pool: its resumed run goes on on the usual machines, however old it is
                 return None
             if tier is not None and (listed is None or listed_calls is None or listed_names is None):
                 return None   # unread listing: never settle a stale call/batch without verifying no live VM owns it
@@ -7621,6 +8734,14 @@ class Dispatcher:
                 if all(self._retakes(part) for part in check_parts):
                     self._gone_over.update(why)
                     continue
+                if not rec.children and rec.handle is None and not rec.units and not rec.cancel_requested:
+                    # it sat on another call's machine and its start had not answered: nothing of it can still run, so
+                    # it takes a seat or a unit elsewhere, as when a machine is gone without a restart
+                    warm = self._warm.get(rec.machine) if rec.machine else None
+                    if warm is not None:
+                        self._retire_machine(warm)
+                    rec.machine = rec.machine_ref = None
+                    continue
                 doc = {"code": "WORKER_LOST", "message": "the worker's machine was gone when the gateway restarted"}
             else:
                 stale_age = stale_zombie_age(rec, check_parts, why)
@@ -7643,10 +8764,11 @@ class Dispatcher:
         """Whether a call or item a restart found on a gone machine can be taken over by its resumed run: it was
         running with its handle recorded (so ``_continue`` runs it), its wall has not passed, and it may run a next
         attempt under the lost rule (no cancel asked, no slots of its own, no session, fewer than ``MAX_ATTEMPTS``)."""
-        past = part.wall_deadline is not None and self.clock() >= part.wall_deadline + WALL_GRACE_S
+        # an attempt in the side pool goes on on the usual machines however late the restart came
+        past = not part.side and part.wall_deadline is not None and self.clock() >= part.wall_deadline + WALL_GRACE_S
         return (part.result.state == "running" and part.handle is not None and part.worker_call is not None
                 and not part.lined and not past and not part.cancel_requested and part.call.slots is None
-                and not part.call.session_id and part.attempt < MAX_ATTEMPTS)
+                and not part.call.session_id and part.attempt < MAX_ATTEMPTS + self._side_attempts(part))
 
     def _start_resumed(self, rec: _Call) -> str:
         """An open top-level call read back from a ledger (this engine's after a restart, or a lapsed gateway's it
@@ -7702,6 +8824,15 @@ class Dispatcher:
         ref = rec.handle.ref if rec.handle is not None else rec.machine_ref
         if name is None:
             return
+        if ref is None and rec.parent is None and not name.startswith(spec.worker_name(rec.call_id)):
+            # it sat down on a machine another call was still making, so its own row has no id. The machine's row says
+            # whether it came up: then the call's work may run there, and it goes back. Else that call may make it again
+            # under the same name, and this one takes a seat on it, or a unit, like any other
+            machine = workers.get(name) or {}
+            if not machine.get("sandbox_id") or machine.get("deleted_at") is not None:
+                rec.machine = None
+                return
+            ref = rec.machine_ref = machine["sandbox_id"]
         rec.machine = name
         if ref is None:
             return
@@ -7784,9 +8915,14 @@ class Dispatcher:
             row["line"] = {"since": rec.line_since} if rec.lined else None
         # Azure full: since when an item or a shared call has been refused, so a restart keeps its ``LINE_MAX_S``
         row["full_since"] = rec.full_since
+        row["side"] = rec.side or None
+        if rec.held:   # why it stood in line for a unit, seconds by reason (module docstring, Why a call waited)
+            row["held"] = dict(rec.held)
+        row["machine"] = None   # said, since a field left out keeps its old value and a restart would send it back there
         if rec.machine is not None:   # a shared op's machine, so a restart sends the call nowhere else
             machine = self._warm.get(rec.machine)
-            rec.machine_ref = machine.sandbox_id if machine is not None and machine.sandbox_id else rec.machine_ref
+            if machine is not None:   # None while it still starts: never the id of the machine the call was on before
+                rec.machine_ref = machine.sandbox_id
             row["machine"] = {"name": rec.machine, "sandbox_id": rec.machine_ref}
         if first:
             row.update(tenant=rec.tenant, scope=rec.scope, request=rec.call.to_json(), parent=rec.parent,
@@ -7854,6 +8990,7 @@ class Dispatcher:
             rec.lined, rec.line_since = True, float(line.get("since") or self.clock())
         if row.get("full_since") is not None and not rec.result.terminal:
             rec.full_since = float(row["full_since"])
+        rec.side = bool(row.get("side")) and not rec.result.terminal
         return rec
 
     def _session_from_row(self, row: Mapping[str, Any]) -> _Session:

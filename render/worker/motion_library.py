@@ -238,11 +238,13 @@ def build(sources_path: str | Path, downloads: str | Path, out: str | Path) -> d
 
     def add(cid: str, source: str, name: str, desc: str, tags: Sequence[str], m: Any, bone_map: str, licence: str):
         posed = mc.retarget(m, skel, mc.resolve_map(skel.names, m.names, bone_map))
+        facts_error = mc.effector_error(m, posed)["bone_angle_max_deg"]
+        mc.level_feet(posed)
         mm = mc.posed_motion(posed)
         mm = mc.Motion(names=mm.names, parents=mm.parents, fps=fps, rest_pos=mm.rest_pos, rest_rot=mm.rest_rot,
                        rot=mm.rot, pos=mm.pos - np.array([0.0, 0.0, mm.pos[..., 2].min()]))
         facts = _clip_facts(cid, source, name, desc, tags, mm, licence)
-        facts["bone_angle_max_deg"] = mc.effector_error(m, posed)["bone_angle_max_deg"]
+        facts["bone_angle_max_deg"] = facts_error
         arrays[f"{cid}.q"] = mc.mat_to_quat(mm.rot).astype(np.float32)
         arrays[f"{cid}.root"] = mm.pos[:, 0].astype(np.float32)
         arrays[f"{cid}.feat"] = features(mm)

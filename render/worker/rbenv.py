@@ -22,6 +22,8 @@ What it does, by file:
   gripper's actuators. ``mocap_weld``: the target is the pose of the mocap body ``controller.mocap``, which the
   scene welds to the hand, and ``actuators`` are the gripper's. All three move position only: the end effector's
   orientation is whatever the arm or the weld leaves it.
+- ``robot.json`` ``actuator_scale``: ``{actuator: factor}`` makes a position servo that much stronger where it goes to the same
+  positions. MuJoCo Menagerie's Panda closes its hand with about 2 N; the real one takes 30 to 70 N.
 - ``reset.json``: ``fixed`` values, then each variable's draw (``uniform``, ``normal``, ``choice``; ``on`` adds a
   site's position to a planar draw; ``yaw`` turns the body about z), drawn again while a ``reject`` atom holds
   (``Unsupported`` after ``RESET_TRIES``), then ``settle_steps`` simulation steps. A target on a body with a free
@@ -32,10 +34,10 @@ What it does, by file:
 - ``success.json``: ``and``, ``or``, ``not``, ``held {steps, of}`` over the atoms; ``on`` and ``in`` read the
   region site's box (its half sizes): ``in`` is inside the box, ``on`` is within its footprint and above its centre
   by at most ``ON_REACH``. Reward terms are ``tolerance`` (1 inside ``[lo, hi]``, falling linearly to 0 over
-  ``margin``), weighted and normalised to [0, 1].
+  ``margin``), weighted and normalised to [0, 1]. A ``velocity`` atom reads the world's axes, or with ``frame`` ``own`` the body's.
 
 The reads, draws and values the benchmarks need are data too: ``qpos`` and ``qvel`` whole (as a read, and as a reset
-target, where a position draw is an offset from the model's default), a list of ``joints``, ``+`` joined fields, the
+target, where a position draw is an offset from the start: the model's default with ``fixed`` set), a list of ``joints``, ``+`` joined fields, the
 key options ``minus``, ``slice``, ``apply`` (``cos``, ``sin``, ``cos_sin``) and ``clip``, a ``lidar`` key, a ``choice``
 of cells with ``noise``, the value atoms in ``VALUES`` compared by ``lt``, ``gt``, ``lo`` and ``hi``, ``cost`` terms
 (reported in ``info``) and a ``terminate`` node. ``robot.end_effector`` is needed only by a task-space controller, and
@@ -68,6 +70,7 @@ import mujoco
 import numpy as np
 
 RESET_TRIES = 200
+ON_SINK = 0.002         # metres a resting thing may sit below the region's centre plane: soft contact lets it sink
 ON_REACH = 0.05        # metres above a region's centre plane that still count as "on" it
 UPRIGHT_COS = 0.9      # a body is upright when its z axis is within about 26 degrees of the world's
 STATIC_SPEED = 0.01    # m/s and rad/s under which a body is static
@@ -154,6 +157,14 @@ def _compile(scene: Path, env: Path) -> mujoco.MjModel:
         raise Unsupported(f"ROBOT_FILE_MISSING: env/scene.xml needs {name}, which the package does not carry") from None
 
 
+def keep_integrator(model: mujoco.MjModel, scene: str, robot: str) -> None:
+    """The integrator a robot's file asks for, where the scene names none: MuJoCo's attach drops it. MuJoCo Menagerie's arms ask for
+    ``implicitfast``, because the damping of their servos is unstable under Euler at 2 ms: the hand then swings centimetres."""
+    asked = re.search(r'integrator="(\w+)"', robot)
+    if asked and "integrator=" not in scene:
+        model.opt.integrator = {"euler": 0, "rk4": 1, "implicit": 2, "implicitfast": 3}[asked.group(1).lower()]
+
+
 def _package_text(root: Path) -> str:
     """The package's JSON files under env/ and hidden/, where every name it reads is written."""
     return "\n".join(path.read_text(errors="replace") for folder in ("env", "hidden")
@@ -171,6 +182,12 @@ def graft(stand_text: str, real_text: str, package_text: str) -> tuple[str, list
         return real_text, []
     parent = {child: node for node in tree.iter() for child in node}
     grafted = []
+    block = re.search(r"<actuator>.*?</actuator>", real_text, re.S)
+    if block:                                   # a file that names no actuator (IsaacGymEnvs' ant): each takes its joint's name
+        named = re.sub(r'<(\w+)(?![^>]*\bname=)([^>]*\bjoint="([^"]+)")', r'<\1 name="\3"\2', block.group(0))
+        if named != block.group(0):
+            real_text = real_text.replace(block.group(0), named)
+            grafted.append("actuator names")
     for node in tree.iter():
         name = node.get("name")
         if node.tag not in ("site", "body") or not name or re.search(rf'<{node.tag}\b[^>]*\bname="{re.escape(name)}"', real_text):
@@ -213,21 +230,34 @@ def scene_model(root: Path, robot: Mapping[str, Any]) -> tuple[mujoco.MjModel, d
         # The real model's meshes beside it; a file the package holds stays. MuJoCo reads an included file's assets
         # from that file's own folder and ignores its compiler meshdir and texturedir, so what sits under those
         # folders is also put beside the file (14 Dec 2026: every menagerie H1 and Go1 swap failed on a mesh path).
-        folders = [Path(value) for value in re.findall(r'(?:meshdir|texturedir|assetdir)="([^"]+)"',
-                                                       (source / real["file"]).read_text(errors="replace"))]
+        # A file in a folder of the model (MyoSuite's legacy/elbow) names its parts from there, also upwards.
+        home = (source / real["file"]).parent
+        folders = [os.path.normpath(value) for value in re.findall(r'(?:meshdir|texturedir|assetdir)="([^"]+)"',
+                                                                   (source / real["file"]).read_text(errors="replace"))]
+        beside, texts = {"."}, [((source / real["file"]).read_text(errors="replace"), ".")]
+        while texts:                            # every included file's folder: MuJoCo looks for its meshes there
+            text, at = texts.pop()
+            for name in re.findall(r'<include\s+file="([^"]+)"', text):
+                where = os.path.normpath(os.path.join(at, name))
+                if (home / where).is_file() and os.path.dirname(where) + "/" not in beside:
+                    beside.add(os.path.dirname(where) + "/")
+                    texts.append(((home / where).read_text(errors="replace"), "."))
         for item in sorted(source.rglob("*")):
             if not item.is_file():
                 continue
-            rel = item.relative_to(source)
-            for place in [target.parent / rel] + [target.parent / rel.relative_to(f) for f in folders if rel.is_relative_to(f)]:
-                if not place.exists():
+            rel = os.path.relpath(item, home)
+            under = [os.path.relpath(rel, f) for f in folders if rel.startswith(f + os.sep)]
+            for name in [rel] + [os.path.join(place, part) for place in sorted(beside) for part in under]:
+                place = Path(os.path.normpath(target.parent / name))
+                if place.is_relative_to(env) and not place.exists():
                     place.parent.mkdir(parents=True, exist_ok=True)
-                    shutil.copyfile(item, place)
+                    place.symlink_to(item.resolve())
         stand_text = target.read_text(errors="replace")
         real_text, grafted = graft(stand_text, (source / real["file"]).read_text(errors="replace"), _package_text(root))
         target.write_text(real_text)
         try:
             model = mujoco.MjModel.from_xml_path(str(env / "scene.xml"))
+            keep_integrator(model, (env / "scene.xml").read_text(errors="replace"), real_text)
         except ValueError as error:
             return base, {**told, "why": f"the scene does not compile with the real model: {str(error).splitlines()[0][:200]}"}
     if (model.nq, model.nv, model.nu) != (base.nq, base.nv, base.nu):
@@ -245,9 +275,27 @@ def scene_model(root: Path, robot: Mapping[str, Any]) -> tuple[mujoco.MjModel, d
                    if name and mujoco.mj_name2id(model, getattr(mujoco.mjtObj, "mjOBJ_" + kind.upper()), name) < 0})
     if lost:
         return base, {**told, "why": f"the real model lacks {', '.join(lost[:4])}" + (f" and {len(lost) - 4} more" if len(lost) > 4 else "")}
+    servos = keep_servos(base, model, list(robot["actuators"])) if robot["controller"]["type"] == "joint_position" else []
     return model, {"ran": "real", "model": real["model"], "stands_for": stand.get("real_model"),
-                   **({"grafted": grafted} if grafted else {}),
+                   **({"grafted": grafted} if grafted else {}), **({"servos": servos} if servos else {}),
                    **{key: real[key] for key in ("repository", "commit", "licence") if key in real}}
+
+
+def keep_servos(base: mujoco.MjModel, model: mujoco.MjModel, names: list[str]) -> list[str]:
+    """Where the package's action is a joint position and the real robot's file has a bare motor of the same name (the H1
+    of MuJoCo Menagerie), the motor gets the stand-in's position servo, held to the motor's own torque limit. Otherwise an
+    angle would be read as a torque. Returns the names it changed."""
+    changed = []
+    for name in names:
+        old, new = (mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_ACTUATOR, name) for m in (base, model))
+        if base.actuator_biasprm[old, 1] == 0 or model.actuator_biasprm[new, 1] != 0:
+            continue
+        if model.actuator_ctrllimited[new]:
+            model.actuator_forcerange[new], model.actuator_forcelimited[new] = model.actuator_ctrlrange[new] * model.actuator_gainprm[new, 0], 1
+        for field in ("gaintype", "biastype", "gainprm", "biasprm", "ctrlrange", "ctrllimited"):
+            getattr(model, f"actuator_{field}")[new] = getattr(base, f"actuator_{field}")[old]
+        changed.append(name)
+    return changed
 
 
 class Core:
@@ -269,6 +317,10 @@ class Core:
             raise Unsupported("obs_mode is policy or state")
         self.model, self.robot_model = scene_model(self.root, self.robot)
         self.model.opt.timestep = 1.0 / self.env["sim_hz"]
+        for name, by in self.robot.get("actuator_scale", {}).items():       # a stronger servo at the same positions
+            index = self._id("actuator", name)
+            self.model.actuator_gainprm[index, :3] *= float(by)
+            self.model.actuator_biasprm[index, :3] *= float(by)
         self.data = mujoco.MjData(self.model)
         self.frame_skip = self.env["sim_hz"] // self.env["control_hz"]
         self.horizon = self.env["horizon"]
@@ -356,9 +408,9 @@ class Core:
     # --- reset -------------------------------------------------------------------------------------------------
 
     def _set(self, target: str, value: Any) -> None:
-        if target in ("qpos", "qvel"):       # the whole vector: positions are offsets from the model's default
+        if target in ("qpos", "qvel"):       # the whole vector: positions are offsets from the start (the model's default and ``fixed``)
             if target == "qpos":
-                self.data.qpos[:] = self.model.qpos0 + np.asarray(value, dtype=float)
+                self.data.qpos[:] += np.asarray(value, dtype=float)
             else:
                 self.data.qvel[:] = np.asarray(value, dtype=float)
             return
@@ -431,6 +483,17 @@ class Core:
             self.data.mocap_pos[mocap, :2] = (x, y)
             self.data.mocap_quat[mocap] = _yaw_quat(float(yaw))
 
+    def _hold(self) -> None:
+        """A joint-position action's servos start at the pose the reset gave, not at zero: the arm does not drop or leap
+        while the scene settles, nor in the first step before the policy acts."""
+        if self.mode != "joint_position":
+            return
+        for index in self.actuators:
+            gain, (at, slope) = self.model.actuator_gainprm[index, 0], self.model.actuator_biasprm[index, :2]
+            if slope != 0 and gain != 0:
+                ctrl = -(at + slope * self.data.actuator_length[index]) / gain
+                self.data.ctrl[index] = np.clip(ctrl, *self.model.actuator_ctrlrange[index]) if self.model.actuator_ctrllimited[index] else ctrl
+
     def reset(self, seed: int | None = None, episode: int | None = None) -> dict[str, np.ndarray]:
         """A new episode: row ``episode`` of the frozen list, or a draw of ``reset.json`` from ``seed``."""
         if episode is not None:
@@ -444,6 +507,7 @@ class Core:
                     self._set(name, column[episode])
             self._replay()
             mujoco.mj_forward(self.model, self.data)
+            self._hold()
             self._anchor()
             return self.obs()
         rng = np.random.default_rng(seed)
@@ -457,6 +521,7 @@ class Core:
                 break
         else:
             raise Unsupported(f"no draw of reset.json passed its reject atoms in {RESET_TRIES} tries")
+        self._hold()
         self._anchor()
         for _ in range(self.reset_doc.get("settle_steps", 0)):
             if self.mode == "osc_pose":
@@ -613,6 +678,8 @@ class Core:
             if kind == "up":
                 return float(self.data.xmat[body].reshape(3, 3)[2, 2])
             moving = self._one("body", body, "angvel" if kind == "spin" else "linvel")
+            if atom.get("frame") == "own":                                     # along the body's own axes, not the world's
+                moving = self.data.xmat[body].reshape(3, 3).T @ moving
             return float(moving["xyz".index(atom["axis"])]) if kind == "velocity" else float(np.linalg.norm(moving))
         if kind == "spread":
             points = self.data.xpos[self._members(atom["a"].partition(":")[2])]
@@ -642,7 +709,7 @@ class Core:
             half = self.model.site_size[site]
             if kind == "in":
                 return bool(np.all(np.abs(local) <= half))
-            return bool(np.all(np.abs(local[:2]) <= half[:2]) and 0.0 <= local[2] <= half[2] + ON_REACH)
+            return bool(np.all(np.abs(local[:2]) <= half[:2]) and -ON_SINK <= local[2] <= half[2] + ON_REACH)
         if kind == "contact":
             a, b = self._body(atom["a"]), self._body(atom["b"])
             for contact in self.data.contact[:self.data.ncon]:
@@ -700,8 +767,7 @@ class Core:
         terms = (self.success_doc or {}).get("reward")
         if not terms:
             return None
-        pairs = self._bands(terms)
-        return float(sum(weight * score for weight, score in pairs) / sum(weight for weight, _ in pairs))
+        return self.score(terms)
 
     # --- step --------------------------------------------------------------------------------------------------
 
@@ -735,7 +801,7 @@ class Core:
             self.data.ctrl[self.actuators] = action
             return
         here = self.data.site_xpos[self.hand]
-        self.target = lead_target(self.target + float(self.controller.get("scale", TASK_SCALE)) * action[:3], here)
+        self.target = lead_target(self.target + self.task_scale * action[:3], here)
         self.data.ctrl[self.grip] = action[3:]
         if self.mode == "mocap_weld":
             self.data.mocap_pos[self.mocap] = self.target + self.offset
@@ -744,7 +810,46 @@ class Core:
                 self.model, self.data, self.hand, self.arm_dofs, self.arm_qpos, self.target,
                 float(self.controller.get("damping", IK_DAMPING)))
 
+    # --- for a planner: put the world back, step it without its observations --------------------------------------
+
+    @property
+    def control_s(self) -> float:
+        return 1.0 / float(self.env["control_hz"])
+
+    @property
+    def task_scale(self) -> float:
+        """Metres the end effector's target moves for an action of 1, in the task-space controllers."""
+        return float(self.controller.get("scale", TASK_SCALE))
+
+    def snapshot(self) -> tuple[Any, ...]:
+        """All that ``step`` changes, so that ``restore`` puts the world back to this moment to the bit."""
+        kind = mujoco.mjtState.mjSTATE_INTEGRATION
+        state = np.empty(mujoco.mj_stateSize(self.model, kind))
+        mujoco.mj_getState(self.model, self.data, state, kind)
+        return state, self.target.copy(), self.steps, dict(self._held)
+
+    def restore(self, held: tuple[Any, ...], settle: bool = False) -> None:
+        """Back to ``snapshot``; ``settle`` also brings positions of bodies and sites up to date."""
+        mujoco.mj_setState(self.model, self.data, held[0], mujoco.mjtState.mjSTATE_INTEGRATION)
+        self.target, self.steps, self._held = held[1].copy(), held[2], dict(held[3])
+        if settle or self.mode not in DIRECT:
+            mujoco.mj_forward(self.model, self.data)
+
+    def advance(self, action: Any) -> tuple[float, bool]:
+        """One control step: its reward and whether the episode ended by itself, without the observations."""
+        reward, terminated, _ = self._advance(action)
+        return reward, terminated
+
+    def score(self, terms: Any) -> float:
+        """Reward terms given by a caller, on the present state: their weighted mean in [0, 1]."""
+        pairs = self._bands(terms)
+        return float(sum(weight * score for weight, score in pairs) / sum(weight for weight, _ in pairs))
+
     def step(self, action: Any) -> tuple[dict[str, np.ndarray], float, bool, bool, dict[str, Any]]:
+        reward, terminated, info = self._advance(action)
+        return self.obs(), reward, terminated, self.steps >= self.horizon, info
+
+    def _advance(self, action: Any) -> tuple[float, bool, dict[str, Any]]:
         action = np.clip(np.asarray(action, dtype=float).reshape(len(self.low)), self.low, self.high)
         self._command(action)
         bad = self.data.warning[mujoco.mjtWarning.mjWARN_BADQACC]
@@ -764,7 +869,7 @@ class Core:
         info = {"success": done, "diverged": diverged}
         if not diverged and self.cost() is not None:
             info["cost"] = self.cost()
-        return self.obs(), reward, terminated, self.steps >= self.horizon, info
+        return reward, terminated, info
 
 
 def episodes(package: str | Path, count: int, seed: int) -> dict[str, np.ndarray]:

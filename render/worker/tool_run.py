@@ -40,6 +40,7 @@ in Python; each call's answer is written as whisper-cli's own files, or whisper-
 from __future__ import annotations
 
 import base64
+import contextlib
 import hashlib
 import io
 import json
@@ -63,6 +64,7 @@ IMAGE_TOOLS = {
     "python.manim": "/opt/tools/manim/bin/python", "python.ml": "/opt/tools/ml/bin/python",
     "python.cad": "/opt/tools/cad/bin/python", "python.chem": "/opt/tools/chem/bin/python",
     "python.filmlut": "/opt/tools/filmlut/bin/python",
+    "gmsh": "/opt/tools/gmsh/bin/gmsh", "ccx": "/usr/bin/ccx", "pynite": "/opt/tools/gfx/bin/python",
     "python.matchering": "/opt/tools/matchering/bin/python", "marp": "/opt/tools/marp/node_modules/.bin/marp",
     "vhs": "/opt/tools/bin/vhs", "ttyd": "/usr/bin/ttyd",
     "tony-lut": "/opt/tools/luts/tony_mc_mapface.dds", "mypaint-strokes": "/opt/tools/bin/mypaint-strokes",
@@ -483,15 +485,20 @@ def page_uses_gsap(root: Path) -> bool:
 
 
 def set_trap(root: Path) -> None:
-    """``GSAP_TRAP_JS`` first in the page's ``index.html`` (after ``<head>`` when it has one): the call's own copy in
-    its scratch folder, never an output."""
+    """``GSAP_TRAP_JS`` first in the page."""
+    head_script(root, GSAP_TRAP_JS)
+
+
+def head_script(root: Path, script: str) -> None:
+    """``script`` first in the page's ``index.html`` (after ``<head>`` when it has one): the call's own copy in its
+    scratch folder, never an output."""
     index = root / "index.html"
     if not index.is_file() or index.is_symlink():
         return
     text = index.read_text(errors="replace")
     head = re.search(r"<head[^>]*>", text, re.IGNORECASE)
     at = head.end() if head else 0
-    write_new(index, text[:at] + GSAP_TRAP_JS + text[at:])
+    write_new(index, text[:at] + script + text[at:])
 
 
 def trapped(output: str) -> None:
@@ -844,9 +851,69 @@ def verb_capture_join(spec: Mapping[str, Any]) -> None:
                    *(str(part) for part in parts))
 
 
+#: The function a page calls with its text boxes (a ``render.layout.v1`` document) each time it draws, and any mention
+#: of it in a page's own files: only such a page is given it. In a capture it is not defined, so a page calls it with ``?.``.
+LAYOUT_NAMED = re.compile(r"\b__renderLayout\b")
+LAYOUT_SCHEMA = "render.layout.v1"
+LAYOUT_MAX_BYTES = 4 * 1024 * 1024
+
+
+@contextlib.contextmanager
+def layout_sink(root: Path) -> Any:
+    """``window.__renderLayout`` in ``root``'s ``index.html`` while the block runs, and what the page last gave it.
+    HyperFrames hands back only a picture, so the page sends its document to this process over the loopback address,
+    and waits for the answer: the last one is the frame that was drawn. The path is a secret of this run."""
+    import http.server  # noqa: PLC0415
+    import secrets  # noqa: PLC0415
+    import threading  # noqa: PLC0415
+
+    got: list[str] = []
+    path = f"/{secrets.token_hex(16)}"
+
+    class Sink(http.server.BaseHTTPRequestHandler):
+        def do_POST(self) -> None:
+            size = int(self.headers.get("Content-Length") or 0)
+            taken = self.path == path and size <= LAYOUT_MAX_BYTES
+            if taken:
+                got[:] = [self.rfile.read(size).decode("utf-8", "replace")]
+            self.send_response(204 if taken else 404 if self.path != path else 413)
+            self.send_header("Access-Control-Allow-Origin", "*")
+            self.end_headers()
+
+        def log_message(self, *_args: Any) -> None:
+            pass
+
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Sink)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        head_script(root, "<script>window.__renderLayout=(d)=>{const x=new XMLHttpRequest();"
+                    f"x.open('POST','http://127.0.0.1:{server.server_address[1]}{path}',false);"
+                    "x.send(JSON.stringify(d));};</script>")
+        yield got
+    finally:
+        server.shutdown()
+        server.server_close()
+
+
 def verb_snapshot(spec: Mapping[str, Any]) -> None:
-    copy_vendor(Path("."))
-    hf_snapshot(Path("."), float(spec["params"].get("at", 0)), OUT / "frame.png")
+    """The page at ``at`` seconds as ``out/frame.png``, and, from a page that calls ``window.__renderLayout``, the
+    text boxes it gave for that frame as ``out/layout.json``, which ``measure.layout`` reads."""
+    root, at = Path("."), float(spec["params"].get("at", 0))
+    copy_vendor(root)
+    if not _page_matches(root, LAYOUT_NAMED):
+        hf_snapshot(root, at, OUT / "frame.png")
+        return
+    with layout_sink(root) as got:
+        hf_snapshot(root, at, OUT / "frame.png")
+    if not got:
+        fail("the page names window.__renderLayout and never called it: call it each time the page draws")
+    try:
+        doc = json.loads(got[0])
+    except ValueError:
+        doc = None
+    if not isinstance(doc, dict) or doc.get("schema") != LAYOUT_SCHEMA or not doc.get("frames"):
+        fail(f"window.__renderLayout takes a {LAYOUT_SCHEMA} document with its frames (see measure.layout)")
+    write_new(OUT / "layout.json", json.dumps(doc, ensure_ascii=False))
 
 
 SHADERTOY_PRELUDE = """#version 300 es
@@ -3291,17 +3358,36 @@ def verb_face_replace(spec: Mapping[str, Any]) -> None:
 
 def verb_voice_convert(spec: Mapping[str, Any]) -> None:
     """``audio.voice_convert``: one take converted to the reference voice, with the image's pinned converter weights."""
+    if spec["params"].get("method") == "chatterbox":
+        return verb_people("character_voice.py", "convert")(spec)
     vc = voice_convert_module()
     model_dir = TOOLS.get("openvoice") or (str(MODELS / "openvoice-v2-converter") if MODELS else None)
     if not model_dir or not Path(model_dir).is_dir():
         refuse_in_image("this engine has no OpenVoice V2 converter weights: run \"render setup --only openvoice\"")
     try:
-        report = vc.run({**spec, "params": own_params(spec), "model_dir": model_dir}, Path.cwd())
+        params = own_params(spec)
+        if params.get("method") == "openvoice":
+            params.pop("method")
+        report = vc.run({**spec, "params": params, "model_dir": model_dir}, Path.cwd())
     except vc.VoiceRefusal as refusal:
         fail(f"{refusal.code} {refusal}")
     except (struct.error, ValueError, ZeroDivisionError, OSError) as failure:   # a malformed WAV the reader did not name
         fail(f"BAD_INPUT the audio could not be read: {type(failure).__name__}: {str(failure)[:300]}")
     note_volatile(report, getattr(vc, "VOLATILE", ()))
+
+
+def verb_camera_move(spec: Mapping[str, Any]) -> None:
+    """``still_move.py``: one still becomes a clip whose camera moves before it."""
+    sm = _beside(Path(__file__).with_name("still_move.py"))
+    if MODELS is None:
+        refuse_in_image("this image names no models folder")
+    try:
+        sm.run({"params": own_params(spec), "ffmpeg": FFMPEG, "ffprobe": FFPROBE, "models": str(MODELS),
+                "rembg": str(REMBG_HOME), "codec": default_video(carries())})
+    except sm.MoveAbsent as absent:
+        refuse_in_image(str(absent))
+    except sm.MoveFailure as failure:
+        fail(str(failure))
 
 
 def verb_match(verb: str) -> Callable[[Mapping[str, Any]], None]:
@@ -3732,7 +3818,7 @@ def verb_human_build(spec: Mapping[str, Any]) -> None:
     if not link.exists():
         link.symlink_to(root / MPFB_CODE, target_is_directory=True)
     OUT.mkdir(exist_ok=True)
-    run([TOOLS["blender"], "-b", "--factory-startup", "-noaudio", "--python-exit-code", "3", "--python", str(script),
+    run([TOOLS["blender"], "-b", "--factory-startup", "--disable-autoexec", "-noaudio", "--python-exit-code", "3", "--python", str(script),
          "--", spec["params"]["cast"], str(root / MPFB_ASSETS), str(OUT)],
         env={**os.environ, "BLENDER_USER_RESOURCES": str(resources)})
     report = OUT / "report.json"
@@ -3792,6 +3878,13 @@ def verb_rigid_drop(spec: Mapping[str, Any]) -> None:
                                                  *(str(Path(p).resolve()) for p in params["pieces"])])
 
 
+def verb_volume_vdb(spec: Mapping[str, Any]) -> None:
+    params = own_params(spec)
+    _blender_report("blender_volume.py", [], [str(Path(params["grids"]).resolve()), str(float(params["voxel_m"])),
+                                              *(str(float(v)) for v in params.get("origin", (0, 0, 0))),
+                                              str(int(params.get("fps", 24))), str(float(params.get("floor", 0)))])
+
+
 def verb_face_shapes(spec: Mapping[str, Any]) -> None:
     params = own_params(spec)
     strength = params.get("strength")
@@ -3807,7 +3900,7 @@ def verb_cloth_drape(spec: Mapping[str, Any]) -> None:
                                                               "self_collision", "frame_start", "frame_end", "pin_top",
                                                               "pin_stiffness", "collider_thickness", "collider_friction",
                                                               "solver", "loop", "loop_warm", "fit_to", "fit",
-                                                              "fit_offset")
+                                                              "fit_offset", "make", "skirt_length", "skirt_flare", "ease", "sleeve", "hem_below_hip")
                                   if params.get(key) is not None}))
     _blender_report("blender_cloth.py", [str(Path(params["blend"]).resolve())], [str(recipe)], report="measures.json")
 
@@ -3853,26 +3946,118 @@ def verb_nodes_build(spec: Mapping[str, Any]) -> None:
     _blender_report("blender_nodes.py", blend, [str(Path(params["spec"]).resolve()) if params.get("spec") else "-"])
 
 
+#: Rhubarb Lip Sync (MIT; its PocketSphinx BSD-2-Clause), where the image adds it (``images/render_cpu.sh``).
+RHUBARB = Path("/opt/tools/rhubarb/rhubarb")
+
+
+def rhubarb_cues(vis: Any, params: Mapping[str, Any], words: list, fps: int, min_hold: int, shapes: int) -> list[dict]:
+    """The mouth shapes Rhubarb hears in ``params.audio`` (a .wav; the transcript's words, when given, guide it):
+    English recognition by default, ``recognizer: phonetic`` for any language."""
+    if not RHUBARB.is_file():
+        refuse_in_image("this engine has no Rhubarb Lip Sync (the image adds it at /opt/tools/rhubarb)")
+    argv = [str(RHUBARB), "-q", "-f", "json", "-r", "phonetic" if params.get("recognizer") == "phonetic" else "pocketSphinx",
+            "-o", str(OUT / "rhubarb.json")]
+    OUT.mkdir(exist_ok=True)
+    if words:
+        text = " ".join(str(w.get("word") or w.get("text") or "").strip() for w in words if isinstance(w, Mapping))
+        (OUT / "dialog.txt").write_text(text + "\n")
+        argv += ["-d", str(OUT / "dialog.txt")]
+    run([*argv, str(Path(params["audio"]).resolve())])
+    try:
+        doc = json.loads((OUT / "rhubarb.json").read_text())
+    except (OSError, ValueError):
+        fail("Rhubarb wrote no readable out/rhubarb.json")
+    for name in ("rhubarb.json", "dialog.txt"):
+        (OUT / name).unlink(missing_ok=True)
+    try:
+        return vis.from_rhubarb(doc, fps=fps, min_hold=min_hold, shapes=shapes)
+    except vis.VisemeError as error:
+        fail(f"VISEMES_NO_WORDS: {error}")
+
+
+def placed_sounds(vis: Any, audio: str, words: list) -> list[list[Any]]:
+    """The sounds of a voice that brings none (a hosted voice, a recording), from its transcript's words: said by the
+    ``espeak-ng`` program where the image has it, else by spelling, and placed on the voice. Empty where the .wav cannot be read so."""
+    said = [dict(w) for w in words if isinstance(w, Mapping)]
+    program = shutil.which("espeak-ng")
+    if program:
+        ks = _beside(Path(__file__).with_name("kokoro_speak.py"))
+        for w in said:
+            text = re.sub(r"[^A-Za-z0-9']", "", str(w.get("word") or w.get("text") or ""))
+            done = subprocess.run([program, "-q", "--ipa", "--tie=^", "-v", "en-us", "--stdin"], input=text + "\n", capture_output=True,
+                                  text=True, timeout=30) if text else None
+            if done is not None and done.returncode == 0:
+                w["phones"] = ks.kokoro_phones(done.stdout, False)
+    try:
+        return vis.place_sounds(said, vis.wav_level(audio), vis.wav_hiss(audio))
+    except vis.VisemeError:
+        return []
+
+
+#: Kokoro-82M's venv and pinned model folder, where the image adds them (``images/render_cpu.sh``).
+KOKORO_PYTHON = Path("/opt/tools/kokoro/bin/python")
+KOKORO_MODEL = Path("/opt/tools/kokoro/model")
+
+
+def verb_speak_kokoro(spec: Mapping[str, Any]) -> None:
+    """``audio.speak.cpu``: ``worker/kokoro_speak.py`` in the Kokoro venv, on CPU."""
+    if not KOKORO_PYTHON.is_file() or not (KOKORO_MODEL / "config.json").is_file():
+        refuse_in_image("this engine has no Kokoro-82M (the image adds it at /opt/tools/kokoro)")
+    params = own_params(spec)
+    OUT.mkdir(exist_ok=True)
+    (OUT / ".kokoro_params.json").write_text(json.dumps(params))
+    run([str(KOKORO_PYTHON), "-I", str(Path(__file__).with_name("kokoro_speak.py")), str(OUT / ".kokoro_params.json"),
+         str(KOKORO_MODEL)])
+    (OUT / ".kokoro_params.json").unlink(missing_ok=True)
+
+
 def verb_face_visemes(spec: Mapping[str, Any]) -> None:
     """``worker/visemes.py`` on the call's transcript: cues, the frame table, the face curves and a report."""
     vis = _beside(Path(__file__).with_name("visemes.py"))
     params = own_params(spec)
     fps, shapes = int(params.get("fps") or 30), int(params.get("shapes") or 9)
-    try:
-        words = json.loads(Path(params["transcript"]).read_text()).get("words")
-    except (ValueError, AttributeError):
-        fail("the transcript is not a JSON object")
-    if not isinstance(words, list):
-        fail("the transcript has no words list (audio.transcribe writes one in out/transcript.json)")
-    try:
-        found = vis.cues(words, fps=fps, min_hold=int(params.get("min_hold") or 2), shapes=shapes)
+    min_hold = int(params.get("min_hold") or 2)
+    words, sounds = [], None
+    if params.get("transcript"):
+        try:
+            said = json.loads(Path(params["transcript"]).read_text())
+            words, sounds = said.get("words"), said.get("sounds")
+        except (ValueError, AttributeError):
+            fail("the transcript is not a JSON object")
+        if not isinstance(words, list):
+            fail("the transcript has no words list (audio.transcribe writes one in out/transcript.json)")
+    by_sound = bool(sounds)            # audio.speak.cpu's transcript carries the voice's own sounds and their times
+    placed = [] if by_sound or not words or not params.get("audio") or params.get("recognizer") == "phonetic" else \
+        placed_sounds(vis, params["audio"], words)
+    if params.get("audio") and not by_sound and (RHUBARB.is_file() or not placed):
+        found = rhubarb_cues(vis, params, words, fps, min_hold, shapes)
+    else:
+        try:
+            found = vis.cues(words, fps=fps, min_hold=min_hold, shapes=shapes)
+        except vis.VisemeError as error:
+            fail(f"VISEMES_NO_WORDS: {error}")
+    table = vis.frames(found, fps)
+    try:                    # with the voice beside them the mouth shuts where it stops and opens as it is loud
+        level = vis.wav_level(params["audio"]) if (by_sound or placed) and params.get("audio") else None
+        curves = vis.sounds_face(sounds if by_sound else placed, fps, level=level) if by_sound or placed else vis.face(table, fps)
     except vis.VisemeError as error:
         fail(f"VISEMES_NO_WORDS: {error}")
-    table = vis.frames(found, fps)
     OUT.mkdir(exist_ok=True)
     for name, doc in (("cues.json", {"schema": vis.SCHEMA, "fps": fps, "shapes": shapes, "cues": found}),
                       ("frames.json", {"schema": vis.SCHEMA, "fps": fps, "frames": table}),
-                      ("face.json", vis.face(table, fps)), ("report.json", vis.report(found, table, len(words), fps))):
+                      ("face.json", curves), ("report.json", vis.report(found, table, len(words), fps))):
+        if placed and name == "face.json":
+            doc["model"] = "face.visemes: the transcript's sounds placed by the voice's loudness and hiss"
+        elif params.get("audio") and not by_sound and name == "face.json":
+            doc["model"] = "face.visemes from sound (Rhubarb Lip Sync)"
+        if by_sound and name == "report.json":
+            doc["method"] = "face.json by the voice's own sounds" + (" and its loudness" if params.get("audio") else "") + "; the cues by spelling"
+        elif placed and name == "report.json":
+            doc["method"] = ("face.json by each word's sounds, placed where the voice dips, hisses and is loud; the cues by "
+                             + ("Rhubarb Lip Sync" if RHUBARB.is_file() else "spelling"))
+            doc["sounds"] = placed
+        elif params.get("audio") and name == "report.json":
+            doc["method"] = "Rhubarb Lip Sync heard the audio" + (", guided by the transcript's words" if words else "")
         (OUT / name).write_text(json.dumps(doc, indent=1, sort_keys=True) + "\n")
 
 
@@ -4138,6 +4323,28 @@ def board_module():
     return _beside(Path(__file__).with_name("board.py"))
 
 
+#: The longest the comparison with approved pictures may take (s): two shots took 41 s (22 Dec 2026).
+COMPARE_S = 180
+
+
+def compare_pictures(scene: Path) -> None:
+    """``set_match.py`` on the rendered frames. It only warns, so its end never costs the caller the render: whatever goes
+    wrong stands in the log, no ``match.json`` stays, and the report says that the pictures were not read."""
+    kept = OUT / "match.json"
+    kept.unlink(missing_ok=True)
+    argv = [TOOLS["python.vision"], "-I", str(Path(__file__).resolve().with_name("set_match.py")), str(scene), str(OUT),
+            str(MODELS or "/opt/tools/models")]
+    print("$ " + " ".join(argv)[:2000], flush=True)
+    try:
+        code = subprocess.run(argv, stdin=subprocess.DEVNULL, timeout=COMPARE_S).returncode
+        why = f"it ended with {code}" if code else ""
+    except (OSError, subprocess.TimeoutExpired) as error:
+        why = str(error)
+    if why:
+        kept.unlink(missing_ok=True)
+        print(f"the approved pictures were not compared: {why[:400]}", flush=True)
+
+
 def verb_previs(op: str) -> Callable[[Mapping[str, Any]], None]:
     """``worker/previs_build.py`` in Blender on the call's validated scene (``previs.prepare``), then the checks on
     what it dumped and rendered (``previs.score``): ``out/metrics.json`` and its copy in the op's own folder."""
@@ -4155,10 +4362,12 @@ def verb_previs(op: str) -> Callable[[Mapping[str, Any]], None]:
         work.mkdir(exist_ok=True)
         (work / "scene.json").write_text(json.dumps(prepared["doc"], sort_keys=True))
         OUT.mkdir(exist_ok=True)
-        run([TOOLS["blender"], "-b", "--factory-startup", "-noaudio", "--python-exit-code", "3", "--python", str(script),
+        run([TOOLS["blender"], "-b", "--factory-startup", "--disable-autoexec", "-noaudio", "--python-exit-code", "3", "--python", str(script),
              "--", "matte" if op == "matte.render" else "previs", str(work / "scene.json"), str(OUT),
              prepared["tier"], prepared["render"], str(prepared["samples"]),
-             ",".join(str(f) for f in prepared["frames"]) or "-"])
+             ",".join(str(f) for f in prepared["frames"]) or "-", TOOLS["ffmpeg"] if prepared.get("guides") else "-"])
+        if any(s.get("picture") for s in prepared["doc"].get("shots") or []):   # the approved pictures are read beside it
+            compare_pictures(work / "scene.json")
         try:
             doc = pv.score(op, prepared, str(OUT), params["scene"], os.environ.get("RENDER_OP_RUN"))
         except pv.PrevisFailure as failure:
@@ -4222,7 +4431,7 @@ def verb_motion_retarget(spec: Mapping[str, Any]) -> None:
         build["source"] = str(Path(params["source"]).resolve())
     Path(".motion_build.json").write_text(json.dumps(build))
     OUT.mkdir(exist_ok=True)
-    run([TOOLS["blender"], "-b", "--factory-startup", "-noaudio", "--python-exit-code", "3", "--python", str(script),
+    run([TOOLS["blender"], "-b", "--factory-startup", "--disable-autoexec", "-noaudio", "--python-exit-code", "3", "--python", str(script),
          "--", str(Path(".motion_build.json").resolve())])
     if not (OUT / "report.json").is_file():
         fail("motion_build.py wrote no out/report.json")
@@ -4270,6 +4479,8 @@ def verb_media_fetch(spec: Mapping[str, Any]) -> None:
                    f"/bv*[height<={height}]+ba/b[height<={height}]/b"),
         "ffmpeg_location": FFMPEG, "js_runtimes": {"node": {"path": shutil.which("node") or "/usr/local/bin/node"}},
         "remote_components": [], "socket_timeout": 30, "retries": 3, "fragment_retries": 3,
+        # The machine's own trust store, which holds its network's certificate authority; certifi's list does not.
+        "compat_opts": {"no-certifi"},
         "match_filter": yt_dlp.utils.match_filter_func(f"duration <= {longest} & !is_live"),
     }
     try:
@@ -4294,6 +4505,22 @@ def verb_media_fetch(spec: Mapping[str, Any]) -> None:
     NOTES["video_id"] = video_id
     NOTES["duration"] = info.get("duration")
     NOTES["height"] = info.get("height")
+
+
+def verb_character_reference(spec: Mapping[str, Any]) -> None:
+    """Keep the people checks in the same isolated interpreter as the frame picker."""
+    module = _beside(Path(__file__).with_name("reference_footage.py"))
+    consent = _beside(Path(__file__).with_name("consent_record.py"))
+    speech = _beside(Path(__file__).with_name("character_speech.py"))
+    try:
+        report = module.run(own_params(spec), TOOLS, consent, speech, carries())
+    except consent.ConsentRefusal as refusal:
+        raise ToolRefusal("BAD_REQUEST", str(refusal)) from None
+    except module.Absent as absent:
+        refuse_in_image(str(absent))
+    except module.Failure as failure:
+        fail(str(failure))
+    NOTES.update({"mode": report["mode"], "passed": report["passed"]})
 
 
 def verb_pose_track(spec: Mapping[str, Any]) -> None:
@@ -4447,16 +4674,16 @@ VERBS = {"capture": verb_capture, "capture_gpu": verb_capture_gpu, "capture_join
          "frames": verb_frames, "evidence": verb_evidence, "concat": verb_concat, "rembg": verb_rembg, "detect": verb_detect, "segment": verb_segment,
          "video_segment": verb_video_segment, "verify": verb_verify, "face_replace": verb_face_replace,
          "voice_convert": verb_voice_convert, "clean": verb_clean, "face_match": verb_match("face_match"), "reframe": verb_match("reframe"), "hand_check": verb_match("hand_check"),
-         "speaker_match": verb_match("speaker_match"), "depth": verb_match("depth"), "inpaint": verb_match("inpaint"), "depth_layers": verb_match("depth_layers"), "inpaint_clip": verb_region_fix("inpaint"), "remove_background_clip": verb_region_fix("remove_background"),
+         "speaker_match": verb_match("speaker_match"), "depth": verb_match("depth"), "inpaint": verb_match("inpaint"), "depth_layers": verb_match("depth_layers"), "camera_move": verb_camera_move, "inpaint_clip": verb_region_fix("inpaint"), "remove_background_clip": verb_region_fix("remove_background"),
          **{f"measure_{name}": verb_measure(f"measure.{name}") for name in ("replay", "motion", "cuts", "layout", "visual",
                                                                              "text_match", "audio_match", "trace")},
          "measure_remake": verb_beside("remake.py", "rank"),
          "face_readback": verb_match("face_readback"), "human_build": verb_human_build,
-         "pose_track": verb_pose_track, "head_fit": verb_head_fit, "media_fetch": verb_media_fetch, "puppet_render": verb_puppet_render, "pixel_clean": verb_pixel_clean,
+         "character_reference": verb_character_reference, "pose_track": verb_pose_track, "head_fit": verb_head_fit, "media_fetch": verb_media_fetch, "puppet_render": verb_puppet_render, "pixel_clean": verb_pixel_clean,
          "video_camera_solve": verb_camera_solve,
          "blender_check": verb_blender_check, "rig_auto": verb_rig_auto, "face_shapes": verb_face_shapes,
          "cloth_drape": verb_cloth_drape, "model_sprite_sheet": verb_model_sprite_sheet,
-         "kit_isometric": verb_kit_isometric, "rig_build": verb_rig_build, "rig_spring": verb_rig_spring, "nodes_build": verb_nodes_build, "face_visemes": verb_face_visemes, "cad_build": verb_cad_build, "model_preview": verb_model_preview,
+         "kit_isometric": verb_kit_isometric, "rig_build": verb_rig_build, "rig_spring": verb_rig_spring, "nodes_build": verb_nodes_build, "face_visemes": verb_face_visemes, "motion_layer": verb_beside("people.py", "layer"), "motion_gesture": verb_beside("people.py", "gesture"), "measure_gesture": verb_beside("people.py", "measure"), "face_expression": verb_beside("people.py", "expression"), "speak_kokoro": verb_speak_kokoro, "cad_build": verb_cad_build, "model_preview": verb_model_preview,
          "tokens_build": verb_tokens_build, "mesh_collision": verb_mesh_collision, "mesh_match": verb_mesh_match, "chem_run": verb_chem_run, "chem_measure": verb_chem_measure,
          **{verb: verb_sound(verb) for verb in ("sound_cues", "music_midi", "music_render", "sound_patch",
                                                 "sound_resample", "sound_measure", "sound_design", "foley_events",
@@ -4496,7 +4723,7 @@ VERBS = {"capture": verb_capture, "capture_gpu": verb_capture_gpu, "capture_join
          "font_bitmap": verb_beside("game_assets.py", "bitmap_font"),
          "font_msdf": verb_beside("game_assets.py", "msdf_font"),
          "sprite_tilemap": verb_beside("game_assets.py", "tilemap"), "sprite_slices": verb_beside("game_assets.py", "slices"),
-         "model_bake": verb_model_bake, "lineart_svg": verb_lineart_svg, "rigid_drop": verb_rigid_drop,
+         "model_bake": verb_model_bake, "lineart_svg": verb_lineart_svg, "rigid_drop": verb_rigid_drop, "volume_vdb": verb_volume_vdb,
          "scene_room": verb_beside("procgen.py", "room"), "scene_terrain": verb_beside("procgen.py", "terrain"),
          "scene_blocks": verb_beside("procgen.py", "blocks"), "measure_grain": verb_beside("look_tools.py", "grain"),
          "image_streamlines": verb_beside("look_tools.py", "streamlines"),
@@ -4527,6 +4754,10 @@ VERBS = {"capture": verb_capture, "capture_gpu": verb_capture_gpu, "capture_join
          "report_build": verb_beside("report_build.py", "build"),
          "notebook_grade": verb_beside("notebook_grade.py", "grade"),
          "scene_compose": verb_beside("scene_compose.py", "compose"),
+         "task_check": verb_beside("task_check.py", "check"),
+         "robot_place": verb_beside("robot_arm.py", "place"), "robot_move": verb_beside("robot_arm.py", "move"),
+         "robot_walk": verb_beside("robot_walk.py", "walk"), "robot_pose": verb_beside("robot_pose.py", "pose"),
+         "contact_drake": verb_beside("contact_drake.py", "check"),
          "physics_assemble": verb_beside("assemble.py", "assemble"), "odometry": verb_beside("odometry_fit.py", "fit"),
          "fmu_run": verb_beside("fmu_run.py", "simulate"), "physics_keys": verb_beside("physics_keys.py", "keys"),
          "separate": verb_beside("stem_split.py", "split"),
@@ -4554,6 +4785,7 @@ PRELOAD: dict[str, Callable[[], Any]] = {
     "segment": lambda: (dino(), sam_image()),
     "video_segment": lambda: (dino(), sam_video()),
     "transcribe": lambda: whisper_server(),
+    "speaker_match": lambda: loaded("spkrec-ecapa-voxceleb", lambda: media_match_module().voice_ear(str(MODELS / "spkrec-ecapa-voxceleb"))),
 }
 
 
@@ -4589,6 +4821,15 @@ def answer_request(verb: str, request: Any) -> dict[str, Any]:
     return answer
 
 
+def mark_answered(answer: dict) -> None:
+    """Said on the log stream just before a call's answer: everything the call printed is before this line, and the
+    server closes the call's log once it has read it (``session_server.ANSWERED``)."""
+    if isinstance(answer.get("seq"), int):
+        sys.stdout.flush()
+        sys.stderr.flush()
+        os.write(2, b"render_session: answered %d\n" % answer["seq"])
+
+
 def serve(verb: str) -> int:
     """A model session's resident process (see the module docstring)."""
     if verb not in VERBS:
@@ -4613,7 +4854,9 @@ def serve(verb: str) -> int:
             request = None
         if isinstance(request, dict) and request.get("quit"):
             break
-        answers.write(json.dumps(answer_request(verb, request)) + "\n")
+        answer = answer_request(verb, request)
+        mark_answered(answer)
+        answers.write(json.dumps(answer) + "\n")
     return 0
 
 

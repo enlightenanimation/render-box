@@ -121,6 +121,24 @@ def validate(doc: Any) -> dict[str, Any]:
             "clothes": clothes}
 
 
+#: The pack's brows and lids move less than a person's: its inner brow rises 5 mm, a person's 8 to 10, so no worry or surprise
+#: could be seen. How much farther each goes here.
+LIVELY = {"browInnerUp": 1.7, "browOuterUpLeft": 1.3, "browOuterUpRight": 1.3, "eyeWideLeft": 1.25, "eyeWideRight": 1.25}
+#: And its brows slope down to the nose at rest, which reads as stern: the resting face takes this much of the pack's own rise.
+CALM_BROWS = 0.8
+#: Shapes hair must not follow: a fringe that rises with the brows hides them.
+NOT_HAIR = ("brow", "noseSneer", "eye", "cheek")
+
+
+def lively_face(blocks, hair=False):
+    """The face shapes of one mesh ({name: points}, ``Basis`` among them) with brows that can be seen and a calm face at rest.
+    Every block carries the new rest, so that each shape still means the same movement."""
+    basis = blocks["Basis"]
+    moves = {n: (0.0 if hair and n.startswith(NOT_HAIR) else LIVELY.get(n, 1.0)) for n in ARKIT52 if n in blocks}
+    rest = CALM_BROWS * (blocks["browInnerUp"] - basis) if "browInnerUp" in blocks and not hair else 0.0 * basis
+    return {n: basis + moves.get(n, 1.0) * (co - basis) + rest for n, co in blocks.items()}
+
+
 def face_facts(present: Any) -> dict[str, Any]:
     """Which of the 52 ARKit shape keys a built body carries, from the names on its mesh."""
     names = set(present)

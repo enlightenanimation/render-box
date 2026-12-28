@@ -138,6 +138,19 @@ pinned_code talkinghead Ampixa/talkinghead "$TALKINGHEAD_REVISION" /opt/tools/sr
 ( cd /tmp && "$MLG/bin/python" -I -c 'import os, shutil; from ampixa_talkinghead import Avatar; import imageio_ffmpeg; e = imageio_ffmpeg.get_ffmpeg_exe(); w = shutil.which(e); assert w and os.path.realpath(w) == "/usr/bin/ffmpeg", (e, w)' ) \
   || ml_fail "ampixa-talkinghead does not import in the GPU set's interpreter, or would not run the image's FFmpeg (video.portrait_speak)"
 
+echo "== character speech conversion (its own package path, separate from Nano)"
+VC=/opt/tools/character-vc
+"$UV" pip install --python "$MLG/bin/python" --target "$VC" --no-deps --require-hashes --reinstall -r "$SET/character-vc.txt"
+"$MLG/bin/python" -I "$SET/character_vc.py" "$VC"
+HF_HUB_OFFLINE=1 "$MLG/bin/python" -I - "$VC" <<'VC_CHECK' || ml_fail "the hosted character voice converter does not load"
+import sys
+sys.path.insert(0, sys.argv[1])
+from chatterbox import __version__
+from chatterbox.vc import ChatterboxVC
+from resemble_enhance.enhancer.inference import enhance
+assert __version__ == "0.1.7" and callable(enhance) and callable(ChatterboxVC.from_local)
+VC_CHECK
+
 echo "== the weights"
 while read -r folder file bytes sha licence url; do
   case "$folder" in ''|'#'*) continue ;; esac
@@ -282,7 +295,9 @@ echo '{"kind":"studio.direction.v1","lines":[{"id":"l1","text":"The kettle is on
 /usr/bin/ffmpeg -nostdin -v error -f lavfi -i sine=frequency=180:duration=1.5 -ar 48000 line.wav
 # check OP PARAMS: ml_media.py's verb of OP (its name after the dot) on the fixtures; each op that passes is listed in
 # ML.json's tool_ops, which image_labels.py reads for the image's labels.
-PROVEN=/var/tmp/ml-proven.txt; : > "$PROVEN"
+# The isolated 0.1.7 package and Enhance passed VC_CHECK. These are separate from the
+# CPU OpenVoice smoke. The gateway also requires both on-demand model sets to be mirrored.
+PROVEN=/var/tmp/ml-proven.txt; echo audio.voice_convert.chatterbox > "$PROVEN"
 check() {
   rm -rf out; mkdir out
   "$MLG/bin/python" -I /opt/render/render/worker/ml_media.py "${1#*.}" "{\"params\":$2,$TOOLS}" || ml_fail "the ML set's $1 did not run"
@@ -361,7 +376,7 @@ latentsync, chatterbox, talkinghead = sys.argv[12:15]
 rows = [line.split() for line in open(folder + "/models.txt") if line.strip() and not line.startswith("#")]
 # CLAP's fp16 file is made here from the published one (its url), so it is no models.txt row.
 rows.append([*sys.argv[6].split("/", 1), sys.argv[7], sys.argv[8], "Apache-2.0", sys.argv[9]])
-packages = [line.split(" ")[0] for name in ("/requirements.txt", "/pe-core.txt", "/people.txt") for line in open(folder + name)
+packages = [line.split(" ")[0] for name in ("/requirements.txt", "/pe-core.txt", "/people.txt", "/character-vc.txt") for line in open(folder + name)
             if line[:1].isalnum()]
 used = int(subprocess.run(["df", "-m", "--output=used", "/"], capture_output=True, text=True).stdout.split()[-1])
 proven = [line.strip() for line in open("/var/tmp/ml-proven.txt") if line.strip()]

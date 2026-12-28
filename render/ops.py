@@ -71,7 +71,7 @@ Public API:
   ``audio.transcribe`` (whisper.cpp's model held by one ``whisper-server``, whose answers ``tool_run.verb_transcribe``
   writes as whisper-cli's own files, falling back to whisper-cli for anything it cannot match exactly). A call's
   items run through warm states too, one a machine, so a split range loads its scene once a machine. A call sets how
-  long its state is kept with ``limits.keep_warm_s`` (``protocol.KEEP_WARM_S`` = 60 s, 0 to 900, 0 for none). Not on
+  long its state is kept with ``limits.keep_warm_s`` (``protocol.KEEP_WARM_S`` = 15 s, 0 to 900, 0 for none). Not on
   ``blender.preview``: its one-shot argv (``ops_cpu.blender_preview_command``: the file, then a samples-and-device
   expression and Blender's own ``-s``/``-e``/``-F PNG``) is not the shared scene rule (``worker/blender_scene.py``) a
   state renders with, and its session family (``blender``) is not ``blender.render``'s, so it shares no scene key and
@@ -128,7 +128,7 @@ from .protocol import HOSTED_CARRIES, IMAGE_TOOLS, default_container, default_vi
 from .protocol import SESSION_FAMILIES as _SESSION_FAMILY_TABLE
 
 BLOB, VM = "blob", "vm"
-#: The one egress class open past the storage hosts (Bell's call, 14 Dec 2026): Deny plus the staging host (the call's
+#: The one egress class open past the storage hosts (decided 14 Dec 2026): Deny plus the staging host (the call's
 #: output slots) and YouTube's own hosts, never the tenant's stores. Its rows run alone on a one-use machine, deleted
 #: after the call (never shared or reused, ``shares``/``reuses``), and are not in the open catalogue (``open_ops``): a
 #: tenant key names them. ``media.fetch`` is the one such row.
@@ -167,12 +167,21 @@ STATE_NOTES = {
     READS: " State: reads. Keep reports and metrics outside source-only projects. Record the version measured.",
     FILES: " State: files. A file selected for reuse as a source asset is taken whole, never merged.",
 }
+#: What a trained model in the op gives back (``OpSpec.model_output``). Every row says which, because a directory that
+#: bars AI-made media lists an op by this field alone and hides a row that does not say.
+#: ``NO_MODEL``: no trained model runs, or none the op offers. A script sent as an input is its author's own program.
+#: ``MODEL_DATA``: a model reads and its output is data: words, times, boxes, a mask to choose by, depth, motion, joints,
+#: a score. Code makes any picture or sound from it (``video.relight`` lights a clip by an estimated depth map,
+#: ``video.reframe`` crops where the face is), so the op stays listed.
+#: ``MODEL_MEDIA``: a model draws, cleans, fills, mattes or speaks what comes back as image, video or audio.
+NO_MODEL, MODEL_DATA, MODEL_MEDIA = "none", "data", "media"
+MODEL_OUTPUTS = (NO_MODEL, MODEL_DATA, MODEL_MEDIA)
 
 
 @dataclass(frozen=True)
 class MachineType:
     """One machine type of the Google tier and how many items it holds at once. ``MACHINE_TYPES`` is the one
-    concurrency table (Bell, 8 Dec 2026: CPU, L4 and G4; an L4 takes fewer GPU items than a G4): the tier makes its
+    concurrency table (8 Dec 2026: CPU, L4 and G4; an L4 takes fewer GPU items than a G4): the tier makes its
     kinds from it, the pool supervisor packs to it, an op's ``machines`` names its rows, and the pooled test plans with
     it. CPU seats follow the vCPUs (one core kept for the machine, ``SEAT_CORES`` a seat); GPU slots share the card
     under MPS, each with ``slot_vram_gib`` (``GPU_RESERVE_GIB`` kept for the driver and MPS)."""
@@ -223,10 +232,10 @@ class MachineType:
 SEAT_CORES, GPU_RESERVE_GIB = 4, 2
 #: Above this an op runs only on a G4 (an L4 has 24 GB); so does an op that misses 30 s on an L4.
 G4_ONLY_VRAM_GIB = 20
-#: Bell, 12 Dec 2026. Inclusive budgets for new candidates. Retain existing image pins and dated long-job notes.
+#: Set 12 Dec 2026. Inclusive budgets for new candidates. Retain existing image pins and dated long-job notes.
 MODEL_WEIGHT_BYTES = 2_000_000_000
 LONG_JOB_RULE_S = 300
-LONG_JOB_RULING = re.compile(r"Bell, [0-9]{1,2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) 20[0-9]{2}: .+")
+LONG_JOB_RULING = re.compile(r"Ruled [0-9]{1,2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) 20[0-9]{2}: .+")
 MACHINE_TYPES: dict[str, MachineType] = {
     "g4": MachineType("g4", "g4-standard-48", 48, 180, "NVIDIA RTX PRO 6000", "sm_120", 96, 8, True,
                       "8 Dec 2026, us-east5: eight packed OpenMM runs gave 3.8x the throughput under MPS"),
@@ -528,18 +537,29 @@ class OpSpec:
     #: Whether this call must run on a GPU machine although the row has a CPU way, from its params (``ops.gpu_bound``);
     #: None for a row whose calls all take the row's own route.
     gpu_when: Callable[[Mapping[str, Any]], bool] | None = None
+    #: Params that make a call of a row with seats take its whole machine (``takes_whole``).
+    whole_when: Callable[[Mapping[str, Any]], bool] | None = None
     #: The label a Google image carries when its bake proved this row (``key``, ``value``): ops whose models, assets or
     #: runners only some images hold. The gateway lists the op unavailable on an image without it (``gce.ImageGate``);
     #: None for a row every image runs.
     image_label: tuple[str, str] | None = None
-    #: A dated long-job ruling, for instance "Bell, 10 Dec 2026: ...". A long job keeps its wall and its estimate
+    #: Why no call may run this row on any engine, with what to use instead; None for a row that runs. The listing says
+    #: it (``available`` false), every call and session is refused with it before a quote or a machine, and the
+    #: guidance begins with it. The row, its worker code and its consent checks stay.
+    withheld: str | None = None
+    #: A dated long-job ruling, for instance "Ruled 10 Dec 2026: ...". A long job keeps its wall and its estimate
     #: like any row. Its guidance says it is long and why,
     #: and ``public()`` lists the ruling, so a call is planned in minutes, not seconds.
     long_job: str | None = None
+    #: What a trained model in the op gives back, one of ``MODEL_OUTPUTS``. None is a row that has not said: it is
+    #: published as null, which a directory edition hides, and a contract test fails on it.
+    model_output: str | None = None
 
     def __post_init__(self) -> None:
         if self.state not in STATES:
             raise ValueError(f"{self.name}: state is one of {', '.join(STATES)}")
+        if self.model_output is not None and self.model_output not in MODEL_OUTPUTS:
+            raise ValueError(f"{self.name}: model_output is one of {', '.join(MODEL_OUTPUTS)}")
         if self.output_rule == "tree" and self.state != SOURCE:
             raise ValueError(f"{self.name}: a tree row changes its working tree in place, so its state is {SOURCE}")
         if not self.machines or tuple(m for m in MACHINE_ORDER if m in self.machines) != tuple(self.machines):
@@ -558,7 +578,7 @@ class OpSpec:
         if self.default_wall_s is not None and not 120 <= self.default_wall_s <= self.wall_s_max:
             raise ValueError(f"{self.name}: default_wall_s is 120 s to its wall_s_max")
         if self.long_job is not None and not LONG_JOB_RULING.fullmatch(self.long_job):
-            raise ValueError(f"{self.name}: long_job is Bell's ruling with its date, 'Bell, <d> <Mon> <yyyy>: <what>'")
+            raise ValueError(f"{self.name}: long_job is a ruling with its date, 'Ruled <d> <Mon> <yyyy>: <what>'")
 
     @property
     def compute(self) -> str:
@@ -663,7 +683,7 @@ class OpSpec:
         """The fields ``GET /render/ops`` lists and the MCP and REST descriptions are generated from."""
         return {"name": self.name, "version": self.version, "family": self.family, "compute": self.compute,
                 "tier": self.tier, "class": self.cls, "rate_key": self.rate_key, "wall_s_max": self.wall_s_max,
-                "state": self.state, "output_rule": self.output_rule, "declared_outputs": list(self.declared_outputs),
+                "state": self.state, "model_output": self.model_output, "output_rule": self.output_rule, "declared_outputs": list(self.declared_outputs),
                 "max_output_files": self.max_output_files, "needs_code": self.installs is not None,
                 "frames": list(self.frames),
                 "user_sized": self.user_sized, "cacheable": self.cacheable, "warm": self.warm is not None,
@@ -682,6 +702,14 @@ def gpu_bound(spec: Any, params: Mapping[str, Any] | None) -> bool:
     no reused machine and no warm state (either may be a CPU machine), and an engine that offers no GPU machine refuses
     it at submit, before any machine starts (``service``). False for a row that names no ``gpu_when``."""
     when = getattr(spec, "gpu_when", None)
+    return when is not None and bool(when(params or {}))
+
+
+def takes_whole(spec: Any, params: Mapping[str, Any] | None) -> bool:
+    """Whether a call of ``spec`` with these params runs alone on its machine although its row has seats (its
+    ``whole_when``): its program takes every core, and two such beside each other starve (22 Dec 2026: two compiled
+    cloth solves, 17 s each alone, both passed 300 s on one machine)."""
+    when = getattr(spec, "whole_when", None)
     return when is not None and bool(when(params or {}))
 
 
@@ -778,27 +806,39 @@ CPU_OP_UNITS: Mapping[str, int] = {
     "blender.check": 2,
     "image.sheet": 2,
     "web.pdf": 2,
+    "fluid.sph": 16,
+    "softbody.mpm": 16,
     "edit.export": 2,
 }
 
+#: Rows whose seats were measured on a 32 GiB machine itself, so ``cpu_seat_units`` does not halve them there. Measured
+#: 23 Dec 2026: eight heavy 3D pages (4K, 16 large textures) held 13.7 of the 32 GiB on 16 cores and drew as many a second as
+#: four; a light page takes about 1.2 cores for 3 s and 0.25 GiB (on 32 cores 4 at once took 3.1 s and 8 took 3.3 s).
+CPU_UNITS_AT_32_GIB = frozenset({"web.snapshot"})
 
-def cpu_seat_units(spec: Any, gib: int = MACHINE_TYPES["cpu"].ram_gib) -> int:
+
+def cpu_seat_units(spec: Any, gib: int = MACHINE_TYPES["cpu"].ram_gib, params: Mapping[str, Any] | None = None) -> int:
     """Weighted CPU seat units for ``spec`` out of ``CPU_SEAT_UNITS`` (16) on a machine of ``gib`` memory. Unknown ops
     derive from ``spec.seats``. ``CPU_OP_UNITS`` was measured on a 64 GiB machine. A smaller one (Azure's 3XL, 32 GiB)
     holds as many fewer of them as it has less memory, so a call keeps the memory it was measured with, but never
-    fewer than ``spec.seats``, which were set for that class."""
+    fewer than ``spec.seats``, which were set for that class, and as many for a row measured there
+    (``CPU_UNITS_AT_32_GIB``). A call that ``takes_whole`` weighs the whole machine."""
+    if takes_whole(spec, params):
+        return CPU_SEAT_UNITS
     declared = max(1, int(getattr(spec, "seats", 1) or 1))
     units = CPU_OP_UNITS.get(getattr(spec, "name", ""))
     if units is None:
         return max(2, min(CPU_SEAT_UNITS, CPU_SEAT_UNITS // declared))
+    if spec.name in CPU_UNITS_AT_32_GIB and gib >= 32:
+        return units
     measured = CPU_SEAT_UNITS // units
     seats = min(measured, max(declared, measured * gib // MACHINE_TYPES["cpu"].ram_gib))
     return units if seats == measured else CPU_SEAT_UNITS // seats
 
 
-def effective_cpu_seats(spec: Any, gib: int = MACHINE_TYPES["cpu"].ram_gib) -> int:
+def effective_cpu_seats(spec: Any, gib: int = MACHINE_TYPES["cpu"].ram_gib, params: Mapping[str, Any] | None = None) -> int:
     """Maximum concurrent instances of ``spec`` on one 16-vCPU CPU worker of ``gib`` memory under weighted packing."""
-    return max(1, CPU_SEAT_UNITS // cpu_seat_units(spec, gib))
+    return max(1, CPU_SEAT_UNITS // cpu_seat_units(spec, gib, params))
 
 
 def gpu_seat_vram_gib(spec: Any) -> float:
@@ -882,6 +922,10 @@ def _param_doc(rule: Param) -> dict[str, Any]:
     return doc
 
 
+#: ``mesh.fracture`` writes a file a piece: ``worker/fracture.py``'s piece limit and its three documents.
+FRACTURE_FILES = 603
+
+
 def room(seen: int) -> int:
     """``max_output_files`` for an op that committed ``seen`` outputs at most in a live call: four times that,
     rounded up to a multiple of 8, never under 8."""
@@ -930,7 +974,9 @@ def cpu_row(name: str, *, wall: int, max_files: int, command: Callable, guidance
             default_wall: int | None = None, encodes: bool = False, timeline: bool = False,
             encoders: str | None = None, machines: tuple[str, ...] = CPU_ONLY, vram_gib: float = 0.0,
             image_label: tuple[str, str] | None = None, long_job: str | None = None,
-            gpu_when: Callable[[Mapping[str, Any]], bool] | None = None, egress: str = BLOB) -> OpSpec:
+            gpu_when: Callable[[Mapping[str, Any]], bool] | None = None, egress: str = BLOB,
+            whole_when: Callable[[Mapping[str, Any]], bool] | None = None,
+            model_output: str | None = None, withheld: str | None = None) -> OpSpec:
     """A CPU row on ``CLASS`` and ``CPU_IMAGE``, on ACA behind blob egress (``PUBLIC_VIDEO`` for ``media.fetch``): the one constructor every pack's CPU rows
     use, which also writes the tail of the guidance (the image note, a warm state, shared seats, the cache, the state
     class). ``state`` is required, one of ``STATES``, except on a ``tree`` row, whose state is always ``world_source``."""
@@ -941,7 +987,8 @@ def cpu_row(name: str, *, wall: int, max_files: int, command: Callable, guidance
     return OpSpec(name=name, version=version, family=family or name, image=CPU_IMAGE, tier=ACA, cls=CLASS,
                   egress=egress, wall_s_max=wall, output_rule=rule, declared_outputs=declared if rule == "declared" else (),
                   max_output_files=max_files, command=command, estimate=est,
-                  guidance=(guidance + image_note(encodes, timeline, IMAGE_CARRIES, encoders) + (_WARM if warm else "")
+                  guidance=((f"Not offered: {withheld} " if withheld else "") + guidance
+                            + image_note(encodes, timeline, IMAGE_CARRIES, encoders) + (_WARM if warm else "")
                             + (_SHARED.format(seats=seats, lead=("With keep_warm_s 0, nothing is kept warm and a "
                                                                   "call's items") if warm else "A call's items")
                                if seats > 1 and rule == "declared" else "")
@@ -950,7 +997,13 @@ def cpu_row(name: str, *, wall: int, max_files: int, command: Callable, guidance
                   members=members, installs=installs, frames=frames, user_sized=user_sized, declares=declares,
                   join=join, offered=offered, cacheable=cacheable, warm=warm, seats=seats, default_wall_s=default_wall,
                   encodes=encodes, timeline=timeline, encoders=encoders, machines=machines, vram_gib=vram_gib,
-                  image_label=image_label, long_job=long_job, gpu_when=gpu_when)
+                  image_label=image_label, long_job=long_job, gpu_when=gpu_when, whole_when=whole_when,
+                  model_output=model_output, withheld=withheld)
+
+
+#: The refusal of a copied voice (23 Dec 2026): no recording is moved onto a real person's voice until it is opened again.
+NO_COPIED_VOICE = ("copied voices are not available. Use audio.speak.cpu to speak the words with a stock voice, or "
+                   "audio.process to change a recording without a reference person.")
 
 
 #: What ``blender.preview`` and ``blender.render`` say of their two engines.
@@ -964,6 +1017,17 @@ _EEVEE_NOTE = ("engine chooses the renderer: CYCLES (the default) or BLENDER_EEV
 EEVEE_ENGINE = "BLENDER_EEVEE"
 #: The refusal of an EEVEE call where no GPU machine can run it, before any machine starts.
 ENGINE_NEEDS_GPU = "BLENDER_ENGINE_NEEDS_GPU"
+
+
+#: Extensions no call may name, each with its refusal (23 Dec 2026). FLIP Fluids: its public
+#: source adds the vendor's lettering to every surface mesh (v1.8.9, ``src/engine/fluidsimulation.cpp``,
+#: ``_outputSurfaceMeshThread``), so a customer's liquid would carry it. Not bought, not cut out, not worked around.
+WITHHELD_EXTENSIONS = (
+    ("flip_fluids_addon", "params.extensions names flip_fluids_addon, which is not offered: its public build writes the "
+                          "vendor's name into every liquid surface. Use blender.render with liquid true for a block of "
+                          "liquid that falls or spreads, fluid.sph and then liquid.surface for a pour or a splash, or "
+                          "particles.cpu for loose drops and spray"),
+)
 
 
 #: What ``blender.render`` says of ``extensions``. The set is ``worker/blender_extension_set.py``, which the op
@@ -982,20 +1046,29 @@ _EXTENSIONS_NOTE = (
     'baked to SVG, animated SVG or Lottie); vrm (VRM avatar import and export, humanoid bones and expressions kept); sequence_loader (a mesh or '
     'particle file sequence, one .obj, .ply, .vtk, .vtu or .bgeo file a frame, swapped in frame by frame: best for '
     'rendering a simulation another program wrote; not for a simulation Blender bakes itself: use liquid); '
-    'flip_fluids_addon (FLIP liquid simulation baked to a mesh cache: liquid with splash and spread that a liquid: true '
-    'domain cannot pour, built from source into the GPU-tools image on amd64 only; mark objects with '
-    'bpy.ops.flip_fluid_operators.flip_fluid_add() then obj.flip_fluid.object_type TYPE_DOMAIN, TYPE_FLUID, TYPE_INFLOW or '
-    'TYPE_OBSTACLE, set scene.flip_fluid.get_domain_properties().cache.cache_directory to an absolute folder, save the '
-    '.blend, then bpy.ops.flip_fluid_operators.bake_fluid_simulation_cmd(); best for pours, splashes and fills; not for '
-    'smoke or fire, and a bake at resolution above 200 outlasts a call). An id outside this list is '
+    'pours and splashes are fluid.sph and then liquid.surface, not an extension. An id outside this list is '
     'refused before any machine starts; an image that does not carry the set yet, or an extension that does not '
     'register, fails the call with BLENDER_EXTENSION_UNAVAILABLE. A script cannot install an extension itself. '
     'None has been run on a hosted machine yet.')
 
 
+_VOICE_FILES = ("out/converted.wav", "out/source_se.json", "out/target_se.json", "out/timing.json", "out/report.json")
+_CHATTERBOX_FILES = ("out/converted.wav", "out/speech.wav", "out/report.json")
+
+
+def chatterbox(params: Mapping[str, Any]) -> bool:
+    return params.get("method") == "chatterbox"
+
+
+def _voice_outputs(params: Mapping[str, Any]) -> tuple[str, ...]:
+    if not chatterbox(params):
+        return _VOICE_FILES
+    return _CHATTERBOX_FILES + (("out/converted.mp4",) if str(params.get("source", "")).lower().endswith(".mp4") else ())
+
+
 def eevee_needs_gpu(params: Mapping[str, Any]) -> bool:
     """``blender.preview`` and ``blender.render``'s ``gpu_when``: a call that draws with EEVEE runs on a GPU machine
-    only (Bell, 13 Dec 2026); a Cycles call keeps the row's route, a GPU first and a CPU machine when none is free."""
+    only (13 Dec 2026); a Cycles call keeps the row's route, a GPU first and a CPU machine when none is free."""
     return params.get("engine") == EEVEE_ENGINE
 
 
@@ -1024,13 +1097,13 @@ def _model_state(params: Mapping[str, Any]) -> dict[str, Any]:
 
 def _gpu(name: str, *, wall: int, max_files: int, command: Callable, guidance: str, est: Estimate, family: str,
          state: str, params: Mapping[str, Param], frames: tuple[str, ...] = (), version: int = 1,
-         user_sized: bool = False) -> OpSpec:
+         user_sized: bool = False, model_output: str | None = None) -> OpSpec:
     """A Batch GPU row: kept for a future warm GPU node, never offered (the module docstring, One class)."""
     return OpSpec(name=name, version=version, family=family, image=GPU_IMAGE, tier=BATCH, cls=GPU_VM, egress=VM,
                   wall_s_max=wall, output_rule="declared", declared_outputs=("out/",), max_output_files=max_files,
                   command=command, estimate=est, guidance=guidance + STATE_NOTES.get(state, ""), state=state,
                   params=params, frames=frames,
-                  user_sized=user_sized, offered=False, machines=GPU_MACHINES, vram_gib=8.0)
+                  user_sized=user_sized, offered=False, machines=GPU_MACHINES, vram_gib=8.0, model_output=model_output)
 
 
 #: ``image.geometry`` and ``image.lift_to_splat`` a call, from their L4 probe: neither row has run on its own class yet.
@@ -1063,13 +1136,13 @@ SPLAT_TRAIN_MAX_SPLATS = 3_000_000
 SPLAT_TRAIN_VRAM_GIB = 8.0
 #: Wall: the default covers the default steps on 1280-pixel pictures with room; the cap covers 30,000 steps on many.
 SPLAT_TRAIN_DEFAULT_WALL_S, SPLAT_TRAIN_WALL_S = 600, 3600
-SPLAT_TRAIN_RULING = ("Bell, 10 Dec 2026: splat.train may run past the 30 s rule as a declared long job, since "
+SPLAT_TRAIN_RULING = ("Ruled 10 Dec 2026: splat.train may run past the 30 s rule as a declared long job, since "
                       "training a scene's splats takes minutes (7,000 steps, 77 s on an L4 in the 12-10 bench)")
 SPLAT_TRAIN_ESTIMATE = estimate(77, "call", "an estimate from live 12-10 on an L4 (the row's class is unmeasured): 7,000 steps on 120 pictures at 960x540 in 76.6 s "
                                 "(6 s preparing, about 10 ms a step training; more pictures, pixels and splats cost more)")
 SPLAT_TRAIN_GUIDANCE = (
     "Trains a scene's Gaussian splats from its pictures and solved cameras with Brush 0.3.0 (Apache-2.0) on the L4, "
-    "a declared long job (Bell, 10 Dec 2026): minutes, not seconds. cameras is out/cameras.json from "
+    "a declared long job: minutes, not seconds. cameras is out/cameras.json from "
     "video.camera_solve, and the pictures are the ones it solved: either frames (8 to 600 stills, in its order) or "
     "video (the same clip). points (optional) is a starting point cloud, a .ply of x, y, z with red, green, blue: "
     "start from one when you have it (at 7,000 steps it gave 28.9 dB against 26.3 from a random start). Lens distortion (k1) is "
@@ -1137,6 +1210,30 @@ def _cloth_drape_outputs(params: Mapping[str, Any]) -> tuple[str, ...]:
 def _point_track_outputs(params: Mapping[str, Any]) -> tuple[str, ...]:
     """``video.point_track`` writes its tracks, or with ``dense`` the clip's flow and its field."""
     return ("out/flow.json", "out/flow.npz") if params.get("dense") else ("out/tracks.json",)
+
+
+def _files(declared: tuple[str, ...], when: Mapping[str, Callable[[Mapping[str, Any]], Any]]) -> dict[str, Any]:
+    """A row's ``declared`` and ``declares`` where some files are written only for some params: ``when`` gives each such file its
+    condition. A call is held to every file its row promises, so one promised without its condition fails calls that did their
+    work (twelve rows did, found 22 Dec 2026; ``test_render_declared_files.py`` keeps the class shut)."""
+    if stray := set(when) - set(declared):
+        raise ValueError(f"no declared file {sorted(stray)[0]}")
+    return {"declared": declared, "declares": lambda params: tuple(p for p in declared if p not in when or when[p](params))}
+
+
+#: Every file ``mesh.collision`` may write; the boxes only when they are asked for.
+COLLISION_OUTPUTS = ("out/repaired.obj", "out/hulls/", "out/collision.xml", "out/primitives.xml", "out/facts.json", "out/metrics.json")
+
+
+def _to_mjcf(params: Mapping[str, Any]) -> bool:
+    """``robot.convert`` writes the other form unless ``to`` names one."""
+    return params["to"] == "mjcf" if params.get("to") else str(params["model"]).lower().endswith(".urdf")
+
+
+def _collision_outputs(params: Mapping[str, Any]) -> tuple[str, ...]:
+    """Held to ``out/primitives.xml`` without ``primitives``, every such call did its work and failed ``OUTPUT_MISSING``
+    (22 Dec 2026)."""
+    return tuple(p for p in COLLISION_OUTPUTS if params.get("primitives") or p != "out/primitives.xml")
 
 
 #: Every file ``video.face_replace`` may write: its row's declared list, which ``GET /render/ops`` shows.
@@ -1354,6 +1451,12 @@ _MJCF_CONVEYOR = {"length": Param("float", required=True, minimum=0.1, maximum=1
 #: ``measure.clearance``'s params (``worker/factory_cell.py``).
 _MEASURE_CLEARANCE = {"model": Param("input", required=True), "trace": Param("input", required=True),
                       "clearance": Param("input", required=True), "row": Param("int", minimum=0, maximum=10_000)}
+#: ``structure.collapse``'s params (``worker/collapse.py``).
+_STRUCTURE_COLLAPSE = {"structure": Param("input", required=True), "pieces": Param("argv"), "ground": Param("input"),
+                       "failure": Param("input"), "frames": Param("int", minimum=2, maximum=1200),
+                       "fps": Param("int", minimum=12, maximum=120), "dust_speed": Param("float", minimum=0.05, maximum=100),
+                       "wind": Param("numbers", minimum=-60, maximum=60, max_items=2),
+                       "crumbs": Param("int", minimum=0, maximum=4000)}
 #: ``mesh.fracture``'s params (``worker/fracture.py``).
 _MESH_FRACTURE = {"box": Param("numbers", minimum=1e-6, maximum=1e6, max_items=3), "mesh": Param("input"),
                   "pieces": Param("int", required=True, minimum=2, maximum=300),
@@ -1395,9 +1498,26 @@ _MESH_VOLUME = {"domain": Param("input"), "surface": Param("input"), "h": Param(
                 "snap": Param("bool"), "tolerance": Param("float", minimum=0.0001, maximum=1)}
 _FEM_SOLVE = {"mesh": Param("input", required=True), "problem": Param("input", required=True),
               "tolerance": Param("float", minimum=1e-14, maximum=0.1)}
+#: ``structure.frame``'s, ``mesh.from_cad``'s, ``fea.solve``'s and ``fea.view``'s params (``worker/frame.py``,
+#: ``worker/cad_mesh.py``, ``worker/fea.py``).
+_STRUCTURE_FRAME = {"model": Param("input", required=True), "second_order": Param("bool"),
+                    "divide": Param("int", minimum=1, maximum=32), "modes": Param("int", minimum=0, maximum=50)}
+_MESH_FROM_CAD = {"part": Param("input", required=True), "size": Param("float", required=True, minimum=1e-6, maximum=1000),
+                  "size_min": Param("float", minimum=1e-7, maximum=1000), "around": Param("int", minimum=0, maximum=200),
+                  "refine": Param("numbers", minimum=-1e6, maximum=1e6, max_items=100),
+                  "order": Param("int", minimum=1, maximum=2), "glue": Param("bool"),
+                  "unit": Param("enum", choices=("mm", "as_is")), "tolerance": Param("float", minimum=1e-6, maximum=0.5),
+                  "dihedral": Param("float", minimum=0, maximum=60)}
+_FEA_SOLVE = {"mesh": Param("input", required=True), "problem": Param("input", required=True)}
+_FEA_VIEW = {"result": Param("input", required=True), "coarser": Param("input"),
+             "field": Param("enum", choices=("stress", "displacement", "plastic")),
+             "mode": Param("int", minimum=1, maximum=50), "exaggerate": Param("float", minimum=0, maximum=1e9),
+             "view": Param("enum", choices=("iso", "back", "below", "front", "side", "top")),
+             "max": Param("float", minimum=1e-30, maximum=1e15), "tolerance": Param("float", minimum=1e-6, maximum=1),
+             "width": Param("int", minimum=640, maximum=4096), "height": Param("int", minimum=400, maximum=4096)}
 _FLOW_LBM = {"domain": Param("input"), "size": Param("numbers", required=True, minimum=8, maximum=4000, max_items=3), "steps": Param("int", minimum=1, maximum=400_000),
              "inflow": Param("float", minimum=0.0001, maximum=0.2), "reynolds": Param("float", minimum=0.01, maximum=10_000_000),
-             "frames": Param("int", minimum=0, maximum=600),
+             "frames": Param("int", minimum=0, maximum=600), "mean_from": Param("int", minimum=1, maximum=400_000),
              "device": Param("enum", choices=("cpu", "gpu")), "turbulence": Param("enum", choices=("none", "smagorinsky")),
              "smagorinsky": Param("float", minimum=0.05, maximum=0.3), "walls": Param("enum", choices=("staircase", "curved")),
              "schedule": Param("numbers", minimum=0, maximum=400_000, max_items=128),
@@ -1425,7 +1545,8 @@ _CLOTH_SIM = {**_MEDIA_COMMON, "vary": Param("enum", choices=_CLOTH_VARY + ("see
               "wind": Param("numbers", minimum=-100, maximum=100, max_items=3),
               "stretch_limit": Param("float", minimum=0.0001, maximum=10),
               "settle_speed": Param("float", minimum=0, maximum=100), "require_settled": Param("bool"),
-              "export_row": Param("int", minimum=0, maximum=31)}
+              "export_row": Param("int", minimum=0, maximum=31), "solver": Param("enum", choices=("jacobi", "gauss_seidel")),
+              "trace": Param("input"), "model": Param("input"), "row": Param("int", minimum=0, maximum=4095)}
 _PARTICLES_VARY = ("friction", "viscosity", "cohesion", "gravity_y")
 _PARTICLES_CPU = {**_MEDIA_COMMON, "vary": Param("enum", choices=_PARTICLES_VARY + ("seed",)),
                   "fit": Param("enum", choices=_PARTICLES_VARY),
@@ -1435,6 +1556,20 @@ _PARTICLES_CPU = {**_MEDIA_COMMON, "vary": Param("enum", choices=_PARTICLES_VARY
                   "friction": Param("float", minimum=0, maximum=2), "cohesion": Param("float", minimum=0, maximum=1),
                   "gravity_y": Param("float", minimum=-100, maximum=100),
                   "density_tolerance": Param("float", minimum=0.0001, maximum=1)}
+_FLUID_SPH = {"scene": Param("input", required=True), "seconds": Param("float", required=True, minimum=0.01, maximum=60),
+              "fps": Param("float", minimum=5, maximum=240), "radius": Param("float", minimum=0.0001, maximum=0.1),
+              "material": Param("enum", choices=("water", "milk", "oil", "syrup", "honey")),
+              "density": Param("float", minimum=100, maximum=20_000), "viscosity": Param("float", minimum=0, maximum=1),
+              "surface_tension": Param("float", minimum=0, maximum=1), "gravity": Param("numbers", minimum=-100, maximum=100, max_items=3),
+              "dt": Param("float", minimum=0.00001, maximum=0.01), "trace": Param("input"), "model": Param("input"),
+              "row": Param("int", minimum=0, maximum=4095), "density_tolerance": Param("float", minimum=0.0001, maximum=1)}
+_SOFT_MPM = {"scene": Param("input", required=True), "seconds": Param("float", required=True, minimum=0.01, maximum=60),
+             "fps": Param("float", minimum=5, maximum=240), "cell": Param("float", minimum=0.0005, maximum=0.2),
+             "gravity": Param("numbers", minimum=-100, maximum=100, max_items=3),
+             "dt": Param("float", minimum=0.000001, maximum=0.01), "floor_friction": Param("float", minimum=0, maximum=10),
+             "piece_friction": Param("float", minimum=0, maximum=10), "trace": Param("input"), "model": Param("input"),
+             "row": Param("int", minimum=0, maximum=4095), "volume_tolerance": Param("float", minimum=0.0001, maximum=1),
+             "settle_speed": Param("float", minimum=0, maximum=100), "seed": Param("int", minimum=0, maximum=1_000_000)}
 _WAVES_SOLVE = {**_MEDIA_COMMON, "vary": Param("enum", choices=("c", "frequency")),
                 "fit": Param("enum", choices=("c", "frequency")), "c": Param("float", minimum=0.000001, maximum=1e9),
                 "frequency": Param("float", minimum=0.000001, maximum=1e12),
@@ -1555,6 +1690,7 @@ def lacks_gpl_ffmpeg(report: Mapping[str, Any]) -> bool:
 #: since a sibling's memory kill could take another item with it. Shared rows run fixed tools on bounded inputs:
 SEATS_FFMPEG = 4      # FFmpeg's structured ops: one encode or read uses a few GiB at most and x264 runs well 4 to 16 cores
 SEATS_LIGHT = 4       # libvips, resvg, librsvg, vtracer, Graphviz and Typst: single-threaded or nearly, small memory
+SEATS_SINGLE = 8      # one core and under 1 GiB each: 8 on a 3XL ran as fast as one (23 Dec 2026, a 36-frame collapse: 0.8 GiB together)
 SEATS_HEAVY = 2       # whole-core tools with GiB-sized memory (whisper.cpp, the CPU models, the evidence decode): 2 fit
 
 #: Where ``cad.build`` and ``model.preview`` look from (``worker/cad_build.py``'s ``VIEWS``), and the model files
@@ -1616,7 +1752,7 @@ JUDGE_WITH = {
 #: Operations outside ``measure.*`` whose row-check report (``{op, checks: [{id, ok}], failed, verdict}``) is the
 #: reading, so a rubric row may name the op itself: ``sprite.flipbook`` judges the sheet it packs, and
 #: ``image.palette_lock`` is the pixel-art judge (every frame on the palette, every frame keeping its outline).
-#: ``matte.render`` writes its own studio report (X01 horizon to X07), so a matte painting is judged by the checks the
+#: ``matte.render`` writes its own studio report (X01 horizon to X09), so a matte painting is judged by the checks the
 #: painting must agree with, not by a picture it has no reference for.
 SELF_JUDGED = frozenset({"sprite.flipbook", "image.palette_lock", "matte.render"})
 
@@ -1721,7 +1857,7 @@ _MUSIC_KEYS = tuple(f"{p} {m}" for m in ("major", "minor")
 
 CORE = Pack("core", (
     # -- code to video and code to image ----------------------------------------------------------------------
-    cpu_row("web.capture", state=DERIVED, wall=1800, default_wall=300, max_files=room(1), command=_ops_tools("web_capture_command"), version=3,
+    cpu_row("web.capture", model_output=NO_MODEL, state=DERIVED, wall=1800, default_wall=300, max_files=room(1), command=_ops_tools("web_capture_command"), version=3,
             encodes=True, timeline=True,
             params={"fps": Param("int", minimum=1, maximum=60), "seconds": Param("float", minimum=0.04, maximum=3600)},
             join="web.capture.join",
@@ -1794,7 +1930,7 @@ CORE = Pack("core", (
                       "compare versions of a page, capture each whole as separate calls started together in one message, each on "
                       "its own machine at once, never "
                       "one after another.")),
-    cpu_row("web.capture.gpu", state=DERIVED, image_label=("webgl", "v1"), machines=("l4",), vram_gib=4, wall=1800, default_wall=300, max_files=room(1),
+    cpu_row("web.capture.gpu", model_output=NO_MODEL, state=DERIVED, image_label=("webgl", "v1"), machines=("l4",), vram_gib=4, wall=1800, default_wall=300, max_files=room(1),
             command=_ops_tools("web_capture_gpu_command"), encodes=True, timeline=True,
             params={"fps": Param("int", minimum=1, maximum=60)},
             est=estimate(1.2, "output_second", "design estimate: web.capture's measured 1.2 s an output second for a "
@@ -1811,17 +1947,20 @@ CORE = Pack("core", (
                       "heavy WebGL: a raymarched shader, a scene of many lit meshes, post-processing passes, an "
                       "interactive piece played back. Not for a page of DOM, CSS and light 2D drawing: use web.capture, "
                       "which costs less on a CPU machine.")),
-    cpu_row("web.capture.join", state=DERIVED, wall=600, max_files=room(1), command=_ops_tools("web_capture_join_command"),
+    cpu_row("web.capture.join", model_output=NO_MODEL, state=DERIVED, wall=600, max_files=room(1), command=_ops_tools("web_capture_join_command"),
             offered=False,
             est=estimate(10, "call", "design estimate: HyperFrames' plan of the page (2.9 to 5.2 s, bench 11-12) and its "
                          "assemble of the parts (0.4 to 0.5 s)"),
             guidance=("Internal: joins a split web.capture's parts (parts/000.mp4 on) into out/capture.mp4 with the page's "
                       "audio, from the same page planned again; only the engine runs it, after the parts.")),
-    cpu_row("web.snapshot", state=DERIVED, wall=600, default_wall=120, max_files=1, command=_ops_tools("web_snapshot_command"), timeline=True,
+    cpu_row("web.snapshot", model_output=NO_MODEL, state=DERIVED, wall=600, default_wall=120, max_files=2, command=_ops_tools("web_snapshot_command"), timeline=True,
             params={"at": Param("float", minimum=0, maximum=3600)},
             est=estimate(8, "call", "design estimate: scene.frame's measured 6.3 s for one HyperFrames snapshot"),
             guidance=("One still PNG (out/frame.png) of a HyperFrames page at params.at seconds (default 0): code to image "
                       "with the same page and vendor/ libraries as web.capture. Fast; use it to iterate before a capture. "
+                      "A page that calls window.__renderLayout?.(doc) each time it draws, doc a render.layout.v1 of its own "
+                      "text, also gets out/layout.json for that moment, which measure.layout checks for margins, overflow "
+                      "and overlap. An image baked before 21 Dec 2026 writes the picture alone. "
                       "vendor/infographic.min.js (AntV Infographic 0.2.20, Ant Group, MIT) draws ready infographic layouts "
                       "as SVG from a short text, about 200 templates in six families (list, sequence, compare, hierarchy, "
                       "relation, chart): load it with a script tag in a page that declares <meta charset=\"utf-8\"> (the build "
@@ -1840,14 +1979,14 @@ CORE = Pack("core", (
                       "For several moments or looks, send one call with items, one {at} each, never a call per frame: six "
                       "frames of a 60 s page as one 6-item call took 2 min 15 s end to end, against 9 min 33 s as six "
                       "separate calls (measured 11-13).")),
-    cpu_row("web.pdf", state=DERIVED, wall=600, max_files=1, command=_ops_tools("web_pdf_command"), declared=("out/page.pdf",),
+    cpu_row("web.pdf", model_output=NO_MODEL, state=DERIVED, wall=600, max_files=1, command=_ops_tools("web_pdf_command"), declared=("out/page.pdf",),
             params={"page": Param("input", required=True)},
             est=estimate(4, "call", "design estimate: web.snapshot's measured page load plus Chrome's print"),
             guidance=("Prints an HTML page (with its CSS, images and vendor/ libraries as inputs) to out/page.pdf with "
                       "the image's Chrome, with the report print settings: no header or footer, 15 s of virtual time for scripts "
                       "and fonts to settle; page size and margins come from the page's own @page CSS. No internet. Noto "
                       "CJK is installed, so Simplified Chinese, Japanese and Korean text prints without an embedded font.")),
-    cpu_row("glsl.render", state=DERIVED, wall=1800, max_files=1, command=_ops_tools("glsl_command"), encodes=True, timeline=True,
+    cpu_row("glsl.render", model_output=NO_MODEL, state=DERIVED, wall=1800, max_files=1, command=_ops_tools("glsl_command"), encodes=True, timeline=True,
             params={"shader": Param("input", required=True), "seconds": Param("float", minimum=0.04, maximum=120),
                     "width": Param("int", minimum=16, maximum=3840), "height": Param("int", minimum=16, maximum=3840),
                     "fps": Param("int", minimum=1, maximum=60), "still": Param("bool"), "isf_inputs": Param("argv"),
@@ -1891,7 +2030,7 @@ CORE = Pack("core", (
                       "name the library that defines it too. Best for grain, clouds, marble, fire, water, cells "
                       "and flow fields drawn in the shader. Not for a fixed texture you already have: pass it as "
                       "channel0.")),
-    cpu_row("lottie.render", state=DERIVED, wall=1800, max_files=1, command=_ops_tools("lottie_command"), encodes=True, timeline=True,
+    cpu_row("lottie.render", model_output=NO_MODEL, state=DERIVED, wall=1800, max_files=1, command=_ops_tools("lottie_command"), encodes=True, timeline=True,
             params={"animation": Param("input", required=True), "width": Param("int", minimum=16, maximum=3840),
                     "height": Param("int", minimum=16, maximum=3840), "fps": Param("int", minimum=1, maximum=60),
                     "still_frame": Param("int", minimum=0, maximum=100_000)},
@@ -1899,7 +2038,7 @@ CORE = Pack("core", (
             guidance=("A Lottie JSON (After Effects Bodymovin export) played by lottie-web in Chrome to out/lottie.mp4 at "
                       "the file's own size, frame rate and length unless set; still_frame writes out/frame.png instead. "
                       "Images the animation embeds must be inlined as data URIs.")),
-    cpu_row("manim.render", state=DERIVED, wall=1800, max_files=8, command=_ops_tools("manim_command"), encodes=True,
+    cpu_row("manim.render", model_output=NO_MODEL, state=DERIVED, wall=1800, max_files=8, command=_ops_tools("manim_command"), encodes=True,
             params={"script": Param("input", required=True), "scene": Param("id", required=True),
                     "quality": Param("enum", choices=("l", "m", "h", "p", "k")),
                     "format": Param("enum", choices=("mp4", "mov", "webm", "gif", "png")),
@@ -1912,20 +2051,20 @@ CORE = Pack("core", (
                       "(Text, MarkupText, Tex, MathTex) and each other mobject (groups opened) with its box in pixels, "
                       "class, colour, opacity and text; it takes one output slot. measure.trace scores it against a "
                       "golden script's log, and measure.layout reads it for text cut off, overlap and contrast.")),
-    cpu_row("mermaid.render", state=DERIVED, wall=300, max_files=1, command=_ops_tools("mermaid_command"),
+    cpu_row("mermaid.render", model_output=NO_MODEL, state=DERIVED, wall=300, max_files=1, command=_ops_tools("mermaid_command"),
             params={"diagram": Param("input", required=True), "format": Param("enum", choices=("svg", "png", "pdf")),
                     "theme": Param("enum", choices=("default", "dark", "forest", "neutral")),
                     "background": Param("enum", choices=("white", "transparent")),
                     "width": Param("int", minimum=100, maximum=8192), "scale": Param("int", minimum=1, maximum=4)},
             est=estimate(6, "call"),
             guidance="A Mermaid diagram (.mmd text) to out/diagram.<svg|png|pdf> with mermaid-cli in Chrome."),
-    cpu_row("graphviz.render", state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=300, max_files=1, command=_ops_tools("graphviz_command"),
+    cpu_row("graphviz.render", model_output=NO_MODEL, state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=300, max_files=1, command=_ops_tools("graphviz_command"),
             params={"graph": Param("input", required=True),
                     "layout": Param("enum", choices=("dot", "neato", "fdp", "sfdp", "circo", "twopi", "osage", "patchwork")),
                     "format": Param("enum", choices=("svg", "png", "pdf")), "dpi": Param("int", minimum=36, maximum=600)},
             est=estimate(2, "call"),
             guidance="A Graphviz DOT graph to out/graph.<svg|png|pdf>; layout dot (default) for hierarchies, neato or fdp for networks."),
-    cpu_row("d2.render", state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=300, max_files=1, command=_ops_tools("d2_command"),
+    cpu_row("d2.render", model_output=NO_MODEL, state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=300, max_files=1, command=_ops_tools("d2_command"),
             params={"diagram": Param("input", required=True), "layout": Param("enum", choices=("dagre", "elk")),
                     "theme": Param("int", minimum=0, maximum=400), "sketch": Param("bool"),
                     "pad": Param("int", minimum=0, maximum=1000)},
@@ -1940,7 +2079,7 @@ CORE = Pack("core", (
                       "system or architecture diagram with nested containers and labelled edges, laid out by itself. Not "
                       "for a flowchart already written as Mermaid or a graph as DOT: use mermaid.render or "
                       "graphviz.render.")),
-    cpu_row("tokens.build", state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=300, max_files=7,
+    cpu_row("tokens.build", model_output=NO_MODEL, state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=300, max_files=7,
             command=_ops_tools("tokens_build_command"),
             params={"tokens": Param("input", required=True), "platforms": Param("argv")},
             est=estimate(4, "call"),
@@ -1956,14 +2095,15 @@ CORE = Pack("core", (
                       "Kotlin literal and is written bare. A broken reference fails the build. Check the CSS against a "
                       "page with measure.tokens. Best for one source of design tokens shipped to web, iOS and Android. "
                       "Not for checking a page's styles against tokens: use measure.tokens.")),
-    cpu_row("typst.compile", state=DERIVED, seats=SEATS_LIGHT, wall=600, max_files=64, command=_ops_tools("typst_command"),
+    cpu_row("typst.compile", model_output=NO_MODEL, state=DERIVED, seats=SEATS_LIGHT, wall=600, max_files=64, command=_ops_tools("typst_command"),
             params={"document": Param("input", required=True), "format": Param("enum", choices=("pdf", "png", "svg")),
                     "ppi": Param("int", minimum=36, maximum=600)},
             est=estimate(2, "call"),
             guidance=("A Typst document to out/document.pdf, or one out/page-NN.png or .svg a page (at most 64 pages). "
                       "Every file it imports must be an input; the image's bundled fonts are on the font path.")),
     # Run a script using the worker image's toolchain.
-    cpu_row("sandbox.run", state=SOURCE, wall=3600, max_files=SANDBOX_FILES, command=_ops_tools("sandbox_command"), user_sized=True,
+    # MODEL_MEDIA: the row itself offers the image's own model runtimes and cut-out models to the script it runs.
+    cpu_row("sandbox.run", model_output=MODEL_MEDIA, state=SOURCE, wall=3600, max_files=SANDBOX_FILES, command=_ops_tools("sandbox_command"), user_sized=True,
             declared=(), declares=_sandbox_outputs,
             params={"runtime": Param("enum", required=True, choices=("python", "node", "bash")),
                     "entry": Param("input", required=True), "argv": Param("argv"),
@@ -1986,7 +2126,8 @@ CORE = Pack("core", (
                       "bundles in /opt/tools/models; librosa, soundfile, torchaudio and beat_this (run it with dbn=False) in "
                       "/opt/tools/ml, with Depth Anything V2 Small at /opt/tools/models/depth-anything-v2-small for its "
                       "transformers; and on PATH rhubarb (amd64 only), fluidsynth (the program, no Python binding) and "
-                      "vmaf. The sci venv, /opt/tools/sci/bin/python, carries adopted toolkits: OSMnx (street networks read "
+                      "vmaf. MuJoCo is there too, so bring no wheel of it: /opt/tools/gfx/bin/python imports mujoco, "
+                      "numpy and Pillow; /opt/tools/filmlut/bin/python imports numba. The sci venv, /opt/tools/sci/bin/python, carries adopted toolkits: OSMnx (street networks read "
                       "from a saved .osm file with ox.graph_from_xml; its place and bbox readers need the internet and fail), "
                       "PyVista on VTK (offscreen stills with pv.OFF_SCREEN, VTK files read), py-dem-bones (a baked mesh "
                       "animation to bones and skin weights), Basic Pitch (audio to MIDI on its bundled ONNX model) and "
@@ -2026,7 +2167,10 @@ CORE = Pack("core", (
                       "(docs/agents.md: audio sheets, the mix gate, the not-slide check) runs here as inputs. "
                       "No internet; it runs as an unprivileged user in its own process "
                       "namespace, and everything it started dies at the wall. Outputs: tree (default) returns every file "
-                      "under out/ (at most 64); declared returns the paths you list. You pay for the seconds your script "
+                      "under out/ (at most 64); declared returns the paths you list. A script stopped at its wall (limits.wall_s), "
+                      "or one that fails, hands back its log and only what it had moved into out/keep/: in long work, write each "
+                      "part elsewhere, move it into out/keep/ when it is finished, and give those files to the next call as "
+                      "inputs to go on from (with declared outputs, list out/keep/). You pay for the seconds your script "
                       "runs, including a run that fails or exhausts the machine's memory (64 GiB on the hosted CPU machine) or its disk. For many "
                       "independent runs (seeds, settings, inputs), send one call with items, one argv each, or separate "
                       "calls started together: each runs on its own 16 vCPU machine at once, not one after another.")),
@@ -2034,11 +2178,11 @@ CORE = Pack("core", (
     # -- 3D -----------------------------------------------------------------------------------------------------
     # CPU Cycles at no more than 16 samples, one frame an output: a range over 24 frames splits into items of 24
     # (protocol.FRAME_CHUNK), each on its own 3XL worker, at most 48 frames an item.
-    cpu_row("blender.preview", state=DERIVED, machines=MACHINE_ORDER, vram_gib=6, wall=1800, default_wall=1020, max_files=48, user_sized=True, command=_ops_cpu("blender_preview_command"), family="blender",
+    cpu_row("blender.preview", model_output=NO_MODEL, state=DERIVED, machines=MACHINE_ORDER, vram_gib=6, wall=1800, default_wall=1020, max_files=48, user_sized=True, command=_ops_cpu("blender_preview_command"), family="blender",
             version=2, frames=_FRAMES, gpu_when=eevee_needs_gpu,
             params={"blend": Param("input"), "script": Param("input"), **_FRAME,
                     "samples": Param("int", required=True, minimum=1, maximum=16),
-                    "engine": Param("enum", choices=("CYCLES", EEVEE_ENGINE)), "extensions": Param("argv")},
+                    "engine": Param("enum", choices=("CYCLES", EEVEE_ENGINE)), "extensions": Param("argv", withheld=WITHHELD_EXTENSIONS)},
             est=estimate(7, "frame", "design estimate: one 1080p Cycles frame at 16 samples on 16 vCPU"),
             guidance=("Blender Cycles (on a GPU where the machine has one: the hosted engine asks for an NVIDIA L4 and falls back to 16 vCPU), at most 16 samples, one out/frame_NNNN.png a frame: a scene from a .blend "
                       "input, from a Python script run on Blender's factory startup scene (its cube, camera and light; clear them "
@@ -2051,24 +2195,27 @@ CORE = Pack("core", (
     # Final frames from the same inputs with CPU Cycles through the
     # scene rule sessions share (worker/blender_scene.py), split like the preview, at most 48 frames an item. Version 3:
     # the name was the Batch GPU row's (version 2), now blender.render.gpu, so a call pinned to it is refused.
-    cpu_row("blender.render", state=DERIVED, machines=MACHINE_ORDER, vram_gib=8, wall=3600, default_wall=660, max_files=48, user_sized=True, command=_ops_cpu("blender_render_command"), version=3,
+    # NO_MODEL: OpenImageDenoise is the renderer's own noise filter, off unless asked, on a picture the scene decides.
+    cpu_row("blender.render", model_output=NO_MODEL, state=DERIVED, machines=MACHINE_ORDER, vram_gib=8, wall=3600, default_wall=660, max_files=48, user_sized=True, command=_ops_cpu("blender_render_command"), version=3,
             frames=_FRAMES, warm=_scene_state, gpu_when=eevee_needs_gpu,
             params={"blend": Param("input"), "script": Param("input"), **_FRAME,
                     "samples": Param("int", required=True, minimum=1, maximum=4096), "denoise": Param("bool"),
+                    "noise_limit": Param("float", minimum=0.001, maximum=0.5),
                     "engine": Param("enum", choices=("CYCLES", EEVEE_ENGINE)),
                     "format": Param("enum", choices=("PNG", "OPEN_EXR")),
                     "resolution_x": Param("int", minimum=16, maximum=16384),
                     "resolution_y": Param("int", minimum=16, maximum=16384),
                     "resolution_percentage": Param("int", minimum=1, maximum=100), "trace": Param("bool"),
                     "passes": Param("bool"), "splats": Param("argv"), "molecules": Param("argv"),
-                    "liquid": Param("bool"), "smoke": Param("bool"), "extensions": Param("argv")},
+                    "liquid": Param("bool"), "smoke": Param("bool"), "extensions": Param("argv", withheld=WITHHELD_EXTENSIONS)},
             # sample_s: 143 s for one 1920x1080 frame of the glass scene at 256 samples on a 3XL sandbox (live 19 Dec 2026)
             est=replace(estimate(60, "frame", "live 12-01, one photoreal 1080p frame at 256 samples with OpenImageDenoise: 39 s on an "
                                  "L4, 295 s on 16 vCPU; 60 s is an upper estimate at 128 samples on an L4 and a low one on 16 vCPU"),
                         sample_s=143 / (256 * 1920 * 1080)),
             guidance=("Final Blender frames, on a GPU where the machine has one (the hosted engine asks for an NVIDIA L4, and "
                       "falls back to 16 vCPU when none is free within three minutes; the log's BLENDER_DEVICE line says which): Cycles at the samples you set (1 to 4096; adaptive sampling stops "
-                      "early where the image is clean), with denoise (OpenImageDenoise) on request, at resolution_x by "
+                      "early where the image is clean, and noise_limit, 0.001 to 0.5, says how clean, for a faster and slightly different picture: 0.05 took 4.9 s "
+                      "where 128 samples took 8.2 s; leave it out and nothing changes), with denoise (OpenImageDenoise) on request, at resolution_x by "
                       "resolution_y and resolution_percentage when set (the file's own otherwise), one out/frame_NNNN.png "
                       "a frame, or .exr with format OPEN_EXR. The scene is a .blend input, a Python script on Blender's "
                       "empty startup scene, or both, as for blender.preview: preview first at a few samples, then render "
@@ -2076,15 +2223,14 @@ CORE = Pack("core", (
                       "24 frames splits into items of 24, each rendered on its own machine at once (at most 64 items a "
                       "call); each item must finish within its wall (below), so at high samples or 4K send items "
                       "of fewer frames (a 1080p frame at 256 samples took 39 s on an L4 and 295 s on 16 vCPU). "
-                      + _EEVEE_NOTE + " An EEVEE call takes no denoise, passes or splats (each is Cycles' own) and "
+                      + _EEVEE_NOTE + " An EEVEE call takes no denoise, noise_limit, passes or splats (each is Cycles' own) and "
                       "renders one-shot, never on a warm scene. A session call may name engine BLENDER_EEVEE when the "
                       "session's machine has an NVIDIA GPU; on a CPU machine it is refused by name, and a session of a "
                       "file saved with Workbench, or with EEVEE on a CPU machine, needs engine CYCLES in each call. "
                       + _EXTENSIONS_NOTE + " A call with extensions renders one-shot, never on a warm scene. "
                       "To compare looks (samples, cameras, "
                       "lights), send them as one call with items or as calls started together, not one after another. "
-                      "To make a video, encode the frames "
-                      "with ffmpeg.run (the frames as inputs, an image sequence pattern such as frame_%04d.png). trace: true "
+                      "To make a video, send every frame to one media.transcode call and name the first as its input. trace: true "
                       "also writes out/trace.json, the object log (render.trace.v1) of what each frame draws: every "
                       "rendering object's on-screen box through the scene camera (culled when behind it or out of "
                       "view), type, base colour, text and world position, and the camera's position; it takes one "
@@ -2144,19 +2290,22 @@ CORE = Pack("core", (
                       "with liquid renders one-shot, never on a warm scene. smoke: true does the same for gas: every "
                       "Mantaflow domain of type GAS (FLOW objects of type SMOKE, FIRE or BOTH, any behaviour) bakes "
                       "from its cache_frame_start to frame_end before any frame renders, with your resolution, noise, "
-                      "buoyancy and flame settings, and is checked from its cache: smoke in every frame after the "
-                      "first (SMOKE_EMPTY) and, when a flow burns, no flame on the domain's wall (FIRE_AT_WALL: make "
-                      "the domain taller or turn adaptive domain on); a failure stops the call, and out/smoke.json, "
+                      "buoyancy and flame settings, and is checked from its cache: smoke in every frame after the one "
+                      "a flow starts to emit on (SMOKE_EMPTY; a burst may start late, its use_inflow keyed on) and, when a "
+                      "flow burns, no flame on the domain's wall (FIRE_AT_WALL: make the domain taller or wider, or burn "
+                      "less fuel); a failure stops the call, and out/smoke.json, "
                       "one output slot, records each frame's smoke cells, mass, height and flame, with a warning when "
                       "the smoke does not rise. Render it with a Principled Volume on the domain (density, flame and "
                       "temperature attributes). Best for smoke, fire and explosions in a Blender shot. Not for a "
-                      "stylised game burst: use glsl.render or a three.quarks page. Unrun on a hosted machine: the "
-                      "cache file names were read from Mantaflow's, not yet baked here. A call with smoke renders "
+                      "stylised game burst: use glsl.render or a three.quarks page. Live 12-21: 120 frames of a burning "
+                      "crate at resolution 96 with adaptive domain baked in 43 s on 16 vCPU and 27 s on 32, then 8 s "
+                      "and 2.7 s a 1280x720 frame at 64 samples. Working sizes, sources and densities for fire, dust, "
+                      "plumes and steam: skills/render-box-smoke-fire-and-dust. A call with smoke renders "
                       "one-shot, never on a warm scene.")),
     # Unoffered (the module docstring, One class). 240 frames (10 s at 24 fps) a call: its 240 output slots, the log's
     # and the result's are 242 grants. Cycles renders with OptiX on the node's T4 and refuses to fall back to the CPU
     # (ops_gpu.blender_command). The family's GPU row for a future warm GPU node.
-    _gpu("blender.render.gpu", state=DERIVED, wall=3600, max_files=240, user_sized=True, command=_ops_gpu("blender_command"),
+    _gpu("blender.render.gpu", model_output=NO_MODEL, state=DERIVED, wall=3600, max_files=240, user_sized=True, command=_ops_gpu("blender_command"),
          family="blender.render", version=2, frames=_FRAMES,
          params={"blend": Param("input", required=True),
                  "engine": Param("enum", choices=("CYCLES", "BLENDER_EEVEE", "BLENDER_WORKBENCH")), **_FRAME,
@@ -2168,7 +2317,7 @@ CORE = Pack("core", (
 
     # -- media --------------------------------------------------------------------------------------------------
     # The LGPL FFmpeg on render-cpu-film (the GPU node's own binary), raw argv behind the allowlist. Not measured on CPU.
-    cpu_row("ffmpeg.run", state=FILES, wall=1800, default_wall=120, max_files=16, user_sized=True, command=_ops_cpu("ffmpeg_command"), family="ffmpeg", version=2,
+    cpu_row("ffmpeg.run", model_output=NO_MODEL, state=FILES, wall=1800, default_wall=120, max_files=16, user_sized=True, command=_ops_cpu("ffmpeg_command"), family="ffmpeg", version=2,
             encoders="ffmpeg.run",
             params={"args": Param("argv", required=True)},
             est=estimate(0.4, "input_second", "design estimate for a 1080p libopenh264 encode on 16 vCPU"),
@@ -2179,13 +2328,13 @@ CORE = Pack("core", (
                       "video.frames or audio.process. To compare encodes, send one call with items, one args each, so "
                       "each runs on its own machine at once.")),
     # Unoffered. NVENC on the Batch GPU node (live A4, 11-10: h264_nvenc at 265 fps on a Spot T4).
-    _gpu("ffmpeg.nvenc", state=FILES, wall=1800, max_files=16, user_sized=True, command=_ops_gpu("ffmpeg_command"), family="ffmpeg", version=2,
+    _gpu("ffmpeg.nvenc", model_output=NO_MODEL, state=FILES, wall=1800, max_files=16, user_sized=True, command=_ops_gpu("ffmpeg_command"), family="ffmpeg", version=2,
          params={"args": Param("argv", required=True)},
          est=measured(0.11, "output_second", "live A4, 11-10: h264_nvenc at 265 fps, so 30 fps output at 0.11 s a second",
                       gpu=True),
          guidance=("Raw ffmpeg arguments on the GPU node's NVENC (h264_nvenc, hevc_nvenc) behind the LGPL allowlist. "
                    "The node takes about five minutes to start; worth it only for long or many encodes.")),
-    cpu_row("media.transcode", state=FILES, cacheable=True, seats=SEATS_FFMPEG, wall=3600, default_wall=180, max_files=1, command=_ops_media("transcode_command"),
+    cpu_row("media.transcode", model_output=NO_MODEL, state=FILES, cacheable=True, seats=SEATS_FFMPEG, wall=3600, default_wall=180, max_files=1, command=_ops_media("transcode_command"),
             encodes=True, encoders="media.transcode",
             params={**_TRANSCODE, "container": Param("enum", required=True, choices=(
                         "mp4", "mov", "webm", "mkv", "gif", "mp3", "m4a", "wav", "flac", "ogg", "opus")),
@@ -2196,6 +2345,8 @@ CORE = Pack("core", (
                          "compress texture blocks and run faster than x264, their files 5 to 10 times larger"),
             guidance=("Full-file transcoding on CPU with the image's FFmpeg: H.264, HEVC, VP9, AV1, ProRes or GIF, each where the "
                       "image has its encoder; AAC, Opus, MP3, FLAC, PCM, Vorbis; optional scale (width or height, aspect kept), fps, CRF, speed, bitrates, trim. One output, out/output.<container>. "
+                      "Rendered frames become a film in this one call: send them all as inputs, name the first (frame_0001.png) in input "
+                      "and their rate in fps (24 when unnamed); every picture numbered after it is read, and a missing one is refused by name. "
                       "The VJ codecs, for loops a VJ program (Resolume, VDMX, TouchDesigner, MadMapper) plays from GPU "
                       "textures, go in container mov: hap (DXT1, opaque), hap_alpha (DXT5, keeps the alpha channel), "
                       "hap_q (YCoCg DXT5, sharper colour at about twice the size), each Snappy-compressed in 4 chunks for "
@@ -2204,7 +2355,7 @@ CORE = Pack("core", (
                       "file with media.verify, which names the codec (hap, dxv) and its tag (Hap1, Hap5, HapY). Best for "
                       "loops a VJ plays live and scrubs. Not for delivery to viewers or a platform: use h264 or vp9. To compare encodes (codecs, "
                       "CRF, sizes) or transcode many files, send one call with items, one params overlay each.")),
-    _gpu("media.transcode.gpu", state=FILES, wall=3600, max_files=1, command=_ops_media("transcode_gpu_command"),
+    _gpu("media.transcode.gpu", model_output=NO_MODEL, state=FILES, wall=3600, max_files=1, command=_ops_media("transcode_gpu_command"),
          family="media.transcode",
          params={**_TRANSCODE, "container": Param("enum", required=True, choices=("mp4", "mov", "mkv")),
                  "video": Param("enum", choices=("h264", "hevc", "copy", "none")),
@@ -2213,7 +2364,7 @@ CORE = Pack("core", (
          guidance=("media.transcode on the GPU node's NVENC (H.264, HEVC). The node takes about five minutes to start; "
                    "use it for long files, where NVENC's 265 fps beats the CPU.")),
     # Version 2 added times: one frame at each named second, so one call serves one video's timestamps.
-    cpu_row("video.frames", state=FILES, cacheable=True, seats=SEATS_FFMPEG, wall=1800, default_wall=120, max_files=121, command=_ops_media("frames_command"), version=2,
+    cpu_row("video.frames", model_output=NO_MODEL, state=FILES, cacheable=True, seats=SEATS_FFMPEG, wall=1800, default_wall=120, max_files=121, command=_ops_media("frames_command"), version=2,
             params={"video": Param("input", required=True), "every_s": Param("float", minimum=0.01, maximum=3600),
                     "count": Param("int", minimum=1, maximum=120),
                     "times": Param("numbers", minimum=0, maximum=86_400, max_items=120),
@@ -2226,7 +2377,7 @@ CORE = Pack("core", (
                       "second in times, in the order given (at most 120), as out/frame_NNNN.<png|jpeg>, optionally "
                       "scaled to width; sheet adds out/sheet.<format>, a contact sheet of them in columns. A time at or "
                       "past the video's end fails the call by name.")),
-    cpu_row("audio.process", state=FILES, cacheable=True, seats=SEATS_FFMPEG, wall=1800, default_wall=120, max_files=1, command=_ops_media("audio_command"),
+    cpu_row("audio.process", model_output=NO_MODEL, state=FILES, cacheable=True, seats=SEATS_FFMPEG, wall=1800, default_wall=120, max_files=1, command=_ops_media("audio_command"),
             params={"audio": Param("input", required=True),
                     "format": Param("enum", required=True, choices=("wav", "flac", "mp3", "opus", "aac", "ogg")),
                     "sample_rate": Param("int", minimum=8000, maximum=192_000), "channels": Param("int", minimum=1, maximum=8),
@@ -2237,9 +2388,9 @@ CORE = Pack("core", (
             guidance=("Audio from any audio or video input: resample (SoX resampler), channels, trim (start, duration), EBU "
                       "R128 loudness to a LUFS target, bit depth, format. One output, out/audio.<format>.")),
 
-    # Bell's named lanes (audio FX, colour grading): filters ffmpeg.run's allowlist refuses, behind bounded numbers and
+    # Named lanes (audio FX, colour grading): filters ffmpeg.run's allowlist refuses, behind bounded numbers and
     # staged files (worker/ops_media.py).
-    cpu_row("audio.fx", state=FILES, cacheable=True, seats=SEATS_FFMPEG, wall=1800, default_wall=120, max_files=1, command=_ops_media("audio_fx_command"),
+    cpu_row("audio.fx", model_output=NO_MODEL, state=FILES, cacheable=True, seats=SEATS_FFMPEG, wall=1800, default_wall=120, max_files=1, command=_ops_media("audio_fx_command"),
             params={"audio": Param("input", required=True), "format": Param("enum", choices=("wav", "flac")),
                     "highpass_hz": Param("float", minimum=20, maximum=2000), "lowpass_hz": Param("float", minimum=1000, maximum=20_000),
                     "denoise_db": Param("float", minimum=1, maximum=40), "gate_db": Param("float", minimum=-80, maximum=-20),
@@ -2259,7 +2410,7 @@ CORE = Pack("core", (
                       "gain_db, and limit_db (a ceiling, last). Name at least one. Writes out/fx.wav at 24 bit (or "
                       "out/fx.flac), the input's rate and channels kept. It measures nothing: read the result with "
                       "audio.measure, and set the delivery loudness afterwards with audio.process.")),
-    cpu_row("video.grade", state=FILES, cacheable=True, seats=SEATS_FFMPEG, wall=3600, default_wall=300, max_files=1, command=_ops_media("grade_command"), encodes=True,
+    cpu_row("video.grade", model_output=NO_MODEL, state=FILES, cacheable=True, seats=SEATS_FFMPEG, wall=3600, default_wall=300, max_files=1, command=_ops_media("grade_command"), encodes=True,
             params={"video": Param("input", required=True), "lut": Param("input"), "curve": Param("input"),
                     "interp": Param("enum", choices=("tetrahedral", "trilinear", "nearest")),
                     "strength": Param("float", minimum=0.01, maximum=1),
@@ -2273,7 +2424,7 @@ CORE = Pack("core", (
                       "A LUT expects the colour space it was made for: say which in the shot notes, and compare "
                       "before and after with measure.visual. video.grade_match makes a LUT from a reference; "
                       "image.palette_lut makes one from a palette.")),
-    cpu_row("video.alpha", state=FILES, cacheable=True, seats=SEATS_FFMPEG, wall=3600, default_wall=300, max_files=1, command=_ops_media("alpha_command"), encodes=True,
+    cpu_row("video.alpha", model_output=NO_MODEL, state=FILES, cacheable=True, seats=SEATS_FFMPEG, wall=3600, default_wall=300, max_files=1, command=_ops_media("alpha_command"), encodes=True,
             params={"video": Param("input", required=True), "matte": Param("input"),
                     "container": Param("enum", choices=("webm", "mov")), "crf": Param("int", minimum=0, maximum=63)},
             est=estimate(2.0, "input_second", "design estimate, not a live call: a VP9 encode with an alpha plane at 1080p"),
@@ -2283,7 +2434,7 @@ CORE = Pack("core", (
                       "which browsers play (crf default 30); mov is ProRes 4444, which editors read. Writes "
                       "out/alpha.webm or out/alpha.mov with no sound. A source without alpha and no matte comes "
                       "out fully solid: check a frame with video.frames first.")),
-    cpu_row("video.gif", state=FILES, cacheable=True, seats=SEATS_FFMPEG, wall=1800, default_wall=180, max_files=1, command=_ops_media("gif_command"), encodes=True,
+    cpu_row("video.gif", model_output=NO_MODEL, state=FILES, cacheable=True, seats=SEATS_FFMPEG, wall=1800, default_wall=180, max_files=1, command=_ops_media("gif_command"), encodes=True,
             params={"video": Param("input", required=True), "palette": Param("input"),
                     "fps": Param("float", minimum=1, maximum=50), "width": Param("int", minimum=16, maximum=1920),
                     "colors": Param("int", minimum=2, maximum=256),
@@ -2303,7 +2454,7 @@ CORE = Pack("core", (
                       "fails and names the smallest size reached: lower fps or width, or shorten the loop. Best for "
                       "animated stickers, emoji and banners that must stay under a platform's limit. Not for a "
                       "sticker platform that wants WebP or WebM, not GIF: use media.transcode.")),
-    cpu_row("video.stabilize", state=FILES, cacheable=True, seats=SEATS_FFMPEG, wall=3600, default_wall=300, max_files=1, command=_ops_media("stabilize_command"), encodes=True,
+    cpu_row("video.stabilize", model_output=NO_MODEL, state=FILES, cacheable=True, seats=SEATS_FFMPEG, wall=3600, default_wall=300, max_files=1, command=_ops_media("stabilize_command"), encodes=True,
             params={"video": Param("input", required=True), "range_px": Param("enum", choices=(16, 32, 48, 64)),
                     "edge": Param("enum", choices=("blank", "original", "clamp", "mirror")),
                     "container": Param("enum", choices=("mp4", "webm", "mov")), "crf": Param("int", minimum=0, maximum=51)},
@@ -2314,7 +2465,7 @@ CORE = Pack("core", (
                       "it does not turn or zoom a frame, and it does not remove a rolling shutter or motion blur. "
                       "edge says what fills the border that opens (mirror by default). Writes out/stable.mp4 (or the "
                       "container named), sound kept. Judge it with measure.motion before and after.")),
-    cpu_row("audio.loudness", state=FILES, cacheable=True, seats=SEATS_FFMPEG, wall=1800, default_wall=180, max_files=2, command=_ops_media("loudness_command"),
+    cpu_row("audio.loudness", model_output=NO_MODEL, state=FILES, cacheable=True, seats=SEATS_FFMPEG, wall=1800, default_wall=180, max_files=2, command=_ops_media("loudness_command"),
             declared=("out/loudness.json", "out/"),
             params={"audio": Param("input", required=True), "target": Param("float", minimum=-70, maximum=-5),
                     "true_peak": Param("float", minimum=-9, maximum=0), "range_lu": Param("float", minimum=1, maximum=50),
@@ -2330,7 +2481,7 @@ CORE = Pack("core", (
                       "and set, the picture copied untouched, out/loudness.mp4 with AAC 320k; delivered in the json is "
                       "that file measured again with its channel count. audio.process stays the one-pass route with "
                       "format changes.")),
-    cpu_row("color.film_lut", image_label=("filmlut", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=900,
+    cpu_row("color.film_lut", model_output=NO_MODEL, image_label=("filmlut", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=900,
             default_wall=300, max_files=0, command=_ops_tools("color_film_lut_command"),
             declared=("out/film.cube", "out/film.json"),
             params={"stocks": Param("argv", required=True), "size": Param("enum", choices=(17, 33, 65)),
@@ -2353,7 +2504,7 @@ CORE = Pack("core", (
                       "stock or a negative-to-print chain on footage or renders. Not for grain, halation or gate weave: "
                       "use image.film_look or measure.grain; not for a look matched to a reference frame: use "
                       "video.grade with your own LUT.")),
-    cpu_row("audio.master_match", image_label=("matchering", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT,
+    cpu_row("audio.master_match", model_output=NO_MODEL, image_label=("matchering", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT,
             wall=1800, default_wall=300, max_files=2, command=_ops_tools("master_match_command"),
             declared=("out/mastered.wav", "out/master.json"),
             params={"audio": Param("input", required=True), "reference": Param("input", required=True)},
@@ -2371,7 +2522,7 @@ CORE = Pack("core", (
                       "pump or hiss: compare the result with the mix before using it. Best for a music video's track "
                       "or an ad's mix that must sit beside a released song. Not for speech levelling: use "
                       "audio.loudness; not for a mix that has no reference: use audio.loudness to a target.")),
-    cpu_row("color.ocio_lut", state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=600, default_wall=120, max_files=2, command=_ops_media("ocio_lut_command"),
+    cpu_row("color.ocio_lut", model_output=NO_MODEL, state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=600, default_wall=120, max_files=2, command=_ops_media("ocio_lut_command"),
             declared=("out/ocio.cube", "out/ocio.json"),
             params={"transform": Param("argv", required=True), "config": Param("input"),
                     "builtin": Param("enum", choices=("default", "cg-config-latest", "studio-config-latest")),
@@ -2384,7 +2535,7 @@ CORE = Pack("core", (
                       "config holds, so a wrong name can be corrected). The lattice covers 0 to 1: bake from a "
                       "display or log encoding, not from scene-linear values above 1.")),
 
-    cpu_row("image.tonemap", image_label=("tonylut", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=1800,
+    cpu_row("image.tonemap", model_output=NO_MODEL, image_label=("tonylut", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=1800,
             default_wall=300, max_files=600, command=_ops_tools("tonemap_command"),
             params={"frames": Param("argv", required=True), "exposure": Param("float", minimum=-10, maximum=10),
                     "bits": Param("enum", choices=(8, 16))},
@@ -2401,12 +2552,12 @@ CORE = Pack("core", (
                       "neon) must roll off without hue shifts, rendered linear and finished outside Blender. Not for "
                       "frames already in sRGB (PNG, video): grade those with video.grade; not for an ACES pipeline: "
                       "use color.ocio_lut.")),
-    cpu_row("media.probe", state=READS, cacheable=True, seats=SEATS_FFMPEG, wall=300, max_files=1, command=_ops_tools("probe_command"), declared=("out/probe.json",),
+    cpu_row("media.probe", model_output=NO_MODEL, state=READS, cacheable=True, seats=SEATS_FFMPEG, wall=300, max_files=1, command=_ops_tools("probe_command"), declared=("out/probe.json",),
             params={"files": Param("argv", required=True)},
             est=estimate(2, "call", "design estimate: one ffprobe read per file, about a second each"),
             guidance=("ffprobe's JSON of each input named in files (format, streams, chapters: duration, codecs, sizes, frame "
                       "rates, rotation) in out/probe.json, keyed by input name. Cheap: read it before you cut or encode.")),
-    cpu_row("media.verify", state=READS, cacheable=True, seats=SEATS_FFMPEG, wall=1800, max_files=1,
+    cpu_row("media.verify", model_output=NO_MODEL, state=READS, cacheable=True, seats=SEATS_FFMPEG, wall=1800, max_files=1,
             command=_ops_tools("verify_media_command"), declared=("out/verify.json",),
             params={"file": Param("input", required=True),
                     "width": Param("int", minimum=1, maximum=8192), "height": Param("int", minimum=1, maximum=8192),
@@ -2425,7 +2576,7 @@ CORE = Pack("core", (
                       "(width, height, fps, duration_s with duration_tolerance_s, audio required/optional/silent, video_codec, "
                       "container) become pass/fail checks in out/verify.json; the call succeeds and passed is the verdict. The video's "
                       "codec tag is recorded beside its codec (a HAP file's Hap1, Hap5 or HapY says which HAP).")),
-    cpu_row("media.join", state=FILES, cacheable=True, seats=SEATS_FFMPEG, wall=3600, max_files=1, command=_ops_tools("join_command"),
+    cpu_row("media.join", model_output=NO_MODEL, state=FILES, cacheable=True, seats=SEATS_FFMPEG, wall=3600, max_files=1, command=_ops_tools("join_command"),
             encodes=True,
             params={"parts": Param("argv", required=True), "container": Param("enum", choices=("mp4", "mov", "mkv", "webm")),
                     "reencode": Param("bool"), "width": Param("int", minimum=16, maximum=8192),
@@ -2439,7 +2590,7 @@ CORE = Pack("core", (
                       "outputs.")),
     # Warm: a state (or a session of the op) holds one whisper-server with the model loaded, whose answer is rebuilt
     # into whisper-cli's own files, byte for byte (tool_run.verb_transcribe); anything it cannot match runs whisper-cli.
-    cpu_row("audio.transcribe", state=SOURCE, cacheable=True, seats=SEATS_HEAVY, wall=3600, default_wall=1200, max_files=4,
+    cpu_row("audio.transcribe", model_output=MODEL_DATA, state=SOURCE, cacheable=True, seats=SEATS_HEAVY, wall=3600, default_wall=1200, max_files=4,
             command=_ops_tools("transcribe_command"),
             warm=_model_state, declared=("out/transcript.json", "out/transcript.srt", "out/transcript.vtt", "out/transcript.ass"),
             params={"audio": Param("input", required=True), "language": Param("id")},
@@ -2450,13 +2601,13 @@ CORE = Pack("core", (
             guidance=("Speech to text with whisper.cpp (the small multilingual model) from any audio or video input: "
                       "out/transcript.json (language, text, and every word with its start, end and probability), and "
                       "captions as out/transcript.srt, .vtt and .ass. language is a code like en (default auto-detect). "
-                      "Over audio with no speech it still writes text such as [MUSIC] or (audience applauding), so a "
-                      "non-blank line is not proof of speech. For many files, open a session of this op (op_family "
+                      "Over audio with no speech it still writes text such as [MUSIC], [Dramatic music] or (audience "
+                      "applauding), so a non-blank line is not proof of speech: text in brackets names a sound, not words said. For many files, open a session of this op (op_family "
                       "audio.transcribe): it loads the model once, each session call names its own audio and language, "
                       "and the words and captions are the same as a one-shot call's; close it when done, since a session "
                       "bills each second it is held.")),
-    # A public YouTube video fetched on our own machine (Bell's call, 14 Dec 2026): the one row on PUBLIC_VIDEO egress.
-    cpu_row("media.fetch", state=FILES, wall=900, default_wall=300, max_files=2, command=_ops_tools("media_fetch_command"),
+    # A public YouTube video fetched on our own machine (decided 14 Dec 2026): the one row on PUBLIC_VIDEO egress.
+    cpu_row("media.fetch", model_output=NO_MODEL, state=FILES, wall=900, default_wall=300, max_files=2, command=_ops_tools("media_fetch_command"),
             egress=PUBLIC_VIDEO, declared=("out/video.mp4", "out/info.json"),
             params={"video_id": Param("id", required=True), "max_height": Param("int", minimum=144, maximum=1080),
                     "max_seconds": Param("int", minimum=1, maximum=3600)},
@@ -2471,7 +2622,7 @@ CORE = Pack("core", (
                       "client can fall back. An image without yt-dlp refuses NOT_IN_IMAGE. Not in the open catalogue: a tenant key names it. "
                       "Not yet run on a hosted machine.")),
     # Measure and extract evidence from a media file within one worker call.
-    cpu_row("media.evidence", state=READS, cacheable=True, seats=SEATS_HEAVY, wall=1800, default_wall=120, max_files=5 + 19, command=_ops_media("evidence_command"),
+    cpu_row("media.evidence", model_output=NO_MODEL, state=READS, cacheable=True, seats=SEATS_HEAVY, wall=1800, default_wall=120, max_files=5 + 19, command=_ops_media("evidence_command"),
             params={"source": Param("input", required=True), "mode": Param("enum", choices=("video", "audio", "dense")),
                     "start": Param("float", minimum=0, maximum=86_400), "end": Param("float", minimum=0.01, maximum=86_400),
                     "dense": Param("windows", minimum=0, maximum=86_400, max_items=64),
@@ -2489,7 +2640,7 @@ CORE = Pack("core", (
 
     # The concatenation preset uses x264 at CRF 18 and AAC 96 kbps at 44.1 kHz. Version 2: version 1
     # was the plain join, now media.join.
-    cpu_row("media.concat", state=FILES, cacheable=True, seats=SEATS_FFMPEG, wall=3600, max_files=1, command=_ops_media("concat_command"), version=2,
+    cpu_row("media.concat", model_output=NO_MODEL, state=FILES, cacheable=True, seats=SEATS_FFMPEG, wall=3600, max_files=1, command=_ops_media("concat_command"), version=2,
             encodes=True,
             params={"clips": Param("clips", required=True, minimum=0, maximum=86_400, max_items=64),
                     "width": Param("int", minimum=16, maximum=4096), "height": Param("int", minimum=16, maximum=4096),
@@ -2503,7 +2654,7 @@ CORE = Pack("core", (
                       "and 32 for VP9; the sound is AAC at 44.1 kHz or Opus at 48 kHz, 96 kbit/s.")),
 
     # The cut as a timeline file with its media: OpenTimelineIO's JSON or CMX 3600, both written here (worker/edit_export.py).
-    cpu_row("edit.export", image_label=("editexport", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=1800,
+    cpu_row("edit.export", model_output=NO_MODEL, image_label=("editexport", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=1800,
             default_wall=300, max_files=2, command=_ops_tools("edit_export_command"),
             declared=("out/edit.zip", "out/report.json"),
             params={"timeline": Param("input", required=True), "captions": Param("input"), "format": Param("enum", choices=("otio", "edl"))},
@@ -2524,7 +2675,7 @@ CORE = Pack("core", (
                       "opened one yet, so open it once before promising it to anyone.")),
 
     # Clips joined with a transition over each cut: FFmpeg's xfade and acrossfade, no weights (worker/transition.py).
-    cpu_row("video.transition", image_label=("transition", "v1"), state=FILES, cacheable=True, seats=SEATS_FFMPEG, wall=3600,
+    cpu_row("video.transition", model_output=NO_MODEL, image_label=("transition", "v1"), state=FILES, cacheable=True, seats=SEATS_FFMPEG, wall=3600,
             default_wall=180, max_files=2, command=_ops_tools("video_transition_command"), encodes=True,
             params={"clips": Param("argv", required=True),
                     "transition": Param("enum", choices=("fade", "fadeblack", "fadewhite", "dissolve", "wipeleft", "wiperight",
@@ -2551,7 +2702,7 @@ CORE = Pack("core", (
 
     # -- image and vector (image.sheet's limits: SHEET_* in protocol.py) -----------------------------------------
     # Version 2 added blur_sigma (a blurred placeholder, as the thumbnail ladder makes). Send many images as items.
-    cpu_row("image.convert", state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=600, max_files=1, command=_ops_tools("image_convert_command"), version=2,
+    cpu_row("image.convert", model_output=NO_MODEL, state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=600, max_files=1, command=_ops_tools("image_convert_command"), version=2,
             params={"image": Param("input", required=True),
                     "format": Param("enum", required=True, choices=("png", "jpeg", "webp", "avif", "tiff", "gif")),
                     "width": Param("int", minimum=1, maximum=16384), "height": Param("int", minimum=1, maximum=16384),
@@ -2562,7 +2713,7 @@ CORE = Pack("core", (
                       "(default, inside the box), cover (fills it, cropped to the most interesting part) or fill "
                       "(stretched), quality, and blur_sigma, a Gaussian blur in output pixels after the resample. One "
                       "output, out/image.<format>; send many images as items, one image each.")),
-    cpu_row("svg.trace", state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=600, max_files=1, command=_ops_tools("svg_trace_command"),
+    cpu_row("svg.trace", model_output=NO_MODEL, state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=600, max_files=1, command=_ops_tools("svg_trace_command"),
             params={"image": Param("input", required=True), "colormode": Param("enum", choices=("color", "binary")),
                     "mode": Param("enum", choices=("spline", "polygon", "pixel")),
                     "filter_speckle": Param("int", minimum=0, maximum=128), "color_precision": Param("int", minimum=1, maximum=8),
@@ -2572,13 +2723,13 @@ CORE = Pack("core", (
                     "splice_threshold": Param("int", minimum=0, maximum=180), "path_precision": Param("int", minimum=0, maximum=8)},
             est=estimate(3, "image"),
             guidance="Traces a raster image to vectors with vtracer: out/trace.svg, colour or binary, spline or polygon paths."),
-    cpu_row("svg.render", state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=300, max_files=1, command=_ops_tools("svg_render_command"),
+    cpu_row("svg.render", model_output=NO_MODEL, state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=300, max_files=1, command=_ops_tools("svg_render_command"),
             params={"svg": Param("input", required=True), "format": Param("enum", choices=("png", "pdf")),
                     "width": Param("int", minimum=1, maximum=16384), "height": Param("int", minimum=1, maximum=16384),
                     "zoom": Param("float", minimum=0.1, maximum=16)},
             est=estimate(1, "image"),
             guidance="Rasterises an SVG to out/image.png with resvg (width, height or zoom), or converts it to out/image.pdf with librsvg."),
-    cpu_row("svg.simplify", image_label=("picosvg", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=300,
+    cpu_row("svg.simplify", model_output=NO_MODEL, image_label=("picosvg", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=300,
             default_wall=120, max_files=2, command=_ops_tools("svg_simplify_command"), encodes=False,
             declared=("out/simple.svg", "out/simple.json"),
             params={"svg": Param("input", required=True), "ndigits": Param("int", minimum=1, maximum=6),
@@ -2594,7 +2745,7 @@ CORE = Pack("core", (
                       "leaves them out (and the check then reports only). Best for logos, icons and drawings before a "
                       "Lottie shape layer, a path tween (svg.morph), a pen plot or a colour font. Not for turning a "
                       "raster into vectors: use svg.trace; not for a picture: use svg.render.")),
-    cpu_row("image.png_shrink", image_label=("oxipng", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=300,
+    cpu_row("image.png_shrink", model_output=NO_MODEL, image_label=("oxipng", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=300,
             default_wall=120, max_files=2, command=_ops_tools("png_shrink_command"), encodes=False,
             declared=("out/shrunk.png", "out/shrunk.json"),
             params={"image": Param("input", required=True), "level": Param("int", minimum=0, maximum=6),
@@ -2609,7 +2760,7 @@ CORE = Pack("core", (
                       "Best for sticker, emoji and UI PNGs that must meet a platform's byte limit unchanged. Not for a "
                       "smaller look with fewer colours: use image.dither or image.palette_lut; not for GIF or video: use "
                       "media.transcode.")),
-    cpu_row("image.camera_pose", image_label=("poselib", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=300,
+    cpu_row("image.camera_pose", model_output=NO_MODEL, image_label=("poselib", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=300,
             default_wall=120, max_files=1, command=_ops_tools("camera_pose_command"), encodes=False,
             declared=("out/pose.json",),
             params={"points": Param("input", required=True), "max_error": Param("float", minimum=0.1, maximum=50),
@@ -2627,7 +2778,7 @@ CORE = Pack("core", (
                       "Not for a whole moving shot: use video.camera_solve; not for a flat screen or sign insert: use "
                       "image.perspective.")),
     # An agent looks at many pictures at once: a script's first frames, or a rejected frame beside its redraw.
-    cpu_row("image.sheet", state=READS, cacheable=True, seats=SEATS_LIGHT, wall=300, max_files=2, command=_ops_tools("image_sheet_command"),
+    cpu_row("image.sheet", model_output=NO_MODEL, state=READS, cacheable=True, seats=SEATS_LIGHT, wall=300, max_files=2, command=_ops_tools("image_sheet_command"),
             params={"images": Param("argv", required=True), "labels": Param("argv"),
                     "columns": Param("int", minimum=1, maximum=SHEET_COLUMNS_MAX),
                     "cell": Param("int", minimum=64, maximum=1024), "mode": Param("enum", choices=("grid", "pairs")),
@@ -2652,7 +2803,7 @@ CORE = Pack("core", (
                       "pairs a row), with a wider gap between pairs and between rows. A sheet wider than 4096 px is "
                       "refused before it runs; one taller fails by name. out/sheet.json gives the sheet's size and each "
                       "cell's box and picture box by its input and label.")),
-    cpu_row("image.edit", state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=300, max_files=2, command=_ops_tools("image_edit_command"),
+    cpu_row("image.edit", model_output=NO_MODEL, state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=300, max_files=2, command=_ops_tools("image_edit_command"),
             params={"image": Param("input", required=True), "ops": Param("argv", required=True),
                     "overlays": Param("argv"), "format": Param("enum", choices=("png", "jpeg", "webp")),
                     "quality": Param("int", minimum=1, maximum=100)},
@@ -2668,7 +2819,7 @@ CORE = Pack("core", (
                       "text {op:'text', text, x, y, size?, color?, stroke_color?, stroke_width?, bg?, padding?, align?, max_width?}. "
                       "Every overlay image named by composite must also be listed in overlays (each an input file). "
                       "Uses DejaVu Sans Bold or Noto Sans CJK Bold when text contains CJK. Output is capped at 8192 px a side.")),
-    cpu_row("image.pixel_clean", image_label=("pixelclean", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=900,
+    cpu_row("image.pixel_clean", model_output=NO_MODEL, image_label=("pixelclean", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=900,
             default_wall=120, max_files=PIXEL_FRAMES_MAX + 2, command=_ops_tools("pixel_clean_command"),
             params={"frames": Param("argv", required=True), "mode": Param("enum", choices=("recover", "convert")),
                     "colors": Param("int", minimum=2, maximum=256), "palette": Param("argv"),
@@ -2688,7 +2839,7 @@ CORE = Pack("core", (
                       "out/preview.png (the first frame scaled up whole, about 512 px a side) and out/pixel.json (the "
                       "size in cells, the palette, the grid and each frame's own reading). Scale up with image.edit's "
                       "nearest neighbour; never smooth pixel art.")),
-    cpu_row("image.dither", image_label=("dither", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=900,
+    cpu_row("image.dither", model_output=NO_MODEL, image_label=("dither", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=900,
             default_wall=120, max_files=PIXEL_FRAMES_MAX + 1, command=_ops_tools("image_dither_command"),
             params={"frames": Param("argv", required=True), "palette": Param("argv"),
                     "method": Param("enum", choices=("bayer4", "bayer2", "bayer8", "halftone", "floyd_steinberg", "none")),
@@ -2714,7 +2865,7 @@ CORE = Pack("core", (
                       "colours used). For video, take frames with video.frames and join the results with ffmpeg.run; "
                       "for pixel art from a generated picture use image.pixel_clean first.")),
     # Game art leaves as one atlas and the data file an engine reads (Pillow; worker/picture_tools.py).
-    cpu_row("image.palette_lut", image_label=("palettelut", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=1800,
+    cpu_row("image.palette_lut", model_output=NO_MODEL, image_label=("palettelut", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=1800,
             default_wall=180, max_files=4, command=_ops_tools("palette_lut_command"), encodes=True,
             params={"palette": Param("argv"), "reference": Param("input"), "colors": Param("int", minimum=2, maximum=64),
                     "mode": Param("enum", choices=("smooth", "nearest")), "softness": Param("float", minimum=0.1, maximum=4),
@@ -2739,7 +2890,7 @@ CORE = Pack("core", (
                       "pixels on the palette and each colour's use) or a clip (out/applied.mp4, sound copied, not "
                       "measured). A LUT cannot dither: run image.dither after it for patterned tone. Quantise "
                       "last, after blur and anti-aliasing.")),
-    cpu_row("sprite.pack", image_label=("spritepack", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=600,
+    cpu_row("sprite.pack", model_output=NO_MODEL, image_label=("spritepack", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=600,
             default_wall=120, max_files=3, command=_ops_tools("sprite_pack_command"),
             declared=("out/atlas.png", "out/atlas.json", "out/pack.json"),
             params={"frames": Param("argv", required=True), "max_size": Param("int", minimum=64, maximum=8192),
@@ -2762,7 +2913,7 @@ CORE = Pack("core", (
                       "and compared with its picture before anything is written; out/pack.json gives the size, the "
                       "share filled and how many frames share a place. Pixel art goes through image.pixel_clean "
                       "first, at 1x.")),
-    cpu_row("font.bitmap", image_label=("gameassets", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=600,
+    cpu_row("font.bitmap", model_output=NO_MODEL, image_label=("gameassets", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=600,
             default_wall=120, max_files=3, command=_ops_tools("font_bitmap_command"),
             declared=("out/font.fnt", "out/font.png", "out/font.json"),
             params={"font": Param("input", required=True), "size": Param("int", minimum=6, maximum=256),
@@ -2779,7 +2930,7 @@ CORE = Pack("core", (
                       "out/font.json's missing and left out, never written as the font's box. kerning (default "
                       "true) writes the pairs FreeType's advance gives among the first 128 characters. Pixel fonts "
                       "keep their grid at a size that is a whole multiple of their design size.")),
-    cpu_row("font.msdf", image_label=("msdf", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=600,
+    cpu_row("font.msdf", model_output=NO_MODEL, image_label=("msdf", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=600,
             default_wall=120, max_files=3, command=_ops_tools("msdf_command"),
             declared=("out/font.fnt", "out/font.png", "out/font.json"),
             params={"font": Param("input", required=True), "size": Param("int", minimum=8, maximum=128),
@@ -2803,7 +2954,7 @@ CORE = Pack("core", (
                       "logos set in a font, and web or game text that scales or moves in a shader. Not for plain "
                       "pixel text at one size: use font.bitmap; not for laying out or animating outlines in a "
                       "page: use the vendored opentype.js.")),
-    cpu_row("sprite.tilemap", image_label=("gameassets", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT,
+    cpu_row("sprite.tilemap", model_output=NO_MODEL, image_label=("gameassets", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT,
             wall=600, default_wall=120, max_files=4, command=_ops_tools("sprite_tilemap_command"),
             declared=("out/map.tmj", "out/tileset.png", "out/preview.png", "out/tilemap.json"),
             params={"map": Param("input", required=True), "tiles": Param("argv", required=True),
@@ -2820,7 +2971,7 @@ CORE = Pack("core", (
                       "names no tile, fails the call with where it is. out/tilemap.json gives the cells, the tiles "
                       "placed and the tiles never used. Make the tiles with sprite.pack's frames or image.pixel_clean "
                       "first; this writes the map, not the art.")),
-    cpu_row("sprite.slices", image_label=("gameassets", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT,
+    cpu_row("sprite.slices", model_output=NO_MODEL, image_label=("gameassets", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT,
             wall=600, default_wall=120, max_files=3, command=_ops_tools("sprite_slices_command"),
             declared=("out/slices.png", "out/preview.png", "out/slices.json"),
             params={"model": Param("input", required=True), "scale": Param("int", minimum=1, maximum=16),
@@ -2834,7 +2985,7 @@ CORE = Pack("core", (
                       "voxel is counted back out of the slices before anything is written; out/slices.json gives the "
                       "model's size, the slice size and the order. A .vox saved with no palette chunk is refused: "
                       "save it again from MagicaVoxel.")),
-    cpu_row("model.bake", state=DERIVED, cacheable=True, wall=3600, default_wall=900, max_files=6,
+    cpu_row("model.bake", model_output=NO_MODEL, state=DERIVED, cacheable=True, wall=3600, default_wall=900, max_files=6,
             command=_ops_tools("model_bake_command"), encodes=False,
             params={"high": Param("input", required=True), "low": Param("input"),
                     "target_faces": Param("int", minimum=100, maximum=200000),
@@ -2856,7 +3007,7 @@ CORE = Pack("core", (
                       "area unwritten: raise cage_extrusion), BAKE_NORMALS (the normal map's mean blue under 0.7: "
                       "normals face inward or the cage crosses the surface) and RETOPO_FAILED. Hand-painted looks "
                       "repaint the diffuse or AO map with image.paint and put it back on the material.")),
-    cpu_row("procgen.room", image_label=("procgen", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=900,
+    cpu_row("procgen.room", model_output=NO_MODEL, image_label=("procgen", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=900,
             default_wall=120, max_files=3, command=_ops_tools("scene_room_command"),
             declared=('out/room.glb', 'out/room.json'),
             params={"plan": Param("input", required=True)},
@@ -2870,9 +3021,10 @@ CORE = Pack("core", (
                       "wall that is not there, fails the call with where it is. out/room.json gives the floor area, "
                       "openings and triangles. Furnish it from the library and light and draw it with blender.render; the "
                       "floor-plan view comes from blender.lineart_svg.")),
-    cpu_row("procgen.terrain", image_label=("procgen", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=1800,
+    cpu_row("procgen.terrain", model_output=NO_MODEL, image_label=("procgen", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=1800,
             default_wall=300, max_files=5, command=_ops_tools("scene_terrain_command"),
-            declared=('out/terrain.glb', 'out/height.png', 'out/scatter.json', 'out/terrain.json', 'out/drape.png'),
+            **_files(('out/terrain.glb', 'out/height.png', 'out/scatter.json', 'out/terrain.json', 'out/drape.png'),
+                     {"out/drape.png": lambda p: p.get("imagery")}),
             params={"cells": Param("int", minimum=16, maximum=512), "size_m": Param("float", minimum=1, maximum=100000), "height_m": Param("float", minimum=0, maximum=10000), "seed": Param("int", minimum=0, maximum=2**31 - 1), "octaves": Param("int", minimum=1, maximum=10), "erosion": Param("int", minimum=0, maximum=200), "talus": Param("float", minimum=0, maximum=5), "trees": Param("int", minimum=0, maximum=5000), "rocks": Param("int", minimum=0, maximum=5000), "spacing_m": Param("float", minimum=0, maximum=1000), "max_slope_deg": Param("float", minimum=0, maximum=90),
                     "dem": Param("input"), "imagery": Param("input"), "points": Param("input"),
                     "encoding": Param("enum", choices=("terrarium", "terrain-rgb")), "zoom": Param("int", minimum=0, maximum=24),
@@ -2906,7 +3058,7 @@ CORE = Pack("core", (
                       "-Z), so anything placed later lands on the same ground. out/height.png is the heightfield, 16-bit. "
                       "Best for a map story, a terrain flythrough or a route on real ground. Not for a dataset that is not "
                       "a map (a NetCDF, HDF5 or DICOM volume): use data.read.")),
-    cpu_row("procgen.blocks", image_label=("procgen", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=900,
+    cpu_row("procgen.blocks", model_output=NO_MODEL, image_label=("procgen", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=900,
             default_wall=120, max_files=3, command=_ops_tools("scene_blocks_command"),
             declared=('out/blocks.glb', 'out/blocks.json'),
             params={"grid": Param("input", required=True)},
@@ -2917,7 +3069,7 @@ CORE = Pack("core", (
                       "palette ({level: colour}). Only faces that can be seen are kept, shaded by side, so an isometric "
                       "diorama, a block city, a building kit or an isometric icon reads at once in an orthographic "
                       "blender.render. out/blocks.json gives the blocks, the footprint and the faces kept.")),
-    cpu_row("measure.grain", image_label=("looktools", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=900,
+    cpu_row("measure.grain", model_output=NO_MODEL, image_label=("looktools", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=900,
             default_wall=120, max_files=1, command=_ops_tools("measure_grain_command"),
             declared=('out/grain.json',),
             params={"video": Param("input", required=True), "frames": Param("int", minimum=2, maximum=240)},
@@ -2930,7 +3082,7 @@ CORE = Pack("core", (
                       "not weave: its spread in pixels, x and y (weave_rms_px), and the period of its strongest swing in "
                       "frames. Match a render to a plate: set image.film_look's grain and grain_size so measure.grain on "
                       "the render reads what it read on the plate, and shake the render by the weave with ffmpeg.run.")),
-    cpu_row("image.streamlines", image_label=("looktools", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=900,
+    cpu_row("image.streamlines", model_output=NO_MODEL, image_label=("looktools", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=900,
             default_wall=120, max_files=3, command=_ops_tools("image_streamlines_command"),
             declared=('out/lines.svg', 'out/lines.png', 'out/lines.json'),
             params={"image": Param("input", required=True), "field": Param("input"), "spacing": Param("float", minimum=1, maximum=100), "layers": Param("int", minimum=1, maximum=6), "smooth": Param("float", minimum=0.5, maximum=50), "max_length": Param("int", minimum=4, maximum=5000), "seed": Param("int", minimum=0, maximum=2**31 - 1)},
@@ -2943,7 +3095,7 @@ CORE = Pack("core", (
                       "3), each denser: spacing (default 6 px) is the first layer's gap between lines. Lines stop at their "
                       "layer's tone and before touching another line. seed fixes the seeds. For straight tone hatching use "
                       "image.hatch; for a 3D scene's contours add blender.lineart_svg.")),
-    cpu_row("image.torn_edge", image_label=("looktools", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=900,
+    cpu_row("image.torn_edge", model_output=NO_MODEL, image_label=("looktools", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=900,
             default_wall=120, max_files=3, command=_ops_tools("image_torn_edge_command"),
             declared=('out/torn.png', 'out/torn.json'),
             params={"image": Param("input", required=True), "rim": Param("int", minimum=0, maximum=64), "roughness": Param("float", minimum=0, maximum=2), "shadow": Param("int", minimum=0, maximum=64), "seed": Param("int", minimum=0, maximum=2**31 - 1)},
@@ -2954,7 +3106,7 @@ CORE = Pack("core", (
                       "The picture keeps its own pixels inside the tear. out/torn.json gives the margin added on every side "
                       "and the share of the art kept. For paper-collage and stop-motion explainers: tear each piece once "
                       "and move the pieces, never re-tear per frame.")),
-    cpu_row("image.qrcode", image_label=("qrcode", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=900,
+    cpu_row("image.qrcode", model_output=NO_MODEL, image_label=("qrcode", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=900,
             default_wall=120, max_files=0, command=_ops_tools("image_qrcode_command"),
             params={"texts": Param("argv", required=True), "error": Param("enum", choices=("L", "M", "Q", "H")),
                     "box": Param("int", minimum=1, maximum=64), "border": Param("int", minimum=0, maximum=16),
@@ -2973,7 +3125,7 @@ CORE = Pack("core", (
                       "end card. Not for a code that must look like art or carry a picture: draw over the SVG with "
                       "image.edit and test it with a reader, or for barcodes such as EAN or Code 128: no operation draws "
                       "those yet.")),
-    cpu_row("svg.morph", image_label=("svgmorph", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=900,
+    cpu_row("svg.morph", model_output=NO_MODEL, image_label=("svgmorph", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=900,
             default_wall=120, max_files=2, command=_ops_tools("svg_morph_command"), encodes=True,
             declared=('out/',),
             params={"from": Param("input", required=True), "to": Param("input"),
@@ -2993,7 +3145,7 @@ CORE = Pack("core", (
                       "(default) or linear, colours blended. Writes out/morph/NNNN.svg a frame, out/morph.mp4 (width "
                       "default 1080, background rrggbb without the hash or a colour name, default ffffff) and out/report.json (shapes, pairs, frames). Cut the "
                       "clip into an edit with video.transition or composite it over footage with ffmpeg.run.")),
-    cpu_row("mesh.skin_transfer", image_label=("skintransfer", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT,
+    cpu_row("mesh.skin_transfer", model_output=NO_MODEL, image_label=("skintransfer", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT,
             wall=900, default_wall=180, max_files=2, command=_ops_tools("mesh_skin_transfer_command"),
             declared=("out/weights.json", "out/transfer.json"),
             params={"source": Param("input", required=True), "target": Param("input", required=True),
@@ -3027,7 +3179,7 @@ CORE = Pack("core", (
                       "differently). Best for fitting garments, armour and accessories to a character from "
                       "human.build or rig.build before a cloth or animation pass. Not for building a rig (rig.build) "
                       "or for a body whose weights are wrong: it copies what the source holds.")),
-    cpu_row("puppet.export", image_label=("puppetexport", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=900,
+    cpu_row("puppet.export", model_output=NO_MODEL, image_label=("puppetexport", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=900,
             default_wall=120, max_files=4, command=_ops_tools("puppet_export_command"),
             declared=('out/',),
             params={"rig": Param("input", required=True), "curves": Param("input"), "format": Param("enum", choices=("dragonbones", "lottie")), "frames": Param("int", minimum=1, maximum=100000)},
@@ -3042,7 +3194,7 @@ CORE = Pack("core", (
                       "lottie.render and lottie-web play; sprite keys are listed as dropped there. frames is the shortest "
                       "length (default the last key). motion and face drivers are puppet.render's only: bake them to curves "
                       "first. out/export.json says what was written and dropped.")),
-    cpu_row("liquid.surface", image_label=("liquidsurface", "v1"), state=FILES, cacheable=True, wall=3600,
+    cpu_row("liquid.surface", model_output=NO_MODEL, image_label=("liquidsurface", "v1"), state=FILES, cacheable=True, wall=3600,
             default_wall=600, max_files=601, command=_ops_tools("liquid_surface_command"),
             declared=("out/frames/", "out/liquid.json"),
             params={"particles": Param("input", required=True), "mode": Param("enum", choices=("surface", "voxels")),
@@ -3059,7 +3211,7 @@ CORE = Pack("core", (
                       "cubes, one skin for the liquid; mode voxels fills each cell holding a particle and keeps the faces "
                       "that can be seen, the chunky voxel look. At most 256 cells a side: raise cell for a large tank. It "
                       "surfaces; it adds no surface tension the solver did not have.")),
-    cpu_row("blender.lineart_svg", state=FILES, cacheable=True, wall=900, default_wall=180, max_files=2,
+    cpu_row("blender.lineart_svg", model_output=NO_MODEL, state=FILES, cacheable=True, wall=900, default_wall=180, max_files=2,
             command=_ops_tools("lineart_svg_command"), encodes=False,
             params={"blend": Param("input", required=True), "frame": Param("int", minimum=0, maximum=1_000_000),
                     "crease_deg": Param("float", minimum=0, maximum=180)},
@@ -3073,7 +3225,7 @@ CORE = Pack("core", (
                       "path count and the camera; NO_CAMERA, NO_MESHES and LINEART_EMPTY stop it under their names. For "
                       "plotters, architectural line drawings and engraving looks; add tone with image.hatch or "
                       "image.streamlines on a render of the same frame.")),
-    cpu_row("blender.rigid_drop", state=FILES, cacheable=True, wall=1800, default_wall=300, max_files=3,
+    cpu_row("blender.rigid_drop", model_output=NO_MODEL, state=FILES, cacheable=True, wall=1800, default_wall=300, max_files=3,
             command=_ops_tools("rigid_drop_command"), encodes=False,
             declared=("out/drop.glb", "out/tracks.json", "out/report.json"),
             params={"pieces": Param("argv", required=True), "frames": Param("int", minimum=2, maximum=1200),
@@ -3093,7 +3245,24 @@ CORE = Pack("core", (
                       "the last frame). Best for destruction and product shots where pieces fall, tumble and come "
                       "to rest, rendered in Blender. Not for measured physics with contacts and joints: use "
                       "physics.run; not for cloth: use cloth.drape.")),
-    cpu_row("image.cutout", state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=300, max_files=1, command=_ops_tools("image_cutout_command"),
+    cpu_row("volume.vdb", model_output=NO_MODEL, image_label=("volumevdb", "v1"), state=FILES, cacheable=True, wall=1800, default_wall=300, max_files=242,
+            command=_ops_tools("volume_vdb_command"), encodes=False,
+            declared=("out/volume.blend", "out/report.json", "out/"),
+            params={"grids": Param("input", required=True), "voxel_m": Param("float", required=True, minimum=1e-6, maximum=1e4),
+                    "origin": Param("numbers", minimum=-1e6, maximum=1e6, max_items=3), "fps": Param("int", minimum=1, maximum=240),
+                    "floor": Param("float", minimum=0, maximum=1e6)},
+            est=estimate(10, "call", "estimate from a hosted proof, 21 Dec 2026: three frames of three 48-cube grids in 0.3 s after Blender's start; "
+                         "larger grids not measured"),
+            guidance=("Writes any solver's gas as OpenVDB for Blender: grids is a .npz whose array density is [x, y, z] or "
+                      "[frame, x, y, z], with any others of the same shape beside it (temperature in kelvin, flame), voxel_m the "
+                      "cell size and origin the grid's lowest corner [x, y, z] in metres (0 0 0). Values at or under floor (0) are "
+                      "left empty. Writes out/volume_0001.vdb and on, one a frame (at most 240, 512 cubed cells each), each read back "
+                      "and compared (VDB_READBACK stops the call), and out/volume.blend: the sequence as one Volume object with a "
+                      "Principled Volume (density, temperature, flame as emission), a camera, a sun and a sky. Render it with "
+                      "blender.render, blend volume.blend and every .vdb among the inputs in the same folder. out/report.json gives "
+                      "each grid's min, max, sum and active_voxels a frame. NO_DENSITY, GRID_SHAPE, GRID_NOT_FINITE and "
+                      "GRID_TOO_LARGE refuse by name.")),
+    cpu_row("image.cutout", model_output=NO_MODEL, state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=300, max_files=1, command=_ops_tools("image_cutout_command"),
             params={"image": Param("input", required=True), "mask": Param("input", required=True),
                     "feather": Param("float", minimum=0, maximum=64), "invert": Param("bool")},
             est=estimate(1, "image"),
@@ -3101,7 +3270,7 @@ CORE = Pack("core", (
                       "pixels, to out/cutout.png. Masks come from image.remove_background or image.segment.")),
 
     # -- ML, on CPU at 32 GiB (BiRefNet general ran out of memory at 7.8 GiB on XL; 3XL carries it) ---------------
-    cpu_row("image.remove_background", state=FILES, cacheable=True, seats=SEATS_HEAVY, wall=900, max_files=2, command=_ops_tools("remove_background_command"),
+    cpu_row("image.remove_background", model_output=MODEL_MEDIA, state=FILES, cacheable=True, seats=SEATS_HEAVY, wall=900, max_files=2, command=_ops_tools("remove_background_command"),
             warm=_model_state, params={"image": Param("input", required=True),
                     "model": Param("enum", choices=("birefnet-general", "birefnet-general-lite", "isnet-general-use", "u2net")),
                     "alpha_matting": Param("bool")},
@@ -3109,14 +3278,14 @@ CORE = Pack("core", (
                          "one-class study); lite and isnet are faster"),
             guidance=("Background removal with rembg: BiRefNet general (default, best edges), BiRefNet lite (faster), IS-Net "
                       "or U2-Net. Writes out/cutout.png (RGBA) and out/mask.png; alpha_matting refines hair and fur edges." + _ML_SESSION)),
-    cpu_row("image.detect", state=READS, cacheable=True, seats=SEATS_HEAVY, wall=900, default_wall=120, max_files=2, command=_ops_tools("detect_command"),
+    cpu_row("image.detect", model_output=MODEL_DATA, state=READS, cacheable=True, seats=SEATS_HEAVY, wall=900, default_wall=120, max_files=2, command=_ops_tools("detect_command"),
             warm=_model_state, params={"image": Param("input", required=True), "labels": Param("argv", required=True),
                     "box_threshold": Param("float", minimum=0.01, maximum=1),
                     "text_threshold": Param("float", minimum=0.01, maximum=1)},
             est=estimate(6, "image", "design estimate for Grounding DINO tiny on 16 vCPU"),
             guidance=("Text-prompted object detection with Grounding DINO tiny: labels are short phrases (\"a red car\"); "
                       "writes out/detections.json (boxes in pixels, scores, labels) and out/annotated.png." + _ML_SESSION)),
-    cpu_row("image.segment", state=FILES, cacheable=True, seats=SEATS_HEAVY, wall=1200, max_files=33, command=_ops_tools("segment_command"),
+    cpu_row("image.segment", model_output=MODEL_DATA, state=FILES, cacheable=True, seats=SEATS_HEAVY, wall=1200, max_files=33, command=_ops_tools("segment_command"),
             warm=_model_state, params={"image": Param("input", required=True), **_PROMPTED, "max_objects": Param("int", minimum=1, maximum=16)},
             est=estimate(12, "image", "design estimate for Grounding DINO tiny plus SAM 2.1 small on 16 vCPU"),
             guidance=("Object segmentation and separation with SAM 2.1 small: prompt by labels (Grounding DINO finds the "
@@ -3127,7 +3296,7 @@ CORE = Pack("core", (
                       "the head alone. Writes out/mask_NN.png and out/object_NN.png (the cut-out) per object, "
                       "and out/objects.json." + _ML_SESSION)),
     # One seat: SAM 2.1's video propagation holds every frame's features in memory, so it takes the whole machine.
-    cpu_row("video.segment", state=FILES, machines=MACHINE_ORDER, vram_gib=6, cacheable=True, wall=3600, max_files=17, command=_ops_tools("video_segment_command"), encodes=True,
+    cpu_row("video.segment", model_output=MODEL_DATA, state=FILES, machines=MACHINE_ORDER, vram_gib=6, cacheable=True, wall=3600, max_files=17, command=_ops_tools("video_segment_command"), encodes=True,
             warm=_model_state, params={"video": Param("input", required=True), **_PROMPTED, "frame": Param("int", minimum=0, maximum=100_000),
                     "max_objects": Param("int", minimum=1, maximum=8), "max_frames": Param("int", minimum=1, maximum=240)},
             est=measured(2.4, "frame", "live 12-01 on 3XL's 16 vCPU (a t2d-standard-16): 96 frames of 720p, two objects, about "
@@ -3146,7 +3315,7 @@ CORE = Pack("core", (
     # call's own max_frames and max_side bound it, and face_replace.RAW_BUDGET_BYTES (64 GiB) bounds the raw frames
     # one call decodes to disk, so two calls fit the machine's disk. The report holds no clock or memory figure (they
     # go to the call's notes), so the row stays cacheable.
-    cpu_row("video.face_replace", state=FILES, cacheable=True, seats=SEATS_HEAVY, wall=3600, default_wall=600, max_files=7,
+    cpu_row("video.face_replace", model_output=MODEL_MEDIA, state=FILES, cacheable=True, seats=SEATS_HEAVY, wall=3600, default_wall=600, max_files=7,
             command=_ops_tools("face_replace_command"), encodes=True,
             declared=FACE_OUTPUTS, declares=_face_outputs, params=_FACE,
             est=measured(4.9, "input_second", "live 11-26 on 3XL (16 vCPU), the prototype module through sandbox.run: "
@@ -3185,17 +3354,29 @@ CORE = Pack("core", (
                       "files, is refused CONSENT_REQUIRED or CONSENT_MISMATCH before any weight is pulled or any "
                       "model loads, and the report keeps the record's hash.")),
     # One seat: the converter holds the whole take in memory (1.5 GiB for 45 s), and 300 s is extrapolated.
-    cpu_row("audio.voice_convert", state=FILES, cacheable=True, seats=1, wall=900, default_wall=300, max_files=5,
+    cpu_row("audio.voice_convert", model_output=MODEL_MEDIA, withheld=NO_COPIED_VOICE, state=FILES, cacheable=True, seats=1, wall=900, default_wall=300, max_files=5,
             command=_ops_tools("voice_convert_command"),
-            declared=("out/converted.wav", "out/source_se.json", "out/target_se.json", "out/timing.json",
-                      "out/report.json"),
+            machines=MACHINE_ORDER, vram_gib=8, gpu_when=chatterbox,
+            declared=_VOICE_FILES + ("out/speech.wav", "out/converted.mp4"), declares=_voice_outputs,
             params={"consent": Param("input", required=True), "source": Param("input", required=True), "target": Param("input", required=True),
+                    "method": Param("enum", choices=("openvoice", "chatterbox")), "words": Param("input"),
                     "tau": Param("float", minimum=0, maximum=1), "seed": Param("int", minimum=0, maximum=2 ** 31 - 1)},
             est=measured(0.19, "input_second", "live 11-26 on 3XL (16 vCPU), the prototype module through "
                          "sandbox.run: 0.19 s an input second for a 45 s 48 kHz source and a 48 s reference, cold, "
                          "the model load included (8.6 s), peak 1.5 GiB; 0.13 s with the model already "
                          "loaded; sources over 45 s, stereo and other rates were not measured"),
-            guidance=("Converts the voice identity of one performance to a cleared reference voice with OpenVoice V2's "
+            guidance=("For a real-person pack use method chatterbox on the hosted GPU. "
+                      "Only that method also accepts Product's signed render.tracked_self.v1 attestation for "
+                      "the verified account owner's own references. Convert Omni's original "
+                      "speech in source (.mp4 or .wav) to target (8 to 30 s of one consenting speaker at 44.1 or "
+                      "48 kHz). Send words, the exact script in a .txt file. Only for an unscripted take, omit words "
+                      "to compare against the original transcript. Never stretch new speech onto the mouth. "
+                      "ChatterboxVC and Resemble Enhance retain the original speech windows. Read out/report.json "
+                      "for passed, speakerMatch (ECAPA on joined speech, minimum 0.60), wordsExact, lagFrames "
+                      "against the source audio and fullBand. Check mouth sync on the picture separately. "
+                      "out/converted.wav and out/speech.wav contain the 48 kHz take and joined speech. An MP4 "
+                      "source also returns out/converted.mp4 with the original video. Use only passing takes. "
+                      "For older WAV workflows only, the default method openvoice converts a performance with OpenVoice V2's "
                       "tone colour converter, on CPU. Use it only with the documented consent of the person whose voice "
                       "is the target and of the performer; read the render-box-identity skill first. source is one "
                       "voice with no music, a .wav of 0.75 to 300 s (at least 0.75 s of it speech) at a "
@@ -3226,7 +3407,7 @@ CORE = Pack("core", (
     # 2**21 samples, and refuses a take over ten minutes of stereo at 48 kHz (dialogue_clean.MAX_TOTAL_SAMPLES), so a
     # call stays near 2 GiB at most. Without deep-filter (arm64, most native hosts) the row stays listed: only method
     # deepfilternet3 is refused, NOT_IN_IMAGE.
-    cpu_row("audio.clean", state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=1800, default_wall=120, max_files=2,
+    cpu_row("audio.clean", model_output=MODEL_MEDIA, state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=1800, default_wall=120, max_files=2,
             command=_ops_tools("clean_command"), declared=("out/cleaned.wav", "out/report.json"),
             params={"audio": Param("input", required=True),
                     "method": Param("enum", choices=("deepfilternet3", "ffmpeg_afftdn", "wpe")),
@@ -3267,7 +3448,7 @@ CORE = Pack("core", (
                       "raised the waveform SNR from 11.9 to 17.5 dB and took the hum down by about 23 dB; ffmpeg_afftdn "
                       "lowered the waveform SNR (its high-pass shifts phase) and on a phase-blind measure gained under "
                       "1 dB (FFmpeg 8.0.1, not the image's 9.0.2). For a take longer than 200 s set wallS (limits.wall_s on the engine's own API) to about 0.6 times its length in seconds.")),
-    cpu_row("audio.measure", state=READS, cacheable=True, seats=SEATS_LIGHT, wall=900, default_wall=120, max_files=1,
+    cpu_row("audio.measure", model_output=NO_MODEL, state=READS, cacheable=True, seats=SEATS_LIGHT, wall=900, default_wall=120, max_files=1,
             command=_ops_tools("audio_measure_command"), declared=("out/audio_measure.json",), encodes=False,
             params={"audio": Param("input", required=True),
                     "start_s": Param("float", minimum=0),
@@ -3282,7 +3463,7 @@ CORE = Pack("core", (
                       "flatness (0 a pure tone, towards 1 noise) and rolloff_85_hz (85 % of the energy lies below it).")),
 
     # -- over the image's tool groups (worker/media_match.py): two measures, depth and a filled hole ---------------------
-    cpu_row("video.face_match", state=READS, cacheable=True, seats=SEATS_LIGHT, wall=900, default_wall=420, max_files=1,
+    cpu_row("video.face_match", model_output=MODEL_DATA, state=READS, cacheable=True, seats=SEATS_LIGHT, wall=900, default_wall=420, max_files=1,
             command=_ops_tools("face_match_command"), encodes=False,
             params={"subject": Param("input", required=True), "reference": Param("input", required=True),
                     "every_s": Param("float", minimum=0.04, maximum=60), "max_stills": Param("int", minimum=1, maximum=240)},
@@ -3293,19 +3474,23 @@ CORE = Pack("core", (
                       "0.363 and above by SFace's own figure. The largest face of each still is read. A measure for a "
                       "casting or a continuity check, never proof of who a person is; read the render-box-identity skill "
                       "before using a real person's face.")),
-    cpu_row("face.readback", state=READS, cacheable=True, seats=SEATS_LIGHT, wall=900, default_wall=300, max_files=2,
+    cpu_row("face.readback", model_output=MODEL_DATA, state=READS, cacheable=True, seats=SEATS_LIGHT, wall=900, default_wall=300, max_files=2,
             command=_ops_tools("face_readback_command"), encodes=False,
             params={"video": Param("input", required=True), "audio": Param("input"), "track": Param("input"),
                     "track_offset": Param("int", minimum=-100_000, maximum=100_000),
-                    "max_frames": Param("int", minimum=24, maximum=1800), "transcript": Param("input")},
+                    "max_frames": Param("int", minimum=24, maximum=1800), "transcript": Param("input"), "rest": Param("input")},
             est=estimate(0.6, "input_second", "design estimate: MediaPipe's Face Landmarker about 15 ms a frame on CPU, "
                          "24 frames a second of clip, plus the decode"),
             guidance=("Reads a rendered face back, the cheap check that a 3D or drawn face moves with its line: MediaPipe's "
                       "Face Landmarker (Apache-2.0), on CPU, one face. video is the render with the line's sound (or name "
                       "the line as audio); at most max_frames frames (default 600). Writes out/readback.json (the mouth's "
                       "opening, the sound's loudness and the landmarker's 52 ARKit-named blendshape scores, each frame) "
-                      "and out/report.json: lip_sync {lag_frames, correlation}, where a positive lag means the mouth opens "
-                      "after the sound and within 1 frame is the aim; and, given track (face-layers' out/face_track.json; "
+                      "and out/report.json: lip_sync {in_time, lag_frames, correlation}, where a positive lag means the mouth opens "
+                      "after the sound and within 1 frame is the aim; the search goes 0.6 s each way, and where no shift fits "
+                      "clearly lag_frames is null and why says not in time; with rest (a still or clip of the same face doing "
+                      "nothing, framed the same), look gives how the inner brows, lids and mouth corners changed from it, "
+                      "in percent of the eyes' width, and shows names those it can tell, or cannot_tell says so: a single blendshape "
+                      "score near 0 is no proof that a look is missing; and, given track (face-layers' out/face_track.json; "
                       "track_offset is the track frame index of the video's first frame, default 0), r for each channel "
                       "the track moves, against its read-back score. A measure, not a verdict: the landmarker's scores "
                       "are its own estimate, so read r and the lag, not the values; a whisper measures low on any face. A "
@@ -3316,7 +3501,7 @@ CORE = Pack("core", (
                       "the words hold, found by English spelling, whether the lips closed within 2 frames. A hit rate "
                       "under 0.7 on a spoken line means the mouth is not following the words, and a whisper still "
                       "closes on p, b and m; the levels are first settings, not yet measured on filmed faces.")),
-    cpu_row("blender.check", image_label=("scenefacts", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=600, default_wall=120, max_files=2,
+    cpu_row("blender.check", model_output=NO_MODEL, image_label=("scenefacts", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=600, default_wall=120, max_files=2,
             command=_ops_tools("blender_check_command"), encodes=False,
             declared=("out/facts.json", "out/metrics.json"),
             params={"blend": Param("input", required=True), "frame": Param("int", minimum=0, maximum=1_000_000)},
@@ -3336,7 +3521,7 @@ CORE = Pack("core", (
                       "mesh's own data is read, without modifiers; meshes past 500,000 vertices, or past 3 million in "
                       "all, are listed unchecked. Every Blender session call carries the same facts in its run "
                       "record's metrics, so a scene edited by exec reports what it broke.")),
-    cpu_row("cad.build", image_label=("cad", "v1"), state=DERIVED, wall=900, default_wall=180, max_files=5,
+    cpu_row("cad.build", model_output=NO_MODEL, image_label=("cad", "v1"), state=DERIVED, wall=900, default_wall=180, max_files=5,
             command=_ops_tools("cad_build_command"), encodes=False,
             declared=("out/model.step", "out/model.stl", "out/preview.png", "out/facts.json", "out/metrics.json"),
             params={"script": Param("input", required=True),
@@ -3363,7 +3548,7 @@ CORE = Pack("core", (
                       "binds no result, fails the call with its traceback in the log; a part that misses its spec "
                       "still exits 0 with the failing checks named. The script runs with its inputs beside it and no "
                       "network.")),
-    cpu_row("model.preview", image_label=("cad", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=600, default_wall=120, max_files=2,
+    cpu_row("model.preview", model_output=NO_MODEL, image_label=("cad", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=600, default_wall=120, max_files=2,
             command=_ops_tools("model_preview_command"), encodes=False,
             declared=("out/preview.png", "out/preview.json"),
             params={"model": Param("input", required=True), "view": Param("enum", choices=CAD_VIEWS),
@@ -3375,10 +3560,9 @@ CORE = Pack("core", (
                       "out/preview.json (the view, size and backend). Reads " + ", ".join(MODEL_SUFFIXES) + ". "
                       "Use it to look at a cad.build part from another side, or at any mesh before it goes into a "
                       "scene.")),
-    cpu_row("mesh.collision", image_label=("collision", "v1"), state=DERIVED, cacheable=True, wall=900, default_wall=120,
+    cpu_row("mesh.collision", model_output=NO_MODEL, image_label=("collision", "v1"), state=DERIVED, cacheable=True, wall=900, default_wall=120,
             max_files=136, command=_ops_tools("mesh_collision_command"), encodes=False,   # 128 hulls and 4 files
-            declared=("out/repaired.obj", "out/hulls/", "out/collision.xml", "out/primitives.xml", "out/facts.json",
-                      "out/metrics.json"),
+            declared=COLLISION_OUTPUTS, declares=_collision_outputs,
             params={"mesh": Param("input", required=True), "density": Param("float", minimum=1e-3, maximum=1e5),
                     "primitives": Param("bool"),
                     "scale": Param("float", minimum=1e-6, maximum=1e6),
@@ -3414,7 +3598,7 @@ CORE = Pack("core", (
                       "out/primitives.xml: the same body with one oriented box a hull (along the hull's principal "
                       "axes; facts.primitives lists each box and the share of it the hull fills), the cheap collision "
                       "a large scene can afford. Use it before physics.run, and before a robotics task export.")),
-    cpu_row("mesh.collision_set", image_label=("collision", "v1"), state=DERIVED, cacheable=True, wall=3600,
+    cpu_row("mesh.collision_set", model_output=NO_MODEL, image_label=("collision", "v1"), state=DERIVED, cacheable=True, wall=3600,
             default_wall=600, max_files=576, command=_ops_tools("mesh_collision_set_command"), encodes=False,
             declared=("out/parts/", "out/scene.xml", "out/parts.json", "out/metrics.json"),  # 16 parts of 35 files
             params={"manifest": Param("input", required=True),
@@ -3434,7 +3618,7 @@ CORE = Pack("core", (
                       "part read and split; a part refused by name fails it without stopping the others) and scene "
                       "(MuJoCo compiles out/scene.xml with one body a built part), all blockers but excess and "
                       "settled. Use it to prepare a sim-ready asset set or a whole scene of parts in one call.")),
-    cpu_row("measure.mesh_match", image_label=("meshmatch", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT,
+    cpu_row("measure.mesh_match", model_output=NO_MODEL, image_label=("meshmatch", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT,
             wall=600, default_wall=120, max_files=9, command=_ops_tools("mesh_match_command"), encodes=False,
             declared=("out/views/", "out/views.png", "out/facts.json", "out/metrics.json"),   # six views and three files
             params={"candidate": Param("input", required=True), "reference": Param("input", required=True),
@@ -3468,7 +3652,7 @@ CORE = Pack("core", (
                       "beside it as graded values. The same meshes give the same numbers. Refusals as mesh.collision: "
                       "MESH_UNREADABLE, MESH_EMPTY, MESH_NOT_FINITE, MESH_TOO_LARGE. The skill "
                       "render-box-3d-code-eval runs the whole loop.")),
-    cpu_row("human.build", image_label=("mpfb", "2-0-18"), state=DERIVED, cacheable=True, wall=600, default_wall=180, max_files=3,
+    cpu_row("human.build", model_output=NO_MODEL, image_label=("mpfb", "2-0-18"), state=DERIVED, cacheable=True, wall=600, default_wall=180, max_files=3,
             command=_ops_tools("human_build_command"), encodes=False,
             params={"cast": Param("input", required=True)},
             est=estimate(40, "call", "design estimate: Blender's start, MPFB2's base mesh, rig and assets, the 52 "
@@ -3482,12 +3666,16 @@ CORE = Pack("core", (
                       ".mhclo); rig, one of game_engine (default), default, default_no_toes, mixamo. The body always "
                       "carries the 52 ARKit face shape keys under face.from_audio's names, so its face.json, or "
                       "face-layers' track, keys straight on. Writes out/<name>.blend, out/<name>.glb (skinned, helpers "
-                      "baked away, 52 morph targets) and out/report.json (render.human_facts.v1: height_m, joints, "
+                      "baked away, 52 morph targets; the .blend carries its textures, and a sock is hidden where a trouser leg covers it). "
+                      "The .blend wears the look (worker/person_look.py): light goes into the skin and its colour and "
+                      "shine vary, the eye has a wet dome over a lifted iris, and 40,000 or so strands grow along the "
+                      "hairs painted on the pack's hair, with loose ends; the GLB carries the plain materials and no "
+                      "strands. Clothes are skinned to the body and do not move on it. Also writes out/report.json (render.human_facts.v1: height_m, joints, "
                       "which ARKit keys the body and the GLB carry, seconds); a body missing any key fails the call "
                       "FACE_KEYS_MISSING. An image without MPFB2 refuses NOT_IN_IMAGE.")),
     # -- rigging, face shapes, visemes and cloth: small helpers in the image's Blender (worker/blender_rig.py,
     # blender_face_shapes.py, blender_cloth.py) and one in plain Python (worker/visemes.py); none measured yet
-    cpu_row("rig.auto", state=DERIVED, cacheable=True, wall=900, default_wall=300, max_files=2,
+    cpu_row("rig.auto", model_output=NO_MODEL, state=DERIVED, cacheable=True, wall=900, default_wall=300, max_files=2,
             command=_ops_tools("rig_auto_command"), encodes=False,
             params={"mesh": Param("input", required=True),
                     "template": Param("enum", choices=("human", "basic_human", "basic_quadruped")),
@@ -3511,7 +3699,7 @@ CORE = Pack("core", (
                       "RIG_ALREADY_RIGGED, RIG_NO_HEIGHT, RIG_GENERATE_FAILED; an image whose Blender lacks Rigify "
                       "fails NOT_IN_IMAGE. Not yet run on a hosted machine. Look at the result in poses before "
                       "animating: the report proves weights exist, not that they bend well.")),
-    cpu_row("face.shapes_from_template", state=DERIVED, cacheable=True, wall=900, default_wall=300, max_files=3,
+    cpu_row("face.shapes_from_template", model_output=NO_MODEL, state=DERIVED, cacheable=True, wall=900, default_wall=300, max_files=3,
             command=_ops_tools("face_shapes_command"), encodes=False,
             params={"target": Param("input", required=True), "template": Param("input", required=True),
                     "strength": Param("float", minimum=0.0, maximum=2.0)},
@@ -3532,13 +3720,22 @@ CORE = Pack("core", (
                       "target takes less than half a key's own move, FACE_TEMPLATE_NO_KEYS, FACE_KEY_EXISTS (the target already has a key of "
                       "that name), FACE_NO_MESH, FACE_TOO_MANY_KEYS. Not yet run on a hosted machine. Render each "
                       "key at 1 before trusting it: nearest-point transfer smears where the lips meet.")),
-    cpu_row("face.visemes", state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=300, default_wall=120, max_files=4,
+    cpu_row("face.visemes", model_output=MODEL_DATA, state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=300, default_wall=120, max_files=4,
             command=_ops_tools("face_visemes_command"), encodes=False,
             declared=("out/cues.json", "out/frames.json", "out/face.json", "out/report.json"),
-            params={"transcript": Param("input", required=True), "fps": Param("int", minimum=12, maximum=60),
+            params={"transcript": Param("input"), "audio": Param("input"),
+                    "recognizer": Param("enum", choices=("english", "phonetic")),
+                    "fps": Param("int", minimum=12, maximum=60),
                     "min_hold": Param("int", minimum=1, maximum=6), "shapes": Param("enum", choices=(6, 9))},
-            est=estimate(0.5, "call", "design estimate: a JSON file read and a few thousand words mapped in Python"),
-            guidance=("Mouth shapes for 2D and stylized lip sync from a transcript's timed words, with no audio "
+            est=estimate(0.5, "call", "design estimate: a JSON file read and a few thousand words mapped in Python; "
+                         "with audio, Rhubarb Lip Sync about a second a second of speech on one core"),
+            guidance=("Mouth shapes for 2D and stylized lip sync, from a transcript's timed words or from the line's "
+                      "sound. audio (a .wav) is heard by Rhubarb Lip Sync (MIT, CPU): recognizer english (default) "
+                      "or phonetic for any language; a transcript given beside it guides the recognition, and then "
+                      "face.json is made from each word's own sounds, placed where that voice dips, hisses and is loud: send both for "
+                      "any English voice (a hosted voice, a recording), with audio a 16-bit .wav. An image "
+                      "without Rhubarb refuses an audio call NOT_IN_IMAGE. "
+                      "With a transcript alone there is no audio "
                       "model. transcript is audio.transcribe's out/transcript.json (words with start and end). "
                       "Each word's spelling becomes a short run of the nine shapes lip-sync tools share (A closed "
                       "for M B P, B teeth together, C open, D wide open, E rounded, F puckered, G teeth on lip for "
@@ -3548,9 +3745,35 @@ CORE = Pack("core", (
                       "out/frames.json (the shape at each frame), out/face.json (render.face_curves.v1 with jawOpen "
                       "and five mouth channels, so puppet.render and a Blender script key it like face.from_audio's "
                       "file) and out/report.json (share of time per shape, most changes in a second). It reads "
-                      "spelling, not sound: cartoon accuracy for English, poor for other languages, and it cannot "
-                      "fix a wrong transcript. For a realistic face use face.from_audio. Fails VISEMES_NO_WORDS.")),
-    cpu_row("cloth.drape", state=DERIVED, wall=3600, default_wall=900, max_files=2,
+                      "spelling, not sound (unless the transcript is audio.speak.cpu's words.json, whose sounds list "
+                      "gives a mouth for each sound the voice made, each shaped by its neighbours: good to a close-up; send that line's "
+                      ".wav as audio too, and the mouth shuts where the voice stops and opens wider where it is louder): cartoon accuracy for English, poor for other languages, and it cannot "
+                      "fix a wrong transcript; Rhubarb hears the sound itself. For a realistic face use face.from_audio. Fails VISEMES_NO_WORDS.")),
+    cpu_row("face.expression", model_output=NO_MODEL, image_label=("people", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=300, default_wall=120, max_files=2,
+            command=_ops_tools("face_expression_command"), encodes=False, declared=("out/face.json", "out/report.json"),
+            params={"keys": Param("input", required=True), "mouth": Param("input"),
+                    "fps": Param("int", minimum=12, maximum=60),
+                    "blinks_per_minute": Param("float", minimum=0, maximum=40),
+                    "seed": Param("int", minimum=0, maximum=2 ** 31 - 1)},
+            est=estimate(0.5, "call", "design estimate: a few thousand frames of channel arithmetic in Python"),
+            guidance=("A facial expression on CPU, as face curves (worker/people.py): keys is a .json {seconds?, keys: "
+                      "[{at_s, expression, strength? (0 to 1, default 1), ease_s? (default 0.3)}], gaze?: [{at_s, "
+                      "yaw_deg, pitch_deg}], look?: [{at_s, yaw_deg, pitch_deg, head_share?}], accents?: [{at_s, shapes: {ARKit "
+                      "name: 0 to 1}, rise_s?, hold_s?, fall_s?}], blinks?: [{at_s}]}; expression is one of neutral, joy, smile, sadness, anger, surprise, "
+                      "fear, worry, doubt, disgust, contempt, thinking, each a hand-set mix of the 52 ARKit shapes (brows, eyes, "
+                      "cheeks, nose, mouth corners), eased from the one before. look is a direction in the room (yaw to the "
+                      "figure's left, up to 80 degrees): the eyes jump there, the head follows 0.09 s later over 0.42 s with "
+                      "head_share (0.7) of it, written as head {yaw_deg, pitch_deg} per frame for the script to key, and the "
+                      "eyes give that back; a held eye keeps darting under a degree. gaze moves the eyes alone. An accent is "
+                      "full at its own time, so give it a stressed word's start. Name blinks at thoughts (a change of mind, a "
+                      "phrase's end, a turn of the eyes); without them they come at blinks_per_minute "
+                      "(default 17, 0 off; seeded by seed), 100 to 250 ms each. mouth (face.visemes' or "
+                      "face.from_audio's face.json) is laid on top: its jaw and lip channels win, its other channels "
+                      "add. Writes out/face.json (render.face_curves.v1: human.build heads, puppet.render and a "
+                      "Blender script key it like face.from_audio's) and out/report.json (keys, blink times, "
+                      "channels). Check it with face.readback on the render. Expressions are a reading of FACS, not "
+                      "measured on a face: look at the frame.")),
+    cpu_row("cloth.drape", model_output=NO_MODEL, state=DERIVED, wall=3600, default_wall=900, max_files=2,
             command=_ops_tools("cloth_drape_command"), encodes=False, declared=("out/measures.json",),
             declares=_cloth_drape_outputs,
             params={"blend": Param("input", required=True), "cloth": Param("id", required=True),
@@ -3567,7 +3790,10 @@ CORE = Pack("core", (
                     "solver": Param("enum", choices=("cloth", "shell")),
                     "loop": Param("int", minimum=8, maximum=1200), "loop_warm": Param("int", minimum=0, maximum=8),
                     "fit_to": Param("id"), "fit": Param("enum", choices=("garment", "armour")),
-                    "fit_offset": Param("float", minimum=0.0, maximum=0.1)},
+                    "fit_offset": Param("float", minimum=0.0, maximum=0.1), "make": Param("enum", choices=("skirt", "top", "hair")),
+                    "ease": Param("float", minimum=0.01, maximum=0.08), "sleeve": Param("float", minimum=0.25, maximum=0.95),
+                    "hem_below_hip": Param("float", minimum=-0.05, maximum=0.3),
+                    "skirt_length": Param("float", minimum=0.25, maximum=1.0), "skirt_flare": Param("float", minimum=0.1, maximum=1.0)},
             est=estimate(1, "frame", "design estimate: Blender's cloth solver at quality 8 on about 10,000 vertices "
                          "on 16 cores, then each frame's edges measured in Python; not yet measured"),
             guidance=("Simulates loose cloth (a cape, skirt, flag, curtain, tablecloth) with Blender's own solver "
@@ -3576,18 +3802,21 @@ CORE = Pack("core", (
                       "cloth; preset sets mass and stiffness (silk, cotton the default, denim, leather, rubber); "
                       "quality is solver steps a frame (default 8; raise it first when cloth passes through "
                       "itself); self_collision defaults to true; frame_start and frame_end default to the scene's "
-                      "range. Object and group names here are letters, digits, _ and -. Writes out/<name>.blend "
+                      "range. Object and group names here are letters, digits, _ and -; write - for any other character of the "
+                      "file's own name (mara-shirt finds human.build's mara.shirt). A collider is met whole: masks "
+                      "that hide its skin under a garment are left off a copy that never renders. Writes out/<name>.blend "
                       "with the baked cache, to render with blender.render, and out/measures.json "
-                      "(render.cloth_measures.v1: per frame the longest edge over its rest length and the mean "
+                      "(render.cloth_measures.v1: per frame the longest edge over its longest length under the pose alone, and the mean "
                       "vertex speed; max_stretch; end_speed_m_s, near 0 when the cloth has settled). Stretch is "
                       "measured only when no later modifier changes the mesh's edges. Fails CLOTH_EXPLODED (an "
-                      "edge over 3 times its rest length, or a vertex not finite), CLOTH_OBJECT, CLOTH_COLLIDER, "
+                      "edge over 3 times its rest length, or its longest under the pose alone if more, or a vertex "
+                      "not finite), CLOTH_OBJECT, CLOTH_COLLIDER, "
                       "CLOTH_PIN_GROUP, CLOTH_RANGE. Pins and contact: pin_top (0 to 0.5) pins the top share of "
                       "the cloth's height in a group it makes, named pin_top (send it or pin_group, not both); "
                       "pin_stiffness (0 to 50) is how hard pins pull back; collider_thickness (metres, outer "
                       "distance the cloth keeps from each collider) and collider_friction (0 to 80) set every "
                       "collider's Collision settings. The report adds pinned_vertices. Not yet run on a hosted "
-                      "machine. Garments sewn onto a body and fast contact are beyond this solver. "
+                      "machine. A fitted garment of human.build, simulated, puffs at the sleeves and crumples (tried 21 Dec 2026 with room, finer mesh and stronger pins): leave it skinned and simulate one loose layer over it. "
                       "preset hair is hair cards (a mesh of strips) pinned at "
                       "their roots. loop (frames of one cycle of the body's motion) makes the cloth or hair loop: every "
                       "action is set to repeat, the solver runs loop_warm cycles (default 1) and one more plus a "
@@ -3607,11 +3836,28 @@ CORE = Pack("core", (
                       "the nearest body polygon and follows the body's armature, written as out/<name>.blend and "
                       "out/<name>.glb. The report's fit gives inside_before, inside_after, max_move_m, mean_gap_m "
                       "and, for armour, bones_used and unweighted_vertices. Fails CLOTH_FIT_BODY, CLOTH_FIT_NO_RIG "
-                      "(the body has no Armature modifier), CLOTH_SHELL_PRESET. Pose the figure in a few frames "
+                      "(the body has no Armature modifier), CLOTH_SHELL_PRESET. make sews the loose piece itself for a walking person, or lets the person's own hair hang: cloth is the name it gets, "
+                      "fit_to the body (human.build's, on motion.retarget's .blend), nothing else needed. make top cuts a loose shirt from "
+                      "the figure's own surface, with a sewn neckband and sleeves that lie on the arm, held at the shoulders and hanging free from the chest: ease (m of room at the hem, "
+                      "default 0.035), sleeve (share of the upper arm, default 0.62), hem_below_hip (m; "
+                      "default 0.05); the pack's "
+                      "own shirt is taken off, its trousers stay and the shirt lies over them. make skirt: skirt_length metres from the waist "
+                      "(default 0.5), skirt_flare how far it opens a metre down (default 0.4: folds that swing; 0.2 is a straight skirt); the pack's own skirt or trousers "
+                      "are taken off. make hair: cloth names the figure's own hair (mara-ponytail01 for human.build's mara.ponytail01): what lies on the skull stays, the "
+                      "rest falls by its own weight, follows a turn of the head late, lies on neck, shoulders and clothes, and comes to rest; the drawn strands go "
+                      "with it. Run it last, after every key on the head and after the clothes, on a motion on ones: held poses (hold_every 2 or 3) throw the hair about. The report's hair gives guides, tips_from_straight_down_deg and, beside it, "
+                      "end_speed_m_s (near 0 at rest). Good for a ponytail or a braid; hair to the waist that crosses a shoulder in a fast turn parts with a ragged edge there. "
+                      "Fails CLOTH_HAIR_SHORT when nothing hangs 5 cm free (short hair rides on the head bone and needs no call). The figure goes from its rest pose "
+                      "into the motion over 48 frames before the first and arrives at the motion's own speed, while the cloth falls; for a skirt or a top a motion on twos or threes "
+                      "(hold_every) is solved on the smooth motion through its held poses and shown on them (solved_smooth); the cloth keeps 3 mm (top) or 6 mm (skirt) off the body in the solver; then every frame is read "
+                      "against the body and what is still inside is moved out to the skin. The report's contact gives "
+                      "inside_mm_most_solved and inside_mm_most, and deepest_at names the frame, the nearest bone and the height; a shirt is read between its points too, lies midway where an arm meets the ribs, and the skin it covers is not drawn; the shape of "
+                      "every frame is kept in the .blend. It gets a plain material of its own name. Every other "
+                      "drape with colliders has the same contact, read as it was solved. Pose the figure in a few frames "
                       "before trusting armour: rigid plates bend where the body bends.")),
     # -- fixed-scale sprites, building kits, scripted rigs and node trees (14 Dec 2026): Blender scripts
     # (worker/blender_sprites.py, blender_rig_build.py, blender_nodes.py), each first run by its smoke case in a bake
-    cpu_row("model.sprite_sheet", state=DERIVED, cacheable=True, wall=1800, default_wall=600, max_files=258,
+    cpu_row("model.sprite_sheet", model_output=NO_MODEL, state=DERIVED, cacheable=True, wall=1800, default_wall=600, max_files=258,
             command=_ops_tools("model_sprite_sheet_command"), encodes=False, declared=("out/sheet.png",),
             params={"mesh": Param("input", required=True), "ppm": Param("int", minimum=4, maximum=512),
                     "projection": Param("enum", choices=("isometric", "dimetric", "side", "top")),
@@ -3639,7 +3885,7 @@ CORE = Pack("core", (
                       "SPRITE_NO_HEIGHT, SPRITE_TOO_BIG (over 256 cells or a 2,048 px cell). Not yet run on a "
                       "hosted machine. Pack the cells into an atlas with sprite.pack, or animate a row with "
                       "sprite.flipbook.")),
-    cpu_row("kit.isometric", state=DERIVED, cacheable=True, wall=1200, default_wall=300, max_files=12,
+    cpu_row("kit.isometric", model_output=NO_MODEL, state=DERIVED, cacheable=True, wall=1200, default_wall=300, max_files=12,
             command=_ops_tools("kit_isometric_command"), encodes=False, declared=("out/sheet.png", "out/kit.glb"),
             params={"unit": Param("float", minimum=0.5, maximum=10.0),
                     "wall_height": Param("float", minimum=0.5, maximum=10.0),
@@ -3661,7 +3907,7 @@ CORE = Pack("core", (
                       "drawn width is checked against its diagonal at ppm). Fails SPRITE_SCALE when it misses by "
                       "more than 2 pixels. Not yet run on a hosted machine. Restyle the pieces in blender.render "
                       "from the kept .blend; the sheet is grey-box art.")),
-    cpu_row("rig.build", state=DERIVED, cacheable=True, wall=900, default_wall=300, max_files=2,
+    cpu_row("rig.build", model_output=NO_MODEL, state=DERIVED, cacheable=True, wall=900, default_wall=300, max_files=2,
             command=_ops_tools("rig_build_command"), encodes=False,
             params={"mesh": Param("input", required=True), "spec": Param("input", required=True)},
             est=estimate(20, "call", "design estimate: Blender's start, up to 512 bones made in edit mode, weights "
@@ -3680,7 +3926,7 @@ CORE = Pack("core", (
                       "RIG_UNWEIGHTED (more than 1 percent of a mesh's vertices follow no bone), RIG_WEIGHTS_MESH, "
                       "RIG_WEIGHTS_INDEX, RIG_NO_MESH, RIG_ALREADY_RIGGED. Not yet run on a hosted machine. Pose it "
                       "before animating: the report proves weights exist, not that they bend well.")),
-    cpu_row("rig.spring", state=DERIVED, cacheable=True, wall=900, default_wall=300, max_files=3,
+    cpu_row("rig.spring", model_output=NO_MODEL, state=DERIVED, cacheable=True, wall=900, default_wall=300, max_files=3,
             command=_ops_tools("rig_spring_command"), encodes=False,
             params={"blend": Param("input", required=True), "chains": Param("input", required=True),
                     "frame_start": Param("int", minimum=0, maximum=100000),
@@ -3703,7 +3949,7 @@ CORE = Pack("core", (
                       "and last, and settled, whether the tip has stopped moving over the last tenth of the "
                       "frames). Fails SPRING_SPEC, SPRING_BONE (an unknown bone or a broken chain) or "
                       "SPRING_NO_ARMATURE. Not yet run on a hosted machine: look at the clip in motion.")),
-    cpu_row("nodes.build", state=DERIVED, cacheable=True, wall=600, default_wall=180, max_files=3,
+    cpu_row("nodes.build", model_output=NO_MODEL, state=DERIVED, cacheable=True, wall=600, default_wall=180, max_files=3,
             command=_ops_tools("nodes_build_command"), encodes=False, declared=("out/nodes.py", "out/nodes.json"),
             params={"spec": Param("input"), "blend": Param("input")},
             est=estimate(10, "call", "design estimate: Blender's start, a few hundred nodes made and read back in "
@@ -3723,11 +3969,11 @@ CORE = Pack("core", (
                       "refused a type, socket or value), NODES_ATTACH. Not yet run on a hosted machine.")),
     # -- previs, matte paintings and storyboards (worker/previs.py, previs_build.py, board.py) ---------------------
     # default wall: film 3's lit calls ran 954 and 1,011 s from dispatch (12-10), so 1,500 s holds them with half again
-    cpu_row("previs.render", state=DERIVED, wall=1800, default_wall=1500, max_files=72,
+    cpu_row("previs.render", model_output=NO_MODEL, state=DERIVED, wall=1800, default_wall=1500, max_files=72,
             command=_ops_tools("previs_render_command"), encodes=False,
-            params={"scene": Param("input", required=True), "tier": Param("enum", choices=("clay", "fast", "lit")),
+            params={"scene": Param("input", required=True), "tier": Param("enum", choices=("clay", "fast", "lit", "built")),
                     "render": Param("enum", choices=("keys", "all", "none")),
-                    "samples": Param("int", minimum=1, maximum=256),
+                    "samples": Param("int", minimum=1, maximum=256), "guides": Param("bool"),
                     "frames": Param("numbers", minimum=0, maximum=1_000_000, max_items=64)},
             est=measured(940, "call", "live 12-10, film 3 on 16 vCPU (the 3XL class): lit calls of four shots, every frame rendered "
                          "(60 a shot at 960x540, Cycles 24 samples with OpenImageDenoise), took 1,293 and 1,372 s wall, of "
@@ -3742,7 +3988,21 @@ CORE = Pack("core", (
                       "focus_m or focus_on, shutter_deg, position keys looking at points (the height is z), lens and "
                       "focus keys, a seeded shake. Every file the scene names is one of the call's inputs. tier clay "
                       "(grey, Cycles 8 samples, the default), fast (EEVEE; a machine whose EEVEE cannot start fails "
-                      "EEVEE_UNAVAILABLE) or lit (Cycles with OpenImageDenoise, 24 samples unless samples says). render "
+                      "EEVEE_UNAVAILABLE), lit (Cycles with OpenImageDenoise, 24 samples unless samples says) or built: lit "
+                      "with every set piece built out by its role inside the same box (doors and handles on a counter, "
+                      "cushions on a seat, a frame and an opening where a window stands in a wall), one exposure for all "
+                      "shots, a piece's own model (.glb) or surface {color, roughness or arm, normal, size_m, turn_deg} (and "
+                      "surface_2 for a counter's top or an island's side) from pictures at their real size, for which the library "
+                      "holds Poly Haven's materials (search the collection polyhaven-textures, name each picture's lib:// address "
+                      "as an input; for a home's walls take white_stucco, size_m 2, light and clean: most others named plaster are "
+                      "worn, white_plaster_02 looks like old concrete), and an hdri sky. A pointing finger is aimed at its target. guides true also writes each "
+                      "shot as three videos a generator takes: out/<shot>.mp4, <shot>_depth.mp4 (near is bright) and "
+                      "<shot>_joints.mp4 (OpenPose's colours), at most 480 frames a call. A shot that names its approved "
+                      "picture is compared with it (out/match.json, M01 to M05: people, place, size, gaze, side of the "
+                      "light: warnings; the limits are not calibrated, and gaze and light were never proved on a real picture; a "
+                      "picture that cannot be read leaves the render as it is). A figure keeps its file's hair and bone lengths: M06 names hair that is not the scene's "
+                      "word, long hair stays stiff when the head leans, and hips and shoulders may stand 7 cm from the clay drawing's while hands and feet land "
+                      "within 2 cm. render "
                       "keys (each shot's first, middle and last frame, the default), all or none, plus frames (more frame "
                       "numbers, a storyboard panel's); at most 64 frames a call, else RENDER_LIMIT. Every frame of every "
                       "shot is read back from Blender whether rendered or not. Writes out/frames/<shot>_<frame>.png, "
@@ -3754,18 +4014,20 @@ CORE = Pack("core", (
                       "to the shutter, P09 figures on the floor, P10 camera outside the set, P14 screen direction across "
                       "cuts, and warnings P04 rule of thirds, P11 focus blur over 1 px, P12 camera jerk, P13 blur streak. "
                       "Feed its frames and dump to board.from_previs. Thresholds are design figures, not yet calibrated.")),
-    cpu_row("matte.render", state=DERIVED, wall=1200, default_wall=300, max_files=4,
+    cpu_row("matte.render", model_output=NO_MODEL, state=DERIVED, wall=1200, default_wall=300, max_files=4,
             command=_ops_tools("matte_render_command"), encodes=False,
-            declared=("out/matte.png", "out/dump.json", "out/matte.blend", "out/metrics.json"),
+            **_files(("out/matte.png", "out/dump.json", "out/matte.blend", "out/metrics.json"),
+                     {"out/matte.png": lambda p: p.get("render") != "none"}),
             params={"scene": Param("input", required=True), "tier": Param("enum", choices=("clay", "fast", "lit")),
                     "render": Param("enum", choices=("keys", "all", "none")),
                     "samples": Param("int", minimum=1, maximum=256)},
-            est=estimate(40, "call", "design estimate: Blender's start, the cards and figures, one Cycles frame with a "
-                         "shadow catcher; not yet measured"),
+            est=estimate(40, "call", "design estimate: Blender's start, the cards and figures, one Cycles frame "
+                         "and two quick ones for the figures' shadow; not yet measured"),
             guidance=("A matte painting with people in it (render.matte.v1, worker/previs.py's docstring): one projection "
                       "camera (location, look_at, focal_mm, sensor_mm), painted layers as cards filling its view at "
                       "depth_m (each picture projected from that camera, hazed by the atmosphere's density), figures "
-                      "(human.build's .blend, or a proxy) standing on the ground plane with a shadow catcher, and a sun "
+                      "(human.build's .blend, or a proxy) standing on the ground plane, whose shadow alone darkens the painted ground (a full shadow "
+                      "leaves 35% of its light; matte.blend holds the painting and figures, not that shadow), and a sun "
                       "key by azimuth and elevation. A layer may say what the painting shows: horizon_y (pixels, or "
                       "[left, right]), vanishing_points ({px, direction?}), seams (the card sides that must blend into "
                       "the layer behind) and key_azimuth_deg. Renders one frame (lit Cycles by default; render none "
@@ -3782,10 +4044,14 @@ CORE = Pack("core", (
                       "a later shot moves the camera), and depth_m only sets its haze. The dump gives the share of the "
                       "geometry's points in view and of its area seen at a grazing angle, and the warning X07 fires "
                       "when more than 25% of the area is grazing or under 90% of the points are in view: there the "
-                      "painting smears and wants a second projection. Vanishing points and horizons are the painter's "
-                      "declared figures (image.perspective reads them from the pixels). Built and tested outside "
-                      "Blender only: the projection has not run in Blender on a machine yet.")),
-    cpu_row("board.from_previs", state=DERIVED, seats=SEATS_LIGHT, wall=600, default_wall=120, max_files=56,
+                      "painting smears and wants a second projection. X08 compares the picture with the painting outside "
+                      "the figures and fails when over 1% of it differs by more than delta E 10 (darker is allowed only in a "
+                      "figure's shadow). The warning X09 names figures that stand in the sun without a shadow. Vanishing points and horizons are the painter's "
+                      "declared figures (image.perspective reads them from the pixels). The people's shaded side is lit "
+                      "by a sky in the painting's own mean colour. A figure's pose says what it does in a previs scene's "
+                      "words (posture stand, walk, sit, lean or crouch, look, face, mouth, left and right hand {do, to}), "
+                      "top and bottom colour its clothes; without a pose it stands as its file poses it.")),
+    cpu_row("board.from_previs", model_output=NO_MODEL, state=DERIVED, seats=SEATS_LIGHT, wall=600, default_wall=120, max_files=56,
             command=_ops_tools("board_command"), encodes=False,
             params={"panels": Param("input", required=True), "scene": Param("input", required=True),
                     "previs": Param("input", required=True), "frames": Param("argv"), "root": Param("id"),
@@ -3808,7 +4074,7 @@ CORE = Pack("core", (
                       "every line and cue fits its panel, and warnings B05 headroom, B06 rule of thirds, B07 the subject "
                       "readable on a 160 px thumbnail. Save out/ under root in the world and run world_perf_check on "
                       "root/animatic.timeline.json to check it there.")),
-    cpu_row("motion.retarget", state=DERIVED, cacheable=True, wall=900, default_wall=240, max_files=5,
+    cpu_row("motion.retarget", model_output=NO_MODEL, state=DERIVED, cacheable=True, wall=900, default_wall=240, max_files=5,
             command=_ops_tools("motion_retarget_command"), encodes=False,
             params={"figure": Param("input", required=True), "source": Param("input"), "strips": Param("input"),
                     "options": Param("input"), "animation": Param("id"), "name": Param("id"),
@@ -3823,12 +4089,25 @@ CORE = Pack("core", (
                       "most source joints; each figure bone turns as its source bone turns from rest, whatever either "
                       "rest pose, and the hips travel scaled by the two hip heights. options is a JSON file "
                       "(render.motion_retarget.v1): bone_map (a preset or {figure bone: source joint}) and cleanup: "
-                      "jitter_hz (zero-phase low-pass, 0 off), drift (keep, in_place, detrend), ground (true), "
+                      "jitter_hz (zero-phase low-pass, 0 off), drift (keep, in_place, detrend), ground (true: both feet's stances put at one height, then the lowest on the ground), "
+                      "restep (default false; true for a person who stops, turns or stands: in place of foot_lock, each resting foot "
+                      "is held to one place, flat on the floor, and a foot that would glide to its next one, in a crossfade or a shuffle, lifts and "
+                      "steps there, one foot after the other; its pass reports slides_made_steps and slide_mm_most), "
+                      "soles (default true: the shoes or bare feet the figure shows stand on the floor, not the ankle and the ball: "
+                      "each standing sole is put on the ground and rolls from heel to toe without sliding, a swinging one "
+                      "clears it, and the hips rise by the shoe's thickness and sink where a leg would not reach; the pass "
+                      "gives depth, slide and frames off the ground before and after), "
+                      "posture (default false; true stands a leaning or slouching performer up and lifts a head that looks at the floor: "
+                      "captured walkers often do both; then its knees pass raises the hips until a standing leg is nearly straight, turns each standing knee over its toes and "
+                      "gives stand_bend_deg and knee_beside_toes_deg_most before and after; a squat past 12 cm stays), shift_weight (centimetres, 0 to 8, default 0, about 3.5 for a person who talks: while "
+                      "both feet rest the hips move over one and then the other every 2 to 3 s; needs restep), "
                       "foot_lock (true: a ball within plant_height 0.08 m and slower than plant_speed 0.6 m/s is held "
                       "where it plants by two-bone leg IK, eased over lock_blend 3 frames), limits ({bone: {x|y|z: "
                       "[low, high]}} in degrees on the bone's pose, clamped), exaggerate (default 1: each bone's turn from its "
                       "mean pose scaled, 0.25 to 3) and hold_every (default 1: each pose held that many frames, on "
-                      "twos or threes for stop-motion timing, applied last). Writes out/<name>.blend (the action "
+                      "twos or threes for stop-motion timing, applied last) and relax_arms (default false; true for a person: "
+                      "a body capture ends at the wrist, so a hanging arm is set 9 degrees off the body, its shoulder sunk with it, the palm to the "
+                      "thigh, the hand trailing the swing and the fingers curled, and a raised hand opens but not flat). Writes out/<name>.blend (the action "
                       "<name> on the armature, frames from 1), out/<name>.glb (modifiers applied, skinned, that one "
                       "animation, no shape keys), out/<name>.curves.jsonl (previs.render's body layer for the same "
                       "figure: {bone, ch, f, v} rows, each bone's rot.w|x|y|z and the root's loc.x|y|z, frames from "
@@ -3837,7 +4116,7 @@ CORE = Pack("core", (
                       "head, the balls as feet, limited bones as curves) and out/report.json (render.motion_facts.v1: "
                       "bone map, scale, each limb's end-effector error over its length, the largest bone-direction "
                       "error, and each cleanup pass's jerk, skate and penetration before and after).")),
-    cpu_row("motion.match", image_label=("motionlib", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=600, default_wall=120, max_files=3,
+    cpu_row("motion.match", model_output=NO_MODEL, image_label=("motionlib", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=600, default_wall=120, max_files=3,
             command=_ops_tools("motion_match_command"), encodes=False,
             params={"path": Param("input", required=True)},
             est=estimate(3, "call", "design estimate: the library's index and features read, one nearest-pose "
@@ -3856,7 +4135,84 @@ CORE = Pack("core", (
                       "from each point, the worst seam's acceleration over the motion's own 95th percentile, jerk, skate, "
                       "penetration, the clips' licences). Give strips.json to motion.retarget to put it on a figure. "
                       "An image without the library refuses NOT_IN_IMAGE.")),
-    cpu_row("video.pose_track", image_label=("posetrack", "v1"), state=SOURCE, cacheable=True, seats=SEATS_LIGHT, wall=1800, default_wall=300, max_files=5,
+    cpu_row("motion.layer", model_output=NO_MODEL, image_label=("people", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=600, default_wall=120, max_files=3,
+            command=_ops_tools("motion_layer_command"), encodes=False,
+            declared=("out/layered.bvh", "out/motion.json", "out/report.json"),
+            params={"base": Param("input", required=True), "layer": Param("input"), "gesture": Param("id"),
+                    "mask": Param("enum", choices=("upper_body", "arms", "left_arm", "right_arm", "head")),
+                    "mode": Param("enum", choices=("override", "additive")),
+                    "at_s": Param("float", minimum=0, maximum=600), "weight": Param("float", minimum=0, maximum=1),
+                    "fade": Param("int", minimum=0, maximum=60), "speed": Param("float", minimum=0.25, maximum=4),
+                    "loop": Param("bool"), "palm": Param("bool")},
+            est=estimate(1, "call", "design estimate: two motions read, a few thousand rotations blended in numpy"),
+            guidance=("Puts a second motion on part of a body, so a figure waves while it walks (worker/people.py, numpy, "
+                      "CPU). base is the motion that keeps the feet, hips and travel: a .bvh (video.pose_track's, any "
+                      "game_engine, CMU, Mixamo, Rigify, VRoid or VRM naming) or motion.match's strips.json. Name one "
+                      "of layer (a second .bvh or strips.json) or gesture (one of the built-in set: wave_right, wave_left, raise_hand_right, raise_hand_left, point_right, point_left, beat_right, beat_left, beat_both, hand_to_chest_right, hand_to_chest_left, stop_palm_right, stop_palm_left, think_right, think_left, open_palms, shrug, clap, nod, shake). mask is "
+                      "the bone set the layer takes (upper_body, the default: spine up, head and both arms; arms; "
+                      "left_arm; right_arm; head); mode override (default) blends the layer's pose in by weight (0 to "
+                      "1, default 1), additive adds the layer's change since its own first frame on top of the base. "
+                      "at_s is where the layer starts on the base (default 0); fade (frames, default 8) eases it in "
+                      "and out; an arm takes at least 0.6 s to come down, the shoulder first, then the elbow, then the hand, while the "
+                      "chest leans off it and the other shoulder drops; speed (0.25 to 4) plays the layer faster or slower; loop repeats it to the base's end. "
+                      "A gesture aims the arm in the body's own frame every frame, so it rides the walk's turns. "
+                      "Writes out/layered.bvh (motion.retarget's source), out/motion.json (render.motion.v1 for "
+                      "measure.motion and measure.gesture) and out/report.json (what was layered, root_kept true when "
+                      "the base's travel is untouched, feet_moved_max, jerk, skate and penetration). palm: true "
+                      "(with mask right_arm or left_arm) turns the raised hand's palm to the body's front and straightens "
+                      "the wrist; send it with a captured wave, whose hand is poorly tracked. The wave, raise_hand and stop_palm gestures do it "
+                      "by themselves; the others keep the base's twist. Check the result with measure.gesture.")),
+    cpu_row("motion.gesture", model_output=NO_MODEL, image_label=("people", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=600, default_wall=120, max_files=4,
+            command=_ops_tools("motion_gesture_command"), encodes=False,
+            declared=("out/gestured.bvh", "out/motion.json", "out/plan.json", "out/report.json"),
+            params={"base": Param("input", required=True), "transcript": Param("input"), "cues": Param("input"),
+                    "hand": Param("enum", choices=("right", "left", "both")),
+                    "rate": Param("float", minimum=0.5, maximum=8), "offset_s": Param("float", minimum=-2, maximum=2),
+                    "fade": Param("int", minimum=0, maximum=30)},
+            est=estimate(1, "call", "design estimate: a transcript read and one numpy pass per gesture"),
+            guidance=("Gestures with speech, or at times you name, on a base motion (worker/people.py, numpy, CPU). "
+                      "base is a .bvh or motion.match's strips.json, as for motion.layer. transcript is "
+                      "audio.transcribe's transcript.json: the longest word of each phrase (a pause over 0.3 s ends "
+                      "one) gets a beat of hand (right, the default; left; both), its stroke (the hand's lowest point) on "
+                      "the word's start, the preparation rising into it, at most rate (default 3) beats in 10 s and 1.2 s apart. cues is "
+                      "a .json {cues: [{at_s, gesture, seconds?, weight?}]} of the built-in set: wave_right, wave_left, raise_hand_right, raise_hand_left, point_right, point_left, beat_right, beat_left, beat_both, hand_to_chest_right, hand_to_chest_left, stop_palm_right, stop_palm_left, think_right, think_left, open_palms, shrug, clap, nod, shake; a beat "
+                      "is not placed over a cue. offset_s moves everything (the voice's start on the timeline). "
+                      "Writes out/gestured.bvh (motion.retarget's source), out/motion.json (render.motion.v1), "
+                      "out/plan.json (render.gesture_plan.v1: each gesture, its kind, span, word and stroke time: "
+                      "measure.gesture's plan) and out/report.json (as motion.layer's). A hand takes the time its way asks, "
+                      "about 0.5 s up and as long down for a wave, at the speeds of three captured waves (CMU motion capture "
+                      "database): a gesture cued shorter ends later and its row says asked_s, so cue a wave 0.5 s before its word. "
+                      "The gestures are written "
+                      "here (CC0), not captured: read them at phone size before a close-up. Fails GESTURE_NO_WORDS.")),
+    cpu_row("video.character_reference", model_output=MODEL_DATA, image_label=("characterref", "v2"), state=FILES, seats=SEATS_LIGHT,
+            wall=900, default_wall=300, max_files=10, command=_ops_tools("character_reference_command"),
+            params={"mode": Param("enum", choices=("prepare", "neutral", "acting", "talking"), required=True),
+                    "video": Param("input", required=True), "consent": Param("input", required=True),
+                    "recording": Param("input"), "language": Param("enum", choices=("en", "zh")),
+                    "photos": Param("argv"), "voice": Param("input"), "speaking": Param("bool"),
+                    "head": Param("input"), "reference": Param("input"),
+                    "head_fraction": Param("float", minimum=0.125, maximum=0.95),
+                    "disclosure_name": Param("input")},
+            est=estimate(2, "input_second", "design estimate: CPU landmarks, face matching, decoding and encoding"),
+            guidance=("Prepare six reference images and three clips from your own head turn or check a generated take "
+                      "against its real front frame. Standalone use requires a consent line (recording, language en or zh), "
+                      "and a render.consent.v1 file with face_rights, performance_rights, non_deceptive, disclosure, "
+                      "voice_owner for a voice, and the hashes of video, recording, photo1 through photo8 as supplied, "
+                      "voice or reference. Only for an owner linked to their own verified tracked account, Product may "
+                      "supply its signed render.tracked_self.v1 attestation in consent instead and omit recording. "
+                      "Mode prepare takes a 10–30 s head turn, up to eight photos and optional voice. "
+                      "Direct uploads require 1080p, including uploads by tracked account owners. Only a post from "
+                      "the owner's tracked account can use a 720p minimum, when Product signs sourceKind=tracked_post "
+                      "and the exact video hash for prepare. Generated takes still require 1080p. "
+                      "Read out/report.json first. If passed, out/img1.jpg through "
+                      "img6.jpg and out/clip1.mp4 through clip3.mp4 are the six and three slots. Keep the original video "
+                      "for a take over ten seconds. Modes neutral, acting and talking take video, reference (img1), "
+                      "head (prepare report), speaking (this shot has speech), optional head_fraction. Inspect the numbers "
+                      "and out/sheet.jpg. Never use out/views.jpg until the person approves a passing turn. Mode talking "
+                      "can take disclosure_name (a UTF-8 name file) and burn the label into out/disclosed.mp4 after the "
+                      "checks pass. Set speaking for speech. Face similarity "
+                      "does not prove identity. Missing permission refuses the call before model load.")),
+    cpu_row("video.pose_track", model_output=MODEL_DATA, image_label=("posetrack", "v1"), state=SOURCE, cacheable=True, seats=SEATS_LIGHT, wall=1800, default_wall=300, max_files=5,
             command=_ops_tools("pose_track_command"), encodes=False,
             params={"video": Param("input", required=True), "track": Param("enum", choices=("both", "body", "face")),
                     "model": Param("enum", choices=("full", "lite")), "name": Param("id"),
@@ -3883,7 +4239,7 @@ CORE = Pack("core", (
                       "lengths, the travel and jerk, skate and penetration. Fingers are not tracked; a jump is not "
                       "lifted. A clip where nobody is found writes only the report, saying so. An image without the pose "
                       "models refuses NOT_IN_IMAGE.")),
-    cpu_row("face.head_fit", image_label=("posetrack", "v1"), state=SOURCE, cacheable=True, seats=SEATS_LIGHT, wall=900, default_wall=120, max_files=2,
+    cpu_row("face.head_fit", model_output=MODEL_DATA, image_label=("posetrack", "v1"), state=SOURCE, cacheable=True, seats=SEATS_LIGHT, wall=900, default_wall=120, max_files=2,
             command=_ops_tools("head_fit_command"), encodes=False,
             params={"image": Param("input"), "video": Param("input"),
                     "max_seconds": Param("float", minimum=0.1, maximum=120)},
@@ -3900,7 +4256,7 @@ CORE = Pack("core", (
                       "(FLAME, the Basel Face Model) are non-commercial. A source with no face writes only fit.json, "
                       "saying so. For a moving body use video.pose_track; for face curves over a clip, its track face. "
                       "An image without the face model refuses NOT_IN_IMAGE.")),
-    cpu_row("video.camera_solve", image_label=("camsolve", "v1"), state=SOURCE, wall=1800, default_wall=300, max_files=4,
+    cpu_row("video.camera_solve", model_output=NO_MODEL, image_label=("camsolve", "v1"), state=SOURCE, wall=1800, default_wall=300, max_files=4,
             command=_ops_tools("camera_solve_command"), encodes=False,
             params={"video": Param("input"), "frames": Param("argv"), "fps": Param("float", minimum=1, maximum=240),
                     "start_s": Param("float", minimum=0, maximum=36000), "count": Param("int", minimum=8, maximum=600),
@@ -3940,7 +4296,7 @@ CORE = Pack("core", (
                       "quicker. To finish under 30 s, solve count 100 or fewer, or step 2 over a longer stretch. An "
                       "image without AliceVision refuses NOT_IN_IMAGE.")),
     # One flat surface followed through a clip (a screen, a sign, a wall): OpenCV in the vision interpreter, no weights.
-    cpu_row("video.planar_track", image_label=("planartrack", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT,
+    cpu_row("video.planar_track", model_output=NO_MODEL, image_label=("planartrack", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT,
             wall=900, default_wall=180, max_files=2, command=_ops_tools("planar_track_command"),
             declared=("out/track.json", "out/check.png"),
             params={"video": Param("input", required=True), "quad": Param("argv", required=True),
@@ -3966,7 +4322,7 @@ CORE = Pack("core", (
                       "track is the motion only: video.corner_pin lays a picture or a clip on it, and a page or a "
                       "Blender scene can place one from the corners.")),
     # A picture or a clip laid on the surface video.planar_track followed: the same file's OpenCV, no weights.
-    cpu_row("video.corner_pin", image_label=("cornerpin", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=1800,
+    cpu_row("video.corner_pin", model_output=NO_MODEL, image_label=("cornerpin", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=1800,
             default_wall=300, max_files=3, command=_ops_tools("corner_pin_command"), encodes=True,
             params={"video": Param("input", required=True), "track": Param("input", required=True),
                     "insert": Param("input", required=True), "fit": Param("enum", choices=("cover", "contain", "stretch")),
@@ -3987,7 +4343,7 @@ CORE = Pack("core", (
                       "(matte it and lay it back over), and there is no motion blur, reflection, grain or black "
                       "lift match. crf defaults to 16 for H.264; an image without libx264 writes out/pinned.webm.")),
     # A wide clip cropped to a vertical frame that follows the speaker's face: YuNet finds it, our own path, FFmpeg crops.
-    cpu_row("video.reframe", image_label=("reframe", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=1800,
+    cpu_row("video.reframe", model_output=MODEL_DATA, image_label=("reframe", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=1800,
             default_wall=300, max_files=3, command=_ops_tools("reframe_command"), encodes=True,
             params={"video": Param("input", required=True), "aspect": Param("enum", choices=("9:16", "4:5", "1:1")),
                     "smooth_s": Param("float", minimum=0.2, maximum=3), "deadband": Param("float", minimum=0, maximum=0.3),
@@ -4011,7 +4367,7 @@ CORE = Pack("core", (
                       "safe_zone (reels, shorts, tiktok, pinterest or generic_9x16: measure.layout's "
                       "table, worker/safe_zones.json) adds the frames where the followed face lands under that "
                       "platform's own buttons or caption.")),
-    cpu_row("video.hand_check", image_label=("handcheck", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=900,
+    cpu_row("video.hand_check", model_output=MODEL_DATA, image_label=("handcheck", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=900,
             default_wall=300, max_files=1, command=_ops_tools("hand_check_command"), encodes=False,
             params={"subject": Param("input", required=True), "expect_hands": Param("int", minimum=0, maximum=4),
                     "max_hands": Param("int", minimum=1, maximum=4), "every_s": Param("float", minimum=0.04, maximum=60),
@@ -4031,7 +4387,7 @@ CORE = Pack("core", (
                       "hand is not_read and never a pass. The limits are design values, not measured on filmed "
                       "hands. Run it on every hero frame with a visible hand before the frame is approved.")),
     # Known words (lyrics, a script) placed on the sound: wav2vec2-base-960h's letters and our own CTC alignment, on CPU.
-    cpu_row("audio.align", image_label=("wordsalign", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=1800,
+    cpu_row("audio.align", model_output=MODEL_DATA, image_label=("wordsalign", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=1800,
             default_wall=300, max_files=2, command=_ops_tools("words_align_command"),
             declared=("out/alignment.json", "out/captions.srt"),
             params={"audio": Param("input", required=True), "text": Param("input", required=True),
@@ -4051,7 +4407,7 @@ CORE = Pack("core", (
                       "unmeasured. When the words are not known, use audio.transcribe instead.")),
     # The two people operations whose weights are pulled on demand (images/weights/<set>.json), never baked: each reads
     # its consent record before a weight is pulled, and answers WEIGHTS_NOT_MIRRORED:<set> until the set is mirrored.
-    cpu_row("audio.voice_clone", image_label=("voiceclone", "v1"), state=DERIVED, machines=GPU_MACHINES, vram_gib=8, cacheable=True, seats=1, wall=1800,
+    cpu_row("audio.voice_clone", model_output=MODEL_MEDIA, withheld=NO_COPIED_VOICE, image_label=("voiceclone", "v1"), state=DERIVED, machines=GPU_MACHINES, vram_gib=8, cacheable=True, seats=1, wall=1800,
             default_wall=300, max_files=3, command=_ops_tools("voice_clone_command"),
             declared=("out/voice.wav", "out/report.json"),
             params={"text": Param("input", required=True), "voice": Param("input", required=True),
@@ -4076,11 +4432,11 @@ CORE = Pack("core", (
                       "the model's inaudible Perth watermark; the call reads it back and delivers nothing when it "
                       "is missing, so keep the mark and label the published piece as machine-made. Nothing here "
                       "scores the take: compare it to the sample with audio.speaker_match (0.25 or above on every "
-                      "window) and hear the words back with audio.line_check. To keep a recorded performance's "
-                      "timing and change only the voice, use audio.voice_convert. Fails "
+                      "window) and hear the words back with audio.line_check. For a stock voice use "
+                      "audio.speak.cpu. Fails "
                       "WEIGHTS_NOT_MIRRORED:chatterbox-nano until the weight set is mirrored. Untimed and unheard "
                       "until a real machine runs it.")),
-    cpu_row("video.portrait_speak", image_label=("speakstill", "v1"), state=DERIVED, machines=GPU_MACHINES, vram_gib=8, cacheable=True, seats=1,
+    cpu_row("video.portrait_speak", model_output=MODEL_MEDIA, image_label=("speakstill", "v1"), state=DERIVED, machines=GPU_MACHINES, vram_gib=8, cacheable=True, seats=1,
             wall=1800, default_wall=600, max_files=3, command=_ops_tools("portrait_speak_command"), encodes=True,
             declared=("out/speaking.mp4", "out/report.json"),
             params={"source": Param("input", required=True), "audio": Param("input", required=True),
@@ -4110,7 +4466,7 @@ CORE = Pack("core", (
                       "WEIGHTS_NOT_MIRRORED:talkinghead until the weight set is mirrored. Untimed and unseen until "
                       "a real machine runs it.")),
     # Several filmed people followed at once, hands and feet included: rtmlib's YOLOX-m and RTMW whole-body, on CPU.
-    cpu_row("video.people_track", image_label=("peopletrack", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=1800,
+    cpu_row("video.people_track", model_output=MODEL_DATA, image_label=("peopletrack", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=1800,
             default_wall=600, max_files=2, command=_ops_tools("people_track_command"), encodes=False,
             declared=("out/people.json", "out/report.json"),
             params={"video": Param("input", required=True), "people": Param("int", minimum=1, maximum=8),
@@ -4132,7 +4488,7 @@ CORE = Pack("core", (
                       "use, with the documented consent of the people shown.")),
     # -- Real2Sim (worker/real2sim.py, the tool interpreter with Open3D, scikit-image and OpenEXR): a filmed room as a
     # reference world, and the AHa-3D loop (KevinXu02/aha-3d, Apache-2.0) that fits a Blender scene to it.
-    cpu_row("real2sim.reconstruct", image_label=("real2sim", "v1"), state=SOURCE, wall=900, default_wall=180, max_files=336,
+    cpu_row("real2sim.reconstruct", model_output=MODEL_DATA, image_label=("real2sim", "v1"), state=SOURCE, wall=900, default_wall=180, max_files=336,
             command=_ops_tools("real2sim_reconstruct_command"),
             params={"cameras": Param("input", required=True), "points": Param("input", required=True),
                     "frames": Param("argv", required=True), "geometry": Param("argv", required=True),
@@ -4181,7 +4537,7 @@ CORE = Pack("core", (
                       "the call with the reason. Next: build the scene in a "
                       "Blender session, render it with passes: true from these cameras, and measure it with "
                       "measure.xray.")),
-    cpu_row("measure.xray", image_label=("real2sim", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=600,
+    cpu_row("measure.xray", model_output=NO_MODEL, image_label=("real2sim", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=600,
             default_wall=120, max_files=40, command=_ops_tools("measure_xray_command"),
             declared=("out/xray/", "out/queue.json", "out/metrics.json"),
             params={"world": Param("input", required=True), "passes": Param("input", required=True),
@@ -4209,7 +4565,7 @@ CORE = Pack("core", (
                       "absolute residual over every object pixel, tolerance_m 0.05 m), a warning per object whose IoU "
                       "is under min_iou (0.8). Fix the first object in the queue with real2sim.fit_pose or by hand, "
                       "render again and X-ray again.")),
-    cpu_row("real2sim.fit_pose", image_label=("real2sim", "v1"), state=SOURCE, wall=600, default_wall=120, max_files=8,
+    cpu_row("real2sim.fit_pose", model_output=NO_MODEL, image_label=("real2sim", "v1"), state=SOURCE, wall=600, default_wall=120, max_files=8,
             command=_ops_tools("real2sim_fit_pose_command"),
             params={"mesh": Param("input", required=True), "reference": Param("input", required=True),
                     "dof": Param("enum", choices=("rigid", "rigid_scale", "floor")),
@@ -4236,7 +4592,7 @@ CORE = Pack("core", (
                       "within tolerance_m 0.02 m of the model, min_fitness 0.6) and rms_m; warnings improved, "
                       "ambiguous (another turn at least 30 degrees away fits almost as well: a symmetric object, check "
                       "its front) and bound (a bound stopped the fit).")),
-    cpu_row("real2sim.fit_light", image_label=("real2sim", "v1"), state=SOURCE, cacheable=True, seats=SEATS_LIGHT, wall=600,
+    cpu_row("real2sim.fit_light", model_output=NO_MODEL, image_label=("real2sim", "v1"), state=SOURCE, cacheable=True, seats=SEATS_LIGHT, wall=600,
             default_wall=120, max_files=8, command=_ops_tools("real2sim_fit_light_command"),
             params={"reference": Param("input", required=True), "basis": Param("argv", required=True),
                     "lights": Param("argv", required=True), "ambient": Param("input"), "mask": Param("input"),
@@ -4260,7 +4616,7 @@ CORE = Pack("core", (
                       "out/report.json and out/metrics.json: blockers pixels (min_pixels 1,000) and rel_rmse (the "
                       "model's RMS error over the reference's RMS, tolerance 0.1); warnings conditioned (two lights "
                       "this view cannot tell apart) and bound (a gain at 0 or max_gain).")),
-    cpu_row("real2sim.mjcf", image_label=("real2simmjcf", "v1"), state=DERIVED, seats=SEATS_LIGHT,
+    cpu_row("real2sim.mjcf", model_output=NO_MODEL, image_label=("real2simmjcf", "v1"), state=DERIVED, seats=SEATS_LIGHT,
             wall=900, default_wall=180, max_files=room(9), command=_ops_tools("real2sim_mjcf_command"),
             declared=("out/scene.xml", "out/meshes/", "out/scene.json", "out/report.json"), params=_REAL2SIM_MJCF,
             est=estimate(20.0, "call", "design estimate, not a live call: a Poisson surface of a part's points at "
@@ -4284,7 +4640,7 @@ CORE = Pack("core", (
                       "slip along and off its axis, a slide's motion off its axis; each part's volume) and "
                       "out/report.json. Then physics.run on scene.xml, mesh.collision_set for a concave part and "
                       "measure.xray against the reconstruction.")),
-    cpu_row("puppet.render", image_label=("puppet", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=1800, default_wall=300, max_files=96,
+    cpu_row("puppet.render", model_output=NO_MODEL, image_label=("puppet", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=1800, default_wall=300, max_files=96,
             command=_ops_tools("puppet_command"), encodes=True,
             params={"rig": Param("input", required=True), "curves": Param("input"), "motion": Param("input"),
                     "face": Param("input"), "audio": Param("input"), "frames": Param("int", minimum=1, maximum=7200),
@@ -4314,19 +4670,20 @@ CORE = Pack("core", (
                       "first, middle and last frames' pixel SHA-256: the same inputs draw the same pixels). Save out/ "
                       "in a world after each rig or curve edit and run world_render_diff on the clip to measure what "
                       "the edit changed on screen.")),
-    cpu_row("audio.speaker_match", state=READS, cacheable=True, seats=SEATS_LIGHT, wall=900, default_wall=420, max_files=1,
-            command=_ops_tools("speaker_match_command"), encodes=False,
+    cpu_row("audio.speaker_match", model_output=MODEL_DATA, state=READS, cacheable=True, seats=SEATS_LIGHT, wall=900, default_wall=420, max_files=1,
+            command=_ops_tools("speaker_match_command"), encodes=False, warm=_model_state,
             params={"subject": Param("input", required=True), "reference": Param("input", required=True)},
             est=measured(5.0, "input_second", "live 12-01 on 3XL's 16 vCPU: 3.4 s of speech in 16 s on a machine just made, "
                          "nearly all of it the model's first read"),
             guidance=("Measures whether a recording (subject) sounds like the speaker of a reference: SpeechBrain's ECAPA-TDNN "
                       "(Apache-2.0), on CPU. Writes out/report.json: a cosine for the whole and for each 3 s of speech, and "
                       "the worst. The same speaker is 0.25 and above by SpeechBrain's own figure; a match well above it on "
-                      "every window is a good take. Reads the first ten minutes. Music and noise lower it: clean the take "
+                      "every window is a good take. Send many takes of one voice as one call with items: the model and the reference are "
+                      "read once. Reads the first ten minutes. Music and noise lower it: clean the take "
                       "first with audio.clean. Never proof of who a person is.")),
     # -- directed dialogue (worker/voice_direction.py): every row writes out/metrics.json, a studio.report.v1 envelope
     # whose score a failed blocker makes 0 -------------------------------------------------------------------------
-    cpu_row("audio.line_check", image_label=("dialogue", "v1"), state=READS, cacheable=True, seats=SEATS_HEAVY, wall=1800, default_wall=300, max_files=2,
+    cpu_row("audio.line_check", model_output=MODEL_DATA, image_label=("dialogue", "v1"), state=READS, cacheable=True, seats=SEATS_HEAVY, wall=1800, default_wall=300, max_files=2,
             command=_ops_tools("line_check_command"), declared=("out/check.json", "out/metrics.json"),
             params={"audio": Param("input", required=True), "script": Param("input", required=True),
                     "plan": Param("input"), "line": Param("id"), "offset_s": Param("float", minimum=0, maximum=3600),
@@ -4346,7 +4703,7 @@ CORE = Pack("core", (
                       "out/check.json (the heard words with their times, each word's error) and out/metrics.json. "
                       "whisper.cpp's word times are good to about 50 ms, so a frame or two of error is the reader's; "
                       "the limits are starting points to calibrate on live renders.")),
-    cpu_row("audio.dialogue_time", image_label=("dialogue", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=900, default_wall=180, max_files=3,
+    cpu_row("audio.dialogue_time", model_output=MODEL_DATA, image_label=("dialogue", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=900, default_wall=180, max_files=3,
             command=_ops_tools("dialogue_time_command"), declared=("out/scene.wav", "out/timing.json", "out/metrics.json"),
             params={"turns": Param("input", required=True)},
             est=estimate(0.3, "input_second", "design estimate: Silero VAD (about 1 ms a 32 ms window on one core) "
@@ -4364,7 +4721,7 @@ CORE = Pack("core", (
                       "each cut speaker silent within a frame of the cut. A warning: gap_band, the scene's median gap "
                       "between -0.1 and 0.5 s (people answer in about 0.2 s). It measures speech activity; it predicts "
                       "no turn-taking (VAP is not in the image).")),
-    cpu_row("audio.voice_consistency", image_label=("dialogue", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=900, default_wall=420, max_files=1,
+    cpu_row("audio.voice_consistency", model_output=MODEL_DATA, image_label=("dialogue", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=900, default_wall=420, max_files=1,
             command=_ops_tools("voice_consistency_command"), declared=("out/metrics.json",),
             params={"takes": Param("argv", required=True), "speakers": Param("argv", required=True),
                     "min_cosine": Param("float", minimum=0, maximum=1)},
@@ -4377,9 +4734,9 @@ CORE = Pack("core", (
                       "min_cosine (default 0.25, SpeechBrain's own same-speaker figure). Warnings: consistent, every "
                       "take at least 0.5; distinct_characters, no two characters' means at 0.5 or above. Writes "
                       "out/metrics.json with each take's cosine and each character's worst. A designed voice drifts a "
-                      "little from line to line: bring a low take to its character with audio.voice_convert. A "
+                      "little from line to line: speak a low take again with the same voice and the next seed. A "
                       "measure, never proof of who speaks.")),
-    cpu_row("audio.adr", image_label=("dialogue", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=1800, default_wall=300, max_files=4,
+    cpu_row("audio.adr", model_output=MODEL_DATA, image_label=("dialogue", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=1800, default_wall=300, max_files=4,
             command=_ops_tools("adr_command"),
             params={"mix": Param("input", required=True), "line": Param("input", required=True),
                     "start_s": Param("float", required=True, minimum=0, maximum=3600),
@@ -4405,7 +4762,7 @@ CORE = Pack("core", (
                       "face, make its curves from the new take with face.from_audio instead.")),
     # -- story and interactive (worker/story.py, worker/play.py): every row writes out/metrics.json, a studio.report.v1
     # envelope whose score a failed blocker makes 0 ------------------------------------------------------------------
-    cpu_row("story.compile", image_label=("story", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=600, default_wall=120, max_files=80,
+    cpu_row("story.compile", model_output=NO_MODEL, image_label=("story", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=600, default_wall=120, max_files=80,
             command=_ops_tools("story_compile_command"),
             declared=("out/story.ink", "out/paths.json", "out/report.json", "out/metrics.json", "out/previs/",
                       "out/direction/"),
@@ -4433,7 +4790,7 @@ CORE = Pack("core", (
                       "that is not an ending), endings (at least one reachable) and ink_compiles (inkjs compiles the "
                       "ink). Warnings: beat_coverage (every beat reached), endings_reached (every declared ending) and "
                       "walk_complete (the walk was not cut at 5000 states). Play the ink with interactive.play.")),
-    cpu_row("interactive.play", image_label=("story", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=1800, default_wall=300, max_files=35,
+    cpu_row("interactive.play", model_output=NO_MODEL, image_label=("story", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=1800, default_wall=300, max_files=35,
             command=_ops_tools("interactive_play_command"),
             declared=("out/play.json", "out/play_log.jsonl", "out/metrics.json", "out/checkpoints/"),
             params={"project": Param("input", required=True), "engine": Param("enum", choices=("ink", "godot", "web")),
@@ -4493,7 +4850,7 @@ CORE = Pack("core", (
                       "out/play.json (studio.play.v1), out/play_log.jsonl (each state or tick) and out/metrics.json. "
                       "Godot is in images built with the second tool wave. A web or Godot call is refused NOT_IN_IMAGE "
                       "on an image whose bake did not pass that engine's case.")),
-    cpu_row("material.synth", image_label=("material", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=600, default_wall=120, max_files=10,
+    cpu_row("material.synth", model_output=NO_MODEL, image_label=("material", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=600, default_wall=120, max_files=10,
             machines=CPU_ONLY, command=_ops_tools("material_synth_command"), encodes=False,
             declared=tuple(f"out/{name}" for name in ("albedo.png", "normal.png", "roughness.png", "metallic.png",
                                                        "height.png", "preview.png", "material.json", "pb_material.py",
@@ -4521,7 +4878,7 @@ CORE = Pack("core", (
                       "of the named materials' measured span, its mean within 25% of their measured mean, metalness "
                       "and roughness as measured). Warning: normals_unit. An unknown name is refused with the "
                       "nearest names.")),
-    cpu_row("video.depth", state=FILES, cacheable=True, seats=SEATS_HEAVY, wall=3600, default_wall=1200, max_files=3,
+    cpu_row("video.depth", model_output=MODEL_DATA, state=FILES, cacheable=True, seats=SEATS_HEAVY, wall=3600, default_wall=1200, max_files=3,
             command=_ops_tools("depth_command"), encodes=True,
             params={"video": Param("input", required=True), "max_frames": Param("int", minimum=1, maximum=480),
                     "side": Param("int", minimum=160, maximum=1280)},
@@ -4531,7 +4888,7 @@ CORE = Pack("core", (
                       "white; out/depth.webm on an image without x264) and out/report.json. Depth is relative over the whole "
                       "clip, never metres. At most max_frames frames (default 120) and side pixels on the long side (default "
                       "1280).")),
-    cpu_row("image.inpaint", state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=600, default_wall=120, max_files=2,
+    cpu_row("image.inpaint", model_output=MODEL_MEDIA, state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=600, default_wall=120, max_files=2,
             command=_ops_tools("inpaint_command"), encodes=False,
             params={"image": Param("input", required=True), "mask": Param("input", required=True),
                     "grow": Param("int", minimum=0, maximum=32)},
@@ -4542,7 +4899,7 @@ CORE = Pack("core", (
                       "model draws 512 pixels across the hole's surroundings: a hole over about 250 pixels wide is drawn "
                       "smaller and enlarged, so it looks soft. The fill is invented. One still only: to remove "
                       "something from a shot use video.inpaint, never this on each frame.")),
-    cpu_row("image.depth_layers", state=FILES, cacheable=True, seats=SEATS_HEAVY, wall=1800, default_wall=600, max_files=2,
+    cpu_row("image.depth_layers", model_output=MODEL_MEDIA, state=FILES, cacheable=True, seats=SEATS_HEAVY, wall=1800, default_wall=600, max_files=2,
             command=_ops_tools("depth_layers_command"), encodes=False,
             params={"image": Param("input", required=True), "depth": Param("input"),
                     "layers": Param("int", minimum=2, maximum=8), "reveal": Param("int", minimum=0, maximum=256),
@@ -4565,7 +4922,34 @@ CORE = Pack("core", (
                       "the art, 0 when the split is exact. Every filled or carried pixel is invented. Best for "
                       "flat art a camera must move through (motion comic, 2.5D poster). Not for a live-action shot: "
                       "use video.depth with video.segment; not for one object's cut-out: use image.cutout.")),
-    cpu_row("image.watermark", state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=600, default_wall=120, max_files=2,
+    cpu_row("image.camera_move", model_output=MODEL_MEDIA, image_label=("cameramove", "v1"), state=FILES, cacheable=True, seats=SEATS_HEAVY, wall=1200, default_wall=300, max_files=4,
+            command=_ops_tools("camera_move_command"), encodes=True,
+            params={"image": Param("input", required=True), "depth": Param("input"),
+                    "move": Param("enum", choices=("push_in", "pull_out", "slide_left", "slide_right", "rise", "handheld")),
+                    "seconds": Param("float", minimum=0.2, maximum=15), "fps": Param("int", minimum=12, maximum=60),
+                    "width": Param("int", minimum=256, maximum=2160), "height": Param("int", minimum=256, maximum=2160),
+                    "strength": Param("float", minimum=0.05, maximum=2), "handheld": Param("float", minimum=0, maximum=2),
+                    "seed": Param("int", minimum=0, maximum=1_000_000), "fill": Param("enum", choices=("lama", "carry")),
+                    "keep_layers": Param("bool")},
+            est=measured(70, "call", "live 12-22, 3XL (16 cores) and f32ads_v7, through sandbox.run: 3 s at 1080x1920 and 30 fps from "
+                          "one still took 30 to 62 s in the program in eleven clips (the models 17 to 33, what lies behind 5 "
+                          "to 11, the frames 4 to 24); ten whole calls took 38 to 176 s on the machine, seven of them over 60"),
+            guidance=("One still picture becomes a short clip in which the camera truly moves: near things pass before far "
+                      "ones, as from a phone in a hand. For a film made of stills, a product picture, a photo of a room. "
+                      "move is push_in (default), pull_out, slide_left, slide_right, rise or handheld (stands still, only "
+                      "sways); seconds (default 3), fps (30), width and height (1080 x 1920; the still is cropped to fit, and "
+                      "what it has beside the crop is room for the move). handheld (0 to 2, default 0.5) adds a hand's "
+                      "sway, seed picks which. Distance is read with Video Depth Anything Small and the outline of what "
+                      "stands in front with BiRefNet lite; depth (grey, near is white) replaces the reading. What comes free "
+                      "behind an outline is drawn by LaMa (fill lama) or carried from the far side (carry). strength 1 is "
+                      "14 cm forward or 10 cm sideways over the clip, and is held to what the picture can carry: a move that "
+                      "would lay free more than 1% of the long side, zoom past 1.14 or leave the picture is made smaller, "
+                      "never worse, and out/report.json says so (strength_used, made_smaller, measured, passed). Writes "
+                      "out/move.mp4 (move.webm without x264) and out/report.json; keep_layers adds out/depth.png and "
+                      "out/behind.png. Nothing in the picture moves by itself: a person stays frozen, so keep it to about "
+                      "3 s. Distances are assumed, not measured. For flat art in drawn planes use image.depth_layers; for a "
+                      "large move or a new angle build the place in 3D (previs.render).")),
+    cpu_row("image.watermark", model_output=MODEL_MEDIA, state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=600, default_wall=120, max_files=2,
             command=_ops_tools("watermark_command"),
             params={"image": Param("input", required=True), "payload": Param("id"), "payload_bits": Param("id"),
                     "strength": Param("float", minimum=0.2, maximum=2.0),
@@ -4591,7 +4975,7 @@ CORE = Pack("core", (
                       "and no signature, so pair it with a content credential; not for video, mark the stills you "
                       "export. The weights are not in the image: a machine pulls them the first time (0.065 GB), "
                       "and a service that has not mirrored them answers WEIGHTS_NOT_MIRRORED:trustmark-q.")),
-    cpu_row("image.watermark_read", state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=300, default_wall=120, max_files=1,
+    cpu_row("image.watermark_read", model_output=MODEL_DATA, state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=300, default_wall=120, max_files=1,
             command=_ops_tools("watermark_read_command"), params={"image": Param("input", required=True)},
             est=estimate(1, "image", "design estimate from a run on a laptop CPU with the publisher's ONNX decoder: "
                          "under a second for a 1280x720 picture; untimed on a worker"),
@@ -4605,7 +4989,7 @@ CORE = Pack("core", (
                       "that the picture was not marked. Best for checking that a still you marked still carries its "
                       "mark after a platform re-encoded it. Not for finding marks of other systems: it reads only "
                       "TrustMark. The weights are pulled on demand as image.watermark's (0.065 GB).")),
-    cpu_row("video.remove_background", state=FILES, cacheable=True, seats=SEATS_HEAVY, wall=3600, default_wall=900, max_files=1,
+    cpu_row("video.remove_background", model_output=MODEL_MEDIA, state=FILES, cacheable=True, seats=SEATS_HEAVY, wall=3600, default_wall=900, max_files=1,
             command=_ops_tools("remove_background_clip_command"), encodes=True,
             params={"video": Param("input", required=True),
                     "model": Param("enum", choices=("birefnet-general", "birefnet-general-lite", "isnet-general-use", "u2net")),
@@ -4622,7 +5006,7 @@ CORE = Pack("core", (
                       "a clip that keeps its alpha give the source and out/matte.mp4 to video.alpha. Limits: no "
                       "temporal matting model, so fine hair can still shimmer, and a fast edge lags up to "
                       "steady_frames//2 frames. One still: image.remove_background.")),
-    cpu_row("video.inpaint", state=FILES, cacheable=True, seats=SEATS_HEAVY, wall=3600, default_wall=900, max_files=2,
+    cpu_row("video.inpaint", model_output=MODEL_MEDIA, state=FILES, cacheable=True, seats=SEATS_HEAVY, wall=3600, default_wall=900, max_files=2,
             command=_ops_tools("inpaint_clip_command"), encodes=True,
             params={"video": Param("input", required=True), "mask": Param("input", required=True),
                     "grow": Param("int", minimum=0, maximum=32), "max_frames": Param("int", minimum=1, maximum=900),
@@ -4654,7 +5038,7 @@ CORE = Pack("core", (
     # image.geometry and image.lift_to_splat: a still's metric depth and camera (Depth Anything 3 with Metric
     # Video Depth Anything Small), and that depth as Gaussian
     # splats blender.render draws beside meshes (its splats param).
-    cpu_row("image.geometry", image_label=("da3", "base-vda-s"), state=READS, machines=GPU_MACHINES, vram_gib=2.0, cacheable=True,
+    cpu_row("image.geometry", model_output=MODEL_DATA, image_label=("da3", "base-vda-s"), state=READS, machines=GPU_MACHINES, vram_gib=2.0, cacheable=True,
             seats=SEATS_HEAVY, wall=600, default_wall=120, max_files=4, command=_ops_tools("geometry_command"), encodes=False,
             params={"image": Param("input", required=True), "fov_x_deg": Param("float", minimum=1, maximum=179),
                     "resolution_level": Param("int", minimum=0, maximum=9)},
@@ -4672,7 +5056,7 @@ CORE = Pack("core", (
                       "the model's working size, 252 + 28 x level pixels on the long side, trading detail for speed. "
                       "Feed out/geometry.npz with the same image to image.lift_to_splat. The metres are a learned "
                       "estimate: check one known length before you build to it.")),
-    cpu_row("image.lift_to_splat", image_label=("splatlift", "v1"), state=DERIVED, machines=GPU_MACHINES, vram_gib=2.0,
+    cpu_row("image.lift_to_splat", model_output=MODEL_DATA, image_label=("splatlift", "v1"), state=DERIVED, machines=GPU_MACHINES, vram_gib=2.0,
             cacheable=True, seats=SEATS_HEAVY, wall=600, default_wall=120, max_files=2, command=_ops_tools("lift_to_splat_command"),
             encodes=False,
             params={"image": Param("input", required=True), "geometry": Param("input"),
@@ -4693,7 +5077,7 @@ CORE = Pack("core", (
                       "panorama is refused EQUIRECT_DEPTH_UNAVAILABLE, since no depth model here reads one. Splats carry "
                       "the picture's lighting and nothing it hides: move the camera far and holes show.")),
     # video.mocap: a filmed body read into a skeleton's motion (MoCapAnything V2), checked, and put on a figure.
-    cpu_row("video.mocap", image_label=("mocap", "v2"), state=DERIVED, machines=GPU_MACHINES, vram_gib=6.0, cacheable=True,
+    cpu_row("video.mocap", model_output=MODEL_DATA, image_label=("mocap", "v2"), state=DERIVED, machines=GPU_MACHINES, vram_gib=6.0, cacheable=True,
             seats=SEATS_HEAVY, wall=600, default_wall=180, max_files=3, command=_ops_tools("mocap_command"), encodes=False,
             params={"video": Param("input", required=True), "figure": Param("input"), "options": Param("input"),
                     "name": Param("id"), "max_seconds": Param("float", minimum=0.3, maximum=10),
@@ -4724,8 +5108,8 @@ CORE = Pack("core", (
                       "on an L4: 5 s of 1080p takes about 25 s a call warm (33 s with a figure); the first call on a fresh "
                       "machine takes about 39 s, while the weights load from disk.")),
     # splat.train: a scene's Gaussian splats trained from its pictures and solved cameras with Brush (Apache-2.0) on
-    # Vulkan, a long job (Bell, 10 Dec 2026). Its runner is worker/splat_train.py in the ML interpreter.
-    cpu_row("splat.train", image_label=("brush", "0-3-0"), state=DERIVED, machines=("l4",), vram_gib=SPLAT_TRAIN_VRAM_GIB,
+    # Vulkan, a long job (ruled 10 Dec 2026). Its runner is worker/splat_train.py in the ML interpreter.
+    cpu_row("splat.train", model_output=NO_MODEL, image_label=("brush", "0-3-0"), state=DERIVED, machines=("l4",), vram_gib=SPLAT_TRAIN_VRAM_GIB,
             wall=SPLAT_TRAIN_WALL_S, default_wall=SPLAT_TRAIN_DEFAULT_WALL_S, max_files=3,
             declared=("out/splats.ply", "out/preview.png", "out/metrics.json"),
             command=_ops_tools("splat_train_command"), encodes=False, long_job=SPLAT_TRAIN_RULING,
@@ -4740,7 +5124,7 @@ CORE = Pack("core", (
                     "min_psnr": Param("float", minimum=0, maximum=60), "min_ssim": Param("float", minimum=0, maximum=1)},
             est=SPLAT_TRAIN_ESTIMATE, guidance=SPLAT_TRAIN_GUIDANCE),
     # One seat each: the speech models take 5 to 9 GiB, MuseTalk and SeedVR2 most of an L4's 24 GB.
-    cpu_row("audio.speak", state=DERIVED, machines=GPU_MACHINES, vram_gib=6, cacheable=True, seats=1, wall=1800, default_wall=600, max_files=64,
+    cpu_row("audio.speak", model_output=MODEL_MEDIA, state=DERIVED, machines=GPU_MACHINES, vram_gib=6, cacheable=True, seats=1, wall=1800, default_wall=600, max_files=64,
             command=_ops_tools("speak_command"), encodes=False,
             params={"script": Param("input", required=True), "takes": Param("int", minimum=1, maximum=8),
                     "seed": Param("int", minimum=0, maximum=2 ** 31 - 1),
@@ -4757,9 +5141,26 @@ CORE = Pack("core", (
                       "pick by ear (at most 63 takes a call). Writes out/line_NN_take_NN.wav (48 kHz, mono, 24-bit; the model works at 24 kHz, so "
                       "nothing is above 12 kHz) and out/report.json (seeds and seconds). Keep the takes you approve: to "
                       "fix one line send only that line. A designed voice differs a little from line to line; "
-                      "audio.voice_convert brings lines to one reference. Nothing checks the words: read each take back "
+                      "one preset voice (audio.speak.cpu) stays the same on every line. Nothing checks the words: read each take back "
                       "with audio.transcribe. No real person's voice is copied.")),
-    cpu_row("audio.direct", image_label=("dialogue", "v1"), state=DERIVED, machines=GPU_MACHINES, vram_gib=6, cacheable=True, seats=1, wall=3600, default_wall=1200, max_files=15,
+    cpu_row("audio.speak.cpu", model_output=MODEL_MEDIA, image_label=("kokoro", "v1"), state=DERIVED, cacheable=True, seats=1, wall=1800, default_wall=300, max_files=41,
+            command=_ops_tools("speak_cpu_command"), encodes=False,
+            params={"script": Param("input", required=True)},
+            est=estimate(1.0, "output_second", "design estimate: Kokoro-82M is published as faster than real time on a "
+                         "laptop CPU; not yet measured on 3XL's 16 cores"),
+            guidance=("Speaks written lines in a preset English voice on CPU with Kokoro-82M (Apache-2.0), the hosted "
+                      "CPU service's own voice (worker/kokoro_speak.py in its own venv). script is a .json input: "
+                      "{\"lines\": [{\"text\", \"voice\", \"speed\"}]}, 1 to 20 lines of up to 1,000 characters; voice is "
+                      "af_heart (the default), af_bella, af_nicole, af_sarah, af_sky, am_adam, am_michael, am_fenrir, "
+                      "am_puck (American) or bf_emma, bf_isabella, bm_george, bm_lewis, bm_fable (British); speed 0.5 "
+                      "to 2 (default 1). Each line is spoken once: the same text gives the same take. No design, "
+                      "direction or cloning (audio.speak does those on a GPU). Writes out/line_NN_take_01.wav (24 kHz "
+                      "mono 16-bit, the model's own rate), out/line_NN_take_01.words.json (each word's and each sound's start and end from "
+                      "the model itself: the transcript face.visemes and motion.gesture take) and out/report.json (voice and seconds per line; outside_lexicon: "
+                      "the words espeak-ng spelled out, as phonemes: listen to those first). Read each "
+                      "line back with audio.line_check. An image without Kokoro refuses NOT_IN_IMAGE. No real "
+                      "person's voice is copied.")),
+    cpu_row("audio.direct", model_output=MODEL_MEDIA, image_label=("dialogue", "v1"), state=DERIVED, machines=GPU_MACHINES, vram_gib=6, cacheable=True, seats=1, wall=3600, default_wall=1200, max_files=15,
             command=_ops_tools("direct_command"), encodes=False,
             params={"script": Param("input", required=True), "seed": Param("int", minimum=0, maximum=2 ** 31 - 1),
                     "language": Param("enum", choices=("Auto", "English", "Chinese", "Japanese", "Korean", "German", "French",
@@ -4784,7 +5185,7 @@ CORE = Pack("core", (
                       "moved) and out/metrics.json: each line heard back with whisper.cpp, its word error rate and "
                       "onset error (blockers, as audio.line_check), its slot, and the pitch shift read back (a "
                       "warning). Kokoro is not in the image. No real person's voice is copied.")),
-    cpu_row("video.lip_sync", state=FILES, machines=GPU_MACHINES, vram_gib=8, cacheable=True, seats=1, wall=3600, default_wall=1200, max_files=3,
+    cpu_row("video.lip_sync", model_output=MODEL_MEDIA, state=FILES, machines=GPU_MACHINES, vram_gib=8, cacheable=True, seats=1, wall=3600, default_wall=1200, max_files=3,
             command=_ops_tools("lip_sync_command"), encodes=True,
             params={"consent": Param("input", required=True), "video": Param("input", required=True), "audio": Param("input", required=True),
                     "max_frames": Param("int", minimum=1, maximum=1800), "trim": Param("bool")},
@@ -4812,8 +5213,8 @@ CORE = Pack("core", (
                       "was made for other files, is refused CONSENT_REQUIRED or CONSENT_MISMATCH before any weight "
                       "is pulled or any model loads, and the report keeps the record's hash.")),
     # The sharp route: LatentSync 1.6, whose weights are pulled on demand (images/weights/latentsync-1.6.json), never
-    # in an image. Bell's exception to the 1 GB rule, 14 Dec 2026; its warm time on a G4 is not yet measured.
-    cpu_row("video.lip_sync.sharp", state=FILES, machines=GPU_MACHINES, vram_gib=18, cacheable=True, seats=1, wall=3600, default_wall=1800, max_files=3,
+    # in an image. A ruled exception to the 1 GB rule, 14 Dec 2026; its warm time on a G4 is not yet measured.
+    cpu_row("video.lip_sync.sharp", model_output=MODEL_MEDIA, state=FILES, machines=GPU_MACHINES, vram_gib=18, cacheable=True, seats=1, wall=3600, default_wall=1800, max_files=3,
             command=_ops_tools("lip_sync_sharp_command"), encodes=True,
             params={"consent": Param("input", required=True), "video": Param("input", required=True), "audio": Param("input", required=True),
                     "transcript": Param("input"), "max_frames": Param("int", minimum=1, maximum=900), "trim": Param("bool"),
@@ -4850,7 +5251,7 @@ CORE = Pack("core", (
     # -- whole-clip fixes (worker/video_region_fix.py): the region is followed through the clip, every frame that needs
     # it is changed, the change is steadied over time and the flicker is measured. Their weights are not in the image:
     # images/weights/<set>.json names them and a machine pulls them the first time a call needs them.
-    cpu_row("video.face_swap", state=FILES, machines=("g4",), vram_gib=24, seats=1, wall=3600, default_wall=1200,
+    cpu_row("video.face_swap", model_output=MODEL_MEDIA, state=FILES, machines=("g4",), vram_gib=24, seats=1, wall=3600, default_wall=1200,
             max_files=2, command=_ops_tools("face_swap_command"), encodes=True,
             params={"consent": Param("input", required=True), "video": Param("input", required=True), "face": Param("input", required=True),
                     "max_frames": Param("int", minimum=1, maximum=900), "size": Param("int", minimum=256, maximum=1024),
@@ -4883,7 +5284,7 @@ CORE = Pack("core", (
                       "video and face of this call. A call without it is refused before any machine; a record that "
                       "grants less, or was made for other files, is refused CONSENT_REQUIRED or CONSENT_MISMATCH "
                       "before any weight is pulled or any model loads, and the report keeps the record's hash.")),
-    cpu_row("video.hand_repair", state=FILES, machines=GPU_MACHINES, vram_gib=8, seats=1, wall=3600, default_wall=900,
+    cpu_row("video.hand_repair", model_output=MODEL_MEDIA, state=FILES, machines=GPU_MACHINES, vram_gib=8, seats=1, wall=3600, default_wall=900,
             max_files=2, command=_ops_tools("hand_repair_command"), encodes=True,
             params={"video": Param("input", required=True), "max_hands": Param("int", minimum=1, maximum=4),
                     "max_frames": Param("int", minimum=1, maximum=900), "size": Param("int", minimum=256, maximum=768),
@@ -4913,7 +5314,7 @@ CORE = Pack("core", (
                       "It takes no consent record: it changes nobody's identity, face or words, only a hand's shape "
                       "where the hand check fails.")),
     # -- two more whole-clip repairs on on-demand weights (worker/video_restore.py) -------------------------------------
-    cpu_row("video.face_restore", state=FILES, machines=GPU_MACHINES, vram_gib=6, seats=1, wall=3600, default_wall=900,
+    cpu_row("video.face_restore", model_output=MODEL_MEDIA, state=FILES, machines=GPU_MACHINES, vram_gib=6, seats=1, wall=3600, default_wall=900,
             max_files=2, command=_ops_tools("face_restore_command"), encodes=True,
             params={"video": Param("input", required=True), "consent": Param("input", required=True),
                     "strength": Param("float", minimum=0.1, maximum=1.0), "max_frames": Param("int", minimum=1, maximum=900),
@@ -4947,7 +5348,7 @@ CORE = Pack("core", (
                       "2026) is pulled at first use, and a service that has not mirrored it answers "
                       "WEIGHTS_NOT_MIRRORED. One whole-clip run on an L4: a generated 185-frame 768x768 face clip in "
                       "68 s, cold and warm alike, the same output both times, flicker steady.")),
-    cpu_row("video.matte_refine", state=FILES, machines=GPU_MACHINES, vram_gib=8, seats=1, wall=3600, default_wall=900,
+    cpu_row("video.matte_refine", model_output=MODEL_MEDIA, state=FILES, machines=GPU_MACHINES, vram_gib=8, seats=1, wall=3600, default_wall=900,
             max_files=2, command=_ops_tools("matte_refine_command"), encodes=True,
             params={"video": Param("input", required=True), "matte": Param("input", required=True),
                     "band_px": Param("int", minimum=1, maximum=64), "max_frames": Param("int", minimum=1, maximum=900),
@@ -4969,7 +5370,7 @@ CORE = Pack("core", (
                       "them the first time (0.10 GB), and a service that has not mirrored them answers "
                       "WEIGHTS_NOT_MIRRORED. Built and tested with a stand-in model only: no real matte has run, and "
                       "its speed is unmeasured.")),
-    cpu_row("video.portrait_animate", image_label=("liveportrait", "v1"), state=DERIVED, machines=GPU_MACHINES, vram_gib=4,
+    cpu_row("video.portrait_animate", model_output=MODEL_MEDIA, image_label=("liveportrait", "v1"), state=DERIVED, machines=GPU_MACHINES, vram_gib=4,
             cacheable=True, seats=SEATS_HEAVY, wall=1800, default_wall=300, max_files=4,
             command=_ops_tools("portrait_animate_command"), encodes=True,
             params={"consent": Param("input", required=True), "source": Param("input", required=True), "driving": Param("input", required=True),
@@ -5007,7 +5408,7 @@ CORE = Pack("core", (
                       "a record that grants less, or was made for other files, is refused CONSENT_REQUIRED or "
                       "CONSENT_MISMATCH before any weight is pulled or any model loads, and the report keeps the "
                       "record's hash.")),
-    cpu_row("video.grade_match", state=SOURCE, machines=GPU_MACHINES, vram_gib=4, cacheable=True, seats=SEATS_LIGHT, wall=1200, default_wall=300, max_files=3,
+    cpu_row("video.grade_match", model_output=MODEL_MEDIA, state=SOURCE, machines=GPU_MACHINES, vram_gib=4, cacheable=True, seats=SEATS_LIGHT, wall=1200, default_wall=300, max_files=3,
             command=_ops_tools("grade_match_command"), encodes=True,
             params={"video": Param("input", required=True), "reference": Param("input", required=True),
                     "strength": Param("float", minimum=0, maximum=1)},
@@ -5022,7 +5423,7 @@ CORE = Pack("core", (
                       "Send 0.5 and 1 as items and compare by eye. One grade is fitted to the whole shot (nine frames over its length), "
                       "so it does not flicker; grade one shot a call, and reuse the .cube on the same setup. Limits: it moves colour only, so it cannot relight; a far brighter reference "
                       "lifts noise; check skin.")),
-    cpu_row("video.relight", state=FILES, machines=GPU_MACHINES, vram_gib=10, cacheable=True, seats=SEATS_HEAVY, wall=3600, default_wall=900, max_files=4,
+    cpu_row("video.relight", model_output=MODEL_DATA, state=FILES, machines=GPU_MACHINES, vram_gib=10, cacheable=True, seats=SEATS_HEAVY, wall=3600, default_wall=900, max_files=4,
             command=_ops_tools("relight_command"), encodes=True,
             params={"video": Param("input", required=True), "azimuth": Param("float", minimum=-180, maximum=180),
                     "elevation": Param("float", minimum=-90, maximum=90), "kelvin": Param("int", minimum=1000, maximum=20_000),
@@ -5038,7 +5439,7 @@ CORE = Pack("core", (
                       "out/report.json with flicker (brightness change between neighbouring frames, source against output, and steady true or false). Limits: no cast shadows, and the light already in the picture stays, so it shapes "
                       "and tints a shot rather than replacing its lighting; a flat wall gets no shape. For a scene you "
                       "built in 3D, change its lamps and render again instead. At most max_frames frames (default 600).")),
-    cpu_row("video.interpolate", state=FILES, machines=GPU_MACHINES, vram_gib=8, cacheable=True, seats=1, wall=3600, default_wall=1200, max_files=2,
+    cpu_row("video.interpolate", model_output=MODEL_MEDIA, state=FILES, machines=GPU_MACHINES, vram_gib=8, cacheable=True, seats=1, wall=3600, default_wall=1200, max_files=2,
             command=_ops_tools("interpolate_command"), encodes=True,
             params={"video": Param("input", required=True), "factor": Param("enum", choices=(2, 4)),
                     "max_frames": Param("int", minimum=2, maximum=1200)},
@@ -5050,7 +5451,7 @@ CORE = Pack("core", (
                       "flicker (brightness change between neighbouring frames, source against output, and steady true or false, each made frame read against its nearer source frame). For slow motion, then retime "
                       "with ffmpeg.run. Cut at shot changes first: it would blend the two shots. Very fast motion and "
                       "spinning wheels can smear. At most max_frames input frames (default 300).")),
-    cpu_row("video.upscale", state=FILES, machines=GPU_MACHINES, vram_gib=16, cacheable=True, seats=1, wall=3600, default_wall=1800, max_files=2,
+    cpu_row("video.upscale", model_output=MODEL_MEDIA, state=FILES, machines=GPU_MACHINES, vram_gib=16, cacheable=True, seats=1, wall=3600, default_wall=1800, max_files=2,
             command=_ops_tools("upscale_command"), encodes=True,
             params={"video": Param("input", required=True), "height": Param("int", minimum=480, maximum=2160),
                     "seed": Param("int", minimum=0, maximum=2 ** 31 - 1), "max_frames": Param("int", minimum=1, maximum=600)},
@@ -5061,7 +5462,7 @@ CORE = Pack("core", (
                       "(the sound is kept) and out/report.json with flicker (brightness change between neighbouring frames, source against output, and steady true or false). It invents detail, so never use the result as evidence "
                       "of what a camera saw, and compare faces and lettering with the source. About 5 s a 1080p frame, so "
                       "send short shots. At most max_frames frames (default 240; 600 at 1080, 150 at 2160).")),
-    cpu_row("face.from_audio", image_label=("audio2face", "v3-0"), state=SOURCE, cacheable=True, seats=SEATS_HEAVY, wall=1200, default_wall=300, max_files=2,
+    cpu_row("face.from_audio", model_output=MODEL_DATA, image_label=("audio2face", "v3-0"), state=SOURCE, cacheable=True, seats=SEATS_HEAVY, wall=1200, default_wall=300, max_files=2,
             machines=GPU_MACHINES, vram_gib=4.0,
             command=_ops_tools("from_audio_command"), encodes=False,
             params={"audio": Param("input", required=True), "identity": Param("enum", choices=("Claire", "James", "Mark")),
@@ -5089,7 +5490,7 @@ CORE = Pack("core", (
 
     # -- the measure.* ops (worker/measure.py): each writes out/metrics.json, a studio.report.v1 envelope with a score
     # from 0 to 1 that a failed blocker makes 0, and every one has a blocker a no-op fails ---------------------------
-    cpu_row("measure.replay", image_label=("measure", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=1800, default_wall=300, max_files=1,
+    cpu_row("measure.replay", model_output=NO_MODEL, image_label=("measure", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=1800, default_wall=300, max_files=1,
             command=_ops_tools("measure_command"), declared=("out/metrics.json",),
             params={"record": Param("input", required=True), "rerun": Param("input", required=True),
                     "mode": Param("enum", choices=("exact", "tolerance")), "tolerance": Param("float", minimum=0, maximum=1),
@@ -5107,11 +5508,29 @@ CORE = Pack("core", (
                       "out/metrics.json: the checks, replay.match and replay.first_divergence, and score 1 or 0 (a "
                       "replay is a blocker, never a reward). Engines that are exact by hash: 2D raster, FFmpeg with a "
                       "pinned build, Cycles on CPU with a fixed seed; browsers, GLSL and GPU solvers by tolerance.")),
-    cpu_row("measure.motion", image_label=("measure", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=900, default_wall=120, max_files=1,
+    cpu_row("measure.gesture", model_output=NO_MODEL, image_label=("people", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=600, default_wall=120, max_files=1,
+            command=_ops_tools("measure_gesture_command"), declared=("out/metrics.json",),
+            params={"motion": Param("input", required=True), "plan": Param("input")},
+            est=estimate(1, "call", "design estimate: plain arithmetic over one motion's joints"),
+            guidance=("Reads a gesture back from a motion (worker/people.py). motion is a render.motion.v1 .json "
+                      "(motion.retarget's, motion.layer's, motion.gesture's, video.pose_track's) or a .bvh. Writes "
+                      "out/metrics.json (render.gesture_measure.v1): for each hand, the spans with the wrist above its "
+                      "shoulder, the highest point, the swings inside each span and their rate, and the hand's quickest speed "
+                      "against its shoulder; the root's mean "
+                      "speed. With plan (motion.gesture's plan.json or motion.layer's report.json) each planned "
+                      "gesture is judged: no hand quicker than 3.6 m/s (captured waves peak at 2.1 to 2.5 calm), a wave is at least 2 swings with the wrist above the shoulder, a raised hand "
+                      "is a quarter of the arm above it, a point reaches forward with the arm at least 0.85 of its two bones' length, "
+                      "a beat's hand is farthest from where it began within 0.2 s of its word, and a walking root keeps "
+                      "within 10 % of its speed in the second before and after the gesture. passed is true when every gesture was judged and "
+                      "passes, false when one fails, and null when nothing fails but something was not judged: no plan, "
+                      "a pose, a nod, a captured layer; not_judged lists them with the reason. Bones are found by name (game_engine, CMU, "
+                      "Mixamo, Rigify, VRoid, VRM). It measures positions, not whether a gesture reads: look at it too.")),
+    cpu_row("measure.motion", model_output=NO_MODEL, image_label=("measure", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=900, default_wall=120, max_files=1,
             command=_ops_tools("measure_command"), declared=("out/metrics.json",),
             params={"motion": Param("input", required=True), "min_motion": Param("float", minimum=0),
                     "max_jerk": Param("float", minimum=0), "max_skate": Param("float", minimum=0),
-                    "max_penetration": Param("float", minimum=0), "contact_height": Param("float", minimum=0)},
+                    "max_penetration": Param("float", minimum=0), "contact_height": Param("float", minimum=0),
+                    "max_sole_depth": Param("float", minimum=0), "max_sole_slide": Param("float", minimum=0)},
             est=estimate(1, "call", "design estimate: plain arithmetic over the samples of one file"),
             guidance=("Measures a pose or curve file (motion, a render.motion.v1 .json: {fps, up: y|z (default z), "
                       "ground (default 0), joints: {name: [[x, y, z] per frame]}, feet: [joint names], curves: {name: "
@@ -5121,10 +5540,16 @@ CORE = Pack("core", (
                       "1000 m/s^3; a teleport fails it); foot skate, a foot's horizontal speed while within "
                       "contact_height (default 0.05 m) of the ground and rising or falling under 0.1 m/s, under max_skate (default 0.15 m/s); ground "
                       "penetration, the deepest joint under the ground, under max_penetration (default 0.02 m); and no "
-                      "curve sample outside its limits. A lane with nothing to read (no feet, no limits) is "
+                      "curve sample outside its limits. Where the file holds soles (motion.retarget writes them: points "
+                      "under each shoe or bare foot, every frame) two more: no sole under the ground by over max_sole_depth "
+                      "(default 0.003 m), and no foot sliding over max_sole_slide (default 0.01 m) in one stand, summed "
+                      "over the points that touch, so a foot rolling from heel to toe slides nothing; soles in the "
+                      "result also gives how far a foot turns on the spot and frames_off_ground, the frames with no foot "
+                      "down (a walk has none). The joints alone cannot tell this: a ball joint at 0 has its shoe in the floor. "
+                      "A lane with nothing to read (no feet, no limits, no soles) is "
                       "not_applicable. Writes out/metrics.json with the worst frame of each lane and a score from 0 to "
                       "1. The defaults are design figures, not yet calibrated on filmed motion.")),
-    cpu_row("measure.cuts", image_label=("measure", "v1"), state=READS, cacheable=True, seats=SEATS_FFMPEG, wall=1800, default_wall=180, max_files=1,
+    cpu_row("measure.cuts", model_output=NO_MODEL, image_label=("measure", "v1"), state=READS, cacheable=True, seats=SEATS_FFMPEG, wall=1800, default_wall=180, max_files=1,
             command=_ops_tools("measure_command"), declared=("out/metrics.json",),
             params={"video": Param("input", required=True), "cuts": Param("numbers", minimum=0, max_items=500),
                     "tolerance_frames": Param("int", minimum=0, maximum=24), "threshold": Param("float", minimum=0.01, maximum=1)},
@@ -5135,10 +5560,11 @@ CORE = Pack("core", (
                       "peaks there is a cut, and so is a smaller peak of at least 0.03 that is five times the change of "
                       "the frames around it (two shots of like brightness). A change that comes back to the earlier picture within two frames is a "
                       "flash and counts as a spurious cut. Blockers: the picture changes at all; every planned cut "
-                      "found within tolerance_frames (default 2); no spurious cut. A warning: the mean offset over half "
+                      "found within tolerance_frames (default 2); no spurious cut. Warnings: a nearly still picture (no "
+                      "frame changes by 0.01), right for a locked shot; the mean offset over half "
                       "the tolerance. Dissolves are not detected, so a plan lists hard cuts only. Writes "
                       "out/metrics.json with each missed and spurious cut's time and frame and a score from 0 to 1.")),
-    cpu_row("measure.remake", image_label=("remake", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=1800, default_wall=600, max_files=2,
+    cpu_row("measure.remake", model_output=NO_MODEL, image_label=("remake", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=1800, default_wall=600, max_files=2,
             command=_ops_tools("measure_remake_command"), declared=("out/metrics.json", "out/pairs.png"),
             params={"candidate": Param("input", required=True), "reference": Param("input", required=True),
                     "cuts": Param("numbers", minimum=0, maximum=600, max_items=239), "reference_cuts": Param("numbers", minimum=0, maximum=600, max_items=239),
@@ -5162,7 +5588,7 @@ CORE = Pack("core", (
                       "which scales both to one length. out/metrics.json holds every pair's readings, worst (the five lowest "
                       "pairs, each with its reason) and worst_by_lane; out/pairs.png shows those five, the original above the "
                       "remake, at the middle of the shot. Videos up to max_seconds (default 180).")),
-    cpu_row("measure.layout", image_label=("measure", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=600, default_wall=120, max_files=1,
+    cpu_row("measure.layout", model_output=NO_MODEL, image_label=("measure", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=600, default_wall=120, max_files=1,
             command=_ops_tools("measure_command"), declared=("out/metrics.json",),
             params={"layout": Param("input", required=True), "expect": Param("argv"),
                     "min_font_px": Param("float", minimum=1), "min_letter_px": Param("float", minimum=1), "min_contrast": Param("float", minimum=1, maximum=21),
@@ -5186,7 +5612,8 @@ CORE = Pack("core", (
                       "is read by its pixels for every expect text (P01_read; Tesseract, with one colour isolated, shaded "
                       "letters followed and the picture turned up to 40 degrees), then each read word must have letters "
                       "of at least min_letter_px (P02, default 1.4 % of the height) and WCAG contrast of at least "
-                      "min_contrast (P03, default 3) between its letters and the ground just past their edge. "
+                      "min_contrast (P03, default 3) between its letters and the ground just past their edge. A contrast that "
+                      "cannot be read says not_measured and names the text: it does not pass, so judge that text by eye. "
                       "Otherwise layout is an .svg frame (its rect and text elements; groups' "
                       "translate, scale, rotate and opacity are applied (a turned text is measured by the upright box holding it) "
                       "and sizes in px, pt, mm, cm and in are read; a skewed or mirrored group and a size in em or % are "
@@ -5208,7 +5635,7 @@ CORE = Pack("core", (
                       "of 24 px and more). background is the frame's colour under an SVG: a name (white, black) or six "
                       "hex digits without the # (default ffffff). Writes out/metrics.json with each problem's frame and text and a score "
                       "from 0 to 1.")),
-    cpu_row("measure.trace", image_label=("measure-trace", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=600, default_wall=120, max_files=1,
+    cpu_row("measure.trace", model_output=NO_MODEL, image_label=("measure-trace", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=600, default_wall=120, max_files=1,
             machines=CPU_ONLY, command=_ops_tools("measure_command"), declared=("out/metrics.json",),
             params={"trace": Param("input", required=True), "reference": Param("input", required=True),
                     "min_iou": Param("float", minimum=0.05, maximum=1), "max_delta_e": Param("float", minimum=0, maximum=100),
@@ -5217,7 +5644,7 @@ CORE = Pack("core", (
             est=estimate(1, "call", "design estimate: two JSON object logs compared frame by frame in plain Python"),
             guidance=("Scores what a program drew against what the golden program drew, from their object logs, not "
                       "their pixels: trace is the run's out/trace.json and reference the golden run's, each a "
-                      "render.trace.v1 log that blender.render, manim.render and web.capture write with trace: true "
+                      "render.trace.v1 log that blender.render and manim.render write with trace: true "
                       "({width, height, fps, up?, ground?, set?: {min, max}, frames: [{t, frame, camera?: {pos}, "
                       "elements: [{id, kind: text|box, type, text?, font_px?, box: [x, y, w, h] in pixels, color, "
                       "opacity?, world?, culled?}]}]}). Frames pair by time (min_frames of the reference's, default "
@@ -5235,7 +5662,7 @@ CORE = Pack("core", (
                       "picture) escapes it: pair this with measure.visual. measure.layout reads the same log for text "
                       "cut off, overlap, safe area, size and contrast. Writes out/metrics.json with each lane's precision, "
                       "recall and F1 and where each problem is.")),
-    cpu_row("measure.visual", image_label=("measure-visual", "v3"), state=READS, cacheable=True, seats=SEATS_FFMPEG, wall=1800, default_wall=300, max_files=2,
+    cpu_row("measure.visual", model_output=MODEL_DATA, image_label=("measure-visual", "v3"), state=READS, cacheable=True, seats=SEATS_FFMPEG, wall=1800, default_wall=300, max_files=2,
             command=_ops_tools("measure_command"), declared=("out/metrics.json", "out/heatmap.png"),
             params={"candidate": Param("argv", required=True), "reference": Param("argv", required=True),
                     "noise": Param("argv"), "ids": Param("argv"), "edited": Param("argv"), "lanes": Param("argv"),
@@ -5274,7 +5701,7 @@ CORE = Pack("core", (
                       "is a warning against its declared limit, else a reading. Writes out/metrics.json with per-frame "
                       "stats, the noise floor and changed pixels by object, and out/heatmap.png of the worst frame "
                       "(changed red, unexplained magenta).")),
-    cpu_row("measure.text_match", image_label=("pe-core", "s16-384"), state=READS, cacheable=True, seats=SEATS_HEAVY, wall=900, default_wall=180, max_files=1,
+    cpu_row("measure.text_match", model_output=MODEL_DATA, image_label=("pe-core", "s16-384"), state=READS, cacheable=True, seats=SEATS_HEAVY, wall=900, default_wall=180, max_files=1,
             machines=GPU_MACHINES, vram_gib=2.0,
             command=_ops_tools("measure_command"), declared=("out/metrics.json",),
             params={"candidate": Param("argv", required=True), "prompt": Param("argv", required=True),
@@ -5295,7 +5722,7 @@ CORE = Pack("core", (
                       "(default none) makes a low share a failed warning. Writes out/metrics.json with each frame's "
                       "cosine, share, typographic share and nearest text. A learned similarity is a weak judge: use it "
                       "as a minor reward term beside measured checks, never alone.")),
-    cpu_row("measure.audio_match", image_label=("clap", "general-fp16"), state=READS, cacheable=True, seats=SEATS_HEAVY, wall=900, default_wall=180, max_files=1,
+    cpu_row("measure.audio_match", model_output=MODEL_DATA, image_label=("clap", "general-fp16"), state=READS, cacheable=True, seats=SEATS_HEAVY, wall=900, default_wall=180, max_files=1,
             machines=GPU_MACHINES, vram_gib=1.0,
             command=_ops_tools("measure_command"), declared=("out/metrics.json",),
             params={"candidate": Param("argv", required=True), "prompt": Param("argv"), "reference": Param("argv"),
@@ -5335,7 +5762,7 @@ CORE = Pack("core", (
                       "FAD, and the model named. A learned similarity is a weak judge: use it as a minor reward term "
                       "beside measured checks (sound.measure), never alone.")),
     # -- physics: rows of start states stepped through one MJCF model, sampled, measured (worker/physics.py) ------
-    cpu_row("physics.batch", image_label=("mujoco-warp", "4-1-0"), state=DERIVED, wall=900, default_wall=300, max_files=room(4),
+    cpu_row("physics.batch", model_output=NO_MODEL, image_label=("mujoco-warp", "4-1-0"), state=DERIVED, wall=900, default_wall=300, max_files=room(4),
             machines=GPU_MACHINES, vram_gib=6.0,
             command=_ops_tools("physics_batch_command"), declared=_PHYSICS_OUTPUTS, params=_PHYSICS_RUN,
             est=estimate(3.4, "call", "estimate from a G4 measurement of the same steps, 8 Dec 2026: MuJoCo Warp 4.1 in "
@@ -5361,7 +5788,8 @@ CORE = Pack("core", (
                       "past its range (the largest, its joint and time, each joint past limit_tolerance, default 0.01 "
                       "rad or m); speed, the largest |qvel| and exploded (not finite, or past explode_above, default "
                       "100). report.json's stability judges every row: unstable when it diverged, exploded, went past "
-                      "a joint limit, sank a contact past penetration_tolerance (default 0.02 m) or, with strain measured, "
+                      "a joint limit, sank a contact past penetration_tolerance (default 0.02 m; MuJoCo's own contact is soft, so a thing landing "
+                      "at more than about 2.7 m/s sinks past it: give the geoms solref=\"0.004 1\" in the model) or, with strain measured, "
                       "stretched a flex edge more than 10 % past its rest length, with the stable "
                       "count and each unstable row's reasons; a robotics scene check asks for penetration, energy, "
                       "limits and speed. frames (1 to 16) renders that many samples, evenly spaced, of row frame_row "
@@ -5385,17 +5813,31 @@ CORE = Pack("core", (
                       "model's actuators) with weights (its weights.npz, W0 b0 ...) sets every row's ctrl from every "
                       "row's state each act_every steps (default 1), so many rollouts of one policy run at once; "
                       "physics.run steps the same policy row by row on CPU.")),
-    cpu_row("physics.run", state=DERIVED, wall=1800, default_wall=300, max_files=room(4), user_sized=True,
+    cpu_row("physics.run", model_output=NO_MODEL, state=DERIVED, wall=1800, default_wall=300, max_files=room(4), user_sized=True,
             command=_ops_tools("physics_run_command"), declared=_PHYSICS_OUTPUTS, params=_PHYSICS_RUN,
             est=estimate(10.0, "call", "design estimate: MuJoCo C steps a humanoid at tens of thousands of steps a "
                          "second a core, one row a thread on 16 vCPU"),
             guidance=("Steps one MuJoCo model (MJCF .xml) from a few start states on CPU with MuJoCo C (Apache-2.0): a "
-                      "single world, or up to 256 rows, one a thread, count x steps at most 20,000,000. Rows, steps, "
-                      "stride, measures and outputs are physics.batch's, in float64; it needs no GPU, no kernel cache and "
-                      "no determinism switch (each row steps alone, so the same call gives the same bits). A row whose "
-                      "contacts or constraints fill MuJoCo's arena fails the call PHYSICS_OVERFLOW. Use it to try a "
-                      "model before a sweep, and physics.batch for many rows.")),
-    cpu_row("physics.control", image_label=("robotics", "v1"), state=READS, seats=SEATS_LIGHT, wall=900, default_wall=120,
+                      "single world, or up to 256 rows, one a thread, count x steps at most 20,000,000. steps is how many of the "
+                      "model's own timesteps; stride keeps every stride-th state (default steps/100). rows is a .json "
+                      "{\"rows\": [{\"id\": \"lift\", \"ctrl\": [0.47, -0.1, 0.012]}, ...]}: one row is one run; ctrl has one "
+                      "number an actuator, in the order of the model's <actuator>; qpos and qvel set the whole start state; "
+                      "what a row leaves out is the model's (keyframe, default its first). Without rows, count runs start with "
+                      "seeded noise (qpos_noise, qvel_noise, seed). ctrl is held for the whole run: for a smooth move give a "
+                      "position actuator timeconst (0.6 s, say) and the target as ctrl. For controls that change, use "
+                      "robot.move (a real arm's job as a list of steps) or physics.control (one call an interval). policy is "
+                      "only for a trained or linear controller: a policy.json {\"kind\": \"mlp\" or \"linear\", \"act_dim\": number "
+                      "of actuators, \"obs\": [\"qpos\", \"qvel\"], \"hidden\": [64, 64]} with weights (an .npz of W0, b0, W1, ...) "
+                      "sets ctrl from the state every act_every steps (default 1). measures: upright and displacement (both "
+                      "default) of body, energy, penetration, contacts, strain (cloth and rope), limits, speed. frames (1 to 16) "
+                      "draws row frame_row from cameras at frame_size into out/frames/; export_row writes a row's caches. Writes "
+                      "out/rows.npz, out/measures.json, out/report.json and out/metrics.json: read its verdict, since a call "
+                      "that succeeded can hold a run that failed (a contact deeper than penetration_tolerance, default 0.02 m, "
+                      "a thread stretched past 10 %). A row that fills MuJoCo's arena fails the call PHYSICS_OVERFLOW. The same "
+                      "call gives the same bits. A whole example that ran, an arm lifting a cup under a falling cloth, with the "
+                      "contact settings that keep the elbow out of the cloth: "
+                      "skills/render-box-game-engines-physics/examples/arm-cup-cloth/README.md.")),
+    cpu_row("physics.control", model_output=NO_MODEL, image_label=("robotics", "v1"), state=READS, seats=SEATS_LIGHT, wall=900, default_wall=120,
             max_files=room(4), command=_ops_tools("physics_control_command"), declared=("out/obs.json", "out/"),
             params=_PHYSICS_CONTROL,
             est=estimate(1.0, "call", "design estimate: MuJoCo C steps a 2-link arm and a box thousands of steps a "
@@ -5438,9 +5880,10 @@ CORE = Pack("core", (
                       "equality_off switch the model's named equality constraints, to attach and release a weld; the "
                       "answer lists every mocap pose and equality switch, and a reset restores the model's own.")),
     # A policy in the loop of a robot environment package (worker/env_rollout.py over worker/rbenv.py; MuJoCo C).
-    cpu_row("env.rollout", image_label=("envrollout", "v1"), state=READS, seats=SEATS_LIGHT, wall=3600, default_wall=300,
+    cpu_row("env.rollout", model_output=NO_MODEL, image_label=("envrollout", "v1"), state=READS, seats=SEATS_LIGHT, wall=3600, default_wall=300,
             max_files=room(4), command=_ops_tools("env_rollout_command"),
-            declared=("out/metrics.json", "out/rollouts.npz", "out/report.json", "out/poses.json"),
+            **_files(("out/metrics.json", "out/rollouts.npz", "out/report.json", "out/poses.json"),
+                     {"out/poses.json": lambda p: p.get("poses")}),
             params={"package": Param("input", required=True), "policy": Param("input", required=True),
                     "poses": Param("bool"), "weights": Param("input"), "randomize": Param("input"),
                     "min_success_rate": Param("float", minimum=0, maximum=1),
@@ -5459,7 +5902,9 @@ CORE = Pack("core", (
                       "act_dim, hidden, activation: tanh, obs_norm: {mean, std} or null, act_scale}) with its "
                       "weights.npz as weights (W0, b0, W1, b1, ..., each W [in, out]; the action is tanh of the last "
                       "layer times act_scale; pd_targets holds targets [row, action] and an optional hz, and no "
-                      "weights). Episodes are rows "
+                      "weights), or a controller without training: kind zero, random, steps (a scripted hand), route (a maze) or "
+                      "sampling (a planner), which read the simulator's state (package-form.md of the skill "
+                      "render-box-benchmark-environments). Episodes are rows "
                       "of the package's frozen list hidden/episodes.npz (episodes, default every row) or count new "
                       "resets drawn from seed; up to 256 a call. Each episode runs to success (when eval.json says "
                       "end_on_success), to the horizon, or until the state diverges. out/metrics.json gives "
@@ -5486,7 +5931,7 @@ CORE = Pack("core", (
                       "reset, the world pose [x, y, z, qw, qx, qy, qz] of every named body and site and of robot_base, for "
                       "writers of episode files.")),
     # A small policy trained on CPU for one environment package (worker/policy_train.py; NumPy beside MuJoCo C).
-    cpu_row("policy.train", image_label=("policytrain", "v1"), state=DERIVED, seats=SEATS_LIGHT, wall=3600, default_wall=600,
+    cpu_row("policy.train", model_output=NO_MODEL, image_label=("policytrain", "v1"), state=DERIVED, seats=SEATS_LIGHT, wall=3600, default_wall=600,
             max_files=room(3), command=_ops_tools("policy_train_command"),
             declared=("out/policy.json", "out/weights.npz", "out/training.json"),
             params={"package": Param("input", required=True), "method": Param("enum", choices=("clone", "search")),
@@ -5529,7 +5974,7 @@ CORE = Pack("core", (
                       "steps a search.")),
     # What sensors would report: the model's sensors under a seeded noise, bias, delay and loss model, and a lidar
     # of rays cast with MuJoCo's own ray caster (worker/sensor_sim.py; MuJoCo C).
-    cpu_row("sensor.simulate", image_label=("sensordata", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=900,
+    cpu_row("sensor.simulate", model_output=NO_MODEL, image_label=("sensordata", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=900,
             default_wall=120, max_files=room(4), command=_ops_tools("sensor_simulate_command"), encodes=False,
             declared=("out/sensors.npz", "out/sensors.json"),
             params={"model": Param("input", required=True), "trace": Param("input"),
@@ -5566,7 +6011,7 @@ CORE = Pack("core", (
                       "are dataset.labels.")),
     # A labelled picture set from one model: masks, boxes, depth and poses by ray casting, in COCO, YOLO and BOP
     # (worker/dataset_labels.py; MuJoCo C, its renderer for the colour picture).
-    cpu_row("dataset.labels", image_label=("sensordata", "v1"), state=FILES, cacheable=True, seats=SEATS_HEAVY, wall=1800,
+    cpu_row("dataset.labels", model_output=NO_MODEL, image_label=("sensordata", "v1"), state=FILES, cacheable=True, seats=SEATS_HEAVY, wall=1800,
             default_wall=300, max_files=room(4), command=_ops_tools("dataset_labels_command"), encodes=False,
             declared=("out/dataset.zip", "out/labels.json", "out/recipe.json"),
             params={"model": Param("input", required=True), "trace": Param("input"),
@@ -5606,7 +6051,7 @@ CORE = Pack("core", (
                       "machine; the colour pictures are the machine's renderer's. Geoms in groups 3 to 5 are not "
                       "drawn and not labelled. Up to 1,024 pictures and 64 objects a call.")),
     # Robot logs and outside datasets (worker/robot_logs.py in the tool venv: NumPy, h5py, pyarrow; standard library parsers).
-    cpu_row("log.read", image_label=("robotdata", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=1800,
+    cpu_row("log.read", model_output=NO_MODEL, image_label=("robotdata", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=1800,
             default_wall=300, max_files=room(2), command=_ops_tools("log_read_command"),
             declared=("out/series/", "out/topics.json", "out/report.json"),
             params={"log": Param("input", required=True), "topics": Param("argv"),
@@ -5622,9 +6067,10 @@ CORE = Pack("core", (
                       "out/series/<topic>.csv (t in seconds of log time, then the fields), out/topics.json (type, "
                       "encoding, messages, first and last time, mean rate, fields, dropped) and out/report.json with "
                       "output_hash. A ROS 2 .db3 bag is refused: convert it to MCAP first.")),
-    cpu_row("log.write", image_label=("robotdata", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=1800,
+    cpu_row("log.write", model_output=NO_MODEL, image_label=("robotdata", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=1800,
             default_wall=300, max_files=room(2), command=_ops_tools("log_write_command"),
-            declared=("out/log.mcap", "out/log.hdf5", "out/report.json"),
+            **_files(("out/log.mcap", "out/log.hdf5", "out/report.json"),
+                     {"out/log.mcap": lambda p: p.get("form", "mcap") == "mcap", "out/log.hdf5": lambda p: p.get("form") == "hdf5"}),
             params={"record": Param("input", required=True), "form": Param("enum", choices=("mcap", "hdf5")),
                     "hz": Param("float", minimum=0.001, maximum=100_000)},
             est=estimate(2.0, "call", "design estimate, not a live call: one JSON message per array and control step, "
@@ -5636,7 +6082,7 @@ CORE = Pack("core", (
                       "episode's end, log time (step + episode offset) / hz (default 20); Foxglove and the mcap tools "
                       "open it and log.read reads it back. form hdf5 writes every array to out/log.hdf5. "
                       "out/report.json gives the file's sha256, episodes and messages.")),
-    cpu_row("dataset.read", image_label=("robotdata", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=1800,
+    cpu_row("dataset.read", model_output=NO_MODEL, image_label=("robotdata", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=1800,
             default_wall=300, max_files=room(2), command=_ops_tools("dataset_read_command"),
             declared=("out/rollouts.npz", "out/report.json"),
             params={"dataset": Param("input", required=True),
@@ -5658,7 +6104,7 @@ CORE = Pack("core", (
                       "refused by name.")),
     # A scientific dataset to arrays (worker/data_read.py: SciPy for NetCDF classic, h5py for HDF5 and NetCDF-4, DICOM
     # and GeoTIFF read with the standard library and numpy).
-    cpu_row("data.read", image_label=("robotdata", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=1800,
+    cpu_row("data.read", model_output=NO_MODEL, image_label=("robotdata", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=1800,
             default_wall=300, max_files=room(2), command=_ops_tools("data_read_command"),
             declared=("out/arrays.npz", "out/data.json"),
             params={"data": Param("input", required=True), "variables": Param("argv"),
@@ -5685,7 +6131,7 @@ CORE = Pack("core", (
                       "chart, a volume or an animation. Not for a robot demonstration dataset: use dataset.read; not for "
                       "elevation to build a landscape: use procgen.terrain with dem.")),
     # Reinforcement learning on CPU in a robot environment package (worker/policy_rl.py over worker/rbenv.py; NumPy, MuJoCo C).
-    cpu_row("rl.train", image_label=("envrollout", "v1"), state=READS, seats=SEATS_LIGHT, wall=3600, default_wall=900,
+    cpu_row("rl.train", model_output=NO_MODEL, image_label=("envrollout", "v1"), state=READS, seats=SEATS_LIGHT, wall=3600, default_wall=900,
             max_files=room(1), command=_ops_tools("rl_train_command"),
             declared=("out/policy.json", "out/weights.npz", "out/training.json"),
             params={"package": Param("input", required=True), "algorithm": Param("enum", choices=("ppo", "sac")),
@@ -5711,7 +6157,7 @@ CORE = Pack("core", (
                       "out/training.json: the mean return of the deterministic policy on eval_episodes (5) fixed resets "
                       "before training and after each round, start_return, final_return, output_hash.")),
     # Pictures for datasets and a picture-and-action-chunk policy (worker/robot_pictures.py; MuJoCo renderer, NumPy).
-    cpu_row("policy.export", image_label=("policyexport", "v1"), state=DERIVED, seats=SEATS_LIGHT,
+    cpu_row("policy.export", model_output=NO_MODEL, image_label=("policyexport", "v1"), state=DERIVED, seats=SEATS_LIGHT,
             wall=600, default_wall=120, max_files=room(1), command=_ops_tools("policy_export_command"),
             declared=("out/policy.onnx", "out/export.json", "out/metrics.json", "out/report.json"), params=_POLICY_EXPORT,
             est=estimate(3.0, "call", "design estimate, not a live call: the graph is a few kilobytes written in "
@@ -5731,9 +6177,12 @@ CORE = Pack("core", (
                       "differences and times), out/metrics.json (studio.report.v1) and out/report.json. Before a "
                       "robot: env.rollout with randomize for the policy's survival over the parameter ranges, then "
                       "this export.")),
-    cpu_row("dataset.render", image_label=("envrollout", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT,
+    cpu_row("dataset.render", model_output=NO_MODEL, image_label=("envrollout", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT,
             wall=1800, default_wall=300, max_files=room(3), command=_ops_tools("dataset_render_command"),
-            declared=("out/record.npz", "out/images.npz", "out/masks.npz", "out/sheet.png", "out/report.json"),
+            **_files(("out/record.npz", "out/images.npz", "out/masks.npz", "out/sheet.png", "out/report.json"),
+                     {"out/record.npz": lambda p: "record" in p and "env" not in p,   # env draws a record as points
+                      "out/images.npz": lambda p: "record" not in p or "env" in p,
+                      "out/masks.npz": lambda p: "points" in p or "env" in p}),
             params={"record": Param("input"), "model": Param("input"), "env": Param("input"), "camera_name": Param("id"),
                     "points": Param("input"), "camera": Param("input"), "field": Param("input"),
                     "width": Param("int", minimum=8, maximum=512), "height": Param("int", minimum=8, maximum=512),
@@ -5753,7 +6202,7 @@ CORE = Pack("core", (
                       "recorded state back and its bodies are drawn as points. params.field (field.npz: field [frame, rows, cols], heat, waves, concentration): one "
                       "viridis scale fixed over the run. width (128), height (96), stride (1), episodes. Also "
                       "out/sheet.png (up to 16 pictures) and out/report.json with output_hash.")),
-    cpu_row("policy.chunks", image_label=("envrollout", "v1"), state=READS, seats=SEATS_LIGHT, wall=3600,
+    cpu_row("policy.chunks", model_output=NO_MODEL, image_label=("envrollout", "v1"), state=READS, seats=SEATS_LIGHT, wall=3600,
             default_wall=900, max_files=room(1), command=_ops_tools("policy_chunks_command"),
             declared=("out/policy.json", "out/weights.npz", "out/training.json"),
             params={"record": Param("input", required=True), "chunk": Param("int", minimum=1, maximum=128),
@@ -5776,9 +6225,10 @@ CORE = Pack("core", (
                       "chunks covering a step), out/weights.npz and out/training.json (loss curve, start_loss, "
                       "final_loss, heldout_loss, output_hash).")),
     # Labels from positions, a state filter and an FMU export (worker/robot_tools.py; NumPy, MuJoCo for model labels).
-    cpu_row("labels.points", image_label=("envrollout", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=1800,
+    cpu_row("labels.points", model_output=NO_MODEL, image_label=("envrollout", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=1800,
             default_wall=300, max_files=room(3), command=_ops_tools("labels_points_command"),
-            declared=("out/labels.json", "out/tracks.txt", "out/heightmap.npz", "out/report.json"),
+            **_files(("out/labels.json", "out/tracks.txt", "out/heightmap.npz", "out/report.json"),
+                     {"out/heightmap.npz": lambda p: p.get("grid")}),
             params={"points": Param("input"), "model": Param("input"), "states": Param("input"),
                     "camera": Param("input", required=True), "grid": Param("numbers", minimum=-100_000, maximum=100_000, max_items=5),
                     "particle_volume": Param("float", minimum=0, maximum=1e6), "sites": Param("argv")},
@@ -5794,7 +6244,7 @@ CORE = Pack("core", (
                       "spread otherwise) with the 2D box around its projection; out/tracks.txt is MOT format with the "
                       "group's id in every frame; grid [x0, y0, x1, y1, cell] adds out/heightmap.npz (rays down on a "
                       "model, the highest point a cell otherwise); particle_volume adds each group's volume.")),
-    cpu_row("filter.state", image_label=("robotdata", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=900,
+    cpu_row("filter.state", model_output=NO_MODEL, image_label=("robotdata", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=900,
             default_wall=120, max_files=room(1), command=_ops_tools("filter_state_command"),
             declared=("out/filtered.csv", "out/report.json"),
             params={"series": Param("input", required=True),
@@ -5811,7 +6261,7 @@ CORE = Pack("core", (
                       "the x and y columns where a row has them (r_position, their variance). Writes out/filtered.csv and "
                       "out/report.json: innovation RMS and mean normalised innovation squared against its expected "
                       "value, the check that the noise settings fit the data.")),
-    cpu_row("export.fmu", image_label=("robotdata", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=600,
+    cpu_row("export.fmu", model_output=NO_MODEL, image_label=("robotdata", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=600,
             default_wall=120, max_files=room(1), command=_ops_tools("export_fmu_command"),
             declared=("out/model.fmu", "out/reference.csv", "out/report.json"),
             params={"model": Param("input", required=True), "name": Param("id"), "steps": Param("int", minimum=1, maximum=1_000_000)},
@@ -5824,7 +6274,7 @@ CORE = Pack("core", (
                       "out/reference.csv is the same model's response to a unit step on every input for steps (100) "
                       "steps, to check the FMU against; out/report.json gives the GUID and sha256.")),
     # Demonstrations by a scripted expert in a robot environment package (worker/demo_generate.py over worker/rbenv.py).
-    cpu_row("demo.generate", image_label=("envrollout", "v1"), state=READS, seats=SEATS_LIGHT, wall=3600,
+    cpu_row("demo.generate", model_output=NO_MODEL, image_label=("envrollout", "v1"), state=READS, seats=SEATS_LIGHT, wall=3600,
             default_wall=600, max_files=room(2), command=_ops_tools("demo_generate_command"),
             declared=("out/rollouts.npz", "out/metrics.json", "out/report.json"),
             params={"package": Param("input", required=True), "expert": Param("enum", choices=("plan", "waypoints")),
@@ -5855,7 +6305,7 @@ CORE = Pack("core", (
                       "the actions with env.rollout, write robomimic, LeRobot, Minari or RLDS with the demonstration "
                       "writers, clone with policy.train), out/metrics.json (the expert's success rate over every "
                       "episode tried with its Wilson 95% interval, kept) and out/report.json with output_hash.")),
-    cpu_row("physics.measure", state=READS, wall=900, default_wall=120, max_files=room(4),
+    cpu_row("physics.measure", model_output=NO_MODEL, state=READS, wall=900, default_wall=120, max_files=room(4),
             command=_ops_tools("physics_measure_command"), declared=("out/measures.json", "out/report.json", "out/"),
             params={"model": Param("input", required=True), "trace": Param("input", required=True),
                     "measures": Param("argv"), "body": Param("id"), "fallen_below": Param("float", minimum=-1000, maximum=1000),
@@ -5877,7 +6327,7 @@ CORE = Pack("core", (
                       "caches. Writes out/measures.json and out/report.json.")),
     # -- cloth, hair and crowds as caches previs and matte load; fitting a model to a motion (worker/hair.py,
     # worker/crowd.py, worker/physics_fit.py; the caches' forms are worker/sim_cache.py's) ---------------------------
-    cpu_row("hair.batch", image_label=("simlayers", "v1"), state=DERIVED, wall=900, default_wall=300, max_files=room(1), machines=GPU_MACHINES, vram_gib=2.0,
+    cpu_row("hair.batch", model_output=NO_MODEL, image_label=("simlayers", "v1"), state=DERIVED, wall=900, default_wall=300, max_files=room(1), machines=GPU_MACHINES, vram_gib=2.0,
             command=_ops_tools("hair_batch_command"), declared=_SIM_OUTPUTS, params=_HAIR_BATCH,
             est=estimate(5.0, "call", "design estimate: one Warp thread a strand, 2,000 strands of 13 particles x 6 "
                          "iterations a step is well under a millisecond a step on a G4 or L4; the CPU fallback ran 3 "
@@ -5898,7 +6348,7 @@ CORE = Pack("core", (
                       "[row, sample, particle, xyz]), out/measures.json, out/report.json and, after a compile, "
                       "out/kernel_cache.tar to name as kernel_cache next time. Rows that do not fit in GPU memory fail "
                       "the call PHYSICS_OVERFLOW.")),
-    cpu_row("crowd.run", image_label=("simlayers", "v1"), state=DERIVED, wall=1800, default_wall=300, max_files=room(1),
+    cpu_row("crowd.run", model_output=NO_MODEL, image_label=("simlayers", "v1"), state=DERIVED, wall=1800, default_wall=300, max_files=room(1),
             command=_ops_tools("crowd_run_command"), declared=_SIM_OUTPUTS, params=_CROWD_RUN,
             est=estimate(10.0, "call", "estimate from a Mac run, 8 Dec 2026: 600 agents x 300 steps in about 2 s in NumPy; a "
                          "step costs about the agent count (a uniform grid finds the neighbours)"),
@@ -5921,7 +6371,7 @@ CORE = Pack("core", (
                       "export_row writes that row's out/cache/tracks.json (render.tracks.v1: each agent's position "
                       "and yaw a sample, group, variant and radius) for previs and matte to place a figure along each "
                       "track. Writes out/rows.npz, out/measures.json and out/report.json. Repeats to the bit.")),
-    cpu_row("vehicle.run", image_label=("simlayers", "v1"), state=DERIVED, wall=1800, default_wall=300, max_files=room(1),
+    cpu_row("vehicle.run", model_output=NO_MODEL, image_label=("simlayers", "v1"), state=DERIVED, wall=1800, default_wall=300, max_files=room(1),
             command=_ops_tools("vehicle_run_command"), declared=_SIM_OUTPUTS, params=_VEHICLE_RUN,
             est=estimate(10.0, "call", "estimate from a Mac run, 14 Dec 2026: a car lap of 6,000 steps in 0.4 s with pure "
                          "pursuit and 5 s with the MPC, a boat or a drone of 3,000 steps in about 0.3 s, in NumPy"),
@@ -5959,7 +6409,7 @@ CORE = Pack("core", (
                       "export_row writes out/cache/tracks.json (render.tracks.v1: the vehicle and each car) for previs. "
                       "Writes out/rows.npz (state [row, sample, x y z roll pitch yaw speed], reference, traffic, values), "
                       "out/measures.json and out/report.json. Repeats to the bit.")),
-    cpu_row("plan.motion", image_label=("simlayers", "v1"), state=DERIVED, wall=1800, default_wall=300, max_files=room(5),
+    cpu_row("plan.motion", model_output=NO_MODEL, image_label=("simlayers", "v1"), state=DERIVED, wall=1800, default_wall=300, max_files=room(5),
             command=_ops_tools("plan_motion_command"),
             declared=("out/metrics.json", "out/"),
             params=_PLAN_MOTION,
@@ -6005,7 +6455,7 @@ CORE = Pack("core", (
                       "constraint_error_max, zmp_error_max_m, zmp_margin_min_m, ik_residual_max_m). "
                       "An endpoint in collision fails PLAN_ENDPOINT_IN_COLLISION and an unreachable goal_site "
                       "PLAN_GOAL_UNREACHABLE. Repeats to the bit by seed.")),
-    cpu_row("nav.map", image_label=("simlayers", "v1"), state=DERIVED, wall=1800, default_wall=300, max_files=room(5),
+    cpu_row("nav.map", model_output=NO_MODEL, image_label=("simlayers", "v1"), state=DERIVED, wall=1800, default_wall=300, max_files=room(5),
             command=_ops_tools("nav_map_command"),
             declared=("out/metrics.json", "out/"),
             params=_NAV_MAP,
@@ -6025,7 +6475,7 @@ CORE = Pack("core", (
                       "from a point cloud or an orthophoto, with mask boxes over moving traffic): painted marks, "
                       "dashes chained into lines, a cubic along each, and a centreline between neighbours a lane width "
                       "apart, in out/lanes.json; with truth_centers it scores center_error_mean_m.")),
-    cpu_row("crowd.flow", image_label=("simlayers", "v1"), state=DERIVED, wall=900, default_wall=120, max_files=room(3),
+    cpu_row("crowd.flow", model_output=NO_MODEL, image_label=("simlayers", "v1"), state=DERIVED, wall=900, default_wall=120, max_files=room(3),
             command=_ops_tools("crowd_flow_command"), declared=("out/metrics.json", "out/"),
             params=_CROWD_FLOW,
             est=estimate(2.0, "call", "estimate from a Mac run, 14 Dec 2026: a 6 m wall with a door in 1 ms; 60 agents over "
@@ -6039,7 +6489,7 @@ CORE = Pack("core", (
                       "speed and density pairs a zone for a fundamental diagram, and wall_clearance_min_m: a centre "
                       "closer than half a radius to a wall went through it). Writes out/flow.json and "
                       "out/metrics.json with pass (peak density under density_max, no agent through a wall).")),
-    cpu_row("orbit.run", image_label=("simlayers", "v1"), state=DERIVED, wall=1800, default_wall=300, max_files=room(1),
+    cpu_row("orbit.run", model_output=NO_MODEL, image_label=("simlayers", "v1"), state=DERIVED, wall=1800, default_wall=300, max_files=room(1),
             command=_ops_tools("orbit_run_command"), declared=_SIM_OUTPUTS, params=_ORBIT_RUN,
             est=estimate(10.0, "call", "estimate from a Mac run, 14 Dec 2026: one satellite orbit of 2,000 leapfrog steps in "
                          "well under a second in NumPy; a step costs about the square of the body count"),
@@ -6059,7 +6509,7 @@ CORE = Pack("core", (
                       "export_scale) for previs and matte to place each body along its track. Writes out/rows.npz "
                       "(positions and velocities [row, sample, body, xyz]), out/measures.json and out/report.json. "
                       "Repeats to the bit.")),
-    cpu_row("heat.grid", image_label=("simlayers", "v1"), state=DERIVED, wall=1800, default_wall=300, max_files=room(1),
+    cpu_row("heat.grid", model_output=NO_MODEL, image_label=("simlayers", "v1"), state=DERIVED, wall=1800, default_wall=300, max_files=room(1),
             command=_ops_tools("heat_grid_command"),
             declared=("out/rows.npz", "out/measures.json", "out/report.json", "out/frames/"), params=_HEAT_GRID,
             est=estimate(10.0, "call", "estimate from a Mac run, 14 Dec 2026: a 20 x 20 aluminium plate for a minute in two "
@@ -6077,9 +6527,10 @@ CORE = Pack("core", (
                       "energy_balance_rel, steady_at_s, probe_final, diverged. frames writes out/frames/frame_NNN.png "
                       "(the slice plane of export_row on one colour scale with its bar and clock) for an explainer or "
                       "a page. Writes out/rows.npz (probe curves and the field), out/measures.json, out/report.json.")),
-    cpu_row("line.flow", image_label=("simlayers", "v1"), state=DERIVED, wall=900, default_wall=120, max_files=room(1),
+    cpu_row("line.flow", model_output=NO_MODEL, image_label=("simlayers", "v1"), state=DERIVED, wall=900, default_wall=120, max_files=room(1),
             command=_ops_tools("line_flow_command"),
-            declared=("out/rows.npz", "out/measures.json", "out/report.json", "out/events.json"), params=_LINE_FLOW,
+            **_files(("out/rows.npz", "out/measures.json", "out/report.json", "out/events.json"),
+                     {"out/events.json": lambda p: p.get("export_row") is not None}), params=_LINE_FLOW,
             est=estimate(5.0, "call", "estimate from a Mac run, 14 Dec 2026: a three-station line over a ten-hour shift in "
                          "well under a second; a run costs about the items made times the stations"),
             guidance=("Runs a serial production or warehouse line over a shift by discrete events: stations with "
@@ -6093,7 +6544,7 @@ CORE = Pack("core", (
                       "and queue_mean. export_row writes out/events.json (each item's start and end at each station) "
                       "for a Gantt chart, a page or a film. Physics of the cell (arms, cartons on the belt) stays in "
                       "physics.run; this op answers throughput over a shift.")),
-    cpu_row("orbit.transfer", image_label=("simlayers", "v1"), state=DERIVED, wall=600, default_wall=120, max_files=room(1),
+    cpu_row("orbit.transfer", model_output=NO_MODEL, image_label=("simlayers", "v1"), state=DERIVED, wall=600, default_wall=120, max_files=room(1),
             command=_ops_tools("orbit_transfer_command"),
             declared=("out/orbit.json", "out/transfer.json", "out/report.json"), params=_ORBIT_TRANSFER,
             est=estimate(2.0, "call", "estimate: one Lambert solve per flight time by bisection, milliseconds each"),
@@ -6107,7 +6558,7 @@ CORE = Pack("core", (
                       "the burns appended, for orbit.run to check the plan in the full system), out/transfer.json "
                       "(dv1, dv2, dv_total_mps, the transfer's a_m and e, miss_two_body_m, the scan) and "
                       "out/report.json. Positions 0 or 180 degrees apart fail by name: shift depart or tof.")),
-    cpu_row("orbit.tle", image_label=("simlayers", "v1"), state=DERIVED, wall=600, default_wall=120, max_files=room(1),
+    cpu_row("orbit.tle", model_output=NO_MODEL, image_label=("simlayers", "v1"), state=DERIVED, wall=600, default_wall=120, max_files=room(1),
             command=_ops_tools("orbit_tle_command"),
             declared=("out/orbit.json", "out/states.json", "out/report.json"), params=_ORBIT_TLE,
             est=estimate(2.0, "call", "estimate: SGP4 is microseconds a satellite; a 2,000-satellite file in well under a second"),
@@ -6119,7 +6570,7 @@ CORE = Pack("core", (
                       "out/states.json (each satellite's elements age in days and SGP4 error code; a rejected one is "
                       "named) and out/report.json. orbit.run then models Earth as a point mass: trust it for hours, "
                       "not weeks (no drag, J2 or Moon).")),
-    cpu_row("mjcf.conveyor", image_label=("simlayers", "v1"), state=DERIVED, wall=300, default_wall=120, max_files=room(1),
+    cpu_row("mjcf.conveyor", model_output=NO_MODEL, image_label=("simlayers", "v1"), state=DERIVED, wall=300, default_wall=120, max_files=room(1),
             command=_ops_tools("mjcf_conveyor_command"),
             declared=("out/conveyor.xml", "out/conveyor.json", "out/report.json"), params=_MJCF_CONVEYOR,
             est=estimate(1.0, "call", "estimate: writes one MJCF file, milliseconds"),
@@ -6131,7 +6582,7 @@ CORE = Pack("core", (
                       "share a scene. Writes out/conveyor.xml to include in physics.compose or a model, "
                       "out/conveyor.json (rollers, surface speed, top height, start, end, direction) and "
                       "out/report.json.")),
-    cpu_row("measure.clearance", image_label=("simlayers", "v1"), state=DERIVED, wall=900, default_wall=120, max_files=room(1),
+    cpu_row("measure.clearance", model_output=NO_MODEL, image_label=("simlayers", "v1"), state=DERIVED, wall=900, default_wall=120, max_files=room(1),
             command=_ops_tools("measure_clearance_command"),
             declared=("out/clearance.json", "out/metrics.json", "out/report.json"), params=_MEASURE_CLEARANCE,
             est=estimate(5.0, "call", "estimate: a geom-pair distance per pair per sample; a thousand samples of a few "
@@ -6145,7 +6596,7 @@ CORE = Pack("core", (
                       "body is inside and the first time. clear, the blocker, is true when no pair goes below min_m "
                       "and no zone is entered. Writes out/clearance.json (the distance series), out/metrics.json, "
                       "out/report.json.")),
-    cpu_row("fracture.crack", image_label=("simlayers", "v1"), state=DERIVED, wall=1800, default_wall=300, max_files=room(1),
+    cpu_row("fracture.crack", model_output=NO_MODEL, image_label=("simlayers", "v1"), state=DERIVED, wall=1800, default_wall=300, max_files=room(1),
             command=_ops_tools("fracture_crack_command"),
             declared=("out/crack.npz", "out/crack.json", "out/report.json"), params=_FRACTURE_CRACK,
             est=estimate(30.0, "call", "estimate: a 2,500-point plate over 600 steps in about 3 s on one core; time grows "
@@ -6162,7 +6613,7 @@ CORE = Pack("core", (
                       "out/crack.json (per solve the crack length, first break, path, pieces, peak grip force and, "
                       "for a notched pull, the Griffith stress beside the measured one), out/frames/*.png and "
                       "out/report.json. Film-grade and study-grade 2D; a 3D shatter uses mesh.fracture.")),
-    cpu_row("mesh.explode", image_label=("simlayers", "v1"), state=DERIVED, wall=600, default_wall=120, max_files=room(1),
+    cpu_row("mesh.explode", model_output=NO_MODEL, image_label=("simlayers", "v1"), state=DERIVED, wall=600, default_wall=120, max_files=room(1),
             command=_ops_tools("mesh_explode_command"),
             declared=("out/exploded.obj", "out/explode.json", "out/report.json"), params=_MESH_EXPLODE,
             est=estimate(2.0, "call", "estimate: one pass over the triangles, plus a cut and ear clipping per part"),
@@ -6183,7 +6634,7 @@ CORE = Pack("core", (
                       "and whether it clears. Best for an exploded-view or assembly film of a product or "
                       "mechanism. Not for proving parts never pass through each other on the way: use "
                       "measure.clearance on the frames.")),
-    cpu_row("thermal.register", image_label=("simlayers", "v1"), state=DERIVED, wall=900, default_wall=120, max_files=room(1),
+    cpu_row("thermal.register", model_output=NO_MODEL, image_label=("simlayers", "v1"), state=DERIVED, wall=900, default_wall=120, max_files=room(1),
             command=_ops_tools("thermal_register_command"),
             declared=("out/registered.npz", "out/metrics.json", "out/report.json"), params=_THERMAL_REGISTER,
             est=estimate(5.0, "call", "estimate: a homography and a bilinear sample of every grid cell a frame; a "
@@ -6197,7 +6648,7 @@ CORE = Pack("core", (
                       "largest difference a frame in kelvin, the whole clip's RMS, a gain and offset that show an "
                       "emissivity or calibration error, the marks' reprojection error), out/frames/*.png and "
                       "out/report.json.")),
-    cpu_row("measure.dynamics", image_label=("simlayers", "v1"), state=DERIVED, wall=900, default_wall=120, max_files=room(1),
+    cpu_row("measure.dynamics", model_output=NO_MODEL, image_label=("simlayers", "v1"), state=DERIVED, wall=900, default_wall=120, max_files=room(1),
             command=_ops_tools("measure_dynamics_command"),
             declared=("out/dynamics.npz", "out/metrics.json", "out/report.json"), params=_MEASURE_DYNAMICS,
             est=estimate(5.0, "call", "estimate: one MuJoCo inverse-dynamics pass per recorded sample, well under a second "
@@ -6213,7 +6664,7 @@ CORE = Pack("core", (
                       "sample (cross_check: max_gap_Nm, relative_gap, agree within 1e-3; free and ball joints are "
                       "skipped with the reason). Writes out/dynamics.npz (torque, power, "
                       "contact and base series), out/metrics.json, out/report.json.")),
-    cpu_row("track.ground", image_label=("simlayers", "v1"), state=DERIVED, wall=600, default_wall=120, max_files=room(1),
+    cpu_row("track.ground", model_output=NO_MODEL, image_label=("simlayers", "v1"), state=DERIVED, wall=600, default_wall=120, max_files=room(1),
             command=_ops_tools("track_ground_command"),
             declared=("out/cache/tracks.json", "out/metrics.json", "out/report.json"), params=_TRACK_GROUND,
             est=estimate(2.0, "call", "estimate: a homography and a pass over the tracked people, under a second"),
@@ -6227,7 +6678,7 @@ CORE = Pack("core", (
                       "out/cache/tracks.json (render.tracks.v1, group people, yaw along the walk) for crowd.run, "
                       "previs and matte, and out/metrics.json (reprojection_rms_m, per person speed, distance, "
                       "filled_share).")),
-    cpu_row("video.tag_poses", image_label=("real2sim", "v1"), state=DERIVED, wall=900, default_wall=180, max_files=room(1),
+    cpu_row("video.tag_poses", model_output=NO_MODEL, image_label=("real2sim", "v1"), state=DERIVED, wall=900, default_wall=180, max_files=room(1),
             command=_ops_tools("video_tag_poses_command"),
             declared=("out/cache/tracks.json", "out/tags.json", "out/report.json"), params=_TAG_POSES,
             est=estimate(20.0, "call", "estimate: AprilTag detection and a square PnP per frame, about 50 ms a frame "
@@ -6240,15 +6691,17 @@ CORE = Pack("core", (
                       "and measures each pair's relative angle and distance per frame: a hinge's angle series, a "
                       "slide's travel. Writes out/cache/tracks.json (render.tracks.v1, one track per tag), "
                       "out/tags.json (seen_share, reprojection_px_median, pair series and ranges), out/report.json.")),
-    cpu_row("mesh.fracture", image_label=("simlayers", "v1"), state=DERIVED, wall=900, default_wall=120, max_files=room(1),
+    cpu_row("mesh.fracture", model_output=NO_MODEL, image_label=("simlayers", "v1"), state=DERIVED, wall=900, default_wall=120, max_files=FRACTURE_FILES,
             command=_ops_tools("mesh_fracture_command"),
             declared=("out/fracture.xml", "out/pieces.json", "out/report.json", "out/pieces/"), params=_MESH_FRACTURE,
             est=estimate(5.0, "call", "estimate from a Mac run, 14 Dec 2026: a box cut into 20 pieces in well under a second "
                          "in NumPy; the cut costs about the square of the piece count"),
-            guidance=("Cuts a convex solid into Voronoi pieces before a destruction run: the pre-fracture of game and "
+            guidance=("Cuts a solid into convex Voronoi pieces before a destruction run: the pre-fracture of game and "
                       "film effects (exact convex clipping in NumPy, on CPU). It decides the pieces, not where a real "
-                      "crack would run. The solid is box [sx, sy, sz] (centred on the origin) or mesh, a convex .obj "
-                      "(a concave one fails by name: split it first); pieces (2 to 300) seeds are drawn inside it with "
+                      "crack would run. The solid is box [sx, sy, sz] (centred on the origin) or mesh, a closed .obj; "
+                      "a concave one (an L, a wall with a window, a column with a hole) is first cut into convex parts "
+                      "along its own faces (convex_parts in report.json, at most 128), so it ends in more pieces than "
+                      "seeds, at most 600 in all; pieces (2 to 300) seeds are drawn inside it with "
                       "seed, and with impact [x, y, z] a cluster share (0.5) of them round that point, so pieces are "
                       "small where it is hit. The pieces tile the solid: pieces.json's volume_error_rel says how "
                       "exactly. Writes out/pieces/piece_NNN.obj (each piece, for Blender or a page), out/fracture.xml "
@@ -6257,7 +6710,40 @@ CORE = Pack("core", (
                       "impactor_mass, impactor_pos and impactor_vel a sphere thrown at it; keyframe 0 is the start: run it with "
                       "physics.run or physics.batch and measure it with physics.measure), out/pieces.json (each "
                       "piece's volume, centroid and vertex count; smallest and largest) and out/report.json.")),
-    cpu_row("physics.fit", image_label=("simlayers", "v1"), state=SOURCE, wall=1800, default_wall=600, max_files=room(1), user_sized=True,
+    cpu_row("structure.collapse", model_output=NO_MODEL, image_label=("collapse", "v1"), state=DERIVED, seats=SEATS_SINGLE, wall=1800, default_wall=600, max_files=8,
+            user_sized=True, command=_ops_tools("structure_collapse_command"),
+            declared=("out/collapse.glb", "out/tracks.json", "out/breaks.json", "out/dust.json", "out/scene.py", "out/model.xml",
+                      "out/rows.npz", "out/report.json"),
+            params=_STRUCTURE_COLLAPSE,
+            est=estimate(90, "call", "estimate from a hosted proof, 21 Dec 2026: a four-storey frame of 232 pieces took 128 s for 4 s of film, on "
+                         "one core of a 3XL sandbox (over 6 m high it takes the shortest step); a brick wall of 195 bricks about 20 s a second of film"),
+            guidance=("Loads a structure until its joints break and it comes down, on CPU: pieces that share a face are joined "
+                      "by elastic joints with the section and material's stiffness (EA/l, GA/l, EI/l, GJ/l), a joint breaks at "
+                      "the material's tension, compression or shear limit, or with steel bars (reinforced_concrete) yields in "
+                      "tension, hinges, hangs as a cable and tears late, and MuJoCo carries the debris. structure is a .json "
+                      "naming any of frame {storeys, bays [x, y], bay_m [x, y], storey_m, column_m, beam_m [width, depth], slab_m, "
+                      "parts, material, floor_load_kpa}, wall {length_m, height_m, brick_m, thick}, elements [{name, box [m], pos, "
+                      "yaw_deg, tilt_deg about its own x, material, splinters [strips across, lengths along the grain] for sawn wood or "
+                      "shards (a count) for a brittle panel}]; material (reinforced_concrete, concrete, masonry, steel, wood, glass, "
+                      "gingerbread; materials overrides density, E_gpa, compressive_mpa, tensile_mpa, shear_mpa, bend_mpa, "
+                      "split_mpa across the grain and bar_strain, the bars' rupture strain, 0 for none), joint (the same strengths for every joint; 0 is a dry joint), connection "
+                      "(strengths only between elements and to the ground: nails, mortar, icing, so joints go before members), fixed_base, gap_m, friction, damping, dt_s, and triggers, any mix: "
+                      "remove {names, at_s}, or a list of them for a demolition's lines (column_1_0_0 is grid 1, 0 on the ground floor), impact {radius_m, mass_kg, pos, vel, "
+                      "anchor: a wrecking ball's cable end}, blast {pos, charge_kg TNT} or {direction, pressure_kpa, duration_ms}, "
+                      "ground {axis, freq_hz, amp_g, duration_s} or params.ground, a .csv of seconds and g. pieces names "
+                      "mesh.fracture's .obj files (each call's folder one element); failure is a structure.failure/1 .json whose first "
+                      "failing member is removed. frames (96) at fps (24). It starts in its solved static state, and "
+                      "report.json says how near its limit it stood (rest_utilisation_max: under 1 it stands, and a sound frame "
+                      "also survives a lost column), natural_hz, first_break, collapse_start_s, peak_drift_ratio, debris_radius_m, "
+                      "energy_rise_rel, deepest_contact_m (at any step, a hard landing), resting_contact_m (over the last 0.5 s), settled and warnings, mass_kg of the structure alone beside floor_load_kg "
+                      "(it rides its slab, falls with it, then slides off), and how many joints yielded. A batch of variants (items) "
+                      "shares a machine: parts 2 with dt_s 0.0002 is the quick first look. Writes out/breaks.json (every break: time, joint, "
+                      "mode; broken_by_frame), out/collapse.glb (animated), out/tracks.json, out/model.xml and out/rows.npz (for "
+                      "physics.measure), out/dust.json (which piece raises dust when: faster than dust_speed, 1 m/s, and touching "
+                      "or just broken loose; wind [x, y] m/s; and crumbs, up to 4000 chips thrown from the breaks) and out/scene.py: give it to blender.render as script with "
+                      "collapse.glb, tracks.json and dust.json, and smoke true for the dust. Shear, crushing and "
+                      "everything without bars break brittle; no blast shielding; textbook strengths, not a design code. Not a safety assessment.")),
+    cpu_row("physics.fit", model_output=NO_MODEL, image_label=("simlayers", "v1"), state=SOURCE, wall=1800, default_wall=600, max_files=room(1), user_sized=True,
             command=_ops_tools("physics_fit_command"),
             declared=("out/fit.json", "out/model_fit.xml", "out/rows.npz", "out/metrics.json", "out/report.json"),
             params=_PHYSICS_FIT,
@@ -6269,7 +6755,9 @@ CORE = Pack("core", (
                       "default 0: every body's centre of mass a sample) or a render.tracks.v1 .json (crowd.run's or a "
                       "tracked clip's points, each matched to the model's site, else body, of that name); fit is a "
                       ".json listing [{\"name\", \"lo\", \"hi\", \"init\"}], at most 16, a name one of "
-                      "body_mass:<body>, geom_friction:<geom>, joint_damping:<joint>, joint_stiffness:<joint>, "
+                      "body_mass:<body>, geom_friction:<geom> (sliding), geom_torsional:<geom> (what stops a spin on the "
+                      "spot, from condim 4) and geom_rolling:<geom> (what stops a roll, condim 6), both in metres, "
+                      "joint_damping:<joint>, joint_stiffness:<joint>, "
                       "joint_armature:<joint>, joint_frictionloss:<joint>, gravity_z, qvel0:<joint> (a throw's "
                       "start speed), actuator_gain:<actuator> (a position servo's kp, its bias kept equal), "
                       "actuator_damping:<actuator> (its kv), actuator_gear:<actuator> (a rotor's thrust coefficient or "
@@ -6284,7 +6772,8 @@ CORE = Pack("core", (
                       "seven more recordings fitted together, one parameter set for all: robot logs (chirps of several "
                       "legs) or motions (several tracked throws: recording n starts from the model's keyframe n, and "
                       "qvel0:<joint>@<n> is recording n's own start speed). fit.json gives each value's standard error, 95% interval and largest correlation from "
-                      "the Jacobian at the fit, so a parameter the recording cannot see shows. The run starts from the target's first state (rows.npz) or the model's keyframe "
+                      "the Jacobian at the fit, so a parameter the recording cannot see shows; one that changes nothing is listed "
+                      "under unseen, with why (another geom's friction wins the contact, or the object never slides). The run starts from the target's first state (rows.npz) or the model's keyframe "
                       "0 and samples at the target's times, which must fall on the model's timestep. max_evals (300, "
                       "at most 2,000) bounds the runs. Writes out/fit.json (each value, the evaluations, the cost each "
                       "iteration), out/model_fit.xml (the model with the fitted values: run it with physics.run), "
@@ -6294,7 +6783,7 @@ CORE = Pack("core", (
                       "no residual, 0 at the tolerance) is a reward a training run reads. A check rides with it: the "
                       "fitted run at half the timestep must stay near the fitted run (dt_half_m), so a fit that only "
                       "matches through too large a step is warned. Serial, so the same call repeats to the bit.")),
-    cpu_row("measure.trajectory", image_label=("simlayers", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=900, default_wall=120, max_files=1,
+    cpu_row("measure.trajectory", model_output=NO_MODEL, image_label=("simlayers", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=900, default_wall=120, max_files=1,
             command=_ops_tools("trajectory_command"), declared=("out/metrics.json",), params=_TRAJECTORY,
             est=estimate(2.0, "call", "design estimate: one replay of each rows.npz in MuJoCo C's kinematics, then "
                          "arithmetic over the samples"),
@@ -6307,7 +6796,7 @@ CORE = Pack("core", (
                       "root-mean-square of the mean matched distance a sample, at most tolerance_m (default 0.01 m); "
                       "warning: max_m at most three times that. The score is 1 at no residual, falling to 0 at the "
                       "tolerance. physics.fit writes the same report of its fitted run.")),
-    cpu_row("physics.optimize", image_label=("simlayers", "v1"), state=SOURCE, wall=3600, default_wall=900, max_files=room(1), user_sized=True,
+    cpu_row("physics.optimize", model_output=NO_MODEL, image_label=("simlayers", "v1"), state=SOURCE, wall=3600, default_wall=900, max_files=room(1), user_sized=True,
             command=_ops_tools("physics_optimize_command"),
             declared=("out/optimum.json", "out/samples.json", "out/model_best.xml", "out/rows.npz", "out/metrics.json",
                       "out/report.json"),
@@ -6339,7 +6828,7 @@ CORE = Pack("core", (
                       "(the quantity at half the timestep within tolerance, default 0.02 relative) and "
                       "indices_stable (the indices move at most 0.1 when the sample doubles). Serial, so the same "
                       "call repeats to the bit.")),
-    cpu_row("measure.convergence", image_label=("simlayers", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=300, default_wall=120, max_files=1,
+    cpu_row("measure.convergence", model_output=NO_MODEL, image_label=("simlayers", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=300, default_wall=120, max_files=1,
             command=_ops_tools("convergence_command"), declared=("out/metrics.json",), params=_CONVERGENCE,
             est=estimate(1.0, "call", "design estimate: arithmetic over at most 64 levels and one logged series"),
             guidance=("Measures a hand-written solver's observed order of accuracy and what it should conserve, as a "
@@ -6353,7 +6842,7 @@ CORE = Pack("core", (
                       "with conserved, drift (largest relative departure from the first value at most "
                       "drift_tolerance, default 0.001); warning: asymptotic (the finest pair's order within "
                       "tolerance). It reads numbers only: the solver runs in sandbox.run.")),
-    cpu_row("mesh.volume", image_label=("simlayers", "v1"), state=DERIVED, wall=1800, default_wall=300, max_files=room(1),
+    cpu_row("mesh.volume", model_output=NO_MODEL, image_label=("simlayers", "v1"), state=DERIVED, wall=1800, default_wall=300, max_files=room(1),
             command=_ops_tools("mesh_volume_command"),
             declared=("out/mesh.npz", "out/mesh.vtu", "out/quality.json", "out/metrics.json"), params=_MESH_VOLUME,
             est=estimate(5.0, "call", "estimate from a Mac run, 14 Dec 2026: a sphere at h = radius / 7 (1,700 nodes, "
@@ -6372,7 +6861,7 @@ CORE = Pack("core", (
                       "blockers finite and inverted (no element folded); warnings measure (area or volume within "
                       "tolerance, default 0.03, of the reference: the shapes sampled four times finer, or the "
                       "surface's enclosed volume) and quality_min (worst element at least 0.1 of a regular one).")),
-    cpu_row("fem.solve", image_label=("simlayers", "v1"), state=DERIVED, wall=3600, default_wall=600, max_files=room(1),
+    cpu_row("fem.solve", model_output=NO_MODEL, image_label=("simlayers", "v1"), state=DERIVED, wall=3600, default_wall=600, max_files=room(1),
             command=_ops_tools("fem_solve_command"),
             declared=("out/solution.npz", "out/solution.vtu", "out/field.png", "out/probes.json", "out/metrics.json"),
             params=_FEM_SOLVE,
@@ -6413,7 +6902,7 @@ CORE = Pack("core", (
                       "covering every edge) bends a thin Kirchhoff plate in the Ciarlet-Raviart mixed form; free "
                       "edges are refused UNSUPPORTED. A membrane under tension is poisson with conductivity the "
                       "tension.")),
-    cpu_row("mesh.flex", image_label=("simlayers", "v1"), state=DERIVED, wall=600, default_wall=120, max_files=room(1),
+    cpu_row("mesh.flex", model_output=NO_MODEL, image_label=("simlayers", "v1"), state=DERIVED, wall=600, default_wall=120, max_files=room(1),
             command=_ops_tools("mesh_flex_command"), declared=("out/flex.xml", "out/metrics.json"),
             params={"mesh": Param("input", required=True), "young": Param("float", required=True, minimum=1e-6),
                     "poisson": Param("float", minimum=-0.99, maximum=0.49), "damping": Param("float", minimum=0),
@@ -6430,7 +6919,7 @@ CORE = Pack("core", (
                       "objects and run it with physics.run. out/metrics.json: blockers finite, inverted (no element "
                       "of zero or negative volume), mass and, where MuJoCo is in the image, compiled (MuJoCo loads "
                       "the model); pinned warns when a pin box holds no node.")),
-    cpu_row("mesh.from_depth", image_label=("simlayers", "v1"), state=DERIVED, wall=1800, default_wall=300,
+    cpu_row("mesh.from_depth", model_output=NO_MODEL, image_label=("simlayers", "v1"), state=DERIVED, wall=1800, default_wall=300,
             max_files=room(1), command=_ops_tools("mesh_from_depth_command"),
             declared=("out/mesh.obj", "out/tsdf.npz", "out/metrics.json"),
             params={"views": Param("input", required=True), "observed_min": Param("float", minimum=0, maximum=1)},
@@ -6449,15 +6938,17 @@ CORE = Pack("core", (
                       "observed (the share of near-surface voxels some view saw, at least observed_min, default "
                       "0.5) and bodies (one closed piece). Poses come from video.camera_solve, depth from "
                       "image.geometry or a depth camera.")),
-    cpu_row("flow.lbm", image_label=("simlayers", "v1"), state=DERIVED, wall=3600, default_wall=600, max_files=room(2),
+    cpu_row("flow.lbm", model_output=NO_MODEL, image_label=("simlayers", "v1"), state=DERIVED, wall=3600, default_wall=600, max_files=room(2),
+            seats=SEATS_LIGHT,   # about one core and 1 GB (21 Dec 2026, deployment issue 4); a long 2D run takes 8 threads for seconds
             command=_ops_tools("flow_lbm_command"),
             declared=("out/flow.npz", "out/forces.json", "out/field.png", "out/vorticity.png", "out/metrics.json"),
             params=_FLOW_LBM,
             est=estimate(20.0, "call", "estimate from a Mac run, 14 Dec 2026: 4,000 steps of 240 x 80 cells past a "
                          "cylinder in about 8 s; the cost is steps times cells"),
             guidance=("Simulates incompressible 2D or 3D flow through a channel or duct past obstacles by the lattice "
-                      "Boltzmann method (D2Q9 or D3Q19, BGK; NumPy on CPU): a wind-tunnel or water-channel study, a "
-                      "wake, a drag number. size [nx, ny, nz] runs 3D: a duct whose four long sides are no-slip "
+                      "Boltzmann method (D2Q9 or D3Q19, BGK; compiled, on every CPU core): wind around buildings, a street or a "
+                      "site, airflow and ventilation in a room, a wind-tunnel test of a car or a wing, a water channel, a "
+                      "wake, a drag or wind load number. size [nx, ny, nz] runs 3D: a duct whose four long sides are no-slip "
                       "walls, the inflow set to its equilibrium, the outflow held at density 1, obstacles from 3D "
                       "shapes (box, sphere, cylinder, extrude) in cell units, the reference length the obstacles' "
                       "height in z, drag on their frontal area, flow.npz with uz, pictures and frames on the middle "
@@ -6492,17 +6983,101 @@ CORE = Pack("core", (
                       "and 400,000,000,000 cell steps (refused GPU_UNAVAILABLE without one); jets and policies stay on "
                       "CPU. walls curved (3D, obstacle shapes, no jets) replaces the staircase bounce-back on the obstacles with "
                       "Bouzidi interpolated bounce-back at the shapes' true surface, for spheres, noses and other "
-                      "rounded bodies. metrics.json names device, turbulence, walls, seconds and "
+                      "rounded bodies. On CPU a 3D run without jets or curved walls is compiled and uses every core: up to "
+                      "8,000,000 cells and 100,000,000,000 cell steps (wind around a block of buildings as boxes, with "
+                      "smagorinsky; no solver of your own is needed), against 2,000,000 and 6,000,000,000 otherwise. mean_from, a step, adds the time mean from there "
+                      "to the end to flow.npz: mean_ux, mean_uy, mean_uz, mean_speed and speed_std, its standard deviation "
+                      "(a gusty flow is judged by these, not by its last instant; start after the first few passes of the "
+                      "duct). domain's \"points\", at most 32 {name, at: [x, y, z] in cells}, write the speed there over time "
+                      "to out/points.csv (at most 2,000 rows) and mean_speed, speed_std and peak_speed for each to "
+                      "metrics.json: pedestrian height, a window, a sensor. Not taken yet: a voxel grid as the obstacle "
+                      "(give boxes, at most 64) and an inflow that changes with height. metrics.json names device, turbulence, walls, seconds and "
                       "lattice_updates_per_second.")),
 
     # -- cloth and rope, liquids and granular material, waves, touch (worker/media_sim.py, NumPy on one CPU thread) --
-    cpu_row("cloth.sim", image_label=("mediasim", "v1"), state=DERIVED, wall=1800, default_wall=300, max_files=room(3),
+    cpu_row("structure.frame", model_output=NO_MODEL, image_label=("structure", "v1"), state=DERIVED, wall=1800, default_wall=300, max_files=room(1),
+            command=_ops_tools("structure_frame_command"),
+            declared=("out/results.json", "out/failure.json", "out/frame.png", "out/metrics.json"), params=_STRUCTURE_FRAME,
+            est=estimate(8.0, "call", "estimate from hosted 3XL runs of 21 Dec 2026: one bar 2 s, a truss of 21 members 11 s; time grows with members times divide"),
+            guidance=("Solves a frame or truss of straight members and names the first member to fail (PyNite, MIT, on "
+                      "CPU). model is a .json in SI units, z up: nodes {name: [x, y, z]}, materials {name: {young, "
+                      "poisson, density, yield}}, sections {name: {shape: round (d), pipe (d, t), rect (b, h), box "
+                      "(b, h, t) or i (b, h, tw, tf)}, or area, iy, iz, j, cy, cz}} (h stands upright, or lies "
+                      "along x in an upright member), members [{name, i, j, section, material, ends: fixed, pinned, pin-fixed or "
+                      "fixed-pin, k, roll, mass_per_m}], supports {node: fixed, pinned or a list of x, y, z, rx, ry, "
+                      "rz}, loads [{node, force, moment} or {member, per_m, from, to} or {member, at, force}] with an "
+                      "optional case, gravity (default 9.81), combos {name: {case: factor}} and masses {node: kg}. A "
+                      "truss is members with ends pinned; a flat frame holds y at every node. second_order adds P-delta; "
+                      "divide (8) is the segments a member; modes (6) the frequencies asked. Writes out/results.json "
+                      "(forces, stress, utilisation, displacements, reactions, buckling factors, frequencies in Hz), "
+                      "out/failure.json (structure.failure/1: every member by the multiple of the loads at which it "
+                      "yields or buckles, first_failure on top), out/frame.png and out/metrics.json: blockers "
+                      "finite and balance (reactions carry the loads); warnings members_hold, frame_stable and "
+                      "yield_known. Members failing under the loads as given is an answer, not an error. A frame "
+                      "that can move freely is refused UNSTABLE. Elastic: it does not follow a frame past the first "
+                      "failure.")),
+    cpu_row("mesh.from_cad", model_output=NO_MODEL, image_label=("structure", "v1"), state=DERIVED, wall=1800, default_wall=300, max_files=room(1),
+            command=_ops_tools("mesh_from_cad_command"),
+            declared=("out/mesh.npz", "out/mesh.vtu", "out/faces.json", "out/faces.png", "out/metrics.json"),
+            params=_MESH_FROM_CAD,
+            est=estimate(6.0, "call", "estimate from hosted 3XL runs of 21 Dec 2026: 4,000 to 44,000 nodes in 1 to 6 s"),
+            guidance=("Fills a STEP part with tetrahedra for a stress solve (Gmsh 4.15, GPL-2.0-or-later, run as its own "
+                      "program). part is a .step or .stp, such as cad.build's out/model.step; lengths come out in metres, "
+                      "from the unit the file declares (unit as_is keeps the file's own numbers). size is the largest "
+                      "element, in metres; around (16) the elements round a full circle at curves; refine balls of x, "
+                      "y, z, radius, size (five numbers each, metres) make it finer where stress peaks; size_min the "
+                      "floor. order 2 (default) gives 10-node elements, which bend truly; order 1 is stiff. Several "
+                      "solids share faces where they touch, unless glue is false (then fea.solve's contact joins them). "
+                      "Writes out/mesh.npz (fea.solve's input; its points and cells also feed fem.solve and mesh.flex), "
+                      "out/mesh.vtu, out/faces.json (each CAD face's number, kind, centre, area, normal, and for a "
+                      "cylinder its radius, axis, turn and whether it is a hole), out/faces.png (the numbers drawn on the "
+                      "part) and out/metrics.json: blockers inverted (no folded element), volume (within tolerance, "
+                      "0.005, of the CAD's) and faces; warnings dihedral (at least 10 degrees) and size_in_metres. "
+                      "Use three elements through a wall that bends. Tetrahedra only, no shells.")),
+    cpu_row("fea.solve", model_output=NO_MODEL, image_label=("structure", "v1"), state=DERIVED, wall=3600, default_wall=900, max_files=room(1),
+            command=_ops_tools("fea_solve_command"),
+            declared=("out/result.npz", "out/result.vtu", "out/model.inp", "out/metrics.json"), params=_FEA_SOLVE,
+            est=estimate(20.0, "call", "estimate from hosted 3XL runs of 21 Dec 2026: 9,000 nodes in 4 s, 44,000 in 16 s, two blocks in contact in 16 s; one thread"),
+            guidance=("Solves mesh.from_cad's mesh for stress, frequencies or buckling (CalculiX, GPL-2.0-or-later, run "
+                      "as its own program). problem is a .json in SI units: kind static, modes or buckling; material "
+                      "{young, poisson, density, yield, plastic [[true stress, plastic strain], ...]}, solids {number: "
+                      "another material}; fixes [{where, axes (some of xyz, default all), value (metres)}]; loads "
+                      "[{where, force: [N, N, N] in all} or {where, pressure}]; gravity [0, 0, -9.81]; contact [{a, b, "
+                      "friction}] between solids meshed with glue false; large (true for large rotations); count (6) of "
+                      "modes; avoid. A where is {face: number or list} from faces.json, {solid: number}, \"all\", a plane "
+                      "{x: value}, a box or a sphere, and keys together must all hold. A bolted hole is its cylinder "
+                      "face. Writes out/result.npz (fea.view's input), out/result.vtu (ParaView), out/model.inp (the "
+                      "deck as sent) and out/metrics.json, whose solution holds peak_von_mises_pa with its place, "
+                      "peak_anywhere_pa, largest_displacement, reaction_n and safety_factor, or frequencies_hz, or "
+                      "buckling_factors (multiples of the load). Stress at a sharp inside corner or a clamped face "
+                      "never converges, so the peak is read avoid metres away from them (2.5 percent of the part's "
+                      "diagonal) and corner_peak warns when a higher one was left out. Blockers finite, balance "
+                      "(reactions carry the loads) and modes_found. A part that can move freely is refused UNSUPPORTED; "
+                      "one the solver gives up on, as when loaded past collapse, SOLVER_FAILED with its words. Solve again on a finer mesh and "
+                      "compare with fea.view.")),
+    cpu_row("fea.view", model_output=NO_MODEL, image_label=("structure", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=600, default_wall=120, max_files=2,
+            command=_ops_tools("fea_view_command"), declared=("out/view.png", "out/metrics.json"), params=_FEA_VIEW,
+            est=estimate(2.0, "call", "estimate from hosted 3XL runs of 21 Dec 2026: 44,000 nodes drawn at 1600 x 1000 and compared in 2 s"),
+            guidance=("Draws fea.solve's result on the part and says whether the mesh was fine enough (NumPy on CPU). "
+                      "result is its result.npz. field is stress (MPa, default), displacement (mm) or plastic (percent), "
+                      "or for modes and buckling the shape of mode; view iso, back, below, front, side or top; exaggerate "
+                      "multiplies the movement (chosen to show when absent, 0 for the part as built); max fixes the "
+                      "legend's top so that several pictures share it. Colours are unlit, so each maps back through the "
+                      "legend. Writes out/view.png (legend in units, the peak marked) and out/metrics.json. coarser is "
+                      "the result of the same problem on a coarser mesh: blocker converged holds the peak stress, first "
+                      "frequency or first buckling factor to tolerance (0.05) between the two; a finer mesh with less "
+                      "than half as many nodes again is refused NOT_REFINED. Without coarser, converged is a warning, "
+                      "not measured: do not quote that stress as final. drawn is a blocker, legend_whole a warning.")),
+    cpu_row("cloth.sim", model_output=NO_MODEL, image_label=("mediasim", "v1"), state=DERIVED, wall=1800, default_wall=300, max_files=room(3),
+            seats=SEATS_LIGHT,   # NumPy on about one core, at most about 1 GB (21 Dec 2026, deployment issue 4)
+            whole_when=lambda params: params.get("solver") == "gauss_seidel",   # compiled, on every core
             command=_ops_tools("cloth_sim_command"), declared=_SIM_OUTPUTS, params=_CLOTH_SIM,
             est=estimate(10.0, "call", "estimate from a Mac run, 14 Dec 2026: a 30-segment rope for 240 steps in 0.2 s; a "
                          "20 x 20 sheet over a sphere for 120 steps at 8 substeps and 4 passes in about 3 s"),
             guidance=("Simulates a cloth sheet or a rope with its own solver and judges it: extended position-based "
-                      "dynamics (XPBD) on particles joined by stretch, shear and bend constraints, NumPy on one CPU "
-                      "thread. scene is a render.media_scene.v1 .json: {\"cloth\": {\"shape\": \"sheet\" or "
+                      "dynamics (XPBD) on particles joined by stretch, shear and bend constraints. solver jacobi (the default) "
+                      "is NumPy, one thread a row and rows side by side; gauss_seidel is compiled, runs on up to 16 threads "
+                      "and stretches far less: take it for a towel, a bag or any fall, lift or pinch. scene is a render.media_scene.v1 .json: {\"cloth\": {\"shape\": \"sheet\" or "
                       "\"rope\", \"size\": [w, h] m, \"resolution\": [nx, ny] (sheet, at most 16,384 points), "
                       "\"segments\" and \"length\" (rope), \"origin\": [x, y, z], \"orient\": \"vertical\" or "
                       "\"horizontal\", \"pins\": none, top, corners or four_corners (sheet), none, start or ends "
@@ -6511,11 +7086,16 @@ CORE = Pack("core", (
                       "\"boxes\": [[x0, y0, z0, x1, y1, z1]], \"capsules\": [{\"a\": [x, y, z], \"b\": [x, y, z], \"r\": m, "
                       "\"path\": [[t, dx, dy, dz], ...]}] (a moving body drawn as capsules: limbs, torso, neck, each "
                       "carried by its path's offset, so the cloth drapes on and is dragged by a body in motion), "
+                      "\"meshes\": [{\"mesh\": a closed .obj or .stl input in metres, \"pos\", \"euler_deg\", \"path\": [{\"t\", "
+                      "\"pos\", \"euler_deg\"}], \"friction\"}] (any solid, still or moving: a bowl, a rail, a table), "
+                      "\"grasps\": [{\"radius\", \"start\", \"stop\", \"pos\", \"path\"}] (a grip that closes on the points within "
+                      "radius of it at start s, carries and turns them, and lets go at stop); name body instead of path "
+                      "in either to follow a body of a recorded robot motion (send trace, model and row), "
                       "\"friction\"}, metres, z up. preset (silk, cotton, "
                       "denim, leather, rubber, rope) sets density and compliances; stretch_compliance, "
                       "bend_compliance, damping, density and friction override it. wind (m/s) pushes each triangle "
                       "by its facing area; self_collision (default true for a sheet) keeps points thickness apart "
-                      "(default half the spacing). dt (1/60 s), substeps (8) and iterations (4) run it. Measures a row: "
+                      "(default half the spacing). dt (1/60 s), substeps (8; gauss_seidel 64) and iterations (4; 1) run it. Measures a row: "
                       "strain_max (after the first tenth), strain_final_p95, penetration_max_m, self_hits, "
                       "speed_final, settled, sag_m, kinetic_j; verdict pass needs finite, strain_max at most "
                       "stretch_limit (0.1), penetration at most the thickness, no self hits, and settled when "
@@ -6525,7 +7105,7 @@ CORE = Pack("core", (
                       "(render.tracks.v1, one track a point) for Blender or previs. Writes out/rows.npz, "
                       "out/measures.json and out/report.json. Repeats to the bit. Not a garment pattern tool: no "
                       "seams or stitching.")),
-    cpu_row("particles.cpu", image_label=("mediasim", "v1"), state=DERIVED, wall=1800, default_wall=300, max_files=room(1),
+    cpu_row("particles.cpu", model_output=NO_MODEL, image_label=("mediasim", "v1"), state=DERIVED, wall=1800, default_wall=300, max_files=room(1),
             command=_ops_tools("particles_cpu_command"), declared=_SIM_OUTPUTS, params=_PARTICLES_CPU,
             est=estimate(10.0, "call", "estimate from a Mac run, 14 Dec 2026: a 459-particle water column for 300 steps in "
                          "2.2 s; 351 sand particles for 500 steps in 1.4 s; a step costs about the particle count"),
@@ -6551,7 +7131,7 @@ CORE = Pack("core", (
                       "render.media_target.v1 .json (for example a measured angle of repose). Writes out/rows.npz "
                       "(positions and alive a sample, bodies), out/measures.json and out/report.json. Repeats to the "
                       "bit. 2D only: say so; for a 3D splash on a GPU use particles.batch.")),
-    cpu_row("waves.solve", image_label=("mediasim", "v1"), state=DERIVED, wall=1800, default_wall=300, max_files=room(40),
+    cpu_row("waves.solve", model_output=NO_MODEL, image_label=("mediasim", "v1"), state=DERIVED, wall=1800, default_wall=300, max_files=room(40),
             command=_ops_tools("waves_solve_command"), declared=("out/rows.npz", "out/measures.json", "out/report.json",
                                                                    "out/field.png", "out/"), params=_WAVES_SOLVE,
             est=estimate(5.0, "call", "estimate from a Mac run, 14 Dec 2026: a 200 x 200 double slit for 900 steps in 0.2 s; "
@@ -6575,7 +7155,7 @@ CORE = Pack("core", (
                       "to 300, evenly spaced, for media.concat or ffmpeg.run), out/rows.npz (the field every stride "
                       "samples, the screen intensity), out/measures.json and out/report.json. Repeats to the bit. "
                       "Scalar waves only: no polarisation, no nonlinear water waves.")),
-    cpu_row("points.grid", image_label=("mediasim", "v1"), state=DERIVED, wall=600, default_wall=120, max_files=room(5),
+    cpu_row("points.grid", model_output=NO_MODEL, image_label=("mediasim", "v1"), state=DERIVED, wall=600, default_wall=120, max_files=room(5),
             command=_ops_tools("points_grid_command"), declared=("out/rows.npz", "out/measures.json", "out/report.json", "out/"),
             params=_POINTS_GRID,
             est=estimate(1.0, "call", "design estimate: one sort of the points and a few passes over the grid"),
@@ -6593,7 +7173,7 @@ CORE = Pack("core", (
                       "filled_share, holes_left, base_z, height_range_m (heightfield) or voxels, boxes, "
                       "dropped_points (occupancy); verdict pass needs finite and no hole left (heightfield) or one "
                       "voxel occupied. Writes out/measures.json and out/report.json too. Repeats to the bit.")),
-    cpu_row("assembly.mjcf", image_label=("mediasim", "v1"), state=DERIVED, wall=600, default_wall=120, max_files=room(2),
+    cpu_row("assembly.mjcf", model_output=NO_MODEL, image_label=("mediasim", "v1"), state=DERIVED, wall=600, default_wall=120, max_files=room(2),
             command=_ops_tools("assembly_mjcf_command"), declared=("out/model.xml", "out/rows.npz", "out/measures.json",
                                                                  "out/report.json", "out/"),
             params=_ASSEMBLY_MJCF,
@@ -6616,7 +7196,7 @@ CORE = Pack("core", (
                       "each joint's q range; verdict pass needs the loops closed at the CAD pose and on every sweep step "
                       "within tolerance_m (1e-6). Writes out/model.xml for physics.run, physics.compose or the page "
                       "kit's MuJoCo, out/rows.npz, out/measures.json and out/report.json.")),
-    cpu_row("terrain.track", image_label=("mediasim", "v1"), state=DERIVED, wall=300, default_wall=120, max_files=room(3),
+    cpu_row("terrain.track", model_output=NO_MODEL, image_label=("mediasim", "v1"), state=DERIVED, wall=300, default_wall=120, max_files=room(3),
             command=_ops_tools("terrain_track_command"), declared=_SIM_OUTPUTS, params=_TERRAIN_TRACK,
             est=estimate(0.5, "call", "design estimate: closed forms and one sum along the contact a slip"),
             guidance=("Tracks and wheels on soft ground. kind track (tracks, length_m of ground contact) or wheel "
@@ -6632,7 +7212,7 @@ CORE = Pack("core", (
                       "pull_coefficient, mobile and closed_form_error; verdict pass needs finite, the summed thrust within "
                       "tolerance (0.01) of the closed form and sinkage under clearance_m (0.3). Steady state on uniform "
                       "pressure: no grousers, no multipass hardening, no bulldozing.")),
-    cpu_row("fit.actuator", image_label=("mediasim", "v1"), state=DERIVED, wall=900, default_wall=120, max_files=room(2),
+    cpu_row("fit.actuator", model_output=NO_MODEL, image_label=("mediasim", "v1"), state=DERIVED, wall=900, default_wall=120, max_files=room(2),
             command=_ops_tools("fit_actuator_command"), declared=("out/fit.json", "out/rows.npz", "out/measures.json",
                                                                  "out/report.json", "out/"),
             params=_FIT_ACTUATOR,
@@ -6651,7 +7231,7 @@ CORE = Pack("core", (
                       "logs within twice it and couplings within it. Writes out/fit.json (the model to carry into "
                       "physics.run's actuators), the modelled and logged joints in out/rows.npz, out/measures.json and "
                       "out/report.json. With inertia held, gains read per unit of that inertia.")),
-    cpu_row("ik.coupled", image_label=("mediasim", "v1"), state=DERIVED, wall=600, default_wall=120, max_files=room(2),
+    cpu_row("ik.coupled", model_output=NO_MODEL, image_label=("mediasim", "v1"), state=DERIVED, wall=600, default_wall=120, max_files=room(2),
             command=_ops_tools("ik_coupled_command"), declared=("out/references.json", "out/rows.npz", "out/measures.json",
                                                                "out/report.json", "out/"),
             params=_IK_COUPLED,
@@ -6668,7 +7248,7 @@ CORE = Pack("core", (
                       "joint's angles, the references for physics.control or a scripted grip), out/rows.npz, "
                       "out/measures.json and out/report.json. Position targets only: no orientation goal, no collision "
                       "avoidance (plan.motion plans around obstacles).")),
-    cpu_row("tactile.patch", image_label=("mediasim", "v1"), state=DERIVED, wall=600, default_wall=120, max_files=room(1),
+    cpu_row("tactile.patch", model_output=NO_MODEL, image_label=("mediasim", "v1"), state=DERIVED, wall=600, default_wall=120, max_files=room(1),
             command=_ops_tools("tactile_patch_command"), declared=_SIM_OUTPUTS, params=_TACTILE_PATCH,
             est=estimate(1.0, "call", "design estimate: one erf a contact and an axis a sample; milliseconds for a "
                          "16 x 16 pad over a thousand samples"),
@@ -6684,12 +7264,80 @@ CORE = Pack("core", (
                       "pressure within one pitch. Writes out/rows.npz (taxels as sensed and clean, applied force), "
                       "out/measures.json and out/report.json. Repeats to the bit. A layer model, not a finite-element "
                       "skin: shear and slip are not sensed.")),
+    # 3D liquid with containers that move it (worker/sph_fluid.py on SPlisHSPlasH, every core)
+    cpu_row("fluid.sph", model_output=NO_MODEL, image_label=("fluidsph", "v1"), state=DERIVED, wall=3600, default_wall=900, max_files=24,
+            command=_ops_tools("fluid_sph_command"),
+            declared=("out/particles.npz", "out/measures.json", "out/report.json", "out/bodies/"), params=_FLUID_SPH,
+            est=estimate(35.0, "call", "estimate from hosted runs of 21 Dec 2026: a 200 ml pour of 1.8 s at radius 0.003 (1,006 "
+                         "particles) took 30 s and a robot's 2 s pour 37 s, each on 3 threads; a still cup 2 s"),
+            guidance=("Simulates 3D liquid on CPU: pour, fill, spill and slosh, with the millilitres accounted for. Its engine "
+                      "is SPlisHSPlasH 3.0.0 (MIT), divergence-free SPH on up to 16 threads. scene is a "
+                      "render.fluid_scene.v1 .json in metres, z up: {\"domain\": [x0, y0, z0, x1, y1, z1] (a floor and "
+                      "walls), \"bodies\": [{\"name\", \"shape\": cup or bowl (inner radius, inner height, wall), tray "
+                      "(inner size [x, y, z], wall), box (a solid, size) or mesh (a triangulated .obj or .stl input), "
+                      "\"pos\", \"euler_deg\" or \"quat\" [w, x, y, z], \"path\": [{\"t\", \"pos\", \"euler_deg\"}], "
+                      "\"pivot\"}] (at most 15; a shape's origin is its bottom centre; a path moves it, turning about "
+                      "pivot, so put pivot on a jug's lip to pour), \"fluid\": [{\"in\": a cup, bowl or tray, "
+                      "\"volume_ml\" or \"level\"} or {\"box\": [6]} or {\"cylinder\": [x, y, z, r, h]}], \"inflow\": "
+                      "[{\"pos\", \"direction\", \"radius\", \"speed\", \"start\", \"stop\"}]}. A robot's container: name "
+                      "the model's body in bodies[].body (its pos is then the place in that body) and send trace (rows.npz "
+                      "of physics.run, or any .npz with t and qpos), model (the .xml that made it) and row; the coupling is "
+                      "one way, so the liquid's weight does not push the robot. material water, milk, oil, syrup or honey "
+                      "sets density and kinematic viscosity (m2/s); a thin one runs at 1e-4, 1e-5 at walls, at every size, because what "
+                      "calms real water is smaller than a particle. The least one was fitted to a measured falling water column "
+                      "(within 7 % from 1.3 to 3 mm; a fit, no proof). density and viscosity override, as given. surface_tension (N/m, off) holds a thin "
+                      "thread together, at 4 or more particles across. box and cylinder take volume_ml too. radius is a "
+                      "particle's (0.003): a cup needs 10 or more particles across, at most 400,000 in all. seconds and "
+                      "fps (30) set the samples. Measures: container_ml and container_fraction, spilled, airborne, "
+                      "inflow_ml, level_m (upright containers), density_error_mean; verdict pass needs finite, nothing "
+                      "outside the domain and squeezing at most density_tolerance (0.02). A run that blows apart is refused "
+                      "UNSTABLE. Writes out/particles.npz (t, positions [sample, particle, 3] for liquid.surface with "
+                      "radius 3 particle radii and cell one, container_ml a sample, container poses), out/bodies/<name>.obj, "
+                      "out/measures.json and out/report.json. At radius 0.003 levels came within 1.5 % "
+                      "of exact in a cup, 1 % in a bowl and 8 % in a shallow tray. Where a stream lands is steadier than the share it "
+                      "leaves: a spouted jug emptied in 2 s landed 72 to 76 mm out at every radius from 0.003 to 0.001, 2 to 6 mm outside the "
+                      "bowl's rim, so its share never settled: 33.2, 27.8, 27.8, 25.6, 23.4, 21.8 %. Poured calmly, 18 mm inside (two spreads of "
+                      "the stream), it left 98.8 % at 0.0025 and 0.0018. Quote a share only then, after a second radius. An "
+                      "inflow is whole particles across: it gave 12 % under pi r2 v t at 4 across and 49 % over at 3, so read inflow_ml and set stop by it. No air: "
+                      "a glug, a meniscus or a drip under a few particles is not resolved.")),
+    # soft food, dough and grains in 3D, pressed, cut and poured (worker/soft_solid.py, a numba kernel on every core)
+    cpu_row("softbody.mpm", model_output=NO_MODEL, image_label=("softmpm", "v1"), state=DERIVED, wall=3600, default_wall=900, max_files=24,
+            command=_ops_tools("softbody_mpm_command"),
+            declared=("out/particles.npz", "out/measures.json", "out/report.json", "out/tools/"), params=_SOFT_MPM,
+            est=estimate(70.0, "call", "estimate from hosted runs of 21 Dec 2026 on 4 threads: 14,320 particles of dough pressed "
+                         "for 1 s took 65 s, 12,500 of jelly 37 s, 15 s of each compiling the kernel; 11,600 grains poured "
+                         "for 1.8 s took 64 to 105 s (22 Dec)"),
+            guidance=("Simulates soft food, dough and grains in 3D on CPU: press, squeeze, cut, drop and pour, with volume, "
+                      "shape and tool force measured. Its engines are our own, on numba and up to 16 threads: the material point method "
+                      "(MLS-MPM) for food, rolling and rubbing spheres (discrete elements) for grains. scene is a render.soft_scene.v1 .json in metres, z up: {\"domain\": [x0, y0, z0, x1, y1, z1] "
+                      "(a floor and walls), \"objects\": [{\"name\", \"material\", \"shape\": box (size), sphere (radius), "
+                      "cylinder (radius, height), mesh (a closed .obj or .stl input) or stream (radius, speed down, start, "
+                      "stop: a pour), \"pos\" (the bottom centre), \"euler_deg\", \"velocity\"}] (at most 8), \"tools\": "
+                      "[{\"name\", \"shape\": box, sphere, cylinder, cup or tray, \"pos\", \"path\": [{\"t\", \"pos\", "
+                      "\"euler_deg\"}], \"pivot\", \"friction\", \"cuts\"}] (at most 16)}. material jelly or rubber springs "
+                      "back; dough, butter, fruit and clay keep the shape they are pressed into above yield_stress; sand, "
+                      "rice and sugar are grains, half a cell across and far bigger than real ones, and friction_deg (18 to 39.5) is the slope a "
+                      "poured heap of them rests at: sand 33.9, sugar 31.7 and rice 28.0, as measured heaps do (arXiv 2112.05264); 12 pours "
+                      "of two rates and two seeds came within 2.1 degrees. seed moves the grains a hair, so repeat a heap over a few. Grains "
+                      "share a scene only with grains, and take density and friction_deg. young, poisson, density, yield_stress and friction_deg "
+                      "override a preset; the presets are typical starting values, not a measurement of your food. A knife is "
+                      "a box of [thickness, length, height] with cuts true: once its edge has passed through a piece, the two "
+                      "sides are two pieces that press on each other and never rejoin. A gripper is two boxes. A robot's "
+                      "tool: name the model's body in tools[].body and send trace (rows.npz of physics.run), model and row; one "
+                      "way, the material does not push the robot, and tool_force says how hard it would. cell (0.005 m) is the "
+                      "grid: an object wants 6 or more cells across, a tool is never thinner than 1.5. Measures an object: "
+                      "volume_ratio, height at start, least and end, recovery (1 springs back whole, 0 keeps the dent), "
+                      "pieces_ml, repose_deg (a heap of grains on the floor); and cuts, tool_force_max_n, settled. verdict pass "
+                      "needs finite, inside the domain and volume within volume_tolerance (0.03). Writes out/particles.npz (t, "
+                      "positions [sample, particle, 3], object, piece, height_m, tool poses and forces) for liquid.surface or "
+                      "a point render, out/tools/<name>.obj, out/measures.json and out/report.json. Repeats to the bit. The "
+                      "force to cut is not predicted; stickiness, heat and cooking are not modelled.")),
 
     # -- cinematic sound and electronic music (worker/sound_music.py, in the tool interpreter with numpy and scipy;
     # FluidSynth, sfizz_render and Pd run as programs of their own). Light seats: each reads text or one bounce, holds
     # it in float64 once or twice (a 10 min stereo bounce is about 0.5 GB), and the samplers are single-threaded.
     # Not cacheable for sound.patch, which runs the patch it is sent (Pd can read the clock with [realtime]).
-    cpu_row("sound.cues", state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=300, default_wall=120, max_files=1,
+    cpu_row("sound.cues", model_output=NO_MODEL, state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=300, default_wall=120, max_files=1,
             command=_ops_tools("sound_cues_command"), declared=("out/cues.json",),
             params={"cues": Param("argv"), "tempo": Param("input"), "events": Param("input"),
                     "duration_s": Param("float", minimum=0.1, maximum=36000)},
@@ -6709,7 +7357,7 @@ CORE = Pack("core", (
                       "outside duration_s, and two cues on one track that overlap when either is exclusive (a conflict to "
                       "settle by a 200 to 500 ms crossfade or a hard cut, never silently). pass is true when there are "
                       "none. One cue a file is the merge unit, so two sessions add cues without touching each other's.")),
-    cpu_row("score.from_cuts", image_label=("scorecuts", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=300, default_wall=120, max_files=3,
+    cpu_row("score.from_cuts", model_output=NO_MODEL, image_label=("scorecuts", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=300, default_wall=120, max_files=3,
             machines=CPU_ONLY, command=_ops_tools("score_from_cuts_command"),
             declared=("out/tempo.json", "out/score.json", "out/metrics.json"),
             params={"cues": Param("argv"), "hits": Param("numbers", required=True, minimum=0, maximum=10_000_000,
@@ -6739,7 +7387,7 @@ CORE = Pack("core", (
                       "start, end and change, and both cut hashes) and out/metrics.json: blockers every hit within "
                       "tolerance of its beat and every cue anchor resolved; a warning when a segment's tempo moves "
                       "more than max_change_pct (default 8) from the base. Arithmetic only, on a CPU.")),
-    cpu_row("music.midi", state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=300, default_wall=120, max_files=2,
+    cpu_row("music.midi", model_output=NO_MODEL, state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=300, default_wall=120, max_files=2,
             command=_ops_tools("music_midi_command"), declared=("out/score.mid", "out/regions.json"),
             params={"regions": Param("argv"), "tempo": Param("input")},
             est=estimate(0.5, "call", "design estimate: a few hundred regions compiled in Python"),
@@ -6759,7 +7407,7 @@ CORE = Pack("core", (
                       "note where the value changes) and out/regions.json: each region's time in seconds, notes and "
                       "pitch range, its lanes' largest CC step, and problems (a note or lane outside its region, a CC "
                       "step above 16, a zipper). The .mid is derived: rebuild it, never merge or edit it.")),
-    cpu_row("music.render", image_label=("surge", "1-3-4"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=1800, default_wall=300, max_files=19,
+    cpu_row("music.render", model_output=NO_MODEL, image_label=("surge", "1-3-4"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=1800, default_wall=300, max_files=19,
             command=_ops_tools("music_render_command"),
             declared=("out/render.wav", "out/score.mid", "out/report.json", "out/stems/"),
             params={"regions": Param("argv"), "tempo": Param("input"),
@@ -6784,7 +7432,7 @@ CORE = Pack("core", (
                       "instruments a call. Check the render with sound.measure, and render twice and compare (its "
                       "reference) when a result must be reproducible.")),
     # A song read for cutting: where the beats and bars fall, and where its sections change. librosa, no trained weights.
-    cpu_row("music.beats", image_label=("musicread", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=900,
+    cpu_row("music.beats", model_output=NO_MODEL, image_label=("musicread", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=900,
             default_wall=180, max_files=2, command=_ops_tools("music_beats_command"),
             declared=("out/beats.json", "out/click.wav"),
             params={"audio": Param("input", required=True), "fps": Param("float", minimum=1, maximum=240),
@@ -6804,7 +7452,7 @@ CORE = Pack("core", (
                       "in more than 10 s or when more than a fifth of neighbouring beat intervals differ by over 40 "
                       "percent (free time or a tempo change: cut the song into parts). Cut pictures on beats with "
                       "frame; give beats.json to music.sections to put section boundaries on bar lines.")),
-    cpu_row("music.sections", image_label=("musicread", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=900,
+    cpu_row("music.sections", model_output=NO_MODEL, image_label=("musicread", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=900,
             default_wall=180, max_files=1, command=_ops_tools("music_sections_command"),
             declared=("out/sections.json",),
             params={"audio": Param("input", required=True), "beats": Param("input"),
@@ -6821,7 +7469,7 @@ CORE = Pack("core", (
                       "to 12); a boundary closer than min_section_s (default 8) to the one before is dropped. The "
                       "letters say what repeats, not what a part is: nothing here names a verse or a chorus. The "
                       "call fails when a song over 60 s gives no boundary.")),
-    cpu_row("sound.patch", state=DERIVED, seats=1, wall=1800, default_wall=300, max_files=2,
+    cpu_row("sound.patch", model_output=NO_MODEL, state=DERIVED, seats=1, wall=1800, default_wall=300, max_files=2,
             command=_ops_tools("sound_patch_command"), declared=("out/patch.wav", "out/report.json"),
             params={"patch": Param("input", required=True), "score": Param("input"),
                     "seconds": Param("float", minimum=0.1, maximum=1200),
@@ -6837,9 +7485,10 @@ CORE = Pack("core", (
                       "out/report.json (rate, seconds, channels, sha256). Pd vanilla only: no externals. A patch that "
                       "uses [random] gives the same sound each run; one that reads [realtime] does not, so this op is "
                       "never answered from the cache.")),
-    cpu_row("sound.resample", state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=900, default_wall=120, max_files=67,
+    cpu_row("sound.resample", model_output=NO_MODEL, state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=900, default_wall=120, max_files=67,
             command=_ops_tools("sound_resample_command"),
-            declared=("out/resampled.wav", "out/instrument.sfz", "out/slices.json", "out/slices/"),
+            **_files(("out/resampled.wav", "out/instrument.sfz", "out/slices.json", "out/slices/"),
+                     {"out/instrument.sfz": lambda p: p.get("slice") != "none"}),
             params={"audio": Param("input", required=True), "start_s": Param("float", minimum=0),
                     "end_s": Param("float", minimum=0), "rate": Param("float", minimum=0.25, maximum=4),
                     "semitones": Param("float", minimum=-24, maximum=24),
@@ -6862,7 +7511,7 @@ CORE = Pack("core", (
                       "out/slices.json: the steps, the expected and actual length (duration_error_ms) and each slice's "
                       "times, key and sha256. Send instrument.sfz with its slices to music.render as sfz:<path> to "
                       "play the chops from a region.")),
-    cpu_row("sound.measure", state=READS, cacheable=True, seats=SEATS_LIGHT, wall=900, default_wall=120, max_files=1,
+    cpu_row("sound.measure", model_output=NO_MODEL, state=READS, cacheable=True, seats=SEATS_LIGHT, wall=900, default_wall=120, max_files=1,
             command=_ops_tools("sound_measure_command"), declared=("out/metrics.json",),
             params={"audio": Param("input", required=True), "cues": Param("input"), "reference": Param("input"),
                     "fps": Param("float", minimum=1, maximum=240), "tolerance_frames": Param("float", minimum=0, maximum=48),
@@ -6905,7 +7554,7 @@ CORE = Pack("core", (
                       "by ear) and repetition_share (the share of the piece that copies an earlier stretch at least 4 s "
                       "back, at most max_repetition, default 0.8 with a music cue). readings.music holds the estimates.")),
     # -- chemistry on CPU: molecules built, relaxed and moved, or a chemistry script, then graded (worker/chem_run.py) --
-    cpu_row("chem.run", image_label=("chem", "v1"), state=DERIVED, wall=1800, default_wall=300, max_files=56, user_sized=True,
+    cpu_row("chem.run", model_output=NO_MODEL, image_label=("chem", "v1"), state=DERIVED, wall=1800, default_wall=300, max_files=56, user_sized=True,
             command=_ops_tools("chem_run_command"), declared=("out/result.json", "out/report.json", "out/"),
             params=_CHEM_RUN,
             est=estimate(30.0, "call", "design estimate: ETKDG and MMFF94 take milliseconds for a small molecule; "
@@ -6931,7 +7580,7 @@ CORE = Pack("core", (
                       "out/report.json (mode, engine, seed, library versions, each output's sha256, each trajectory's "
                       "frames and atoms). Grade the run with chem.measure; render a traj.extxyz as frames with "
                       "Blender or a 3Dmol.js page (render-box-chemistry).")),
-    cpu_row("chem.measure", image_label=("chem", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=900, default_wall=120, max_files=2,
+    cpu_row("chem.measure", model_output=NO_MODEL, image_label=("chem", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=900, default_wall=120, max_files=2,
             command=_ops_tools("chem_measure_command"), declared=("out/metrics.json",), params=_CHEM_MEASURE,
             est=estimate(5.0, "call", "design estimate: RDKit's bond perception and sanitising, PoseBusters' mol "
                          "checks and a distance pass over at most 2,000 frames"),
@@ -6962,9 +7611,9 @@ CORE = Pack("core", (
     # 12 Dec 2026 GPU image, chem_mace.said.sizing. Eight rows of 1,008 copper atoms for 50 MACE steps
     # used 82,405 MiB on a G4. Seven of its 11.7 GiB slots leave just 1.4 GiB of margin. Reserve all eight
     # for this op and leave the driver reserve untouched. The L4 ran out of memory at 22,514 MiB.
-    cpu_row("chem.batch", image_label=("mace", "mpa-0"), state=DERIVED, wall=900, default_wall=300, max_files=room(1), machines=("g4",), vram_gib=90.0,
+    cpu_row("chem.batch", model_output=MODEL_DATA, image_label=("mace", "mpa-0"), state=DERIVED, wall=900, default_wall=300, max_files=room(1), machines=("g4",), vram_gib=90.0,
             command=_ops_tools("chem_batch_command"), declared=_SIM_OUTPUTS, params=_CHEM_BATCH,
-            long_job="Bell, 12 Dec 2026: allow full G4 chemistry batches as long jobs with the whole GPU reserved.",
+            long_job="Ruled 12 Dec 2026: allow full G4 chemistry batches as long jobs with the whole GPU reserved.",
             est=estimate(100.0, "call", "estimate from the 12 Dec 2026 Spot G4 image check. MACE-MPA-0, mace-torch "
                          "0.3.17, torch-sim-atomistic 0.7.0, torch 2.14.1+cu130 and cuEquivariance 0.10.0 took 97.4 s "
                          "for 8 rows of 1,008 copper atoms over 50 steps. Time varies with engine and structure."),
@@ -6990,7 +7639,7 @@ CORE = Pack("core", (
                       "diverged; kJ/mol and nm for openmm, eV and Angstrom for mace), out/measures.json (energy drift, "
                       "temperature, displacement a row) and out/report.json (state_hash, output_hash, cache). A call "
                       "that compiled kernels writes out/kernel_cache.tar: name it as kernel_cache next time.")),
-    cpu_row("particles.batch", image_label=("newton", "1-8-0"), state=DERIVED, wall=900, default_wall=300, max_files=room(1), machines=GPU_MACHINES, vram_gib=8.0,
+    cpu_row("particles.batch", model_output=NO_MODEL, image_label=("newton", "1-8-0"), state=DERIVED, wall=900, default_wall=300, max_files=room(1), machines=GPU_MACHINES, vram_gib=8.0,
             command=_ops_tools("particles_batch_command"), declared=_SIM_OUTPUTS, params=_PARTICLES_BATCH,
             est=estimate(10.0, "call", "estimate from G4 measurements of the same engines, 8 Dec 2026, 10,000 "
                          "particles a row: Newton's implicit MPM 2.1 / 2.9 / 6.6 s a simulated second at 1 / 10 / 100 "
@@ -7011,7 +7660,7 @@ CORE = Pack("core", (
     # -- designed sounds, foley from contacts and the mix (worker/sound_music.py). Every sound they make is synthesised
     # in code, so it carries no sample licence; a mix's room is an IR the call sends or a synthetic one. Each writes
     # out/metrics.json, the run record's studio.report.v1, with its own blockers.
-    cpu_row("sound.design", state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=600, default_wall=120, max_files=65,
+    cpu_row("sound.design", model_output=NO_MODEL, state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=600, default_wall=120, max_files=65,
             command=_ops_tools("sound_design_command"), declared=("out/design/", "out/metrics.json"),
             params={"design": Param("input", required=True), "rate": Param("int", minimum=8000, maximum=192000)},
             est=estimate(0.5, "call", "design estimate: modal sums and a 1024-point STFT over a few seconds of noise "
@@ -7025,7 +7674,7 @@ CORE = Pack("core", (
                       "same bytes; another seed, a variation) and peak_dbfs (default -3). Writes out/design/<id>.wav "
                       "(24-bit, rate default 48000) and out/metrics.json: each sound is audible, reaches its peak "
                       "within 0.1 dB and is its length.")),
-    cpu_row("foley.events", state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=900, default_wall=120, max_files=3,
+    cpu_row("foley.events", model_output=NO_MODEL, state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=900, default_wall=120, max_files=3,
             command=_ops_tools("foley_events_command"), declared=("out/foley.wav", "out/hits.json", "out/metrics.json"),
             params={"events": Param("input", required=True), "map": Param("input", required=True), "row": Param("id"),
                     "rate": Param("int", minimum=8000, maximum=192000),
@@ -7046,7 +7695,7 @@ CORE = Pack("core", (
                       "lane), out/hits.json and out/metrics.json: every hit that stands out lands within "
                       "tolerance_frames (default 1) at fps (default 24), no clipping, every event mapped, and none "
                       "dropped by the physics run.")),
-    cpu_row("mix.build", state=DERIVED, cacheable=True, seats=SEATS_HEAVY, wall=1800, default_wall=300, max_files=8,
+    cpu_row("mix.build", model_output=NO_MODEL, state=DERIVED, cacheable=True, seats=SEATS_HEAVY, wall=1800, default_wall=300, max_files=8,
             command=_ops_tools("mix_build_command"),
             declared=("out/mix.wav", "out/mix.json", "out/metrics.json", "out/stems/"),
             params={"mix": Param("input", required=True), "reference": Param("input"),
@@ -7069,7 +7718,7 @@ CORE = Pack("core", (
                       "octaves, importance-weighted, at least masking.min_index, default 0.7; misses located by time) "
                       "and, given reference (an earlier mix.wav), the re-render nulling against it. Warning: the "
                       "limiter taking more than 6 dB.")),
-    cpu_row("sound.spatial", image_label=("hrtf", "sadie-d2"), state=DERIVED, cacheable=True, seats=SEATS_HEAVY, wall=1800, default_wall=300, max_files=40,
+    cpu_row("sound.spatial", model_output=NO_MODEL, image_label=("hrtf", "sadie-d2"), state=DERIVED, cacheable=True, seats=SEATS_HEAVY, wall=1800, default_wall=300, max_files=40,
             command=_ops_tools("sound_spatial_command"), declared=("out/spatial/", "out/metrics.json"),
             params={"spatial": Param("input", required=True), "dump": Param("input"),
                     "format": Param("enum", choices=("binaural", "foa", "both")),
@@ -7096,7 +7745,7 @@ CORE = Pack("core", (
     # -- the checks the grid's project rows ask for (build-verifiers): one file each beside tool_run.py, numpy, Pillow
     #    and the standard library on the gfx interpreter, no trained weights -------------------------------------------
     # -- the robot model toolchain (worker/robot_model.py, MuJoCo C and numpy in the graphics Python) -------------------
-    cpu_row("robot.fetch", image_label=("robotmodel", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=600, default_wall=120,
+    cpu_row("robot.fetch", model_output=NO_MODEL, image_label=("robotmodel", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=600, default_wall=120,
             max_files=504, command=_ops_tools("robot_fetch_command"), encodes=False, declared=("out/robot/", "out/fetch.json"),
             params={"robot": Param("id", required=True)},
             est=estimate(3, "call", "design estimate: a copy of one model's folder inside the image and one compile"),
@@ -7104,12 +7753,13 @@ CORE = Pack("core", (
                       "(LICENSE.robot-models) and its SOURCE.json (repository, commit, licence, model file). The set is "
                       "what the image recipe pinned from open-licence repositories (MuJoCo Menagerie, Gymnasium Robotics, "
                       "IsaacGymEnvs, MyoSuite: Apache-2.0, BSD-3-Clause or MIT); nothing is downloaded at call time. "
-                      "robot is the set's key (franka_emika_panda, unitree_go1, ...); a key the set does not hold fails "
+                      "robot is the set's key, among them franka_emika_panda, universal_robots_ur5e, robotiq_2f85, "
+                      "robotstudio_so101, aloha, hello_robot_stretch_3, unitree_go1, unitree_h1 and unitree_g1 (with hands); a key the set does not hold fails "
                       "ROBOT_NOT_PINNED and names the set. out/fetch.json records the source, the model file, the folder's "
                       "files and bytes, and whether the model compiles alone (a model whose meshes sit in a sibling "
-                      "folder compiles only inside a scene). Next: robot.check on the model, then robot.convert or "
-                      "export.ros2.")),
-    cpu_row("robot.check", image_label=("robotmodel", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=600, default_wall=120,
+                      "folder compiles only inside a scene). Next: robot.check on the model, then robot.place in a scene, "
+                      "robot.convert or export.ros2.")),
+    cpu_row("robot.check", model_output=NO_MODEL, image_label=("robotmodel", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=600, default_wall=120,
             max_files=1, command=_ops_tools("robot_check_command"), encodes=False, declared=("out/robot.json",),
             params={"model": Param("input", required=True), "hold_s": Param("float", minimum=0.01, maximum=60),
                     "max_penetration_m": Param("float", minimum=0, maximum=1)},
@@ -7120,12 +7770,16 @@ CORE = Pack("core", (
                       "mass), every actuator (gear, control and force range), total mass, meshes, tendons, sensors. "
                       "Blockers: self_collision (the deepest overlap between two of the model's own parts at keyframe "
                       "0, else the reference pose, at most max_penetration_m, default 0.001) and hold (hold_s, default "
-                      "2, of steps stays finite). Warnings: named (every joint has a name), limited (every hinge and "
+                      "2, of steps stays finite). Warnings: holds (over hold_s a fixed robot's "
+                      "joints drift at most 0.05 rad or m; a floating one, set on a floor when its file has none (floor_added), "
+                      "keeps 90 % of its height and leans at most 15 degrees: a legged robot with bare motors falls here, because "
+                      "nothing balances it), named (every joint has a name), limited (every hinge and "
                       "slide states a range), bounded (every actuator states a control or force range). A model that "
                       "does not compile fails MODEL_DOES_NOT_COMPILE with the compiler's line.")),
-    cpu_row("robot.convert", image_label=("robotmodel", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=600, default_wall=120,
+    cpu_row("robot.convert", model_output=NO_MODEL, image_label=("robotmodel", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=600, default_wall=120,
             max_files=136, command=_ops_tools("robot_convert_command"), encodes=False,
-            declared=("out/model.urdf", "out/model.xml", "out/meshes/", "out/convert.json"),
+            **_files(("out/model.urdf", "out/model.xml", "out/meshes/", "out/convert.json"),
+                     {"out/model.xml": _to_mjcf, "out/model.urdf": lambda p: not _to_mjcf(p)}),
             params={"model": Param("input", required=True), "to": Param("enum", choices=("urdf", "mjcf")),
                     "effort": Param("float", minimum=0.001, maximum=1e6), "velocity": Param("float", minimum=0.001, maximum=1e6)},
             est=estimate(2, "call", "design estimate: two compiles and five seeded poses of kinematics"),
@@ -7141,7 +7795,7 @@ CORE = Pack("core", (
                       "sensors left out) and four blockers, source against written: joints (the same hinge and slide "
                       "names), ranges, mass (total, kg) and placement (every body's centre of mass in the root's "
                       "frame at five seeded poses, within 1e-6 m).")),
-    cpu_row("export.ros2", image_label=("robotmodel", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=600, default_wall=120,
+    cpu_row("export.ros2", model_output=NO_MODEL, image_label=("robotmodel", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=600, default_wall=120,
             max_files=136, command=_ops_tools("ros2_export_command"), encodes=False, declared=("out/ros2/", "out/ros2.json"),
             params={"model": Param("input", required=True), "name": Param("id"),
                     "interface": Param("enum", choices=("position", "velocity", "effort")),
@@ -7163,7 +7817,7 @@ CORE = Pack("core", (
                       "scripts/modbus_bridge.py, a ROS 2 node that polls a PLC over Modbus/TCP (framing in the standard "
                       "library, rclpy only) and publishes each register as std_msgs/Float64, writing those marked write "
                       "from <topic>/set, with the map as config/fieldbus.json.")),
-    cpu_row("measure.mechanism", image_label=("robotmodel", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=900, default_wall=120,
+    cpu_row("measure.mechanism", model_output=NO_MODEL, image_label=("robotmodel", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=900, default_wall=120,
             max_files=1, command=_ops_tools("mechanism_command"), encodes=False, declared=("out/mechanism.json",),
             params={"model": Param("input", required=True), "limits": Param("input", required=True),
                     "rows": Param("input"), "row": Param("int", minimum=0, maximum=65_535)},
@@ -7181,7 +7835,106 @@ CORE = Pack("core", (
                       "at most continuous_torque, when given). Units are the model's: N m and rad/s for a hinge, N and "
                       "m/s for a slide. Writes out/mechanism.json (render.mechanism_check.v1) with each motor's peaks "
                       "and the time of its least margin.")),
-    cpu_row("measure.printability", image_label=("rowchecks", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=600,
+    # A real robot in a composed scene (worker/robot_arm.py, MuJoCo C in the graphics Python): where its base stands, then
+    # what it does.
+    cpu_row("robot.place", model_output=NO_MODEL, image_label=("robotarm", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=900, default_wall=240,
+            max_files=504, command=_ops_tools("robot_place_command"), encodes=False, declared=("out/scene.xml", "out/place.json", "out/assets/"),
+            params={"scene": Param("input", required=True), "robot": Param("input", required=True), "place": Param("input", required=True),
+                    "hand": Param("input"), "seed": Param("int", minimum=0, maximum=2**31 - 1)},
+            est=estimate(25, "call", "estimate: 15 to 31 s for 64 to 108 base poses and six targets, a Panda and a UR5e in a hosted trial, 21 Dec 2026"),
+            guidance=("Puts a robot into a scene and chooses where its base stands by a reach check, not by luck. scene is "
+                      "physics.compose's out/scene.xml, robot the model file of robot.fetch's folder and hand, optional, "
+                      "a second model bolted to the robot's site mount (attachment_site), its names prefixed hand/: a UR5e "
+                      "takes robotiq_2f85. For a second robot call it again on that scene.xml, each with its own name: every part is then <name>/part. Send each model's meshes in their folders. place is a .json {name?, tool, targets, base, "
+                      "home?, scene_joints?, payload_kg?, clear_m? (0.01), load_max? (0.8), grip?, touch?, mount?}. tool is the point that must arrive: "
+                      "{site} or {body, pos}, with point and close, the hand's own axes it reaches and closes its fingers "
+                      "along (z and y; -z and the like). targets lists up to 32 {name, pos, body?, point?, across?, touch?, line?}: "
+                      "pos in world metres, or from a body's place; point the direction the hand points, across the one its "
+                      "fingers close along (without it the turn about point is free, which a five-joint arm needs); touch the pairs of bodies that may meet there; line true asks that the hand can go straight there from the target before. base gives x, y, z and yaw_deg, "
+                      "each a number or the numbers to try (at most 2,000 poses); a base above the floor stands on a pedestal. "
+                      "home sets joints by name; scene_joints sets the scene's own while the hand reaches (a door that will stand open). grip {actuator, force} is the hand's force setpoint in that "
+                      "actuator's unit; it also gives the hand and every loose object a contact that holds (solref 0.004, condim 4, no-slip "
+                      "steps) where the file left MuJoCo's defaults, under which a held cup creeps; contacts \"file\" in grip leaves every contact as the files "
+                      "wrote it. Every base pose must reach every target with the joints in range, nothing "
+                      "closer than clear_m and no motor holding more than load_max of its limit; of those it takes the one with "
+                      "the most room. Writes out/scene.xml (the robot at home, a site grip at its tool, files in "
+                      "out/assets/) and out/place.json: verdict, base, each target's joints, load and margin, how many "
+                      "poses fit and, for a miss, why. Then robot.move, physics.control or plan.motion.")),
+    cpu_row("robot.move", model_output=NO_MODEL, image_label=("robotarm", "v1"), state=DERIVED, seats=SEATS_LIGHT, wall=1800, default_wall=300,
+            max_files=3, command=_ops_tools("robot_move_command"), encodes=False, declared=("out/rows.npz", "out/move.json", "out/state.json"),
+            params={"model": Param("input", required=True), "moves": Param("input", required=True), "state": Param("input"),
+                    "seed": Param("int", minimum=0, maximum=2**31 - 1), "fps": Param("float", minimum=1, maximum=1000)},
+            est=estimate(5, "call", "estimate: 2.5 to 4 s of work for 30 s of simulated motion in twelve steps, hosted trial, 21 Dec 2026"),
+            guidance=("A real arm does a job in steps, each planned so that it hits nothing and then simulated on the robot's own "
+                      "motors. model is robot.place's out/scene.xml with its assets/. moves is a .json {tool: {site: "
+                      "grip}, steps, fingers?, touch?, clear_m? (0.01), speed? (0.8 rad/s), accel? (2.5), load_max? (0.8)}. A step "
+                      "(at most 64) names one of: pos (world metres, or from body) with point and across as in robot.place; "
+                      "joints {name: value}; or neither, to wait. line true keeps the hand on a straight line; carry names the "
+                      "loose body in the hand, planned as part of it; ctrl {actuator: value} ramps the fingers or a "
+                      "door's servo over half of seconds; touch lists the pairs of bodies that may meet; speed scales the step. "
+                      "Each step starts from the state the last one really ended in; a straight joint move is tried first, then "
+                      "RRT-Connect round the scene's own shapes. Two steps need no pose of yours (one arm; the file then also has hand {actuator, "
+                      "open, shut} and fingers): {grasp: \"cup\"} finds a hold on the object as it really lies (from above, tilted or from the "
+                      "side; from fixes one), goes in, squeezes and lifts it lift_m (0.12); given a list of objects it takes the highest that can "
+                      "be held and was not set down yet; a hold that slips is tried another way (tries, 3). {put: [x, y, z]} sets what "
+                      "is held down with its underside there, lets go and backs off. out/move.json keeps the plan apart from what happened: for "
+                      "each step the clearance planned, hits (anything touched that no step allowed, with force and depth), "
+                      "motor_peak as a share of the limit, lag, end_error_m, finger_N, the newtons each of fingers pressed with, slip_m, how far a carried "
+                      "object moved in the hand since the carry began, and pressed_m, how deep a finger sank into it. "
+                      "Blockers: finished, no_hits, motors (load_max), on_target (5 mm), held (slip_max_m, 0.002), not_crushed (depth_max_m, "
+                      "0.001) and, for a robot that floats, stands. A step with no way stops the run by name: NO_REACH, GOAL_HITS, NO_PATH, "
+                      "LINE_HITS, LINE_BREAKS, START_HITS, TOO_HEAVY, NO_GRASP, NO_PLACE, LOST (with the newtons the grip had and needed). "
+                      "Also writes out/rows.npz (one row, for task.check, measure.dynamics and fluid.sph) and out/state.json, "
+                      "which a later call takes as state. Gravity is cancelled at each motor; the carried weight is not. "
+                      "Two to four arms at once: instead of tool, steps and fingers send arms {left: {steps, fingers?}, right: ...}, "
+                      "each robot placed with its own name in robot.place (its hand is <name>/grip). Each arm keeps its own clock; "
+                      "after \"arm:step\" waits for another arm's step, circle {radius, turns} stirs or swirls round pos. A path is "
+                      "checked against where the other arms will be and starts late if that clears it, else ARMS_MEET; "
+                      "together_s is how long two or more moved at once.")),
+    cpu_row("robot.walk", model_output=MODEL_DATA, image_label=("robotwalk", "v1"), state=DERIVED, seats=SEATS_LIGHT, wall=900, default_wall=240,
+            max_files=2, command=_ops_tools("robot_walk_command"), encodes=False, declared=("out/rows.npz", "out/walk.json"),
+            params={"model": Param("input", required=True), "walk": Param("input", required=True),
+                    "fps": Param("float", minimum=1, maximum=1000)},
+            est=estimate(10, "call", "estimate: 3 to 7 s for five steps, 11 to 15 s with the push survey, hosted trial, 22 Dec 2026"),
+            guidance=("A Unitree G1 stands, takes a counted number of steps and stops, on its own motors, with nothing holding it. "
+                      "model is robot.fetch's unitree_g1 (g1.xml or g1_with_hands.xml, its assets/ beside it), or a scene that holds "
+                      "one; a floor is added where there is none. walk is a .json {path} or {steps (5; 0 only stands), forward (0.5 m/s, at "
+                      "most 1), side (0.5), turn (1 rad/s), stand_s? (1), stop_s? (3), pushes?, survey?}. pushes lists {at_s, "
+                      "toward [forward, left], impulse_Ns, seconds? (0.1)} at the torso; path lists legs {ahead_m} or {left_m} (either sign, to 20 m) or "
+                      "{turn_deg} on the spot, each with speed?, and a loop of ours round the policy keeps the pelvis to it, because the "
+                      "policy alone drifts; legs in the answer say how far off each ended and strayed, and on_path (off_max, 0.05 of a "
+                      "leg's length) replaces the check of the count; survey {toward?, at_s?, most_Ns? (80)} "
+                      "finds by halving the largest push in each direction after which it does not fall (a push may cost extra steps). The walk is MuJoCo "
+                      "Playground's trained G1 policy, a small network run on the CPU at 50 Hz; the stand is the model's own "
+                      "servos, leaning on the ankles. A step is a foot that lands 0.1 m or more from where it stood. How early the "
+                      "walk must slow to end on the count is rehearsed, up to 24 runs, and the first that fits with no leg motor at its limit is written. "
+                      "out/walk.json: verdict, each step's length and time, speed_m_s, step_length_m, lean_deg, slip_m, each "
+                      "motor's peak share, hits, rehearsed and survey. Blockers: stays_up, steps, stops (at rest at the end), "
+                      "feet_only and motors (no leg or waist motor touches its limit). warnings names every motor that did, with the seconds, and motor_reserve what the others had left. out/rows.npz is one row for task.check and "
+                      "physics.keys. It walks on flat ground and carries nothing: its arms swing as the policy moves them, held 0.2 rad further out where the model has hands. No other "
+                      "robot has a policy here; hold an object with robot.move while it stands.")),
+    cpu_row("robot.pose", model_output=NO_MODEL, image_label=("robotpose", "v1"), state=DERIVED, seats=SEATS_LIGHT, wall=900, default_wall=240,
+            max_files=2, command=_ops_tools("robot_pose_command"), encodes=False, declared=("out/rows.npz", "out/pose.json"),
+            params={"model": Param("input", required=True), "pose": Param("input", required=True),
+                    "fps": Param("float", minimum=1, maximum=1000)},
+            est=estimate(10, "call", "estimate: 0.2 to 0.6 s a pose for the fit and the balance, 8 to 15 s more with the push survey, hosted trial, 22 Dec 2026"),
+            guidance=("Puts a person's captured pose on a Unitree G1 and says whether the robot can hold it, on its own motors with "
+                      "nothing holding the body. model is robot.fetch's unitree_g1 (g1.xml or g1_with_hands.xml, its assets/ beside it), or a "
+                      "scene that holds one; a floor is added where there is none. pose is a .json {poses, hold? (true), hold_s? (5), pushes?, "
+                      "survey?, off_max_deg? (20), inside_m? (0.02)}. poses lists 1 to 64 rows {id?, clip or motion, at_s, feet?, lean?, at? {x, y, yaw_deg}}: clip "
+                      "names one of the image's own motion library, motion a .bvh or render.motion.v1 file sent as a further input; feet lists the "
+                      "feet that stand (read from the capture where not given); lean lists {part, on}, a body of the robot and the scene body it "
+                      "touches. A scanned object goes through mesh.collision first and stands in the scene as its convex parts; a mesh that is not convex is refused (RAW_SCAN). Three "
+                      "steps. The fit turns the limbs, chest and soles the person's way inside the joint ranges, never copying positions, then moves the body until its centre of mass is inside_m within the soles' "
+                      "outline (0.1 brings it to the middle, where it takes the most push). The balance asks whether any contact forces within the friction carry it and what share of its limit the "
+                      "busiest motor needs (at most 80 %). hold false stops there: which of 40 poses can be held at all, in under a minute. "
+                      "The hold then simulates it; pushes and survey as in robot.walk, with eight directions. This stand never takes a step, so a push a person would answer with one fells it, and a pose the balance allows may still fall. "
+                      "out/pose.json has for each pose ok and why (CANNOT_BALANCE with the centimetres outside, TOO_WEAK with the joint, "
+                      "NOT_THE_POSE with the limb and the degrees the nearest balanced pose is off, FALLS, DOES_NOT_STAY, TOUCHES, "
+                      "MOTOR_AT_LIMIT), off_person_deg by limb, joints_at_their_end and the 29 joint angles. A held pose moves its pelvis under 2 cm and "
+                      "no joint by 3 degrees. out/rows.npz holds one row for each pose, for task.check and physics.keys. One frame, "
+                      "not a moving clip, and no other robot.")),
+    cpu_row("measure.printability", model_output=NO_MODEL, image_label=("rowchecks", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=600,
             max_files=1, command=_ops_tools("printability_command"), encodes=False, declared=("out/printability.json",),
             params={"mesh": Param("input", required=True), "bed_x": Param("float", minimum=1, maximum=5000),
                     "bed_y": Param("float", minimum=1, maximum=5000), "bed_z": Param("float", minimum=1, maximum=5000),
@@ -7200,7 +7953,7 @@ CORE = Pack("core", (
                       "max_bridge_mm, default 10: an estimate, not a slicer's answer). verdict is pass or fail and "
                       "failed names the checks. Turn the part so its largest flat face is down before the call; "
                       "export the STL from cad.build's out/model.stl.")),
-    cpu_row("cad.drawing", image_label=("rowchecks", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=600,
+    cpu_row("cad.drawing", model_output=NO_MODEL, image_label=("rowchecks", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=600,
             max_files=2, command=_ops_tools("cad_drawing_command"), encodes=False,
             declared=("out/drawing.svg", "out/drawing.json"),
             params={"mesh": Param("input", required=True), "sheet": Param("enum", choices=("a4", "a3")),
@@ -7219,7 +7972,7 @@ CORE = Pack("core", (
                       "against the mesh before the call ends, and a part that fits no scale fails by name. It "
                       "dimensions the overall extents only: add hole and feature dimensions on a page over the "
                       "SVG. Give it cad.build's out/model.stl; turn the SVG into a PDF with svg.render or web.pdf.")),
-    cpu_row("sprite.flipbook", image_label=("rowchecks", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=600,
+    cpu_row("sprite.flipbook", model_output=NO_MODEL, image_label=("rowchecks", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=600,
             max_files=2, command=_ops_tools("flipbook_command"), encodes=False,
             declared=("out/flipbook.png", "out/flipbook.json"),
             params={"frames": Param("argv", required=True), "columns": Param("int", minimum=1, maximum=256),
@@ -7236,7 +7989,7 @@ CORE = Pack("core", (
                       "loop false, empty_ends says whether the first and last frames are empty. Every cell is read "
                       "back out of the sheet before anything is written. For sprites of different sizes or trimmed "
                       "frames use sprite.pack.")),
-    cpu_row("measure.chart_truth", image_label=("rowchecks", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=300,
+    cpu_row("measure.chart_truth", model_output=NO_MODEL, image_label=("rowchecks", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=300,
             max_files=1, command=_ops_tools("chart_truth_command"), encodes=False, declared=("out/chart_truth.json",),
             params={"svg": Param("input", required=True), "data": Param("input", required=True),
                     "tolerance": Param("float", minimum=0, maximum=0.5), "mark_class": Param("id"),
@@ -7252,7 +8005,7 @@ CORE = Pack("core", (
                       "the figure's text, and labels true makes a missing one a failure. Rectangles under a scale, "
                       "rotate or matrix transform are not read and are counted; lines, areas and pies are not read: "
                       "judge those by eye on web.snapshot.")),
-    cpu_row("measure.playtest", image_label=("rowchecks", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=300,
+    cpu_row("measure.playtest", model_output=NO_MODEL, image_label=("rowchecks", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=300,
             max_files=1, command=_ops_tools("playtest_command"), encodes=False, declared=("out/playtest.json",),
             params={"plays": Param("argv", required=True), "clear_min": Param("float", minimum=0, maximum=1),
                     "clear_max": Param("float", minimum=0, maximum=1)},
@@ -7266,7 +8019,7 @@ CORE = Pack("core", (
                       "state the band the design asks for, and clear_rate fails outside it; repeatable fails when a "
                       "play's two passes disagreed. It reads results: it does not play. Write the input scripts "
                       "yourself, one per way of playing, and vary the seed.")),
-    cpu_row("measure.tokens", image_label=("rowchecks", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=300,
+    cpu_row("measure.tokens", model_output=NO_MODEL, image_label=("rowchecks", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=300,
             max_files=1, command=_ops_tools("tokens_command"), encodes=False, declared=("out/tokens.json",),
             params={"tokens": Param("input", required=True), "styles": Param("argv", required=True)},
             est=estimate(1, "call", "design estimate, not a live call: text read with regular expressions"),
@@ -7280,7 +8033,7 @@ CORE = Pack("core", (
                       "property (the first 200), and each pair's WCAG 2 contrast ratio. It reads the CSS as written, "
                       "not the computed page: rem, em, calc and named colours are counted as unread, not judged, so "
                       "pair it with measure.layout on the built page.")),
-    cpu_row("measure.slides", image_label=("rowchecks", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=300,
+    cpu_row("measure.slides", model_output=NO_MODEL, image_label=("rowchecks", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=300,
             max_files=1, command=_ops_tools("slides_command"), encodes=False, declared=("out/slides.json",),
             params={"deck": Param("input", required=True), "max_words": Param("int", minimum=1, maximum=2000),
                     "max_elements": Param("int", minimum=1, maximum=200), "min_empty": Param("float", minimum=0, maximum=1)},
@@ -7292,7 +8045,7 @@ CORE = Pack("core", (
                       "density with what it is over. It reads each slide's own shapes: a shape placed by its layout "
                       "has no box in the slide, so that slide's empty share is reported and not judged. Speaker "
                       "notes are not counted. For a deck built as web pages, use measure.layout on each page.")),
-    cpu_row("splat.camera_path", image_label=("rowchecks", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=600,
+    cpu_row("splat.camera_path", model_output=NO_MODEL, image_label=("rowchecks", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=600,
             max_files=3, command=_ops_tools("splat_path_command"), encodes=False,
             params={"splats": Param("input", required=True), "cameras": Param("input"),
                     "path": Param("enum", choices=("orbit", "dolly", "push_in", "follow")),
@@ -7318,7 +8071,7 @@ CORE = Pack("core", (
                       "out/path.json (render.splat_path.v1), out/camera_path.py (blender.render's script, with the "
                       "same .ply in its splats: it keys the camera splat_path on every frame and sets the frame range, "
                       "rate and size) and out/report.json (checks, verdict).")),
-    cpu_row("splat.animate", image_label=("rowchecks", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=600,
+    cpu_row("splat.animate", model_output=NO_MODEL, image_label=("rowchecks", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=600,
             max_files=3, command=_ops_tools("splat_animate_command"), encodes=False,
             params={"splats": Param("input", required=True), "mode": Param("enum", choices=("dissolve", "reveal", "field")),
                     "field": Param("input"), "axis": Param("enum", choices=("x", "y", "z")),
@@ -7336,7 +8089,7 @@ CORE = Pack("core", (
                       "(blender.render's script, with the same .ply in its splats and motion.npz as an input: it sets "
                       "the cloud's points on every frame) and out/report.json (count, no_jumps). The splats keep their "
                       "baked colour and light while they move.")),
-    cpu_row("splat.proxy", image_label=("rowchecks", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=600,
+    cpu_row("splat.proxy", model_output=NO_MODEL, image_label=("rowchecks", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=600,
             max_files=3, command=_ops_tools("splat_proxy_command"), encodes=False,
             params={"points": Param("input", required=True), "cells": Param("int", minimum=4, maximum=256),
                     "plate": Param("input"), "camera": Param("id"), "seed": Param("int", minimum=0, maximum=2**31 - 1)},
@@ -7350,7 +8103,7 @@ CORE = Pack("core", (
                       "CG casts shadows on a splat floor, and with plate (the plate's file name among the render's "
                       "inputs) adds a copy carrying the plate projected from camera (default solve_camera, else the "
                       "scene camera), hidden from the camera but seen by glass and liquid that refract it.")),
-    cpu_row("image.palette_lock", image_label=("rowchecks", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=900,
+    cpu_row("image.palette_lock", model_output=NO_MODEL, image_label=("rowchecks", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=900,
             max_files=241, command=_ops_tools("palette_lock_command"), encodes=False,
             params={"frames": Param("argv", required=True), "palette": Param("argv"), "fix": Param("bool"),
                     "outline": Param("argv")},
@@ -7365,7 +8118,7 @@ CORE = Pack("core", (
                       "a frame that lost its outline. fix true writes out/frames/0001.png and on, each stray pixel "
                       "moved to its nearest palette colour; alpha is kept. To put a whole film on a palette use "
                       "image.palette_lut; for pixel art from a generated picture use image.pixel_clean first.")),
-    cpu_row("image.shadow_threshold", image_label=("rowchecks", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT,
+    cpu_row("image.shadow_threshold", model_output=NO_MODEL, image_label=("rowchecks", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT,
             wall=900, default_wall=120, max_files=2, command=_ops_tools("shadow_threshold_command"), encodes=False,
             declared=("out/shadow_map.png", "out/shadow_map.json"),
             params={"masks": Param("argv", required=True), "threshold": Param("int", minimum=1, maximum=255),
@@ -7385,7 +8138,7 @@ CORE = Pack("core", (
                       "on the other side, and step the toon colour on value <= s (render-box-blender looks.md has "
                       "the Cycles toon route). Paint the masks on the face's UV layout. Writes out/shadow_map.png "
                       "and out/shadow_map.json (each mask's lit share and how to read the map).")),
-    cpu_row("motion.step", image_label=("rowchecks", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=300,
+    cpu_row("motion.step", model_output=NO_MODEL, image_label=("rowchecks", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=300,
             default_wall=120, max_files=2, command=_ops_tools("motion_step_command"), encodes=False,
             params={"file": Param("input", required=True), "hold": Param("int", minimum=2, maximum=8),
                     "levels": Param("int", minimum=2, maximum=21), "names": Param("argv")},
@@ -7400,7 +8153,7 @@ CORE = Pack("core", (
                       "(jawOpen, mouthClose ...). Bone curves are only held. Hold the body and the face alike, keep "
                       "the camera smooth, and turn motion blur off for stepped shots. Writes out/<the file's name> "
                       "and out/step.json (how many values changed).")),
-    cpu_row("video.point_track", image_label=("rowchecks", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=1200,
+    cpu_row("video.point_track", model_output=NO_MODEL, image_label=("rowchecks", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=1200,
             default_wall=300, max_files=2, command=_ops_tools("point_track_command"), encodes=False,
             declared=("out/tracks.json",), declares=_point_track_outputs,
             params={"frames": Param("argv", required=True),
@@ -7433,7 +8186,7 @@ CORE = Pack("core", (
                       "pixels, and the share that agree) and out/flow.npz (flow: frame pairs x field height x field "
                       "width x [dx, dy, agrees], float16) for retiming, motion blur, a paint pass held to footage or "
                       "a cut finder. For a flat surface use video.planar_track; for people, video.pose_track.")),
-    cpu_row("video.flow_raft", image_label=("searaft", "v1"), state=READS, cacheable=True, seats=SEATS_HEAVY, wall=3600,
+    cpu_row("video.flow_raft", model_output=MODEL_DATA, image_label=("searaft", "v1"), state=READS, cacheable=True, seats=SEATS_HEAVY, wall=3600,
             default_wall=900, max_files=2, command=_ops_tools("flow_raft_command"), encodes=False,
             declared=("out/flow.json", "out/flow.npz"),
             params={"frames": Param("argv", required=True), "width": Param("int", minimum=128, maximum=1920),
@@ -7456,7 +8209,7 @@ CORE = Pack("core", (
                       "named points: use video.point_track; not for a flat surface: use video.planar_track; not for "
                       "people's joints: use video.pose_track; not for a quick look at a long clip: use "
                       "video.point_track dense, which is far cheaper.")),
-    cpu_row("svg.strokes", image_label=("rowchecks", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=300,
+    cpu_row("svg.strokes", model_output=NO_MODEL, image_label=("rowchecks", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=300,
             default_wall=120, max_files=2, command=_ops_tools("svg_strokes_command"), encodes=False,
             declared=("out/strokes.svg", "out/strokes.json"),
             params={"svg": Param("input", required=True), "order": Param("enum", choices=("pen", "file")),
@@ -7475,7 +8228,7 @@ CORE = Pack("core", (
                       "fades in as its last stroke ends. Writes out/strokes.svg, whose CSS animation draws the "
                       "strokes (record it with web.capture, or show it in a page), and out/strokes.json (each "
                       "stroke's order, length, start and seconds, and the total).")),
-    cpu_row("video.steady_style", image_label=("rowchecks", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT,
+    cpu_row("video.steady_style", model_output=NO_MODEL, image_label=("rowchecks", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT,
             wall=1800, default_wall=300, max_files=PIXEL_FRAMES_MAX + 1, command=_ops_tools("steady_style_command"),
             encodes=False,
             params={"source": Param("argv", required=True), "styled": Param("argv", required=True),
@@ -7495,7 +8248,7 @@ CORE = Pack("core", (
                       "is. A frame whose whole match is worse than cut (default 30) starts a new shot. Raise "
                       "strength for calmer paint, lower it if strokes smear. Writes out/frames/0001.png and on, and "
                       "out/steady.json (flicker before and after, measured along the motion, and the resets).")),
-    cpu_row("image.ink_flow", image_label=("rowchecks", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=1800,
+    cpu_row("image.ink_flow", model_output=NO_MODEL, image_label=("rowchecks", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=1800,
             default_wall=300, max_files=PIXEL_FRAMES_MAX + 1, command=_ops_tools("ink_flow_command"), encodes=False,
             params={"width": Param("int", minimum=32, maximum=1024), "height": Param("int", minimum=32, maximum=1024),
                     "frames": Param("int", minimum=1, maximum=PIXEL_FRAMES_MAX), "drops": Param("int", minimum=1, maximum=12),
@@ -7511,7 +8264,7 @@ CORE = Pack("core", (
                       "curls. The grid wraps at its edges, so frame the shot inside them. For a painted look run "
                       "image.watercolour on the frames; enlarge with video.upscale for 1080p. Writes "
                       "out/frames/0001.png and on, and out/ink.json (ink mass each frame and the largest divergence).")),
-    cpu_row("image.anime_fx", image_label=("rowchecks", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=1200,
+    cpu_row("image.anime_fx", model_output=NO_MODEL, image_label=("rowchecks", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=1200,
             default_wall=300, max_files=61, command=_ops_tools("anime_fx_command"), encodes=False,
             params={"kind": Param("enum", required=True, choices=("speed_lines", "focus_lines", "impact", "sparkle")),
                     "width": Param("int", minimum=64, maximum=3840), "height": Param("int", minimum=64, maximum=3840),
@@ -7530,7 +8283,7 @@ CORE = Pack("core", (
                       "white); width and height default to 1920 by 1080. Every kind but impact is transparent "
                       "where nothing is drawn. Pin them to footage with video.point_track and ffmpeg.run overlays. "
                       "Writes out/frames/0001.png and on, and out/fx.json (each frame's share of ink).")),
-    cpu_row("image.paint", image_label=("rowchecks", "v1"), state=FILES, cacheable=True, seats=SEATS_HEAVY, wall=1800,
+    cpu_row("image.paint", model_output=NO_MODEL, image_label=("rowchecks", "v1"), state=FILES, cacheable=True, seats=SEATS_HEAVY, wall=1800,
             max_files=2, command=_ops_tools("paint_command"), encodes=False, declared=("out/painted.png", "out/strokes.json"),
             params={"image": Param("input", required=True), "brushes": Param("numbers", minimum=2, maximum=64, max_items=6),
                     "stroke_min": Param("int", minimum=1, maximum=64), "stroke_max": Param("int", minimum=1, maximum=64),
@@ -7551,7 +8304,7 @@ CORE = Pack("core", (
                       "picture. Alpha is dropped. For a paint-on reveal, draw the stroke list in order in a page "
                       "and capture it with web.capture; for video, paint a held frame, not every frame, or the "
                       "strokes swim.")),
-    cpu_row("image.mypaint", image_label=("mypaint", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=1800,
+    cpu_row("image.mypaint", model_output=NO_MODEL, image_label=("mypaint", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=1800,
             default_wall=300, max_files=2, command=_ops_tools("mypaint_command"),
             declared=("out/painted.png", "out/paint_layer.png", "out/mypaint.json"),
             params={"strokes": Param("input", required=True), "background": Param("input")},
@@ -7570,7 +8323,7 @@ CORE = Pack("core", (
                       "pencil, charcoal, ink and wet-brush marks drawn from stroke paths (a hand-drawn reveal, a "
                       "sketched storyboard, crayon fills). Not for repainting a photograph or a rendered frame: use "
                       "image.paint or image.watercolour; not for brushes in a live page: use p5.brush in web.capture.")),
-    cpu_row("interactive.bots", image_label=("rowchecks", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=600,
+    cpu_row("interactive.bots", model_output=NO_MODEL, image_label=("rowchecks", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=600,
             max_files=65, command=_ops_tools("bots_command"), encodes=False,
             params={"script": Param("input", required=True), "genre": Param("enum", required=True, choices=("platformer", "survival", "puzzle")),
                     "move": Param("argv", required=True), "act": Param("argv"), "count": Param("int", minimum=1, maximum=64),
@@ -7587,7 +8340,7 @@ CORE = Pack("core", (
                       "seed gives the same scripts. A bot does not see the game, so a goal none of them reaches may "
                       "still be reachable: keep your hand-written winning script as the proof. Play each with "
                       "interactive.play, then read the summaries together with measure.playtest.")),
-    cpu_row("slides.write", image_label=("pptx", "v1"), state=FILES, seats=SEATS_LIGHT, wall=600,
+    cpu_row("slides.write", model_output=NO_MODEL, image_label=("pptx", "v1"), state=FILES, seats=SEATS_LIGHT, wall=600,
             max_files=2, command=_ops_tools("slides_write_command"), encodes=False, declared=("out/deck.pptx", "out/deck.json"),
             params={"deck": Param("input", required=True), "images": Param("argv")},
             est=estimate(3, "call", "design estimate, not a live call: python-pptx writes a few boxes a slide"),
@@ -7600,7 +8353,7 @@ CORE = Pack("core", (
                       "can be edited there. out/deck.json gives each slide's words, lines and notes. It carries "
                       "text, pictures and notes, not a page's styling: for a designed deck build pages and use "
                       "web.pdf, and hand over the .pptx as the editable copy. Check the result with measure.slides.")),
-    cpu_row("slides.marp", image_label=("marp", "v1"), state=FILES, seats=SEATS_LIGHT, wall=600, max_files=201,
+    cpu_row("slides.marp", model_output=NO_MODEL, image_label=("marp", "v1"), state=FILES, seats=SEATS_LIGHT, wall=600, max_files=201,
             command=_ops_tools("slides_marp_command"), encodes=False,
             params={"deck": Param("input", required=True), "images": Param("argv"),
                     "format": Param("enum", choices=("pdf", "pptx", "html", "png"))},
@@ -7617,7 +8370,7 @@ CORE = Pack("core", (
                       "measure.slides. Best for a text-led talk or report deck written fast from Markdown, with a "
                       "theme. Not for an editable PowerPoint: use slides.write; not for a designed, animated deck: "
                       "build a page and use web.pdf or web.capture.")),
-    cpu_row("terminal.record", image_label=("vhs", "v1"), state=FILES, seats=SEATS_LIGHT, wall=1800, default_wall=300,
+    cpu_row("terminal.record", model_output=NO_MODEL, image_label=("vhs", "v1"), state=FILES, seats=SEATS_LIGHT, wall=1800, default_wall=300,
             max_files=51, command=_ops_tools("terminal_record_command"), encodes=True,
             params={"tape": Param("input", required=True), "files": Param("argv"),
                     "format": Param("enum", choices=("mp4", "gif", "webm"))},
@@ -7633,7 +8386,7 @@ CORE = Pack("core", (
                       "out/terminal.<format>; out/terminal.json gives frames, size and seconds. Best for CLI "
                       "demos, README GIFs and tutorial clips of a command line. Not for a designed motion title: "
                       "build a page and use web.capture.")),
-    cpu_row("image.hatch", image_label=("rowchecks", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=900,
+    cpu_row("image.hatch", model_output=NO_MODEL, image_label=("rowchecks", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=900,
             default_wall=120, max_files=PIXEL_FRAMES_MAX + 1, command=_ops_tools("image_hatch_command"), encodes=False,
             params={"frames": Param("argv", required=True), "spacing": Param("int", minimum=3, maximum=64),
                     "layers": Param("int", minimum=1, maximum=4), "angle": Param("float", minimum=0, maximum=180),
@@ -7652,7 +8405,7 @@ CORE = Pack("core", (
                       "tone pass (no texture noise) for even lines. Alpha is kept. On video use spacing 6 or more at "
                       "1080p so the lines survive the encode. Writes out/frames/0001.png and on, and out/hatch.json "
                       "(the angles and each frame's share of ink).")),
-    cpu_row("image.boil", image_label=("rowchecks", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=900,
+    cpu_row("image.boil", model_output=NO_MODEL, image_label=("rowchecks", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=900,
             default_wall=120, max_files=PIXEL_FRAMES_MAX + 1, command=_ops_tools("image_boil_command"), encodes=False,
             params={"frames": Param("argv", required=True), "strength": Param("float", minimum=0, maximum=8),
                     "hold": Param("int", minimum=1, maximum=8), "tracings": Param("int", minimum=2, maximum=8),
@@ -7670,7 +8423,7 @@ CORE = Pack("core", (
                       "the same tracings. Boil lines and flat shapes on a clear or flat ground, before compositing "
                       "over type or a screen that must stay sharp. Writes out/frames/0001.png and on, and "
                       "out/boil.json (which tracing each frame shows).")),
-    cpu_row("image.datamosh", image_label=("rowchecks", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=900,
+    cpu_row("image.datamosh", model_output=NO_MODEL, image_label=("rowchecks", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=900,
             default_wall=300, max_files=PIXEL_FRAMES_MAX + 1, command=_ops_tools("image_datamosh_command"), encodes=False,
             params={"frames": Param("argv", required=True), "hold": Param("int", minimum=1, maximum=PIXEL_FRAMES_MAX),
                     "length": Param("int", minimum=1, maximum=PIXEL_FRAMES_MAX),
@@ -7688,7 +8441,7 @@ CORE = Pack("core", (
                       "how many px a block may move a frame: fast motion needs a larger search and costs more. Cut "
                       "frames with video.frames first and join the result with ffmpeg.run. Writes "
                       "out/frames/0001.png and on, and out/datamosh.json (the mean move of each moshed frame).")),
-    cpu_row("image.film_look", image_label=("rowchecks", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=900,
+    cpu_row("image.film_look", model_output=NO_MODEL, image_label=("rowchecks", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=900,
             max_files=3, command=_ops_tools("film_look_command"), encodes=False,
             params={"look": Param("enum", required=True, choices=("warm_negative", "cool_negative", "print_contrast", "slide_vivid",
                                                                     "faded_archive", "night_tungsten", "bw_soft", "bw_hard")),
@@ -7710,7 +8463,7 @@ CORE = Pack("core", (
                       "as out/look.mp4 (H.264, sound copied), each frame with its own grain draw so the grain moves. "
                       "A LUT holds the colour only, so the cube alone in video.grade or ffmpeg.run gives no grain. Apply to display-referred frames, after the grade is balanced; read the result "
                       "with measure.grade.")),
-    cpu_row("measure.grade", image_label=("rowchecks", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=300,
+    cpu_row("measure.grade", model_output=NO_MODEL, image_label=("rowchecks", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=300,
             max_files=2, command=_ops_tools("grade_measure_command"), encodes=False, declared=("out/grade.json", "out/scopes.png"),
             params={"image": Param("input", required=True), "reference": Param("input"), "style": Param("id")},
             est=estimate(2, "call", "design estimate, not a live call: histograms of one picture in numpy"),
@@ -7734,7 +8487,7 @@ CORE = Pack("core", (
                       "carries signature {checks: [{id, ok, value, limit, trait}], failed, verdict}, and a take "
                       "that lacks the style's traits fails.")),
     # Build 28 adopted toolkits: Signalsmith Stretch through python-stretch (both MIT).
-    cpu_row("audio.stretch", image_label=("audiostretch", "v1"), state=FILES, seats=SEATS_LIGHT, wall=1800,
+    cpu_row("audio.stretch", model_output=NO_MODEL, image_label=("audiostretch", "v1"), state=FILES, seats=SEATS_LIGHT, wall=1800,
             default_wall=180, max_files=1, command=_ops_tools("stretch_command"),
             params={"audio": Param("input", required=True), "duration_ratio": Param("float", minimum=0.25, maximum=4),
                     "semitones": Param("float", minimum=-24, maximum=24)},
@@ -7751,7 +8504,7 @@ CORE = Pack("core", (
                       "or a voice line to a cut or a dub slot, and key changes of a track. Not for small speed-ups "
                       "inside an effect chain: use audio.fx tempo; not for trims, rate or loudness: use audio.process.")),
     # Build 22 adopted toolkits: c2pa-python (Content Authenticity Initiative, Apache-2.0 or MIT).
-    cpu_row("media.credentials", image_label=("provenance", "v1"), state=FILES, seats=SEATS_LIGHT, wall=600,
+    cpu_row("media.credentials", model_output=NO_MODEL, image_label=("provenance", "v1"), state=FILES, seats=SEATS_LIGHT, wall=600,
             max_files=2, command=_ops_tools("credentials_command"), encodes=False,
             params={"file": Param("input", required=True), "mode": Param("enum", choices=("sign", "read")),
                     "cert": Param("input"), "key": Param("input"),
@@ -7784,7 +8537,7 @@ CORE = Pack("core", (
                       "labelling delivered stills, clips and audio with who made them and how. Not for marks that "
                       "must survive a re-encode or a screenshot: use an invisible watermark.")),
     # Build 22 adopted toolkits: GeoCalib (ETH Zurich; code Apache-2.0, weights CC-BY-4.0, pulled on demand).
-    cpu_row("image.calibrate", state=READS, cacheable=True, seats=SEATS_HEAVY, wall=600,
+    cpu_row("image.calibrate", model_output=MODEL_DATA, state=READS, cacheable=True, seats=SEATS_HEAVY, wall=600,
             default_wall=180, max_files=2, command=_ops_tools("calibrate_command"), encodes=False,
             declared=("out/calibration.json", "out/horizon.png"),
             params={"image": Param("input", required=True), "focal_px": Param("float", minimum=10, maximum=100_000)},
@@ -7810,7 +8563,7 @@ CORE = Pack("core", (
                       "mirrored. Best for matching a CG camera to a single photograph or plate frame with no marked "
                       "lines. Not for a moving shot: use video.camera_solve.")),
     # Lane gaps (Build 13): a 16-bit print file, a watercolour wash, spring follow-through, a layered drawing as a rig.
-    cpu_row("image.print_export", image_label=("lanegaps", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=600,
+    cpu_row("image.print_export", model_output=NO_MODEL, image_label=("lanegaps", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=600,
             max_files=2, command=_ops_tools("print_export_command"), encodes=False,
             params={"image": Param("input", required=True), "lut": Param("input"),
                     "format": Param("enum", choices=("tiff", "png")), "dpi": Param("int", minimum=72, maximum=2400),
@@ -7837,7 +8590,7 @@ CORE = Pack("core", (
                       "is bundled: pass one. Without output_profile nothing is converted or embedded. "
                       "Up to 36 megapixels.")),
     # Build 22: a deck's press sheets, cards imposed with their bleed and crop marks outside the grid.
-    cpu_row("image.print_sheet", image_label=("lanegaps", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=600,
+    cpu_row("image.print_sheet", model_output=NO_MODEL, image_label=("lanegaps", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=600,
             max_files=18, command=_ops_tools("print_sheet_command"), encodes=False,
             declared=("out/sheets.pdf", "out/sheets.json", "out/pages/"),
             params={"images": Param("argv", required=True), "back": Param("input"),
@@ -7867,9 +8620,10 @@ CORE = Pack("core", (
                       "of cards, tiles or tokens of one size. Not for a contact sheet to look at: use image.sheet; "
                       "not for colour conversion: send a page to image.print_export.")),
     # Build 22: a sticker's die-cut rim and cut line, fitted and encoded under a platform's size and byte limits.
-    cpu_row("image.die_cut", image_label=("lanegaps", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=600,
+    cpu_row("image.die_cut", model_output=NO_MODEL, image_label=("lanegaps", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=600,
             max_files=3, command=_ops_tools("die_cut_command"), encodes=False,
-            declared=("out/die_cut.json", "out/cut.svg", "out/sticker.png", "out/sticker.webp"), rule="declared",
+            **_files(("out/die_cut.json", "out/cut.svg", "out/sticker.png", "out/sticker.webp"),
+                     {"out/sticker.png": lambda p: p.get("format") == "png", "out/sticker.webp": lambda p: p.get("format") != "png"}), rule="declared",
             params={"image": Param("input"), "frames": Param("argv"), "fps": Param("int", minimum=1, maximum=30),
                     "rim": Param("int", minimum=0, maximum=64), "rim_colour": Param("enum", choices=("white", "black")),
                     "shadow": Param("bool"), "platform": Param("enum", choices=("telegram", "whatsapp", "custom")),
@@ -7896,7 +8650,7 @@ CORE = Pack("core", (
                       "line of a sticker sheet. Not for a whole sheet of stickers to print: lay them out with "
                       "image.print_sheet; not for a video sticker: use media.transcode.")),
     # Build 22: speech balloons placed on a comic page or webtoon strip, with tails and a checked reading order.
-    cpu_row("comic.balloons", image_label=("lanegaps", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=300,
+    cpu_row("comic.balloons", model_output=NO_MODEL, image_label=("lanegaps", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=300,
             max_files=3, command=_ops_tools("comic_balloons_command"), encodes=False,
             declared=("out/balloons.svg", "out/balloons.png", "out/balloons.json"),
             params={"layout": Param("input", required=True), "font": Param("input"),
@@ -7925,7 +8679,7 @@ CORE = Pack("core", (
                       "Best for the balloons and lettering layer of a comic page or strip from its script. Not for "
                       "checking text fit and contrast on the finished page: use measure.layout; not for captions on "
                       "a video: use audio.transcribe for the words and ffmpeg.run to burn them in.")),
-    cpu_row("image.watercolour", image_label=("lanegaps", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=900,
+    cpu_row("image.watercolour", model_output=NO_MODEL, image_label=("lanegaps", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=900,
             max_files=2, command=_ops_tools("watercolour_command"), encodes=False,
             declared=("out/watercolour.png", "out/watercolour.json"),
             params={"image": Param("input", required=True), "bleed": Param("float", minimum=0, maximum=1),
@@ -7944,7 +8698,7 @@ CORE = Pack("core", (
                       "density's range, how far edges moved). Up to 3840x2160. For brush strokes use image.paint; "
                       "for a film run it on each frame with one seed and expect the bleed to hold still while "
                       "the picture moves under it.")),
-    cpu_row("image.cel_ink", image_label=("lanegaps", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=600,
+    cpu_row("image.cel_ink", model_output=NO_MODEL, image_label=("lanegaps", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=600,
             max_files=2, command=_ops_tools("cel_ink_command"), encodes=False,
             declared=("out/cel_ink.png", "out/cel_ink.json"),
             params={"image": Param("input", required=True), "regions": Param("input"),
@@ -7967,7 +8721,7 @@ CORE = Pack("core", (
                       "as it is, for a painted plate. Writes out/cel_ink.png and out/cel_ink.json (regions, the ink "
                       "and silhouette shares). Up to 3840x2160; for a film run it on each frame with the same "
                       "settings. Check the result with measure.grade style toon-and-cel or anime.")),
-    cpu_row("motion.spring", image_label=("lanegaps", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=600,
+    cpu_row("motion.spring", model_output=NO_MODEL, image_label=("lanegaps", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=600,
             max_files=2, command=_ops_tools("spring_command"), encodes=False,
             params={"chains": Param("input", required=True)},
             est=estimate(3, "call", "design estimate, not a live call: eight numpy steps a frame for each chain"),
@@ -7985,7 +8739,7 @@ CORE = Pack("core", (
                       "out/spring.curves.jsonl: rot rows puppet.render takes as curves, each part the child of "
                       "the one before. The same file gives the same motion. It knows no collisions: for cloth "
                       "that wraps a body use cloth.drape.")),
-    cpu_row("puppet.from_layers", image_label=("lanegaps", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=600,
+    cpu_row("puppet.from_layers", model_output=NO_MODEL, image_label=("lanegaps", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=600,
             max_files=67, command=_ops_tools("puppet_layers_command"), encodes=False,
             params={"drawing": Param("input", required=True), "fps": Param("int", minimum=1, maximum=60)},
             est=estimate(4, "call", "design estimate, not a live call: Pillow reads, trims and writes each layer"),
@@ -8001,7 +8755,7 @@ CORE = Pack("core", (
                       "the parts put back from the rig compared with the drawing pixel for pixel (the call fails "
                       "when they differ). Pass the rig and the parts to puppet.render under the names the rig "
                       "uses (parts/<id>.png). Layer opacity is baked in; other blend modes are named, not kept.")),
-    cpu_row("image.perspective", image_label=("lanegaps", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=300,
+    cpu_row("image.perspective", model_output=NO_MODEL, image_label=("lanegaps", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=300,
             max_files=2, command=_ops_tools("perspective_command"), encodes=False, declared=("out/perspective.json",),
             params={"lines": Param("input"), "image": Param("input")},
             est=estimate(2, "call", "design estimate, not a live call: one small numpy solve"),
@@ -8022,7 +8776,7 @@ CORE = Pack("core", (
                       "breaks. Give fov_x_deg to image.geometry, and the focal length and pitch to the camera "
                       "that matte.render or blender.render projects the painting from.")),
     # LightGlue with DISK (cvg/LightGlue and cvlab-epfl/disk through kornia, Apache-2.0; weights pulled on demand).
-    cpu_row("image.match", state=READS, cacheable=True, seats=SEATS_HEAVY, wall=600,
+    cpu_row("image.match", model_output=MODEL_DATA, state=READS, cacheable=True, seats=SEATS_HEAVY, wall=600,
             default_wall=180, max_files=2, command=_ops_tools("match_command"), encodes=False,
             declared=("out/matches.json", "out/matches.png"),
             params={"image_a": Param("input", required=True), "image_b": Param("input", required=True),
@@ -8048,7 +8802,7 @@ CORE = Pack("core", (
                       "is mirrored. Best for registering a plate to a reference, a sign or poster insert across a "
                       "cut, or checking two renders show the same place. Not for tracking points through a whole "
                       "shot: use video.point_track; not for a camera from surveyed marks: use image.camera_pose.")),
-    cpu_row("report.build", image_label=("rowchecks", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=300,
+    cpu_row("report.build", model_output=NO_MODEL, image_label=("rowchecks", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=300,
             max_files=3, command=_ops_tools("report_build_command"), encodes=False,
             declared=("out/report.pdf", "out/report.typ", "out/report.json"),
             params={"doc": Param("input", required=True), "numbers": Param("input", required=True),
@@ -8066,9 +8820,10 @@ CORE = Pack("core", (
                       "sections that cite it, the numbers never cited, the figures used, and checks (every number from "
                       "the file, each written form in the source, every figure cited). Make the numbers with "
                       "physics.measure, measure.convergence or sandbox.run first.")),
-    cpu_row("notebook.grade", image_label=("rowchecks", "v1"), state=READS, seats=SEATS_LIGHT, wall=900,
+    cpu_row("notebook.grade", model_output=NO_MODEL, image_label=("rowchecks", "v1"), state=READS, seats=SEATS_LIGHT, wall=900,
             max_files=2, command=_ops_tools("notebook_grade_command"), encodes=False,
-            declared=("out/grade.json", "out/lab.html"),
+            **_files(("out/grade.json", "out/lab.html"),
+                     {"out/lab.html": lambda p: p.get("lab_page")}),
             params={"tests": Param("input", required=True), "submissions": Param("argv", required=True),
                     "must_pass": Param("argv"), "must_fail": Param("argv"),
                     "timeout": Param("int", minimum=1, maximum=600), "lab_page": Param("bool")},
@@ -8085,7 +8840,7 @@ CORE = Pack("core", (
                       "that runs them in the reader's browser with Pyodide (numpy cells; cells that need a native "
                       "simulator run only here). out/grade.json gives, per submission, cells, whether it ran, its error, "
                       "every test, the score and the wrong tests.")),
-    cpu_row("physics.compose", image_label=("rowchecks", "v1"), state=SOURCE, cacheable=True, seats=SEATS_LIGHT, wall=300,
+    cpu_row("physics.compose", model_output=NO_MODEL, image_label=("rowchecks", "v1"), state=SOURCE, cacheable=True, seats=SEATS_LIGHT, wall=300,
             max_files=3, command=_ops_tools("scene_compose_command"), encodes=False,
             declared=("out/scene.xml", "out/resets.json", "out/scene.json"),
             params={"scene": Param("input", required=True), "seed": Param("int", minimum=0, maximum=2**31 - 1),
@@ -8099,14 +8854,66 @@ CORE = Pack("core", (
                       "y]. The library: table, shelf (levels), bin, conveyor (a belt on a slide joint with a velocity "
                       "actuator), pallet_rack, pallet, guard (a fence panel), and articulated furniture: cabinet (hinged "
                       "door), drawer_unit (sliding drawers), door (a leaf on a hinge in a frame) and lidded_box (hinged "
-                      "lid), each with its handles and joint limits. Fixtures that overlap on the floor refuse the call. "
+                      "lid), each with its handles and joint limits. A kitchen: counter, sink (basin, tap lever), stove (four "
+                      "burners and knobs), oven, microwave, fridge, dishwasher (two racks), kitchen_drawers and "
+                      "wall_cabinet, with doors, racks, drawers and knobs on limited joints that are 0 when shut, fronts "
+                      "facing -y. A fixture's on (counter.top) stands it on another, pos and yaw from that surface's "
+                      "middle. An object may give kind instead of shape: mug, bowl, plate, pan, spoon, fork or knife, "
+                      "hollow where the real one is, with typical mass and friction; friction on any object is the "
+                      "pair's. Kitchen insides and vessels are sites (fridge_inside, mug_inside) for task.check. "
+                      "drive_joints true adds a position servo to each kitchen joint: raise its ctrl over a second, not "
+                      "at once. Fixtures that overlap refuse the call. "
                       "resets (default 20) poses are drawn with seed so no two objects on a surface overlap within "
                       "clearance (default 0.01 m). Writes out/scene.xml (the first reset as body poses, the first 100 "
                       "resets as keyframes unless a robot is included), out/resets.json and out/scene.json: every "
                       "fixture's support surfaces, every joint with its range, the share of valid resets and the "
                       "library. Settle it with physics.run (kinetic energy, penetration) and prove the success test "
                       "with physics.control; physics.batch runs the resets.")),
-    cpu_row("physics.assemble", image_label=("rowchecks", "v1"), state=SOURCE, cacheable=True, seats=SEATS_LIGHT, wall=300,
+    cpu_row("task.check", model_output=NO_MODEL, image_label=("kitchen", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=900, default_wall=120,
+            max_files=2, command=_ops_tools("task_check_command"), encodes=False, declared=("out/task.json", "out/samples.csv"),
+            params={"model": Param("input", required=True), "trace": Param("input", required=True), "goal": Param("input", required=True),
+                    "row": Param("int", minimum=0, maximum=65_535), "points": Param("input"), "series": Param("input"),
+                    "labels": Param("input"), "particle_ml": Param("float", minimum=0.000001, maximum=1000),
+                    "sync_s": Param("float", minimum=0, maximum=10)},
+            est=estimate(2, "call", "estimate from a hosted trial, 21 Dec 2026: four goals of 20 states each took about a second together"),
+            guidance=("Says whether a task is done, by plain predicates over the states a run recorded, and which predicate "
+                      "fails. model is the MJCF, trace a physics.run out/rows.npz (row picks one, default 0) or one "
+                      "physics.control out/obs.json. goal is a JSON file {goal, when, samples}: when is final (default), "
+                      "ever, always or a time in seconds; goal is an atom {\"is\": name, ...} or and, or, not and held "
+                      "{seconds, of} over them. Atoms: inside {a, region, share, gap}: the share of the body's bounding-box "
+                      "corners in a site grown by gap (2 mm) (1: all; 0: its centre of mass); on_top {a, b}: b pushes a up from below; "
+                      "touching {a, b}; open and closed {joint, share}: 0.9 and 0.05 of the way from shut to its far "
+                      "limit; joint {joint, lo, hi}; grasped {a, fingers, lifted}: two finger bodies press from opposite "
+                      "sides and nothing else holds it up; upright {a, degrees}; still {a, speed, spin}; near {a, b, "
+                      "within}. filled {region, lo, hi, of, gap} and spilled {regions, hi, below, gap} read points, an .npz of "
+                      "positions [sample, particle, 3] and t from a fluid run (of region compares with the region's own "
+                      "volume by particle_ml); sliced {link, pieces} counts the connected pieces of points, or of the "
+                      "bodies a prefix names; cooked {series, at_least, seconds, at_most} reads a named curve of series, "
+                      "a JSON of t and temperatures: held at the temperature for so long without a break. points and a "
+                      "state must lie within sync_s (0.05). labels, a person's own marks {\"goal\": {\"<sample>\": true}}, "
+                      "adds how often the verdict agrees. Writes out/task.json (success, when each predicate held and the "
+                      "numbers it was judged by) and out/samples.csv. physics.compose writes the regions as sites.")),
+    cpu_row("contact.drake", model_output=NO_MODEL, image_label=("drake", "1-60-0"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=1800, default_wall=300,
+            max_files=2, command=_ops_tools("contact_drake_command"), encodes=False, declared=("out/contact.json", "out/contact.csv"),
+            params={"model": Param("input", required=True), "scene": Param("input", required=True)},
+            est=estimate(5, "call", "estimate from hosted trials, 21 Dec 2026: a 1.2 s grip took 0.9 s and a slide angle to 0.25 degrees 3 s"),
+            guidance=("Checks friction and grasps with a contact that has an area: Drake's hydroelastic contact, where two "
+                      "shapes meet over a patch with a pressure across it. model is an MJCF, URDF or SDF of one file and primitive "
+                      "shapes. scene is a JSON file: watch [{body, on}], the pairs to measure (on may be world); surface "
+                      "{friction, modulus in Pa (1e7), rigid, dissipation, resolution_m (0.01)} for every shape and "
+                      "surfaces {name or pattern: the same} for some; forces {joint: newtons} held constant (a grip); "
+                      "start {joint: value}; weld [bodies fixed to the world]; tilt {axis, degrees}; time {seconds (1), "
+                      "dt (0.001), settle_s (0.2)}. slide {body, on, axis, lo, hi, tol} instead searches the tilt at which "
+                      "body starts to slide. out/contact.json gives each pair's slip since settle_s, turn, normal and "
+                      "friction force, patch area, greatest pressure and friction_used (1 is the edge of sliding), and "
+                      "the slide angle; out/contact.csv the same over time. Drake joins two frictions a and b as 2ab/(a+b), "
+                      "MuJoCo takes the larger, so a grip tuned there can slip here; the pair's value is reported. "
+                      "A triangle mesh is rigid, and two rigid shapes meet at points only: the report warns. A wall "
+                      "thinner than the squeeze is pressed from both sides, so give a cup a solid stand-in. Proved: a box at friction "
+                      "0.2, 0.5 and 0.8 slides within 0.2 degrees of atan(friction); 5 N at friction 0.5 holds 0.3 kg with "
+                      "under 0.1 mm of slip, and 2.5 N drops it. The open image holds no Drake and answers NOT_IN_IMAGE: there use "
+                      "physics.run with friction, condim 4 and priority 1 on the held shapes and an elliptic cone.")),
+    cpu_row("physics.assemble", model_output=NO_MODEL, image_label=("rowchecks", "v1"), state=SOURCE, cacheable=True, seats=SEATS_LIGHT, wall=300,
             max_files=3, command=_ops_tools("physics_assemble_command"), encodes=False,
             declared=("out/assembly.xml", "out/assembly.urdf", "out/assembly.json"),
             params={"assembly": Param("input", required=True), "meshes": Param("argv", required=True),
@@ -8126,7 +8933,7 @@ CORE = Pack("core", (
                       "their joint anchors, the meshes named beside it), out/assembly.urdf and out/assembly.json (each "
                       "part's mass, volume, centre of mass and inertia, the total mass, the moving joints). Run it with "
                       "physics.run; check the URDF with robot.check.")),
-    cpu_row("measure.odometry", image_label=("rowchecks", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=300,
+    cpu_row("measure.odometry", model_output=NO_MODEL, image_label=("rowchecks", "v1"), state=READS, cacheable=True, seats=SEATS_LIGHT, wall=300,
             max_files=1, command=_ops_tools("odometry_command"), encodes=False, declared=("out/odometry.json",),
             params={"log": Param("input", required=True), "wheel_radius": Param("float", required=True, minimum=0.001, maximum=10),
                     "track_width": Param("float", required=True, minimum=0.01, maximum=20)},
@@ -8140,7 +8947,7 @@ CORE = Pack("core", (
                       "scale and bias. out/odometry.json gives both replays' end and RMS position error and end yaw "
                       "error, the fitted values, the improvement, and the gyro residual before and after. A log that "
                       "never turns, or never drives straight, fails: it cannot separate the wheels.")),
-    cpu_row("physics.keys", image_label=("rowchecks", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=900, default_wall=120,
+    cpu_row("physics.keys", model_output=NO_MODEL, image_label=("rowchecks", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=900, default_wall=120,
             max_files=2, command=_ops_tools("physics_keys_command"), encodes=False, declared=("out/keys.gltf", "out/keys.json"),
             params={"model": Param("input", required=True), "trace": Param("input", required=True),
                     "row": Param("int", minimum=0, maximum=65_535), "stride": Param("int", minimum=1, maximum=1000),
@@ -8156,7 +8963,7 @@ CORE = Pack("core", (
                       "while they touch (up to 64 pairs). Writes out/keys.gltf (z-up under a root turned to glTF's y-up, "
                       "times in seconds) and out/keys.json (bodies, samples, each glyph's peak force). In blender.render's "
                       "script, bpy.ops.import_scene.gltf(filepath='keys.gltf') brings the bodies in with their motion.")),
-    cpu_row("fmu.run", image_label=("fmu", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=1800, default_wall=300,
+    cpu_row("fmu.run", model_output=NO_MODEL, image_label=("fmu", "v1"), state=DERIVED, cacheable=True, seats=SEATS_LIGHT, wall=1800, default_wall=300,
             max_files=2, command=_ops_tools("fmu_run_command"), encodes=False, declared=("out/rows.csv", "out/fmu.json"),
             params={"fmu": Param("input", required=True), "inputs": Param("input"),
                     "stop_time": Param("float", required=True, minimum=0, maximum=1e9),
@@ -8172,7 +8979,7 @@ CORE = Pack("core", (
                       "variable) and out/fmu.json (FMI version, kinds, variables with causality and unit, the settings, "
                       "each output's final, minimum and maximum). An FMU with no binary for linux64 (and no source "
                       "code) refuses by name. Fit it to a log with physics.fit or measure.trajectory.")),
-    cpu_row("audio.watermark", image_label=("audioseal", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=1800,
+    cpu_row("audio.watermark", model_output=MODEL_MEDIA, image_label=("audioseal", "v1"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=1800,
             default_wall=300, max_files=2, command=_ops_tools("audio_watermark_command"), encodes=False,
             params={"audio": Param("input", required=True), "mode": Param("enum", choices=("mark", "read")),
                     "message": Param("int", minimum=0, maximum=65535), "strength": Param("float", minimum=0.25, maximum=2.0)},
@@ -8191,12 +8998,12 @@ CORE = Pack("core", (
                       "message matched. A mark that does not read back from the written file fails the call. mode read "
                       "writes only out/watermark.json: found (the detector finds at least half the frames marked), "
                       "marked_share and message; found false means not read, never proof that the sound was not "
-                      "marked. Best for marking generated or cloned speech (audio.speak, audio.voice_clone) before it "
+                      "marked. Best for marking generated or cloned speech (audio.speak, audio.speak.cpu) before it "
                       "leaves, and checking a clip that came back from a platform. Not for music under the voice: it "
                       "was trained on speech, so mark the voice stem before the mix; not for signed provenance, which "
                       "needs a content credential. The weights are not in the image: a machine pulls them the first "
                       "time, and a service that has not mirrored them answers WEIGHTS_NOT_MIRRORED:audioseal-16bits.")),
-    cpu_row("audio.isolate_voice", image_label=("voiceisolate", "v1"), state=FILES, cacheable=True, seats=SEATS_HEAVY,
+    cpu_row("audio.isolate_voice", model_output=MODEL_MEDIA, image_label=("voiceisolate", "v1"), state=FILES, cacheable=True, seats=SEATS_HEAVY,
             wall=3600, default_wall=600, max_files=3, command=_ops_tools("isolate_voice_command"), encodes=False,
             declared=("out/voice.wav", "out/background.wav", "out/isolate.json"),
             params={"audio": Param("input", required=True)},
@@ -8215,7 +9022,7 @@ CORE = Pack("core", (
                       "and hum alone (audio.clean is lighter). The weights are not in the image: a machine pulls them "
                       "the first time, and a service that has not mirrored them answers "
                       "WEIGHTS_NOT_MIRRORED:inworld-voice-isolator.")),
-    cpu_row("audio.separate", image_label=("demucs", "htdemucs"), state=FILES, cacheable=True, seats=SEATS_HEAVY, wall=3600,
+    cpu_row("audio.separate", model_output=MODEL_MEDIA, image_label=("demucs", "htdemucs"), state=FILES, cacheable=True, seats=SEATS_HEAVY, wall=3600,
             max_files=5, command=_ops_tools("audio_separate_command"), encodes=False,
             params={"audio": Param("input", required=True), "stems": Param("enum", choices=("four", "vocals"))},
             est=estimate(1.5, "input_second", "an untimed estimate for htdemucs on 16 CPU cores, until an image is baked with it"),
@@ -8230,7 +9037,7 @@ CORE = Pack("core", (
                       "with audio.process before a mix at 48 kHz.")),
     # LavaSR v2 reports over 50 times real time on CPU; the vocoder holds one feature row per 512 samples, so a
     # 600 s take stays near 1 GiB. Untimed here until an image is baked with it.
-    cpu_row("audio.restore", image_label=("lavasr", "v2"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=1800,
+    cpu_row("audio.restore", model_output=MODEL_MEDIA, image_label=("lavasr", "v2"), state=FILES, cacheable=True, seats=SEATS_LIGHT, wall=1800,
             default_wall=120, max_files=1, command=_ops_tools("audio_restore_command"), encodes=False,
             declared=("out/restored.wav", "out/restore.json"),
             params={"audio": Param("input", required=True),
@@ -8251,8 +9058,8 @@ CORE = Pack("core", (
                       "or gives back silence, fails: the recording already carries that band, so lower input_rate or "
                       "use audio.clean. Check the words with audio.transcribe on both files. Best for: a phone or "
                       "Zoom interview, an archive voice or a thin TTS line cut beside studio speech. Not for: music "
-                      "or effects (speech only), steady room noise on a full-band take (audio.clean), or a voice "
-                      "change (audio.voice_convert).")),
+                      "or effects (speech only), steady room noise on a full-band take (audio.clean), or a change of "
+                      "speaker.")),
 ))
 
 #: The core pack's table. A host can add operation packs with ``build_table``.

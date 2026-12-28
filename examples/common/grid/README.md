@@ -61,7 +61,7 @@ Sources that run inside Blender are not here: a file that imports `bpy` is GPL-3
 | [`playable-game-prototype/`](playable-game-prototype/) | skill `render-box-playable-game-prototype` | `index.html`, `src/look.md`, `src/pack.sh`, `src/win.input.json`, `world.render.json` |
 | [`plotter-and-geometric-line-art/`](plotter-and-geometric-line-art/) | style `docs/styles/plotter-and-geometric-line-art.md` | `plot.py` |
 | [`product-ad/`](product-ad/) | skill `render-box-product-ad` | `index.html`, `src/look.md`, `src/timeline.js`, `world.render.json` |
-| [`rigged-character-and-motion-cycle/`](rigged-character-and-motion-cycle/) | skill `render-box-rigged-character-and-motion-cycle` | `cast.json`, `options.json`, `path.json` |
+| [`rigged-character-and-motion-cycle/`](rigged-character-and-motion-cycle/) | skill `render-box-rigged-character-and-motion-cycle` | `cast.json`, `keys.json`, `options.json`, `shot.json`, `walk.json`, `wave.json` |
 | [`scene-with-people/`](scene-with-people/) | skill `render-box-scene-with-people` | `src/look.md`, `src/scene.json`, `world.render.json` |
 | [`scientific-dataset-visualization/`](scientific-dataset-visualization/) | skill `render-box-scientific-dataset-visualization` | `look.md`, `take.py` |
 | [`screen-or-sign-replacement/`](screen-or-sign-replacement/) | skill `render-box-screen-or-sign-replacement` | `track_and_insert.py` |

@@ -367,7 +367,7 @@ def canary_payload(plan: dict, folder: Path, tar: bytes | None = None) -> list[s
     """Writes the canary's metadata values into ``folder`` (smoke.py, its flavour and the changed package files, each
     xz and base64, the package split into values of at most CANARY_VALUE) and returns the keys the machine is made
     with. 14 Dec 2026: candidate six's package was 607,234 bytes, more than the metadata holds at once, so the parts
-    go in rounds (Bell: never skip the canary, never raise the limit): the machine starts with smoke.py, its flavour,
+    go in rounds (never skip the canary, never raise the limit): the machine starts with smoke.py, its flavour,
     ``canary-pkg-count`` and as many parts as fit; ``plan["later"]`` lists the rounds of part keys the bake adds once
     the machine has said ``CANARY_GOT`` for each earlier part, each round within the limit. Raises ValueError when
     smoke.py, its flavour and one part are more than the metadata holds."""

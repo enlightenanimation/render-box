@@ -115,7 +115,10 @@ class Norm:
 
     def std(self) -> Any:
         np = _np()
-        return np.sqrt(self.m2 / max(self.n - 1, 1)) + 1e-6 if self.n > 1 else np.ones_like(self.mean)
+        if self.n <= 1:
+            return np.ones_like(self.mean)
+        s = np.sqrt(np.maximum(self.m2, 0.0) / (self.n - 1))
+        return np.where(s > 1e-4 * (1.0 + np.abs(self.mean)), s, 1.0)
 
     def __call__(self, x: Any) -> Any:
         return (x - self.mean) / self.std()
@@ -357,7 +360,7 @@ def train(params: Mapping[str, Any], tools: Mapping[str, str]) -> dict[str, Any]
         w, b = actor.params[2 * k], actor.params[2 * k + 1]
         if k == len(actor.params) // 2 - 1:
             w, b = w[:a], b[:a]          # SAC's last layer also gives log std: the contract keeps the mean
-        weights[f"W{k}"], weights[f"b{k}"] = w, b
+        weights[f"W{k}"], weights[f"b{k}"] = np.ascontiguousarray(w.T), np.ascontiguousarray(b)
     out = Path("out")
     out.mkdir(exist_ok=True)
     np.savez(out / "weights.npz", **weights)

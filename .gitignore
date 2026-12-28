@@ -14,7 +14,10 @@ __pycache__/
 /render/worker/session_reload_check.py
 /render/worker/blender_probe.py
 /render/worker/human_build.py
+/render/worker/person_look.py
 /render/worker/previs_build.py
+/render/worker/blender_set.py
+/render/worker/blender_pose.py
 /render/worker/motion_build.py
 /render/worker/blender_facts.py
 /render/worker/blender_trace.py
@@ -22,7 +25,6 @@ __pycache__/
 /render/worker/blender_splats.py
 /render/worker/blender_molecules.py
 /render/worker/blender_extensions.py
-/render/worker/blender_flip_proof.py
 /render/images/ml/portrait_face.py
 /render/worker/blender_liquid.py
 /render/worker/liquid_smoke_scene.py
@@ -40,6 +42,7 @@ __pycache__/
 /examples/common/tutorials/previs-to-footage/previs_shot.bpy.py
 /examples/common/tutorials/previs-to-footage/look_a.bpy.py
 /examples/common/tutorials/performance/perform.bpy.py
+/examples/common/grid/rigged-character-and-motion-cycle/shot.bpy.py
 /examples/chain-reaction/world/bake.py
 /examples/chain-reaction/world/film.py
 /examples/chain-reaction/world/mouse.py
@@ -76,6 +79,7 @@ __pycache__/
 /render/ci/passlist_exec.json
 /render/worker/blender_load.py
 /render/worker/cloth_shell.py
+/render/worker/hair_hang.py
 /render/worker/blender_rig.py
 /render/worker/blender_face_shapes.py
 /render/worker/blender_cloth.py
@@ -87,6 +91,8 @@ __pycache__/
 /render/worker/blender_bake.py
 /render/worker/blender_lineart.py
 /render/worker/blender_rigid_drop.py
+/render/worker/blender_collapse_scene.py
+/render/worker/blender_volume.py
 /render/worker/splat_path.py
 /examples/common/grid/3d-game-ready-model-and-prop/build.bpy.py
 /examples/common/grid/abstract-3d-motion-design/scene.bpy.py
@@ -103,6 +109,7 @@ __pycache__/
 /examples/common/grid/photoreal-3d/scene.bpy.py
 /examples/common/grid/product-ad/product.bpy.py
 /examples/common/grid/scene-with-people/scene.bpy.py
+/examples/common/grid/scene-with-people/walk-in/shot.bpy.py
 /examples/common/grid/short-film/film.bpy.py
 /examples/common/grid/showreel-breakdown-and-tool-demo/sweep.bpy.py
 /examples/common/grid/simulation-study/scene.bpy.py

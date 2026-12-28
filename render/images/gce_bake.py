@@ -15,7 +15,7 @@ GPU types. The GPU image carries everything for every GPU type (``ops.MACHINE_TY
 sets), and its kernel caches are warmed, and it is verified, on the types one bake is given (``--gpu-types``, default
 ``GPU_TYPES``). Each warmed type is labelled ``gpu-<type>=warmed`` on the image, and ``gpu-<type>=proved`` once its
 verify machine answered. A finished GPU bake records its image in the state file without an end, so
-``--resume-from image:NAME`` later warms the same image on a type it lacks (Bell, 9 Dec 2026: no G4 quota yet, so the
+``--resume-from image:NAME`` later warms the same image on a type it lacks (9 Dec 2026: no G4 quota yet, so the
 image is baked and proved on L4 first, and G4 is added when the quota lands); the new image is verified on every type.
 
 Rows. ``render_cpu.sh`` is one script whose sections each begin with an ``echo "== ..."`` line. A section line at the

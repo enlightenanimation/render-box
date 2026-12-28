@@ -201,6 +201,10 @@ client reads, so most of the work is in the row and its builder.
      world keeps (a scene, program, spec or cue sheet) and are rebuilt, never merged; `READS` (`reads`) when the op
      only measures or checks and writes reports; `FILES` (`files`) for file in, file out with no recipe in a world.
      The meaning of each is beside `STATES` in `render/ops.py`.
+   - `model_output` (required by a test): what a trained model in the op gives back, one of `ops.MODEL_OUTPUTS`.
+     `NO_MODEL` when none runs; `MODEL_DATA` when a model only reads (words, boxes, depth, a score) and code makes any
+     picture or sound; `MODEL_MEDIA` when a model draws, cleans, fills, mattes or speaks the image, video or audio
+     that comes back. A directory that bars AI-made media lists ops by this field.
    - `wall` (the ceiling in seconds) and, if the op is quick, `default_wall` (at least 120 s).
    - `est`: use `estimate(seconds, unit, "design estimate: ...")` until you have a measurement; use `measured(...)`
      only with the run it came from named in its `basis`.

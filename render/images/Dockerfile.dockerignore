@@ -16,6 +16,9 @@ tiers/aca.py
 tiers/batch.py
 tiers/gce.py
 tiers/azure_vm.py
+tiers/berths.py
+tiers/berth_host.py
+tiers/cloudflare.py
 tiers/fake.py
 images/gpu_start.sh
 images/gpu_tools.sh
@@ -56,6 +59,10 @@ ci/combo_reliability_probe.py
 ci/index_eval
 ci/index_eval.py
 ci/lang_eval.py
+ci/mcp_perf_eval.py
+ci/mcp_perf_baseline.json
+ci/ki_agent_ablation.py
+ci/ki_agent_hard_tasks.json
 # Local leftovers.
 images/out
 **/__pycache__

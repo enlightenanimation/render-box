@@ -2143,7 +2143,7 @@ def mocap_retarget(spec: Mapping[str, Any], bvh: Path, p: Mapping[str, Any]) -> 
     build = {"figure": str(Path(p["figure"]).resolve()), "options": options, "name": p.get("name", "mocap"),
              "animation": None, "fps": None, "out": str(folder), "source": str(bvh.resolve())}
     Path(".motion_build.json").write_text(json.dumps(build))
-    done = subprocess.run([spec["tools"]["blender"], "-b", "--factory-startup", "-noaudio", "--python-exit-code", "3",
+    done = subprocess.run([spec["tools"]["blender"], "-b", "--factory-startup", "--disable-autoexec", "-noaudio", "--python-exit-code", "3",
                            "--python", str(Path(__file__).with_name("motion_build.py")), "--",
                            str(Path(".motion_build.json").resolve())], capture_output=True, text=True)
     if done.returncode or not (folder / "report.json").is_file():

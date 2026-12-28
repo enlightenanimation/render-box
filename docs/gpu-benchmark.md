@@ -1,14 +1,17 @@
 # What it runs on, and how fast
 
-The hosted Superdirector Cloud Render Box runs on Google Compute Engine. Check `render_ops`
-for each operation’s current worker types. A model or machine listing does not guarantee capacity.
+The hosted Superdirector Cloud Render Box runs on Microsoft Azure, on CPU machines alone. It has no GPU today, so it
+refuses an operation that needs one. Check `render_ops` for each operation’s current worker types. A model or machine
+listing does not guarantee capacity.
 
-On 4 December 2026 the hosted GPU baseline used an NVIDIA L4 on a `g2-standard-16`.
-The CPU baseline used a 16-vCPU `t2d-standard-16`. We ran the same operations on the
-same inputs and image on five kinds of NVIDIA GPU and on that CPU machine, three times each.
+**The numbers on this page are from an earlier host.** Until 19 December 2026 the service ran on Google Compute Engine,
+with GPUs. On 4 December 2026 we ran the same operations on the same inputs and image there, on five kinds of NVIDIA GPU
+and on a CPU machine, three times each. The GPU baseline was an NVIDIA L4 on a `g2-standard-16`, the CPU baseline a
+16-vCPU `t2d-standard-16`. We have not repeated these runs on Azure, so read them as a comparison of GPUs, not as the
+speed or the price of the hosted service now.
 
-This page is about the hosted service's machines. The open engine you run yourself uses whatever host you give it; to
-size one, see [self-hosting](self-hosting.md#size-the-host).
+The open engine you run yourself uses whatever host you give it; to size one, see
+[self-hosting](self-hosting.md#size-the-host).
 
 <img src="media/gpu-benchmark.svg" width="720" alt="Speed against the December 4 L4 baseline (L4 = 1.0): CPU only 0.19, T4 0.66, L4 1.00, A100 40 GB 1.10, H100 80 GB 1.75, RTX PRO 6000 2.64">
 
@@ -35,7 +38,7 @@ size one, see [self-hosting](self-hosting.md#size-the-host).
 The median of runs 2 and 3, and in brackets run 1, the first call on a machine just made (its disk is new, so every
 model is read from it for the first time). Every call loads its model again, as a one-shot call does.
 
-| Operation | CPU only | T4 | L4 (today) | A100 40 GB | H100 80 GB | RTX PRO 6000 |
+| Operation | CPU only | T4 | L4 | A100 40 GB | H100 80 GB | RTX PRO 6000 |
 | --- | --- | --- | --- | --- | --- | --- |
 | Blender Cycles, our glass scene | 141.1 (144) | 28.4 (35) | 13.9 (14) | 14.8 (313) | 9.5 (206) | 4.2 (10) |
 | Blender Cycles, default cube | 9.2 (12) | 12.1 (19) | 8.5 (15) | 10.2 (290) | 6.2 (206) | 3.5 (7) |
@@ -53,10 +56,10 @@ model is read from it for the first time). Every call loads its model again, as 
 ## Cost per job
 
 The median seconds times the machine's list price per hour in us-central1, in US cents: Spot, then on demand. The
-hosted service runs on Spot machines. This counts only the machine while the job runs: not its disk, its start-up,
+hosted service ran on Spot machines at the time. This counts only the machine while the job runs: not its disk, its start-up,
 the time it waits idle, or the network.
 
-| Operation | CPU only | T4 | L4 (today) | A100 40 GB | H100 80 GB | RTX PRO 6000 |
+| Operation | CPU only | T4 | L4 | A100 40 GB | H100 80 GB | RTX PRO 6000 |
 | --- | --- | --- | --- | --- | --- | --- |
 | Blender Cycles, our glass scene | 1.59¢ / 2.65¢ | 0.49¢ / 0.88¢ | 0.26¢ / 0.44¢ | 0.91¢ / 1.51¢ | 1.74¢ / 2.93¢ | 0.20¢ / 0.52¢ |
 | Blender Cycles, default cube | 0.10¢ / 0.17¢ | 0.21¢ / 0.37¢ | 0.16¢ / 0.27¢ | 0.62¢ / 1.04¢ | 1.13¢ / 1.89¢ | 0.17¢ / 0.44¢ |
@@ -104,7 +107,7 @@ to 6.0 GiB.
 ## How it was run
 
 - **Machines:** made fresh from the hosted image of that day (NVIDIA driver 580.196, PyTorch 2.14.1 with CUDA 13.0),
-  with no address and no service account, and deleted at the end. Spot, as the service runs, except the L4: the two
+  with no address and no service account, and deleted at the end. Spot, as the service ran then, except the L4: the two
   Spot L4s made that afternoon were both reclaimed before they finished, and after that no zone had one, so it ran on
   demand. The same hardware either way.
 - **Operations:** each called the way the engine calls it, with the same interpreter, worker script and settings, in
@@ -121,7 +124,7 @@ to 6.0 GiB.
 
 ## Not measured
 
-- **The hardware encoder (NVENC).** Today's image does not carry NVIDIA's encode library, so no GPU could open it;
+- **The hardware encoder (NVENC).** The image of that day did not carry NVIDIA's encode library, so no GPU could open it;
   the CPU encode of the same 300 frames of 1080p took one to four seconds.
 - **The upscaler on a T4:** SeedVR2 3B ran out of the T4's 16 GB. It does not run on a CPU by design.
 - **A100 80 GB, and on-demand H100 and RTX PRO 6000:** these need a quota we do not have. The H100 and the
@@ -142,8 +145,8 @@ to 6.0 GiB.
 
 ## Repeat it
 
-The scripts that made these numbers, and their inputs, belong to the hosted service's deployment (they make machines
-in its Google project) and are not part of this repository; these are the commands we run. Each makes one machine of
+The scripts that made these numbers, and their inputs, belong to the hosted service's earlier deployment (they make
+machines in a Google Cloud project) and are not part of this repository; these are the commands we ran. Each makes one machine of
 one kind, runs every operation three times, reads the results from the machine's serial port and deletes the machine.
 The second line is the separate glass-scene round, on a new machine; without it the first line runs the glass scene
 on the same machine, after the default cube.

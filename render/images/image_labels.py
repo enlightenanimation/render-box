@@ -59,6 +59,9 @@ def labels(kind: str, proven: set[str], ops: Any) -> list[str]:
     for name, spec in ops.OPS.items():
         if spec.image_label and ("cpu" in spec.machines if kind == "cpu" else bool(_arches(spec, ops))):
             by_label.setdefault(tuple(spec.image_label), []).append(name)
+    if kind == "gpu":
+        # A GPU method on a CPU-compatible row cannot gate the whole row.
+        by_label[("character-vc", "v2")] = ["audio.voice_convert.chatterbox"]
     return sorted(f"{key}={value}" for (key, value), names in by_label.items() if set(names) <= proven)
 
 

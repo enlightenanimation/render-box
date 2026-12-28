@@ -1,10 +1,12 @@
-"""``flow.lbm``: incompressible flow in 2D by the lattice Boltzmann method (D2Q9, BGK collision), NumPy on CPU.
+"""``flow.lbm``: incompressible flow in 2D by the lattice Boltzmann method (D2Q9, BGK collision), NumPy on CPU, and a long 2D
+run without jets in ``flow_kernel.py``: the same lattice compiled, on threads (2D to the same bits, 3D to rounding).
 
 A channel of ``size`` [nx, ny] lattice cells: a uniform velocity inflow on the left (Zou and He), a zero-gradient
 outflow on the right, no-slip walls on the top and bottom rows (full-way bounce-back), and obstacles drawn from
 ``params.domain``'s 2D shapes (``rect``, ``circle``, ``polygon``, in lattice cells, the same shapes ``mesh.volume``
 reads). The viscosity comes from ``reynolds`` with the obstacle's height (the channel's when there is none) as the
-length. Forces on the obstacles come from momentum exchange; the drag and lift coefficients use that height.
+length. Forces on the obstacles come from momentum exchange, less the resting pressure
+(``_resting``); the drag and lift coefficients use that height.
 
 Writes ``out/flow.npz`` (``ux``, ``uy``, ``rho``, ``solid``; lattice units), ``out/forces.json`` (the force history and
 its last-quarter means), ``out/field.png`` (speed, with a scalar bar), ``out/vorticity.png``, with ``frames`` also
@@ -40,7 +42,11 @@ import hashlib
 import json
 import math
 import os
+import re
+import shutil
+import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 from typing import Any, Mapping
@@ -58,6 +64,13 @@ WORK_MAX = 6_000_000_000
 #: The GPU lattice (single precision, about 400 bytes a cell at the peak of a step): 24 GB on an L4.
 GPU_CELLS_MAX = 24_000_000
 GPU_WORK_MAX = 400_000_000_000
+#: The interpreter that holds numba, when the command names one: a run without jets or curved walls of at least
+#: ``KERNEL_WORK`` cell steps goes to ``flow_kernel.py``, on threads (2D to the same bits, 3D to rounding); numba's
+#: compiling costs a small run more than it saves. The compiled 3D lattice takes more cells and steps than NumPy can.
+KERNEL_PYTHON: list[str] = []
+KERNEL_WORK = 20_000_000
+KERNEL_THREADS, KERNEL_THREADS_3D = 8, 16
+KERNEL_CELLS_MAX, KERNEL_WORK_MAX = 8_000_000, 100_000_000_000
 RE_MAX, RE_MAX_LES = 100_000, 10_000_000
 E = np.array([[0, 0], [1, 0], [0, 1], [-1, 0], [0, -1], [1, 1], [-1, 1], [-1, -1], [1, -1]])
 W = np.array([4 / 9] + [1 / 9] * 4 + [1 / 36] * 4)
@@ -254,8 +267,89 @@ def _pi_law(axis: int, gain: float, ki: float, target: float, limit: float, coef
     return scale
 
 
+POINTS_MAX, POINT_ROWS = 32, 2000
+
+
+class Watch:
+    """What a run gathers as it goes, beside its last instant: the time mean of the velocity and of the speed from step
+    ``mean_from`` to the end with the speed's variation, and the velocity at named points (``domain.points``, cells) at
+    most ``POINT_ROWS`` times. The velocities are those of the step itself, as the frames draw them."""
+
+    def __init__(self, params: Mapping[str, Any], doc: Mapping[str, Any] | None, solid: np.ndarray, steps: int) -> None:
+        self.since, dim = int(params.get("mean_from", 0)), solid.ndim
+        if self.since and not 1 <= self.since <= steps:
+            P.fail(f"params.mean_from is a step of the run, 1 to {steps}")
+        listed = (doc or {}).get("points") or []
+        if not isinstance(listed, list) or len(listed) > POINTS_MAX:
+            P.fail(f"params.domain's points list at most {POINTS_MAX} {{name, at}}")
+        self.names, cells = [], []
+        for k, point in enumerate(listed):
+            name, at = (point.get("name"), point.get("at")) if isinstance(point, dict) else (None, None)
+            if (not isinstance(name, str) or not re.fullmatch(r"[A-Za-z0-9_.-]{1,40}", name) or name in self.names
+                    or not isinstance(at, list) or len(at) != dim
+                    or not all(isinstance(v, (int, float)) and 0 <= v < n for v, n in zip(at, solid.shape[::-1]))):
+                P.fail(f"params.domain's points[{k}] is {{name, at}}: a name of its own (letters, digits, _ . -) and "
+                       f"{dim} cell coordinates inside params.size")
+            cell = tuple(int(v) for v in at[::-1])
+            if solid[cell]:
+                P.fail(f"params.domain's point {name} lies in a wall or an obstacle")
+            self.names.append(name)
+            cells.append(cell)
+        self.cells = np.array(cells, int).reshape(-1, dim)
+        self.every = max(1, math.ceil(steps / POINT_ROWS)) if cells else 0
+        self.steps, self.solid, self.sums, self.seen = steps, solid, None, []
+
+    def scene(self) -> dict[str, Any]:
+        return {"mean_from": self.since, "cells": self.cells, "point_every": self.every}
+
+    def add(self, step: int, u: Any, xp: Any = np) -> None:
+        """One step's velocity, components first."""
+        if self.since and step >= self.since:
+            fast = sum((v * v for v in u[1:]), u[0] * u[0])
+            now = [*u, xp.sqrt(fast), fast]
+            if self.sums is None:
+                self.sums = [xp.zeros(v.shape, dtype=v.dtype) for v in now]
+            for total, v in zip(self.sums, now):
+                total += v
+        if self.every and (step % self.every == 0 or step == self.steps):
+            at = tuple(self.cells.T)
+            self.seen.append([step, *np.stack([host(v[at]) for v in u], 1).ravel()])
+
+    def fields(self) -> dict[str, np.ndarray]:
+        """The mean velocity, the mean speed and its standard deviation (single precision, zero in walls), or nothing."""
+        if not self.since:
+            return {}
+        count, dim = self.steps - self.since + 1, self.solid.ndim
+        means = [np.where(self.solid, 0.0, host(v) / count) for v in self.sums]
+        spread = np.sqrt(np.maximum(means[dim + 1] - means[dim] ** 2, 0.0))
+        names = [*(f"mean_u{a}" for a in "xyz"[:dim]), "mean_speed", "speed_std"]
+        return {k: v.astype(np.float32) for k, v in zip(names, [*means[:dim + 1], spread])}
+
+    def report(self, fields: Mapping[str, np.ndarray]) -> dict[str, Any]:
+        """The report's rows, and the points' speeds over time written to ``out/points.csv``."""
+        out: dict[str, Any] = {}
+        if fields:
+            out["mean"] = {"from_step": self.since, "steps": self.steps - self.since + 1,
+                           "peak_mean_speed": float(fields["mean_speed"].max()),
+                           "peak_speed_std": float(fields["speed_std"].max())}
+        if self.every:
+            dim, rows = self.solid.ndim, np.array(self.seen, float)
+            speeds = np.sqrt((rows[:, 1:].reshape(len(rows), -1, dim) ** 2).sum(axis=2))
+            late = rows[:, 0] >= (self.since or 1)
+            out["point_every"] = self.every
+            out["points"] = [{"name": name, "cell": [int(v) for v in cell[::-1]], "samples": int(late.sum()),
+                              "mean_speed": float(speeds[late, k].mean()), "speed_std": float(speeds[late, k].std()),
+                              "peak_speed": float(speeds[late, k].max())}
+                             for k, (name, cell) in enumerate(zip(self.names, self.cells))]
+            (P.OUT / "points.csv").write_text("\n".join(
+                [",".join(["step", *self.names]), *(f"{int(r[0])}," + ",".join(f"{v:.6g}" for v in s)
+                                                    for r, s in zip(rows, speeds))]) + "\n")
+        return out
+
+
 def simulate(nx: int, ny: int, solid_obj: np.ndarray, inflow: float, tau: float, steps: int,
-             record_every: int, frames: int = 0, inflow_at: Any = None, jets: list | tuple = ()) -> dict[str, Any]:
+             record_every: int, frames: int = 0, inflow_at: Any = None, jets: list | tuple = (),
+             watch: Watch | None = None) -> dict[str, Any]:
     inflow_at = inflow_at or (lambda step: inflow)
     walls = np.zeros((ny, nx), bool)
     walls[0, :] = walls[-1, :] = True
@@ -273,8 +367,15 @@ def simulate(nx: int, ny: int, solid_obj: np.ndarray, inflow: float, tau: float,
     every_step = any(rec["control"] for *_, rec in jets)
     force = np.zeros(2)
     corr = _jet_share(jets, incoming, E, W)
+    still = _resting(_link_counts(solid_obj, solid, E), E, W)
     scales: list[float] = []
-    for step in range(1, steps + 1):
+    compiled = KERNEL_PYTHON and not jets and steps * nx * ny >= KERNEL_WORK
+    if compiled:
+        made, history, mass = _compiled(
+            KERNEL_THREADS, still, f=f, solid=solid, body=solid_obj, tau=tau, inflows=np.array([inflow_at(s) for s in range(steps + 1)], float),
+            steps=steps, record_every=record_every, frames=frames, tail=tail, watch=watch)
+        f, shots, snap = made["f"], list(made["shots"]), tuple(made["snap"]) if len(made["snap"]) else None
+    for step in range(1, 0 if compiled else steps + 1):
         inflow = inflow_at(step)
         # inflow: Zou and He velocity condition on the first column's fluid cells
         col = fluid[:, 0]
@@ -289,6 +390,8 @@ def simulate(nx: int, ny: int, solid_obj: np.ndarray, inflow: float, tau: float,
         rho = f.sum(axis=0)
         ux = (f * E[:, 0, None, None]).sum(axis=0) / rho
         uy = (f * E[:, 1, None, None]).sum(axis=0) / rho
+        if watch:
+            watch.add(step, (ux, uy))
         post = f - (f - equilibrium(rho, ux, uy)) / tau
         post[:, solid] = f[OPP][:, solid]
         scales = _push(post, jets, step, force, E, W)
@@ -296,12 +399,13 @@ def simulate(nx: int, ny: int, solid_obj: np.ndarray, inflow: float, tau: float,
         record = step % record_every == 0 or step == steps
         if record or every_step:
             force = 2 * np.array([[(f[i][incoming[i]]).sum() * E[i, 0], (f[i][incoming[i]]).sum() * E[i, 1]]
-                                  for i in range(9)]).sum(axis=0) + sum((s * c for s, c in zip(scales, corr)), 0.0)
+                                  for i in range(9)]).sum(axis=0) + sum((s * c for s, c in zip(scales, corr)), 0.0) - still
         if record:
             history.append({"step": step, "fx": float(force[0]), "fy": float(force[1]),
                             **({"inflow": inflow} if inflow_at(0) != inflow or step == steps else {}),
                             **({"jets": scales} if jets else {})})
             mass.append(float(rho[fluid].sum()))
+            _still_flowing(mass[-1], step)
         if frame_every and step % frame_every == 0 and len(shots) < frames:
             # vorticity of this step's field, float32 to keep a film of frames in memory
             shots.append((np.gradient(uy, axis=1) - np.gradient(ux, axis=0)).astype(np.float32))
@@ -318,6 +422,41 @@ def simulate(nx: int, ny: int, solid_obj: np.ndarray, inflow: float, tau: float,
             "frames": shots}
 
 
+def _still_flowing(mass: float, step: int) -> None:
+    """A lattice that blew up stays blown up: the run ends at the record that shows it, not at its last step."""
+    if not math.isfinite(mass):
+        P.fail(f"the flow blew up by step {step}: lower params.reynolds or params.inflow, or give the obstacle more "
+               "cells (params.size with a larger obstacle)", "UNSTABLE")
+
+
+def _compiled(threads: int, still: np.ndarray, watch: Watch | None = None, **scene: Any) -> tuple[dict[str, np.ndarray], list, list[float]]:
+    """A lattice's steps by ``flow_kernel.py``: what it saved (the last state, the frames, the late snapshot), the
+    history of forces and the mass at each record."""
+    import sph_fluid as F  # noqa: PLC0415 - its count of the cores this process may use
+
+    folder = Path(tempfile.mkdtemp(prefix="flow"))
+    scene |= watch.scene() if watch else {"mean_from": 0, "cells": np.zeros((0, scene["solid"].ndim), int), "point_every": 0}
+    try:
+        np.savez(folder / "scene.npz", threads=min(threads, F.cores()), **scene)
+        kernel = os.path.join(os.path.dirname(os.path.abspath(__file__)), "flow_kernel.py")
+        done = subprocess.run([KERNEL_PYTHON[0], "-I", kernel, str(folder)], capture_output=True, text=True)
+        if (folder / "refused.json").exists():
+            _still_flowing(math.nan, json.loads((folder / "refused.json").read_text())["step"])
+        if done.returncode or not (folder / "result.npz").exists():
+            P.fail(f"the compiled lattice stopped (exit {done.returncode}): {done.stderr.strip()[-300:]}")
+        with np.load(folder / "result.npz") as z:
+            made = {k: z[k] for k in z.files}
+    finally:
+        shutil.rmtree(folder, ignore_errors=True)
+    if watch:
+        watch.sums, watch.seen = list(made["sums"]), made["seen"].tolist()
+    inflows, steps = scene["inflows"], scene["steps"]
+    history = [{"step": int(step), **{k: float(v) for k, v in zip(("fx", "fy", "fz"), np.array(force) - still)},
+                **({"inflow": float(inflows[int(step)])} if inflows[0] != inflows[int(step)] or step == steps else {})}
+               for step, *force in made["history"]]
+    return made, history, [float(m) for m in made["mass"]]
+
+
 def _push(post: np.ndarray, jets: list | tuple, step: int, force: np.ndarray, e: np.ndarray,
           w: np.ndarray) -> list[float]:
     """Moving-wall bounce-back on each jet's cells: the reflected populations carry 6 w_i rho (e_i . u_wall)."""
@@ -328,6 +467,20 @@ def _push(post: np.ndarray, jets: list | tuple, step: int, force: np.ndarray, e:
         if s:
             post[:, cells] += (6 * w * s * (e @ vel))[:, None]
     return scales
+
+
+def _resting(counts: list[int], e: np.ndarray, w: np.ndarray) -> np.ndarray:
+    """The force still fluid at density 1 puts on a body, from its fluid links per direction (each brings 2 w_i e_i).
+    It is exactly 0 with fluid all round; a body on the floor has no links below, so its top would feel the whole
+    resting pressure as a downward force. Every force is given without it. Counted in 36ths, whole numbers."""
+    share = np.round(np.asarray(w) * 36).astype(int) * np.array(counts, int)
+    return (share[:, None] * np.asarray(e).astype(int)).sum(axis=0) / 18
+
+
+def _link_counts(body: np.ndarray, solid: np.ndarray, e: np.ndarray) -> list[int]:
+    """The links from fluid into ``body`` per direction; ``e`` is (x, y[, z]), the arrays (z,) y, x."""
+    axes = tuple(range(body.ndim))
+    return [int((body & np.roll(~solid, tuple(int(c) for c in v[::-1]), axis=axes)).sum()) for v in e]
 
 
 def _jet_share(jets: list | tuple, incoming: np.ndarray, e: np.ndarray, w: np.ndarray) -> list[np.ndarray]:
@@ -385,9 +538,26 @@ def wall_links(doc: Mapping[str, Any], solid_obj: np.ndarray, nx: int, ny: int, 
     return out
 
 
+def _kernel3(cells: int, steps: int, jets: Any, device: str, links: Any) -> bool:
+    """Whether a 3D run goes to the compiled lattice: a long one for its time, and any of more than ``CELLS_MAX`` cells for
+    its memory (NumPy holds about seven copies of the populations in a step, some 8 GB at 8 million cells; it holds two)."""
+    return (bool(KERNEL_PYTHON) and not jets and device == "cpu" and not links
+            and (cells > CELLS_MAX or cells * steps >= KERNEL_WORK))
+
+
+def _change3(xp: Any, solid: Any, snap: Any, u: Any) -> float:
+    """How far the velocity moved since ``snap``; the end columns hold the boundary's populations after streaming, so
+    the change is read inside them."""
+    if snap is None:
+        return float("inf")
+    a, b = xp.where(solid, 0.0, snap)[..., 1:-1], u[..., 1:-1]
+    return float(xp.sqrt(((b - a) ** 2).sum()) / max(float(xp.sqrt((b ** 2).sum())), 1e-300))
+
+
 def simulate3(nx: int, ny: int, nz: int, solid_obj: np.ndarray, inflow: float, tau: float, steps: int,
               record_every: int, frames: int = 0, inflow_at: Any = None, jets: list | tuple = (),
-              device: str = "cpu", smagorinsky: float = 0.0, links: list | None = None) -> dict[str, Any]:
+              device: str = "cpu", smagorinsky: float = 0.0, links: list | None = None,
+              watch: Watch | None = None) -> dict[str, Any]:
     """A duct: walls on the four long sides (y and z ends), a uniform inflow at x = 0 set to its equilibrium at the
     neighbouring density, an outflow held at density 1 with the velocity of the column before it, full-way bounce-back on obstacles; forces by momentum exchange.
     ``device`` gpu runs it in CuPy (single precision); ``smagorinsky`` above 0 is the large-eddy constant C."""
@@ -398,6 +568,18 @@ def simulate3(nx: int, ny: int, nz: int, solid_obj: np.ndarray, inflow: float, t
     walls[:, [0, -1], :] = True
     walls[[0, -1], :, :] = True
     solid_np = solid_obj | walls
+    still = _resting(_link_counts(solid_obj, solid_np, E3), E3, W3)
+    if _kernel3(nx * ny * nz, steps, jets, device, links):
+        at = inflow_at or (lambda step: inflow)
+        start = time.monotonic()
+        made, history, mass = _compiled(
+            KERNEL_THREADS_3D, still, solid=solid_np, body=solid_obj, tau=tau, les=18 * math.sqrt(2) * smagorinsky * smagorinsky,
+            inflows=np.array([at(s) for s in range(steps + 1)], float), steps=steps, record_every=record_every,
+            frames=frames, tail=max(1, steps // 10), watch=watch, e=E3, w=W3, opp=OPP3, qm=QM3)
+        u = np.where(solid_np, 0.0, made["u"])
+        return {"ux": u[0], "uy": u[1], "uz": u[2], "rho": made["rho"], "solid": solid_np, "history": history,
+                "change": _change3(np, solid_np, made["snap"] if made["snap"].size else None, u), "mass": mass,
+                "frames": list(made["shots"]), "seconds": time.monotonic() - start}
     solid_obj = xp.asarray(solid_obj)
     solid = xp.asarray(solid_np)
     fluid = ~solid
@@ -420,6 +602,9 @@ def simulate3(nx: int, ny: int, nz: int, solid_obj: np.ndarray, inflow: float, t
     ones = xp.ones((1, nz, ny), dtype=dtype)
     # curved walls: per direction, the link mask, q, the fallback and the two Bouzidi weights (q < 1/2 and q >= 1/2)
     curved = [(i, int(OPP3[i]), xp.asarray(m), xp.asarray(q, dtype=dtype), xp.asarray(b)) for i, m, q, b in links or []]
+    if curved:
+        counts = {i: int(m.sum()) for i, _o, m, _q, _b in curved}
+        still = _resting([counts.get(i, 0) for i in range(19)], E3, W3)
     start = time.monotonic()
     for step in range(1, steps + 1):
         inflow = inflow_at(step)
@@ -433,6 +618,8 @@ def simulate3(nx: int, ny: int, nz: int, solid_obj: np.ndarray, inflow: float, t
                                                   - 1.5 * inflow * inflow)
         rho = f.sum(axis=0)
         u = xp.tensordot(e.T, f, axes=(1, 0)) / rho
+        if watch:
+            watch.add(step, u, xp)
         feq = equilibrium3(rho, u, xp)
         relax = les_tau(f, feq, rho, tau, smagorinsky, c, xp) if smagorinsky > 0 else tau
         post = f - (f - feq) / relax
@@ -452,26 +639,23 @@ def simulate3(nx: int, ny: int, nz: int, solid_obj: np.ndarray, inflow: float, t
         del post
         if record or every_step:
             if curved:
-                force = sum((float(v) * E3[i] for i, v in link_sums), np.zeros(3))
+                force = sum((float(v) * E3[i] for i, v in link_sums), np.zeros(3)) - still
             else:
                 sums = host(xp.stack([f[i][incoming[i]].sum() for i in range(19)])).astype(float)
-                force = 2 * (sums[:, None] * E3).sum(axis=0) + sum((s * cc for s, cc in zip(scales, corr)), 0.0)
+                force = 2 * (sums[:, None] * E3).sum(axis=0) + sum((s * cc for s, cc in zip(scales, corr)), 0.0) - still
         if record:
             history.append({"step": step, "fx": float(force[0]), "fy": float(force[1]), "fz": float(force[2]),
                             **({"inflow": inflow} if first != inflow or step == steps else {}),
                             **({"jets": scales} if jets else {})})
             mass.append(float(rho[fluid].sum()))
+            _still_flowing(mass[-1], step)
         if frame_every and step % frame_every == 0 and len(shots) < frames:
             shots.append(host(xp.gradient(u[1][k], axis=1) - xp.gradient(u[0][k], axis=0)).astype(np.float32))
         if step == steps - tail:
             snap = u.copy()
     rho = f.sum(axis=0)
     u = xp.where(solid, 0.0, xp.tensordot(e.T, f, axes=(1, 0)) / rho)
-    change = float("inf")
-    if snap is not None:
-        # the end columns hold the boundary's populations after streaming, so the change is read inside them
-        a, b = xp.where(solid, 0.0, snap)[..., 1:-1], u[..., 1:-1]
-        change = float(xp.sqrt(((b - a) ** 2).sum()) / max(float(xp.sqrt((b ** 2).sum())), 1e-300))
+    change = _change3(xp, solid, snap, u)
     u, rho = host(u), host(rho)
     seconds = time.monotonic() - start
     return {"ux": u[0], "uy": u[1], "uz": u[2], "rho": rho, "solid": solid_np, "history": history, "change": change,
@@ -518,7 +702,9 @@ def run(params: Mapping[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
         P.fail("params.frames is 0 to 600, and frames times cells at most 50,000,000", "TOO_LARGE")
     dyn = 0.5 * inflow * inflow * length
     jets = jets_of(doc, 2, np.stack([gx.ravel(), gy.ravel()], 1), (ny, nx), 1 / dyn, *_policy(params))
-    sim = simulate(nx, ny, solid_obj, inflow, tau, steps, record, frames, schedule_at(pairs, inflow), jets)
+    watch = Watch(params, doc, solid_obj | _rim((ny, nx)), steps)
+    sim = simulate(nx, ny, solid_obj, inflow, tau, steps, record, frames, schedule_at(pairs, inflow), jets, watch)
+    sim["watch"] = watch
     quarter = sim["history"][len(sim["history"]) * 3 // 4:]
     fx = float(np.mean([h["fx"] for h in quarter])) if quarter else 0.0
     fy = float(np.mean([h["fy"] for h in quarter])) if quarter else 0.0
@@ -529,6 +715,14 @@ def run(params: Mapping[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
              "lift_coefficient": fy / dyn if solid_obj.any() else None,
              "peak_speed": float(np.sqrt(sim["ux"] ** 2 + sim["uy"] ** 2).max()), "change_last_tenth": sim["change"]}
     return sim, facts
+
+
+def _rim(shape: tuple[int, ...]) -> np.ndarray:
+    """The channel's or the duct's own no-slip cells: every end but those along x."""
+    walls = np.zeros(shape, bool)
+    for axis in range(len(shape) - 1):
+        np.moveaxis(walls, axis, 0)[[0, -1]] = True
+    return walls
 
 
 def _inflow(params: Mapping[str, Any]) -> tuple[float, list[list[float]] | None]:
@@ -588,14 +782,15 @@ def run3(params: Mapping[str, Any], size: list[int]) -> tuple[dict[str, Any], di
     if turbulence == "smagorinsky" and not 0.05 <= cs <= 0.3:
         P.fail("params.smagorinsky is the model constant, 0.05 to 0.3")
     gpu = device == "gpu"
-    cells_max = GPU_CELLS_MAX if gpu else CELLS_MAX
+    doc = json.loads(Path(params["domain"]).read_text()) if params.get("domain") else None
+    compiled = bool(KERNEL_PYTHON) and not (doc or {}).get("jets") and params.get("walls") != "curved"
+    cells_max, work_max = ((GPU_CELLS_MAX, GPU_WORK_MAX) if gpu else (KERNEL_CELLS_MAX, KERNEL_WORK_MAX) if compiled
+                           else (CELLS_MAX, WORK_MAX))
     if nx * ny * nz > cells_max:
         P.fail(f"params.size holds more than {cells_max:,} cells" + ("" if gpu else " (24,000,000 with device gpu)"),
                "TOO_LARGE")
-    steps, inflow, reynolds, frames = _common(params, nx * ny * nz, GPU_WORK_MAX if gpu else WORK_MAX,
-                                              RE_MAX_LES if cs else RE_MAX)
+    steps, inflow, reynolds, frames = _common(params, nx * ny * nz, work_max, RE_MAX_LES if cs else RE_MAX)
     _, pairs = _inflow(params)
-    doc = json.loads(Path(params["domain"]).read_text()) if params.get("domain") else None
     solid_obj = obstacles3(doc, nx, ny, nz)
     gz, gy, gx = np.meshgrid(np.arange(nz) + 0.5, np.arange(ny) + 0.5, np.arange(nx) + 0.5, indexing="ij")
     pts = np.stack([gx.ravel(), gy.ravel(), gz.ravel()], 1)
@@ -623,8 +818,10 @@ def run3(params: Mapping[str, Any], size: list[int]) -> tuple[dict[str, Any], di
     if walls == "curved" and (jets or not doc or not doc.get("shapes")):
         P.fail("params.walls curved needs obstacle shapes in params.domain and no jets")
     links = wall_links(doc, solid_obj, nx, ny, nz) if walls == "curved" else None
+    watch = Watch(params, doc, solid_obj | _rim((nz, ny, nx)), steps)
     sim = simulate3(nx, ny, nz, solid_obj, inflow, tau, steps, max(1, steps // 200), frames,
-                    schedule_at(pairs, inflow), jets, device, cs, links)
+                    schedule_at(pairs, inflow), jets, device, cs, links, watch)
+    sim["watch"] = watch
     quarter = sim["history"][len(sim["history"]) * 3 // 4:]
     mean = {k: float(np.mean([h[k] for h in quarter])) if quarter else 0.0 for k in ("fx", "fy", "fz")}
     speed = np.sqrt(sim["ux"] ** 2 + sim["uy"] ** 2 + sim["uz"] ** 2)
@@ -667,9 +864,10 @@ def verb_flow(spec: Mapping[str, Any]) -> dict[str, Any]:
     if params.get("domain"):
         path = Path(params["domain"])
         inputs[path.name] = P._sha(path)
-    out = report(sim, facts, tolerance, inputs)
     P.OUT.mkdir(exist_ok=True)
-    np.savez_compressed(P.OUT / "flow.npz", **{k: sim[k] for k in ("ux", "uy", "uz", "rho", "solid") if k in sim})
+    fields = sim["watch"].fields()
+    out = report(sim, {**facts, **sim["watch"].report(fields)}, tolerance, inputs)
+    np.savez_compressed(P.OUT / "flow.npz", **{k: sim[k] for k in ("ux", "uy", "uz", "rho", "solid") if k in sim}, **fields)
     (P.OUT / "forces.json").write_text(json.dumps({"history": sim["history"], "mean_last_quarter":
                                                    {k: facts[k] for k in ("fx", "fy", "fz") if k in facts},
                                                    "drag_coefficient": facts["drag_coefficient"],
@@ -694,9 +892,10 @@ def verb_flow(spec: Mapping[str, Any]) -> dict[str, Any]:
 
 
 def main(argv: list[str]) -> int:
-    if len(argv) != 2 or argv[0] != "flow":
-        print("usage: lbm.py flow <spec json>", file=sys.stderr)
+    if len(argv) not in (2, 3) or argv[0] != "flow":
+        print("usage: lbm.py flow <spec json> [<python with numba>]", file=sys.stderr)
         return 2
+    KERNEL_PYTHON[:] = argv[2:]
     spec = json.loads(argv[1])
     return P.run_verb(lambda: verb_flow(spec))
 

@@ -55,7 +55,7 @@ claude mcp add --transport http render-knowledge https://superdirector.app/mcp/k
 codex mcp add render-knowledge --url https://superdirector.app/mcp/knowledge
 ```
 
-**Privacy.** Render Box makes no call to the Knowledge MCP itself; it only names the address for your agent. When your agent connects, each search sends its search words and the guide paths it reads to that server. Files, renders, worlds, keys and job inputs never go there. The default free server counts requests per IP address for its rate limits, counts each connect and call in its analytics under a daily-changing hash of the IP address (never the search words or paths), and keeps a short in-memory sample of search words, with links, emails and keys removed, to improve search; none of it is tied to an account. Set `RENDER_KNOWLEDGE_MCP_URL=off` to keep every search on your machine.
+**Privacy.** Render Box makes no call to the Knowledge MCP itself; it only names the address for your agent. Your agent signs in there with your free SuperDirector account and its verified email. After that, each search sends its search words and the guide paths it reads to that server. Render Box never sends your files, renders, worlds, keys or job inputs there. Kept with your account: the connection (your app's name, the access you approved, when you connected and disconnected, and its sign-in tokens, only as one-way hashes); how many requests it made, for the limits, for up to a day; and, on a free account, a hashed mark for each guide opened, for two days. That you approved a connection is also counted in our analytics under your account. Your search words are not kept with your account. The latest searches and guide reads of everybody together stay in the server's memory to improve search, with no account name, and with the links, emails and keys it recognizes removed; a restart clears them. The server also counts requests per IP address for its limits, and counts connections and calls in its analytics under a hash of the IP address that changes every day, with the kind of app, without the search words or paths. This is about the Knowledge MCP address; the full Superdirector connection (`/mcp`) keeps more with your account, as Superdirector's privacy policy says. Set `RENDER_KNOWLEDGE_MCP_URL=off` to keep every search on your machine.
 
 <img src="media/agents-tools.webp" width="880" alt="Claude Code's first event: the render server connected, and its 31 tools from call_cancel to world_version">
 
@@ -76,11 +76,11 @@ your agent's skills folder (for Claude Code, `~/.claude/skills/` or a project's 
 script (`render-box-procedural/gn_seed.py`) is GPL-3.0-or-later and lives in render-box-blender: run
 `python3 render/blender_files.py examples` first to put it beside its page. The lean open-source repository ships
 core engine skills offline, while the full Knowledge Index is served via `RENDER_KNOWLEDGE_MCP_URL`
-(default `https://superdirector.app/mcp/knowledge`). There are 189; these are the core ones:
+(default `https://superdirector.app/mcp/knowledge`). There are 355; these are the core ones:
 
 | Skill | Reach for it when |
 | --- | --- |
-| [`render-box-planning`](../skills/render-box-planning/SKILL.md) | Choose a method, assign the supplied files and define a stop condition before spending a trial. Then read the skill for that method. |
+| [`render-box-planning`](../skills/render-box-planning/SKILL.md) | Weigh the routes the Knowledge Index lists (steps, cheap preview, projected time, grade) and choose one, assign the supplied files and define a stop condition before spending a trial. Then read the skill for that route. |
 | `render-box` | Any render: read the ops, start a call, follow it, find the outputs, read an error. |
 | `render-box-blender` | A Blender scene or script: preview, final frames, frames to video. |
 | `render-box-pages` | A web page to video, a still or a PDF. |

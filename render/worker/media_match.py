@@ -18,6 +18,8 @@ makers' own thresholds, never a proof of identity.
 """
 from __future__ import annotations
 
+import functools
+import hashlib
 import json
 import math
 import subprocess
@@ -104,15 +106,28 @@ def face_match(spec: Mapping[str, Any]) -> None:
              "note": "a measure with the model's own threshold, not proof of who it is; the largest face of each still is read"})
 
 
+@functools.lru_cache(maxsize=1)
+def voice_ear(source: str) -> Any:
+    """The speaker model, loaded once a process: importing SpeechBrain and reading it is most of a short call."""
+    from speechbrain.inference.speaker import EncoderClassifier  # noqa: PLC0415
+
+    with tempfile.TemporaryDirectory() as links:   # where it collects the model's files, read before it returns
+        return EncoderClassifier.from_hparams(source=source, savedir=links, run_opts={"device": "cpu"},
+                                              overrides={"pretrained_path": source})
+
+
+#: The references a held process has heard, by the hash of their samples: many takes are compared with one voice.
+HEARD: dict[str, Any] = {}
+HEARD_MAX = 64
+
+
 def speaker_match(spec: Mapping[str, Any]) -> None:
     import numpy as np  # noqa: PLC0415
     import soundfile  # noqa: PLC0415
     import torch  # noqa: PLC0415
-    from speechbrain.inference.speaker import EncoderClassifier  # noqa: PLC0415
 
-    p, source = spec["params"], _model(spec, "spkrec-ecapa-voxceleb")
-    ear = EncoderClassifier.from_hparams(source=str(source), savedir=str(SCRATCH / "ear"), run_opts={"device": "cpu"},
-                                         overrides={"pretrained_path": str(source)})
+    p = spec["params"]
+    ear = voice_ear(str(_model(spec, "spkrec-ecapa-voxceleb")))
 
     def voice(samples: Any) -> Any:
         with torch.inference_mode():
@@ -126,7 +141,13 @@ def speaker_match(spec: Mapping[str, Any]) -> None:
             raise MatchFailure(f"the {name} is under a second")
         return samples
 
-    reference, subject = voice(read("reference")), read("subject")
+    wanted = read("reference")
+    name = hashlib.sha256(wanted.tobytes()).hexdigest()
+    if name not in HEARD:
+        if len(HEARD) >= HEARD_MAX:
+            HEARD.clear()
+        HEARD[name] = voice(wanted)
+    reference, subject = HEARD[name], read("subject")
     step, loudest, rows = int(VOICE_WINDOW_S * 16000), float(np.sqrt(np.mean(subject ** 2))), []
     for at in range(0, max(1, len(subject) - step // 2), step):
         part = subject[at:at + step]
@@ -413,6 +434,14 @@ def _span(low: int, high: int, want: int, most: int) -> tuple[int, int]:
 #: Face Landmarker's points for the inner lips and the face's height (forehead to chin).
 UPPER_LIP, LOWER_LIP, BROW, CHIN = 13, 14, 10, 152
 MOST_READBACK_FRAMES, READBACK_LAG = 1800, 8
+#: The lip-sync search goes this far each way (s). A match under SYNC_LEAST, one at the search's end, or one no better than
+#: SYNC_STANDS over the usual shift's is no lag at all: the mouth does not follow this line.
+SYNC_REACH_S, SYNC_LEAST, SYNC_STANDS = 0.6, 0.4, 0.15
+#: The look's points: inner and outer brow ends, eye corners and lids, mouth corners.
+LOOK_POINTS = {"brow_in": (55, 285), "eye_in": (133, 362), "eye_out": (33, 263), "lid_up": (159, 386), "lid_low": (145, 374),
+               "corner": (61, 291), "nose": (1,)}
+#: A change of the look under this (percent of the distance between the eyes' outer corners) is within what the reading itself wanders.
+LOOK_LEAST = 1.0
 
 
 def lag_and_r(lead: Any, follow: Any, most: int) -> tuple[int | None, float | None]:
@@ -433,6 +462,59 @@ def lag_and_r(lead: Any, follow: Any, most: int) -> tuple[int | None, float | No
         if best is None or r > best[1]:
             best = (k, r)
     return (best[0], round(best[1], 3)) if best else (None, None)
+
+
+def lip_sync(opening: Sequence[float], loud: Sequence[float], fps: float) -> dict[str, Any]:
+    """The mouth against the sound: ``in_time`` (True, False), the lag in frames where one shift clearly fits best (else
+    None), the match there and at no shift, and why there is no lag."""
+    import numpy as np  # noqa: PLC0415
+
+    n = min(len(opening), len(loud))
+    most = min(int(math.ceil(SYNC_REACH_S * fps)), n // 3)
+    lag, r = lag_and_r(opening, loud, most) if most >= 2 else (None, None)
+    if lag is None:
+        return {"lag_frames": None, "correlation": None, "in_time": None, "why": "too short, or a mouth or a sound that never changes"}
+    a, b = np.asarray(opening[:n], np.float64), np.asarray(loud[:n], np.float64)
+    every = [float(np.corrcoef(a[max(0, k):n + min(0, k)], b[max(0, -k):n - max(0, k)])[0, 1]) for k in range(-most, most + 1)]
+    here = {"correlation": r, "correlation_at_no_shift": round(every[most], 3), "searched_frames": most}
+    why = (f"no shift matches ({r} at best; a whisper reads so too)" if r < SYNC_LEAST else
+           "the best match lies at the end of the search" if abs(lag) == most else
+           "every shift matches about as well" if r - float(np.median(every)) < SYNC_STANDS else None)
+    if why:
+        return {"lag_frames": None, **here, "in_time": False, "why": "not in time: " + why}
+    return {"lag_frames": lag, **here, "in_time": abs(lag) <= 1}
+
+
+def look_of(marks: Sequence[Any], aspect: float) -> dict[str, float]:
+    """One face's look in percent of the distance between its eyes' outer corners, the head's tilt taken out: how high the
+    inner brows sit over the eyes, how far apart they are, how open the lids are, how high the mouth's corners sit
+    against the middle of the lips."""
+    at = lambda i: (marks[i].x * aspect, marks[i].y)         # noqa: E731
+    (ax, ay), (bx, by) = (at(i) for i in LOOK_POINTS["eye_out"])
+    size = math.hypot(bx - ax, by - ay) or 1.0
+    ux, uy = (bx - ax) / size, (by - ay) / size
+    up = lambda i: (at(i)[0] * uy - at(i)[1] * ux) / size * 100     # noqa: E731 - against the picture's y, along the face
+    mean = lambda key: sum(up(i) for i in LOOK_POINTS[key]) / len(LOOK_POINTS[key])    # noqa: E731
+    (cx, cy), (dx, dy) = (at(i) for i in LOOK_POINTS["brow_in"])
+    return {"brow_in_height": mean("brow_in") - mean("eye_in"), "brow_gap": 100 * math.hypot(dx - cx, dy - cy) / size,
+            "lids_open": mean("lid_up") - mean("lid_low"),
+            "corners_height": mean("corner") - (up(UPPER_LIP) + up(LOWER_LIP)) / 2}
+
+
+def look_change(looks: Sequence[Mapping[str, float]], rest: Sequence[Mapping[str, float]]) -> dict[str, Any]:
+    """The clip's median look against the rest's. ``shows`` names the changes a reading can tell from its own wander; with
+    none, this tool cannot tell, which is not a face that does nothing."""
+    import numpy as np  # noqa: PLC0415
+
+    rows, shows = {}, []
+    for key in rest[0]:
+        still, now = np.array([v[key] for v in rest]), np.array([v[key] for v in looks])
+        change = float(np.median(now) - np.median(still))
+        rows[key] = {"rest": round(float(np.median(still)), 2), "clip": round(float(np.median(now)), 2), "change": round(change, 2)}
+        if abs(change) >= max(LOOK_LEAST, 2 * float(still.std())):
+            shows.append(key)
+    return {"unit": "percent of the distance between the eyes' outer corners", "changes": rows, "shows": shows,
+            **({} if shows else {"cannot_tell": "nothing past what the reading wanders by: look at the frames, this is no proof of a still face"})}
 
 
 def _rate(spec: Mapping[str, Any], path: str) -> float:
@@ -468,6 +550,28 @@ def _lips() -> Any:
     return module
 
 
+def _rest_looks(spec: Mapping[str, Any], path: str, model: Path, vision: Any) -> list[dict[str, float]]:
+    """The look of the same face at rest, from a still or up to two seconds of a clip."""
+    import cv2  # noqa: PLC0415
+    import mediapipe as mp  # noqa: PLC0415
+
+    folder = SCRATCH / "rest"
+    folder.mkdir()
+    fit = "scale=w='min(960,iw)':h='min(960,ih)':force_original_aspect_ratio=decrease"
+    _ffmpeg(spec, *LOCAL, "-i", path, "-map", "0:v:0", "-vf", fit, "-frames:v", 48, f"{folder}/%05d.png")
+    finder = vision.FaceLandmarker.create_from_options(vision.FaceLandmarkerOptions(
+        base_options=mp.tasks.BaseOptions(model_asset_path=str(model)), num_faces=1, running_mode=vision.RunningMode.IMAGE))
+    looks = []
+    for still in sorted(folder.glob("*.png")):
+        picture = cv2.cvtColor(cv2.imread(str(still)), cv2.COLOR_BGR2RGB)
+        found = finder.detect(mp.Image(image_format=mp.ImageFormat.SRGB, data=picture))
+        if found.face_landmarks:
+            looks.append(look_of(found.face_landmarks[0], picture.shape[1] / picture.shape[0]))
+    if not looks:
+        raise MatchFailure("params.rest shows no face: a still or a clip of the same face at rest, framed as the video is")
+    return looks
+
+
 def face_readback(spec: Mapping[str, Any]) -> None:
     """A rendered face read back: the mouth's opening and Face Landmarker's 52 blendshape scores each frame, how the
     opening follows the line's loudness (lag in frames and correlation), and, given the authored track, how each
@@ -490,6 +594,7 @@ def face_readback(spec: Mapping[str, Any]) -> None:
         base_options=mp.tasks.BaseOptions(model_asset_path=str(model)), num_faces=1, output_face_blendshapes=True,
         running_mode=vision.RunningMode.VIDEO))
     opening: list[float | None] = []
+    looks: list[dict[str, float]] = []
     shapes: dict[str, list[float | None]] = {}
     for i, still in enumerate(stills):
         picture = cv2.cvtColor(cv2.imread(str(still)), cv2.COLOR_BGR2RGB)
@@ -501,6 +606,7 @@ def face_readback(spec: Mapping[str, Any]) -> None:
             continue
         marks = found.face_landmarks[0]
         height = abs(marks[BROW].y - marks[CHIN].y) or 1.0
+        looks.append(look_of(marks, picture.shape[1] / picture.shape[0]))
         opening.append(round(abs(marks[UPPER_LIP].y - marks[LOWER_LIP].y) / height, 5))
         for c in (found.face_blendshapes or [[]])[0]:
             if c.category_name != "_neutral":
@@ -511,8 +617,10 @@ def face_readback(spec: Mapping[str, Any]) -> None:
     filled = [v if v is not None else 0.0 for v in opening]
     loud = loudness(spec, p.get("audio") or p["video"], fps, len(stills))
     # A clip with no face is measured, not refused: its report says so and has no lag to give.
-    lag, r = lag_and_r(filled, loud, READBACK_LAG) if seen else (None, None)
+    match = lip_sync(filled, loud, fps) if seen else {"lag_frames": None, "correlation": None, "in_time": None}
     sync: dict[str, Any] = {}
+    if seen and p.get("rest"):
+        sync["look"] = look_change(looks, _rest_looks(spec, p["rest"], model, vision))
     if seen:
         lips = _lips()
         sync["onset_offset_frames"] = lips.onset_offset(filled, loud)
@@ -541,7 +649,7 @@ def face_readback(spec: Mapping[str, Any]) -> None:
     (OUT / "readback.json").write_text(json.dumps({"fps": fps, "frames": len(stills), "opening": opening,
                                                    "loudness": loud, "blendshapes": shapes}, separators=(",", ":")) + "\n")
     _report({"op": "face.readback", "fps": round(fps, 4), "frames": len(stills), "frames_with_face": len(seen),
-             "lip_sync": {"lag_frames": lag, "correlation": r, "aim": "lag within 1 frame; a spoken line's correlation "
+             "lip_sync": {**match, "aim": "lag within 1 frame; a spoken line's correlation "
                           "was 0.62 on a filmed face (video.lip_sync, 1 Dec 2026), a whisper about 0.3"},
              **sync, "channels": channels, **({} if seen else {"no_face": "no face was found in any frame"}),
              "note": "a positive lag means the mouth opens after the sound; Face Landmarker's blendshape scores are its own "

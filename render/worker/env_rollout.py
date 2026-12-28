@@ -4,7 +4,8 @@ The package (``render.robot_env.v1``, a ``.zip`` of the folder that holds ``env/
 ``rbenv`` beside this file. The policy is the call's own ``policy.py`` (``act(obs) -> action``, and an optional
 ``reset()`` called before each episode), ``actions.npz`` (``actions`` [episode, step, action], replayed open
 loop), or a ``policy.json`` of the policy contract (``kind`` mlp, linear or pd_targets) with its ``weights.npz``
-as ``weights``. Episodes are rows of the package's frozen list (``episodes``, default every row) or ``count`` draws of its
+as ``weights``, or one of ``env_controllers``' kinds (zero, random, steps, route, sampling: scripted, no training; they
+read the simulator's state, and ``report.json`` says so under ``policy_reads``). Episodes are rows of the package's frozen list (``episodes``, default every row) or ``count`` draws of its
 reset from ``seed``. Episodes run one after another on one model, each from its own reset, so the same call
 repeats to the bit on one machine.
 
@@ -48,8 +49,40 @@ SCALE_RANGE = (0.01, 100.0)
 DELAY_MAX = 64
 LAG_MAX = 10.0
 MIN_SUCCESS = 0.5
+MAX_QVEL = 1e4
 _NOMINAL = ("body_mass", "body_inertia", "geom_friction", "dof_damping", "dof_frictionloss", "dof_armature",
             "actuator_gainprm", "actuator_biasprm")
+
+
+def _divergence_reason(mujoco: Any, np: Any, data: Any, before_bad: Mapping[int, int],
+                       info_diverged: bool) -> tuple[str | None, float | None]:
+    """Inspect MuJoCo state and warnings after stepping; returns ``(reason, max_abs_qvel)``."""
+    warn = mujoco.mjtWarning
+    badqacc = int(warn.mjWARN_BADQACC)
+    badqvel = int(warn.mjWARN_BADQVEL)
+    badqpos = int(warn.mjWARN_BADQPOS)
+    qpos_finite = bool(np.all(np.isfinite(data.qpos)))
+    qvel_finite = bool(np.all(np.isfinite(data.qvel)))
+    qacc_finite = bool(np.all(np.isfinite(data.qacc)))
+    step_qvel = (float(np.abs(data.qvel).max()) if data.qvel.size else 0.0) if qvel_finite else None
+    reasons: list[str] = []
+    if int(data.warning[badqacc].number) > 0:
+        reasons.append("mjWARN_BADQACC")
+    if int(data.warning[badqvel].number) > before_bad.get(badqvel, 0):
+        reasons.append("mjWARN_BADQVEL")
+    if int(data.warning[badqpos].number) > before_bad.get(badqpos, 0):
+        reasons.append("mjWARN_BADQPOS")
+    if not qacc_finite:
+        reasons.append("nonfinite_qacc")
+    if not qvel_finite:
+        reasons.append("nonfinite_qvel")
+    if not qpos_finite:
+        reasons.append("nonfinite_qpos")
+    if step_qvel is not None and step_qvel > MAX_QVEL:
+        reasons.append("max_qvel_exceeded")
+    if info_diverged and not reasons:
+        reasons.append("step_info_diverged")
+    return (",".join(reasons) if reasons else None), step_qvel
 
 
 class Absent(Exception):
@@ -146,16 +179,21 @@ def _contract(path: Path, weights: Path | None, np: Any, keys: Any, action_size:
         mean = np.asarray(norm["mean"], dtype=float) if norm else np.zeros(sizes[0])
         std = np.asarray(norm["std"], dtype=float) if norm else np.ones(sizes[0])
         scale = np.asarray(doc.get("act_scale", [1.0] * action_size), dtype=float)
+        offset = (np.asarray(doc["act_offset"], dtype=float)
+                  if "act_offset" in doc and doc["act_offset"] is not None else np.zeros(action_size, dtype=float))
     except (KeyError, TypeError, ValueError):
-        raise Refusal("params.policy obs_norm is null or {mean, std} and act_scale a list of numbers") from None
-    if mean.shape != (sizes[0],) or std.shape != (sizes[0],) or not np.all(std > 0) or scale.shape != (action_size,):
-        raise Refusal(f"params.policy obs_norm mean and std hold {sizes[0]} numbers (std above 0) and act_scale {action_size}")
+        raise Refusal("params.policy obs_norm is null or {mean, std}, and act_scale and act_offset lists of numbers") from None
+    if (mean.shape != (sizes[0],) or std.shape != (sizes[0],) or not np.all(std > 0)
+            or scale.shape != (action_size,) or not np.all(np.isfinite(scale))
+            or offset.shape != (action_size,) or not np.all(np.isfinite(offset))):
+        raise Refusal(f"params.policy obs_norm mean and std hold {sizes[0]} numbers (std above 0), "
+                      f"and act_scale and act_offset {action_size} finite numbers")
 
     def act(e: int, t: int, obs: Mapping[str, Any]) -> Any:
         x = (np.concatenate([np.asarray(obs[name], dtype=float).ravel() for name in names]) - mean) / std
         for weight, bias in layers[:-1]:
             x = np.tanh(weight @ x + bias)
-        return np.tanh(layers[-1][0] @ x + layers[-1][1]) * scale
+        return np.tanh(layers[-1][0] @ x + layers[-1][1]) * scale + offset
 
     return (lambda: None), act, kind
 
@@ -246,7 +284,8 @@ def rollout(params: Mapping[str, Any], tools: Mapping[str, str]) -> dict[str, An
     except ImportError as error:
         raise Absent(f"this image has no {error.name}") from None
     sys.path.insert(0, str(Path(__file__).parent))
-    import rbenv  # noqa: PLC0415 - the runtime beside this file
+    import env_controllers  # noqa: PLC0415 - both beside this file
+    import rbenv  # noqa: PLC0415
 
     root = unpack(Path(str(params["package"])), Path("work/package"))
     try:
@@ -274,7 +313,21 @@ def rollout(params: Mapping[str, Any], tools: Mapping[str, str]) -> dict[str, An
                       f"{SIM_STEPS_MAX:,} simulation steps a call")
     record = params.get("record", "none") == "states"
     policy_path = Path(str(params["policy"]))
+    scripted, doc = None, None
     if policy_path.suffix.lower() == ".json":
+        try:
+            doc = json.loads(policy_path.read_text())
+        except (OSError, ValueError) as error:
+            raise Refusal(f"params.policy .json did not read: {error}") from None
+    if isinstance(doc, dict) and doc.get("kind") in env_controllers.KINDS:
+        if "weights" in params:
+            raise Refusal(f"params.weights goes with a trained policy, not with kind {doc['kind']}")
+        try:
+            scripted = env_controllers.build(doc, core)
+        except (env_controllers.Refusal, rbenv.Unsupported, KeyError, TypeError) as error:
+            raise Refusal(f"params.policy: {type(error).__name__}: {error}") from None
+        reset, act, form = (lambda: None), (lambda e, t, obs: scripted.act(t)), doc["kind"]
+    elif policy_path.suffix.lower() == ".json":
         reset, act, form = _contract(policy_path, Path(str(params["weights"])) if "weights" in params else None, np,
                                      core.keys, len(core.low), float(core.env["control_hz"]))
     elif "weights" in params:
@@ -290,6 +343,10 @@ def rollout(params: Mapping[str, Any], tools: Mapping[str, str]) -> dict[str, An
     step_s = 1.0 / float(core.env["control_hz"])
     success, diverged = np.zeros(n, dtype=bool), np.zeros(n, dtype=bool)
     returns, steps = np.zeros(n), np.zeros(n, dtype=np.int64)
+    ep_max_qvel: list[float | None] = [0.0] * n
+    ep_reasons: list[str | None] = [None] * n
+    warn = mujoco.mjtWarning
+    badqpos, badqvel = int(warn.mjWARN_BADQPOS), int(warn.mjWARN_BADQVEL)
     states = np.full((n, core.horizon, width), np.nan) if record else None
     actions = np.full((n, core.horizon, len(core.low)), np.nan) if record else None
     rewards = np.full((n, core.horizon), np.nan) if record else None
@@ -315,34 +372,61 @@ def rollout(params: Mapping[str, Any], tools: Mapping[str, str]) -> dict[str, An
         except rbenv.Unsupported as error:
             raise Failure(f"episode {e}: {error}") from None
         reset()
+        if scripted is not None:
+            try:                        # the episode's own number: the same row draws the same plan however a call is cut
+                scripted.reset(named[e] if named is not None else e)
+            except (env_controllers.Refusal, rbenv.Unsupported) as error:
+                raise Refusal(f"params.policy: {error}") from None
         if params.get("poses"):
             starting.append(core.poses())
         if record:
             seen[e, 0] = flat(obs)
-        for t in range(core.horizon):
-            try:
-                shown = obs if not noise["observation_noise"] else {
-                    key: np.asarray(value, dtype=float) + rng.normal(0.0, noise["observation_noise"], np.shape(value))
-                    for key, value in obs.items()}
-                action = np.asarray(act(e, t, shown), dtype=float).reshape(len(core.low))
-            except Exception as error:  # noqa: BLE001 - the caller's code
-                raise Failure(f"the policy failed at episode {e}, step {t}: {type(error).__name__}: {error}") from None
-            if rng is not None:     # what reaches the actuators: noise, then the delay, then the first-order lag
-                if noise["action_noise"]:
-                    action = action + rng.normal(0.0, noise["action_noise"], action.shape)
-                asked.append(action)
-                late = asked[max(len(asked) - 1 - delay, 0)]
-                held = late if held is None or blend >= 1.0 else held + blend * (late - held)
-                action = np.clip(held, core.low, core.high)
-            obs, reward, terminated, truncated, info = core.step(action)
-            returns[e] += reward
-            steps[e] = t + 1
-            if record:
-                states[e, t], actions[e, t] = np.concatenate([core.data.qpos, core.data.qvel]), action
-                rewards[e, t], seen[e, t + 1] = reward, flat(obs)
-            if terminated or truncated:
-                break
-        success[e], diverged[e] = info["success"], info["diverged"]
+        ep_success, ep_diverged, ep_reason = False, False, None
+        reset_reason, reset_qvel = _divergence_reason(mujoco, np, core.data, {badqpos: 0, badqvel: 0}, False)
+        ep_max_qvel[e] = reset_qvel
+        if reset_reason is not None:
+            ep_diverged, ep_reason = True, f"reset:{reset_reason}"
+        else:
+            for t in range(core.horizon):
+                try:
+                    shown = obs if not noise["observation_noise"] else {
+                        key: np.asarray(value, dtype=float) + rng.normal(0.0, noise["observation_noise"], np.shape(value))
+                        for key, value in obs.items()}
+                    action = np.asarray(act(e, t, shown), dtype=float).reshape(len(core.low))
+                except Exception as error:  # noqa: BLE001 - the caller's code
+                    raise Failure(f"the policy failed at episode {e}, step {t}: {type(error).__name__}: {error}") from None
+                if rng is not None:     # what reaches the actuators: noise, then the delay, then the first-order lag
+                    if noise["action_noise"]:
+                        action = action + rng.normal(0.0, noise["action_noise"], action.shape)
+                    asked.append(action)
+                    late = asked[max(len(asked) - 1 - delay, 0)]
+                    held = late if held is None or blend >= 1.0 else held + blend * (late - held)
+                    action = np.clip(held, core.low, core.high)
+                before_bad = {
+                    badqpos: int(core.data.warning[badqpos].number),
+                    badqvel: int(core.data.warning[badqvel].number),
+                }
+                obs, reward, terminated, truncated, info = core.step(action)
+                info_diverged = bool(info.get("diverged", False))
+                step_reason, step_qvel = _divergence_reason(mujoco, np, core.data, before_bad, info_diverged)
+                if step_qvel is None:
+                    ep_max_qvel[e] = None
+                elif ep_max_qvel[e] is not None:
+                    ep_max_qvel[e] = max(ep_max_qvel[e], step_qvel)
+                if step_reason is not None:
+                    ep_success, ep_diverged, ep_reason = False, True, step_reason
+                    if not info_diverged:
+                        reward = 0.0
+                else:
+                    ep_success = bool(info["success"])
+                returns[e] += reward
+                steps[e] = t + 1
+                if record:
+                    states[e, t], actions[e, t] = np.concatenate([core.data.qpos, core.data.qvel]), action
+                    rewards[e, t], seen[e, t + 1] = reward, flat(obs)
+                if ep_diverged or terminated or truncated:
+                    break
+        success[e], diverged[e], ep_reasons[e] = ep_success, ep_diverged, ep_reason
     for name in _NOMINAL:           # the model as it was
         getattr(core.model, name)[:] = nominal[name]
     arrays = {"success": success, "returns": returns, "steps": steps, "diverged": diverged}
@@ -363,11 +447,16 @@ def rollout(params: Mapping[str, Any], tools: Mapping[str, str]) -> dict[str, An
              "seed": int(params.get("seed", 0)) if named is None else None, "episodes": starting},
             indent=1, sort_keys=True) + "\n")
     low, high = wilson(int(success.sum()), n)
-    metrics = {"kind": KIND, "environment": core.env["id"], "episodes": n, "successes": int(success.sum()),
-               "success_rate": float(success.mean()), "success_interval_95": [low, high],
-               "mean_return": float(returns.mean()), "mean_steps": float(steps.mean()), "diverged": int(diverged.sum()),
-               "no_divergence": not bool(diverged.any()), "min_success_rate": floor,
-               "success_pass": bool(success.mean() >= floor)}
+    max_qvel = None if any(v is None for v in ep_max_qvel) else max((v for v in ep_max_qvel if v is not None), default=0.0)
+    divergence_reason = "; ".join(sorted({r for r in ep_reasons if r})) or None
+    mj_version = str(mujoco.__version__)
+    metrics = {"kind": KIND, "environment": core.env["id"], "mujoco": mj_version, "episodes": n,
+               "successes": int(success.sum()), "success_rate": float(success.mean()),
+               "success_interval_95": [low, high], "mean_return": float(returns.mean()),
+               "mean_steps": float(steps.mean()), "diverged": int(diverged.sum()),
+               "no_divergence": not bool(diverged.any()), "max_qvel": max_qvel,
+               "divergence_reason": divergence_reason, "divergence_reasons": ep_reasons,
+               "min_success_rate": floor, "success_pass": bool(success.mean() >= floor)}
     metrics["pass"] = metrics["no_divergence"] and metrics["success_pass"]
     if rng is not None:             # each parameter's survival: success in the lower and the upper half of its draws
         table = []
@@ -380,10 +469,12 @@ def rollout(params: Mapping[str, Any], tools: Mapping[str, str]) -> dict[str, An
                           "success_high": float(success[upper].mean()) if upper.any() else None})
         metrics["randomization"] = {"seed": drawn_seed, "parameters": table, **noise}
     (out / "metrics.json").write_text(json.dumps(metrics, indent=1, sort_keys=True) + "\n")
-    report = {"kind": KIND, "robot_model": core.robot_model, "mujoco": mujoco.__version__, "numpy": np.__version__, "policy": form, "randomized": drawn_names if rng is not None else None,
+    report = {"kind": KIND, "robot_model": core.robot_model, "mujoco": mj_version, "numpy": np.__version__, "policy": form,
+              "policy_reads": env_controllers.READS.get(form, "the package's observations"), "randomized": drawn_names if rng is not None else None,
               "episode_rows": named, "seed": int(params.get("seed", 0)) if named is None else None,
               "horizon": core.horizon, "sim_hz": core.env["sim_hz"], "control_hz": core.env["control_hz"],
               "recorded": "states" if record else "none", "poses": bool(params.get("poses")), "output_hash": digest.hexdigest(),
+              "max_qvel": max_qvel, "divergence_reason": divergence_reason, "divergence_reasons": ep_reasons,
               "observation_keys": [{"name": key["name"], "dim": width} for key, width in zip(core.keys, widths)]}
     (out / "report.json").write_text(json.dumps(report, indent=1, sort_keys=True) + "\n")
     return {"episodes": n, "success_rate": metrics["success_rate"], "diverged": metrics["diverged"]}

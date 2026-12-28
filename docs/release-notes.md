@@ -1,5 +1,63 @@
 # Release notes
 
+## v0.2.8 (December 2026)
+
+Render Box can now simulate more of the physical world, then film it. There are 18 new operations, all on CPU.
+
+- **Collapse.** `structure.collapse` loads a structure until its joints break and it comes down. `volume.vdb` turns any solver's smoke or dust into a volume that Blender can render.
+- **Liquids and soft food.** `fluid.sph` pours, fills and spills a liquid and accounts for its millilitres. `softbody.mpm` presses, cuts, squeezes and pours dough, soft food and grains.
+- **Kitchens and robots.** `physics.compose` has kitchen fixtures and tableware. `robot.place` finds where an arm can reach its work, `robot.move` does the job on the robot's own motors, and `task.check` says whether the job is done. `contact.drake` measures a grip over an area of contact.
+- **Structures and stress.** `structure.frame` names the first member of a frame to fail. `mesh.from_cad`, `fea.solve` and `fea.view` take a STEP part to its stress, vibration or buckling, and draw it.
+- **People.** `motion.layer` puts a wave on a walk, `motion.gesture` times gestures to speech, `face.expression` writes expressions as curves, and `measure.gesture` reads a gesture back. `audio.speak.cpu` speaks English in a preset voice. `human.build` gives a person better skin, eyes and hair. `video.character_reference` prepares reference pictures from your own head turn, and asks for your consent.
+- **Friction.** `physics.fit` also finds twisting and rolling friction.
+
+**Fixed**
+
+- A script on a Blender that stays open now has the same `out/` folder and the same arguments as in a one-time render. Before, the files it wrote to `out/` were lost, and the tutorial films stopped before they were joined.
+- A Blender that closed by itself between two calls is no longer reported as lost (`STATE_LOST`).
+- The arm64 image recipe leaves out PoseLib, which has no arm64 package. There, `image.camera_pose` refuses with `NOT_IN_IMAGE`.
+- `media.fetch` trusts the same certificates as the machine it runs on.
+- `/health` and `ops_list` say which version of the engine is running.
+
+### Shared machines and log repairs
+
+- **Shared machines (multi-job berths, off by default).** When turned on for explicit workspaces (`"only": ["*"]` is required to include every workspace), several jobs from the same tenant and workspace share one large machine in isolated berths (separate files, processes, memory, and no outbound network for caller code). Running machines fill first, empty machines close, an out-of-memory call beside neighbours retries once alone, neighbour-induced cut-shorts are marked (`meters.cut_short`), silent shared machines are probed concurrently so one unresponsive host never blocks everyone's start, and refused deletes are retried with a bounded cap.
+- **Six log-driven sizing, cancel, and lease repairs.**
+  1. Edited scripts reuse recent run history instead of resetting to a cold small-machine estimate.
+  2. Unseen scripts are sized from the caller's allowed wall time so long runs start on a large machine.
+  3. A call ended by its wall limit escalates to a larger machine on its next run.
+  4. The series key includes extra input filenames so unrelated scripts sharing a generic entrypoint (such as `run.sh` or `go.sh`) do not skew one another's runtime or core estimates.
+  5. Cancelled calls settle within ten minutes (including when the run already ended on its own), and a stuck batch's machines are not handed to the next call.
+  6. A lease renewal whose response was lost or written before a later error stays with its holder, and two processes never share an epoch.
+
+### Policy export contract and cloth areal mass
+
+- **`rl.train` → `policy.export` ONNX contract.** `rl.train` now exports contiguous `[in, out]` weight matrices (`W0`, `W1`, …) for both PPO and SAC, matching `policy.train`, `policy_file`, `env.rollout`, and `policy.export`.
+- **Constant-column std floor.** `policy_rl.Norm.std` floors constant or near-constant observation columns (`s <= 1e-4 * (1 + |mean|)`) and `n <= 1` to `1.0`, avoiding `1e-6` blow-up so float32 ONNX exports pass strict `tolerance=1e-4` parity checks under `onnxruntime`.
+- **`act_offset` parity.** Optional `act_offset` (default zero, validated as `action_size` finite numbers) is honoured consistently by `policy.export`, `policy_file`, `env.rollout`, and `physics.batch_policy`. `policy.export` records `output.offset` in `export.json`, checks `within_scale` around `act_offset`, and omits the trailing ONNX `Add` node when all entries are zero.
+- **`cloth.drape` areal mass.** Presets store areal density in kg/m² (`silk` 0.15, `cotton` 0.3, `denim` 1.0, `leather` 0.4, `rubber` 3.0, `hair` 0.05, `paper` 0.2, `card` 0.4). For unmade garments, `cloth.drape` computes world-space `mesh_area_m2` to scale per-vertex `mass` (`(areal_density * area_m2) / vertices`, clamped to `[1e-5, 10.0]`) and `air_damping` (`150.0 * area_m2 / vertices`, clamped to `[0.0, 10.0]`), reporting `area_m2`, `vertex_mass_kg`, and `total_mass_kg`. Procedural `make: "skirt"` and `make: "top"` overrides keep their preset mass unchanged.
+
+### What each new operation needs
+
+`render ops list` says what your own machine can run now. `audio.speak.cpu` and `contact.drake` are listed on every
+machine, and refuse with `NOT_IN_IMAGE` where their tools are missing.
+
+| Operation | Without Docker | In the full Docker image |
+| --- | --- | --- |
+| `motion.layer`, `motion.gesture`, `face.expression`, `measure.gesture`, `fea.view` | NumPy | Yes |
+| `task.check`, `robot.place`, `robot.move`, `structure.collapse` | MuJoCo in the graphics Python | Yes |
+| `softbody.mpm` | Not available | Yes |
+| `structure.frame` | PyNite in the graphics Python | Yes |
+| `fea.solve` | Your own CalculiX (Linux) | Yes |
+| `mesh.from_cad` | Your own Gmsh | On amd64 only |
+| `volume.vdb` | Blender | With Blender, which it fetches on first use |
+| `video.character_reference` | Setup fetches most parts | Yes |
+| `audio.speak.cpu` | Not available | Yes |
+| `fluid.sph` | SPlisHSPlasH in the graphics Python, where PyPI has a wheel | On amd64 only |
+| `contact.drake` | Drake installed in the graphics Python | Not included |
+
+Not yet verified: the full Docker image has not been built from this version, on amd64 or on arm64. An image you built from an earlier version lacks the new tools, so build it again.
+
 ## v0.2.7 (2026-12-19)
 
 - **Official MCP Registry listing**: Render Box is listed as `app.superdirector/render-box`. `server.json` at the repository root describes the PyPI package `render-box-engine` and its local MCP endpoint `http://127.0.0.1:<RENDER_PORT>/render/mcp`. No engine change.
@@ -18,12 +76,12 @@ The Last Train as it is now, remade after release candidate 4; notes about its e
 <!-- operations: build_index.py writes this section from the op rows (ops.py); never edit it by hand -->
 ## The operations today
 
-Render Box lists 293 operations, and 287 of them run on a proven image. The other 6 wait for an image that carries them: `audio.isolate_voice`, `audio.voice_clone`, `audio.watermark`, `edit.export`, `measure.remake`, `video.portrait_speak`.
+Render Box lists 314 operations, and 312 of them run on a proven image. The other 2 wait for an image that carries them: `audio.voice_clone`, `video.portrait_speak`.
 
 | Family | Operations |
 | --- | --- |
 | `assembly` | `assembly.mjcf` |
-| `audio` | `audio.adr`, `audio.align`, `audio.clean`, `audio.dialogue_time`, `audio.direct`, `audio.fx`, `audio.isolate_voice` (waits for an image), `audio.line_check`, `audio.loudness`, `audio.master_match`, `audio.measure`, `audio.process`, `audio.restore`, `audio.separate`, `audio.speak`, `audio.speaker_match`, `audio.stretch`, `audio.transcribe`, `audio.voice_clone` (waits for an image), `audio.voice_consistency`, `audio.voice_convert`, `audio.watermark` (waits for an image) |
+| `audio` | `audio.adr`, `audio.align`, `audio.clean`, `audio.dialogue_time`, `audio.direct`, `audio.fx`, `audio.isolate_voice`, `audio.line_check`, `audio.loudness`, `audio.master_match`, `audio.measure`, `audio.process`, `audio.restore`, `audio.separate`, `audio.speak`, `audio.speak.cpu`, `audio.speaker_match`, `audio.stretch`, `audio.transcribe`, `audio.voice_clone` (waits for an image), `audio.voice_consistency`, `audio.voice_convert`, `audio.watermark` |
 | `blender` | `blender.check`, `blender.lineart_svg`, `blender.preview`, `blender.render`, `blender.rigid_drop` |
 | `board` | `board.from_previs` |
 | `cad` | `cad.build`, `cad.drawing` |
@@ -31,20 +89,23 @@ Render Box lists 293 operations, and 287 of them run on a proven image. The othe
 | `cloth` | `cloth.drape`, `cloth.sim` |
 | `color` | `color.film_lut`, `color.ocio_lut` |
 | `comic` | `comic.balloons` |
+| `contact` | `contact.drake` |
 | `crowd` | `crowd.flow`, `crowd.run` |
 | `d2` | `d2.render` |
 | `data` | `data.read` |
 | `dataset` | `dataset.labels`, `dataset.read`, `dataset.render` |
 | `demo` | `demo.generate` |
-| `edit` | `edit.export` (waits for an image) |
+| `edit` | `edit.export` |
 | `env` | `env.rollout` |
 | `export` | `export.fmu`, `export.ros2` |
-| `face` | `face.from_audio`, `face.head_fit`, `face.readback`, `face.shapes_from_template`, `face.visemes` |
+| `face` | `face.expression`, `face.from_audio`, `face.head_fit`, `face.readback`, `face.shapes_from_template`, `face.visemes` |
+| `fea` | `fea.solve`, `fea.view` |
 | `fem` | `fem.solve` |
 | `ffmpeg` | `ffmpeg.run` |
 | `filter` | `filter.state` |
 | `fit` | `fit.actuator` |
 | `flow` | `flow.lbm` |
+| `fluid` | `fluid.sph` |
 | `fmu` | `fmu.run` |
 | `foley` | `foley.events` |
 | `font` | `font.bitmap`, `font.msdf` |
@@ -55,7 +116,7 @@ Render Box lists 293 operations, and 287 of them run on a proven image. The othe
 | `heat` | `heat.grid` |
 | `human` | `human.build` |
 | `ik` | `ik.coupled` |
-| `image` | `image.anime_fx`, `image.boil`, `image.calibrate`, `image.camera_pose`, `image.cel_ink`, `image.convert`, `image.cutout`, `image.datamosh`, `image.depth_layers`, `image.detect`, `image.die_cut`, `image.dither`, `image.edit`, `image.film_look`, `image.geometry`, `image.hatch`, `image.ink_flow`, `image.inpaint`, `image.lift_to_splat`, `image.match`, `image.mypaint`, `image.paint`, `image.palette_lock`, `image.palette_lut`, `image.perspective`, `image.pixel_clean`, `image.png_shrink`, `image.print_export`, `image.print_sheet`, `image.qrcode`, `image.remove_background`, `image.segment`, `image.shadow_threshold`, `image.sheet`, `image.streamlines`, `image.tonemap`, `image.torn_edge`, `image.watercolour`, `image.watermark`, `image.watermark_read` |
+| `image` | `image.anime_fx`, `image.boil`, `image.calibrate`, `image.camera_move`, `image.camera_pose`, `image.cel_ink`, `image.convert`, `image.cutout`, `image.datamosh`, `image.depth_layers`, `image.detect`, `image.die_cut`, `image.dither`, `image.edit`, `image.film_look`, `image.geometry`, `image.hatch`, `image.ink_flow`, `image.inpaint`, `image.lift_to_splat`, `image.match`, `image.mypaint`, `image.paint`, `image.palette_lock`, `image.palette_lut`, `image.perspective`, `image.pixel_clean`, `image.png_shrink`, `image.print_export`, `image.print_sheet`, `image.qrcode`, `image.remove_background`, `image.segment`, `image.shadow_threshold`, `image.sheet`, `image.streamlines`, `image.tonemap`, `image.torn_edge`, `image.watercolour`, `image.watermark`, `image.watermark_read` |
 | `interactive` | `interactive.bots`, `interactive.play` |
 | `kit` | `kit.isometric` |
 | `labels` | `labels.points` |
@@ -66,14 +127,14 @@ Render Box lists 293 operations, and 287 of them run on a proven image. The othe
 | `manim` | `manim.render` |
 | `material` | `material.synth` |
 | `matte` | `matte.render` |
-| `measure` | `measure.audio_match`, `measure.chart_truth`, `measure.clearance`, `measure.convergence`, `measure.cuts`, `measure.dynamics`, `measure.grade`, `measure.grain`, `measure.layout`, `measure.mechanism`, `measure.mesh_match`, `measure.motion`, `measure.odometry`, `measure.playtest`, `measure.printability`, `measure.remake` (waits for an image), `measure.replay`, `measure.slides`, `measure.text_match`, `measure.tokens`, `measure.trace`, `measure.trajectory`, `measure.visual`, `measure.xray` |
+| `measure` | `measure.audio_match`, `measure.chart_truth`, `measure.clearance`, `measure.convergence`, `measure.cuts`, `measure.dynamics`, `measure.gesture`, `measure.grade`, `measure.grain`, `measure.layout`, `measure.mechanism`, `measure.mesh_match`, `measure.motion`, `measure.odometry`, `measure.playtest`, `measure.printability`, `measure.remake`, `measure.replay`, `measure.slides`, `measure.text_match`, `measure.tokens`, `measure.trace`, `measure.trajectory`, `measure.visual`, `measure.xray` |
 | `media` | `media.concat`, `media.credentials`, `media.evidence`, `media.fetch`, `media.join`, `media.probe`, `media.transcode`, `media.verify` |
 | `mermaid` | `mermaid.render` |
-| `mesh` | `mesh.collision`, `mesh.collision_set`, `mesh.explode`, `mesh.flex`, `mesh.fracture`, `mesh.from_depth`, `mesh.skin_transfer`, `mesh.volume` |
+| `mesh` | `mesh.collision`, `mesh.collision_set`, `mesh.explode`, `mesh.flex`, `mesh.fracture`, `mesh.from_cad`, `mesh.from_depth`, `mesh.skin_transfer`, `mesh.volume` |
 | `mix` | `mix.build` |
 | `mjcf` | `mjcf.conveyor` |
 | `model` | `model.bake`, `model.preview`, `model.sprite_sheet` |
-| `motion` | `motion.match`, `motion.retarget`, `motion.spring`, `motion.step` |
+| `motion` | `motion.gesture`, `motion.layer`, `motion.match`, `motion.retarget`, `motion.spring`, `motion.step` |
 | `music` | `music.beats`, `music.midi`, `music.render`, `music.sections` |
 | `nav` | `nav.map` |
 | `nodes` | `nodes.build` |
@@ -91,17 +152,20 @@ Render Box lists 293 operations, and 287 of them run on a proven image. The othe
 | `report` | `report.build` |
 | `rig` | `rig.auto`, `rig.build`, `rig.spring` |
 | `rl` | `rl.train` |
-| `robot` | `robot.check`, `robot.convert`, `robot.fetch` |
+| `robot` | `robot.check`, `robot.convert`, `robot.fetch`, `robot.move`, `robot.place`, `robot.pose`, `robot.walk` |
 | `sandbox` | `sandbox.run` |
 | `score` | `score.from_cuts` |
 | `sensor` | `sensor.simulate` |
 | `slides` | `slides.marp`, `slides.write` |
+| `softbody` | `softbody.mpm` |
 | `sound` | `sound.cues`, `sound.design`, `sound.measure`, `sound.patch`, `sound.resample`, `sound.spatial` |
 | `splat` | `splat.animate`, `splat.camera_path`, `splat.proxy`, `splat.train` |
 | `sprite` | `sprite.flipbook`, `sprite.pack`, `sprite.slices`, `sprite.tilemap` |
 | `story` | `story.compile` |
+| `structure` | `structure.collapse`, `structure.frame` |
 | `svg` | `svg.morph`, `svg.render`, `svg.simplify`, `svg.strokes`, `svg.trace` |
 | `tactile` | `tactile.patch` |
+| `task` | `task.check` |
 | `terminal` | `terminal.record` |
 | `terrain` | `terrain.track` |
 | `thermal` | `thermal.register` |
@@ -109,7 +173,8 @@ Render Box lists 293 operations, and 287 of them run on a proven image. The othe
 | `track` | `track.ground` |
 | `typst` | `typst.compile` |
 | `vehicle` | `vehicle.run` |
-| `video` | `video.alpha`, `video.camera_solve`, `video.corner_pin`, `video.depth`, `video.face_match`, `video.face_replace`, `video.face_restore`, `video.face_swap`, `video.flow_raft`, `video.frames`, `video.gif`, `video.grade`, `video.grade_match`, `video.hand_check`, `video.hand_repair`, `video.inpaint`, `video.interpolate`, `video.lip_sync`, `video.lip_sync.sharp`, `video.matte_refine`, `video.mocap`, `video.people_track`, `video.planar_track`, `video.point_track`, `video.portrait_animate`, `video.portrait_speak` (waits for an image), `video.pose_track`, `video.reframe`, `video.relight`, `video.remove_background`, `video.segment`, `video.stabilize`, `video.steady_style`, `video.tag_poses`, `video.transition`, `video.upscale` |
+| `video` | `video.alpha`, `video.camera_solve`, `video.character_reference`, `video.corner_pin`, `video.depth`, `video.face_match`, `video.face_replace`, `video.face_restore`, `video.face_swap`, `video.flow_raft`, `video.frames`, `video.gif`, `video.grade`, `video.grade_match`, `video.hand_check`, `video.hand_repair`, `video.inpaint`, `video.interpolate`, `video.lip_sync`, `video.lip_sync.sharp`, `video.matte_refine`, `video.mocap`, `video.people_track`, `video.planar_track`, `video.point_track`, `video.portrait_animate`, `video.portrait_speak` (waits for an image), `video.pose_track`, `video.reframe`, `video.relight`, `video.remove_background`, `video.segment`, `video.stabilize`, `video.steady_style`, `video.tag_poses`, `video.transition`, `video.upscale` |
+| `volume` | `volume.vdb` |
 | `waves` | `waves.solve` |
 | `web` | `web.capture`, `web.capture.gpu`, `web.pdf`, `web.snapshot` |
 <!-- /operations -->
@@ -124,7 +189,7 @@ The second release. An agent can search what Render Box knows by keywords at any
 - **Procedures in a versioned world.** A page for each of 52 styles, and procedures for kinds of film, simulation methods and creative methods, give the steps in order inside a world: create, branch, change, compare, and merge branches by instruction (efforts, terrain pieces, animation segments). A written guide covers each of 51 project types.
 - **Robotics and physical simulation.** 29 task types across 26 physical systems. A task can be packaged as a benchmark environment with a hidden verifier, and 176 worked packages show the form.
 - **Coverage check.** 2,511 of the 2,652 project-and-style pairs and 644 of the 754 task-and-system pairs have a written route; the README draws them.
-- **Operations.** 293 operations are listed and 287 of them run on a proven image today; 189 skills teach them. The table above names each one.
+- **Operations.** 314 operations are listed and 312 of them run on a proven image today; 355 skills teach them. The table above names each one.
 <!-- /v0.2 -->
 
 ### Known limits of v0.2

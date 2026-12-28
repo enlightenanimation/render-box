@@ -31,7 +31,7 @@ Three paths use it, so a one-shot render, a session render and the node's boot p
   the OptiX devices selected, denoising on the GPU allowed, and prints ``BLENDER_DEVICE OPTIX <names>`` as ``gpu`` does.
   A GPU Cycles cannot use as OptiX prints one ``BLENDER_DEVICE CPU`` line saying so and renders on the CPU: the
   customer's job never fails for it. A machine with no GPU pays one file check and prints what it always did.
-  EEVEE is the second engine, on a machine with an NVIDIA GPU only (Bell, 13 Dec 2026): an ``engine`` patch of EEVEE,
+  EEVEE is the second engine, on a machine with an NVIDIA GPU only (13 Dec 2026): an ``engine`` patch of EEVEE,
   or a file whose engine is EEVEE when the call names none, stops with ``BLENDER_ENGINE_NEEDS_GPU`` (exit 3) on a
   machine without one, before any frame, because the image carries Mesa's GL but no proof that EEVEE renders headless
   on it and a software frame is never billed as a render. On a GPU machine EEVEE draws through Blender's GPU backend
@@ -93,7 +93,8 @@ EXIT_CODE = 3
 MAX_RESOLUTION = 16384
 TRANSFORM_KEYS = ("location", "rotation_euler", "scale")
 PATCH_KEYS = frozenset({"engine", "samples", "frame_start", "frame_end", "camera", "resolution_x", "resolution_y",
-                        "resolution_percentage", "transforms", "materials", "visibility", "denoise", "format"})
+                        "resolution_percentage", "transforms", "materials", "visibility", "denoise", "noise_limit",
+                        "format"})
 #: Keys a call may carry that the patch drops: the op-wide model provider.
 DROPPED_KEYS = frozenset({"media"})
 #: Library names in ``/proc/self/maps`` that mean NVIDIA's GL or Vulkan driver, and those that mean a software one.
@@ -170,6 +171,11 @@ def validate_patch(patch: Any, *, compute: str, max_samples: int = MAX_SAMPLES) 
         if not isinstance(patch["denoise"], bool):
             raise PatchError("denoise is true or false")
         out["denoise"] = patch["denoise"]
+    if "noise_limit" in patch:
+        limit = patch["noise_limit"]
+        if isinstance(limit, bool) or not isinstance(limit, (int, float)) or not 0.001 <= limit <= 0.5:
+            raise PatchError("noise_limit is a number from 0.001 to 0.5")
+        out["noise_limit"] = float(limit)
     if "format" in patch:
         if patch["format"] not in FORMATS:
             raise PatchError(f"format is one of {', '.join(FORMATS)}")

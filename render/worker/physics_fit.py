@@ -20,7 +20,9 @@ training run reads.
 **physics.fit** finds the parameters within their bounds that make the model's own run match the target, by
 least squares (``mujoco.minimize.least_squares``, Levenberg-Marquardt with finite-difference Jacobians, bounded).
 ``params.fit`` names a ``.json`` input listing ``{name, lo, hi, init?}`` (a list, or ``{"params": [...]}``); a name is one of ``body_mass:<body>`` (a body with explicit inertia),
-``geom_friction:<geom>`` (sliding), ``geom_timeconst:<geom>`` and ``geom_dampratio:<geom>`` (the contact's
+``geom_friction:<geom>`` (sliding), ``geom_torsional:<geom>`` and ``geom_rolling:<geom>`` (the frictions that stop a
+spin on the spot, from condim 4, and a roll, condim 6; both in metres, and with either one a rows.npz target is matched
+in how far each body turned too), ``geom_timeconst:<geom>`` and ``geom_dampratio:<geom>`` (the contact's
 ``solref``: its stiffness time constant in seconds and its damping ratio, below 1 a bounce, the restitution a drop
 or a bounce shows), ``joint_damping:<joint>``, ``joint_stiffness:<joint>``, ``joint_armature:<joint>``,
 ``joint_frictionloss:<joint>``, ``gravity_z`` and ``qvel0:<joint>`` (the joint's first velocity at the start: a throw's
@@ -41,6 +43,7 @@ from __future__ import annotations
 
 import hashlib
 import importlib.util
+import itertools
 import json
 import os
 import sys
@@ -68,10 +71,16 @@ PARAMS_MAX = 16
 EVALS_MAX = 2000
 SAMPLES_MAX = 20_000
 STEPS_MAX = 200_000
-KINDS = ("body_mass", "geom_friction", "geom_timeconst", "geom_dampratio", "joint_damping", "joint_stiffness",
+KINDS = ("body_mass", "geom_friction", "geom_torsional", "geom_rolling", "geom_timeconst", "geom_dampratio", "joint_damping", "joint_stiffness",
          "joint_armature", "joint_frictionloss", "gravity_z", "qvel0", "actuator_gain", "actuator_damping",
          "actuator_gear", "actuator_timeconst", "tendon_stiffness", "tendon_damping", "tendon_frictionloss",
          "equality_coef", "delay")
+#: A geom's three frictions: their slot in ``friction`` and the contact dimension (condim) from which each acts.
+FRICTIONS = {"geom_friction": (0, 3), "geom_torsional": (1, 4), "geom_rolling": (2, 6)}
+#: Values of a friction tried across its bounds before the search: an object that sticks gives the search no slope.
+FRICTION_STARTS = 8
+#: MuJoCo takes any friction below this as this (mjMINMU).
+FRICTION_MIN = 1e-5
 #: Kinds named without a ``:<name>``.
 BARE = ("gravity_z", "delay")
 
@@ -100,6 +109,44 @@ def body_positions(mj: Any, model: Any, qpos: np.ndarray) -> np.ndarray:
         mj.mj_kinematics(model, data)
         out[k] = data.xipos[1:]
     return out
+
+
+def turned(mj: Any, model: Any, t: np.ndarray, qpos: np.ndarray, qvel: np.ndarray) -> np.ndarray:
+    """[sample, body, 3]: how far each body 1.. has turned about the world's axes since the first sample, as metres of
+    arc at its own radius (the integral of its angular velocity, so whole turns count). A ball that spins on the spot
+    moves here and nowhere in ``body_positions``."""
+    data = mj.MjData(model)
+    rate = np.zeros((qpos.shape[0], model.nbody - 1, 3))
+    for k in range(qpos.shape[0]):
+        data.qpos[:], data.qvel[:] = qpos[k], qvel[k]
+        mj.mj_kinematics(model, data)
+        mj.mj_comPos(model, data)
+        mj.mj_comVel(model, data)
+        rate[k] = data.cvel[1:, :3]
+    radius = np.asarray([max([float(model.geom_rbound[g]) for g in range(model.ngeom) if model.geom_bodyid[g] == b],
+                             default=0.0) for b in range(1, model.nbody)])
+    steps = 0.5 * (rate[1:] + rate[:-1]) * np.diff(t)[:, None, None]
+    return np.concatenate([np.zeros_like(rate[:1]), np.cumsum(steps, axis=0)]) * radius[None, :, None]
+
+
+def with_turns(mj: Any, model: Any, found: dict[str, Any]) -> dict[str, Any]:
+    """The motion with a ``turn:<body>`` point beside each body, for a fit of what slows a spin or a roll."""
+    turns = turned(mj, model, found["t"], np.nan_to_num(found["qpos"]), np.nan_to_num(found["qvel"]))
+    names = [mj.mj_id2name(model, mj.mjtObj.mjOBJ_BODY, b) or f"body{b}" for b in range(1, model.nbody)]
+    return {**found, "ids": [*found["ids"], *(f"turn:{n}" for n in names)],
+            "pos": np.concatenate([found["pos"], turns], axis=1)}
+
+
+def contact_dim(model: Any, geom: int) -> int:
+    """The largest contact dimension any contact of this geom can have: an explicit pair's own, else the higher
+    priority geom's, else the larger of the two."""
+    dims = [int(model.pair_dim[p]) for p in range(model.npair) if geom in (model.pair_geom1[p], model.pair_geom2[p])]
+    mine, rank = int(model.geom_condim[geom]), int(model.geom_priority[geom])
+    for other in range(model.ngeom):
+        if other != geom and model.geom_bodyid[other] != model.geom_bodyid[geom]:
+            theirs, their_rank = int(model.geom_condim[other]), int(model.geom_priority[other])
+            dims.append(mine if rank > their_rank else theirs if their_rank > rank else max(mine, theirs))
+    return max(dims, default=mine)
 
 
 def motion(path: str, *, model: Any = None, row: int = 0) -> dict[str, Any]:
@@ -374,6 +421,10 @@ class Fitter:
         #: Which recording this run replays: a ``qvel0:<joint>@<n>`` value belongs to recording n alone.
         self.index = index
         self.timestep = float(base.opt.timestep)
+        #: Torsional and rolling friction slow a turn: the turn is matched too, where the target holds the states.
+        self.turns = "qpos" in target and any(r["kind"] in ("geom_torsional", "geom_rolling") for r in self.fit)
+        if self.turns:
+            target = with_turns(self.mj, base, dict(target))
         self.handles = [self._handle(row, base) for row in self.fit]
         self.log = target.get("log")
         t = target["t"]
@@ -456,10 +507,15 @@ class Fitter:
             if not body.explicitinertial:
                 P.fail(f"params.fit {row['name']}: the body's mass comes from its geoms; give it an <inertial> to fit")
             return lambda spec, v: _set_first(spec.body(name), "mass", v)
-        if kind == "geom_friction":
-            if s.geom(name) is None:
+        if kind in FRICTIONS:
+            g = self.mj.mj_name2id(base, self.mj.mjtObj.mjOBJ_GEOM, name)
+            if g < 0:
                 P.fail(f"params.fit {row['name']}: the model has no geom {name}")
-            return lambda spec, v: spec.geom(name).friction.__setitem__(0, v)
+            slot, need = FRICTIONS[kind]
+            if contact_dim(base, g) < need:
+                P.fail(f"params.fit {row['name']}: its contacts have condim {contact_dim(base, g)}, where this friction "
+                       f"does nothing; give the geom condim=\"{need}\"")
+            return lambda spec, v: spec.geom(name).friction.__setitem__(slot, v)
         if kind in ("geom_timeconst", "geom_dampratio"):
             if s.geom(name) is None:
                 P.fail(f"params.fit {row['name']}: the model has no geom {name}")
@@ -552,9 +608,12 @@ class Fitter:
             keep = [i for i, nm in enumerate(names) if nm not in ids]
             pos = np.concatenate([pos, site_pos[:, keep]], axis=1)
             ids += [names[i] for i in keep]
+        found = {"t": self.target["t"], "ids": ids, "pos": pos, "qpos": qpos, "qvel": qv, "tau": tau, "model": model}
+        if self.turns:
+            found = with_turns(self.mj, model, found)
         if not np.isfinite(qpos).all():
-            pos[:] = np.nan
-        return {"t": self.target["t"], "ids": ids, "pos": pos, "qpos": qpos, "qvel": qv, "tau": tau, "model": model}
+            found["pos"][:] = np.nan
+        return found
 
     def residual(self, run: Mapping[str, Any], mode: str) -> np.ndarray:
         """The run against the target: matched-point distance a sample (points), or the joint-position (rad or m)
@@ -610,7 +669,8 @@ def intervals(stack: Callable[[np.ndarray], np.ndarray], x: np.ndarray, lo: np.n
               ) -> list[dict[str, Any]]:
     """Each fitted value's standard error and 95% interval from the residual's Jacobian at the fit (forward
     differences): cov = s^2 (J^T J)^-1, s^2 the residual's sum of squares over its degrees of freedom. A parameter
-    the data cannot see shows as a wide interval or a strong correlation."""
+    the data cannot see shows as a wide interval or a strong correlation; one that moves nothing at all is ``seen``
+    false, with its bounds as the interval."""
     r0 = stack(x)
     cols = []
     for i in range(len(x)):
@@ -627,7 +687,10 @@ def intervals(stack: Callable[[np.ndarray], np.ndarray], x: np.ndarray, lo: np.n
     out = []
     for i in range(len(x)):
         others = [abs(float(corr[i, j])) for j in range(len(x)) if j != i]
-        out.append({"std": float(std[i]), "lo95": float(x[i] - 1.96 * std[i]), "hi95": float(x[i] + 1.96 * std[i]),
+        if not np.abs(jac[:, i]).max() * (hi[i] - lo[i]) > 1e-9:
+            out.append({"std": None, "lo95": float(lo[i]), "hi95": float(hi[i]), "max_correlation": 0.0, "seen": False})
+            continue
+        out.append({"seen": True, "std": float(std[i]), "lo95": float(x[i] - 1.96 * std[i]), "hi95": float(x[i] + 1.96 * std[i]),
                     "max_correlation": round(max(others), 4) if others else 0.0})
     return out
 
@@ -706,6 +769,19 @@ def verb_fit(spec: Mapping[str, Any]) -> dict[str, Any]:
     x_fit, logs_seen = x0.copy(), []
     stopped = "converged"
     try:
+        frictions = [i for i, row in enumerate(fit) if row["kind"] in FRICTIONS and hi[i] > 0]
+        if frictions:
+            residual(x0[:, None])
+        for group in (frictions,) if len(frictions) <= 2 else [(i,) for i in frictions]:
+            # Two frictions are tried together (a roll and a spin trade against each other), more one after another.
+            tried = [np.geomspace(min(max(lo[i], FRICTION_MIN), hi[i]), hi[i], FRICTION_STARTS) for i in group]
+            base = (best_seen[1] if frictions else x0).copy()
+            for values in itertools.product(*tried) if group else ():
+                trial = base.copy()
+                trial[list(group)] = values
+                residual(trial[:, None])
+        if frictions:
+            x0 = best_seen[1].copy()
         x_fit, logs_seen = minimize.least_squares(x0, residual, bounds=[lo, hi], max_iter=100, verbose=0,
                                                   iter_callback=lambda log: history.extend(
                                                       [float(log[-1].objective)] if log else []))
@@ -740,6 +816,11 @@ def verb_fit(spec: Mapping[str, Any]) -> dict[str, Any]:
            "logs": [{"file": Path(p).name, "samples": int(len(f.target["t"])),
                      "rms": float(np.sqrt(np.mean(r ** 2))) if len(r) else None} for p, f, r in zip(paths, fitters, per_log)],
            "replayed_commands": bool(first.ctrl_src), "timestep": first.timestep, "samples": int(len(first.target["t"]))}
+    unseen = [r["name"] for r, s in zip(fit, spread) if not s["seen"]]
+    if unseen:
+        doc["unseen"] = {"names": unseen, "why": "the run is the same whatever this value is, so the number is only its start. "
+                         "For a friction: the other geom's larger value or higher priority wins the contact (give this "
+                         "geom priority=\"1\"), or the object never slides, spins or rolls in the recording"}
     (P.OUT / "fit.json").write_text(json.dumps(doc, sort_keys=True, indent=1))
     inputs = {Path(p).name: P._sha(Path(p)) for p in (model_path, *paths, params.get("controls")) if p}
     if mode == "points":
@@ -748,7 +829,7 @@ def verb_fit(spec: Mapping[str, Any]) -> dict[str, Any]:
         metrics = log_report(per_log, mode, tolerance, inputs, law, {"produced_by": "physics.fit"})
     write_metrics(metrics)
     report = {"op": "physics.fit", "engine": "mujoco", "versions": {"mujoco": mj.__version__, "numpy": np.__version__},
-              "fit": doc["params"], "stopped": stopped, "evals": searched, "residual": mode, "rms": rms,
+              "fit": doc["params"], "unseen": unseen, "stopped": stopped, "evals": searched, "residual": mode, "rms": rms,
               "rms_m": doc["rms_m"], "dt_half_m": law["value"], "score": metrics["score"], "verdict": metrics["verdict"],
               "s_call": round(time.perf_counter() - started, 4),
               "output_hash": P.arrays_hash(arrays).hexdigest()}

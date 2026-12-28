@@ -19,11 +19,14 @@ fail). A failed blocker scores 0, and every op has a blocker that a no-op fails,
   range, at least ``min_motion``; a still pose fails), jerk (the 99th percentile of the third difference of joint
   positions, m/s^3), foot skate (horizontal speed of a foot while it touches the ground: within ``contact_height`` of it and rising or
   falling under 0.1 m/s, m/s), ground penetration (the
-  deepest joint under the ground, m) and limit violations (curve samples outside their limits).
+  deepest joint under the ground, m), limit violations (curve samples outside their limits) and, where the file holds
+  ``soles`` (points under each shoe or bare foot, every frame), the deepest sole under the ground and the farthest a
+  foot slides while it stands (``motion_core.sole_facts``).
 - ``measure.cuts``: one video against its planned cut list ``cuts`` (seconds). The picture is decoded to small grey
   frames; a cut is a frame whose mean absolute difference from the one before reaches ``threshold`` and peaks there.
   A change that returns to the earlier picture within two frames is a flash, counted as a spurious cut. Lanes: the
-  picture changes at all, every planned cut found within ``tolerance_frames``, no spurious cut, and the mean offset.
+  picture changes (a stuck one blocks, a nearly still one warns), every planned cut found within ``tolerance_frames``,
+  no spurious cut, and the mean offset.
   Dissolves are not detected: a plan lists hard cuts.
 - ``measure.layout``: an SVG frame, a ``render.layout.v1`` trace of text boxes per frame (what a page reports of
   its own elements), or a render's ``render.trace.v1`` object log (culled elements left out). Lanes: some text at all, the expected texts present, no text out of its box or the frame, no two
@@ -387,8 +390,31 @@ def motion_input(doc: Any) -> dict[str, Any]:
     unknown = [f for f in feet if f not in joints] + [k for k in limits if k not in curves]
     if unknown:
         raise MeasureFailure(f"BAD_INPUT {unknown[0]} is named but has no samples")
+    frames = lengths.pop()
+    soles = doc.get("soles") or {}
+    if not isinstance(soles, Mapping):
+        raise MeasureFailure("BAD_INPUT soles is {foot: [[[x, y, z] per point] per frame]}")
+    for name, track in soles.items():
+        points = len(track[0]) if isinstance(track, list) and track and isinstance(track[0], list) else 0
+        if not points or len(track) != frames or any(not isinstance(row, list) or len(row) != points for row in track):
+            raise MeasureFailure(f"BAD_INPUT soles.{name} has the same points in each of the motion's frames")
     return {"fps": float(fps), "up": 2 if up == "z" else 1, "ground": float(doc.get("ground", 0.0)), "joints": joints,
-            "curves": curves, "limits": limits, "feet": feet, "frames": lengths.pop()}
+            "curves": curves, "limits": limits, "feet": feet, "frames": frames,
+            "soles": {str(k): [[_vec(p) for p in row] for row in v] for k, v in soles.items()}}
+
+
+def sole_facts(m: Mapping[str, Any]) -> dict[str, Any]:
+    """``motion_core.sole_facts`` of the file's soles: the arithmetic ``motion.retarget`` reports with."""
+    import numpy as np  # noqa: PLC0415 - python.gfx carries numpy
+
+    if "motion_core" not in sys.modules:
+        spec = importlib.util.spec_from_file_location("motion_core", Path(__file__).resolve().parent / "motion_core.py")
+        module = importlib.util.module_from_spec(spec)
+        sys.modules["motion_core"] = module
+        spec.loader.exec_module(module)
+    turned = [0, 1, 2] if m["up"] == 2 else [0, 2, 1]
+    return sys.modules["motion_core"].sole_facts({k: np.array(v, float)[..., turned] for k, v in m["soles"].items()},
+                                                 m["fps"], m["ground"])
 
 
 def measure_motion(p: Mapping[str, Any], tools: Mapping[str, str]) -> tuple[list, dict, dict, dict, list]:
@@ -396,7 +422,8 @@ def measure_motion(p: Mapping[str, Any], tools: Mapping[str, str]) -> tuple[list
     fps, up, ground, n = m["fps"], m["up"], m["ground"], m["frames"]
     th = {"min_motion": float(p.get("min_motion", 0.05)), "max_jerk": float(p.get("max_jerk", 1000.0)),
           "max_skate": float(p.get("max_skate", 0.15)), "max_penetration": float(p.get("max_penetration", 0.02)),
-          "contact_height": float(p.get("contact_height", 0.05)), "contact_speed": 0.1, "max_limit_violations": 0}
+          "contact_height": float(p.get("contact_height", 0.05)), "contact_speed": 0.1, "max_limit_violations": 0,
+          "max_sole_depth": float(p.get("max_sole_depth", 0.003)), "max_sole_slide": float(p.get("max_sole_slide", 0.01))}
     checks, quality, events = [], {}, []
     dt = 1.0 / fps
     path = sum(math.dist(a, b) for track in m["joints"].values() for a, b in zip(track, track[1:]))
@@ -479,6 +506,23 @@ def measure_motion(p: Mapping[str, Any], tools: Mapping[str, str]) -> tuple[list
         checks.append(rr.check("M04_limits", "blocker", "pass" if bad == 0 else "fail", bad, 0, tool=TOOL, where=where))
     extra = {"motion": {"frames": n, "fps": fps, "joints": len(m["joints"]), "curves": len(m["curves"]),
                         "path_m": round(path, 4)}}
+    lanes = (("M05_sole_depth", "depth_mm_most", "depth_at", "max_sole_depth"),
+             ("M06_sole_slide", "slide_mm_most", "slide_at", "max_sole_slide"))
+    if not m["soles"]:
+        checks += [rr.check(lane, "blocker", "not_applicable", None, th[limit], tool=TOOL,
+                            reason="the file holds no soles (motion.retarget writes them for a figure with feet)")
+                   for lane, _value, _at, limit in lanes]
+        return checks, quality, th, extra, events
+    facts = sole_facts(m)
+    extra["soles"] = facts
+    for lane, name, at, limit in lanes:
+        value, where = facts[name] / 1000, []
+        if facts[at]:
+            foot, first, last = facts[at][0], facts[at][1], facts[at][-1]
+            where = [{"t0": round(first * dt, 4), "t1": round(last * dt, 4), "frame": first, "joint": f"sole {foot}"}]
+        checks.append(rr.check(lane, "blocker", "pass" if value <= th[limit] else "fail", round(value, 5), th[limit],
+                               tool=TOOL, where=where))
+        quality[lane] = _q(value, th[limit])
     return checks, quality, th, extra, events
 
 
@@ -551,6 +595,13 @@ def video_fps(path: str, ffprobe: str | None) -> float:
     raise MeasureFailure(f"BAD_INPUT {path} has no frame rate")
 
 
+#: Below ``min_change``, the middle frame-to-frame change that tells a stuck render (a fault) from a locked shot that
+#: hardly moves (often what was asked for). The largest change cannot: one still picture encoded again and again gave up
+#: to 0.0007 at its keyframes, over the 0.0004 of a nearly still reel (20 Dec 2026). The middle one gave at most 0.000004
+#: for three encodes of the still picture and 0.0003 for the reel.
+STUCK_STEP = 0.00004
+
+
 def cut_checks(frames: Sequence[bytes], fps: float, planned_s: Sequence[float], th: Mapping[str, Any]) -> tuple[list, dict, list]:
     threshold, tolerance = float(th["threshold"]), int(th["tolerance_frames"])
     cuts, flashes, diffs = detect_cuts(frames, threshold)
@@ -558,8 +609,12 @@ def cut_checks(frames: Sequence[bytes], fps: float, planned_s: Sequence[float], 
     checks, quality, events = [], {}, []
     change = max(diffs, default=0.0)
     alive = change >= float(th["min_change"])
-    checks.append(rr.check("C00_picture_changes", "blocker", "pass" if alive else "fail", round(change, 5),
-                           th["min_change"], tool=TOOL, reason=None if alive else "the picture never changes"))
+    stuck = not alive and (not diffs or sorted(diffs)[len(diffs) // 2] < STUCK_STEP)
+    checks.append(rr.check("C00_picture_changes", "blocker" if stuck else "warning", "pass" if alive else "fail",
+                           round(change, 5), th["min_change"], tool=TOOL,
+                           reason=None if alive else "the picture never changes" if stuck else
+                           "nearly still: the picture keeps changing, but by less than the limit. Right for a "
+                           "locked shot, or a remake of one; a fault if something was meant to move"))
     pairs, missed, spurious = match_cuts(planned, cuts, tolerance)
     spurious = sorted([*spurious, *flashes])
     for f in cuts:
@@ -1070,13 +1125,24 @@ def _ink_contrast(lum, ink, box) -> float | None:
     """WCAG contrast between a word's letter cores and the ground 3 to 6 px outside its strokes, inside the word's
     box: the median over those ground pixels of each one's ratio to the letters, so a two-tone ground (rings,
     stripes) counts both tones, an outlined or haloed letter counts its outline, and the anti-aliased edge between
-    letter and ground counts for neither."""
+    letter and ground counts for neither. Tesseract reads light letters on a dark ground from the plain view, where
+    ``ink`` is then the ground and nothing lies past its edge: the box's own two tones say which are the letters."""
+    if ink is not None:
+        seen = _tone_contrast(lum, ink, box)
+        if seen is not None:
+            return seen
+    return _tone_contrast(lum, None, box)
+
+
+def _tone_contrast(lum, ink, box) -> float | None:
+    """``_ink_contrast`` for one reading of which pixels are letters: the view's ``ink``, or with None the darker or
+    lighter part of the box, whichever is smaller. None when the letters or the ground past them are too few to read."""
     import numpy as np  # noqa: PLC0415
     from PIL import Image, ImageFilter  # noqa: PLC0415
     x, y, w, h = box
     pad = max(6, h // 4)
     sl = (slice(max(0, y - pad), y + h + pad), slice(max(0, x - pad), x + w + pad))
-    if ink is None:   # an edge view marks letter outlines, not letters: the box's darker or lighter part, the smaller
+    if ink is None:   # also an edge view, which marks letter outlines, not letters
         part = lum[sl]
         cut = _otsu(part)
         k = part < cut
@@ -1148,6 +1214,24 @@ def read_raster(path: str, expect: Sequence[str], program: str | None) -> dict[s
             "missing": {t: round(best[t], 2) for t in expect if t not in found}}
 
 
+def contrast_check(found: Mapping[str, Mapping[str, Any]], limit: float) -> dict[str, Any]:
+    """``P03_contrast`` over the texts that were read. A text whose contrast could not be read is named as not
+    measured, never given a number: it still does not pass, and a person judges it on the picture."""
+    if not found:
+        return rr.check("P03_contrast", "blocker", "not_applicable", None, limit, tool=RASTER_TOOL,
+                        reason="no expected text was read")
+    unread = [t for t, f in found.items() if f["contrast"] is None]
+    read = {t: f["contrast"] for t, f in found.items() if f["contrast"] is not None}
+    faint = {t: v for t, v in read.items() if v < limit}
+    unmeasured = ("contrast not measured, judge by eye: " + ", ".join(repr(t) for t in unread)) if unread else ""
+    if unread and not faint:
+        return rr.not_measured("P03_contrast", "blocker", limit, tool=RASTER_TOOL, reason=unmeasured
+                               + (f"; the others pass, the lowest at {min(read.values())}" if read else ""))
+    reason = "ink too close to its edge: " + ", ".join(f"{t!r} {v}" for t, v in faint.items()) if faint else None
+    return rr.check("P03_contrast", "blocker", "fail" if faint else "pass", min(read.values()), limit, tool=RASTER_TOOL,
+                    reason=f"{reason}; {unmeasured}" if reason and unmeasured else reason)
+
+
 def raster_checks(path: str, expect: Sequence[str], th: Mapping[str, Any], program: str | None) -> tuple[list, dict, dict]:
     """``measure.layout`` on a finished picture: P01 every expected text read, P02 its letters tall enough, P03 its
     ink against its edge at the contrast a person needs. Without Tesseract every lane is ``not_measured``."""
@@ -1159,16 +1243,13 @@ def raster_checks(path: str, expect: Sequence[str], th: Mapping[str, Any], progr
     seen = read_raster(path, expect, program)
     found, missing = seen["found"], seen["missing"]
     small = {t: f["letter_px"] for t, f in found.items() if f["letter_px"] < th["min_letter_px"]}
-    faint = {t: f["contrast"] for t, f in found.items() if f["contrast"] is None or f["contrast"] < th["min_contrast_large"]}
     checks = [
         rr.check("P01_read", "blocker", "fail" if missing else "pass", len(found), len(expect), tool=RASTER_TOOL,
                  reason=("not read: " + ", ".join(f"{t!r} (best {s})" for t, s in missing.items())) if missing else None),
         rr.check("P02_letter_px", "blocker", "fail" if small else "pass",
                  min((f["letter_px"] for f in found.values()), default=None), th["min_letter_px"], tool=RASTER_TOOL,
                  reason=("letters too small: " + ", ".join(f"{t!r} {v} px" for t, v in small.items())) if small else None),
-        rr.check("P03_contrast", "blocker", "fail" if faint else "pass",
-                 min((f["contrast"] or 0 for f in found.values()), default=None), th["min_contrast_large"], tool=RASTER_TOOL,
-                 reason=("ink too close to its edge: " + ", ".join(f"{t!r} {v}" for t, v in faint.items())) if faint else None),
+        contrast_check(found, th["min_contrast_large"]),
     ]
     quality = {"read": round(len(found) / len(expect), 3)}
     return checks, quality, {"raster": seen}
@@ -1297,7 +1378,6 @@ def credits_checks(path: str, names: Sequence[str], p: Mapping[str, Any],
     th = {"min_letter_px": float(p.get("min_letter_px") or max(10.0, round(0.014 * seen["height"], 2))),
           "min_contrast_large": float(p.get("min_contrast") or 3.0), "sample_fps": seen["sample_fps"]}
     small = {n: f["letter_px"] for n, f in found.items() if f["letter_px"] < th["min_letter_px"]}
-    faint = {n: f["contrast"] for n, f in found.items() if f["contrast"] is None or f["contrast"] < th["min_contrast_large"]}
     listed_order = [n for n in names if n in found]
     out_of_order = seen["order"] != listed_order
     def miss(n, m):
@@ -1309,9 +1389,7 @@ def credits_checks(path: str, names: Sequence[str], p: Mapping[str, Any],
         rr.check("P02_letter_px", "blocker", "fail" if small else "pass",
                  min((f["letter_px"] for f in found.values()), default=None), th["min_letter_px"], tool=RASTER_TOOL,
                  reason=("letters too small: " + ", ".join(f"{n!r} {v} px" for n, v in small.items())) if small else None),
-        rr.check("P03_contrast", "blocker", "fail" if faint else "pass",
-                 min((f["contrast"] or 0 for f in found.values()), default=None), th["min_contrast_large"], tool=RASTER_TOOL,
-                 reason=("ink too close to its edge: " + ", ".join(f"{n!r} {v}" for n, v in faint.items())) if faint else None),
+        contrast_check(found, th["min_contrast_large"]),
         rr.check("P04_order", "warning", "fail" if out_of_order else "pass", len(listed_order), len(names), tool=RASTER_TOOL,
                  reason=("first seen in this order: " + " > ".join(seen["order"])) if out_of_order else None),
     ]

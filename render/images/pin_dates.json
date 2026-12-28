@@ -28,7 +28,7 @@
  "pypi:beat-this==1.1.0": "2026-04-14T10:16:37Z",
  "pypi:blinker==1.9.0": "2024-11-08T17:25:46Z",
  "pypi:build123d==0.14.0": "2026-12-04T22:14:43Z",
- "pypi:cadquery-ocp-novtk==8.0.1.1.0": "2026-10-05T13:36:47Z",
+ "pypi:cadquery-ocp-novtk==8.0.1.2.0": "2026-12-26T16:41:02Z",
  "pypi:cantera==3.2.0": "2025-11-18T01:13:02Z",
  "pypi:cffi==2.1.1": "2026-08-03T21:19:15Z",
  "pypi:charset-normalizer==3.5.2": "2026-09-30T04:34:42Z",
@@ -55,6 +55,7 @@
  "pypi:demucs==4.0.1": "2023-09-07T16:09:01Z",
  "pypi:docstring-parser==0.18.0": "2026-04-14T04:09:18Z",
  "pypi:dora-search==0.1.12": "2023-05-23T14:36:24Z",
+ "pypi:drake==1.60.0": "2026-12-15T16:41:27Z",
  "pypi:eigenpy==3.13.0": "2026-05-21T11:00:44Z",
  "pypi:einops==0.8.1": "2025-02-09T03:17:00Z",
  "pypi:einops==0.8.2": "2026-01-26T04:13:17Z",
@@ -76,6 +77,7 @@
  "pypi:jsonschema-specifications==2025.9.1": "2025-09-08T01:34:57Z",
  "pypi:jsonschema==4.26.0": "2026-01-07T13:41:05Z",
  "pypi:julius==0.2.7": "2022-09-19T16:13:34Z",
+ "pypi:kokoro==0.9.4": "2025-04-05T22:01:23Z",
  "pypi:lark==1.3.1": "2025-10-27T18:25:54Z",
  "pypi:lazy-importer==0.1.0": "2026-10-20T00:36:57Z",
  "pypi:lazy-loader==0.4": "2024-04-05T13:03:10Z",
@@ -236,5 +238,10 @@
  "pypi:setuptools==80.9.0": "2025-05-27T00:56:49Z",
  "npm:@adobe/leonardo-contrast-colors==1.1.0": "2026-02-18T01:24:52Z",
  "pypi:inworld-voice-isolation==1.0.0": "2026-11-18T08:06:31Z",
- "pypi:audioseal==0.2.1": "2026-11-03T11:15:39Z"
+ "pypi:audioseal==0.2.1": "2026-11-03T11:15:39Z",
+ "pypi:pynitefea==3.3.0": "2026-12-12T22:10:45Z",
+ "pypi:prettytable==3.19.0": "2026-11-17T11:11:43Z",
+ "pypi:wcwidth==0.9.6": "2026-12-03T15:40:49Z",
+ "pypi:gmsh==4.15.2": "2026-03-24T19:33:46Z",
+ "pypi:pysplishsplash==3.0.0": "2026-12-01T11:15:48Z"
 }

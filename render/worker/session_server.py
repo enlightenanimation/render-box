@@ -3,7 +3,7 @@
 loaded (design v4 addendum, section 3).
 
 **Model sessions** (``protocol.SESSION_FAMILIES`` kind ``model``: ``image.remove_background``, ``image.detect``,
-``image.segment``, ``video.segment``, ``audio.transcribe``). The session opens on no inputs: ``load`` starts
+``image.segment``, ``video.segment``, ``audio.transcribe``, ``audio.speaker_match``). The session opens on no inputs: ``load`` starts
 ``tool_run.py serve <verb>`` (``ops_tools.serve_command``) in its op's interpreter, which loads BiRefNet, Grounding DINO
 or SAM 2.1 once, or starts one whisper-server holding the whisper model, and says hello with its load time, then
 ``{state: ready, load_s, versions: {verb, models, compute}}``. Each call names its own
@@ -78,6 +78,7 @@ import hashlib
 import json
 import os
 import queue
+import re
 import stat
 import shutil
 import socket
@@ -175,9 +176,17 @@ def spawn_blender(argv: list[str], *, cwd: Path, env: Mapping[str, str]) -> subp
                             stderr=subprocess.STDOUT)
 
 
+#: A resident prints this line with a call's seq on its output just before it answers (session_blender's ``send``,
+#: tool_run's and session_mujoco's ``mark_answered``). The output and the answer travel apart, so the server waits for
+#: the line before it closes a call's log. It may follow text that ended in no newline.
+ANSWERED = b"render_session: answered "
+ANSWERED_LINE = re.compile(re.escape(ANSWERED) + rb"([0-9]{1,18})\r?\n?\Z")
+SETTLE_S = 2.0
+
+
 class _Resident:
     """A long-lived process the session asks one request at a time: one JSON line out, the answer with the same
-    ``seq`` back on ``answers`` (None when it went away)."""
+    ``seq`` back on ``answers`` (None when it went away). What it prints goes to whichever log is current."""
 
     proc: subprocess.Popen
     stream: Any
@@ -186,6 +195,31 @@ class _Resident:
         self.answers: queue.Queue = queue.Queue()
         self.seq = 0
         self.hello: dict = {}
+        self._heard, self._closed, self._quiet = 0, False, threading.Condition()
+
+    def _copy_output(self, stream: Any, sink: Callable[[bytes], None]) -> None:
+        """Every line it prints to ``sink``, but the ``ANSWERED`` lines, which let ``settle`` go on."""
+        try:
+            for line in iter(stream.readline, b""):
+                marker = ANSWERED_LINE.search(line)
+                if marker is None:
+                    sink(line)
+                    continue
+                if marker.start():
+                    sink(line[:marker.start()] + b"\n")
+                with self._quiet:
+                    self._heard = int(marker.group(1))
+                    self._quiet.notify_all()
+        finally:
+            with self._quiet:
+                self._closed = True
+                self._quiet.notify_all()
+
+    def settle(self) -> bool:
+        """Wait, ``SETTLE_S`` at most, until everything it printed before its last answer is in the log, or all it ever
+        printed once it is gone. False when the time ran out."""
+        with self._quiet:
+            return self._quiet.wait_for(lambda: self._closed or self._heard >= self.seq, SETTLE_S)
 
     def _read_answers(self, lines: Any) -> None:
         try:
@@ -247,17 +281,6 @@ class _Resident:
                 self.proc.wait()
 
 
-def _copy_lines(stream: Any, sink: Callable[[bytes], None]) -> None:
-    for line in iter(stream.readline, b""):
-        sink(line)
-
-
-#: Blender prints this line with a call's seq on its output just before it answers on the socket (session_blender's
-#: ``send``). The output and the answer travel apart, so the server waits for the line before it closes a call's log.
-ANSWERED = b"render_session: answered "
-SETTLE_S = 2.0
-
-
 class Blender(_Resident):
     """The long-lived Blender and its socket. Its output goes to whichever log is current."""
 
@@ -265,22 +288,8 @@ class Blender(_Resident):
         super().__init__()
         self.proc, self.connection = proc, connection
         self.stream = connection.makefile("rwb")
-        self._heard, self._quiet = 0, threading.Condition()
-
-        def copied(line: bytes) -> None:
-            if line.startswith(ANSWERED):
-                with self._quiet:
-                    self._heard = int(line[len(ANSWERED):].strip() or 0)
-                    self._quiet.notify_all()
-            else:
-                sink(line)
         if proc.stdout is not None:
-            threading.Thread(target=_copy_lines, args=(proc.stdout, copied), daemon=True).start()
-
-    def settle(self) -> None:
-        """Wait, ``SETTLE_S`` at most, until everything Blender printed before its last answer is in the log."""
-        with self._quiet:
-            self._quiet.wait_for(lambda: self._heard >= self.seq, SETTLE_S)
+            threading.Thread(target=self._copy_output, args=(proc.stdout, sink), daemon=True).start()
 
     def greet(self, timeout_s: float) -> bool:
         """Read the hello Blender sends once its file is loaded, then answer every later line on a thread."""
@@ -317,7 +326,7 @@ class Models(_Resident):
     def __init__(self, proc: subprocess.Popen, sink: Callable[[bytes], None]) -> None:
         super().__init__()
         self.proc, self.stream = proc, proc.stdin
-        threading.Thread(target=_copy_lines, args=(proc.stderr, sink), daemon=True).start()
+        threading.Thread(target=self._copy_output, args=(proc.stderr, sink), daemon=True).start()
         threading.Thread(target=self._read_answers, args=(proc.stdout,), daemon=True).start()
 
     def greet(self, timeout_s: float) -> bool:
@@ -390,6 +399,12 @@ class SessionServer:
 
     def _line(self, text: str) -> None:
         self._sink(f"session_server: {text}\n".encode())
+
+    @staticmethod
+    def _settle(resident: _Resident, log: rw.Log) -> None:
+        """The call's log waits for the last lines its process printed, and says so when they did not come."""
+        if not resident.settle():
+            log.line(f"the last lines this call printed did not arrive in {SETTLE_S:g} s: some may be missing here")
 
     def _need(self, name: str) -> str:
         """The path of a program of this host's record; a host without it fails the session ``NOT_IN_IMAGE``."""
@@ -1047,6 +1062,8 @@ class SessionServer:
             outcome, answer = self.models.ask({"verb": verb, "spec": spec, "cwd": str(paths.scratch)}, timeout)
         if outcome == "timeout":
             self.models.proc.kill()
+        self._settle(self.models, log)
+        if outcome == "timeout":
             raise SessionLost("WALL_EXCEEDED", f"the call ran past its {call.wall_s} s wall; the models' process "
                               "was stopped")
         if outcome == "gone":
@@ -1111,11 +1128,12 @@ class SessionServer:
                         raise
         if outcome == "timeout":
             self.blender.proc.kill()
+        self._settle(self.blender, log)
+        if outcome == "timeout":
             raise SessionLost("WALL_EXCEEDED", f"the render ran past the call's {call.wall_s} s wall; Blender "
                               "was stopped")
         if outcome == "gone":
             raise SessionLost("WORKER_LOST", f"Blender exited {self.blender.exit_code()} during the render")
-        self.blender.settle()
         if answer.get("retire"):
             self.retire = str(answer["retire"])[:300]
             log.line(f"the state retires after this call: {self.retire}")

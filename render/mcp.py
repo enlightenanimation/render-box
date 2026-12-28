@@ -34,16 +34,72 @@ try:
 except ImportError:
     from .open_docs import GUIDES
 from .protocol import CONTRACT, SESSION_FAMILIES, RenderRefusal
+from .token_budget import (
+    MODES as COMPACT_MODES,
+    TokenMetrics,
+    compact_docs_answer,
+    compact_dumps,
+    compact_job_status,
+    compact_ops_listing,
+    compact_tool_list,
+)
 from .verbs import Verb, manifest, split_args
 
 #: The MCP revisions this endpoint answers; each is served the same way, newest first.
 PROTOCOL_VERSIONS = ("2025-06-18", "2025-03-26", "2024-11-05")
 # Stable MCP server identifier and HTTP authentication realm.
 SERVER_NAME = "superdirector-render"
+_COMPACTABLE_ARGS_VERBS = frozenset({"docs_list", "ops_list", "call_get", "call_wait", "call_list", "session_get"})
+_TRUTHY_FLAGS = frozenset({"1", "true", "yes"})
 
 
 def _dumps(doc: Any) -> str:
-    return json.dumps(doc, default=str)
+    return compact_dumps(doc)
+
+
+def _truthy_flag(value: Any) -> bool:
+    if isinstance(value, bool):
+        return value
+    return isinstance(value, str) and value.strip().casefold() in _TRUTHY_FLAGS
+
+
+def _compact_options(params: Mapping[str, Any], row_name: str, args: Mapping[str, Any]) -> tuple[bool, str, int | None, dict[str, Any]]:
+    cleaned = dict(args)
+    arg_compact = cleaned.pop("compact", None) if row_name in _COMPACTABLE_ARGS_VERBS else None
+    raw_mode = params.get("mode")
+    raw_budget = params.get("budget")
+    enabled = _truthy_flag(params.get("compact")) or _truthy_flag(arg_compact) or raw_mode in ("compact", "minimal") or raw_budget is not None
+    if raw_mode is None:
+        mode = "compact"
+    elif isinstance(raw_mode, str) and raw_mode in COMPACT_MODES:
+        mode = raw_mode
+    else:
+        raise RenderRefusal("BAD_REQUEST", f"mode must be one of {', '.join(COMPACT_MODES)}")
+    budget_tokens: int | None = None
+    if raw_budget is not None:
+        try:
+            budget_tokens = int(raw_budget)
+        except (TypeError, ValueError):
+            raise RenderRefusal("BAD_REQUEST", "budget must be a positive integer") from None
+        if budget_tokens <= 0 or isinstance(raw_budget, bool):
+            raise RenderRefusal("BAD_REQUEST", "budget must be a positive integer")
+    return enabled, mode, budget_tokens, cleaned
+
+
+def _apply_compact(row_name: str, answer: Any, mode: str, budget_tokens: int | None) -> Any:
+    if not isinstance(answer, Mapping):
+        return answer
+    if row_name in ("docs_list", "docs_get"):
+        return compact_docs_answer(answer, budget_tokens=budget_tokens, mode=mode)
+    if row_name == "ops_list":
+        if mode == "full":
+            return answer
+        return compact_ops_listing(answer, include_guidance=(mode == "compact"))
+    if row_name in ("call_get", "call_wait", "call_list", "session_get"):
+        if mode == "full":
+            return answer
+        return compact_job_status(answer, include_logs=False, include_metrics=(mode == "compact"))
+    return answer
 
 
 # A receipt proves retrieval through this endpoint, never authorization or payment.
@@ -144,7 +200,7 @@ class SkillReceipts:
 
 def add_mcp(router: Any, path: str, table: Sequence[Verb], tenant_of: Callable[[Any], Any], host: Any,
             refusal_parts: Callable[[RenderRefusal], tuple[int, Any, Mapping[str, str]]], instructions: str,
-            facts: Mapping[str, Any]) -> None:
+            facts: Mapping[str, Any], *, metrics: TokenMetrics | None = None) -> None:
     """Mount the endpoint at ``path``. A request is read only through its ``headers`` (by ``tenant_of``) and
     ``read()``; ``host`` is passed to every ``call`` as given, as the routes pass it."""
     from aiohttp import web  # noqa: PLC0415 - the protocol's other importers never load aiohttp
@@ -157,7 +213,7 @@ def add_mcp(router: Any, path: str, table: Sequence[Verb], tenant_of: Callable[[
 
     def refused(refusal: RenderRefusal) -> Any:
         status, doc, headers = refusal_parts(refusal)
-        return web.json_response(doc, status=status, headers=dict(headers) or None)
+        return web.json_response(doc, status=status, headers=dict(headers) or None, dumps=_dumps)
 
     def reply(ident: Any, result: Any = None, error: tuple[int, str] | None = None, status: int = 200) -> Any:
         doc = {"jsonrpc": "2.0", "id": ident}
@@ -175,8 +231,8 @@ def add_mcp(router: Any, path: str, table: Sequence[Verb], tenant_of: Callable[[
             args = params.get("arguments", {})
             if not isinstance(args, Mapping):
                 raise RenderRefusal("BAD_REQUEST", "Tool arguments must be an object")
+            compact_enabled, compact_mode, budget_tokens, args = _compact_options(params, row.name, args)
             if row.name in NEEDS_SKILL:
-                args = dict(args)
                 method = args.pop("skill_receipt", None)
                 receipts.require(caller, target_op(row.name, args), method)
             if row.name == "call_start":
@@ -202,9 +258,14 @@ def add_mcp(router: Any, path: str, table: Sequence[Verb], tenant_of: Callable[[
                 answer = {**answer, "skill_receipt": receipts.issue(caller, answer)}
             if row.name == "docs_get" and _style(answer["path"]):
                 answer = {**answer, "style_receipt": receipts.issue(caller, answer)}
+            final_answer = (
+                _apply_compact(row.name, answer, compact_mode, budget_tokens) if compact_enabled else answer
+            )
+            if metrics is not None:
+                metrics.record(answer, final_answer, surface=f"mcp:{row.name}")
         except RenderRefusal as refusal:
             return {"content": [{"type": "text", "text": _dumps(refusal_parts(refusal)[1])}], "isError": True}
-        return {"content": [{"type": "text", "text": _dumps(answer)}], "isError": False}
+        return {"content": [{"type": "text", "text": _dumps(final_answer)}], "isError": False}
 
     async def post(request: Any) -> Any:
         try:
@@ -232,7 +293,14 @@ def add_mcp(router: Any, path: str, table: Sequence[Verb], tenant_of: Callable[[
         if method == "ping":
             return reply(ident, {})
         if method == "tools/list":
-            return reply(ident, {"tools": tools})
+            raw_mode = params.get("mode")
+            if raw_mode is not None and (not isinstance(raw_mode, str) or raw_mode not in COMPACT_MODES):
+                return reply(ident, error=(-32602, f"mode must be one of {', '.join(COMPACT_MODES)}"))
+            want_compact = _truthy_flag(params.get("compact")) or raw_mode in ("compact", "minimal")
+            listed_tools = compact_tool_list(tools, mode=raw_mode or "compact") if want_compact else tools
+            if metrics is not None:
+                metrics.record({"tools": tools}, {"tools": listed_tools}, surface="mcp:tools/list")
+            return reply(ident, {"tools": listed_tools})
         if method == "tools/call":
             identity = _dumps([tenant.name, request.headers.get("Authorization", "")])
             result = await tool_call(tenant, hashlib.sha256(identity.encode()).hexdigest(), params)
@@ -248,7 +316,7 @@ def add_mcp(router: Any, path: str, table: Sequence[Verb], tenant_of: Callable[[
             return refused(refusal)
         return web.json_response({"error": {"code": "BAD_REQUEST", "message": "this endpoint opens no event stream; "
                                             "send each JSON-RPC request as a POST"}}, status=405,
-                                 headers={"Allow": "POST"})
+                                 headers={"Allow": "POST"}, dumps=_dumps)
 
     router.add_post(path, post)
     router.add_get(path, get)

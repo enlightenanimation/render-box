@@ -14,5 +14,5 @@ The three checks: every caption present and inside the 5 % safe margin (`measure
 
 Unverified:
 - Whether a root with no child compositions (`data-composition-src`) is accepted; the pages skill describes scenes as child compositions.
-- `layout.json` is written by hand to mirror the page (`render.layout.v1` as `measure.layout` describes it: `frames` with `elements`). A page-side exporter would be better; none exists today.
+- `layout.json` is written by hand to mirror the page (`render.layout.v1` as `measure.layout` describes it: `frames` with `elements`). A page that calls `window.__renderLayout` gets this file from `web.snapshot` instead (the pages skill, "Text boxes"); this example does not use it yet.
 - Voice and captions timed from `audio.transcribe` are the next layer and are left out here.

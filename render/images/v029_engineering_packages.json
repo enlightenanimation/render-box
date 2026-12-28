@@ -1,0 +1,1133 @@
+{
+  "schema": "v029-engineering-catalog.v1",
+  "catalog_version": "0.2.9",
+  "audit_date": "2026-12-27",
+  "license_policy": {
+    "allowed_spdx": [
+      "Apache-2.0",
+      "BSD-2-Clause",
+      "BSD-3-Clause",
+      "ISC",
+      "LGPL-2.1",
+      "LGPL-2.1-or-later",
+      "LGPL-3.0",
+      "LGPL-3.0-or-later",
+      "MIT",
+      "MPL-2.0",
+      "PSF-2.0",
+      "Zlib"
+    ],
+    "denied_classes": [
+      "AGPL",
+      "GPL (non-LGPL) in non-Blender layers",
+      "Non-commercial / research-only (e.g. CC-BY-NC, Shewchuk Triangle)",
+      "Company-licensed / proprietary (e.g. Mosek, commercial-only solvers)"
+    ],
+    "note": "LGPL packages are installed as dynamically imported Python packages or standalone subprocess tools without static linking into closed binaries."
+  },
+  "domains": {
+    "robotics_control": {
+      "title": "Robotics Control, MPC & Trajectory",
+      "description": "Symbolic optimal control, QP/conic MPC solvers, feedback control design, time-optimal path parameterization, jerk-limited trajectory generation, Lie-group spatial math, and an isolated Bullet physics cross-check engine.",
+      "venv": "/opt/tools/eng-v029-robotics",
+      "isolation_note": "pybullet is installed in its own isolated venv (/opt/tools/eng-v029-pybullet) because render_cpu.sh forbids pybullet inside /opt/tools/gfx alongside MuJoCo.",
+      "apt_build_deps": ["gcc", "g++", "python3-dev"]
+    },
+    "fem_multiphysics": {
+      "title": "Industry-Grade FEM & Structural Multiphysics",
+      "description": "Sparse finite element assembly, coupled 1D/2D/3D PDE solving, multi-format mesh I/O, and commercial-safe 2D cross-section geometry.",
+      "venv": "/opt/tools/eng-v029-fem",
+      "isolation_note": "sectionproperties is excluded because its required cytriangle dependency bundles Shewchuk's non-commercial Triangle C code; shapely (BSD-3-Clause) pairs with pure NumPy/SciPy exact polygon section properties in worker/engineering_sim.py.",
+      "apt_build_deps": ["gcc", "g++", "python3-dev"]
+    },
+    "thermophysics_fluids": {
+      "title": "Thermophysics, Process & Industrial Fluids",
+      "description": "Helmholtz and cubic equations of state, pure-component chemical property banks, piping/valve/pump hydraulics, and heat-exchanger/radiation correlations.",
+      "venv": "/opt/tools/eng-v029-thermo",
+      "isolation_note": "Pure MIT ChEDL + CoolProp stack; no GPL/NC dependencies.",
+      "apt_build_deps": []
+    },
+    "electronics_circuits": {
+      "title": "Electronics, Circuits & Mechatronics",
+      "description": "Batch SPICE circuit simulation via standalone ngspice CLI subprocess and symbolic s-domain linear circuit analysis via Lcapy.",
+      "venv": "/opt/tools/eng-v029-circuits",
+      "isolation_note": "ngspice is invoked strictly as /usr/bin/ngspice -b subprocess; PySpice (GPL-3.0) and texlive/pdflatex are intentionally excluded.",
+      "apt_build_deps": []
+    },
+    "aerospace_mdao_metrology": {
+      "title": "Aerospace MDAO, Symbolic Mechanics & Metrology",
+      "description": "Multidisciplinary gradient-based design optimization, symbolic CAS/Lagrangian mechanics, and high-precision ephemerides complementing the already-installed sgp4 and open3d stacks.",
+      "venv": "/opt/tools/eng-v029-mdao",
+      "isolation_note": "open3d (open3d-cpu==0.20.0 on amd64, open3d==0.20.0 on arm64, MIT) is already installed in /opt/tools/venv by render_cpu.sh and is listed under already_installed_references.",
+      "apt_build_deps": []
+    }
+  },
+  "packages": [
+    {
+      "name": "casadi",
+      "aliases": [],
+      "import_module": "casadi",
+      "domain": "robotics_control",
+      "installer": "pypi",
+      "venv": "/opt/tools/eng-v029-robotics",
+      "version": "3.8.2",
+      "released_date": "2026-10-26",
+      "spdx": "LGPL-3.0-or-later",
+      "transitive_licenses": [],
+      "architectures": {
+        "amd64": {
+          "available": true,
+          "artifact": "wheel",
+          "note": "cp311-abi3 manylinux_2_28_x86_64 wheel (93.2 MB)"
+        },
+        "arm64": {
+          "available": true,
+          "artifact": "wheel",
+          "note": "cp311-abi3 manylinux_2_28_aarch64 wheel (58.4 MB)"
+        }
+      },
+      "disk_mb": 230,
+      "ram_mb": 160,
+      "pin_cutoff": "2026-12-27T00:00:00Z",
+      "source_url": "https://pypi.org/project/casadi/",
+      "smoke_cmd": "import casadi as ca; x = ca.SX.sym('x'); assert float(ca.Function('f', [x], [x**2])(3.0)) == 9.0",
+      "capabilities": [
+        "symbolic_ad",
+        "nonlinear_mpc",
+        "optimal_control",
+        "nlp_solver",
+        "dae_integration",
+        "c_codegen"
+      ],
+      "offline_note": "Dynamic Python package import only; ships prebuilt algorithmic differentiation and solver plugins."
+    },
+    {
+      "name": "osqp",
+      "aliases": [],
+      "import_module": "osqp",
+      "domain": "robotics_control",
+      "installer": "pypi",
+      "venv": "/opt/tools/eng-v029-robotics",
+      "version": "1.1.3",
+      "released_date": "2026-06-12",
+      "spdx": "Apache-2.0",
+      "transitive_licenses": [],
+      "architectures": {
+        "amd64": {
+          "available": true,
+          "artifact": "wheel",
+          "note": "cp312 manylinux_2_24/2_28_x86_64 wheel (354.1 kB)"
+        },
+        "arm64": {
+          "available": true,
+          "artifact": "wheel",
+          "note": "cp312 manylinux_2_24/2_28_aarch64 wheel (328.1 kB)"
+        }
+      },
+      "disk_mb": 3,
+      "ram_mb": 32,
+      "pin_cutoff": "2026-12-27T00:00:00Z",
+      "source_url": "https://pypi.org/project/osqp/",
+      "smoke_cmd": "import osqp; assert hasattr(osqp, 'OSQP')",
+      "capabilities": [
+        "qp_solver",
+        "linear_mpc",
+        "warm_start_qp"
+      ],
+      "offline_note": "Install without optional mkl/cu12 extras to keep the layer small and open-licensed."
+    },
+    {
+      "name": "clarabel",
+      "aliases": [],
+      "import_module": "clarabel",
+      "domain": "robotics_control",
+      "installer": "pypi",
+      "venv": "/opt/tools/eng-v029-robotics",
+      "version": "0.11.1",
+      "released_date": "2025-06-11",
+      "spdx": "Apache-2.0",
+      "transitive_licenses": [],
+      "architectures": {
+        "amd64": {
+          "available": true,
+          "artifact": "wheel",
+          "note": "cp39-abi3 manylinux_2_17_x86_64 wheel (1.2 MB)"
+        },
+        "arm64": {
+          "available": true,
+          "artifact": "wheel",
+          "note": "cp39-abi3 manylinux_2_17_aarch64 wheel (1.1 MB)"
+        }
+      },
+      "disk_mb": 5,
+      "ram_mb": 48,
+      "pin_cutoff": "2026-12-27T00:00:00Z",
+      "source_url": "https://pypi.org/project/clarabel/",
+      "smoke_cmd": "import clarabel; assert hasattr(clarabel, 'DefaultSolver')",
+      "capabilities": [
+        "conic_solver",
+        "lp_solver",
+        "qp_solver",
+        "socp_solver",
+        "sdp_solver",
+        "infeasibility_certificates"
+      ],
+      "offline_note": "Rust-backed interior-point solver with homogeneous embedding."
+    },
+    {
+      "name": "control",
+      "aliases": ["python-control"],
+      "import_module": "control",
+      "domain": "robotics_control",
+      "installer": "pypi",
+      "venv": "/opt/tools/eng-v029-robotics",
+      "version": "0.10.2",
+      "released_date": "2025-07-05",
+      "spdx": "BSD-3-Clause",
+      "transitive_licenses": [],
+      "architectures": {
+        "amd64": {
+          "available": true,
+          "artifact": "wheel",
+          "note": "pure Python py3-none-any wheel (578.3 kB)"
+        },
+        "arm64": {
+          "available": true,
+          "artifact": "wheel",
+          "note": "pure Python py3-none-any wheel (578.3 kB)"
+        }
+      },
+      "disk_mb": 4,
+      "ram_mb": 64,
+      "pin_cutoff": "2026-12-27T00:00:00Z",
+      "source_url": "https://pypi.org/project/control/",
+      "smoke_cmd": "import control as ct; G = ct.tf([1.0], [1.0, 1.0]); assert len(ct.poles(G)) == 1",
+      "capabilities": [
+        "state_space_control",
+        "frequency_response",
+        "lqr_design",
+        "kalman_filter",
+        "stability_margins",
+        "differential_flatness"
+      ],
+      "offline_note": "Installed without optional slycot extra (avoids Fortran build chain and non-permissive deps)."
+    },
+    {
+      "name": "toppra",
+      "aliases": [],
+      "import_module": "toppra",
+      "domain": "robotics_control",
+      "installer": "pypi",
+      "venv": "/opt/tools/eng-v029-robotics",
+      "version": "0.6.11",
+      "released_date": "2026-11-04",
+      "spdx": "MIT",
+      "transitive_licenses": [],
+      "architectures": {
+        "amd64": {
+          "available": true,
+          "artifact": "wheel",
+          "note": "cp312 manylinux_2_17/2_28_x86_64 wheel (942.5 kB)"
+        },
+        "arm64": {
+          "available": false,
+          "artifact": "none",
+          "note": "PyPI 0.6.11 publishes x86_64 wheels only with no sdist; arm64 uses worker/robotics_control.py fallback."
+        }
+      },
+      "disk_mb": 5,
+      "ram_mb": 64,
+      "pin_cutoff": "2026-12-27T00:00:00Z",
+      "source_url": "https://pypi.org/project/toppra/",
+      "smoke_cmd": "import toppra; assert hasattr(toppra, 'algorithm')",
+      "capabilities": [
+        "path_time_parameterization",
+        "kinematic_constraints",
+        "torque_constraints",
+        "waypoint_retiming"
+      ],
+      "offline_note": "Preferred local solver for multi-waypoint path time parameterization."
+    },
+    {
+      "name": "ruckig",
+      "aliases": [],
+      "import_module": "ruckig",
+      "domain": "robotics_control",
+      "installer": "pypi",
+      "venv": "/opt/tools/eng-v029-robotics",
+      "version": "0.19.4",
+      "released_date": "2026-07-14",
+      "spdx": "MIT",
+      "transitive_licenses": [],
+      "architectures": {
+        "amd64": {
+          "available": true,
+          "artifact": "wheel",
+          "note": "Linux x86_64 PyPI wheels (Community edition)"
+        },
+        "arm64": {
+          "available": true,
+          "artifact": "sdist",
+          "note": "Build from C++/nanobind source if aarch64 wheel is absent in the release index"
+        }
+      },
+      "disk_mb": 6,
+      "ram_mb": 32,
+      "pin_cutoff": "2026-12-27T00:00:00Z",
+      "source_url": "https://pypi.org/project/ruckig/",
+      "smoke_cmd": "import ruckig; assert hasattr(ruckig, 'Ruckig')",
+      "capabilities": [
+        "jerk_limited_trajectory",
+        "time_optimal_scurve",
+        "online_motion_generation"
+      ],
+      "offline_note": "State-to-state trajectory generation is 100% local (MIT). Intermediate waypoints in Ruckig Community call a remote cloud API — never pass intermediate_positions in offline workers; use toppra or worker/robotics_control.py instead."
+    },
+    {
+      "name": "spatialmath-python",
+      "aliases": ["spatialmath"],
+      "import_module": "spatialmath",
+      "domain": "robotics_control",
+      "installer": "pypi",
+      "venv": "/opt/tools/eng-v029-robotics",
+      "version": "1.1.19",
+      "released_date": "2026-11-05",
+      "spdx": "MIT",
+      "transitive_licenses": [],
+      "architectures": {
+        "amd64": {
+          "available": true,
+          "artifact": "wheel",
+          "note": "pure Python py3-none-any wheel (203.4 kB)"
+        },
+        "arm64": {
+          "available": true,
+          "artifact": "wheel",
+          "note": "pure Python py3-none-any wheel (203.4 kB)"
+        }
+      },
+      "disk_mb": 2,
+      "ram_mb": 32,
+      "pin_cutoff": "2026-12-27T00:00:00Z",
+      "source_url": "https://pypi.org/project/spatialmath-python/",
+      "smoke_cmd": "from spatialmath import SE3, SO3; assert (SE3() * SO3.Rx(0.0)).shape == (4, 4)",
+      "capabilities": [
+        "lie_groups",
+        "se3_transforms",
+        "unit_quaternions",
+        "spatial_twists"
+      ],
+      "offline_note": "Pure Python/NumPy transforms; upstream moved to github.com/RAI-Opensource/spatialmath-python."
+    },
+    {
+      "name": "pybullet",
+      "aliases": [],
+      "import_module": "pybullet",
+      "domain": "robotics_control",
+      "installer": "pypi",
+      "venv": "/opt/tools/eng-v029-pybullet",
+      "version": "3.2.7",
+      "released_date": "2025-01-29",
+      "spdx": "Zlib",
+      "transitive_licenses": [],
+      "architectures": {
+        "amd64": {
+          "available": true,
+          "artifact": "sdist",
+          "note": "PyPI wheels end at cp311; Python 3.12 builds from pybullet-3.2.7.tar.gz (80.5 MB) with gcc/g++/python3-dev"
+        },
+        "arm64": {
+          "available": true,
+          "artifact": "sdist",
+          "note": "Builds from pybullet-3.2.7.tar.gz (80.5 MB) with gcc/g++/python3-dev"
+        }
+      },
+      "disk_mb": 220,
+      "ram_mb": 256,
+      "pin_cutoff": "2026-12-27T00:00:00Z",
+      "source_url": "https://pypi.org/project/pybullet/",
+      "smoke_cmd": "import pybullet as p; cid = p.connect(p.DIRECT); p.disconnect(cid)",
+      "capabilities": [
+        "rigid_body_crosscheck",
+        "urdf_sdf_physics",
+        "inverse_dynamics",
+        "collision_queries"
+      ],
+      "offline_note": "MUST stay isolated in /opt/tools/eng-v029-pybullet; render_cpu.sh bans pybullet inside /opt/tools/gfx."
+    },
+    {
+      "name": "scikit-fem",
+      "aliases": ["skfem"],
+      "import_module": "skfem",
+      "domain": "fem_multiphysics",
+      "installer": "pypi",
+      "venv": "/opt/tools/eng-v029-fem",
+      "version": "13.0.0",
+      "released_date": "2026-12-26",
+      "spdx": "BSD-3-Clause",
+      "transitive_licenses": [],
+      "architectures": {
+        "amd64": {
+          "available": true,
+          "artifact": "wheel",
+          "note": "pure Python wheel (no compiled code)"
+        },
+        "arm64": {
+          "available": true,
+          "artifact": "wheel",
+          "note": "pure Python wheel (no compiled code)"
+        }
+      },
+      "disk_mb": 4,
+      "ram_mb": 128,
+      "pin_cutoff": "2026-12-27T00:00:00Z",
+      "source_url": "https://pypi.org/project/scikit-fem/",
+      "smoke_cmd": "import skfem; m = skfem.MeshTri(); assert m.nelements == 2",
+      "capabilities": [
+        "fem_assembly",
+        "structural_fea",
+        "thermal_fea",
+        "mixed_elements",
+        "native_gmsh_vtk_io"
+      ],
+      "offline_note": "v13.0.0 ships native Gmsh/VTK I/O and forward-mode AD without JAX; minimal deps are numpy and scipy."
+    },
+    {
+      "name": "sfepy",
+      "aliases": [],
+      "import_module": "sfepy",
+      "domain": "fem_multiphysics",
+      "installer": "pypi",
+      "venv": "/opt/tools/eng-v029-fem",
+      "version": "2026.3",
+      "released_date": "2026-09-29",
+      "spdx": "BSD-3-Clause",
+      "transitive_licenses": [],
+      "architectures": {
+        "amd64": {
+          "available": true,
+          "artifact": "sdist",
+          "note": "sdist-only on PyPI (22.5 MB); compiles Cython extensions with gcc"
+        },
+        "arm64": {
+          "available": true,
+          "artifact": "sdist",
+          "note": "sdist-only on PyPI (22.5 MB); compiles Cython extensions with gcc"
+        }
+      },
+      "disk_mb": 95,
+      "ram_mb": 256,
+      "pin_cutoff": "2026-12-27T00:00:00Z",
+      "source_url": "https://pypi.org/project/sfepy/",
+      "smoke_cmd": "import sfepy; assert sfepy.__version__.startswith('2026.')",
+      "capabilities": [
+        "coupled_multiphysics_pde",
+        "3d_fem_elasticity",
+        "thermo_elasticity",
+        "homogenization"
+      ],
+      "offline_note": "Uses SciPy sparse direct/iterative solvers; do not install non-BSD MUMPS."
+    },
+    {
+      "name": "meshio",
+      "aliases": [],
+      "import_module": "meshio",
+      "domain": "fem_multiphysics",
+      "installer": "pypi",
+      "venv": "/opt/tools/eng-v029-fem",
+      "version": "5.3.5",
+      "released_date": "2024-01-31",
+      "spdx": "MIT",
+      "transitive_licenses": [],
+      "architectures": {
+        "amd64": {
+          "available": true,
+          "artifact": "wheel",
+          "note": "pure Python py3-none-any wheel (166.2 kB)"
+        },
+        "arm64": {
+          "available": true,
+          "artifact": "wheel",
+          "note": "pure Python py3-none-any wheel (166.2 kB)"
+        }
+      },
+      "disk_mb": 2,
+      "ram_mb": 64,
+      "pin_cutoff": "2026-12-27T00:00:00Z",
+      "source_url": "https://pypi.org/project/meshio/",
+      "smoke_cmd": "import meshio; assert hasattr(meshio, 'Mesh')",
+      "capabilities": [
+        "mesh_format_conversion",
+        "gmsh_vtk_vtu_io",
+        "abaqus_nastran_exodus_io",
+        "xdmf_time_series"
+      ],
+      "offline_note": "Default install depends only on numpy; optional HDF5/NetCDF formats can reuse h5py when present."
+    },
+    {
+      "name": "shapely",
+      "aliases": [],
+      "import_module": "shapely",
+      "domain": "fem_multiphysics",
+      "installer": "pypi",
+      "venv": "/opt/tools/eng-v029-fem",
+      "version": "2.2.0",
+      "released_date": "2026-10-07",
+      "spdx": "BSD-3-Clause",
+      "transitive_licenses": [
+        {
+          "component": "GEOS",
+          "spdx": "LGPL-2.1-or-later",
+          "note": "Bundled shared library for planar geometry ops (PyPI documented)."
+        }
+      ],
+      "architectures": {
+        "amd64": {
+          "available": true,
+          "artifact": "wheel",
+          "note": "cp312 manylinux_2_24/2_28_x86_64 wheels (~1.8 MB)"
+        },
+        "arm64": {
+          "available": true,
+          "artifact": "wheel",
+          "note": "cp312 manylinux_2_24/2_28_aarch64 wheels (~1.8 MB)"
+        }
+      },
+      "disk_mb": 8,
+      "ram_mb": 48,
+      "pin_cutoff": "2026-12-27T00:00:00Z",
+      "source_url": "https://pypi.org/project/shapely/",
+      "smoke_cmd": "from shapely.geometry import box; assert abs(box(0, 0, 2, 3).area - 6.0) < 1e-12",
+      "capabilities": [
+        "cross_section_geometry",
+        "planar_booleans",
+        "polygon_validation"
+      ],
+      "offline_note": "Commercial-safe replacement for excluded sectionproperties (avoids cytriangle/Shewchuk Triangle non-commercial restriction); pairs with worker/engineering_sim.py section_properties_polygon."
+    },
+    {
+      "name": "CoolProp",
+      "aliases": ["coolprop"],
+      "import_module": "CoolProp",
+      "domain": "thermophysics_fluids",
+      "installer": "pypi",
+      "venv": "/opt/tools/eng-v029-thermo",
+      "version": "8.1.0",
+      "released_date": "2026-11-22",
+      "spdx": "MIT",
+      "transitive_licenses": [],
+      "architectures": {
+        "amd64": {
+          "available": true,
+          "artifact": "wheel",
+          "note": "cp312-abi3 manylinux2014_x86_64 wheel (11.3 MB)"
+        },
+        "arm64": {
+          "available": true,
+          "artifact": "wheel",
+          "note": "cp312-abi3 manylinux2014_aarch64 wheel (11.3 MB)"
+        }
+      },
+      "disk_mb": 35,
+      "ram_mb": 96,
+      "pin_cutoff": "2026-12-27T00:00:00Z",
+      "source_url": "https://pypi.org/project/CoolProp/",
+      "smoke_cmd": "from CoolProp.CoolProp import PropsSI; assert 990 < PropsSI('D', 'T', 298.15, 'P', 101325, 'Water') < 1005",
+      "capabilities": [
+        "helmholtz_eos",
+        "humid_air_psychrometrics",
+        "thermophysical_properties",
+        "two_phase_fluid_tables"
+      ],
+      "offline_note": "Explicitly commercial-friendly MIT license; bundles Eigen/fmt headers inside build."
+    },
+    {
+      "name": "fluids",
+      "aliases": [],
+      "import_module": "fluids",
+      "domain": "thermophysics_fluids",
+      "installer": "pypi",
+      "venv": "/opt/tools/eng-v029-thermo",
+      "version": "1.3.1",
+      "released_date": "2026-06-22",
+      "spdx": "MIT",
+      "transitive_licenses": [],
+      "architectures": {
+        "amd64": {
+          "available": true,
+          "artifact": "wheel",
+          "note": "pure Python py3-none-any wheel (608.8 kB)"
+        },
+        "arm64": {
+          "available": true,
+          "artifact": "wheel",
+          "note": "pure Python py3-none-any wheel (608.8 kB)"
+        }
+      },
+      "disk_mb": 10,
+      "ram_mb": 48,
+      "pin_cutoff": "2026-12-27T00:00:00Z",
+      "source_url": "https://pypi.org/project/fluids/",
+      "smoke_cmd": "from fluids.friction import friction_factor; assert 0.01 < friction_factor(Re=1e5, eD=1e-4) < 0.03",
+      "capabilities": [
+        "pipe_hydraulics",
+        "friction_correlations",
+        "compressible_flow",
+        "pump_valve_sizing",
+        "two_phase_pressure_drop"
+      ],
+      "offline_note": "Pure Python ChEDL fluid dynamics component."
+    },
+    {
+      "name": "thermo",
+      "aliases": [],
+      "import_module": "thermo",
+      "domain": "thermophysics_fluids",
+      "installer": "pypi",
+      "venv": "/opt/tools/eng-v029-thermo",
+      "version": "0.6.1",
+      "released_date": "2026-07-12",
+      "spdx": "MIT",
+      "transitive_licenses": [
+        {
+          "component": "chemicals",
+          "spdx": "MIT",
+          "note": "Pure-component property databank installed in same domain venv."
+        },
+        {
+          "component": "fluids",
+          "spdx": "MIT",
+          "note": "ChEDL companion package installed in same domain venv."
+        }
+      ],
+      "architectures": {
+        "amd64": {
+          "available": true,
+          "artifact": "wheel",
+          "note": "pure Python py3-none-any wheel (6.4 MB)"
+        },
+        "arm64": {
+          "available": true,
+          "artifact": "wheel",
+          "note": "pure Python py3-none-any wheel (6.4 MB)"
+        }
+      },
+      "disk_mb": 35,
+      "ram_mb": 96,
+      "pin_cutoff": "2026-12-27T00:00:00Z",
+      "source_url": "https://pypi.org/project/thermo/",
+      "smoke_cmd": "import thermo; assert hasattr(thermo, 'FlashPureVLS')",
+      "capabilities": [
+        "phase_equilibrium_flash",
+        "cubic_eos",
+        "chemical_mixtures",
+        "vapor_liquid_equilibrium"
+      ],
+      "offline_note": "Pure Python ChEDL thermodynamics component."
+    },
+    {
+      "name": "ht",
+      "aliases": [],
+      "import_module": "ht",
+      "domain": "thermophysics_fluids",
+      "installer": "pypi",
+      "venv": "/opt/tools/eng-v029-thermo",
+      "version": "1.2.0",
+      "released_date": "2025-10-26",
+      "spdx": "MIT",
+      "transitive_licenses": [],
+      "architectures": {
+        "amd64": {
+          "available": true,
+          "artifact": "wheel",
+          "note": "pure Python py3-none-any wheel (805.2 kB)"
+        },
+        "arm64": {
+          "available": true,
+          "artifact": "wheel",
+          "note": "pure Python py3-none-any wheel (805.2 kB)"
+        }
+      },
+      "disk_mb": 5,
+      "ram_mb": 48,
+      "pin_cutoff": "2026-12-27T00:00:00Z",
+      "source_url": "https://pypi.org/project/ht/",
+      "smoke_cmd": "import ht; assert hasattr(ht, 'conv_internal')",
+      "capabilities": [
+        "heat_transfer_correlations",
+        "heat_exchanger_sizing",
+        "convection_radiation_boiling"
+      ],
+      "offline_note": "Companion MIT ChEDL package matching repo docs/systems/heat-transfer-and-thermal-management.md."
+    },
+    {
+      "name": "chemicals",
+      "aliases": [],
+      "import_module": "chemicals",
+      "domain": "thermophysics_fluids",
+      "installer": "pypi",
+      "venv": "/opt/tools/eng-v029-thermo",
+      "version": "1.5.2",
+      "released_date": "2026-06-07",
+      "spdx": "MIT",
+      "transitive_licenses": [],
+      "architectures": {
+        "amd64": {
+          "available": true,
+          "artifact": "wheel",
+          "note": "pure Python py3-none-any wheel"
+        },
+        "arm64": {
+          "available": true,
+          "artifact": "wheel",
+          "note": "pure Python py3-none-any wheel"
+        }
+      },
+      "disk_mb": 60,
+      "ram_mb": 96,
+      "pin_cutoff": "2026-12-27T00:00:00Z",
+      "source_url": "https://pypi.org/project/chemicals/",
+      "smoke_cmd": "import chemicals; assert chemicals.molecular_weight({'H': 2, 'O': 1}) > 18.0",
+      "capabilities": [
+        "chemical_property_databank",
+        "critical_constants",
+        "transport_property_correlations"
+      ],
+      "offline_note": "Pinned explicitly as thermo's MIT pure-component property databank."
+    },
+    {
+      "name": "ngspice",
+      "aliases": [],
+      "import_module": null,
+      "cli_binary": "/usr/bin/ngspice",
+      "domain": "electronics_circuits",
+      "installer": "apt",
+      "venv": null,
+      "version": "42+ds-3build1",
+      "released_date": "2024-04-25",
+      "spdx": "BSD-3-Clause",
+      "transitive_licenses": [],
+      "architectures": {
+        "amd64": {
+          "available": true,
+          "artifact": "apt",
+          "note": "Ubuntu 24.04 (noble) universe package"
+        },
+        "arm64": {
+          "available": true,
+          "artifact": "apt",
+          "note": "Ubuntu 24.04 (noble) universe package"
+        }
+      },
+      "disk_mb": 18,
+      "ram_mb": 64,
+      "pin_cutoff": "2026-12-27T00:00:00Z",
+      "source_url": "https://packages.ubuntu.com/noble/ngspice",
+      "smoke_cmd": "ngspice --version",
+      "capabilities": [
+        "spice_circuit_simulation",
+        "dc_ac_transient_analysis",
+        "nonlinear_semiconductor_models",
+        "noise_sensitivity_analysis"
+      ],
+      "offline_note": "Invoke strictly as standalone batch CLI (/usr/bin/ngspice -b); do not pair with GPL PySpice."
+    },
+    {
+      "name": "lcapy",
+      "aliases": [],
+      "import_module": "lcapy",
+      "domain": "electronics_circuits",
+      "installer": "pypi",
+      "venv": "/opt/tools/eng-v029-circuits",
+      "version": "1.27.1",
+      "released_date": "2026-12-09",
+      "spdx": "LGPL-2.1-or-later",
+      "transitive_licenses": [
+        {
+          "component": "sympy",
+          "spdx": "BSD-3-Clause",
+          "note": "Symbolic backend used by Lcapy."
+        }
+      ],
+      "architectures": {
+        "amd64": {
+          "available": true,
+          "artifact": "wheel",
+          "note": "pure Python py3-none-any wheel (462.8 kB)"
+        },
+        "arm64": {
+          "available": true,
+          "artifact": "wheel",
+          "note": "pure Python py3-none-any wheel (462.8 kB)"
+        }
+      },
+      "disk_mb": 4,
+      "ram_mb": 96,
+      "pin_cutoff": "2026-12-27T00:00:00Z",
+      "source_url": "https://pypi.org/project/lcapy/",
+      "smoke_cmd": "import lcapy; assert hasattr(lcapy, 'Circuit')",
+      "capabilities": [
+        "symbolic_circuit_analysis",
+        "laplace_transfer_functions",
+        "two_port_networks",
+        "spice_netlist_parsing"
+      ],
+      "offline_note": "LaTeX/circuitikz schematic drawing (.draw()) requires optional texlive; skip TeX packages in headless images."
+    },
+    {
+      "name": "openmdao",
+      "aliases": [],
+      "import_module": "openmdao",
+      "domain": "aerospace_mdao_metrology",
+      "installer": "pypi",
+      "venv": "/opt/tools/eng-v029-mdao",
+      "version": "3.46.0",
+      "released_date": "2026-12-16",
+      "spdx": "Apache-2.0",
+      "transitive_licenses": [],
+      "architectures": {
+        "amd64": {
+          "available": true,
+          "artifact": "wheel",
+          "note": "pure Python py3-none-any wheel (14.0 MB)"
+        },
+        "arm64": {
+          "available": true,
+          "artifact": "wheel",
+          "note": "pure Python py3-none-any wheel (14.0 MB)"
+        }
+      },
+      "disk_mb": 55,
+      "ram_mb": 128,
+      "pin_cutoff": "2026-12-27T00:00:00Z",
+      "source_url": "https://pypi.org/project/openmdao/",
+      "smoke_cmd": "import openmdao.api as om; assert hasattr(om, 'Problem')",
+      "capabilities": [
+        "multidisciplinary_optimization",
+        "coupled_systems_analysis",
+        "analytic_derivatives",
+        "aerospace_mdao"
+      ],
+      "offline_note": "Install runtime deps only (no optional MPI/PETSc/pyoptsparse extras)."
+    },
+    {
+      "name": "sympy",
+      "aliases": [],
+      "import_module": "sympy",
+      "domain": "aerospace_mdao_metrology",
+      "installer": "pypi",
+      "venv": "/opt/tools/eng-v029-mdao",
+      "version": "1.14.0",
+      "released_date": "2025-04-27",
+      "spdx": "BSD-3-Clause",
+      "transitive_licenses": [],
+      "architectures": {
+        "amd64": {
+          "available": true,
+          "artifact": "wheel",
+          "note": "pure Python py3-none-any wheel (6.3 MB)"
+        },
+        "arm64": {
+          "available": true,
+          "artifact": "wheel",
+          "note": "pure Python py3-none-any wheel (6.3 MB)"
+        }
+      },
+      "disk_mb": 35,
+      "ram_mb": 96,
+      "pin_cutoff": "2026-12-27T00:00:00Z",
+      "source_url": "https://pypi.org/project/sympy/",
+      "smoke_cmd": "import sympy as sp; x = sp.Symbol('x'); assert sp.diff(x**3, x) == 3*x**2",
+      "capabilities": [
+        "symbolic_cas",
+        "lagrangian_mechanics",
+        "analytic_jacobians",
+        "symbolic_ode_pde",
+        "codegen_c_python"
+      ],
+      "offline_note": "Pure Python computer algebra system."
+    },
+    {
+      "name": "skyfield",
+      "aliases": [],
+      "import_module": "skyfield",
+      "domain": "aerospace_mdao_metrology",
+      "installer": "pypi",
+      "venv": "/opt/tools/eng-v029-mdao",
+      "version": "1.55",
+      "released_date": "2026-08-07",
+      "spdx": "MIT",
+      "transitive_licenses": [],
+      "architectures": {
+        "amd64": {
+          "available": true,
+          "artifact": "wheel",
+          "note": "pure Python py3-none-any wheel (371.1 kB)"
+        },
+        "arm64": {
+          "available": true,
+          "artifact": "wheel",
+          "note": "pure Python py3-none-any wheel (371.1 kB)"
+        }
+      },
+      "disk_mb": 3,
+      "ram_mb": 48,
+      "pin_cutoff": "2026-12-27T00:00:00Z",
+      "source_url": "https://pypi.org/project/skyfield/",
+      "smoke_cmd": "from skyfield.api import wgs84; assert wgs84.radius.km > 6370",
+      "capabilities": [
+        "ephemeris_astronomy",
+        "satellite_orbit_frames",
+        "geodetic_transforms",
+        "aerospace_navigation"
+      ],
+      "offline_note": "Complements already-installed sgp4==2.27; stage any BSP ephemeris files explicitly in offline jobs."
+    }
+  ],
+  "already_installed_references": [
+    {
+      "name": "open3d-cpu",
+      "aliases": ["open3d"],
+      "version": "0.20.0",
+      "spdx": "MIT",
+      "source": "pypi:open3d-cpu==0.20.0",
+      "venv_or_location": "/opt/tools/venv",
+      "role": "3D point clouds, ICP registration, voxel grids, metrology (open3d==0.20.0 on arm64)",
+      "note": "Already installed by render_cpu.sh lines 2048-2060 (REALSIM_PIN_TIME=2026-12-10T12:00:00Z); do not duplicate."
+    },
+    {
+      "name": "pin",
+      "aliases": ["pinocchio", "libpinocchio"],
+      "version": "4.1.0",
+      "spdx": "BSD-3-Clause",
+      "source": "pypi:pin==4.1.0",
+      "venv_or_location": "/opt/tools/gfx",
+      "role": "Rigid-body dynamics, kinematics, and analytical derivatives",
+      "note": "Already installed by render_cpu.sh robotics block with libpinocchio==4.1.0 and coal==3.0.3."
+    },
+    {
+      "name": "drake",
+      "aliases": ["pydrake"],
+      "version": "1.60.0",
+      "spdx": "BSD-3-Clause",
+      "source": "pypi:drake==1.60.0",
+      "venv_or_location": "/opt/tools/drake",
+      "role": "Multibody contact dynamics and optimization (Mosek verified absent)",
+      "note": "Already installed by render_cpu.sh lines 1256-1261."
+    },
+    {
+      "name": "fmpy",
+      "aliases": [],
+      "version": "0.3.32",
+      "spdx": "BSD-2-Clause",
+      "source": "pypi:fmpy==0.3.32",
+      "venv_or_location": "/opt/tools/gfx",
+      "role": "Functional Mock-up Unit (FMI/FMU) co-simulation",
+      "note": "Already installed by render_cpu.sh line 1895."
+    },
+    {
+      "name": "gmsh",
+      "aliases": [],
+      "version": "4.15.2",
+      "spdx": "GPL-2.0-or-later",
+      "source": "pypi:gmsh==4.15.2",
+      "venv_or_location": "/opt/tools/gmsh",
+      "role": "Isolated 3D FEA mesh generator (existing render_cpu.sh layer)",
+      "note": "Already installed separately by render_cpu.sh line 1215; excluded from v0.2.9 commercial-permissive layer."
+    },
+    {
+      "name": "calculix-ccx",
+      "aliases": ["calculix"],
+      "version": "2.21-1",
+      "spdx": "GPL-2.0-or-later",
+      "source": "apt:calculix-ccx",
+      "venv_or_location": "/usr/bin/ccx",
+      "role": "Standalone 3D structural FEA solver subprocess (existing render_cpu.sh layer)",
+      "note": "Already installed by render_cpu.sh line 1203; excluded from v0.2.9 commercial-permissive layer."
+    },
+    {
+      "name": "coacd",
+      "aliases": [],
+      "version": "1.0.14",
+      "spdx": "MIT",
+      "source": "pypi:coacd==1.0.14",
+      "venv_or_location": "/opt/tools/gfx",
+      "role": "Convex collision decomposition",
+      "note": "Already installed by render_cpu.sh line 1879."
+    },
+    {
+      "name": "manifold3d",
+      "aliases": [],
+      "version": "3.5.5",
+      "spdx": "Apache-2.0",
+      "source": "pypi:manifold3d==3.5.5",
+      "venv_or_location": "/opt/tools/gfx",
+      "role": "Guaranteed-manifold mesh booleans",
+      "note": "Already installed by render_cpu.sh line 1879."
+    },
+    {
+      "name": "cantera",
+      "aliases": [],
+      "version": "3.2.0",
+      "spdx": "BSD-3-Clause",
+      "source": "pypi:cantera==3.2.0",
+      "venv_or_location": "/opt/tools/chem",
+      "role": "Chemical kinetics, combustion, and thermodynamics",
+      "note": "Already installed by render_cpu.sh line 1238."
+    },
+    {
+      "name": "PyNiteFEA",
+      "aliases": ["pynite"],
+      "version": "3.3.0",
+      "spdx": "MIT",
+      "source": "pypi:PyNiteFEA==3.3.0",
+      "venv_or_location": "/opt/tools/gfx",
+      "role": "3D structural frame/plate FEA",
+      "note": "Already installed by render_cpu.sh line 1889."
+    },
+    {
+      "name": "mink",
+      "aliases": [],
+      "version": "1.4.0",
+      "spdx": "Apache-2.0",
+      "source": "pypi:mink==1.4.0",
+      "venv_or_location": "/opt/tools/gfx",
+      "role": "Differential inverse kinematics on MuJoCo",
+      "note": "Already installed by render_cpu.sh line 1911."
+    },
+    {
+      "name": "qpsolvers",
+      "aliases": [],
+      "version": "4.13.0",
+      "spdx": "LGPL-3.0-or-later",
+      "source": "pypi:qpsolvers==4.13.0",
+      "venv_or_location": "/opt/tools/gfx",
+      "role": "Unified quadratic programming solver interface",
+      "note": "Already installed by render_cpu.sh line 1911."
+    },
+    {
+      "name": "daqp",
+      "aliases": [],
+      "version": "0.12.0",
+      "spdx": "MIT",
+      "source": "pypi:daqp==0.12.0",
+      "venv_or_location": "/opt/tools/gfx",
+      "role": "Dual active-set QP solver",
+      "note": "Already installed by render_cpu.sh line 1911."
+    },
+    {
+      "name": "mujoco",
+      "aliases": [],
+      "version": "4.1.0",
+      "spdx": "Apache-2.0",
+      "source": "pypi:mujoco==4.1.0",
+      "venv_or_location": "/opt/tools/gfx",
+      "role": "Primary rigid-body and contact robotics simulator",
+      "note": "Already installed by render_cpu.sh line 1110."
+    },
+    {
+      "name": "sgp4",
+      "aliases": [],
+      "version": "2.27",
+      "spdx": "MIT",
+      "source": "pypi:sgp4==2.27",
+      "venv_or_location": "/opt/tools/gfx",
+      "role": "Earth satellite TLE orbit propagation",
+      "note": "Already installed by render_cpu.sh line 1108."
+    },
+    {
+      "name": "scipy",
+      "aliases": [],
+      "version": "1.18.1",
+      "spdx": "BSD-3-Clause",
+      "source": "pypi:scipy==1.18.1",
+      "venv_or_location": "/opt/tools/gfx",
+      "role": "Core numerical linear algebra, sparse solvers, optimization, ODEs",
+      "note": "Already installed in base image venvs."
+    },
+    {
+      "name": "trimesh",
+      "aliases": [],
+      "version": "5.2.2",
+      "spdx": "MIT",
+      "source": "pypi:trimesh==5.2.2",
+      "venv_or_location": "/opt/tools/gfx",
+      "role": "Surface mesh processing and queries",
+      "note": "Already installed in /opt/tools/gfx."
+    },
+    {
+      "name": "networkx",
+      "aliases": [],
+      "version": "3.7",
+      "spdx": "BSD-3-Clause",
+      "source": "pypi:networkx==3.7",
+      "venv_or_location": "/opt/tools/gfx",
+      "role": "Graph topology and network algorithms",
+      "note": "Already installed in /opt/tools/gfx."
+    },
+    {
+      "name": "build123d",
+      "aliases": [],
+      "version": "0.14.0",
+      "spdx": "Apache-2.0",
+      "source": "pypi:build123d==0.14.0",
+      "venv_or_location": "/opt/tools/cad",
+      "role": "Parametric B-rep CAD modeling",
+      "note": "Already installed by render_cpu.sh line 1197."
+    },
+    {
+      "name": "pyvista",
+      "aliases": [],
+      "version": "0.49.3",
+      "spdx": "MIT",
+      "source": "pypi:pyvista==0.49.3",
+      "venv_or_location": "/opt/tools/gfx",
+      "role": "3D scientific visualization over VTK",
+      "note": "Already installed in /opt/tools/gfx."
+    },
+    {
+      "name": "vtk",
+      "aliases": [],
+      "version": "9.7.2",
+      "spdx": "BSD-3-Clause",
+      "source": "pypi:vtk==9.7.2",
+      "venv_or_location": "/opt/tools/gfx",
+      "role": "Scientific mesh and volume toolkit",
+      "note": "Already installed by render_cpu.sh line 1919."
+    }
+  ],
+  "dropped_or_excluded": [
+    {
+      "name": "sectionproperties",
+      "version": "3.10.2",
+      "declared_spdx": "MIT",
+      "status": "dropped",
+      "reason": "Hard required dependency cytriangle==3.0.2 declares 'LGPLv3, Other/Proprietary License' and wraps Jonathan Richard Shewchuk's C Triangle library, whose license forbids commercial redistribution without a separate commercial arrangement.",
+      "replacement": "shapely==2.2.0 (BSD-3-Clause, GEOS LGPL-2.1-or-later) paired with pure NumPy/SciPy exact Green's theorem polygon section properties in worker/engineering_sim.py."
+    },
+    {
+      "name": "open3d",
+      "version": "0.20.0",
+      "declared_spdx": "MIT",
+      "status": "deduplicated",
+      "reason": "Already baked in render_cpu.sh lines 2048-2060 (open3d-cpu==0.20.0 on amd64, open3d==0.20.0 on arm64) inside /opt/tools/venv.",
+      "replacement": "Reference existing open3d-cpu / open3d entry under already_installed_references."
+    },
+    {
+      "name": "PySpice",
+      "version": null,
+      "declared_spdx": "GPL-3.0",
+      "status": "excluded",
+      "reason": "GPL-3.0 violates the v0.2.9 non-Blender commercial-permissive layer policy.",
+      "replacement": "ngspice==42+ds-3build1 (BSD-3-Clause subprocess CLI) + worker/engineering_sim.py MNA solver."
+    },
+    {
+      "name": "slycot",
+      "version": null,
+      "declared_spdx": "GPL-2.0",
+      "status": "excluded",
+      "reason": "Optional control extra with GPL-2.0/Fortran build complexity; python-control core operates without it.",
+      "replacement": "control==0.10.2 (BSD-3-Clause) using NumPy/SciPy linear algebra."
+    }
+  ]
+}

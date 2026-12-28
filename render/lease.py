@@ -38,17 +38,23 @@ the ledger. Every write of the old one checks first (``Fence.check``, a store re
 is refused ``LEDGER_FENCED`` (``LedgerFenced``) once a higher epoch is written: its rows, its compaction and every act
 that waits for its rows (``dispatcher.AfterLedger``: a machine made, reattached or deleted) stop by name. A check the
 store cannot answer keeps the last verdict, so a store outage stops no gateway; the grace covers the checks' age.
+The newest process is not always the newest deploy: a process of the old revision that the platform restarts during a
+rollout starts last. So a take is refused ``LEDGER_FENCED`` while the holder is a process of the same service's higher
+revision (``<service>--<number>``, the holder's middle part) that took the ledger under ``REVISION_HOLD_S`` ago; the
+refused process ends and is started again. After that time it may take it, so a new revision that never serves cannot
+keep the ledger from the old one. Holders whose names carry no such number are never refused.
 
 Public API: ``Lease``; ``Leases(store, holder, clock=, ttl_s=)`` with ``current``, ``claim``, ``take``, ``renew``,
 ``give_up``, ``end``, ``holds``, ``forget``, ``reserve``, ``unreserve``, ``ask``, ``asked``; ``Fence(leases, unit,
 check_s=, grace_s=, monotonic=, sleep=)`` with ``take``, ``check``, ``fenced``; ``LedgerFenced``; ``TTL_S``, ``SKEW_S``,
-``FENCE_KIND``, ``FENCE_CHECK_S``, ``FENCE_GRACE_S``.
+``FENCE_KIND``, ``FENCE_CHECK_S``, ``FENCE_GRACE_S``, ``REVISION_HOLD_S``.
 """
 from __future__ import annotations
 
 import hashlib
 import json
 import re
+import secrets
 import threading
 import time
 from dataclasses import dataclass
@@ -64,11 +70,15 @@ FENCE_KIND = "ledger"
 #: from another process: longer than a check's age and a write's time on a mounted bucket together.
 FENCE_CHECK_S = 2.0
 FENCE_GRACE_S = 8.0
+#: How long after a newer revision took a ledger an older revision's process may not take it back: well past the minute
+#: or so a rollout keeps both, and short enough that a rollout that fails gives the old revision its ledger again.
+REVISION_HOLD_S = 600.0
 PREFIX = "leases/"
 KEYS = "keys/"
 ASKS = "asks/"
 KIND = "render.lease.v1"
 _PART = re.compile(r"^[A-Za-z0-9_.:-]{1,128}$")
+_REVISION = re.compile(r"\.([A-Za-z0-9-]+)--(\d+)\.[^.]+$")
 _EPOCH = re.compile(r"/(\d{8})\.json$")
 
 
@@ -83,6 +93,8 @@ class Lease:
     at: float
     released: bool = False
     ended: bool = False
+    #: Names the one write that made it: during a rollout two processes of a gateway are one holder here.
+    mark: str = ""
 
     def doc(self) -> dict[str, Any]:
         out = {"schema": KIND, "kind": self.kind, "id": self.id, "holder": self.holder, "epoch": self.epoch,
@@ -91,6 +103,8 @@ class Lease:
             out["released"] = True
         if self.ended:
             out["ended"] = True
+        if self.mark:
+            out["mark"] = self.mark
         return out
 
     @classmethod
@@ -100,7 +114,7 @@ class Lease:
         try:
             return cls(kind=str(doc["kind"]), id=str(doc["id"]), holder=str(doc["holder"]), epoch=int(doc["epoch"]),
                        until=float(doc["until"]), at=float(doc["at"]), released=bool(doc.get("released")),
-                       ended=bool(doc.get("ended")))
+                       ended=bool(doc.get("ended")), mark=str(doc.get("mark") or ""))
         except (KeyError, TypeError, ValueError):
             return None
 
@@ -112,6 +126,8 @@ class Leases:
         if not _PART.fullmatch(holder):
             raise ValueError("a lease holder is 1-128 of [A-Za-z0-9_.:-]")
         self.store, self.holder, self.clock, self.ttl_s = store, holder, clock, ttl_s
+        #: Each unit's writes that no answer came for, any of which may have landed (``renew``); an answered one drops them.
+        self._unanswered: dict[tuple[str, str], list[Lease]] = {}
 
     @staticmethod
     def _prefix(kind: str, unit: str) -> str:
@@ -130,32 +146,45 @@ class Leases:
         except ValueError:
             return None
 
+    def _current_with_epochs(self, kind: str, unit: str) -> tuple[Lease | None, list[int]]:
+        """The highest epoch written and the epoch list already read, so callers can tidy without a second list."""
+        epochs = self._epochs(kind, unit)
+        return (self._read(kind, unit, epochs[-1]) if epochs else None), epochs
+
     def current(self, kind: str, unit: str) -> Lease | None:
         """The highest epoch written, or None for a unit no one has leased (or whose lease was forgotten)."""
-        epochs = self._epochs(kind, unit)
-        return self._read(kind, unit, epochs[-1]) if epochs else None
+        return self._current_with_epochs(kind, unit)[0]
 
     def _write(self, kind: str, unit: str, epoch: int, *, released: bool = False,
                ended: bool = False) -> Lease | None:
         now = self.clock()
         lease = Lease(kind=kind, id=unit, holder=self.holder, epoch=epoch,
-                      until=now if released or ended else now + self.ttl_s, at=now, released=released or ended,
-                      ended=ended)
+                      until=round(now if released or ended else now + self.ttl_s, 3), at=round(now, 3),
+                      released=released or ended, ended=ended, mark=secrets.token_hex(8))
         body = json.dumps(lease.doc(), separators=(",", ":"), sort_keys=True).encode()
-        if not self.store.write_once(f"{self._prefix(kind, unit)}{epoch:08d}.json", body):
-            return None
+        name, tried = f"{self._prefix(kind, unit)}{epoch:08d}.json", self._unanswered.setdefault((kind, unit), [])
+        tried.append(lease)   # a store that raises may still have written it (``renew``)
+        if not self.store.write_once(name, body):
+            # A write whose answer was lost is sent again by the store's own transport, and then finds itself there; or one
+            # given up unanswered before it landed only now.
+            found = self._read(kind, unit, epoch)
+            if found is None or (found in tried and not found.released and self.clock() >= found.until):
+                # Ours, but answered so late that it lapsed: another may claim it. Asked again, it is renewed if none did.
+                raise RuntimeError(f"{name}: written, and not known in time")
+            lease = found if found in tried and found.released == lease.released else None
+        self._unanswered.pop((kind, unit), None)
         return lease
 
-    def _tidy(self, kind: str, unit: str, below: int) -> None:
+    def _tidy(self, kind: str, unit: str, below: int, *, epochs: list[int] | None = None) -> None:
         """Drop the epochs below ``below`` (the current and the one before it stay)."""
-        for epoch in self._epochs(kind, unit):
+        for epoch in (epochs if epochs is not None else self._epochs(kind, unit)):
             if epoch < below:
                 self.store.drop(f"{self._prefix(kind, unit)}{epoch:08d}.json")
 
     def claim(self, kind: str, unit: str) -> Lease | None:
         """The lease for this gateway, or None while another gateway holds it (or won the race for it). A gateway
         that already holds it renews it."""
-        current = self.current(kind, unit)
+        current, epochs = self._current_with_epochs(kind, unit)
         if current is not None and current.ended:
             return None   # settled: never run again
         if current is not None and current.holder == self.holder and not current.released:
@@ -165,30 +194,38 @@ class Leases:
             return None
         lease = self._write(kind, unit, (current.epoch if current else 0) + 1)
         if lease is not None and lease.epoch > 2:
-            self._tidy(kind, unit, lease.epoch - 1)
+            self._tidy(kind, unit, lease.epoch - 1, epochs=epochs)
         return lease
 
-    def take(self, kind: str, unit: str) -> Lease:
+    def take(self, kind: str, unit: str, *, allowed: Callable[[Lease], None] | None = None) -> Lease:
         """The next epoch for this holder whoever holds the lease now (``Fence``: the newest process of a gateway takes
-        its ledger at its start). A writer that loses the race for an epoch takes the next."""
+        its ledger at its start). A writer that loses the race for an epoch takes the next. ``allowed`` is called with the
+        lease each try would follow, and raises to refuse it."""
         for _ in range(16):
-            current = self.current(kind, unit)
+            current, epochs = self._current_with_epochs(kind, unit)
+            if current is not None and allowed is not None:
+                allowed(current)
             lease = self._write(kind, unit, (current.epoch if current else 0) + 1)
             if lease is not None:
                 if lease.epoch > 2:
-                    self._tidy(kind, unit, lease.epoch - 1)
+                    self._tidy(kind, unit, lease.epoch - 1, epochs=epochs)
                 return lease
         raise RuntimeError(f"{kind}/{unit}: no epoch could be written in 16 tries")
 
     def renew(self, lease: Lease) -> Lease | None:
         """The next epoch of a lease this gateway holds, or None when it lost it: another gateway claimed it after it
         lapsed, or it was released. A None is final for that unit: stop acting for it."""
-        current = self.current(lease.kind, lease.id)
+        current, epochs = self._current_with_epochs(lease.kind, lease.id)
+        if current is not None and current.epoch > lease.epoch and current in self._unanswered.get((lease.kind, lease.id), ()):
+            lease = current   # this holder's own write, which landed though the store raised: nobody took the unit
         if current is None or current.epoch != lease.epoch or current.holder != self.holder or current.released:
             return None
         renewed = self._write(lease.kind, lease.id, lease.epoch + 1)
         if renewed is not None and renewed.epoch > 2:
-            self._tidy(lease.kind, lease.id, renewed.epoch - 1)
+            try:
+                self._tidy(lease.kind, lease.id, renewed.epoch - 1, epochs=epochs)
+            except Exception:  # noqa: BLE001, S110 - it is renewed: raised here, its holder would never learn so and lose it
+                pass   # the next tidy drops what this one left
         return renewed
 
     def holds(self, lease: Lease) -> bool:
@@ -207,17 +244,18 @@ class Leases:
     def end(self, lease: Lease) -> bool:
         """Mark the unit settled (its holder): no gateway claims it again. The epochs before stay only until the next
         tidy; False when the lease was no longer held."""
-        current = self.current(lease.kind, lease.id)
+        current, epochs = self._current_with_epochs(lease.kind, lease.id)
         if current is None or current.epoch != lease.epoch or current.holder != self.holder or current.released:
             return False
         ended = self._write(lease.kind, lease.id, lease.epoch + 1, ended=True)
         if ended is not None:
-            self._tidy(lease.kind, lease.id, ended.epoch)
+            self._tidy(lease.kind, lease.id, ended.epoch, epochs=epochs)
         return ended is not None
 
     def forget(self, kind: str, unit: str) -> None:
         """Drop every epoch of a unit's lease and any ask left for it (once the unit is forgotten everywhere it was
         kept: ``RETAIN_S`` after it settled)."""
+        self._unanswered.pop((kind, unit), None)
         self._tidy(kind, unit, 1 << 30)
         self.store.drop(f"{ASKS}{kind}/{unit}.json")
 
@@ -276,6 +314,12 @@ class LedgerFenced(RuntimeError):
         super().__init__(f"LEDGER_FENCED: {message}")
 
 
+def _older_revision(mine: str, theirs: str) -> bool:
+    """Whether holder ``mine`` is a process of a lower revision of the service that holder ``theirs`` runs."""
+    a, b = _REVISION.search(mine), _REVISION.search(theirs)
+    return a is not None and b is not None and a.group(1) == b.group(1) and int(a.group(2)) < int(b.group(2))
+
+
 class Fence:
     """The one writer of one gateway's ledger (module docstring, The ledger's own writer): ``take`` at the start, then
     ``check`` before every write. Safe from any thread."""
@@ -292,14 +336,20 @@ class Fence:
 
     def take(self) -> Lease:
         """The ledger taken for this process: the next epoch written whoever held it; when another process held it,
-        a wait of ``grace_s`` before the caller reads or writes the ledger."""
+        a wait of ``grace_s`` before the caller reads or writes the ledger. ``LedgerFenced``, with nothing written, while
+        a newer revision's process took it under ``REVISION_HOLD_S`` ago."""
         before = self.leases.current(FENCE_KIND, self.unit)
-        lease = self.leases.take(FENCE_KIND, self.unit)
+        lease = self.leases.take(FENCE_KIND, self.unit, allowed=self._not_a_newer_revisions)
         with self._lock:
             self.lease, self.fenced, self._checked = lease, None, self.monotonic()
         if before is not None and before.holder != self.leases.holder:
             self.sleep(self.grace_s)
         return lease
+
+    def _not_a_newer_revisions(self, held: Lease) -> None:
+        if _older_revision(self.leases.holder, held.holder) and self.leases.clock() - held.at < REVISION_HOLD_S:
+            raise LedgerFenced(f"{self.unit}'s ledger was taken by {held.holder} (epoch {held.epoch}), a newer revision "
+                               f"than this process ({self.leases.holder}): it does not take it back")
 
     def check(self) -> None:
         """Nothing while this process holds the newest epoch (read at most every ``check_s``); ``LedgerFenced`` once
@@ -311,7 +361,15 @@ class Fence:
                 return
             mine = self.lease
             try:
-                current = self.leases.current(FENCE_KIND, self.unit)
+                # Direct epoch probe avoids a ListBlobs every FENCE_CHECK_S: nobody can reach epoch+2 without
+                # first writing epoch+1 and tidying our epoch away, so absent epoch+1 plus intact own epoch
+                # proves we still hold the newest epoch. Fall back to full listing if our own epoch vanished.
+                nxt = self.leases._read(FENCE_KIND, self.unit, mine.epoch + 1)
+                if nxt is not None:
+                    current = self.leases.current(FENCE_KIND, self.unit)
+                else:
+                    own = self.leases._read(FENCE_KIND, self.unit, mine.epoch)
+                    current = own if own is not None else self.leases.current(FENCE_KIND, self.unit)
             except Exception:  # noqa: BLE001 - an unread store keeps the last verdict (module docstring)
                 return
             self._checked = self.monotonic()

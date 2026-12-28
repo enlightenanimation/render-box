@@ -163,6 +163,11 @@ def load(folder: Path = MANIFESTS) -> dict[str, dict]:
     return sets
 
 
+def uses_mirrored_weights(op: str, params: Mapping[str, Any]) -> bool:
+    """Only the hosted conversion method needs extra weights. A WAV-only call keeps its baked converter."""
+    return op != "audio.voice_convert" or params.get("method") == "chatterbox"
+
+
 def by_operation(sets: Mapping[str, Mapping[str, Any]]) -> dict[str, tuple[str, ...]]:
     """``{operation: the names of the sets it needs}``, from each manifest's ``operations``."""
     out: dict[str, list[str]] = {}

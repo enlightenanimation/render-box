@@ -53,6 +53,10 @@ person, never shipped here.
 | Qiji font (qiji.ttf, 齊伋體) | font | 0.0.4 | OFL-1.1 |
 | vpype (its own venv; its dependencies resolved under the pin time) | tool or library | 1.15.0 | MIT |
 | boxes (boxes.py, its own venv, run only as a separate program) | tool or library | 1.2 (git 84e392b391) | GPL-3.0-or-later |
+| gmsh (its own venv, run only as a separate program; amd64 image only) | tool or library | 4.15.2 | GPL-2.0-or-later |
+| calculix-ccx (run only as a separate program) | tool or library | 2.21-1 | GPL-2.0-or-later |
+| pysplishsplash (SPlisHSPlasH; amd64 image only) | tool or library | 3.0.0 | MIT |
+| PyNiteFEA, prettytable, wcwidth | tool or library | 3.3.0, 3.19.0, 0.9.6 | MIT, BSD-3-Clause, MIT |
 | mediapipe | tool or library | 1.2.0 | Apache-2.0 |
 | mermaid-cli | tool or library | 12.2.0 | MIT |
 | node | tool or library | 22.23.2 | MIT |
@@ -206,7 +210,6 @@ person, never shipped here.
 | face_landmarker.task | model weight | float16/1 | Apache-2.0 (as a community mirror's card declares it; see below) |
 | mpfb (MPFB2, the MakeHuman add-on for Blender) | Blender add-on, human.build | 2.0.18 | GPL-3.0-or-later |
 | molnodes (Molecular Nodes, with the wheels it ships) | Blender extension, blender.render's molecules | 520.3.0 | GPL-3.0-or-later |
-| flip_fluids_addon (FLIP Fluids, compiled from its source tag; GPU-tools image, amd64) | Blender extension, blender.render's liquid | 1.8.9 | GPL-3.0-or-later AND MIT |
 | makehuman-system-assets (MakeHuman skins, eyes, hair, clothes, proxies) | asset pack, human.build | cc0 | CC0-1.0 |
 | faceunits01 (MakeHuman's 52 ARKit face unit targets) | asset pack, human.build | 1 | CC0-1.0 |
 | motion-library-ual1, motion-library-ual2 (Quaternius's Universal Animation Library 1 and 2, Standard) | motion clips, motion.match | standard | CC0-1.0 |
@@ -483,7 +486,7 @@ operations; each is recorded with its declared licence by `render_record_pip`:
 | --- | --- | --- | --- |
 | mujoco (MuJoCo C and its Python binding, `physics.run`, `physics.measure`, `physics.fit`) | tool or library | 4.1.0 | Apache-2.0 |
 | build123d (`cad.build`, amd64 images only) | tool or library | 0.14.0 | Apache-2.0 |
-| cadquery-ocp-novtk (OCP, Python bindings to Open CASCADE Technology) | tool or library | 8.0.1.1.0 | Apache-2.0 AND LGPL-2.1-only WITH OCCT-exception-1.0 |
+| cadquery-ocp-novtk (OCP, Python bindings to Open CASCADE Technology) | tool or library | 8.0.1.2.0 | Apache-2.0 AND LGPL-2.1-only WITH OCCT-exception-1.0 |
 | f3d (`model.preview`, amd64 images only) | tool or library | 4.0.1 | BSD-3-Clause |
 
 F3D's wheel bundles VTK (BSD-3-Clause) and its own LGPL FFmpeg built with OpenH264 as its only H.264 encoder; their
@@ -624,6 +627,14 @@ Licensed by NVIDIA Corporation under the NVIDIA Open Model License. The notice, 
 puts that notice and NVIDIA's own copy of the Agreement (version of 24 October 2025) beside the weights in
 `/opt/tools/models/audio2face-3d-v3.0/`. ONNX Runtime runs it there as `onnxruntime-gpu` 1.32.0 (MIT).
 
+### Drake, for contact.drake
+
+The hosted image installs Drake 1.60.0 (BSD-3-Clause) from its PyPI wheel, in a folder of its own. That wheel carries
+SNOPT, a proprietary solver that its authors allow in Drake's own binary releases. Render Box does not use SNOPT:
+`contact.drake` steps a contact simulation and calls no mathematical-program solver. Mosek, which the wheel lists as a
+dependency, is not installed. This image does not hold Drake, and the wheel is not redistributed with Render Box; here
+`contact.drake` answers `NOT_IN_IMAGE` and names `physics.run` with friction settings in its place.
+
 ## Code adapted from other projects
 
 - **RobustSkinWeightsTransferCode** (https://github.com/rin-23/RobustSkinWeightsTransferCode, MIT, Copyright (c) 2023
@@ -684,6 +695,9 @@ textures, CC0 1.0; VSCO 2 Community Edition, CC0 1.0). One set asks for attribut
   tag v0.5.6.
 - **OpenVoice and VITS** (the vendored converter code): https://github.com/myshell-ai/OpenVoice at commit
   74a1d147b17a8c3092dd5430504bd83ef6c7eb23, and https://github.com/jaywalnut310/vits.
+- **Gmsh**: https://gitlab.onelab.info/gmsh/gmsh at tag gmsh_4_15_2, for the unmodified program in its PyPI wheel.
+- **CalculiX**: the source package `calculix-ccx` 2.21-1 in Ubuntu 24.04's archive (`apt-get source calculix-ccx`), for
+  the unmodified program from the same archive.
 - **p5.js, pycairo and the other libraries**: the upstream repositories and package pages named by their version above.
 
 ## Notices in the image
@@ -747,3 +761,21 @@ venv, with `--no-deps` (SciPy and typing-extensions are mesh.collision's rows ab
 - **handcraft** (af2c578e6489, MIT): https://github.com/kevintngo/handcraft (`sha256` `d73bdd16623ff4e352fbf209774fc0d353fb5157b413a69ea8afb3f2b0e54bf4`).
 - **reverse-animate-anything** (5aeda9f079b6, MIT): https://github.com/gamefxai/reverse-animate-anything (`sha256` `15b6395011b32a45476558305ade834f69a8dc68c3c6490b556c7e23c413e64e`).
 - **kinesia** (0e5628d6462d, CC0-1.0, GPU image): https://github.com/flyaurelien/kinesia (`sha256` `7daf24681693290d188fb73b691f55f4c49261d6de5b8c559ef7419bfd14bfc4`).
+
+## Components added for the people tools (21 December 2026)
+
+The people tools use the light set's Rhubarb, and the CPU image (`render/images/render_cpu.sh`) adds Kokoro; an image
+baked before it refuses `audio.speak.cpu` with `NOT_IN_IMAGE`:
+
+| Name | Kind | Version | Licence (SPDX) |
+| --- | --- | --- | --- |
+| Rhubarb Lip Sync (`face.visemes` with `audio`) | the light set's release binary, above | 1.14.0 (amd64 image only) | MIT (PocketSphinx BSD-2-Clause) |
+| kokoro, misaki (`audio.speak.cpu`) | Python packages, own venv | 0.9.4 | Apache-2.0 |
+| Kokoro-82M (`hexgrad/Kokoro-82M`: `config.json`, `kokoro-v1_0.pth`, 14 English voice packs) | model weight | `f3ff357179` | Apache-2.0 |
+| en_core_web_sm (misaki's English parser) | model | 3.8.0 | MIT |
+| espeak-ng (`audio.speak.cpu`'s words outside the lexicon) | the distribution's program, run as a separate process | Ubuntu package | GPL-3.0-or-later |
+
+misaki's own fallback for words outside its lexicon loads espeak-ng (GPL-3.0-or-later) into the Python process through
+`phonemizer-fork` and `espeakng-loader`. Render Box installs neither: `render/worker/kokoro_speak.py` runs the
+`espeak-ng` program on one word at a time and reads its output, and its phoneme table is misaki's (Apache-2.0). The gestures of `motion.layer` and
+`motion.gesture` and the expressions of `face.expression` (`render/worker/people.py`) are written for Render Box, CC0-1.0.

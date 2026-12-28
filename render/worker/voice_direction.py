@@ -948,6 +948,8 @@ def adr_checks(old: tuple[float, float], placed: tuple[float, float] | None, fps
     if lips is None:
         checks.append(rr.check("lips", "blocker", "not_applicable", None, ADR_LIP_FRAMES, tool="face-landmarker",
                                reason="the mix has no picture"))
+    elif lips.get("in_time") is False and lips.get("lag_frames") is None:      # read, and no shift of the line fits
+        checks.append(rr.check("lips", "blocker", "fail", None, ADR_LIP_FRAMES, tool="face-landmarker", reason=lips.get("why")))
     elif lips.get("lag_frames") is None:
         checks.append(rr.check("lips", "blocker", "not_applicable", None, ADR_LIP_FRAMES, tool="face-landmarker",
                                reason=lips.get("no_face") or "the mouth's opening gave no lag to measure"))
