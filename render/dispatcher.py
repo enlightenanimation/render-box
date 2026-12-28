@@ -552,6 +552,8 @@ MAX_ATTEMPTS = 2
 SCRIPTS_MAX = 20_000
 #: Reads of an exited side attempt's result, a poll apart, before it counts as one that left none.
 SIDE_RESULT_READS = 3
+#: Side-pool refusal codes indicating transient/infra failures worth resting the pool; caller errors never rest it.
+SIDE_REST_CODES = frozenset({"WORKER_CREATE_FAILED", "UNKNOWN_OUTCOME", "EGRESS_POLICY_UNVERIFIED"})
 #: A call whose machine the provider took back (``reclaimed``: a Google Spot machine preempted) is taken over on a new
 #: machine up to this many attempts in all (module docstring, Attempts); a lost one keeps ``MAX_ATTEMPTS``.
 RECLAIM_ATTEMPTS = 3
@@ -1481,6 +1483,8 @@ class _Call:
     #: The side pool (module docstring, Side pool): this plain call starts on a machine of its own there, holding no
     #: unit; a start the side pool refuses clears it, and the call takes its place in the line for the usual machines.
     side: bool = False
+    #: True while this child holds one unit from its non-shared parent's ``on_units`` count (memory only).
+    holds_parent_unit: bool = False
     #: The line (module docstring, Admission): whether the call waits there for its first unit, since when, and its
     #: place in arrival order (every accepted call has one, so a running call wanting another unit is ordered too);
     #: and how many of a batch's items wait for a unit now (``_run_items``).
@@ -2896,7 +2900,8 @@ class Dispatcher:
         pool counts one machine fewer. True once it holds a unit again; False once it settled (cancelled, or failed
         ``RENDER_CAPACITY_FULL`` after ``LINE_MAX_S``)."""
         parent = self._calls.get(rec.parent) if rec.parent is not None else None
-        if rec.side:   # the side pool made nothing: Azure did not refuse, so its pool counts no machine fewer
+        was_side = rec.side
+        if was_side:   # the side pool made nothing: Azure did not refuse, so its pool counts no machine fewer
             rec.side = False
         else:
             self._azure_full(parent or rec, refusal)
@@ -2927,24 +2932,36 @@ class Dispatcher:
             else:
                 await self._settle(rec, "failed", dict(parent.create_error or self._line_expired()))
             return False
+        return await self._wait_for_parent_unit(parent, rec, since=rec.full_since, give_back_unit=not was_side)
+
+    async def _wait_for_parent_unit(self, parent: _Call, rec: _Call, *, since: float,
+                                    give_back_unit: bool) -> bool:
+        """Wait until ``rec`` holds one Azure pool unit on its non-shared ``parent`` batch (settling ``rec`` if
+        cancelled or ``LINE_MAX_S`` expires). If ``rec.holds_parent_unit`` is True, release that unit first (and return
+        it to the pool when ``give_back_unit`` is True). On True, ``parent.on_units`` was incremented and
+        ``rec.holds_parent_unit`` is True; on False, neither is held."""
         expired = False
+        acquired = False
         async with self._room:
-            parent.on_units -= 1   # ``_run_items`` counts it again when this returns, however it ends
-            if parent.units > parent.on_units:
-                parent.units -= 1
-                if parent.units:
-                    self._hold(parent.call_id, parent.call.priority, parent.tenant, parent.units, parent.gpu)
-                else:
-                    self._held.pop(parent.call_id, None)
-                self.ledger.append({**self._call_row(parent), "units": parent.units})
+            if rec.holds_parent_unit:
+                rec.holds_parent_unit = False
+                parent.on_units -= 1
+                if give_back_unit and parent.units > parent.on_units:
+                    parent.units -= 1
+                    if parent.units:
+                        self._hold(parent.call_id, parent.call.priority, parent.tenant, parent.units, parent.gpu)
+                    else:
+                        self._free(parent.call_id)
+                    self.ledger.append({**self._call_row(parent), "units": parent.units})
             self._room_changed()
             parent.unit_waiters += 1
             try:
                 while not parent.cancel_requested:
                     self._serve_line()
                     if self._item_room(parent):
+                        acquired = not parent.cancel_requested
                         break
-                    if self.clock() - rec.full_since >= LINE_MAX_S:
+                    if self.clock() - since >= LINE_MAX_S:
                         expired = True
                         break
                     try:
@@ -2953,7 +2970,9 @@ class Dispatcher:
                         pass
             finally:
                 parent.unit_waiters -= 1
-                parent.on_units += 1
+                if acquired:
+                    parent.on_units += 1
+                    rec.holds_parent_unit = True
         if parent.cancel_requested:
             await self._settle(rec, "cancelled", None)
             return False
@@ -2962,26 +2981,32 @@ class Dispatcher:
             return False
         return True
 
-    def _give_back(self, rec: _Call) -> None:
+    def _give_back(self, rec: _Call, *, yield_share: bool = True) -> None:
         """Fair share: a call with items whose tenant and scope hold more than their share while another waits in line,
         or that holds more than one unit while a call of its own scope waits holding none, or that is long while no
         machine of its pool is free (``_yields``), gives back a unit its items no longer use (an item just ended), so
         the first in line, or a short job yet to come, can take it.
 
-        Whatever the share, a call never holds more units than it has open items (at least one, for its join and
-        settle): a unit whose item ended and has no item left to take it goes back at once. A unit kept for its
-        parked state alone was held after the state's idle keep deleted it (20 Dec 2026: a 9-piece render kept 9
-        units for 4 minutes after 7 pieces ended and their machines were gone, and two calls of another workspace
-        waited 155 s and 107 s behind it)."""
-        open_items = sum(1 for c in rec.children if c in self._calls and not self._calls[c].result.terminal)
-        keep = max(1, rec.on_units, open_items)
+        Whatever the share, a call never holds more units than it has open non-side items (at least one when a non-side
+        item remains, for a session call, or for a joined split capture's join step): a unit whose item ended and has
+        no item left to take it goes back at once. A unit kept for its parked state alone was held after the state's
+        idle keep deleted it (20 Dec 2026: a 9-piece render kept 9 units for 4 minutes after 7 pieces ended and their
+        machines were gone, and two calls of another workspace waited 155 s and 107 s behind it)."""
+        open_items = sum(1 for c in rec.children
+                         if c in self._calls and not self._calls[c].result.terminal and not self._calls[c].side)
+        need_min = (0 if (not open_items and not rec.call.session_id
+                          and not joined(self.ops[rec.call.op], rec.call.items)) else 1)
+        keep = max(need_min, rec.on_units, open_items)
         if rec.units > keep:
             rec.units = keep
-        elif rec.units > rec.on_units and self._yields(rec):
+        elif yield_share and rec.units > rec.on_units and self._yields(rec):
             rec.units -= 1
         else:
             return
-        self._hold(rec.call_id, rec.call.priority, rec.tenant, rec.units, rec.gpu)
+        if rec.units:
+            self._hold(rec.call_id, rec.call.priority, rec.tenant, rec.units, rec.gpu)
+        else:
+            self._free(rec.call_id)
         self.ledger.append({**self._call_row(rec), "units": rec.units})
 
     # -- the call lifecycle -------------------------------------------------------------------------------------
@@ -4072,8 +4097,9 @@ class Dispatcher:
         except LedgerFenced:
             raise
         except RenderRefusal as refusal:
-            if rec.side and self.side is not None and not rec.cancel_requested:
-                self.side.rest()   # nobody can say whether its start made a machine: the next calls go the usual way
+            if (rec.side and self.side is not None and not rec.cancel_requested
+                    and self._should_rest_side(refusal)):
+                self.side.rest()   # transient/infra failure: the next calls go the usual way
             if rec.cancel_requested and rec.handle is None:
                 await self._settle_open_items(rec, "cancelled", None)
                 await self._settle(rec, "cancelled", None)
@@ -4092,6 +4118,13 @@ class Dispatcher:
                 rec.done.set()
 
     @staticmethod
+    def _should_rest_side(error: BaseException) -> bool:
+        """Rest the side pool only on transient/infra failures; deterministic caller errors never rest it."""
+        if isinstance(error, RenderRefusal):
+            return error.code in SIDE_REST_CODES
+        return True
+
+    @staticmethod
     def _failure(refusal: RenderRefusal) -> dict[str, str]:
         doc = refusal.doc()
         if not is_error_code(doc["code"]):
@@ -4099,25 +4132,45 @@ class Dispatcher:
         return doc
 
     async def _run_items(self, rec: _Call) -> None:
-        """The children over the units the call holds, then the call settles from theirs. A session call holds none
-        (the session holds the worker), so its items run one at a time."""
+        """The children over the side pool (when eligible, without holding parent Azure units) or the units the call
+        holds, then the call settles from theirs. A session call holds none (the session holds the worker), so its
+        items run one at a time."""
         if rec.result.state == "queued":
             rec.result = _replace(rec.result, state="running", started_at=iso(self.clock()))
             self._record(rec)
-        await self._precheck_batch_consent(rec, self.ops[rec.call.op])
+        spec = self.ops[rec.call.op]
+        await self._precheck_batch_consent(rec, spec)
+        allow_side = not rec.call.session_id and not joined(spec, rec.call.items)
+        if allow_side and not rec.cancel_requested:
+            self._assign_side_items(rec, spec)
+            if any(self._calls[c].side for c in rec.children):
+                self._give_back(rec, yield_share=False)
+                self._trim_parked(rec)
+                self._room_changed()
 
         async def one(child_id: str) -> None:
             child = self._calls[child_id]
             if child.result.terminal:
                 return
-            async with self._room:
-                rec.unit_waiters += 1
-                try:
-                    self._serve_line()   # this item may stand in line for one more unit (module docstring, Admission)
-                    await self._room.wait_for(lambda: self._item_room(rec))
-                finally:
-                    rec.unit_waiters -= 1
-                rec.on_units += 1
+            if (not child.side and child.handle is None and child.machine is None and allow_side
+                    and not rec.cancel_requested and child.result.state == "queued"
+                    and not any(row.get("side") for row in child.result.attempts)):
+                if self._side_room(self._tenant(rec.tenant), spec, child.call):
+                    child.side = True
+                    self._record(child)
+                    self._give_back(rec, yield_share=False)
+                    self._trim_parked(rec)
+                    self._room_changed()
+            if not child.side:
+                async with self._room:
+                    rec.unit_waiters += 1
+                    try:
+                        self._serve_line()   # this item may stand in line for one more unit (module docstring, Admission)
+                        await self._room.wait_for(lambda: self._item_room(rec))
+                    finally:
+                        rec.unit_waiters -= 1
+                    rec.on_units += 1
+                    child.holds_parent_unit = True
             try:
                 if rec.cancel_requested and not child.result.terminal:
                     await self._settle(child, "cancelled", None)
@@ -4130,8 +4183,11 @@ class Dispatcher:
                                 past_wall=resumed and child.wall_deadline is not None
                                 and self.clock() >= child.wall_deadline + WALL_GRACE_S)
             finally:
-                rec.on_units -= 1
-                self._give_back(rec)
+                had_unit = child.holds_parent_unit
+                if had_unit:
+                    child.holds_parent_unit = False
+                    rec.on_units -= 1
+                self._give_back(rec, yield_share=had_unit)
                 self._trim_parked(rec)   # a unit given back takes the state parked on it with it
                 self._room_changed()
         await asyncio.gather(*(one(c) for c in rec.children))
@@ -4652,17 +4708,20 @@ class Dispatcher:
                 "starting": len(starting), "since": iso(since) if since is not None else None}
 
     def _assign_side_items(self, rec: _Call, spec: OpSpec) -> None:
-        """Assign unplaced shared-batch children that fit the side pool synchronously before asking Azure VMs."""
+        """Assign unplaced CPU-batch children that fit the side pool synchronously before asking Azure VMs."""
         side = self.side
-        if side is None or not side.machines or rec.call.session_id or self._on_states(rec):
+        if side is None or not side.machines or rec.call.session_id or joined(spec, rec.call.items):
             return
         tenant = self._tenant(rec.tenant)
         for child_id in rec.children:
             child = self._calls[child_id]
-            if child.result.terminal or child.handle is not None or child.machine is not None or child.side:
+            if (child.result.terminal or child.handle is not None or child.machine is not None or child.side
+                    or any(row.get("side") for row in child.result.attempts)):
                 continue
-            if not self._side_room(tenant, spec, child.call):
+            if side.resting() or self._side_running() >= side.machines:
                 break
+            if not self._side_room(tenant, spec, child.call):
+                continue
             child.side = True
             self._record(child)
 
@@ -5446,7 +5505,8 @@ class Dispatcher:
         self._note_attempt(rec, "outgrown", why + await self._stop_attempt(rec, tier))
 
     async def _rejoin_parent_or_line(self, rec: _Call, spec: OpSpec, why: str) -> bool:
-        """Route a call that left the side pool back to its shared parent's ``_seat`` (batch items), else to the line."""
+        """Route a call that left the side pool back to its shared parent's ``_seat`` or non-shared parent's unit
+        (batch items), else to the line."""
         rec.side, rec.line_since = False, self.clock()
         parent = self._calls.get(rec.parent) if rec.parent is not None else None
         if parent is not None and self._shares(parent):
@@ -5457,13 +5517,16 @@ class Dispatcher:
             else:
                 await self._settle(rec, "failed", dict(parent.create_error or {"code": "WORKER_LOST", "message": why}))
             return False
+        if parent is not None and not parent.call.session_id:
+            self._record(rec)
+            return await self._wait_for_parent_unit(parent, rec, since=rec.line_since, give_back_unit=False)
         return await self._stand_in_line(rec)
 
     async def _side_start_failed(self, rec: _Call, tier: Any, error: Exception | None) -> bool:
         """A side attempt whose start failed after it was asked for, or that a restart found not started with the pool switched off or its limit past:
-        nobody can say whether it made a machine. The pool rests, the attempt is on the record as lost, and the call goes on on the
-        usual machines, under a number and slots of its own (batch items via ``_seat`` on their parent, plain calls via ``_stand_in_line``)."""
-        if error is not None and self.side is not None:
+        nobody can say whether it made a machine. The pool rests on transient/infra errors, the attempt is on the record as lost, and the call goes on on the
+        usual machines, under a number and slots of its own (batch items via ``_seat`` or parent unit, plain calls via ``_stand_in_line``)."""
+        if error is not None and self.side is not None and self._should_rest_side(error):
             self.side.rest()
         why = str(getattr(error, "code", None) or type(error).__name__) if error is not None else "its start was never confirmed"
         self._note_attempt(rec, "lost", why + (await self._stop_attempt(rec, tier) if rec.handle is not None else ""))
@@ -6232,7 +6295,7 @@ class Dispatcher:
         every input's name and sha256 but its script's: never a link, so a re-signed input still finds its state, and
         calls with different scripts on one scene share it (each script is delivered with its call, ``_start_on_state``)."""
         call = rec.call
-        if (spec.warm is None or spec.tier != "aca" or call.session_id or rec.children or call.hold_s
+        if (rec.side or spec.warm is None or spec.tier != "aca" or call.session_id or rec.children or call.hold_s
                 or call.keep_warm_s <= 0 or (rec.parent is not None and not self._on_states(rec))):
             return None
         family = next(((name, row["kind"]) for name, row in SESSION_FAMILIES.items()
@@ -6281,7 +6344,8 @@ class Dispatcher:
         """How many of a call's items still wait to start and have taken no state: those a parked state is for."""
         taking = {w.busy for w in self._warm.values() if w.state_key and w.busy}
         return sum(1 for c in (self._calls.get(i) for i in rec.children)
-                   if c is not None and c.result.state == "queued" and c.handle is None and c.call_id not in taking)
+                   if c is not None and c.result.state == "queued" and c.handle is None
+                   and not c.side and c.call_id not in taking)
 
     def _parks(self, rec: _Call) -> bool:
         """Whether a state its item just left stays with this call: the call is open and more of its items wait than

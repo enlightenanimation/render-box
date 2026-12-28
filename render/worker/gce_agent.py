@@ -30,6 +30,7 @@ import json
 import os
 import re
 import shlex
+import ssl
 import subprocess
 import sys
 import threading
@@ -47,6 +48,8 @@ MID_S, MID_FOR_S, SLOW_S = 2.0, 60.0, 5.0
 TEXT_MAX = 900_000
 #: The storage did not answer for this long: the machine can no longer be told anything, so it ends.
 DEAF_S = 1800.0
+#: Consecutive TLS certificate verification failures before failing fast instead of looping silently.
+SSL_VERIFY_STRIKES = 3
 DEFAULT_IDLE_S = 900.0
 #: Connection-pool limits and bounded connect/read timeouts so half-open sockets fail fast instead of stalling.
 CONNECT_TIMEOUT_S = 10.0
@@ -387,12 +390,13 @@ def serve(command):
             STATE["last"] = time.monotonic()
 
 
-def off(why):
+def off(why, exit_code=0):
     print(f"render agent: {why}; turning off", flush=True)
     ANSWERS.close_all()
     subprocess.run(["shutdown", "-h", "now"], check=False)
-    time.sleep(60)
-    sys.exit(0)
+    if exit_code == 0:
+        time.sleep(60)
+    sys.exit(exit_code)
 
 
 def main(link):
@@ -403,7 +407,7 @@ def main(link):
     else:
         _PREPROBE_DONE.set()
     STATE["boot"] = boot_steps()
-    wire, heard = Wire(), time.monotonic()
+    wire, heard, ssl_strikes = Wire(), time.monotonic(), 0
     print("render agent: listening", flush=True)
     while True:
         now = time.monotonic()
@@ -414,8 +418,19 @@ def main(link):
             off(f"no command for {quiet:.0f} s")
         try:
             status, raw = wire.call("GET", link)
+        except ssl.SSLCertVerificationError as error:
+            ssl_strikes += 1
+            detail = getattr(error, "verify_message", None) or getattr(error, "reason", None) or type(error).__name__
+            print(f"render agent: SSL certificate verification failed ({ssl_strikes}/{SSL_VERIFY_STRIKES}): {detail}",
+                  file=sys.stderr, flush=True)
+            if ssl_strikes >= SSL_VERIFY_STRIKES:
+                off(f"SSL certificate verification failed {ssl_strikes} consecutive times: {detail}", exit_code=1)
+                sys.exit(1)
+            status, raw = 0, b""
         except (http.client.HTTPException, OSError):
             status, raw = 0, b""
+        if status:
+            ssl_strikes = 0
         if status == 200:
             heard = now
             command = json.loads(raw)
